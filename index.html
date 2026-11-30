@@ -358,14 +358,13 @@
   @keyframes mascotBob { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
 
   /* ══ PILLAR WHEEL ══ */
-  .pillar-hero { position: relative; z-index: 4; padding: 54px 32px 28px; text-align: center; }
+  .pillar-hero { position: relative; z-index: 4; padding: 54px 20px 28px; text-align: center; }
   .pillar-hero-title { font-family: var(--fh); font-size: 28px; font-weight: 600; color: #ffffff; margin-bottom: 4px; text-shadow: 0 2px 12px rgba(0,0,0,0.5), 0 0 30px rgba(0,0,0,0.3); }
   .pillar-hero-sub { font-size: 10px; color: rgba(255,255,255,0.9); font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-  .pillar-wheel-svg { width: 220px; height: 220px; display: block; margin: 0 auto 24px; filter: drop-shadow(0 0 24px rgba(139,184,201,0.2)); transition: transform 0.4s ease; cursor: pointer; animation: wheelFadeIn 1.2s ease-out 0.5s both; }
-  .pillar-wheel-svg:hover { transform: scale(1.06) rotate(2deg); }
-  @keyframes wheelFadeIn { 0%{opacity:0;transform:scale(0.85) rotate(-10deg)} 100%{opacity:1;transform:scale(1) rotate(0deg)} }
-  @keyframes wheelPulse { 0%,100%{filter:drop-shadow(0 0 24px rgba(139,184,201,0.2))} 50%{filter:drop-shadow(0 0 32px rgba(139,184,201,0.35))} }
-  .pillar-wheel-svg.pulsing { animation: wheelPulse 3s ease-in-out infinite; }
+  .solar-system-svg { width: 300px; height: 300px; display: block; margin: 0 auto 20px; filter: drop-shadow(0 0 30px rgba(201,162,78,0.15)); animation: solarFadeIn 1.5s ease-out 0.5s both; }
+  @keyframes solarFadeIn { 0%{opacity:0;transform:scale(0.8)} 100%{opacity:1;transform:scale(1)} }
+  @keyframes orbitSpin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+  @keyframes planetGlow { 0%,100%{filter:drop-shadow(0 0 3px currentColor)} 50%{filter:drop-shadow(0 0 8px currentColor)} }
   .pillar-legend-row {
     display: flex; justify-content: center; gap: 0; flex-wrap: nowrap;
   }
@@ -378,6 +377,15 @@
   .pillar-legend-bar-track { width: 48px; height: 4px; margin: 2px 0; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
   .pillar-legend-bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; }
   .pillar-legend-label { font-size: 9px; font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; text-shadow: 0 1px 4px rgba(0,0,0,0.3); line-height: 1; }
+  .sister-spotlight { position:relative;z-index:5;max-width:540px;margin:0 auto 28px;padding:0 20px; }
+  .sister-spotlight-card { background:rgba(212,132,154,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(212,132,154,0.18);border-radius:18px;padding:20px 24px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all 0.3s; }
+  .sister-spotlight-card:hover { border-color:rgba(212,132,154,0.35);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15); }
+  .sister-spotlight-emoji { font-size:32px;width:52px;height:52px;border-radius:50%;background:rgba(212,132,154,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid rgba(212,132,154,0.2); }
+  .sister-spotlight-info { flex:1;min-width:0; }
+  .sister-spotlight-label { font-family:var(--fb);font-size:9px;font-weight:400;color:rgba(212,132,154,0.9);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px; }
+  .sister-spotlight-name { font-family:var(--fh);font-size:18px;font-weight:500;color:#ffffff; }
+  .sister-spotlight-role { font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.6);font-style:italic;margin-top:2px; }
+  .sister-spotlight-action { font-size:11px;font-weight:400;color:rgba(212,132,154,0.9);white-space:nowrap;flex-shrink:0; }
 
   /* ══ GLASS CARDS ══ */
   .glass {
@@ -738,7 +746,7 @@
     .grid-3 { grid-template-columns: 1fr 1fr; }
     .ritual-card-light, .ritual-card-dark { flex-direction: column; align-items: flex-start; gap: 12px; }
     .ritual-right { align-items: flex-start; flex-direction: row; }
-    .pillar-wheel-svg { width: 160px; height: 160px; }
+    .solar-system-svg { width: 220px; height: 220px; }
     .pillar-legend-row { gap: 12px; }
     .flower-1 { width: 180px; }
     .flower-2 { width: 180px; }
@@ -984,13 +992,11 @@
           </div>
         </div>
 
-        <!-- Pillar Wheel -->
+        <!-- Solar System -->
         <div class="pillar-hero">
-          <div class="pillar-hero-title">Your Wellness Pillars</div>
-          <div class="pillar-hero-sub">Nurture every dimension of your sanctuary</div>
-          <svg class="pillar-wheel-svg" viewBox="0 0 200 200" id="pillarWheel">
-            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(159,214,235,0.06)" stroke-width="10"/>
-          </svg>
+          <div class="pillar-hero-title">Your Wellness Universe</div>
+          <div class="pillar-hero-sub">Every pillar orbits your sanctuary</div>
+          <svg class="solar-system-svg" viewBox="0 0 300 300" id="solarSystem"></svg>
           <div class="pillar-legend-row" id="pillarLegend">
             <div class="pillar-legend-item">
               <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#6ec89b"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
@@ -1035,6 +1041,28 @@
               <div class="pillar-legend-label">Prosper</div>
             </div>
           </div>
+        </div>
+
+        <!-- Ritual Sister Spotlight -->
+        <div class="sister-spotlight" id="homeSisterSpotlight">
+          <div class="sister-spotlight-card" onclick="jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]'));cmTab('buddy',document.querySelector('.cm-tab-btn:last-child'))">
+            <div class="sister-spotlight-emoji" id="homeSisterEmoji">&#9825;</div>
+            <div class="sister-spotlight-info">
+              <div class="sister-spotlight-label">Your Ritual Sister</div>
+              <div class="sister-spotlight-name" id="homeSisterName">Start a ritual to meet her</div>
+              <div class="sister-spotlight-role" id="homeSisterRole">She walks this journey with you</div>
+            </div>
+            <div class="sister-spotlight-action">&#8594;</div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Sisters Community -->
+        <div style="max-width:540px;margin:0 auto 24px;padding:0 20px;position:relative;z-index:5">
+          <a href="https://wa.me/17865998908" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:14px 20px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.18);border-radius:14px;text-decoration:none;transition:all 0.3s" onmouseover="this.style.borderColor='rgba(37,211,102,0.35)'" onmouseout="this.style.borderColor='rgba(37,211,102,0.18)'">
+            <div style="font-size:22px;width:40px;height:40px;border-radius:50%;background:rgba(37,211,102,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">&#128242;</div>
+            <div style="flex:1"><div style="font-family:var(--fh);font-size:14px;font-weight:500;color:#ffffff">Home Sanctuary Club</div><div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.55);margin-top:2px">Join your sisters on WhatsApp</div></div>
+            <div style="color:rgba(37,211,102,0.7);font-size:11px;font-weight:400">JOIN &#8594;</div>
+          </a>
         </div>
 
         <!-- Intro Text -->
@@ -1662,19 +1690,15 @@
         </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="card-t">Install the App on Your Phone</div>
+          <div class="card-t">Download the App</div>
           <div style="display:flex;flex-direction:column;gap:16px">
-            <div style="display:flex;gap:12px;align-items:flex-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:rgba(176,143,212,0.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;border:1px solid rgba(176,143,212,0.15)">&#128241;</div>
-              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">iPhone (Safari)</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px;line-height:1.6">1. Open <strong>app.marmaroph.com</strong> in Safari<br>2. Tap the <strong>Share</strong> button (square with arrow) at the bottom<br>3. Scroll down and tap <strong>"Add to Home Screen"</strong><br>4. Tap <strong>"Add"</strong><br>5. Open the app from your home screen &mdash; it will log you in automatically</div></div>
+            <div style="text-align:center;padding:8px 0">
+              <div style="font-size:13px;color:var(--em2);font-weight:400;line-height:1.6;margin-bottom:12px">Get the Marmaroph app on your phone for the full sanctuary experience.</div>
+              <button class="btn-sky" onclick="promptDownloadApp()" style="font-size:12px;padding:10px 28px">Download App</button>
             </div>
-            <div style="display:flex;gap:12px;align-items:flex-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:rgba(176,143,212,0.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;border:1px solid rgba(176,143,212,0.15)">&#129302;</div>
-              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">Android (Chrome)</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px;line-height:1.6">1. Open <strong>app.marmaroph.com</strong> in Chrome<br>2. Tap the <strong>menu</strong> (three dots) at the top right<br>3. Tap <strong>"Install app"</strong> or <strong>"Add to Home Screen"</strong><br>4. Open the app from your home screen</div></div>
+            <div style="border-top:1px solid rgba(159,214,235,0.08);padding-top:14px">
+              <div style="font-size:11px;color:var(--muted);font-weight:300;line-height:1.6;text-align:center">Visit <strong>app.marmaroph.com</strong> on your phone to download.</div>
             </div>
-          </div>
-          <div style="margin-top:14px;text-align:center">
-            <button class="btn-sky" onclick="promptDownloadApp()" style="font-size:11px;padding:8px 20px">Download App Now</button>
           </div>
         </div>
 
@@ -2470,13 +2494,13 @@ function showInstallPrompt() {
 
   if (isAndroid && deferredInstallPrompt) {
     banner.innerHTML = '<div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:#0a6b72;display:flex;align-items:center;justify-content:center;font-family:Cormorant Garamond,serif;font-size:18px;color:#e9dcb8;font-weight:500">M</div>'
-      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Add Marmaroph to Home Screen</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Open your sanctuary with one tap</div></div>'
-      + '<button onclick="doInstall()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">INSTALL</button>'
+      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Download Marmaroph</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Your sanctuary, one tap away</div></div>'
+      + '<button onclick="doInstall()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">DOWNLOAD</button>'
       + '<button onclick="dismissInstall()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:18px;cursor:pointer;padding:4px">✕</button>';
   } else {
     banner.innerHTML = '<div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:#0a6b72;display:flex;align-items:center;justify-content:center;font-family:Cormorant Garamond,serif;font-size:18px;color:#e9dcb8;font-weight:500">M</div>'
-      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Add Marmaroph to Home Screen</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Open your sanctuary with one tap</div></div>'
-      + '<button onclick="showIOSSteps()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">INSTALL</button>'
+      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Download Marmaroph</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Your sanctuary, one tap away</div></div>'
+      + '<button onclick="showIOSSteps()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">DOWNLOAD</button>'
       + '<button onclick="dismissInstall()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:18px;cursor:pointer;padding:4px">✕</button>';
   }
   document.body.appendChild(banner);
@@ -2495,7 +2519,7 @@ function showIOSSteps() {
   overlay.id = 'iosSteps';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;animation:fadeIn .3s ease';
   overlay.innerHTML = '<div style="max-width:320px;text-align:center">'
-    + '<div style="font-family:Cormorant Garamond,serif;font-size:24px;color:#e9dcb8;margin-bottom:24px">Install Marmaroph</div>'
+    + '<div style="font-family:Cormorant Garamond,serif;font-size:24px;color:#e9dcb8;margin-bottom:24px">Download Marmaroph</div>'
     + '<div style="display:flex;flex-direction:column;gap:20px;margin-bottom:30px">'
     + '<div style="display:flex;align-items:center;gap:14px;text-align:left"><div style="width:36px;height:36px;min-width:36px;border-radius:50%;background:#0a6b72;display:flex;align-items:center;justify-content:center;color:#e9dcb8;font-weight:600;font-size:14px">1</div><div style="color:#fff;font-size:13px;line-height:1.4">Tap the <strong>Share</strong> button <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin:0 2px"><path d="M12 2l4 4h-3v8h-2V6H8l4-4z" fill="#e9dcb8"/><path d="M4 14v6h16v-6h-2v4H6v-4H4z" fill="#e9dcb8"/></svg> at the bottom of Safari</div></div>'
     + '<div style="display:flex;align-items:center;gap:14px;text-align:left"><div style="width:36px;height:36px;min-width:36px;border-radius:50%;background:#0a6b72;display:flex;align-items:center;justify-content:center;color:#e9dcb8;font-weight:600;font-size:14px">2</div><div style="color:#fff;font-size:13px;line-height:1.4">Scroll down and tap <strong>"Add to Home Screen"</strong></div></div>'
@@ -2537,7 +2561,7 @@ function promptDownloadApp() {
   var isAndroid = /Android/.test(navigator.userAgent);
   if (isAndroid) {
     window.open('https://app.marmaroph.com', '_blank');
-    showToast('Open in Chrome and tap "Add to Home Screen" from the menu');
+    showToast('Open in Chrome and tap "Install app" to download');
     return;
   }
   var overlay = document.createElement('div');
@@ -3084,6 +3108,14 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
       document.getElementById('homeCurrentPillars').innerHTML = pillarsHtml;
       var hBtn = homeCard.querySelector('.btn-teal');
       if (hBtn) hBtn.innerHTML = btnLabel;
+    }
+
+    // Sister spotlight on home
+    if (cr.sister) {
+      var sEl=document.getElementById('homeSisterEmoji');if(sEl)sEl.textContent=cr.sister.emoji;
+      var sN=document.getElementById('homeSisterName');if(sN)sN.textContent=cr.sister.name;
+      var sR=document.getElementById('homeSisterRole');if(sR)sR.textContent=cr.sister.role;
+      var sS=document.getElementById('homeSisterSpotlight');if(sS)sS.style.display='';
     }
 
     // Chapter progress (JP flag)
@@ -3828,85 +3860,89 @@ var PILLAR_ORDER_JP = ['nourishment','purpose','move','connect','prosper'];
 var PILLAR_COLORS = MM_FLAGS.journeyPractice ? PILLAR_COLORS_JP : PILLAR_COLORS_LEGACY;
 var PILLAR_ORDER = MM_FLAGS.journeyPractice ? PILLAR_ORDER_JP : PILLAR_ORDER_LEGACY;
 
-function drawPillarWheel(scores) {
-  var svg=document.getElementById('pillarWheel');if(!svg)return;
-  while(svg.childNodes.length>1) svg.removeChild(svg.lastChild);
+function drawSolarSystem(scores) {
+  var svg=document.getElementById('solarSystem');if(!svg)return;
+  svg.innerHTML='';
   var jp=MM_FLAGS.journeyPractice;
   var ringPillars=jp?PILLAR_ORDER_JP:PILLAR_ORDER_LEGACY;
   var colors=jp?PILLAR_COLORS_JP:PILLAR_COLORS_LEGACY;
-  var n=ringPillars.length;
-  var pillars=ringPillars.map(function(k){return{key:k,pct:Math.min(100,(scores[k]||0)),color:colors[k]};});
-  var R=80,C=2*Math.PI*R,segLen=C/n,gap=6,offset=-C/4;
+  var CX=150,CY=150;
+  var orbits=jp?[42,62,80,96,112,128]:[48,70,90,110,128];
+  var pillars=ringPillars.map(function(k,i){return{key:k,pct:Math.min(100,(scores[k]||0)),color:colors[k],orbit:orbits[i]};});
 
-  var defs=document.createElementNS('http://www.w3.org/2000/svg','defs');
-  pillars.forEach(function(p,i){
-    var grad=document.createElementNS('http://www.w3.org/2000/svg','linearGradient');
-    grad.setAttribute('id','pwGrad-'+p.key);grad.setAttribute('x1','0%');grad.setAttribute('y1','0%');grad.setAttribute('x2','100%');grad.setAttribute('y2','100%');
-    var s1=document.createElementNS('http://www.w3.org/2000/svg','stop');s1.setAttribute('offset','0%');s1.setAttribute('stop-color',p.color);s1.setAttribute('stop-opacity','0.6');
-    var s2=document.createElementNS('http://www.w3.org/2000/svg','stop');s2.setAttribute('offset','100%');s2.setAttribute('stop-color',p.color);s2.setAttribute('stop-opacity','1');
-    grad.appendChild(s1);grad.appendChild(s2);defs.appendChild(grad);
-  });
-  var glowFilter=document.createElementNS('http://www.w3.org/2000/svg','filter');
-  glowFilter.setAttribute('id','wheelGlow');glowFilter.setAttribute('x','-50%');glowFilter.setAttribute('y','-50%');glowFilter.setAttribute('width','200%');glowFilter.setAttribute('height','200%');
-  var feGB=document.createElementNS('http://www.w3.org/2000/svg','feGaussianBlur');feGB.setAttribute('stdDeviation','2');feGB.setAttribute('result','blur');
-  var feMerge=document.createElementNS('http://www.w3.org/2000/svg','feMerge');
-  var mn1=document.createElementNS('http://www.w3.org/2000/svg','feMergeNode');mn1.setAttribute('in','blur');
-  var mn2=document.createElementNS('http://www.w3.org/2000/svg','feMergeNode');mn2.setAttribute('in','SourceGraphic');
-  feMerge.appendChild(mn1);feMerge.appendChild(mn2);glowFilter.appendChild(feGB);glowFilter.appendChild(feMerge);defs.appendChild(glowFilter);
+  var ns='http://www.w3.org/2000/svg';
+  var defs=document.createElementNS(ns,'defs');
+  var sunGrad=document.createElementNS(ns,'radialGradient');sunGrad.id='sunGlow';
+  var s1=document.createElementNS(ns,'stop');s1.setAttribute('offset','0%');s1.setAttribute('stop-color','#f5e6b8');
+  var s2=document.createElementNS(ns,'stop');s2.setAttribute('offset','50%');s2.setAttribute('stop-color','#c9a24e');
+  var s3=document.createElementNS(ns,'stop');s3.setAttribute('offset','100%');s3.setAttribute('stop-color','rgba(201,162,78,0)');
+  sunGrad.appendChild(s1);sunGrad.appendChild(s2);sunGrad.appendChild(s3);defs.appendChild(sunGrad);
+  var glowF=document.createElementNS(ns,'filter');glowF.id='planetGlow';glowF.setAttribute('x','-100%');glowF.setAttribute('y','-100%');glowF.setAttribute('width','300%');glowF.setAttribute('height','300%');
+  var feB=document.createElementNS(ns,'feGaussianBlur');feB.setAttribute('stdDeviation','3');feB.setAttribute('result','blur');
+  var feM=document.createElementNS(ns,'feMerge');var mn1=document.createElementNS(ns,'feMergeNode');mn1.setAttribute('in','blur');var mn2=document.createElementNS(ns,'feMergeNode');mn2.setAttribute('in','SourceGraphic');
+  feM.appendChild(mn1);feM.appendChild(mn2);glowF.appendChild(feB);glowF.appendChild(feM);defs.appendChild(glowF);
   svg.appendChild(defs);
 
-  var outerGlow=document.createElementNS('http://www.w3.org/2000/svg','circle');
-  outerGlow.setAttribute('cx','100');outerGlow.setAttribute('cy','100');outerGlow.setAttribute('r','85');
-  outerGlow.setAttribute('fill','none');outerGlow.setAttribute('stroke','rgba(159,214,235,0.06)');outerGlow.setAttribute('stroke-width','1');
-  svg.appendChild(outerGlow);
-  var innerGlow=document.createElementNS('http://www.w3.org/2000/svg','circle');
-  innerGlow.setAttribute('cx','100');innerGlow.setAttribute('cy','100');innerGlow.setAttribute('r','72');
-  innerGlow.setAttribute('fill','none');innerGlow.setAttribute('stroke','rgba(159,214,235,0.04)');innerGlow.setAttribute('stroke-width','1');
-  svg.appendChild(innerGlow);
+  pillars.forEach(function(p){
+    var orb=document.createElementNS(ns,'circle');
+    orb.setAttribute('cx',CX);orb.setAttribute('cy',CY);orb.setAttribute('r',p.orbit);
+    orb.setAttribute('fill','none');orb.setAttribute('stroke',p.color);orb.setAttribute('stroke-opacity','0.08');
+    orb.setAttribute('stroke-width','1');orb.setAttribute('stroke-dasharray','4 4');
+    svg.appendChild(orb);
+  });
+
+  var sunOuter=document.createElementNS(ns,'circle');
+  sunOuter.setAttribute('cx',CX);sunOuter.setAttribute('cy',CY);sunOuter.setAttribute('r','28');
+  sunOuter.setAttribute('fill','url(#sunGlow)');sunOuter.setAttribute('opacity','0.4');svg.appendChild(sunOuter);
+  var sunCore=document.createElementNS(ns,'circle');
+  sunCore.setAttribute('cx',CX);sunCore.setAttribute('cy',CY);sunCore.setAttribute('r','14');
+  sunCore.setAttribute('fill','#c9a24e');sunCore.setAttribute('opacity','0.9');svg.appendChild(sunCore);
+  var sunInner=document.createElementNS(ns,'circle');
+  sunInner.setAttribute('cx',CX);sunInner.setAttribute('cy',CY);sunInner.setAttribute('r','8');
+  sunInner.setAttribute('fill','#f5e6b8');svg.appendChild(sunInner);
 
   if(jp){
-    var groundPct=Math.min(100,(scores.ground||0));
-    var gc=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    gc.setAttribute('cx','100');gc.setAttribute('cy','100');gc.setAttribute('r','30');
-    gc.setAttribute('fill','rgba(139,184,201,0.04)');gc.setAttribute('stroke','#8bb8c9');gc.setAttribute('stroke-opacity','0.35');
-    gc.setAttribute('stroke-width','2');svg.appendChild(gc);
-    if(groundPct>0){
-      var gf=document.createElementNS('http://www.w3.org/2000/svg','circle');
-      var gC=2*Math.PI*30,gFill=(groundPct/100)*gC;
-      gf.setAttribute('cx','100');gf.setAttribute('cy','100');gf.setAttribute('r','30');
-      gf.setAttribute('fill','none');gf.setAttribute('stroke','#8bb8c9');gf.setAttribute('stroke-width','3');
-      gf.setAttribute('stroke-dasharray',gFill+' '+(gC-gFill));gf.setAttribute('stroke-dashoffset',String(-gC/4));
-      gf.setAttribute('stroke-linecap','round');gf.setAttribute('filter','url(#wheelGlow)');svg.appendChild(gf);
-    }
-    var gt=document.createElementNS('http://www.w3.org/2000/svg','text');
-    gt.setAttribute('x','100');gt.setAttribute('y','102');gt.setAttribute('text-anchor','middle');
-    gt.setAttribute('font-size','9');gt.setAttribute('fill','rgba(159,214,235,0.7)');gt.setAttribute('font-family','var(--fh)');
-    gt.setAttribute('font-weight','300');gt.setAttribute('letter-spacing','1.5');gt.textContent='GROUND';svg.appendChild(gt);
+    var gt=document.createElementNS(ns,'text');
+    gt.setAttribute('x',CX);gt.setAttribute('y',CY+3);gt.setAttribute('text-anchor','middle');
+    gt.setAttribute('font-size','6');gt.setAttribute('fill','rgba(4,65,71,0.8)');gt.setAttribute('font-family','var(--fb)');
+    gt.setAttribute('font-weight','400');gt.setAttribute('letter-spacing','1');gt.textContent='GROUND';svg.appendChild(gt);
   }
 
+  var angles=[220,320,70,150,30,260];
   pillars.forEach(function(p,i){
-    var filled=((p.pct/100)*segLen);if(filled<1&&p.pct>0)filled=2;
-    var dashStart=offset+(i*segLen);
-    var bgArc=document.createElementNS('http://www.w3.org/2000/svg','circle');
-    bgArc.setAttribute('cx','100');bgArc.setAttribute('cy','100');bgArc.setAttribute('r',String(R));
-    bgArc.setAttribute('fill','none');bgArc.setAttribute('stroke',p.color);bgArc.setAttribute('stroke-opacity','0.2');
-    bgArc.setAttribute('stroke-width','10');bgArc.setAttribute('stroke-dasharray',(segLen-gap)+' '+(C-segLen+gap));
-    bgArc.setAttribute('stroke-dashoffset',String(-dashStart));bgArc.setAttribute('stroke-linecap','round');
-    bgArc.style.transition='stroke-opacity 0.3s, stroke-width 0.3s';bgArc.style.cursor='pointer';
-    bgArc.addEventListener('mouseenter',function(){bgArc.setAttribute('stroke-opacity','0.45');bgArc.setAttribute('stroke-width','12');});
-    bgArc.addEventListener('mouseleave',function(){bgArc.setAttribute('stroke-opacity','0.2');bgArc.setAttribute('stroke-width','10');});
-    svg.appendChild(bgArc);
-    if(filled>0){
-      var arc=document.createElementNS('http://www.w3.org/2000/svg','circle');
-      arc.setAttribute('cx','100');arc.setAttribute('cy','100');arc.setAttribute('r',String(R));
-      arc.setAttribute('fill','none');arc.setAttribute('stroke','url(#pwGrad-'+p.key+')');
-      arc.setAttribute('stroke-width','10');arc.setAttribute('stroke-dasharray','0 '+C);
-      arc.setAttribute('stroke-dashoffset',String(-dashStart));arc.setAttribute('stroke-linecap','round');
-      arc.setAttribute('filter','url(#wheelGlow)');
-      arc.style.transition='stroke-dasharray 1.2s ease-out';
-      svg.appendChild(arc);
-      setTimeout(function(a,f,cc){return function(){a.setAttribute('stroke-dasharray',f+' '+(cc-f));};}(arc,filled,C), 100+i*200);
-    }
+    var baseR=4+Math.round((p.pct/100)*5);
+    var angle=angles[i]*(Math.PI/180);
+    var px=CX+p.orbit*Math.cos(angle);
+    var py=CY+p.orbit*Math.sin(angle);
+
+    var g=document.createElementNS(ns,'g');
+    g.style.transformOrigin=CX+'px '+CY+'px';
+    g.style.animation='orbitSpin '+(50+i*8)+'s linear infinite';
+    if(i%2===1) g.style.animationDirection='reverse';
+
+    var planetGlow=document.createElementNS(ns,'circle');
+    planetGlow.setAttribute('cx',px);planetGlow.setAttribute('cy',py);planetGlow.setAttribute('r',baseR+3);
+    planetGlow.setAttribute('fill',p.color);planetGlow.setAttribute('opacity',String(0.1+(p.pct/100)*0.15));
+    g.appendChild(planetGlow);
+
+    var planet=document.createElementNS(ns,'circle');
+    planet.setAttribute('cx',px);planet.setAttribute('cy',py);planet.setAttribute('r',baseR);
+    planet.setAttribute('fill',p.color);planet.setAttribute('opacity',String(0.5+(p.pct/100)*0.5));
+    planet.setAttribute('filter','url(#planetGlow)');
+    planet.style.cursor='pointer';planet.style.transition='r 0.3s, opacity 0.3s';
+    planet.addEventListener('mouseenter',function(){planet.setAttribute('r',baseR+2);planet.setAttribute('opacity','1');});
+    planet.addEventListener('mouseleave',function(){planet.setAttribute('r',baseR);planet.setAttribute('opacity',String(0.5+(p.pct/100)*0.5));});
+    g.appendChild(planet);
+
+    var label=document.createElementNS(ns,'text');
+    label.setAttribute('x',px);label.setAttribute('y',py+baseR+10);
+    label.setAttribute('text-anchor','middle');label.setAttribute('font-size','7');
+    label.setAttribute('fill',p.color);label.setAttribute('opacity','0.8');
+    label.setAttribute('font-family','var(--fb)');label.setAttribute('font-weight','300');
+    label.textContent=p.key.charAt(0).toUpperCase()+p.key.slice(1);
+    g.appendChild(label);
+
+    svg.appendChild(g);
   });
 
   var allKeys=jp?['nourishment','purpose','ground','move','connect','prosper']:PILLAR_ORDER_LEGACY;
@@ -3914,9 +3950,9 @@ function drawPillarWheel(scores) {
     var bar=document.getElementById('plBar-'+k);
     if(bar){bar.style.transition='width 1s ease-out';bar.style.width=Math.min(100,(scores[k]||0))+'%';}
   });
-  setTimeout(function(){svg.classList.add('pulsing');},2000);
 }
-drawPillarWheel(MM_FLAGS.journeyPractice?{nourishment:0,purpose:0,ground:0,move:0,connect:0,prosper:0}:{nourishment:0,purpose:0,regulate:0,movement:0,connection:0});
+var drawPillarWheel=drawSolarSystem;
+drawSolarSystem(MM_FLAGS.journeyPractice?{nourishment:0,purpose:0,ground:0,move:0,connect:0,prosper:0}:{nourishment:0,purpose:0,regulate:0,movement:0,connection:0});
 
 // Generate stars
 (function(){
