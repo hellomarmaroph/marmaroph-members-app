@@ -377,15 +377,51 @@
   .pillar-legend-bar-track { width: 48px; height: 4px; margin: 2px 0; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
   .pillar-legend-bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; }
   .pillar-legend-label { font-size: 9px; font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; text-shadow: 0 1px 4px rgba(0,0,0,0.3); line-height: 1; }
-  .sister-spotlight { position:relative;z-index:5;max-width:540px;margin:0 auto 28px;padding:0 20px; }
-  .sister-spotlight-card { background:rgba(212,132,154,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(212,132,154,0.18);border-radius:18px;padding:20px 24px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all 0.3s; }
-  .sister-spotlight-card:hover { border-color:rgba(212,132,154,0.35);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.15); }
-  .sister-spotlight-emoji { font-size:32px;width:52px;height:52px;border-radius:50%;background:rgba(212,132,154,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1.5px solid rgba(212,132,154,0.2); }
-  .sister-spotlight-info { flex:1;min-width:0; }
-  .sister-spotlight-label { font-family:var(--fb);font-size:9px;font-weight:400;color:rgba(212,132,154,0.9);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px; }
-  .sister-spotlight-name { font-family:var(--fh);font-size:18px;font-weight:500;color:#ffffff; }
-  .sister-spotlight-role { font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.6);font-style:italic;margin-top:2px; }
-  .sister-spotlight-action { font-size:11px;font-weight:400;color:rgba(212,132,154,0.9);white-space:nowrap;flex-shrink:0; }
+  /* ── Sister Hero Section ── */
+  .sister-hero { position:relative;z-index:5;max-width:540px;margin:0 auto 36px;padding:0 20px;overflow:visible; }
+  .sister-hero-inner { position:relative;padding:32px 24px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(212,132,154,0.06) 0%,rgba(4,65,71,0.15) 50%,rgba(201,162,78,0.06) 100%);border:1px solid rgba(212,132,154,0.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);cursor:pointer;transition:all 0.4s cubic-bezier(.4,0,.2,1);overflow:hidden; }
+  .sister-hero-inner:hover { border-color:rgba(212,132,154,0.3);transform:translateY(-3px);box-shadow:0 16px 48px rgba(212,132,154,0.12),0 0 80px rgba(201,162,78,0.06); }
+  .sister-hero-inner::before { content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(212,132,154,0.08) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(201,162,78,0.06) 0%,transparent 50%);animation:sisterShimmer 8s ease-in-out infinite alternate;pointer-events:none; }
+  @keyframes sisterShimmer { 0%{transform:translate(0,0)} 100%{transform:translate(-5%,-5%)} }
+  .sister-hero-num { font-family:var(--fh);font-size:48px;font-weight:200;color:rgba(212,132,154,0.12);position:absolute;top:16px;left:24px;line-height:1;letter-spacing:-2px; }
+  .sister-hero-tag { font-family:var(--fb);font-size:9px;font-weight:400;color:rgba(212,132,154,0.7);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;position:relative; }
+  .sister-hero-emoji { font-size:56px;line-height:1;margin-bottom:14px;display:block;filter:drop-shadow(0 0 20px rgba(212,132,154,0.3));animation:sisterFloat 4s ease-in-out infinite; }
+  @keyframes sisterFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .sister-hero-name { font-family:var(--fh);font-size:32px;font-weight:500;color:#ffffff;line-height:1.1;margin-bottom:4px;letter-spacing:-0.5px; }
+  .sister-hero-role { font-family:var(--fb);font-size:13px;font-weight:300;color:rgba(212,132,154,0.9);font-style:italic;margin-bottom:12px; }
+  .sister-hero-bio { font-family:var(--fb);font-size:12px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.7;max-width:380px; }
+  .sister-hero-cta { display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 22px;background:rgba(212,132,154,0.12);border:1px solid rgba(212,132,154,0.25);border-radius:24px;font-family:var(--fb);font-size:11px;font-weight:400;color:rgba(212,132,154,0.9);letter-spacing:0.5px;transition:all 0.3s; }
+  .sister-hero-cta:hover { background:rgba(212,132,154,0.2);border-color:rgba(212,132,154,0.4); }
+  .sister-hero-particles { position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px; }
+  .sister-particle { position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(212,132,154,0.4);animation:particleDrift linear infinite; }
+  @keyframes particleDrift { 0%{transform:translateY(0) scale(0);opacity:0} 20%{opacity:1;transform:translateY(-20px) scale(1)} 80%{opacity:0.6} 100%{transform:translateY(-120px) scale(0);opacity:0} }
+
+  /* ── Sisterhood Gallery ── */
+  .sisterhood-section { position:relative;z-index:5;margin:0 0 36px;overflow:visible; }
+  .sisterhood-header { max-width:540px;margin:0 auto 20px;padding:0 20px;display:flex;align-items:baseline;gap:16px; }
+  .sisterhood-num { font-family:var(--fh);font-size:14px;font-weight:300;color:rgba(201,162,78,0.5);letter-spacing:1px; }
+  .sisterhood-title { font-family:var(--fh);font-size:22px;font-weight:500;color:rgba(255,255,255,0.9);letter-spacing:-0.3px; }
+  .sisterhood-scroll { display:flex;gap:14px;overflow-x:auto;padding:0 20px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none; }
+  .sisterhood-scroll::-webkit-scrollbar { display:none; }
+  .sisterhood-card { flex:0 0 150px;scroll-snap-align:start;background:rgba(4,65,71,0.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.06);border-radius:18px;padding:20px 16px;text-align:center;transition:all 0.4s cubic-bezier(.4,0,.2,1);cursor:pointer;position:relative;overflow:hidden; }
+  .sisterhood-card::before { content:'';position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 50% 20%,var(--sc,rgba(212,132,154,0.08)),transparent 70%);opacity:0;transition:opacity 0.4s; }
+  .sisterhood-card:hover::before { opacity:1; }
+  .sisterhood-card:hover { border-color:rgba(255,255,255,0.12);transform:translateY(-4px) scale(1.02);box-shadow:0 12px 32px rgba(0,0,0,0.2); }
+  .sisterhood-card.sc-active { border-color:rgba(212,132,154,0.3);background:rgba(212,132,154,0.08); }
+  .sc-emoji { font-size:36px;display:block;margin-bottom:10px;filter:drop-shadow(0 0 12px var(--sc,rgba(212,132,154,0.3)));transition:transform 0.3s; }
+  .sisterhood-card:hover .sc-emoji { transform:scale(1.15); }
+  .sc-name { font-family:var(--fh);font-size:15px;font-weight:500;color:#ffffff;margin-bottom:3px; }
+  .sc-role { font-family:var(--fb);font-size:9px;font-weight:300;color:rgba(255,255,255,0.5);letter-spacing:0.5px;line-height:1.4; }
+
+  /* ── Scroll Reveal Animations ── */
+  .reveal-up { opacity:0;transform:translateY(40px);transition:opacity 0.8s cubic-bezier(.4,0,.2,1),transform 0.8s cubic-bezier(.4,0,.2,1); }
+  .reveal-up.revealed { opacity:1;transform:translateY(0); }
+  .reveal-scale { opacity:0;transform:scale(0.9);transition:opacity 0.6s cubic-bezier(.4,0,.2,1),transform 0.6s cubic-bezier(.4,0,.2,1); }
+  .reveal-scale.revealed { opacity:1;transform:scale(1); }
+  .stagger-1 { transition-delay:0.1s; }
+  .stagger-2 { transition-delay:0.2s; }
+  .stagger-3 { transition-delay:0.3s; }
+  .stagger-4 { transition-delay:0.4s; }
 
   /* ══ GLASS CARDS ══ */
   .glass {
@@ -1043,52 +1079,44 @@
           </div>
         </div>
 
-        <!-- Ritual Sister Spotlight -->
-        <div class="sister-spotlight" id="homeSisterSpotlight">
-          <div class="sister-spotlight-card" onclick="jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]'));cmTab('buddy',document.querySelector('.cm-tab-btn:last-child'))">
-            <div class="sister-spotlight-emoji" id="homeSisterEmoji">&#9825;</div>
-            <div class="sister-spotlight-info">
-              <div class="sister-spotlight-label">Your Ritual Sister</div>
-              <div class="sister-spotlight-name" id="homeSisterName">Start a ritual to meet her</div>
-              <div class="sister-spotlight-role" id="homeSisterRole">She walks this journey with you</div>
-            </div>
-            <div class="sister-spotlight-action">&#8594;</div>
+        <!-- ═══ YOUR RITUAL SISTER — Hero Section ═══ -->
+        <div class="sister-hero reveal-up" id="homeSisterSpotlight">
+          <div class="sister-hero-inner" onclick="jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]'));cmTab('buddy',document.querySelector('.cm-tab-btn:last-child'))">
+            <div class="sister-hero-particles" id="sisterParticles"></div>
+            <div class="sister-hero-num">01</div>
+            <div class="sister-hero-tag reveal-up stagger-1">Your Ritual Sister</div>
+            <div class="sister-hero-emoji reveal-up stagger-2" id="homeSisterEmoji">&#9825;</div>
+            <div class="sister-hero-name reveal-up stagger-2" id="homeSisterName">Start a ritual to meet her</div>
+            <div class="sister-hero-role reveal-up stagger-3" id="homeSisterRole">She walks this journey with you</div>
+            <div class="sister-hero-bio reveal-up stagger-3" id="homeSisterBio">Each ritual comes with a sister who guides you through the journey. Begin your first ritual to discover who walks beside you.</div>
+            <div class="sister-hero-cta reveal-up stagger-4">Meet Her <span style="font-size:16px">&#8594;</span></div>
           </div>
         </div>
 
-        <!-- WhatsApp Sisters Community -->
-        <div style="max-width:540px;margin:0 auto 24px;padding:0 20px;position:relative;z-index:5">
-          <a href="https://wa.me/17865998908" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:14px 20px;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.18);border-radius:14px;text-decoration:none;transition:all 0.3s" onmouseover="this.style.borderColor='rgba(37,211,102,0.35)'" onmouseout="this.style.borderColor='rgba(37,211,102,0.18)'">
-            <div style="font-size:22px;width:40px;height:40px;border-radius:50%;background:rgba(37,211,102,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">&#128242;</div>
-            <div style="flex:1"><div style="font-family:var(--fh);font-size:14px;font-weight:500;color:#ffffff">Home Sanctuary Club</div><div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.55);margin-top:2px">Join your sisters on WhatsApp</div></div>
-            <div style="color:rgba(37,211,102,0.7);font-size:11px;font-weight:400">JOIN &#8594;</div>
+        <!-- ═══ THE SISTERHOOD — Scrollable Gallery ═══ -->
+        <div class="sisterhood-section reveal-up">
+          <div class="sisterhood-header">
+            <div class="sisterhood-num">02</div>
+            <div class="sisterhood-title">The Sisterhood</div>
+          </div>
+          <div class="sisterhood-scroll" id="sisterhoodScroll"></div>
+          <div style="max-width:540px;margin:8px auto 0;padding:0 20px">
+            <div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.35);text-align:center;letter-spacing:0.3px">Scroll to explore &middot; Each sister guides a different ritual</div>
+          </div>
+        </div>
+
+        <!-- ═══ Community + Intro ═══ -->
+        <div class="reveal-up" style="max-width:540px;margin:0 auto 28px;padding:0 20px;position:relative;z-index:5">
+          <a href="https://wa.me/17865998908" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:16px 22px;background:linear-gradient(135deg,rgba(37,211,102,0.06),rgba(37,211,102,0.12));border:1px solid rgba(37,211,102,0.15);border-radius:18px;text-decoration:none;transition:all 0.4s;position:relative;overflow:hidden" onmouseover="this.style.borderColor='rgba(37,211,102,0.35)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(37,211,102,0.15)';this.style.transform='none'">
+            <div style="font-size:24px;width:44px;height:44px;border-radius:14px;background:rgba(37,211,102,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(37,211,102,0.15)">&#128242;</div>
+            <div style="flex:1"><div style="font-family:var(--fh);font-size:15px;font-weight:500;color:#ffffff">Home Sanctuary Club</div><div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.5);margin-top:3px">Join your sisters on WhatsApp</div></div>
+            <div style="color:rgba(37,211,102,0.8);font-size:12px;font-weight:500;letter-spacing:0.5px">JOIN &#8594;</div>
           </a>
         </div>
 
-        <!-- Intro Text -->
-        <div style="text-align:center;max-width:540px;margin:0 auto 28px;padding:0 20px;position:relative;z-index:5">
-          <div style="font-family:var(--fh);font-size:15px;font-weight:400;color:rgba(255,255,255,0.9);line-height:1.7;letter-spacing:0.2px;text-shadow:0 1px 6px rgba(0,0,0,0.3)">These rituals are made to be practiced monthly to create habits that will stay with you for the rest of your life. <span style="font-style:italic;color:var(--sky)">We provide the foundation — you do the rest.</span></div>
-          <div style="font-family:var(--fb);font-size:13px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.6;margin-top:10px;text-shadow:0 1px 4px rgba(0,0,0,0.2)">New rituals are added constantly based on our Marma sisters' needs — share what you'd like with us and let's build together.</div>
-        </div>
-
-        <!-- Meet Your Guides -->
-        <div style="max-width:540px;margin:0 auto 32px;padding:0 20px;position:relative;z-index:5">
-          <div style="background:rgba(4,65,71,0.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(159,214,235,0.12);border-radius:16px;padding:24px;text-align:center">
-            <div style="font-family:var(--fh);font-size:16px;font-weight:500;color:rgba(255,255,255,0.85);margin-bottom:14px">Meet Your Guides</div>
-            <div style="display:flex;justify-content:center;gap:40px;margin-bottom:20px">
-              <div style="text-align:center;max-width:180px">
-                <img src="https://static.wixstatic.com/media/00228e_fde9eef4bdf04cf09bb1052868f02a47~mv2.png/v1/fill/w_240,h_240,al_c,q_85/marmi.png" alt="Marmi" style="width:72px;height:72px;border-radius:50%;border:2px solid rgba(110,200,155,0.3);box-shadow:0 4px 16px rgba(0,0,0,0.06)"/>
-                <div style="font-family:var(--fh);font-size:13px;font-weight:500;color:#ffffff;margin-top:8px">Marmi</div>
-                <div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(187,217,215,0.8);line-height:1.5;margin-top:4px">The calm within the chaos. Grounded, wise, and steady — she holds the space so you can grow.</div>
-              </div>
-              <div style="text-align:center;max-width:180px">
-                <img src="https://static.wixstatic.com/media/00228e_eb8388fa248f46eab7cb5f940f009b52~mv2.png" alt="Lumi" style="width:72px;height:72px;border-radius:50%;border:2px solid rgba(159,214,235,0.3);box-shadow:0 4px 16px rgba(0,0,0,0.06)"/>
-                <div style="font-family:var(--fh);font-size:13px;font-weight:500;color:#ffffff;margin-top:8px">Lumi</div>
-                <div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(187,217,215,0.8);line-height:1.5;margin-top:4px">She is all of us — beautifully imperfect, showing up every day, choosing to live better and become her truest self.</div>
-              </div>
-            </div>
-            <div style="font-family:var(--fb);font-size:12px;font-weight:300;color:rgba(187,217,215,0.75);line-height:1.6;max-width:440px;margin:0 auto;font-style:italic">Marmi gently guides Lumi through every ritual — and in doing so, she guides you too. Together, they walk beside you on this journey toward the woman you are becoming.</div>
-          </div>
+        <div class="reveal-up" style="text-align:center;max-width:540px;margin:0 auto 32px;padding:0 20px;position:relative;z-index:5">
+          <div style="font-family:var(--fh);font-size:16px;font-weight:400;color:rgba(255,255,255,0.9);line-height:1.8;letter-spacing:0.2px">These rituals are made to be practiced monthly to create habits that will stay with you for the rest of your life. <span style="font-style:italic;color:var(--sky)">We provide the foundation — you do the rest.</span></div>
+          <div style="font-family:var(--fb);font-size:13px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.6;margin-top:12px">New rituals are added constantly based on our Marma sisters' needs — share what you'd like with us and let's build together.</div>
         </div>
 
         <!-- Rituals Dashboard (white/glass on Home) -->
@@ -3110,12 +3138,17 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
       if (hBtn) hBtn.innerHTML = btnLabel;
     }
 
-    // Sister spotlight on home
+    // Sister hero spotlight on home
     if (cr.sister) {
       var sEl=document.getElementById('homeSisterEmoji');if(sEl)sEl.textContent=cr.sister.emoji;
       var sN=document.getElementById('homeSisterName');if(sN)sN.textContent=cr.sister.name;
       var sR=document.getElementById('homeSisterRole');if(sR)sR.textContent=cr.sister.role;
+      var sB=document.getElementById('homeSisterBio');if(sB)sB.textContent=cr.sister.bio;
       var sS=document.getElementById('homeSisterSpotlight');if(sS)sS.style.display='';
+      // Mark active card in gallery
+      document.querySelectorAll('.sisterhood-card').forEach(function(c){
+        c.classList.toggle('sc-active', c.getAttribute('data-ritual')===displayRitual);
+      });
     }
 
     // Chapter progress (JP flag)
@@ -3968,6 +4001,72 @@ drawSolarSystem(MM_FLAGS.journeyPractice?{nourishment:0,purpose:0,ground:0,move:
     sh.style.left=(10+Math.random()*50)+'%';sh.style.top=(5+Math.random()*40)+'%';
     sh.style.animationDelay=(j*3+Math.random()*2)+'s';
     c.appendChild(sh);
+  }
+})();
+
+// ══ SISTERHOOD GALLERY + PARTICLES + SCROLL REVEAL ══
+(function(){
+  // Build sisterhood gallery cards from RITUALS data
+  var scroll=document.getElementById('sisterhoodScroll');
+  if(scroll){
+    var sisterColors={
+      'mindful-eating':'rgba(110,200,155,0.3)','energised-mornings':'rgba(255,183,77,0.3)',
+      'sanctuary-protection':'rgba(159,214,235,0.3)','im-enough':'rgba(212,132,154,0.3)',
+      'sacred-connection':'rgba(232,170,180,0.3)','kindred-bonds':'rgba(176,143,212,0.3)',
+      'quiet-abundance':'rgba(201,162,78,0.3)','bloom-in-gratitude':'rgba(255,214,102,0.3)',
+      'new-beginnings':'rgba(159,180,235,0.3)','nurtured-mother':'rgba(180,220,200,0.3)',
+      'healing-heart':'rgba(180,140,220,0.3)'
+    };
+    Object.keys(RITUALS).forEach(function(slug){
+      var r=RITUALS[slug];if(!r.sister)return;
+      var card=document.createElement('div');
+      card.className='sisterhood-card reveal-scale';
+      card.setAttribute('data-ritual',slug);
+      card.style.setProperty('--sc',sisterColors[slug]||'rgba(212,132,154,0.3)');
+      card.innerHTML='<div class="sc-emoji">'+r.sister.emoji+'</div>'
+        +'<div class="sc-name">'+r.sister.name+'</div>'
+        +'<div class="sc-role">'+r.sister.role+'</div>';
+      card.onclick=function(){
+        var el=document.getElementById('homeSisterEmoji');if(el)el.textContent=r.sister.emoji;
+        var nm=document.getElementById('homeSisterName');if(nm)nm.textContent=r.sister.name;
+        var rl=document.getElementById('homeSisterRole');if(rl)rl.textContent=r.sister.role;
+        var bi=document.getElementById('homeSisterBio');if(bi)bi.textContent=r.sister.bio;
+        document.querySelectorAll('.sisterhood-card').forEach(function(c){c.classList.remove('sc-active');});
+        card.classList.add('sc-active');
+        var hero=document.getElementById('homeSisterSpotlight');
+        if(hero)hero.scrollIntoView({behavior:'smooth',block:'center'});
+      };
+      scroll.appendChild(card);
+    });
+  }
+
+  // Sister hero floating particles
+  var pc=document.getElementById('sisterParticles');
+  if(pc){
+    for(var i=0;i<12;i++){
+      var p=document.createElement('div');p.className='sister-particle';
+      p.style.left=Math.random()*100+'%';
+      p.style.bottom='-5px';
+      p.style.animationDuration=(3+Math.random()*4)+'s';
+      p.style.animationDelay=(Math.random()*5)+'s';
+      var hue=Math.random()>0.5?'rgba(212,132,154,0.4)':'rgba(201,162,78,0.3)';
+      p.style.background=hue;
+      p.style.width=p.style.height=(2+Math.random()*2)+'px';
+      pc.appendChild(p);
+    }
+  }
+
+  // Scroll-reveal observer
+  var revealEls=document.querySelectorAll('.reveal-up,.reveal-scale');
+  if(revealEls.length && 'IntersectionObserver' in window){
+    var revealObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('revealed');revealObs.unobserve(e.target);}
+      });
+    },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){revealObs.observe(el);});
+  } else {
+    revealEls.forEach(function(el){el.classList.add('revealed');});
   }
 })();
 
