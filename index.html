@@ -167,13 +167,14 @@
   #sec-home { z-index: 5; }
 
   /* Stars background */
-  .stars-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .stars-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; z-index: 2; overflow: hidden; }
   .star {
-    position: absolute; width: 2px; height: 2px; background: rgba(159,214,235,0.5); border-radius: 50%;
+    position: absolute; width: 2px; height: 2px; background: rgba(159,214,235,0.7); border-radius: 50%;
     animation: twinkle 3s ease-in-out infinite;
   }
-  .star:nth-child(odd) { background: rgba(201,162,78,0.4); }
+  .star:nth-child(odd) { background: rgba(201,162,78,0.6); }
   .star:nth-child(3n) { width: 3px; height: 3px; }
+  .star:nth-child(5n) { width: 3.5px; height: 3.5px; background: rgba(255,255,255,0.8); box-shadow: 0 0 4px 1px rgba(159,214,235,0.3); }
   @keyframes twinkle { 0%,100%{opacity:0.2;transform:scale(0.8)} 50%{opacity:1;transform:scale(1.2)} }
   .shooting-star {
     position: absolute; width: 60px; height: 1px;
@@ -377,6 +378,12 @@
   .pillar-legend-bar-track { width: 48px; height: 4px; margin: 2px 0; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
   .pillar-legend-bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; }
   .pillar-legend-label { font-size: 9px; font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; text-shadow: 0 1px 4px rgba(0,0,0,0.3); line-height: 1; }
+  .ritual-legend-row { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px; padding:0 12px; }
+  .ritual-legend-chip { display:inline-flex; align-items:center; gap:4px; padding:3px 8px; border-radius:10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08); }
+  .ritual-legend-chip.rl-done { border-color:rgba(255,255,255,0.25); background:rgba(255,255,255,0.08); }
+  .ritual-legend-chip.rl-active { border-color:rgba(255,255,255,0.35); background:rgba(255,255,255,0.12); }
+  .ritual-legend-dot-s { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+  .ritual-legend-name { font-size:8px; font-weight:300; color:rgba(255,255,255,0.7); letter-spacing:0.3px; text-shadow:0 1px 3px rgba(0,0,0,0.3); }
   /* ── Sister Spotlight Card (compact, matches ritual-spotlight) ── */
   .sister-cin { position:relative;z-index:5;margin:4px 0 16px;padding:0 32px;overflow:visible; }
   .sister-cin-card { background:rgba(4,65,71,0.35);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(212,132,154,0.15);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.2s; }
@@ -438,10 +445,10 @@
   .ritual-spotlight { display:none; position:relative; z-index:5; padding:0 32px 20px; }
   .ritual-spotlight.active { display:block; }
   .ritual-spotlight-card {
-    background:rgba(255,255,255,0.7); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-    border:1px solid rgba(110,200,155,0.2); border-radius:16px; padding:16px 20px;
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border:1px solid rgba(110,200,155,0.25); border-radius:16px; padding:16px 20px;
     display:flex; align-items:center; gap:14px; position:relative; overflow:hidden;
-    box-shadow:0 4px 20px rgba(4,65,71,0.06); cursor:pointer; transition:transform 0.2s;
+    box-shadow:0 4px 24px rgba(4,65,71,0.15); cursor:pointer; transition:transform 0.2s;
   }
   .ritual-spotlight-card:hover { transform:translateY(-1px); }
   .ritual-spotlight-card::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(110,200,155,0.25),transparent); }
@@ -779,7 +786,7 @@
     .grid-3 { grid-template-columns: 1fr 1fr; }
     .ritual-card-light, .ritual-card-dark { flex-direction: column; align-items: flex-start; gap: 12px; }
     .ritual-right { align-items: flex-start; flex-direction: row; }
-    .solar-system-svg { width: 220px; height: 220px; }
+    .solar-system-svg { width: 280px; height: 280px; }
     .pillar-legend-row { gap: 12px; }
     .flower-1 { width: 180px; }
     .flower-2 { width: 180px; }
@@ -1028,52 +1035,9 @@
         <!-- Solar System -->
         <div class="pillar-hero">
           <div class="pillar-hero-title">Your Wellness Universe</div>
-          <div class="pillar-hero-sub">Every pillar orbits your sanctuary</div>
+          <div class="pillar-hero-sub">Every ritual orbits your journey</div>
           <svg class="solar-system-svg" viewBox="0 0 300 300" id="solarSystem"></svg>
-          <div class="pillar-legend-row" id="pillarLegend">
-            <div class="pillar-legend-item">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#6ec89b"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-nourishment" style="width:0%;background:linear-gradient(90deg,rgba(110,200,155,0.3),#6ec89b)"></div></div>
-              <div class="pillar-legend-label">Nourish</div>
-            </div>
-            <div class="pillar-legend-item">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#b08fd4"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-purpose" style="width:0%;background:linear-gradient(90deg,rgba(176,143,212,0.3),#b08fd4)"></div></div>
-              <div class="pillar-legend-label">Purpose</div>
-            </div>
-            <div class="pillar-legend-item mm-jp-hide">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#8bb8c9"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-regulate" style="width:0%;background:linear-gradient(90deg,rgba(139,184,201,0.3),#8bb8c9)"></div></div>
-              <div class="pillar-legend-label">Regulate</div>
-            </div>
-            <div class="pillar-legend-item mm-jp-hide">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#e8a86d"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-movement" style="width:0%;background:linear-gradient(90deg,rgba(232,168,109,0.3),#e8a86d)"></div></div>
-              <div class="pillar-legend-label">Movement</div>
-            </div>
-            <div class="pillar-legend-item mm-jp-hide">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#d4849a"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-connection" style="width:0%;background:linear-gradient(90deg,rgba(212,132,154,0.3),#d4849a)"></div></div>
-              <div class="pillar-legend-label">Connection</div>
-            </div>
-            <!-- JP flag: renamed pillars + Prosper -->
-            <!-- Ground shown as text in wheel center, not in legend -->
-            <div class="pillar-legend-item mm-jp-only" style="display:none">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#e8a86d"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-move" style="width:0%;background:linear-gradient(90deg,rgba(232,168,109,0.3),#e8a86d)"></div></div>
-              <div class="pillar-legend-label">Move</div>
-            </div>
-            <div class="pillar-legend-item mm-jp-only" style="display:none">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#d4849a"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-connect" style="width:0%;background:linear-gradient(90deg,rgba(212,132,154,0.3),#d4849a)"></div></div>
-              <div class="pillar-legend-label">Connect</div>
-            </div>
-            <div class="pillar-legend-item mm-jp-only" style="display:none">
-              <div class="pillar-legend-dot"><svg viewBox="0 0 24 24" fill="#c9a24e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
-              <div class="pillar-legend-bar-track"><div class="pillar-legend-bar-fill" id="plBar-prosper" style="width:0%;background:linear-gradient(90deg,rgba(201,162,78,0.3),#c9a24e)"></div></div>
-              <div class="pillar-legend-label">Prosper</div>
-            </div>
-          </div>
+          <div class="ritual-legend-row" id="ritualLegend"></div>
         </div>
 
         <!-- ═══ YOUR RITUAL SISTER — Compact Spotlight ═══ -->
@@ -1108,8 +1072,8 @@
         </div>
 
         <div class="reveal-up" style="text-align:center;max-width:540px;margin:0 auto 32px;padding:0 20px;position:relative;z-index:5">
-          <div style="font-family:var(--fh);font-size:16px;font-weight:400;color:rgba(255,255,255,0.9);line-height:1.8;letter-spacing:0.2px">These rituals are made to be practiced monthly to create habits that will stay with you for the rest of your life. <span style="font-style:italic;color:var(--sky)">We provide the foundation — you do the rest.</span></div>
-          <div style="font-family:var(--fb);font-size:13px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.6;margin-top:12px">New rituals are added constantly based on our Marma sisters' needs — share what you'd like with us and let's build together.</div>
+          <div style="font-family:var(--fh);font-size:16px;font-weight:500;color:#ffffff;line-height:1.8;letter-spacing:0.2px;text-shadow:0 1px 8px rgba(0,0,0,0.3)">These rituals are made to be practiced monthly to create habits that will stay with you for the rest of your life. <span style="font-style:italic;color:var(--sky)">We provide the foundation — you do the rest.</span></div>
+          <div style="font-family:var(--fb);font-size:13px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.6;margin-top:12px;text-shadow:0 1px 6px rgba(0,0,0,0.25)">New rituals are added constantly based on our Marma sisters' needs — share what you'd like with us and let's build together.</div>
         </div>
 
         <!-- Rituals Dashboard (white/glass on Home) -->
@@ -3439,41 +3403,25 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
 
 function calcPillarScores(completed, currentRitualSlug) {
   var builtSlugs = Object.keys(RITUAL_LS_KEYS);
-  // Calculate progress for each built ritual from localStorage
-  var ritualProgress = {};
-  builtSlugs.forEach(function(slug) {
-    var lsKey = RITUAL_LS_KEYS[slug];
+  var currentPct = 0;
+  if (currentRitualSlug && RITUAL_LS_KEYS[currentRitualSlug]) {
     try {
-      var raw = localStorage.getItem(lsKey);
+      var raw = localStorage.getItem(RITUAL_LS_KEYS[currentRitualSlug]);
       if (raw) {
         var st = JSON.parse(raw);
         var daysLogged = (st.days && st.days.length) || 0;
-        ritualProgress[slug] = Math.min(1, daysLogged / 30);
-      } else {
-        ritualProgress[slug] = 0;
+        currentPct = Math.min(1, daysLogged / 30);
       }
-    } catch(e) { ritualProgress[slug] = 0; }
+    } catch(e) {}
+  }
+  if (!currentPct && memberData.currentDay) {
+    currentPct = Math.min(1, (memberData.currentDay || 0) / 30);
+  }
+  drawPillarWheel({
+    completed: completed || [],
+    current: currentRitualSlug || '',
+    currentPct: currentPct
   });
-  // Each pillar's score = average progress of built rituals that feed it
-  var jp = MM_FLAGS.journeyPractice;
-  var scoreOrder = jp ? ['nourishment','purpose','ground','move','connect','prosper'] : PILLAR_ORDER_LEGACY;
-  var pillarScores = {};
-  var pillarCounts = {};
-  scoreOrder.forEach(function(p) { pillarScores[p] = 0; pillarCounts[p] = 0; });
-  builtSlugs.forEach(function(slug) {
-    var r = RITUALS[slug];
-    if (!r) return;
-    var pils = (jp && r.pillarsJP) ? r.pillarsJP : r.pillars;
-    pils.forEach(function(p) {
-      pillarScores[p] = (pillarScores[p] || 0) + (ritualProgress[slug] || 0);
-      pillarCounts[p] = (pillarCounts[p] || 0) + 1;
-    });
-  });
-  var pctScores = {};
-  scoreOrder.forEach(function(p) {
-    pctScores[p] = pillarCounts[p] > 0 ? Math.round((pillarScores[p] / pillarCounts[p]) * 100) : 0;
-  });
-  drawPillarWheel(pctScores);
 }
 
 function lockAllRituals() {
@@ -3881,7 +3829,7 @@ document.getElementById('menuBtn').addEventListener('click',function(){document.
   var g2=document.createElement('div');g2.className='sb-glow';g2.style.cssText='bottom:80px;left:-40px;width:150px;height:150px';c.appendChild(g2);
 })();
 
-// Pillar wheel (thin elegant arcs)
+// Ritual-based solar system — each orbit = one ritual
 var PILLAR_COLORS_LEGACY = {nourishment:'#6ec89b',purpose:'#b08fd4',regulate:'#8bb8c9',movement:'#e8a86d',connection:'#d4849a'};
 var PILLAR_ORDER_LEGACY = ['nourishment','purpose','regulate','movement','connection'];
 var PILLAR_COLORS_JP = {nourishment:'#6ec89b',purpose:'#b08fd4',ground:'#8bb8c9',move:'#e8a86d',connect:'#d4849a',prosper:'#c9a24e'};
@@ -3889,99 +3837,150 @@ var PILLAR_ORDER_JP = ['nourishment','purpose','move','connect','prosper'];
 var PILLAR_COLORS = MM_FLAGS.journeyPractice ? PILLAR_COLORS_JP : PILLAR_COLORS_LEGACY;
 var PILLAR_ORDER = MM_FLAGS.journeyPractice ? PILLAR_ORDER_JP : PILLAR_ORDER_LEGACY;
 
-function drawSolarSystem(scores) {
+var RITUAL_COLORS = {
+  'mindful-eating':'#6ec89b','energised-mornings':'#e8a86d','sanctuary-protection':'#8bb8c9',
+  'im-enough':'#b08fd4','sacred-connection':'#d4849a','kindred-bonds':'#d4849a',
+  'quiet-abundance':'#c9a24e','bloom-in-gratitude':'#b08fd4','new-beginnings':'#6ec89b',
+  'nurtured-mother':'#6ec89b','healing-heart':'#8bb8c9'
+};
+
+function drawSolarSystem(ritualData) {
   var svg=document.getElementById('solarSystem');if(!svg)return;
   svg.innerHTML='';
-  var jp=MM_FLAGS.journeyPractice;
-  var ringPillars=jp?PILLAR_ORDER_JP:PILLAR_ORDER_LEGACY;
-  var colors=jp?PILLAR_COLORS_JP:PILLAR_COLORS_LEGACY;
-  var CX=150,CY=150;
-  var orbits=jp?[42,62,80,96,112,128]:[48,70,90,110,128];
-  var pillars=ringPillars.map(function(k,i){return{key:k,pct:Math.min(100,(scores[k]||0)),color:colors[k],orbit:orbits[i]};});
-
   var ns='http://www.w3.org/2000/svg';
+  var CX=150,CY=150;
+  var completed=ritualData.completed||[];
+  var current=ritualData.current||'';
+  var currentPct=ritualData.currentPct||0;
+  var rituals=RITUAL_ORDER;
+  var count=rituals.length;
+  var minR=28,maxR=142;
+  var step=(maxR-minR)/(count-1||1);
+
   var defs=document.createElementNS(ns,'defs');
   var sunGrad=document.createElementNS(ns,'radialGradient');sunGrad.id='sunGlow';
   var s1=document.createElementNS(ns,'stop');s1.setAttribute('offset','0%');s1.setAttribute('stop-color','#f5e6b8');
   var s2=document.createElementNS(ns,'stop');s2.setAttribute('offset','50%');s2.setAttribute('stop-color','#c9a24e');
   var s3=document.createElementNS(ns,'stop');s3.setAttribute('offset','100%');s3.setAttribute('stop-color','rgba(201,162,78,0)');
   sunGrad.appendChild(s1);sunGrad.appendChild(s2);sunGrad.appendChild(s3);defs.appendChild(sunGrad);
-  var glowF=document.createElementNS(ns,'filter');glowF.id='planetGlow';glowF.setAttribute('x','-100%');glowF.setAttribute('y','-100%');glowF.setAttribute('width','300%');glowF.setAttribute('height','300%');
-  var feB=document.createElementNS(ns,'feGaussianBlur');feB.setAttribute('stdDeviation','3');feB.setAttribute('result','blur');
-  var feM=document.createElementNS(ns,'feMerge');var mn1=document.createElementNS(ns,'feMergeNode');mn1.setAttribute('in','blur');var mn2=document.createElementNS(ns,'feMergeNode');mn2.setAttribute('in','SourceGraphic');
-  feM.appendChild(mn1);feM.appendChild(mn2);glowF.appendChild(feB);glowF.appendChild(feM);defs.appendChild(glowF);
+  rituals.forEach(function(slug,i){
+    var color=RITUAL_COLORS[slug]||'#ffffff';
+    var gid='ritGlow'+i;
+    var fg=document.createElementNS(ns,'filter');fg.id=gid;fg.setAttribute('x','-50%');fg.setAttribute('y','-50%');fg.setAttribute('width','200%');fg.setAttribute('height','200%');
+    var fb=document.createElementNS(ns,'feGaussianBlur');fb.setAttribute('stdDeviation','3');fb.setAttribute('result','b');
+    var fm=document.createElementNS(ns,'feMerge');
+    var m1=document.createElementNS(ns,'feMergeNode');m1.setAttribute('in','b');
+    var m2=document.createElementNS(ns,'feMergeNode');m2.setAttribute('in','SourceGraphic');
+    fm.appendChild(m1);fm.appendChild(m2);fg.appendChild(fb);fg.appendChild(fm);defs.appendChild(fg);
+  });
   svg.appendChild(defs);
 
-  pillars.forEach(function(p){
-    var orb=document.createElementNS(ns,'circle');
-    orb.setAttribute('cx',CX);orb.setAttribute('cy',CY);orb.setAttribute('r',p.orbit);
-    orb.setAttribute('fill','none');orb.setAttribute('stroke',p.color);orb.setAttribute('stroke-opacity','0.08');
-    orb.setAttribute('stroke-width','1');orb.setAttribute('stroke-dasharray','4 4');
-    svg.appendChild(orb);
+  rituals.forEach(function(slug,i){
+    var r=minR+i*step;
+    var color=RITUAL_COLORS[slug]||'#ffffff';
+    var isCompleted=completed.indexOf(slug)!==-1;
+    var isCurrent=slug===current;
+    var circ=2*Math.PI*r;
+
+    if(isCompleted){
+      var glow=document.createElementNS(ns,'circle');
+      glow.setAttribute('cx',CX);glow.setAttribute('cy',CY);glow.setAttribute('r',r);
+      glow.setAttribute('fill','none');glow.setAttribute('stroke',color);glow.setAttribute('stroke-width','4');
+      glow.setAttribute('stroke-opacity','0.2');
+      svg.appendChild(glow);
+      var arc=document.createElementNS(ns,'circle');
+      arc.setAttribute('cx',CX);arc.setAttribute('cy',CY);arc.setAttribute('r',r);
+      arc.setAttribute('fill','none');arc.setAttribute('stroke',color);arc.setAttribute('stroke-width','2.5');
+      arc.setAttribute('stroke-opacity','0.85');arc.setAttribute('filter','url(#ritGlow'+i+')');
+      svg.appendChild(arc);
+    } else if(isCurrent){
+      var bg=document.createElementNS(ns,'circle');
+      bg.setAttribute('cx',CX);bg.setAttribute('cy',CY);bg.setAttribute('r',r);
+      bg.setAttribute('fill','none');bg.setAttribute('stroke',color);bg.setAttribute('stroke-opacity','0.18');
+      bg.setAttribute('stroke-width','1.5');bg.setAttribute('stroke-dasharray','4 4');
+      svg.appendChild(bg);
+      var pct=Math.max(0,Math.min(1,currentPct));
+      if(pct>0){
+        var glowC=document.createElementNS(ns,'circle');
+        glowC.setAttribute('cx',CX);glowC.setAttribute('cy',CY);glowC.setAttribute('r',r);
+        glowC.setAttribute('fill','none');glowC.setAttribute('stroke',color);glowC.setAttribute('stroke-width','5');
+        glowC.setAttribute('stroke-opacity','0.15');
+        glowC.setAttribute('stroke-dasharray',String(circ*pct)+' '+String(circ*(1-pct)));
+        glowC.setAttribute('stroke-dashoffset',String(circ*0.25));
+        glowC.setAttribute('stroke-linecap','round');
+        svg.appendChild(glowC);
+        var filled=document.createElementNS(ns,'circle');
+        filled.setAttribute('cx',CX);filled.setAttribute('cy',CY);filled.setAttribute('r',r);
+        filled.setAttribute('fill','none');filled.setAttribute('stroke',color);filled.setAttribute('stroke-width','3');
+        filled.setAttribute('stroke-opacity','0.95');
+        filled.setAttribute('stroke-dasharray',String(circ*pct)+' '+String(circ*(1-pct)));
+        filled.setAttribute('stroke-dashoffset',String(circ*0.25));
+        filled.setAttribute('stroke-linecap','round');
+        filled.setAttribute('filter','url(#ritGlow'+i+')');
+        svg.appendChild(filled);
+      }
+      var cpip=document.createElementNS(ns,'circle');
+      var endAngle=-Math.PI/2+2*Math.PI*(pct||0);
+      cpip.setAttribute('cx',String(CX+r*Math.cos(endAngle)));
+      cpip.setAttribute('cy',String(CY+r*Math.sin(endAngle)));
+      cpip.setAttribute('r','3.5');cpip.setAttribute('fill',color);cpip.setAttribute('opacity','1');
+      cpip.setAttribute('filter','url(#ritGlow'+i+')');
+      svg.appendChild(cpip);
+    } else {
+      var orb=document.createElementNS(ns,'circle');
+      orb.setAttribute('cx',CX);orb.setAttribute('cy',CY);orb.setAttribute('r',r);
+      orb.setAttribute('fill','none');orb.setAttribute('stroke','rgba(255,255,255,0.18)');
+      orb.setAttribute('stroke-width','0.8');orb.setAttribute('stroke-dasharray','3 6');
+      svg.appendChild(orb);
+    }
   });
 
   var sunOuter=document.createElementNS(ns,'circle');
-  sunOuter.setAttribute('cx',CX);sunOuter.setAttribute('cy',CY);sunOuter.setAttribute('r','28');
+  sunOuter.setAttribute('cx',CX);sunOuter.setAttribute('cy',CY);sunOuter.setAttribute('r','22');
   sunOuter.setAttribute('fill','url(#sunGlow)');sunOuter.setAttribute('opacity','0.4');svg.appendChild(sunOuter);
   var sunCore=document.createElementNS(ns,'circle');
-  sunCore.setAttribute('cx',CX);sunCore.setAttribute('cy',CY);sunCore.setAttribute('r','14');
+  sunCore.setAttribute('cx',CX);sunCore.setAttribute('cy',CY);sunCore.setAttribute('r','12');
   sunCore.setAttribute('fill','#c9a24e');sunCore.setAttribute('opacity','0.9');svg.appendChild(sunCore);
   var sunInner=document.createElementNS(ns,'circle');
-  sunInner.setAttribute('cx',CX);sunInner.setAttribute('cy',CY);sunInner.setAttribute('r','8');
+  sunInner.setAttribute('cx',CX);sunInner.setAttribute('cy',CY);sunInner.setAttribute('r','7');
   sunInner.setAttribute('fill','#f5e6b8');svg.appendChild(sunInner);
+  var sunT1=document.createElementNS(ns,'text');
+  sunT1.setAttribute('x',CX);sunT1.setAttribute('y',CY+1);sunT1.setAttribute('text-anchor','middle');
+  sunT1.setAttribute('font-size','5');sunT1.setAttribute('fill','rgba(4,65,71,0.85)');
+  sunT1.setAttribute('font-family','var(--fb)');sunT1.setAttribute('font-weight','500');
+  sunT1.setAttribute('letter-spacing','0.8');sunT1.textContent='YOUR';svg.appendChild(sunT1);
+  var sunT2=document.createElementNS(ns,'text');
+  sunT2.setAttribute('x',CX);sunT2.setAttribute('y',CY+7);sunT2.setAttribute('text-anchor','middle');
+  sunT2.setAttribute('font-size','5');sunT2.setAttribute('fill','rgba(4,65,71,0.85)');
+  sunT2.setAttribute('font-family','var(--fb)');sunT2.setAttribute('font-weight','500');
+  sunT2.setAttribute('letter-spacing','0.8');sunT2.textContent='JOURNEY';svg.appendChild(sunT2);
 
-  if(jp){
-    var gt=document.createElementNS(ns,'text');
-    gt.setAttribute('x',CX);gt.setAttribute('y',CY+3);gt.setAttribute('text-anchor','middle');
-    gt.setAttribute('font-size','6');gt.setAttribute('fill','rgba(4,65,71,0.8)');gt.setAttribute('font-family','var(--fb)');
-    gt.setAttribute('font-weight','400');gt.setAttribute('letter-spacing','1');gt.textContent='GROUND';svg.appendChild(gt);
+  var legend=document.getElementById('ritualLegend');
+  if(legend){
+    legend.innerHTML='';
+    rituals.forEach(function(slug){
+      var ritualObj=RITUALS[slug];if(!ritualObj)return;
+      var color=RITUAL_COLORS[slug]||'#fff';
+      var isComp=completed.indexOf(slug)!==-1;
+      var isCur=slug===current;
+      var chip=document.createElement('div');
+      chip.className='ritual-legend-chip'+(isComp?' rl-done':'')+(isCur?' rl-active':'');
+      var dot=document.createElement('span');
+      dot.className='ritual-legend-dot-s';
+      dot.style.background=isComp||isCur?color:'rgba(255,255,255,0.2)';
+      if(isComp) dot.style.boxShadow='0 0 4px '+color;
+      var nm=document.createElement('span');
+      nm.className='ritual-legend-name';
+      var sn=ritualObj.name.replace(/ Ritual™?/i,'').replace(/^The /,'');
+      if(sn.length>14) sn=sn.substring(0,13)+'…';
+      nm.textContent=sn;
+      if(isComp||isCur) nm.style.color='rgba(255,255,255,0.9)';
+      chip.appendChild(dot);chip.appendChild(nm);legend.appendChild(chip);
+    });
   }
-
-  var angles=[220,320,70,150,30,260];
-  pillars.forEach(function(p,i){
-    var baseR=4+Math.round((p.pct/100)*5);
-    var angle=angles[i]*(Math.PI/180);
-    var px=CX+p.orbit*Math.cos(angle);
-    var py=CY+p.orbit*Math.sin(angle);
-
-    var g=document.createElementNS(ns,'g');
-    g.style.transformOrigin=CX+'px '+CY+'px';
-    g.style.animation='orbitSpin '+(50+i*8)+'s linear infinite';
-    if(i%2===1) g.style.animationDirection='reverse';
-
-    var planetGlow=document.createElementNS(ns,'circle');
-    planetGlow.setAttribute('cx',px);planetGlow.setAttribute('cy',py);planetGlow.setAttribute('r',baseR+3);
-    planetGlow.setAttribute('fill',p.color);planetGlow.setAttribute('opacity',String(0.1+(p.pct/100)*0.15));
-    g.appendChild(planetGlow);
-
-    var planet=document.createElementNS(ns,'circle');
-    planet.setAttribute('cx',px);planet.setAttribute('cy',py);planet.setAttribute('r',baseR);
-    planet.setAttribute('fill',p.color);planet.setAttribute('opacity',String(0.5+(p.pct/100)*0.5));
-    planet.setAttribute('filter','url(#planetGlow)');
-    planet.style.cursor='pointer';planet.style.transition='r 0.3s, opacity 0.3s';
-    planet.addEventListener('mouseenter',function(){planet.setAttribute('r',baseR+2);planet.setAttribute('opacity','1');});
-    planet.addEventListener('mouseleave',function(){planet.setAttribute('r',baseR);planet.setAttribute('opacity',String(0.5+(p.pct/100)*0.5));});
-    g.appendChild(planet);
-
-    var label=document.createElementNS(ns,'text');
-    label.setAttribute('x',px);label.setAttribute('y',py+baseR+10);
-    label.setAttribute('text-anchor','middle');label.setAttribute('font-size','7');
-    label.setAttribute('fill',p.color);label.setAttribute('opacity','0.8');
-    label.setAttribute('font-family','var(--fb)');label.setAttribute('font-weight','300');
-    label.textContent=p.key.charAt(0).toUpperCase()+p.key.slice(1);
-    g.appendChild(label);
-
-    svg.appendChild(g);
-  });
-
-  var allKeys=jp?['nourishment','purpose','ground','move','connect','prosper']:PILLAR_ORDER_LEGACY;
-  allKeys.forEach(function(k){
-    var bar=document.getElementById('plBar-'+k);
-    if(bar){bar.style.transition='width 1s ease-out';bar.style.width=Math.min(100,(scores[k]||0))+'%';}
-  });
 }
 var drawPillarWheel=drawSolarSystem;
-drawSolarSystem(MM_FLAGS.journeyPractice?{nourishment:0,purpose:0,ground:0,move:0,connect:0,prosper:0}:{nourishment:0,purpose:0,regulate:0,movement:0,connection:0});
+drawSolarSystem({completed:[],current:'',currentPct:0});
 
 // Generate stars
 (function(){
