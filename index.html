@@ -377,26 +377,20 @@
   .pillar-legend-bar-track { width: 48px; height: 4px; margin: 2px 0; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
   .pillar-legend-bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; }
   .pillar-legend-label { font-size: 9px; font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; text-shadow: 0 1px 4px rgba(0,0,0,0.3); line-height: 1; }
-  /* ── Sister Cinematic Section ── */
-  .sister-cin { position:relative;z-index:5;margin:8px 0 20px;padding:0;overflow:visible; }
-  .sister-cin-stage { position:relative;margin:0 16px;border-radius:24px;overflow:hidden;cursor:pointer;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px 20px;transition:transform 0.5s cubic-bezier(.4,0,.2,1); }
-  .sister-cin-stage:hover { transform:scale(1.01); }
-  .sister-cin-bg { position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,rgba(212,132,154,0.18) 0%,rgba(4,65,71,0.5) 55%,rgba(2,38,42,0.85) 100%);z-index:0; }
-  .sister-cin-ring { position:absolute;top:50%;left:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1px solid rgba(212,132,154,0.12);animation:cinRingPulse 4s ease-in-out infinite;z-index:1;pointer-events:none; }
-  .sister-cin-ring2 { position:absolute;top:50%;left:50%;width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:50%;border:1px solid rgba(201,162,78,0.07);animation:cinRingPulse 5s ease-in-out infinite 1s;z-index:1;pointer-events:none; }
-  @keyframes cinRingPulse { 0%,100%{transform:scale(1);opacity:0.6} 50%{transform:scale(1.08);opacity:1} }
-  .sister-cin-particles { position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;border-radius:28px; }
-  .sister-particle { position:absolute;width:3px;height:3px;border-radius:50%;animation:particleDrift linear infinite; }
-  @keyframes particleDrift { 0%{transform:translateY(0) scale(0);opacity:0} 15%{opacity:0.8;transform:translateY(-15px) scale(1)} 85%{opacity:0.3} 100%{transform:translateY(-140px) scale(0);opacity:0} }
-  .sister-cin-label { position:relative;z-index:2;font-family:var(--fb);font-size:9px;font-weight:500;color:rgba(212,132,154,0.95);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px; }
-  .sister-cin-emoji { position:relative;z-index:2;font-size:48px;line-height:1;margin-bottom:10px;display:block;filter:drop-shadow(0 0 20px rgba(212,132,154,0.4)) drop-shadow(0 0 40px rgba(201,162,78,0.15));animation:cinFloat 5s ease-in-out infinite; }
-  @keyframes cinFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-10px) scale(1.04)} }
-  .sister-cin-name { position:relative;z-index:2;font-family:var(--fh);font-size:28px;font-weight:600;color:#fff;line-height:1;letter-spacing:-1px;margin-bottom:4px;text-shadow:0 2px 24px rgba(0,0,0,0.3); }
-  .sister-cin-role { position:relative;z-index:2;font-family:var(--fb);font-size:12px;font-weight:300;color:rgba(212,132,154,0.95);font-style:italic;letter-spacing:0.5px;margin-bottom:10px; }
-  .sister-cin-bio { position:relative;z-index:2;font-family:var(--fb);font-size:12px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.6;max-width:280px;margin:0 auto 14px; }
-  .sister-cin-cta { position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:10px 22px;background:rgba(212,132,154,0.15);border:1px solid rgba(212,132,154,0.35);border-radius:32px;font-family:var(--fb);font-size:11px;font-weight:500;color:#fff;letter-spacing:0.8px;text-transform:uppercase;transition:all 0.4s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(8px); }
-  .sister-cin-cta:hover { background:rgba(212,132,154,0.3);border-color:rgba(212,132,154,0.5);transform:translateY(-2px);box-shadow:0 8px 32px rgba(212,132,154,0.2); }
-  .sister-cin-line { position:absolute;bottom:0;left:50%;width:1px;height:24px;background:linear-gradient(to top,rgba(212,132,154,0.35),transparent);z-index:2;transform:translateX(-50%); }
+  /* ── Sister Spotlight Card (compact, matches ritual-spotlight) ── */
+  .sister-cin { position:relative;z-index:5;margin:4px 0 16px;padding:0 32px;overflow:visible; }
+  .sister-cin-card { background:rgba(4,65,71,0.35);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(212,132,154,0.15);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;cursor:pointer;transition:transform 0.2s; }
+  .sister-cin-card:hover { transform:translateY(-1px); }
+  .sister-cin-card::before { content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,132,154,0.3),rgba(201,162,78,0.2),transparent); }
+  .sister-cin-avatar { width:48px;height:48px;border-radius:50%;flex-shrink:0;overflow:hidden;background:rgba(212,132,154,0.1);border:2px solid rgba(212,132,154,0.3);display:flex;align-items:center;justify-content:center; }
+  .sister-cin-avatar img { width:100%;height:100%;object-fit:cover;border-radius:50%; }
+  .sister-cin-avatar .sis-fallback { width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:24px; }
+  .sister-cin-info { flex:1;min-width:0; }
+  .sister-cin-label { font-family:var(--fb);font-size:9px;font-weight:300;text-transform:uppercase;letter-spacing:1.5px;color:rgba(212,132,154,0.85);margin-bottom:2px; }
+  .sister-cin-name { font-family:var(--fh);font-size:16px;font-weight:600;background:linear-gradient(135deg,#d4849a,#c9a24e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2; }
+  .sister-cin-role { font-family:var(--fb);font-size:10px;font-weight:300;color:rgba(255,255,255,0.6);margin-top:1px; }
+  .sister-cin-cta { flex-shrink:0;padding:8px 16px;background:linear-gradient(135deg,#d4849a,#c9a24e);border:none;border-radius:20px;font-family:var(--fb);font-size:10px;font-weight:600;color:#fff;letter-spacing:0.5px;text-transform:uppercase;transition:all 0.3s;box-shadow:0 4px 16px rgba(212,132,154,0.3); }
+  .sister-cin-cta:hover { transform:translateY(-1px);box-shadow:0 6px 24px rgba(212,132,154,0.4); }
 
   /* ── Sisterhood Carousel ── */
   .sisterhood-section { position:relative;z-index:5;margin:0 0 32px;overflow:visible; }
@@ -1082,20 +1076,16 @@
           </div>
         </div>
 
-        <!-- ═══ YOUR RITUAL SISTER — Cinematic Section ═══ -->
+        <!-- ═══ YOUR RITUAL SISTER — Compact Spotlight ═══ -->
         <div class="sister-cin reveal-up" id="homeSisterSpotlight">
-          <div class="sister-cin-stage" onclick="jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]'));cmTab('buddy',document.querySelector('.cm-tab-btn:last-child'))">
-            <div class="sister-cin-bg"></div>
-            <div class="sister-cin-ring"></div>
-            <div class="sister-cin-ring2"></div>
-            <div class="sister-cin-particles" id="sisterParticles"></div>
-            <div class="sister-cin-label reveal-up stagger-1">Your Ritual Sister</div>
-            <div class="sister-cin-emoji reveal-up stagger-2" id="homeSisterEmoji">&#x1F49C;</div>
-            <div class="sister-cin-name reveal-up stagger-2" id="homeSisterName">Meet Her</div>
-            <div class="sister-cin-role reveal-up stagger-3" id="homeSisterRole">Begin a ritual to discover your sister</div>
-            <div class="sister-cin-bio reveal-up stagger-3" id="homeSisterBio">Each ritual comes with a sister who guides you through the journey. She walks beside you every step.</div>
-            <div class="sister-cin-cta reveal-up stagger-4">Start a Ritual <span style="font-size:14px;margin-left:4px">&#10140;</span></div>
-            <div class="sister-cin-line"></div>
+          <div class="sister-cin-card" onclick="jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]'));cmTab('buddy',document.querySelector('.cm-tab-btn:last-child'))">
+            <div class="sister-cin-avatar" id="homeSisterAvatar"><div class="sis-fallback" id="homeSisterEmoji">&#x1F49C;</div></div>
+            <div class="sister-cin-info">
+              <div class="sister-cin-label">Your Ritual Sister</div>
+              <div class="sister-cin-name" id="homeSisterName">Meet Her</div>
+              <div class="sister-cin-role" id="homeSisterRole">Start a ritual to discover your sister</div>
+            </div>
+            <div class="sister-cin-cta">Meet &#10140;</div>
           </div>
         </div>
 
@@ -3141,12 +3131,15 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
       if (hBtn) hBtn.innerHTML = btnLabel;
     }
 
-    // Sister hero spotlight on home
+    // Sister compact spotlight on home
     if (cr.sister) {
-      var sEl=document.getElementById('homeSisterEmoji');if(sEl)sEl.textContent=cr.sister.emoji;
+      var sAv=document.getElementById('homeSisterAvatar');
+      if(sAv){
+        if(memberData.photo){sAv.innerHTML='<img src="'+memberData.photo+'" alt="">';}
+        else{var fe=document.getElementById('homeSisterEmoji');if(!fe){sAv.innerHTML='<div class="sis-fallback" id="homeSisterEmoji">'+cr.sister.emoji+'</div>';}else{fe.textContent=cr.sister.emoji;}}
+      }
       var sN=document.getElementById('homeSisterName');if(sN)sN.textContent=cr.sister.name;
       var sR=document.getElementById('homeSisterRole');if(sR)sR.textContent=cr.sister.role;
-      var sB=document.getElementById('homeSisterBio');if(sB)sB.textContent=cr.sister.bio;
       var sS=document.getElementById('homeSisterSpotlight');if(sS)sS.style.display='';
       // Mark active card in gallery
       document.querySelectorAll('.sisterhood-card').forEach(function(c){
@@ -4032,10 +4025,10 @@ drawSolarSystem(MM_FLAGS.journeyPractice?{nourishment:0,purpose:0,ground:0,move:
         +'<div class="sc-name">'+r.sister.name+'</div>'
         +'<div class="sc-role">'+r.sister.role+'</div>';
       card.onclick=function(){
-        var el=document.getElementById('homeSisterEmoji');if(el)el.textContent=r.sister.emoji;
+        var av=document.getElementById('homeSisterAvatar');
+        if(av){if(memberData.photo){av.innerHTML='<img src="'+memberData.photo+'" alt="">';}else{av.innerHTML='<div class="sis-fallback" id="homeSisterEmoji">'+r.sister.emoji+'</div>';}}
         var nm=document.getElementById('homeSisterName');if(nm)nm.textContent=r.sister.name;
         var rl=document.getElementById('homeSisterRole');if(rl)rl.textContent=r.sister.role;
-        var bi=document.getElementById('homeSisterBio');if(bi)bi.textContent=r.sister.bio;
         document.querySelectorAll('.sisterhood-card').forEach(function(c){c.classList.remove('sc-active');});
         card.classList.add('sc-active');
         var hero=document.getElementById('homeSisterSpotlight');
@@ -4045,22 +4038,6 @@ drawSolarSystem(MM_FLAGS.journeyPractice?{nourishment:0,purpose:0,ground:0,move:
     });
     var cnt=document.getElementById('sisterhoodCount');
     if(cnt) cnt.textContent=sisterCount+' sisters';
-  }
-
-  // Cinematic floating particles
-  var pc=document.getElementById('sisterParticles');
-  if(pc){
-    for(var i=0;i<18;i++){
-      var p=document.createElement('div');p.className='sister-particle';
-      p.style.left=Math.random()*100+'%';
-      p.style.bottom='-5px';
-      p.style.animationDuration=(3+Math.random()*5)+'s';
-      p.style.animationDelay=(Math.random()*6)+'s';
-      var hue=Math.random()>0.5?'rgba(212,132,154,0.5)':'rgba(201,162,78,0.35)';
-      p.style.background=hue;
-      p.style.width=p.style.height=(2+Math.random()*3)+'px';
-      pc.appendChild(p);
-    }
   }
 
   // Scroll-reveal observer
