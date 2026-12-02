@@ -379,17 +379,17 @@
   .pillar-legend-label { font-size: 9px; font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; text-shadow: 0 1px 4px rgba(0,0,0,0.3); line-height: 1; }
   /* ── Sister Hero Section ── */
   .sister-hero { position:relative;z-index:5;max-width:540px;margin:0 auto 36px;padding:0 20px;overflow:visible; }
-  .sister-hero-inner { position:relative;padding:32px 24px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(212,132,154,0.06) 0%,rgba(4,65,71,0.15) 50%,rgba(201,162,78,0.06) 100%);border:1px solid rgba(212,132,154,0.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);cursor:pointer;transition:all 0.4s cubic-bezier(.4,0,.2,1);overflow:hidden; }
+  .sister-hero-inner { position:relative;padding:32px 24px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(212,132,154,0.10) 0%,rgba(4,65,71,0.35) 50%,rgba(201,162,78,0.10) 100%);border:1px solid rgba(212,132,154,0.18);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);cursor:pointer;transition:all 0.4s cubic-bezier(.4,0,.2,1);overflow:hidden; }
   .sister-hero-inner:hover { border-color:rgba(212,132,154,0.3);transform:translateY(-3px);box-shadow:0 16px 48px rgba(212,132,154,0.12),0 0 80px rgba(201,162,78,0.06); }
   .sister-hero-inner::before { content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(212,132,154,0.08) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(201,162,78,0.06) 0%,transparent 50%);animation:sisterShimmer 8s ease-in-out infinite alternate;pointer-events:none; }
   @keyframes sisterShimmer { 0%{transform:translate(0,0)} 100%{transform:translate(-5%,-5%)} }
-  .sister-hero-num { font-family:var(--fh);font-size:48px;font-weight:200;color:rgba(212,132,154,0.12);position:absolute;top:16px;left:24px;line-height:1;letter-spacing:-2px; }
-  .sister-hero-tag { font-family:var(--fb);font-size:9px;font-weight:400;color:rgba(212,132,154,0.7);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;position:relative; }
+  .sister-hero-num { font-family:var(--fh);font-size:48px;font-weight:200;color:rgba(212,132,154,0.25);position:absolute;top:16px;left:24px;line-height:1;letter-spacing:-2px; }
+  .sister-hero-tag { font-family:var(--fb);font-size:10px;font-weight:500;color:rgba(212,132,154,0.95);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;position:relative; }
   .sister-hero-emoji { font-size:56px;line-height:1;margin-bottom:14px;display:block;filter:drop-shadow(0 0 20px rgba(212,132,154,0.3));animation:sisterFloat 4s ease-in-out infinite; }
   @keyframes sisterFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
   .sister-hero-name { font-family:var(--fh);font-size:32px;font-weight:500;color:#ffffff;line-height:1.1;margin-bottom:4px;letter-spacing:-0.5px; }
   .sister-hero-role { font-family:var(--fb);font-size:13px;font-weight:300;color:rgba(212,132,154,0.9);font-style:italic;margin-bottom:12px; }
-  .sister-hero-bio { font-family:var(--fb);font-size:12px;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.7;max-width:380px; }
+  .sister-hero-bio { font-family:var(--fb);font-size:13px;font-weight:300;color:rgba(255,255,255,0.78);line-height:1.7;max-width:380px; }
   .sister-hero-cta { display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 22px;background:rgba(212,132,154,0.12);border:1px solid rgba(212,132,154,0.25);border-radius:24px;font-family:var(--fb);font-size:11px;font-weight:400;color:rgba(212,132,154,0.9);letter-spacing:0.5px;transition:all 0.3s; }
   .sister-hero-cta:hover { background:rgba(212,132,154,0.2);border-color:rgba(212,132,154,0.4); }
   .sister-hero-particles { position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px; }
@@ -1085,7 +1085,7 @@
             <div class="sister-hero-particles" id="sisterParticles"></div>
             <div class="sister-hero-num">01</div>
             <div class="sister-hero-tag reveal-up stagger-1">Your Ritual Sister</div>
-            <div class="sister-hero-emoji reveal-up stagger-2" id="homeSisterEmoji">&#9825;</div>
+            <div class="sister-hero-emoji reveal-up stagger-2" id="homeSisterEmoji">&#x1F49C;</div>
             <div class="sister-hero-name reveal-up stagger-2" id="homeSisterName">Start a ritual to meet her</div>
             <div class="sister-hero-role reveal-up stagger-3" id="homeSisterRole">She walks this journey with you</div>
             <div class="sister-hero-bio reveal-up stagger-3" id="homeSisterBio">Each ritual comes with a sister who guides you through the journey. Begin your first ritual to discover who walks beside you.</div>
