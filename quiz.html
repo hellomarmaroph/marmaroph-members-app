@@ -622,18 +622,19 @@
 
 
   /* ── SOLAR SYSTEM (QUIZ INTRO) ── */
-  /* ── SCROLL-DRIVEN SOLAR ANIMATION ── */
+  /* ── SCROLL-DRIVEN SOLAR ANIMATION (centered, contained) ── */
   .scroll-universe {
     position:relative;
-    width:100vw;
-    margin-left:calc(-50vw + 50%);
-    height:280vh;
+    width:100%;
+    max-width:420px;
+    margin:0 auto;
+    height:200vh;
   }
   .scroll-universe-sticky {
     position:sticky;
-    top:0;
+    top:60px;
     width:100%;
-    height:100vh;
+    aspect-ratio:1;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -651,24 +652,8 @@
     pointer-events:none;
     transition:opacity 0.3s ease;
   }
-  .scroll-overlay-title {
-    top:12vh;
-  }
   .scroll-overlay-bottom {
-    bottom:6vh;
-  }
-  .scroll-overlay .intro-universe-title {
-    pointer-events:auto;
-  }
-  .scroll-overlay .intro-universe-sub {
-    display:block !important;
-    pointer-events:auto;
-  }
-  .scroll-cta-section {
-    position:relative;
-    z-index:2;
-    padding:24px 16px 0;
-    display:flex; flex-direction:column; align-items:center;
+    bottom:2vh;
   }
 
 
@@ -810,16 +795,15 @@
 <!-- ═══ INTRO ═══ -->
   <div class="screen active" id="s-intro">
 
-    <!-- ── Fullscreen scroll-driven universe ── -->
+    <img class="brand-logo copper-logo" id="copper-logo" src="logo-copper.png" alt="Marmaroph" style="display:block; width:110px; margin:0 auto 22px;" />
+
+    <div class="intro-universe-title">Build a life of Balance</div>
+    <div class="intro-universe-sub" style="display:block">across all pillars of your life</div>
+
+    <!-- ── Scroll-driven universe (centered, contained) ── -->
     <div class="scroll-universe" id="scrollUniverse">
       <div class="scroll-universe-sticky" id="scrollUniverseSticky">
         <canvas id="universeCanvas"></canvas>
-        <!-- Title overlay (visible during galaxy + early solar) -->
-        <div class="scroll-overlay scroll-overlay-title" id="overlayTitle">
-          <div class="intro-universe-title">Build a life of Balance</div>
-          <div class="intro-universe-sub" style="display:block">across all pillars of your life</div>
-        </div>
-        <!-- Bottom hint -->
         <div class="scroll-overlay scroll-overlay-bottom" id="overlayScroll" style="opacity:0.5">
           <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(4,65,71,0.4); font-family:Montserrat,sans-serif;">Scroll to explore</div>
           <div style="margin-top:6px; width:1px; height:24px; background:rgba(4,65,71,0.15);"></div>
@@ -828,7 +812,7 @@
     </div>
 
     <!-- ── Post-scroll CTA section ── -->
-    <div class="scroll-cta-section">
+    <div style="display:flex; flex-direction:column; align-items:center; padding:24px 0 0;">
       <div class="intro-pillars">
         <span class="intro-pillar-chip purpose"><span class="intro-pillar-dot"></span>Purpose</span>
         <span class="intro-pillar-chip ground"><span class="intro-pillar-dot"></span>Ground</span>
@@ -2299,7 +2283,7 @@
 
     var scrollContainer = document.getElementById('scrollUniverse');
     var stickyWrap = document.getElementById('scrollUniverseSticky');
-    var overlayTitle = document.getElementById('overlayTitle');
+    var overlayTitle = null;
     var overlayScroll = document.getElementById('overlayScroll');
     if (!scrollContainer || !stickyWrap) return;
 
