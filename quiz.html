@@ -603,7 +603,7 @@
   .quiz-solar-wrap {
     width:100%; max-width:340px; margin:0 auto 16px; position:relative;
   }
-  .quiz-solar-wrap canvas { width:100%; height:auto; display:block; border-radius:50%; }
+  .quiz-solar-wrap canvas { width:100%; height:auto; display:block; }
 
   /* ── PILLAR CHIPS (QUIZ INTRO) ── */
   .intro-pillars {
@@ -2224,20 +2224,20 @@
       var w = size * 0.5, h = size * 0.6;
       ctx2.save();
       ctx2.shadowColor = col;
-      ctx2.shadowBlur = size * 0.7;
+      ctx2.shadowBlur = size * 0.5;
       ctx2.fillStyle = col;
       ctx2.beginPath();
       ctx2.moveTo(x, y + h * 0.5);
       ctx2.bezierCurveTo(x - w * 1.5, y, x - w * 0.8, y - h, x, y - h * 0.35);
       ctx2.bezierCurveTo(x + w * 0.8, y - h, x + w * 1.5, y, x, y + h * 0.5);
       ctx2.fill();
-      ctx2.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx2.shadowBlur = 0;
+      ctx2.fillStyle = 'rgba(255,255,255,0.35)';
       ctx2.beginPath();
       ctx2.moveTo(x, y + h * 0.5);
       ctx2.bezierCurveTo(x - w * 1.5, y, x - w * 0.8, y - h, x, y - h * 0.35);
       ctx2.bezierCurveTo(x + w * 0.8, y - h, x + w * 1.5, y, x, y + h * 0.5);
       ctx2.fill();
-      ctx2.shadowBlur = 0;
       ctx2.restore();
     }
 
@@ -2262,21 +2262,11 @@
       var t = (ts - sT0) / 1000;
       ctx2.clearRect(0, 0, CS, CS);
 
-      // ── Dark teal circular background ──
-      var bgG = ctx2.createRadialGradient(scx, scy, 0, scx, scy, CS / 2);
-      bgG.addColorStop(0, '#12474e');
-      bgG.addColorStop(0.55, '#0d3a40');
-      bgG.addColorStop(1, '#081e22');
-      ctx2.fillStyle = bgG;
-      ctx2.beginPath();
-      ctx2.arc(scx, scy, CS / 2, 0, Math.PI * 2);
-      ctx2.fill();
-
-      // ── Twinkling stars ──
+      // ── Subtle emerald sparkle dots ──
       for (var si = 0; si < bgStars.length; si++) {
         var bs = bgStars[si];
-        ctx2.globalAlpha = 0.12 + Math.sin(t * 1.4 + bs.ph) * 0.12;
-        ctx2.fillStyle = '#fff';
+        ctx2.globalAlpha = 0.06 + Math.sin(t * 1.4 + bs.ph) * 0.06;
+        ctx2.fillStyle = '#044147';
         ctx2.beginPath();
         ctx2.arc(bs.x, bs.y, bs.s, 0, Math.PI * 2);
         ctx2.fill();
@@ -2286,9 +2276,8 @@
       // ── Orbit rings ──
       for (var oi = 0; oi < ORBIT_SPECS.length; oi++) {
         var os = ORBIT_SPECS[oi];
-        var pc = PILLARS_DATA[oi];
         var rgb = pillarRgb[oi];
-        var oA = 0.18 + Math.sin(t * 0.5 + oi * 1.3) * 0.06;
+        var oA = 0.25 + Math.sin(t * 0.5 + oi * 1.3) * 0.08;
         ctx2.strokeStyle = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',' + oA + ')';
         ctx2.lineWidth = 0.8;
         ctx2.beginPath();
@@ -2299,8 +2288,8 @@
       // ── Center Sun (Purpose) ──
       var cP = 1 + Math.sin(t * 1.2) * 0.07;
       var sg1 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 38 * cP);
-      sg1.addColorStop(0, 'rgba(190,160,230,0.3)');
-      sg1.addColorStop(0.5, 'rgba(176,143,212,0.1)');
+      sg1.addColorStop(0, 'rgba(190,160,230,0.25)');
+      sg1.addColorStop(0.5, 'rgba(176,143,212,0.08)');
       sg1.addColorStop(1, 'rgba(176,143,212,0)');
       ctx2.fillStyle = sg1;
       ctx2.beginPath();
@@ -2308,15 +2297,15 @@
       ctx2.fill();
 
       var sg2 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 24 * cP);
-      sg2.addColorStop(0, 'rgba(210,185,245,0.8)');
-      sg2.addColorStop(0.5, 'rgba(176,143,212,0.45)');
-      sg2.addColorStop(1, 'rgba(140,110,180,0.1)');
+      sg2.addColorStop(0, 'rgba(200,170,240,0.5)');
+      sg2.addColorStop(0.5, 'rgba(176,143,212,0.25)');
+      sg2.addColorStop(1, 'rgba(140,110,180,0.05)');
       ctx2.fillStyle = sg2;
       ctx2.beginPath();
       ctx2.arc(scx, scy, 24 * cP, 0, Math.PI * 2);
       ctx2.fill();
 
-      ctx2.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx2.fillStyle = 'rgba(4,65,71,0.7)';
       ctx2.font = '700 8px Montserrat, sans-serif';
       ctx2.textAlign = 'center';
       ctx2.textBaseline = 'middle';
@@ -2344,12 +2333,13 @@
           var mDist = 17 + mi * 1.2;
           var mx = hx + Math.cos(mAng) * mDist;
           var my = hy + Math.sin(mAng) * mDist;
-          ctx2.fillStyle = 'rgba(255,255,255,0.5)';
+          var mRgb = pillarRgb[pi];
+          ctx2.fillStyle = 'rgba(' + mRgb.r + ',' + mRgb.g + ',' + mRgb.b + ',0.4)';
           ctx2.beginPath();
           ctx2.arc(mx, my, 1.4, 0, Math.PI * 2);
           ctx2.fill();
           ctx2.font = '400 4px Montserrat, sans-serif';
-          ctx2.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx2.fillStyle = 'rgba(4,65,71,0.3)';
           ctx2.textBaseline = 'middle';
           ctx2.textAlign = 'left';
           ctx2.fillText(p.moons[mi], mx + 3, my);
@@ -2359,7 +2349,7 @@
         var rX = scx + os.rx * 0.88 * Math.cos(rAng);
         var rY = scy + os.ry * 0.88 * Math.sin(rAng);
         ctx2.font = '500 4.5px Montserrat, sans-serif';
-        ctx2.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx2.fillStyle = 'rgba(4,65,71,0.18)';
         ctx2.textAlign = 'center';
         ctx2.textBaseline = 'middle';
         ctx2.fillText(p.ritual.toUpperCase(), rX, rY);
@@ -2373,21 +2363,21 @@
         var gy = scy + gR * Math.sin(gAng) * 0.86;
         var gDist = Math.sqrt((gx-scx)*(gx-scx)+(gy-scy)*(gy-scy));
         if (gDist < CS/2 - 8) {
-          ctx2.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx2.strokeStyle = 'rgba(4,65,71,0.08)';
           ctx2.lineWidth = 0.4;
           ctx2.beginPath();
           ctx2.moveTo(gx, gy);
           ctx2.lineTo(scx + (gx-scx)*0.3, scy + (gy-scy)*0.3);
           ctx2.stroke();
-          ctx2.strokeStyle = 'rgba(255,255,255,0.2)';
+          ctx2.strokeStyle = 'rgba(4,65,71,0.15)';
           ctx2.lineWidth = 0.5;
           ctx2.beginPath();
           ctx2.arc(gx, gy, 5, 0, Math.PI * 2);
           ctx2.stroke();
-          ctx2.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx2.fillStyle = 'rgba(4,65,71,0.03)';
           ctx2.fill();
           ctx2.font = '500 4px Montserrat, sans-serif';
-          ctx2.fillStyle = 'rgba(255,255,255,0.3)';
+          ctx2.fillStyle = 'rgba(4,65,71,0.25)';
           ctx2.textAlign = 'center';
           ctx2.textBaseline = 'top';
           ctx2.fillText(SISTERS_GALAXY[gi], gx, gy + 8);
