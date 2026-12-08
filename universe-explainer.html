@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Wellness Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d2e34;overflow:hidden;font-family:'Montserrat',sans-serif}
+canvas{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+var C=document.getElementById('c'),X=C.getContext('2d');
+var W,H,dpr=2;
+function resize(){W=window.innerWidth;H=window.innerHeight;C.width=W*dpr;C.height=H*dpr;X.setTransform(dpr,0,0,dpr,0,0)}
+resize();
+
+var START=performance.now();
+
+// Sisters in a spiral galaxy
+var SISTERS=['Hannah','Lucía','Priya','Zara','Amara','Valentina','Nora','María',
+  'Aisha','Elena','Mei','Grace','Nadia','Aurora','Selene','Thea','Cleo','Flora',
+  'Luna','Iris','Daphne','Hera','Athena','Sofia','Leila','Yuki','Camila','Lina'];
+
+var sisterNodes=[];
+for(var i=0;i<SISTERS.length;i++){
+  var arm=i%3;
+  var idx=Math.floor(i/3);
+  var angle=arm*(Math.PI*2/3)+idx*0.55+Math.random()*0.2;
+  var dist=80+idx*45+Math.random()*25;
+  sisterNodes.push({
+    name:SISTERS[i], x:Math.cos(angle)*dist, y:Math.sin(angle)*dist*0.65,
+    phase:Math.random()*Math.PI*2, size:2.2+Math.random()*1.8
+  });
+}
+
+// Build constellation connections (Delaunay-ish nearest neighbors)
+var connections=[];
+for(var i=0;i<sisterNodes.length;i++){
+  var dists=[];
+  for(var j=0;j<sisterNodes.length;j++){
+    if(i===j) continue;
+    var dx=sisterNodes[i].x-sisterNodes[j].x;
+    var dy=sisterNodes[i].y-sisterNodes[j].y;
+    dists.push({j:j,d:Math.sqrt(dx*dx+dy*dy)});
+  }
+  dists.sort(function(a,b){return a.d-b.d});
+  for(var k=0;k<Math.min(4,dists.length);k++){
+    if(dists[k].d<180){
+      var a=Math.min(i,dists[k].j), b=Math.max(i,dists[k].j);
+      var exists=false;
+      for(var c=0;c<connections.length;c++){if(connections[c][0]===a&&connections[c][1]===b){exists=true;break}}
+      if(!exists) connections.push([a,b]);
+    }
+  }
+}
+
+// Background stars
+var bgStars=[];
+for(var i=0;i<300;i++){
+  bgStars.push({x:(Math.random()-0.5)*2.5,y:(Math.random()-0.5)*2.5,s:Math.random()*1.2+0.3,p:Math.random()*Math.PI*2});
+}
+
+var PILLARS=[
+  {name:'GROUND',color:'#8bb8c9',ritual:'Mindful Eating',moons:['Nutrition','Self-care','Rest'],startAng:Math.PI*1.2},
+  {name:'MOVE',color:'#e8a86d',ritual:'Energised Mornings',moons:['Cardio','Dance','Sports'],startAng:Math.PI*1.8},
+  {name:'CONNECT',color:'#d4849a',ritual:'Sacred Connection',moons:['Partner','Family','Friends'],startAng:Math.PI*0.3},
+  {name:'PROSPER',color:'#c9a24e',ritual:'Quiet Abundance',moons:['Work','Finance'],startAng:Math.PI*0.75}
+];
+
+function easeInOut(t){t=Math.max(0,Math.min(1,t));return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function easeOut(t){t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)}
+function lerp(a,b,t){return a+(b-a)*Math.max(0,Math.min(1,t))}
+
+function drawHeart(cx,cy,size,color,alpha){
+  X.save();
+  X.globalAlpha=alpha;
+  X.fillStyle=color;
+  X.shadowColor=color;
+  X.shadowBlur=size*3;
+  X.beginPath();
+  var s=size;
+  X.moveTo(cx,cy+s*0.3);
+  X.bezierCurveTo(cx,cy-s*0.1,cx-s*0.55,cy-s*0.55,cx-s*0.55,cy-s*0.15);
+  X.bezierCurveTo(cx-s*0.55,cy+s*0.1,cx,cy+s*0.35,cx,cy+s*0.55);
+  X.bezierCurveTo(cx,cy+s*0.35,cx+s*0.55,cy+s*0.1,cx+s*0.55,cy-s*0.15);
+  X.bezierCurveTo(cx+s*0.55,cy-s*0.55,cx,cy-s*0.1,cx,cy+s*0.3);
+  X.fill();
+  X.restore();
+}
+
+function draw(now){
+  var t=(now-START)/1000;
+  X.clearRect(0,0,W,H);
+
+  // Background gradient
+  var bg=X.createRadialGradient(W/2,H*0.4,0,W/2,H*0.4,H);
+  bg.addColorStop(0,'#0f3a42');
+  bg.addColorStop(0.5,'#0d2e34');
+  bg.addColorStop(1,'#091e22');
+  X.fillStyle=bg;
+  X.fillRect(0,0,W,H);
+
+  // Background stars
+  for(var i=0;i<bgStars.length;i++){
+    var s=bgStars[i];
+    var sx=W/2+s.x*W*0.5;
+    var sy=H/2+s.y*H*0.5;
+    var twinkle=0.2+0.8*Math.abs(Math.sin(t*0.6+s.p));
+    X.globalAlpha=twinkle*0.4;
+    X.fillStyle='rgba(159,214,235,0.5)';
+    X.beginPath();
+    X.arc(sx,sy,s.s,0,Math.PI*2);
+    X.fill();
+  }
+  X.globalAlpha=1;
+
+  // Camera
+  var galaxyRot=t*0.025;
+  var zoom,camX=0,camY=0;
+
+  if(t<3.5){zoom=1}
+  else if(t<6){var p=easeInOut((t-3.5)/2.5);zoom=lerp(1,6,p);camX=lerp(0,20,p);camY=lerp(0,8,p)}
+  else if(t<9){var p=easeInOut((t-6)/3);zoom=lerp(6,12,p)}
+  else{zoom=12}
+
+  // Galaxy
+  var galpha=zoom<4?1:Math.max(0,1-(zoom-4)/4);
+  if(galpha>0.01){
+    X.save();
+    X.translate(W/2,H*0.42);
+    X.scale(zoom,zoom);
+    X.translate(-camX,-camY);
+    X.rotate(galaxyRot);
+
+    // Constellation connections (dotted lines)
+    for(var i=0;i<connections.length;i++){
+      var a=sisterNodes[connections[i][0]],b=sisterNodes[connections[i][1]];
+      var lineAlpha=0.35+0.15*Math.sin(t*0.5+i);
+      X.globalAlpha=galpha*lineAlpha;
+      X.strokeStyle='rgba(159,214,235,0.8)';
+      X.lineWidth=0.8/Math.max(zoom,1);
+      X.setLineDash([3/Math.max(zoom,1),5/Math.max(zoom,1)]);
+      X.beginPath();X.moveTo(a.x,a.y);X.lineTo(b.x,b.y);X.stroke();
+    }
+    X.setLineDash([]);
+
+    // Sister nodes
+    for(var i=0;i<sisterNodes.length;i++){
+      var n=sisterNodes[i];
+      var pulse=0.5+0.5*Math.sin(t*1.2+n.phase);
+      // Glow
+      X.globalAlpha=galpha*pulse*0.3;
+      X.fillStyle='rgba(180,160,220,0.5)';
+      X.beginPath();X.arc(n.x,n.y,n.size*3,0,Math.PI*2);X.fill();
+      // Dot
+      X.globalAlpha=galpha*(0.5+pulse*0.5);
+      X.fillStyle='rgba(190,170,230,0.9)';
+      X.beginPath();X.arc(n.x,n.y,n.size,0,Math.PI*2);X.fill();
+      // Name
+      X.globalAlpha=galpha*0.7;
+      X.font=(7/Math.max(zoom,1))+'px Montserrat';
+      X.fillStyle='rgba(220,225,240,0.75)';
+      X.textAlign='center';
+      X.fillText(n.name,n.x,n.y-n.size-5/Math.max(zoom,1));
+    }
+
+    // YOU marker
+    X.globalAlpha=galpha*0.9;
+    X.strokeStyle='rgba(255,255,255,0.7)';
+    X.lineWidth=1.2/zoom;
+    X.beginPath();X.arc(20,8,5,0,Math.PI*2);X.stroke();
+    // inner glow
+    X.globalAlpha=galpha*0.4;
+    X.fillStyle='rgba(255,255,255,0.3)';
+    X.beginPath();X.arc(20,8,3,0,Math.PI*2);X.fill();
+    X.globalAlpha=galpha*0.9;
+    X.font='600 '+(6/Math.max(zoom,1))+'px Montserrat';
+    X.fillStyle='rgba(255,255,255,0.9)';
+    X.textAlign='center';
+    X.fillText('Y O U',20,8-9/Math.max(zoom,1));
+
+    X.restore();
+  }
+
+  // ── Text overlays ──
+  var cg='rgba(136,196,219,0.9)',wh='rgba(255,255,255,1)',whSoft='rgba(255,255,255,0.75)';
+  var fs=Math.min(W*0.065,50);
+
+  // Scene 1: Galaxy
+  if(t<3.5){
+    var a=easeOut(Math.min(1,t/1.2));
+    X.globalAlpha=a;
+    X.font='600 '+Math.round(fs*0.4)+'px Montserrat';X.fillStyle=cg;X.textAlign='center';
+    X.fillText('THE MARMAROPH SANCTUARY CLUB',W/2,H*0.08);
+    X.globalAlpha=a*0.8;
+    X.font='italic 300 '+Math.round(fs*0.5)+'px Cormorant Garamond';X.fillStyle=whSoft;
+    X.fillText('A galaxy of women, each one a radiance.',W/2,H*0.13);
+  }
+
+  // Scene 2: Zoom into YOU
+  if(t>=3.5&&t<6){
+    var p=(t-3.5)/2.5;
+    var a1=easeOut(Math.min(1,p*3));
+    X.globalAlpha=a1;
+    X.font='italic 400 '+Math.round(fs*0.7)+'px Cormorant Garamond';X.fillStyle=wh;X.textAlign='center';
+    X.fillText('In this galaxy...',W/2,H*0.08);
+    if(p>0.35){
+      var a2=easeOut((p-0.35)*2.5);
+      X.globalAlpha=a2;
+      X.font='italic 300 '+Math.round(fs*0.55)+'px Cormorant Garamond';X.fillStyle=cg;
+      X.fillText('you are not just a star.',W/2,H*0.14);
+    }
+  }
+
+  // Scene 3: You are a universe
+  if(t>=6&&t<9){
+    var p=(t-6)/3;
+    var a1=easeOut(Math.min(1,p*2.5));
+    X.globalAlpha=a1;
+    X.font='italic 500 '+Math.round(fs*0.9)+'px Cormorant Garamond';X.fillStyle=wh;X.textAlign='center';
+    X.fillText('You are a universe.',W/2,H*0.08);
+    if(p>0.3){
+      var a2=easeOut((p-0.3)*2);
+      X.globalAlpha=a2;
+      X.font='italic 300 '+Math.round(fs*0.55)+'px Cormorant Garamond';X.fillStyle=cg;
+      X.fillText('Your own solar system.',W/2,H*0.14);
+    }
+  }
+
+  // ── Solar system (from t=8 onwards) ──
+  if(t>=8){
+    var solarAlpha=easeOut(Math.min(1,(t-8)/2));
+    var cx=W/2, cy=H*0.5;
+    var R=Math.min(W*0.38,H*0.22);
+
+    // Sun (PURPOSE)
+    var sunP=easeOut(Math.min(1,(t-8.5)/1.5));
+    X.save();X.globalAlpha=solarAlpha*sunP;
+    var sg=X.createRadialGradient(cx,cy,0,cx,cy,R*0.28);
+    sg.addColorStop(0,'rgba(200,170,240,0.95)');
+    sg.addColorStop(0.4,'rgba(160,120,200,0.5)');
+    sg.addColorStop(0.7,'rgba(120,80,170,0.15)');
+    sg.addColorStop(1,'rgba(80,50,140,0)');
+    X.fillStyle=sg;X.beginPath();X.arc(cx,cy,R*0.28,0,Math.PI*2);X.fill();
+    X.font='bold '+Math.round(R*0.1)+'px Montserrat';X.fillStyle='rgba(255,255,255,0.95)';
+    X.textAlign='center';X.textBaseline='middle';X.fillText('PURPOSE',cx,cy);
+    X.restore();
+
+    // Scene 4: Sun text
+    if(t>=9&&t<12){
+      var tp=(t-9.5)/1.5;
+      if(tp>0){
+        X.globalAlpha=easeOut(Math.min(1,tp*2));
+        X.font='italic 500 '+Math.round(fs*0.7)+'px Cormorant Garamond';X.fillStyle=wh;X.textAlign='center';
+        X.fillText('Your PURPOSE is at the centre.',W/2,H*0.08);
+        if(tp>0.4){
+          X.globalAlpha=easeOut((tp-0.4)*2);
+          X.font='italic 300 '+Math.round(fs*0.45)+'px Cormorant Garamond';X.fillStyle=cg;
+          X.fillText('Everything orbits around it.',W/2,H*0.13);
+        }
+      }
+    }
+
+    // Orbits (from t=11)
+    if(t>=11){
+      var orbitP=easeOut(Math.min(1,(t-11)/1.5));
+      X.save();X.globalAlpha=solarAlpha*orbitP*0.35;
+      X.strokeStyle='rgba(136,196,219,0.5)';X.lineWidth=1;
+      X.setLineDash([4,8]);
+      for(var i=0;i<4;i++){
+        var oR=R*(0.42+i*0.18);
+        X.beginPath();X.ellipse(cx,cy,oR,oR*0.82,0,0,Math.PI*2);X.stroke();
+      }
+      X.setLineDash([]);X.restore();
+
+      // Ritual names along orbits
+      if(t>=12&&t<15){
+        for(var i=0;i<4;i++){
+          var rtp=easeOut(Math.max(0,(t-12-i*0.3)/1.2));
+          var oR=R*(0.42+i*0.18);
+          var ang=PILLARS[i].startAng+t*0.15;
+          X.globalAlpha=rtp*0.5;
+          X.font='500 '+Math.round(R*0.055)+'px Montserrat';X.fillStyle='rgba(200,210,230,0.65)';
+          X.textAlign='center';
+          var rx=cx+Math.cos(ang-0.4)*oR, ry=cy+Math.sin(ang-0.4)*oR*0.82;
+          X.fillText(PILLARS[i].ritual.toUpperCase(),rx,ry);
+        }
+      }
+
+      // Scene text: orbits
+      if(t>=12&&t<15){
+        var tp=(t-12)/1.5;
+        X.globalAlpha=easeOut(Math.min(1,tp*2));
+        X.font='italic 500 '+Math.round(fs*0.65)+'px Cormorant Garamond';X.fillStyle=wh;X.textAlign='center';
+        X.fillText('Each orbit is a ritual.',W/2,H*0.07);
+        if(tp>0.3){
+          X.globalAlpha=easeOut((tp-0.3)*2);
+          X.font='italic 300 '+Math.round(fs*0.38)+'px Cormorant Garamond';X.fillStyle=cg;
+          X.fillText('A sacred practice that moves your life forward.',W/2,H*0.12);
+        }
+      }
+    }
+
+    // Planets (pillar hearts, from t=14)
+    if(t>=14){
+      for(var i=0;i<4;i++){
+        var pp=easeOut(Math.min(1,(t-14-i*0.4)/1));
+        var oR=R*(0.42+i*0.18);
+        var ang=PILLARS[i].startAng+t*0.15;
+        var px=cx+Math.cos(ang)*oR, py=cy+Math.sin(ang)*oR*0.82;
+        drawHeart(px,py,R*0.08*pp,PILLARS[i].color,solarAlpha*pp);
+        X.globalAlpha=solarAlpha*pp*0.9;
+        X.font='bold '+Math.round(R*0.065)+'px Montserrat';X.fillStyle=PILLARS[i].color;
+        X.textAlign='center';X.fillText(PILLARS[i].name,px,py-R*0.12);
+      }
+
+      // Scene text: planets
+      if(t>=15&&t<18){
+        var tp=(t-15)/1.5;
+        X.globalAlpha=easeOut(Math.min(1,tp*2));
+        X.font='italic 500 '+Math.round(fs*0.65)+'px Cormorant Garamond';X.fillStyle=wh;X.textAlign='center';
+        X.fillText('Each planet is a pillar of your life.',W/2,H*0.07);
+        if(tp>0.3){
+          X.globalAlpha=easeOut((tp-0.3)*2);
+          X.font='500 '+Math.round(fs*0.3)+'px Montserrat';X.fillStyle='rgba(200,180,140,0.8)';
+          X.fillText('Ground  ·  Move  ·  Connect  ·  Prosper',W/2,H*0.12);
+        }
+      }
+    }
+
+    // Moons (from t=17.5)
+    if(t>=17.5){
+      for(var i=0;i<4;i++){
+        var mp=easeOut(Math.min(1,(t-17.5-i*0.25)/1));
+        var oR=R*(0.42+i*0.18);
+        var ang=PILLARS[i].startAng+t*0.15;
+        var px=cx+Math.cos(ang)*oR, py=cy+Math.sin(ang)*oR*0.82;
+        for(var j=0;j<PILLARS[i].moons.length;j++){
+          var moonAng=ang+0.6+j*0.55;
+          var moonR=R*0.1;
+          var mx=px+Math.cos(moonAng+t*0.4)*moonR;
+          var my=py+Math.sin(moonAng+t*0.4)*moonR;
+          X.globalAlpha=solarAlpha*mp*0.65;
+          X.fillStyle=PILLARS[i].color;
+          X.beginPath();X.arc(mx,my,3*mp,0,Math.PI*2);X.fill();
+          X.globalAlpha=solarAlpha*mp*0.5;
+          X.font=Math.round(R*0.045)+'px Montserrat';X.fillStyle='rgba(220,225,240,0.7)';
+          X.textAlign='center';X.fillText(PILLARS[i].moons[j],mx,my-8);
+        }
+      }
+
+      // Scene text: moons
+      if(t>=18.5&&t<21){
+        var tp=(t-18.5)/1.5;
+        X.globalAlpha=easeOut(Math.min(1,tp*2));
+        X.font='italic 500 '+Math.round(fs*0.6)+'px Cormorant Garamond';X.fillStyle=wh;X.textAlign='center';
+        X.fillText('Each moon is a target you are reaching for.',W/2,H*0.07);
+      }
+    }
+  }
+
+  // Finale (t>=21)
+  if(t>=21){
+    var fp=easeOut(Math.min(1,(t-21)/1.5));
+    X.globalAlpha=fp;
+    X.font='italic 500 '+Math.round(fs*0.85)+'px Cormorant Garamond';X.fillStyle=wh;X.textAlign='center';
+    X.fillText('Which pillar of your life',W/2,H*0.06);
+    X.font='italic 500 '+Math.round(fs*0.85)+'px Cormorant Garamond';X.fillStyle=cg;
+    X.fillText('needs you now?',W/2,H*0.12);
+  }
+
+  // Watermark
+  X.globalAlpha=0.25;
+  X.font='500 9px Montserrat';X.fillStyle='rgba(255,255,255,0.4)';X.textAlign='center';
+  X.fillText('MARMAROPH  ·  THE SANCTUARY CLUB',W/2,H-16);
+  X.globalAlpha=1;
+
+  if(t<25) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

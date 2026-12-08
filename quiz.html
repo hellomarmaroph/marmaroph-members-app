@@ -2222,13 +2222,28 @@
       { name:'MOVE',    color:'#e8a86d', ritual:'Energised Mornings', moons:['Cardio','Dance','Sports'], start:3.7 },
       { name:'CONNECT', color:'#d4849a', ritual:'Sacred Connection', moons:['Partner','Family','Friends'], start:5.2 }
     ];
-    var SISTERS_GALAXY = ['Nadia','Aurora','Selene','Thea','Cleo','Flora','Luna','Iris'];
+    var SISTERS_GALAXY = ['Nadia','Aurora','Selene','Thea','Cleo','Flora','Luna','Iris','Daphne','Hera','Athena'];
     var ORBIT_SPECS = [
       { rx:52, ry:44 },
       { rx:78, ry:66 },
       { rx:106, ry:90 },
       { rx:134, ry:114 }
     ];
+
+    // Build sister positions in a constellation ring
+    var sisterPositions = [];
+    for (var si = 0; si < SISTERS_GALAXY.length; si++) {
+      var sAng = (si * Math.PI * 2 / SISTERS_GALAXY.length);
+      var sRad = 148 + ((si * 7) % 15);
+      sisterPositions.push({ ang: sAng, rad: sRad, phase: si * 1.3 });
+    }
+    // Constellation connections between nearby sisters
+    var sisterConns = [];
+    for (var ci = 0; ci < SISTERS_GALAXY.length; ci++) {
+      sisterConns.push([ci, (ci + 1) % SISTERS_GALAXY.length]);
+      if (ci % 2 === 0 && ci + 2 < SISTERS_GALAXY.length) sisterConns.push([ci, ci + 2]);
+    }
+    sisterConns.push([0, SISTERS_GALAXY.length - 2]);
 
     var wrap = document.getElementById('quizSolarSystem');
     if (!wrap) return;
@@ -2293,47 +2308,109 @@
       var t = (ts - sT0) / 1000;
       ctx2.clearRect(0, 0, CS, CS);
 
-      // ── Subtle emerald sparkle dots ──
+      // ── Twinkling background stars ──
       for (var si = 0; si < bgStars.length; si++) {
         var bs = bgStars[si];
-        ctx2.globalAlpha = 0.06 + Math.sin(t * 1.4 + bs.ph) * 0.06;
-        ctx2.fillStyle = '#044147';
+        var twinkle = 0.04 + 0.1 * Math.abs(Math.sin(t * 1.8 + bs.ph));
+        ctx2.globalAlpha = twinkle;
+        ctx2.fillStyle = '#065a63';
         ctx2.beginPath();
         ctx2.arc(bs.x, bs.y, bs.s, 0, Math.PI * 2);
         ctx2.fill();
       }
       ctx2.globalAlpha = 1;
 
-      // ── Orbit rings ──
+      // ── Galaxy: Sister constellation with dotted connections ──
+      var galaxyPts = [];
+      for (var gi = 0; gi < SISTERS_GALAXY.length; gi++) {
+        var sp = sisterPositions[gi];
+        var gAng = sp.ang + t * 0.025;
+        var gR = sp.rad + Math.sin(t * 0.4 + sp.phase) * 4;
+        var gx = scx + gR * Math.cos(gAng);
+        var gy = scy + gR * Math.sin(gAng) * 0.86;
+        galaxyPts.push({ x: gx, y: gy });
+      }
+
+      // Constellation connections (dotted lines)
+      ctx2.setLineDash([2, 3]);
+      for (var ci = 0; ci < sisterConns.length; ci++) {
+        var ca = galaxyPts[sisterConns[ci][0]], cb = galaxyPts[sisterConns[ci][1]];
+        var connAlpha = 0.12 + 0.06 * Math.sin(t * 0.7 + ci);
+        ctx2.strokeStyle = 'rgba(4,65,71,' + connAlpha + ')';
+        ctx2.lineWidth = 0.5;
+        ctx2.beginPath();
+        ctx2.moveTo(ca.x, ca.y);
+        ctx2.lineTo(cb.x, cb.y);
+        ctx2.stroke();
+      }
+      ctx2.setLineDash([]);
+
+      // Sister nodes
+      for (var gi = 0; gi < SISTERS_GALAXY.length; gi++) {
+        var gp = galaxyPts[gi];
+        var gDist = Math.sqrt((gp.x-scx)*(gp.x-scx)+(gp.y-scy)*(gp.y-scy));
+        if (gDist < CS/2 - 8) {
+          var pulse = 0.4 + 0.3 * Math.sin(t * 1.5 + gi * 0.9);
+          ctx2.globalAlpha = pulse * 0.15;
+          ctx2.fillStyle = '#087a87';
+          ctx2.beginPath();
+          ctx2.arc(gp.x, gp.y, 6, 0, Math.PI * 2);
+          ctx2.fill();
+          ctx2.globalAlpha = 0.15 + pulse * 0.1;
+          ctx2.strokeStyle = 'rgba(4,65,71,0.2)';
+          ctx2.lineWidth = 0.5;
+          ctx2.beginPath();
+          ctx2.arc(gp.x, gp.y, 4, 0, Math.PI * 2);
+          ctx2.stroke();
+          ctx2.fillStyle = 'rgba(4,65,71,0.06)';
+          ctx2.fill();
+          ctx2.globalAlpha = 0.22;
+          ctx2.font = '500 4px Montserrat, sans-serif';
+          ctx2.fillStyle = 'rgba(4,65,71,0.3)';
+          ctx2.textAlign = 'center';
+          ctx2.textBaseline = 'top';
+          ctx2.fillText(SISTERS_GALAXY[gi], gp.x, gp.y + 7);
+        }
+      }
+      ctx2.globalAlpha = 1;
+
+      // ── Orbit rings (rotating dashed) ──
       for (var oi = 0; oi < ORBIT_SPECS.length; oi++) {
         var os = ORBIT_SPECS[oi];
         var rgb = pillarRgb[oi];
-        var oA = 0.25 + Math.sin(t * 0.5 + oi * 1.3) * 0.08;
+        var oA = 0.22 + Math.sin(t * 0.6 + oi * 1.3) * 0.08;
+        ctx2.save();
+        ctx2.translate(scx, scy);
+        ctx2.rotate(t * 0.015 * (oi % 2 === 0 ? 1 : -1));
         ctx2.strokeStyle = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',' + oA + ')';
         ctx2.lineWidth = 0.8;
+        ctx2.setLineDash([4, 6]);
+        ctx2.lineDashOffset = -t * 8 * (oi % 2 === 0 ? 1 : -1);
         ctx2.beginPath();
-        ctx2.ellipse(scx, scy, os.rx, os.ry, 0, 0, Math.PI * 2);
+        ctx2.ellipse(0, 0, os.rx, os.ry, 0, 0, Math.PI * 2);
         ctx2.stroke();
+        ctx2.setLineDash([]);
+        ctx2.restore();
       }
 
-      // ── Center Sun (Purpose) ──
-      var cP = 1 + Math.sin(t * 1.2) * 0.07;
-      var sg1 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 38 * cP);
-      sg1.addColorStop(0, 'rgba(190,160,230,0.25)');
-      sg1.addColorStop(0.5, 'rgba(176,143,212,0.08)');
-      sg1.addColorStop(1, 'rgba(176,143,212,0)');
-      ctx2.fillStyle = sg1;
+      // ── Center Sun (Purpose) with breathing glow ──
+      var cP = 1 + Math.sin(t * 0.9) * 0.1;
+      var sg0 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 44 * cP);
+      sg0.addColorStop(0, 'rgba(190,160,230,0.2)');
+      sg0.addColorStop(0.4, 'rgba(176,143,212,0.06)');
+      sg0.addColorStop(1, 'rgba(176,143,212,0)');
+      ctx2.fillStyle = sg0;
       ctx2.beginPath();
-      ctx2.arc(scx, scy, 38 * cP, 0, Math.PI * 2);
+      ctx2.arc(scx, scy, 44 * cP, 0, Math.PI * 2);
       ctx2.fill();
 
-      var sg2 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 24 * cP);
-      sg2.addColorStop(0, 'rgba(200,170,240,0.5)');
-      sg2.addColorStop(0.5, 'rgba(176,143,212,0.25)');
-      sg2.addColorStop(1, 'rgba(140,110,180,0.05)');
+      var sg2 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 26 * cP);
+      sg2.addColorStop(0, 'rgba(200,170,240,0.55)');
+      sg2.addColorStop(0.5, 'rgba(176,143,212,0.22)');
+      sg2.addColorStop(1, 'rgba(140,110,180,0.03)');
       ctx2.fillStyle = sg2;
       ctx2.beginPath();
-      ctx2.arc(scx, scy, 24 * cP, 0, Math.PI * 2);
+      ctx2.arc(scx, scy, 26 * cP, 0, Math.PI * 2);
       ctx2.fill();
 
       ctx2.fillStyle = 'rgba(4,65,71,0.7)';
@@ -2346,10 +2423,24 @@
       for (var pi = 0; pi < PILLARS_DATA.length; pi++) {
         var p = PILLARS_DATA[pi];
         var os = ORBIT_SPECS[pi];
-        var spd = 0.055 + (PILLARS_DATA.length - pi) * 0.012;
+        var spd = 0.08 + (PILLARS_DATA.length - pi) * 0.018;
         var ang = p.start + t * spd * (pi % 2 === 0 ? 1 : -1);
         var hx = scx + os.rx * Math.cos(ang);
         var hy = scy + os.ry * Math.sin(ang);
+
+        // Orbital trail
+        var trailRgb = pillarRgb[pi];
+        for (var tr = 1; tr <= 4; tr++) {
+          var trAng = ang - tr * 0.08 * (pi % 2 === 0 ? 1 : -1);
+          var trx = scx + os.rx * Math.cos(trAng);
+          var trY = scy + os.ry * Math.sin(trAng);
+          ctx2.globalAlpha = 0.08 / tr;
+          ctx2.fillStyle = 'rgba(' + trailRgb.r + ',' + trailRgb.g + ',' + trailRgb.b + ',0.4)';
+          ctx2.beginPath();
+          ctx2.arc(trx, trY, 3 / tr, 0, Math.PI * 2);
+          ctx2.fill();
+        }
+        ctx2.globalAlpha = 1;
 
         drawHeart(hx, hy, 14, p.color);
 
@@ -2360,14 +2451,14 @@
         ctx2.fillText(p.name, hx, hy - 12);
 
         for (var mi = 0; mi < p.moons.length; mi++) {
-          var mAng = t * 0.45 + (mi * Math.PI * 2 / p.moons.length);
+          var mAng = t * 0.55 + (mi * Math.PI * 2 / p.moons.length);
           var mDist = 17 + mi * 1.2;
           var mx = hx + Math.cos(mAng) * mDist;
           var my = hy + Math.sin(mAng) * mDist;
           var mRgb = pillarRgb[pi];
-          ctx2.fillStyle = 'rgba(' + mRgb.r + ',' + mRgb.g + ',' + mRgb.b + ',0.4)';
+          ctx2.fillStyle = 'rgba(' + mRgb.r + ',' + mRgb.g + ',' + mRgb.b + ',0.45)';
           ctx2.beginPath();
-          ctx2.arc(mx, my, 1.4, 0, Math.PI * 2);
+          ctx2.arc(mx, my, 1.6, 0, Math.PI * 2);
           ctx2.fill();
           ctx2.font = '400 4px Montserrat, sans-serif';
           ctx2.fillStyle = 'rgba(4,65,71,0.3)';
@@ -2384,35 +2475,6 @@
         ctx2.textAlign = 'center';
         ctx2.textBaseline = 'middle';
         ctx2.fillText(p.ritual.toUpperCase(), rX, rY);
-      }
-
-      // ── Galaxy: Sister community ──
-      for (var gi = 0; gi < SISTERS_GALAXY.length; gi++) {
-        var gAng = (gi * Math.PI * 2 / SISTERS_GALAXY.length) + t * 0.018;
-        var gR = 152 + Math.sin(gi * 2.1 + t * 0.3) * 5;
-        var gx = scx + gR * Math.cos(gAng);
-        var gy = scy + gR * Math.sin(gAng) * 0.86;
-        var gDist = Math.sqrt((gx-scx)*(gx-scx)+(gy-scy)*(gy-scy));
-        if (gDist < CS/2 - 8) {
-          ctx2.strokeStyle = 'rgba(4,65,71,0.08)';
-          ctx2.lineWidth = 0.4;
-          ctx2.beginPath();
-          ctx2.moveTo(gx, gy);
-          ctx2.lineTo(scx + (gx-scx)*0.3, scy + (gy-scy)*0.3);
-          ctx2.stroke();
-          ctx2.strokeStyle = 'rgba(4,65,71,0.15)';
-          ctx2.lineWidth = 0.5;
-          ctx2.beginPath();
-          ctx2.arc(gx, gy, 5, 0, Math.PI * 2);
-          ctx2.stroke();
-          ctx2.fillStyle = 'rgba(4,65,71,0.03)';
-          ctx2.fill();
-          ctx2.font = '500 4px Montserrat, sans-serif';
-          ctx2.fillStyle = 'rgba(4,65,71,0.25)';
-          ctx2.textAlign = 'center';
-          ctx2.textBaseline = 'top';
-          ctx2.fillText(SISTERS_GALAXY[gi], gx, gy + 8);
-        }
       }
 
       sAnimId = requestAnimationFrame(drawSolar);
