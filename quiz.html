@@ -601,9 +601,9 @@
 
   /* ── SOLAR SYSTEM (QUIZ INTRO) ── */
   .quiz-solar-wrap {
-    width:100%; max-width:320px; margin:0 auto 16px; position:relative;
+    width:100%; max-width:340px; margin:0 auto 16px; position:relative;
   }
-  .quiz-solar-wrap canvas { width:100%; height:auto; display:block; }
+  .quiz-solar-wrap canvas { width:100%; height:auto; display:block; border-radius:50%; }
 
   /* ── PILLAR CHIPS (QUIZ INTRO) ── */
   .intro-pillars {
@@ -2182,24 +2182,27 @@
     setTimeout(launchStar, 2200);
 
     // ── Dynamic Solar System (Canvas) ──
-    var RITUALS = [
-      { name: 'Mindful Eating',       sister: 'Nadia',  color: '#8bb8c9' },
-      { name: 'Energised Mornings',   sister: 'Aurora',  color: '#e8a86d' },
-      { name: 'Sanctuary Protection', sister: 'Selene',  color: '#d4849a' },
-      { name: "I'm Enough",           sister: 'Iris',    color: '#b08fd4' },
-      { name: 'Sacred Connection',    sister: 'Thea',    color: '#8bb8c9' },
-      { name: 'Kindred Bonds',        sister: 'Daphne',  color: '#d4849a' },
-      { name: 'Quiet Abundance',      sister: 'Cleo',    color: '#c9a24e' },
-      { name: 'Bloom in Gratitude',   sister: 'Flora',   color: '#6ec89b' },
-      { name: 'New Beginnings',       sister: 'Luna',    color: '#88c4db' },
-      { name: 'Nurtured Mother',      sister: 'Hera',    color: '#d4849a' },
-      { name: 'Healing Heart',        sister: 'Athena',  color: '#b08fd4' }
+    // Sun (Purpose) → Orbits (Rituals) → Planets (Pillar Hearts) → Moons (Targets)
+    // Galaxy: Sisterhood orbiting beyond
+
+    var PILLARS_DATA = [
+      { name:'PROSPER', color:'#c9a24e', ritual:'Quiet Abundance', moons:['Work','Finance'], start:0.6 },
+      { name:'GROUND',  color:'#8bb8c9', ritual:'Mindful Eating',  moons:['Nutrition','Self-care','Rest'], start:2.1 },
+      { name:'MOVE',    color:'#e8a86d', ritual:'Energised Mornings', moons:['Cardio','Dance','Sports'], start:3.7 },
+      { name:'CONNECT', color:'#d4849a', ritual:'Sacred Connection', moons:['Partner','Family','Friends'], start:5.2 }
+    ];
+    var SISTERS_GALAXY = ['Nadia','Aurora','Selene','Thea','Cleo','Flora','Luna','Iris'];
+    var ORBIT_SPECS = [
+      { rx:52, ry:44 },
+      { rx:78, ry:66 },
+      { rx:106, ry:90 },
+      { rx:134, ry:114 }
     ];
 
     var wrap = document.getElementById('quizSolarSystem');
     if (!wrap) return;
 
-    var CS = 320;
+    var CS = 340;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var cvs = document.createElement('canvas');
     cvs.width = CS * dpr;
@@ -2212,41 +2215,45 @@
     ctx2.scale(dpr, dpr);
 
     var scx = CS / 2, scy = CS / 2;
-    var sMinR = 36, sMaxR = (CS / 2) - 14;
-    var sStep = (sMaxR - sMinR) / RITUALS.length;
 
     function hx2rgb(h) {
-      return { r: parseInt(h.slice(1,3),16), g: parseInt(h.slice(3,5),16), b: parseInt(h.slice(5,7),16) };
+      return { r:parseInt(h.slice(1,3),16), g:parseInt(h.slice(3,5),16), b:parseInt(h.slice(5,7),16) };
     }
 
-    var orbits = [];
-    for (var oi = 0; oi < RITUALS.length; oi++) {
-      var oR = sMinR + sStep * oi + sStep * 0.5;
-      orbits.push({
-        radius: oR,
-        speed: (0.0004 + (RITUALS.length - oi) * 0.00005) * (oi % 2 === 0 ? 1 : -1),
-        angle: (oi * 137.5) * Math.PI / 180,
-        color: RITUALS[oi].color,
-        rgb: hx2rgb(RITUALS[oi].color),
-        pulsePhase: Math.random() * Math.PI * 2,
-        trail: []
-      });
+    function drawHeart(x, y, size, col) {
+      var w = size * 0.5, h = size * 0.6;
+      ctx2.save();
+      ctx2.shadowColor = col;
+      ctx2.shadowBlur = size * 0.7;
+      ctx2.fillStyle = col;
+      ctx2.beginPath();
+      ctx2.moveTo(x, y + h * 0.5);
+      ctx2.bezierCurveTo(x - w * 1.5, y, x - w * 0.8, y - h, x, y - h * 0.35);
+      ctx2.bezierCurveTo(x + w * 0.8, y - h, x + w * 1.5, y, x, y + h * 0.5);
+      ctx2.fill();
+      ctx2.fillStyle = 'rgba(255,255,255,0.3)';
+      ctx2.beginPath();
+      ctx2.moveTo(x, y + h * 0.5);
+      ctx2.bezierCurveTo(x - w * 1.5, y, x - w * 0.8, y - h, x, y - h * 0.35);
+      ctx2.bezierCurveTo(x + w * 0.8, y - h, x + w * 1.5, y, x, y + h * 0.5);
+      ctx2.fill();
+      ctx2.shadowBlur = 0;
+      ctx2.restore();
     }
 
-    var sParticles = [];
-    for (var sp = 0; sp < 35; sp++) {
-      var spA = Math.random() * Math.PI * 2;
-      var spD = sMinR * 0.4 + Math.random() * (sMaxR - sMinR * 0.2);
-      sParticles.push({
-        x: scx + Math.cos(spA) * spD,
-        y: scy + Math.sin(spA) * spD,
-        sz: 0.3 + Math.random() * 1,
-        drift: Math.random() * Math.PI * 2,
-        spd: 0.08 + Math.random() * 0.2,
-        alpha: 0.08 + Math.random() * 0.15,
-        rgb: hx2rgb(RITUALS[Math.floor(Math.random() * RITUALS.length)].color)
-      });
+    var bgStars = [];
+    for (var bsi = 0; bsi < 50; bsi++) {
+      var bsA = bsi * 2.399;
+      var bsD = 20 + (bsi * 41.7) % 150;
+      var bsx = scx + Math.cos(bsA) * bsD;
+      var bsy = scy + Math.sin(bsA) * bsD;
+      if (Math.sqrt((bsx-scx)*(bsx-scx)+(bsy-scy)*(bsy-scy)) < CS/2 - 6) {
+        bgStars.push({ x:bsx, y:bsy, s:0.3 + (bsi % 4) * 0.3, ph:bsi * 1.7 });
+      }
     }
+
+    var pillarRgb = [];
+    for (var pi = 0; pi < PILLARS_DATA.length; pi++) pillarRgb.push(hx2rgb(PILLARS_DATA[pi].color));
 
     var sT0 = performance.now();
     var sAnimId = null;
@@ -2255,103 +2262,136 @@
       var t = (ts - sT0) / 1000;
       ctx2.clearRect(0, 0, CS, CS);
 
-      // Center core breathing
-      var cPulse = 1 + Math.sin(t * 1.5) * 0.1;
-      var cg1 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 30 * cPulse);
-      cg1.addColorStop(0, 'rgba(136,196,219,0.14)');
-      cg1.addColorStop(0.6, 'rgba(136,196,219,0.04)');
-      cg1.addColorStop(1, 'rgba(136,196,219,0)');
-      ctx2.fillStyle = cg1;
+      // ── Dark teal circular background ──
+      var bgG = ctx2.createRadialGradient(scx, scy, 0, scx, scy, CS / 2);
+      bgG.addColorStop(0, '#12474e');
+      bgG.addColorStop(0.55, '#0d3a40');
+      bgG.addColorStop(1, '#081e22');
+      ctx2.fillStyle = bgG;
       ctx2.beginPath();
-      ctx2.arc(scx, scy, 30 * cPulse, 0, Math.PI * 2);
+      ctx2.arc(scx, scy, CS / 2, 0, Math.PI * 2);
       ctx2.fill();
 
-      var cg2 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 15);
-      cg2.addColorStop(0, 'rgba(136,196,219,0.18)');
-      cg2.addColorStop(1, 'rgba(136,196,219,0.04)');
-      ctx2.fillStyle = cg2;
-      ctx2.beginPath();
-      ctx2.arc(scx, scy, 15, 0, Math.PI * 2);
-      ctx2.fill();
-
-      ctx2.fillStyle = 'rgba(4,65,71,0.3)';
-      ctx2.font = '600 5px Montserrat, sans-serif';
-      ctx2.textAlign = 'center';
-      ctx2.textBaseline = 'middle';
-      ctx2.fillText('YOUR', scx, scy - 3);
-      ctx2.fillText('JOURNEY', scx, scy + 3);
-
-      // Orbit rings with subtle pulse
-      for (var ri = 0; ri < orbits.length; ri++) {
-        var ro = orbits[ri];
-        var rAlpha = 0.07 + Math.sin(t * 0.7 + ri * 0.5) * 0.03;
-        ctx2.strokeStyle = 'rgba(' + ro.rgb.r + ',' + ro.rgb.g + ',' + ro.rgb.b + ',' + rAlpha + ')';
-        ctx2.lineWidth = 0.6;
-        ctx2.setLineDash([2, 4]);
+      // ── Twinkling stars ──
+      for (var si = 0; si < bgStars.length; si++) {
+        var bs = bgStars[si];
+        ctx2.globalAlpha = 0.12 + Math.sin(t * 1.4 + bs.ph) * 0.12;
+        ctx2.fillStyle = '#fff';
         ctx2.beginPath();
-        ctx2.arc(scx, scy, ro.radius, 0, Math.PI * 2);
+        ctx2.arc(bs.x, bs.y, bs.s, 0, Math.PI * 2);
+        ctx2.fill();
+      }
+      ctx2.globalAlpha = 1;
+
+      // ── Orbit rings ──
+      for (var oi = 0; oi < ORBIT_SPECS.length; oi++) {
+        var os = ORBIT_SPECS[oi];
+        var pc = PILLARS_DATA[oi];
+        var rgb = pillarRgb[oi];
+        var oA = 0.18 + Math.sin(t * 0.5 + oi * 1.3) * 0.06;
+        ctx2.strokeStyle = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',' + oA + ')';
+        ctx2.lineWidth = 0.8;
+        ctx2.beginPath();
+        ctx2.ellipse(scx, scy, os.rx, os.ry, 0, 0, Math.PI * 2);
         ctx2.stroke();
       }
-      ctx2.setLineDash([]);
 
-      // Floating micro-particles
-      for (var fi = 0; fi < sParticles.length; fi++) {
-        var fp = sParticles[fi];
-        fp.x += Math.cos(fp.drift) * fp.spd * 0.04;
-        fp.y += Math.sin(fp.drift) * fp.spd * 0.04;
-        fp.drift += (Math.random() - 0.5) * 0.03;
-        var fDist = Math.sqrt((fp.x - scx) * (fp.x - scx) + (fp.y - scy) * (fp.y - scy));
-        if (fDist > sMaxR + 8 || fDist < sMinR * 0.25) fp.drift += Math.PI;
-        var fA = fp.alpha * (0.4 + Math.sin(t * 1.8 + fi) * 0.6);
-        ctx2.fillStyle = 'rgba(' + fp.rgb.r + ',' + fp.rgb.g + ',' + fp.rgb.b + ',' + fA + ')';
-        ctx2.beginPath();
-        ctx2.arc(fp.x, fp.y, fp.sz, 0, Math.PI * 2);
-        ctx2.fill();
-      }
+      // ── Center Sun (Purpose) ──
+      var cP = 1 + Math.sin(t * 1.2) * 0.07;
+      var sg1 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 38 * cP);
+      sg1.addColorStop(0, 'rgba(190,160,230,0.3)');
+      sg1.addColorStop(0.5, 'rgba(176,143,212,0.1)');
+      sg1.addColorStop(1, 'rgba(176,143,212,0)');
+      ctx2.fillStyle = sg1;
+      ctx2.beginPath();
+      ctx2.arc(scx, scy, 38 * cP, 0, Math.PI * 2);
+      ctx2.fill();
 
-      // Orbiting ritual dots with trails and glow
-      for (var di = 0; di < orbits.length; di++) {
-        var d = orbits[di];
-        d.angle += d.speed;
-        var dx = scx + d.radius * Math.cos(d.angle);
-        var dy = scy + d.radius * Math.sin(d.angle);
+      var sg2 = ctx2.createRadialGradient(scx, scy, 0, scx, scy, 24 * cP);
+      sg2.addColorStop(0, 'rgba(210,185,245,0.8)');
+      sg2.addColorStop(0.5, 'rgba(176,143,212,0.45)');
+      sg2.addColorStop(1, 'rgba(140,110,180,0.1)');
+      ctx2.fillStyle = sg2;
+      ctx2.beginPath();
+      ctx2.arc(scx, scy, 24 * cP, 0, Math.PI * 2);
+      ctx2.fill();
 
-        d.trail.push({ x: dx, y: dy });
-        if (d.trail.length > 18) d.trail.shift();
+      ctx2.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx2.font = '700 8px Montserrat, sans-serif';
+      ctx2.textAlign = 'center';
+      ctx2.textBaseline = 'middle';
+      ctx2.fillText('PURPOSE', scx, scy);
 
-        // Trail
-        for (var ti = 0; ti < d.trail.length; ti++) {
-          var tA = (ti / d.trail.length) * 0.12;
-          var tS = (ti / d.trail.length) * 1.6;
-          ctx2.fillStyle = 'rgba(' + d.rgb.r + ',' + d.rgb.g + ',' + d.rgb.b + ',' + tA + ')';
+      // ── Pillar Hearts orbiting with moons ──
+      for (var pi = 0; pi < PILLARS_DATA.length; pi++) {
+        var p = PILLARS_DATA[pi];
+        var os = ORBIT_SPECS[pi];
+        var spd = 0.055 + (PILLARS_DATA.length - pi) * 0.012;
+        var ang = p.start + t * spd * (pi % 2 === 0 ? 1 : -1);
+        var hx = scx + os.rx * Math.cos(ang);
+        var hy = scy + os.ry * Math.sin(ang);
+
+        drawHeart(hx, hy, 14, p.color);
+
+        ctx2.font = '700 6px Montserrat, sans-serif';
+        ctx2.fillStyle = p.color;
+        ctx2.textAlign = 'center';
+        ctx2.textBaseline = 'bottom';
+        ctx2.fillText(p.name, hx, hy - 12);
+
+        for (var mi = 0; mi < p.moons.length; mi++) {
+          var mAng = t * 0.45 + (mi * Math.PI * 2 / p.moons.length);
+          var mDist = 17 + mi * 1.2;
+          var mx = hx + Math.cos(mAng) * mDist;
+          var my = hy + Math.sin(mAng) * mDist;
+          ctx2.fillStyle = 'rgba(255,255,255,0.5)';
           ctx2.beginPath();
-          ctx2.arc(d.trail[ti].x, d.trail[ti].y, tS, 0, Math.PI * 2);
+          ctx2.arc(mx, my, 1.4, 0, Math.PI * 2);
           ctx2.fill();
+          ctx2.font = '400 4px Montserrat, sans-serif';
+          ctx2.fillStyle = 'rgba(255,255,255,0.35)';
+          ctx2.textBaseline = 'middle';
+          ctx2.textAlign = 'left';
+          ctx2.fillText(p.moons[mi], mx + 3, my);
         }
 
-        // Glow halo
-        var gP = 1 + Math.sin(t * 2 + d.pulsePhase) * 0.25;
-        var grd = ctx2.createRadialGradient(dx, dy, 0, dx, dy, 7 * gP);
-        grd.addColorStop(0, 'rgba(' + d.rgb.r + ',' + d.rgb.g + ',' + d.rgb.b + ',0.25)');
-        grd.addColorStop(1, 'rgba(' + d.rgb.r + ',' + d.rgb.g + ',' + d.rgb.b + ',0)');
-        ctx2.fillStyle = grd;
-        ctx2.beginPath();
-        ctx2.arc(dx, dy, 7 * gP, 0, Math.PI * 2);
-        ctx2.fill();
+        var rAng = ang + Math.PI;
+        var rX = scx + os.rx * 0.88 * Math.cos(rAng);
+        var rY = scy + os.ry * 0.88 * Math.sin(rAng);
+        ctx2.font = '500 4.5px Montserrat, sans-serif';
+        ctx2.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx2.textAlign = 'center';
+        ctx2.textBaseline = 'middle';
+        ctx2.fillText(p.ritual.toUpperCase(), rX, rY);
+      }
 
-        // Dot body
-        ctx2.globalAlpha = 0.8;
-        ctx2.fillStyle = d.color;
-        ctx2.beginPath();
-        ctx2.arc(dx, dy, 2.8, 0, Math.PI * 2);
-        ctx2.fill();
-        ctx2.globalAlpha = 1;
-
-        // White center highlight
-        ctx2.fillStyle = 'rgba(255,255,255,0.9)';
-        ctx2.beginPath();
-        ctx2.arc(dx, dy, 1.1, 0, Math.PI * 2);
-        ctx2.fill();
+      // ── Galaxy: Sister community ──
+      for (var gi = 0; gi < SISTERS_GALAXY.length; gi++) {
+        var gAng = (gi * Math.PI * 2 / SISTERS_GALAXY.length) + t * 0.018;
+        var gR = 152 + Math.sin(gi * 2.1 + t * 0.3) * 5;
+        var gx = scx + gR * Math.cos(gAng);
+        var gy = scy + gR * Math.sin(gAng) * 0.86;
+        var gDist = Math.sqrt((gx-scx)*(gx-scx)+(gy-scy)*(gy-scy));
+        if (gDist < CS/2 - 8) {
+          ctx2.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx2.lineWidth = 0.4;
+          ctx2.beginPath();
+          ctx2.moveTo(gx, gy);
+          ctx2.lineTo(scx + (gx-scx)*0.3, scy + (gy-scy)*0.3);
+          ctx2.stroke();
+          ctx2.strokeStyle = 'rgba(255,255,255,0.2)';
+          ctx2.lineWidth = 0.5;
+          ctx2.beginPath();
+          ctx2.arc(gx, gy, 5, 0, Math.PI * 2);
+          ctx2.stroke();
+          ctx2.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx2.fill();
+          ctx2.font = '500 4px Montserrat, sans-serif';
+          ctx2.fillStyle = 'rgba(255,255,255,0.3)';
+          ctx2.textAlign = 'center';
+          ctx2.textBaseline = 'top';
+          ctx2.fillText(SISTERS_GALAXY[gi], gx, gy + 8);
+        }
       }
 
       sAnimId = requestAnimationFrame(drawSolar);
