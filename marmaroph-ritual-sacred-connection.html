@@ -306,7 +306,6 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
 <div id="splashLoader"><div class="sl-veil"></div><div class="sl-inner"><div class="sl-logo">Marmaroph</div><div class="sl-sub">Sacred Connection Ritual</div><div class="sl-spinner"></div></div></div>
 <canvas id="stars"></canvas>
-<div id="bgDeco" aria-hidden="true"></div>
 
 <!-- ═══════════════════════════════════════════════════ -->
 <!-- WELCOME — Quiz + Analyzer + Unlock                 -->
@@ -2076,20 +2075,6 @@ function drawSunCal(){
   requestAnimationFrame(frame);
 }
 
-/* ── Floating crystal hearts and roses ── */
-function buildBgDeco(){
-  var el=document.getElementById('bgDeco');if(!el||el.children.length)return;
-  var items=[['rose',84,6,80],['rose',-4,40,96],['rose',80,70,70],['rose',30,20,44],['rose',4,92,60]];
-  items.forEach(function(it,i){
-    var im=document.createElement('img');im.src='img/sc-rose.svg';im.alt='';
-    im.className='bgd';im.style.left=it[1]+'%';im.style.top=it[2]+'%';im.style.width=it[3]+'px';
-    im.style.setProperty('--r',(Math.round(Math.random()*50)-25)+'deg');
-    im.style.animationDuration=(14+i*2.3)+'s';im.style.animationDelay=(-i*1.7)+'s';
-    im.style.opacity=it[0]==='rose'?.42:(it[3]>60?.26:.34);
-    el.appendChild(im);
-  });
-}
-document.addEventListener('DOMContentLoaded',buildBgDeco);
 
 /* ── Journey | Practice feature flag ── */
 (function(){
