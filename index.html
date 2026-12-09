@@ -917,6 +917,182 @@
   body.mm-jp .mm-jp-only.mm-jp-grid { display: grid !important; }
   body.mm-jp .mm-jp-hide { display: none !important; }
 
+  /* ══════════ HOME V2 — ivory sanctuary ══════════ */
+  .home-legacy { display: none !important; }
+  #mainArea.on-home, .main:has(#sec-home.active) { background: #ffffff; }
+  .hv { --ivory:#fbf8f3; --ink:#0c3338; --ink2:#4b6366; --hair:rgba(4,65,71,0.10); --copper:#b07a45; --copper2:#c9a24e;
+        position: relative; z-index: 6; background: #ffffff; min-height: 100%; padding-bottom: 40px; color: var(--ink); overflow: hidden; }
+  .hv-hero { position: relative; height: 680px; margin-bottom: -96px; }
+  .hv-cover { position: absolute; top: 54px; left: 0; right: 0; width: 100%; height: calc(100% - 54px); object-fit: cover; object-position: center top; display: block;
+    -webkit-mask-image: linear-gradient(180deg,transparent 0,#000 70px,#000 72%,transparent 100%); mask-image: linear-gradient(180deg,transparent 0,#000 70px,#000 72%,transparent 100%);
+    animation: hvCoverIn 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes hvCoverIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+  .hv-sparkles { position: absolute; inset: 0 0 30% 0; pointer-events: none; }
+  .hv-spark { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #d9a865; box-shadow: 0 0 6px 2px rgba(217,168,101,0.45); opacity: 0; animation: hvSpark 4s ease-in-out infinite; }
+  @keyframes hvSpark { 0%,100% { opacity: 0; transform: scale(.4); } 50% { opacity: .9; transform: scale(1); } }
+  .hv-greet { position: absolute; left: 0; right: 0; bottom: 112px; text-shadow: 0 0 18px #fff, 0 0 30px #fff; text-align: center; padding: 0 28px; }
+  .hv-greet-eyebrow { font-family: var(--fb); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--copper); font-weight: 500; }
+  .hv-greet-title { font-family: var(--fh); font-weight: 500; font-size: 34px; line-height: 1.1; color: var(--ink); margin: 6px 0 4px; }
+  .hv-greet-name { font-style: italic; color: #0a6b72; }
+  .hv-greet-sub { font-family: var(--fb); font-size: 12px; font-weight: 300; color: var(--ink2); letter-spacing: .3px; }
+
+  .hv-sec { position: relative; max-width: 520px; margin: 0 auto 44px; padding: 0 22px; animation: hvRise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hv-sec-wide { max-width: 560px; padding: 0; }
+  .hv-sec-wide .hv-sec-head { padding: 0 22px; }
+  @keyframes hvRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hv-sec-head { margin-bottom: 16px; }
+  .hv-sec-head.center { text-align: center; }
+  .hv-eyebrow { font-family: var(--fb); font-size: 9.5px; font-weight: 500; letter-spacing: 2.6px; text-transform: uppercase; color: var(--copper); }
+  .hv-title { font-family: var(--fh); font-size: 28px; font-weight: 500; color: var(--ink); line-height: 1.15; margin-top: 4px; letter-spacing: -.2px; }
+  .hv-lead { font-size: 12px; font-weight: 300; line-height: 1.65; color: var(--ink2); max-width: 340px; margin: 8px auto 0; }
+
+  /* current ritual */
+  .hv-current-wrap { margin-top: 0; }
+  .hv-current { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 24px; background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(176,122,69,0.18);
+    box-shadow: 0 18px 50px -20px rgba(4,65,71,0.28), inset 0 1px 0 rgba(255,255,255,.9); }
+  .hv-ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+  .hv-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .hv-ring-track { fill: none; stroke: rgba(4,65,71,0.08); stroke-width: 4; }
+  .hv-ring-fill { fill: none; stroke: #0a6b72; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 232.5; stroke-dashoffset: 232.5; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1); }
+  .hv-ring-icon { position: absolute; inset: 9px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 28px; background: var(--ivory); }
+  .hv-ring-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .hv-current-info { flex: 1; min-width: 0; }
+  .hv-current-name { font-family: var(--fh); font-size: 24px; font-weight: 600; color: var(--ink); line-height: 1.1; margin: 3px 0 4px; }
+  .hv-current-meta { font-size: 11px; color: var(--ink2); font-weight: 300; }
+  .hv-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .hv-tag { font-size: 8.5px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; border: 1px solid currentColor; opacity: .9; }
+  .hv-cta { width: 100%; margin-top: 12px; padding: 16px 20px; border: none; border-radius: 18px; cursor: pointer;
+    background: linear-gradient(120deg,#033039 0%,#044147 45%,#0a6b72 100%); color: #fff; font-family: var(--fb); font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    box-shadow: 0 14px 30px -14px rgba(4,65,71,.7); position: relative; overflow: hidden; display: flex; justify-content: center; gap: 10px; align-items: center; }
+  .hv-cta::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent); animation: hvShine 4.5s ease-in-out 1.5s infinite; }
+  @keyframes hvShine { 0% { left: -60%; } 40%,100% { left: 130%; } }
+  .hv-cta span { color: #e0b98a; font-size: 15px; }
+
+  /* universe */
+  .hv-toggle { position: relative; display: flex; width: 250px; margin: 18px auto 6px; padding: 4px; border-radius: 30px; border: 1px solid var(--hair); background: rgba(251,248,243,.7); }
+  .hv-toggle-btn { flex: 1; position: relative; z-index: 1; border: none; background: none; padding: 9px 0; font-family: var(--fb); font-size: 10.5px; letter-spacing: 1px; font-weight: 500; color: var(--ink2); cursor: pointer; transition: color .4s; }
+  .hv-toggle-btn.active { color: #fff; }
+  .hv-toggle-glide { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 26px; background: linear-gradient(120deg,#044147,#0a6b72); transition: transform .5s cubic-bezier(.6,.05,.3,1); box-shadow: 0 6px 16px -6px rgba(4,65,71,.6); }
+  .hv-toggle.galaxy .hv-toggle-glide { transform: translateX(100%); }
+  .hv-canvas-wrap { position: relative; margin: 0 -22px; touch-action: pan-y; }
+  #hvUniverse { display: block; width: 100%; height: 360px; cursor: grab; }
+  #hvUniverse:active { cursor: grabbing; }
+  .hv-balance { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink2); font-weight: 400; pointer-events: none; transition: opacity .5s; }
+  .hv-balance b { font-family: var(--fh); font-size: 18px; color: var(--copper); font-weight: 600; letter-spacing: 0; }
+  .hv-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 14px; transition: opacity .4s; }
+  .hv-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 20px; border: 1px solid var(--hair); background: transparent; font-family: var(--fb); font-size: 10.5px; color: var(--ink2); cursor: pointer; transition: all .3s; }
+  .hv-chip i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .hv-chip.on { border-color: currentColor; background: rgba(255,255,255,.9); box-shadow: 0 6px 18px -8px rgba(4,65,71,.35); }
+  .hv-sheet { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .6s cubic-bezier(.2,.7,.2,1), opacity .4s, margin .4s; }
+  .hv-sheet.open { max-height: 420px; opacity: 1; margin-top: 16px; }
+  .hv-sheet-card { position: relative; padding: 20px 20px 18px; border-radius: 22px; background: linear-gradient(160deg,rgba(255,255,255,.95),rgba(251,248,243,.9)); border: 1px solid var(--hair); box-shadow: 0 20px 44px -24px rgba(4,65,71,.35); }
+  .hv-sheet-x { position: absolute; top: 12px; right: 14px; border: none; background: none; font-size: 18px; color: var(--ink2); cursor: pointer; line-height: 1; }
+  .hv-sheet-k { font-size: 9px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 500; }
+  .hv-sheet-t { font-family: var(--fh); font-size: 24px; font-weight: 600; color: var(--ink); margin: 3px 0 6px; }
+  .hv-sheet-d { font-size: 12px; line-height: 1.65; color: var(--ink2); font-weight: 300; }
+  .hv-moons { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; }
+  .hv-moon { font-size: 10px; padding: 4px 10px; border-radius: 14px; background: rgba(4,65,71,.05); color: var(--ink); }
+  .hv-sheet-btn { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 22px; border: none; cursor: pointer; font-family: var(--fb); font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 500; color: #fff; background: linear-gradient(120deg,#044147,#0a6b72); }
+  .hv-sheet-btn.soft { background: transparent; color: var(--ink); border: 1px solid var(--hair); }
+
+  /* quiz — transparent */
+  .hv-quiz-dots { display: flex; gap: 6px; justify-content: center; margin: -2px 0 18px; }
+  .hv-quiz-dots i { width: 22px; height: 3px; border-radius: 3px; background: rgba(4,65,71,.1); transition: background .5s; }
+  .hv-quiz-dots i.on { background: linear-gradient(90deg,#b07a45,#c9a24e); }
+  .hv-quiz-stage { min-height: 240px; position: relative; }
+  .hv-q { animation: hvQIn .55s cubic-bezier(.2,.7,.2,1) both; }
+  .hv-q.out { animation: hvQOut .35s ease both; }
+  @keyframes hvQIn { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  @keyframes hvQOut { to { opacity: 0; transform: translateX(-26px); } }
+  .hv-q-text { font-family: var(--fh); font-size: 21px; font-style: italic; text-align: center; color: var(--ink); margin-bottom: 14px; line-height: 1.3; }
+  .hv-q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .hv-opt { padding: 14px 12px; min-height: 64px; border-radius: 18px; border: 1px solid var(--hair); background: transparent; cursor: pointer; text-align: left; font-family: var(--fb); font-size: 11.5px; color: var(--ink); line-height: 1.35; transition: all .3s; position: relative; overflow: hidden; }
+  .hv-opt b { display: block; font-size: 16px; margin-bottom: 3px; font-weight: 400; }
+  .hv-opt:hover, .hv-opt:active { border-color: rgba(176,122,69,.5); transform: translateY(-1px); }
+  .hv-opt.picked { border-color: var(--pc,#0a6b72); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc,#0a6b72) 15%, transparent); }
+  .hv-res { text-align: center; }
+  .hv-res-orb { width: 92px; height: 92px; margin: 2px auto 12px; border-radius: 50%; position: relative; animation: hvPulse 3s ease-in-out infinite; }
+  @keyframes hvPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .hv-res-k { font-size: 9.5px; letter-spacing: 2.6px; text-transform: uppercase; font-weight: 500; }
+  .hv-res-t { font-family: var(--fh); font-size: 27px; font-weight: 600; margin: 2px 0 6px; color: var(--ink); }
+  .hv-res-d { font-size: 12px; line-height: 1.65; color: var(--ink2); font-weight: 300; max-width: 330px; margin: 0 auto; }
+  .hv-res-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+  /* sister */
+  .hv-sister { display: flex; gap: 16px; align-items: center; padding: 18px; border-radius: 24px; cursor: pointer;
+    background: linear-gradient(135deg,rgba(227,150,173,.10),rgba(201,162,78,.08) 60%,rgba(255,255,255,0)); border: 1px solid rgba(196,96,127,.16); transition: transform .3s; }
+  .hv-sister:active { transform: scale(.99); }
+  .hv-sister-av { width: 70px; height: 70px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; background: #fff; position: relative; overflow: hidden;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px rgba(196,96,127,.45), 0 12px 26px -10px rgba(196,96,127,.5); }
+  .hv-sister-av img { width: 100%; height: 100%; object-fit: cover; }
+  .hv-sister-name { font-family: var(--fh); font-size: 25px; font-weight: 600; background: linear-gradient(120deg,#c4607f,#b07a45); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; }
+  .hv-sister-role { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink2); margin-top: 2px; }
+  .hv-sister-bio { font-size: 11.5px; color: var(--ink2); font-weight: 300; line-height: 1.55; margin-top: 6px; }
+  .hv-sister-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .hv-ghost { flex: 1; text-align: center; text-decoration: none; padding: 12px 10px; border-radius: 16px; border: 1px solid var(--hair); background: transparent; font-family: var(--fb); font-size: 10.5px; letter-spacing: .8px; color: var(--ink); cursor: pointer; }
+
+  /* progress */
+  .hv-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .hv-stat { padding: 16px 8px 14px; border-radius: 20px; text-align: center; background: var(--ivory); border: 1px solid rgba(176,122,69,.12); }
+  .hv-stat-num { font-family: var(--fh); font-size: 32px; font-weight: 600; color: var(--ink); line-height: 1; }
+  .hv-stat-num small { font-size: 16px; color: var(--ink2); font-weight: 400; }
+  .hv-stat-lbl { font-size: 8.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink2); margin-top: 6px; }
+  .hv-bars { margin-top: 18px; display: flex; flex-direction: column; gap: 11px; }
+  .hv-bar-row { display: grid; grid-template-columns: 74px 1fr 38px; gap: 10px; align-items: center; font-size: 10.5px; color: var(--ink); letter-spacing: .6px; }
+  .hv-bar-track { height: 6px; border-radius: 6px; background: rgba(4,65,71,.06); overflow: hidden; }
+  .hv-bar-fill { height: 100%; width: 0; border-radius: 6px; transition: width 1.6s cubic-bezier(.2,.7,.2,1); }
+  .hv-bar-pct { text-align: right; color: var(--ink2); font-size: 10px; }
+  .hv-link { display: block; margin: 16px auto 0; border: none; background: none; font-family: var(--fb); font-size: 10.5px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--copper); cursor: pointer; }
+
+  /* my rituals */
+  .hv-rituals { display: flex; gap: 12px; overflow-x: auto; padding: 4px 22px 18px; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hv-rituals::-webkit-scrollbar { display: none; }
+  .hv-rc { flex: 0 0 168px; scroll-snap-align: start; border-radius: 24px; padding: 16px 14px 14px; position: relative; cursor: pointer; background: #fff; border: 1px solid var(--hair); box-shadow: 0 14px 30px -22px rgba(4,65,71,.45); transition: transform .3s; }
+  .hv-rc:active { transform: scale(.98); }
+  .hv-rc.cur { background: linear-gradient(165deg,#044147,#0a6b72); border-color: transparent; color: #fff; }
+  .hv-rc.soon { opacity: .55; box-shadow: none; background: var(--ivory); }
+  .hv-rc-ic { width: 54px; height: 54px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 24px; background: var(--ivory); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--rc,#0a6b72); }
+  .hv-rc-ic img { width: 100%; height: 100%; object-fit: cover; }
+  .hv-rc-name { font-family: var(--fh); font-size: 18px; font-weight: 600; line-height: 1.15; margin: 12px 0 4px; min-height: 42px; color: var(--ink); }
+  .hv-rc.cur .hv-rc-name { color: #fff; }
+  .hv-rc-pillar { font-size: 8.5px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 500; color: var(--rc); }
+  .hv-rc.cur .hv-rc-pillar { color: #e0b98a; }
+  .hv-rc-status { position: absolute; top: 14px; right: 12px; font-size: 7.5px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 600; padding: 4px 8px; border-radius: 10px; background: rgba(4,65,71,.06); color: var(--ink2); }
+  .hv-rc.cur .hv-rc-status { background: rgba(224,185,138,.2); color: #f1d3ac; }
+  .hv-rc.done .hv-rc-status { background: rgba(58,159,112,.12); color: #2f8a5f; }
+  .hv-rc-bar { height: 3px; border-radius: 3px; background: rgba(255,255,255,.2); margin-top: 12px; overflow: hidden; }
+  .hv-rc-bar i { display: block; height: 100%; background: #e0b98a; }
+  .hv-foot { text-align: center; font-family: var(--fh); font-style: italic; font-size: 13px; color: var(--ink2); opacity: .8; padding: 0 20px 10px; }
+
+  /* header over ivory home */
+  @media (max-width: 768px) {
+    .mobile-header.header-home { border-bottom: none !important; background: linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0)); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .mobile-header.header-home.scrolled { background: rgba(250,246,240,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(176,122,69,0.14); }
+    .mobile-header.header-home .menu-btn { color: #044147; }
+    .mobile-header.header-home .mobile-menu:not(.open) { border-bottom-width: 0; }
+    .mobile-header.header-home .mobile-av { border-color: rgba(176,122,69,0.4); color: #044147; background: #fff; }
+  }
+
+  /* ══ Bottom menu — always visible on phones ══ */
+  .jp-tab-bar.hv-nav { display: none; position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 300; padding: 0; border: 1px solid rgba(224,185,138,0.22); border-radius: 26px;
+    background: linear-gradient(110deg, rgba(3,48,57,0.94), rgba(4,65,71,0.94) 55%, rgba(10,107,114,0.92)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 18px 40px -12px rgba(2,30,34,0.55); }
+  .hv-nav .jp-tab-bar-inner { height: 64px; max-width: 520px; }
+  .hv-nav .jp-tab { position: relative; color: rgba(214,232,233,0.55); font-size: 8.5px; letter-spacing: 1px; text-transform: uppercase; gap: 4px; min-width: 56px; }
+  .hv-nav .jp-tab .jp-tab-icon { opacity: .75; font-size: 18px; }
+  .hv-nav .jp-tab.active { color: #f1d3ac; }
+  .hv-nav .jp-tab.active .jp-tab-icon { opacity: 1; }
+  .hv-nav .jp-tab.active::after { content: ''; position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 50%; background: #e0b98a; box-shadow: 0 0 8px #e0b98a; }
+  .hv-nav .jp-tab.hv-home-tab .jp-tab-icon { width: 46px; height: 46px; margin-top: -26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 1;
+    background: radial-gradient(circle at 35% 30%, #f6dcb6, #c9965f 70%); color: #044147; box-shadow: 0 0 0 4px #fff, 0 10px 22px -6px rgba(176,122,69,.7); }
+  .hv-nav .jp-tab.hv-home-tab.active::after { display: none; }
+  @media (max-width: 768px) {
+    .jp-tab-bar.hv-nav { display: block !important; }
+    .main { padding-bottom: 96px; }
+  }
+  @media (min-width: 769px) { .jp-tab-bar.hv-nav { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -929,7 +1105,7 @@
 <div class="app" id="app">
 
   <!-- Mobile header -->
-  <div class="mobile-header">
+  <div class="mobile-header header-home">
     <button class="menu-btn" id="menuBtn">&#9776;</button>
     <div class="mobile-title"><img src="logo-copper.png" alt="Marmaroph" style="height:52px;vertical-align:middle;opacity:0.95"></div>
     <div class="mobile-av" id="mobileAv" onclick="document.getElementById('avatarInput').click()"><span id="mobileAvInit">MA</span></div>
@@ -946,7 +1122,7 @@
   </div>
 
   <!-- Bottom tab bar (JP flag) -->
-  <nav class="jp-tab-bar mm-jp-only" id="jpTabBar">
+  <nav class="jp-tab-bar hv-nav" id="jpTabBar">
     <div class="jp-tab-bar-inner">
       <button class="jp-tab" data-sec="quiz" onclick="jpTabNav('quiz',this)">
         <span class="jp-tab-icon">&#10070;</span>
@@ -956,7 +1132,7 @@
         <span class="jp-tab-icon">&#10022;</span>
         <span class="jp-tab-label">Rituals</span>
       </button>
-      <button class="jp-tab active" data-sec="home" onclick="jpTabNav('home',this)">
+      <button class="jp-tab hv-home-tab active" data-sec="home" onclick="jpTabNav('home',this)">
         <span class="jp-tab-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="currentColor" opacity="0.3"/></svg></span>
         <span class="jp-tab-label">Sanctuary</span>
       </button>
@@ -995,13 +1171,111 @@
   </div>
 
   <!-- Main -->
-  <div class="main" id="mainArea">
+  <div class="main on-home" id="mainArea">
     <!-- Celestial background canvas -->
     <div class="celestial-canvas" id="celestialCanvas"></div>
 
     <!-- ═══ HOME SANCTUARY CLUB (white bg + flowers + mascots) ═══ -->
     <div class="section active" id="sec-home">
-      <div class="home-bg">
+      <!-- ═══ HOME V2 — ivory sanctuary (Dec 2026) ═══ -->
+      <div class="hv" id="homeV2">
+
+        <!-- Hero cover -->
+        <div class="hv-hero">
+          <img class="hv-cover" src="img/home-cover-peacock.jpg" alt="" fetchpriority="high"/>
+          <div class="hv-sparkles" id="hvSparkles" aria-hidden="true"></div>
+          <div class="hv-greet">
+            <div class="hv-greet-eyebrow" id="hvDate">&nbsp;</div>
+            <h1 class="hv-greet-title"><span id="hvGreeting">Welcome home</span><span class="hv-greet-name" id="hvName"></span></h1>
+            <div class="hv-greet-sub" id="hvGreetSub">Ten quiet minutes for you today.</div>
+          </div>
+        </div>
+
+        <!-- Current ritual -->
+        <section class="hv-sec hv-current-wrap">
+          <div class="hv-current" id="hvCurrent">
+            <div class="hv-ring" id="hvCurRing">
+              <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="37" class="hv-ring-track"/><circle cx="42" cy="42" r="37" class="hv-ring-fill" id="hvCurRingFill"/></svg>
+              <div class="hv-ring-icon" id="hvCurIcon"></div>
+            </div>
+            <div class="hv-current-info">
+              <div class="hv-eyebrow">Your current ritual</div>
+              <div class="hv-current-name" id="hvCurName">Choose your first ritual</div>
+              <div class="hv-current-meta" id="hvCurMeta">Take the quiz below to find where to begin</div>
+              <div class="hv-tags" id="hvCurTags"></div>
+            </div>
+          </div>
+          <button class="hv-cta" id="hvCurBtn" onclick="hvBeginCurrent()">Begin today's ritual <span>&#8594;</span></button>
+        </section>
+
+        <!-- Wellness Universe -->
+        <section class="hv-sec hv-universe">
+          <div class="hv-sec-head center">
+            <div class="hv-eyebrow">&#10022; Your Wellness Universe &#10022;</div>
+            <h2 class="hv-title" id="hvUniTitle">Every pillar orbits you</h2>
+            <p class="hv-lead" id="hvUniLead">Each orbit is a pillar of your life. Each planet is a ritual that makes it stronger. Tap a planet, drag to spin.</p>
+          </div>
+          <div class="hv-toggle" role="tablist">
+            <button class="hv-toggle-btn active" data-mode="sky" onclick="hvSetMode('sky',this)">My Sky</button>
+            <button class="hv-toggle-btn" data-mode="galaxy" onclick="hvSetMode('galaxy',this)">The Sisterhood</button>
+            <span class="hv-toggle-glide"></span>
+          </div>
+          <div class="hv-canvas-wrap" id="hvCanvasWrap">
+            <canvas id="hvUniverse" aria-label="Your wellness universe: Purpose and Ground at the centre, five pillar orbits with ritual planets"></canvas>
+            <div class="hv-balance" id="hvBalance"><b id="hvBalanceNum">0</b> of 5 orbits glowing</div>
+          </div>
+          <div class="hv-chips" id="hvChips"></div>
+          <div class="hv-sheet" id="hvSheet" aria-live="polite"></div>
+        </section>
+
+        <!-- Mini quiz -->
+        <section class="hv-sec hv-quiz" id="hvQuiz">
+          <div class="hv-sec-head center">
+            <div class="hv-eyebrow">A one-minute check-in</div>
+            <h2 class="hv-title">Which orbit is calling you?</h2>
+          </div>
+          <div class="hv-quiz-dots" id="hvQuizDots"><i></i><i></i><i></i></div>
+          <div class="hv-quiz-stage" id="hvQuizStage"></div>
+        </section>
+
+        <!-- Ritual Sister -->
+        <section class="hv-sec">
+          <div class="hv-sec-head"><div class="hv-eyebrow">Never alone</div><h2 class="hv-title">Your Ritual Sister</h2></div>
+          <div class="hv-sister" onclick="hvOpenSister()">
+            <div class="hv-sister-av" id="hvSisAv"><span>&#10022;</span></div>
+            <div class="hv-sister-info">
+              <div class="hv-sister-name" id="hvSisName">Meet her soon</div>
+              <div class="hv-sister-role" id="hvSisRole">Start a ritual and we'll match you</div>
+              <div class="hv-sister-bio" id="hvSisBio">Daily check-ins, reflections, and a friend who practices with you.</div>
+            </div>
+          </div>
+          <div class="hv-sister-actions">
+            <button class="hv-ghost" onclick="hvOpenSister()">Send today's check-in</button>
+            <a class="hv-ghost" href="https://wa.me/17865998908" target="_blank" rel="noopener">Sisters on WhatsApp</a>
+          </div>
+        </section>
+
+        <!-- Progress -->
+        <section class="hv-sec">
+          <div class="hv-sec-head"><div class="hv-eyebrow">Gently, consistently</div><h2 class="hv-title">Your Progress</h2></div>
+          <div class="hv-stats">
+            <div class="hv-stat"><div class="hv-stat-num" id="hvStatDays">0</div><div class="hv-stat-lbl">days practiced</div></div>
+            <div class="hv-stat"><div class="hv-stat-num" id="hvStatRituals">0</div><div class="hv-stat-lbl">rituals completed</div></div>
+            <div class="hv-stat"><div class="hv-stat-num" id="hvStatOrbits">0<small>/5</small></div><div class="hv-stat-lbl">orbits glowing</div></div>
+          </div>
+          <div class="hv-bars" id="hvBars"></div>
+          <button class="hv-link" onclick="jpTabNav('subscription',document.querySelector('.jp-tab[data-sec=subscription]'))">See my full progress &#8594;</button>
+        </section>
+
+        <!-- My Rituals -->
+        <section class="hv-sec hv-sec-wide">
+          <div class="hv-sec-head"><div class="hv-eyebrow">Your collection</div><h2 class="hv-title">My Rituals</h2></div>
+          <div class="hv-rituals" id="hvRituals"></div>
+        </section>
+
+        <div class="hv-foot">&#10022; 10 to 15 minutes a day &middot; backed by science &#10022;</div>
+      </div>
+      <div class="home-bg home-legacy">
 
         <!-- Cover image -->
         <img class="home-cover" src="img/home-cover.jpg" alt="" loading="lazy"/>
@@ -2396,7 +2670,7 @@ if ('serviceWorker' in navigator && !isInIframe) {
   navigator.serviceWorker.addEventListener('controllerchange', function() {
     if (!refreshing) { refreshing = true; window.location.reload(); }
   });
-  navigator.serviceWorker.register('sw.js?v=122').then(function(reg) {
+  navigator.serviceWorker.register('sw.js?v=123').then(function(reg) {
     reg.update();
   }).catch(function(){});
 }
@@ -2470,7 +2744,7 @@ function showInstallPrompt() {
 
   var banner = document.createElement('div');
   banner.id = 'installBanner';
-  var bannerBottom = (document.body.classList.contains('mm-jp') && window.innerWidth <= 768) ? '54px' : '0';
+  var bannerBottom = (window.innerWidth <= 768) ? '90px' : '0';
   banner.style.cssText = 'position:fixed;bottom:'+bannerBottom+';left:0;right:0;z-index:9999;background:linear-gradient(135deg,#033039,#044147);border-top:1px solid rgba(233,220,184,.2);padding:16px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 -4px 20px rgba(0,0,0,.3);animation:slideUp .4s ease';
 
   var style = document.createElement('style');
@@ -2881,6 +3155,7 @@ function navigate(sec,el){
   document.getElementById('sec-'+sec).classList.add('active');
   var hdr=document.querySelector('.mobile-header');
   if(hdr){if(sec==='home')hdr.classList.add('header-home');else hdr.classList.remove('header-home');}
+  var ma=document.getElementById('mainArea');if(ma)ma.classList.toggle('on-home',sec==='home');
   document.querySelectorAll('.sb-item').forEach(function(i){i.classList.remove('active');});
   if(el)el.classList.add('active');
   document.getElementById('mainArea').scrollTop=0;
@@ -3995,6 +4270,397 @@ function drawSolarSystem(ritualData) {
 var drawPillarWheel=drawSolarSystem;
 drawSolarSystem({completed:[],current:'',currentPct:0});
 
+// ══════════ HOME V2 — Wellness Universe, quiz, sister, progress, my rituals ══════════
+(function(){
+  var PILLARS = [
+    {key:'purpose', name:'Purpose', col:'#8a6bc4', soft:'#b593e6', r:0.30, desc:'Who you are beneath every role. Family, work and hobbies are branches; Purpose is the root.'},
+    {key:'nourish', name:'Nourish', col:'#3f93b3', soft:'#88c4db', r:0.47, desc:'How you feed and care for your body, slowly and kindly, without rules that make you anxious.'},
+    {key:'move',    name:'Move',    col:'#3a9f70', soft:'#6ec89b', r:0.63, desc:'Energy, strength and joy in your body, from morning light to the way you dance.'},
+    {key:'prosper', name:'Prosper', col:'#b8892f', soft:'#e3b860', r:0.79, desc:'Money, work and success built quietly, so security replaces worry.'},
+    {key:'connect', name:'Connect', col:'#c4607f', soft:'#e396ad', r:0.95, desc:'The people you love: your partner, family, friends and your sisters.'}
+  ];
+  var PROTECT = {key:'protect', name:'Sanctuary Protection', col:'#b0773f', r:1.06};
+  var PBY = {}; PILLARS.forEach(function(p){ PBY[p.key]=p; });
+  var RIT = [
+    {slug:'im-enough',          name:"I'm Enough",          p:'purpose', a:-2.3, moons:['Self-worth','Creativity']},
+    {slug:'bloom-in-gratitude', name:'Bloom in Gratitude',  p:'purpose', a:0.7,  moons:['Gratitude','Calm']},
+    {slug:'healing-heart',      name:'Healing Heart',       p:'purpose', a:2.5,  moons:['Release','Renewal']},
+    {slug:'mindful-eating',     name:'Mindful Eating',      p:'nourish', a:-0.8, moons:['Food','Self-care','Rest']},
+    {slug:'new-beginnings',     name:'New Beginnings',      p:'nourish', a:1.7,  moons:['Pregnancy','Body']},
+    {slug:'nurtured-mother',    name:'Nurtured Mother',     p:'nourish', a:3.5,  moons:['Baby','Energy']},
+    {slug:'energised-mornings', name:'Energized Mornings',  p:'move',    a:2.9,  moons:['Energy','Strength','Dance']},
+    {slug:'quiet-abundance',    name:'Quiet Abundance',     p:'prosper', a:0.4,  moons:['Money','Work','Success']},
+    {slug:'sacred-connection',  name:'Sacred Connection',   p:'connect', a:1.9,  moons:['Partner','Love']},
+    {slug:'kindred-bonds',      name:'Kindred Bonds',       p:'connect', a:-1.1, moons:['Family','Friends']},
+    {slug:'sanctuary-protection', name:'Sanctuary Protection', p:'protect', a:-0.35, moons:['Boundaries','Peace']}
+  ];
+  var RBY = {}; RIT.forEach(function(r){ RBY[r.slug]=r; });
+  var ACTIVE = ['quiet-abundance','mindful-eating','energised-mornings'];
+  var PICK = {purpose:'im-enough', nourish:'mindful-eating', move:'energised-mornings', prosper:'quiet-abundance', connect:'sacred-connection'};
+
+  var S = { current:'', completed:[], pct:0, day:0 };
+  var V = { mode:'sky', g:0, spin:0, vel:0, sel:null, focus:null, t0:performance.now(), visible:true, last:0 };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function status(slug){
+    if (slug===S.current) return 'current';
+    if (S.completed.indexOf(slug)!==-1) return 'done';
+    if (ACTIVE.indexOf(slug)!==-1) return 'open';
+    return 'soon';
+  }
+  function pcol(k){ return k==='protect' ? PROTECT.col : PBY[k].col; }
+  function lit(k){ return RIT.some(function(r){ return r.p===k && (r.slug===S.current || S.completed.indexOf(r.slug)!==-1); }); }
+  function iconFor(slug){ var r=(typeof RITUALS!=='undefined')&&RITUALS[slug]; return r ? r.icon : '&#10022;'; }
+
+  // ── Canvas ──
+  var cv, cx2, W=0, H=0, dpr=1, stars=[], galaxy=[], shoot=null;
+  function setup(){
+    cv=$('hvUniverse'); if(!cv) return false;
+    cx2=cv.getContext('2d'); resize();
+    for (var i=0;i<70;i++) stars.push({x:Math.random(),y:Math.random(),s:Math.random()*1.3+0.4,p:Math.random()*6.28,c:Math.random()<0.5});
+    var names=[]; if (typeof RITUALS!=='undefined') Object.keys(RITUALS).forEach(function(k){ if(RITUALS[k].sister) names.push({slug:k,n:RITUALS[k].sister.name,role:RITUALS[k].sister.role,e:RITUALS[k].sister.emoji}); });
+    for (var j=0;j<120;j++){
+      var arm=j%3, idx=Math.floor(j/3);
+      var ang=arm*2.094+idx*0.2+(Math.random()-0.5)*0.35, d=0.12+idx*0.022+Math.random()*0.05;
+      galaxy.push({a:ang,d:Math.min(d,1.02),s:Math.random()*1.4+0.6,p:Math.random()*6.28,sis:null});
+    }
+    names.forEach(function(nm,i){ var g=galaxy[i*9+4]; if(g){ g.sis=nm; g.s=2.6; } });
+    window.addEventListener('resize', resize);
+    bindPointer();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ V.visible=es[0].isIntersecting; }).observe(cv);
+    requestAnimationFrame(frame);
+    return true;
+  }
+  function resize(){
+    if(!cv) return; var w=cv.clientWidth||360; var h=Math.round(Math.min(w*0.47,230)*1.06*2*0.68+70); cv.style.height=h+'px';
+    dpr=Math.min(window.devicePixelRatio||1,2.5); W=w; H=h; cv.width=w*dpr; cv.height=h*dpr; cx2.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function geo(){ var R=Math.min(W*0.47,230); return {cx:W/2, cy:H/2-6, R:R, k:0.68}; }
+  function planetPos(r,t,G){
+    var p = r.p==='protect'?PROTECT:PBY[r.p];
+    var speed = 0.05/(p.r+0.25);
+    var th = r.a + (reduce?0:t*speed) + V.spin;
+    var depth = Math.sin(th);
+    return {x:G.cx+G.R*p.r*Math.cos(th), y:G.cy+G.R*p.r*G.k*depth, depth:depth, th:th, sc:1+0.16*depth};
+  }
+  function alphaFor(k){ return V.focus && V.focus!==k ? 0.18 : 1; }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!V.visible || document.hidden) return;
+    var t=(now-V.t0)/1000;
+    V.g += ((V.mode==='galaxy'?1:0)-V.g)*0.07;
+    if (Math.abs(V.vel)>0.0001 && !drag){ V.spin+=V.vel; V.vel*=0.94; }
+    var X=cx2; X.clearRect(0,0,W,H);
+    var G=geo();
+    // twinkling stars
+    for (var i=0;i<stars.length;i++){ var s=stars[i]; var a=0.15+0.45*(0.5+0.5*Math.sin(t*1.4+s.p));
+      X.globalAlpha=a; X.fillStyle=s.c?'#c9965f':'#5aa9b5'; X.beginPath(); X.arc(s.x*W,s.y*H,s.s,0,6.283); X.fill(); }
+    if (!reduce){
+      if (!shoot && Math.random()<0.004) shoot={x:Math.random()*W*0.6,y:Math.random()*H*0.3,l:0};
+      if (shoot){ shoot.l+=0.02; var sx=shoot.x+shoot.l*180, sy=shoot.y+shoot.l*70;
+        var gr=X.createLinearGradient(sx-50,sy-20,sx,sy); gr.addColorStop(0,'rgba(201,150,95,0)'); gr.addColorStop(1,'rgba(201,150,95,0.8)');
+        X.globalAlpha=Math.sin(Math.min(1,shoot.l)*3.14); X.strokeStyle=gr; X.lineWidth=1.2; X.beginPath(); X.moveTo(sx-50,sy-20); X.lineTo(sx,sy); X.stroke();
+        if (shoot.l>=1) shoot=null; }
+    }
+    X.globalAlpha=1;
+    if (V.g<0.98) drawSky(X,G,t,1-V.g);
+    if (V.g>0.02) drawGalaxy(X,G,t,V.g);
+    X.globalAlpha=1;
+  }
+
+  function drawSky(X,G,t,A){
+    X.save(); X.translate(G.cx,G.cy); var sc=1-0.15*(1-A); X.scale(sc,sc); X.translate(-G.cx,-G.cy);
+    // protection halo
+    X.globalAlpha=0.7*A*alphaFor('protect'); X.setLineDash([3,7]); X.strokeStyle=PROTECT.col; X.lineWidth=1;
+    X.beginPath(); X.ellipse(G.cx,G.cy,G.R*PROTECT.r,G.R*PROTECT.r*G.k,0,0,6.283); X.stroke(); X.setLineDash([]);
+    // orbits
+    PILLARS.forEach(function(p){
+      var on=lit(p.key), al=alphaFor(p.key)*A;
+      if (on){ X.globalAlpha=0.13*al; X.strokeStyle=p.soft; X.lineWidth=8; X.beginPath(); X.ellipse(G.cx,G.cy,G.R*p.r,G.R*p.r*G.k,0,0,6.283); X.stroke(); }
+      X.globalAlpha=(on?0.9:0.38)*al; X.strokeStyle=p.col; X.lineWidth=on?1.8:1;
+      X.beginPath(); X.ellipse(G.cx,G.cy,G.R*p.r,G.R*p.r*G.k,0,0,6.283); X.stroke();
+      if (V.focus===p.key){ // travelling light along focused orbit
+        var th=t*0.9; X.globalAlpha=A; X.fillStyle=p.col; X.shadowColor=p.col; X.shadowBlur=12;
+        X.beginPath(); X.arc(G.cx+G.R*p.r*Math.cos(th),G.cy+G.R*p.r*G.k*Math.sin(th),2.2,0,6.283); X.fill(); X.shadowBlur=0; }
+    });
+    // orbit labels (top of each ellipse)
+    X.font='600 8px Montserrat, sans-serif'; X.textAlign='center';
+    PILLARS.forEach(function(p){
+      var y=G.cy-G.R*p.r*G.k-4; X.globalAlpha=(lit(p.key)?0.95:0.6)*alphaFor(p.key)*A;
+      halo(X,spaced(p.name.toUpperCase()),G.cx,y,p.col);
+    });
+    var pos=RIT.map(function(r){ return {r:r,q:planetPos(r,t,G)}; });
+    pos.filter(function(o){return o.q.depth<0;}).sort(function(a,b){return a.q.depth-b.q.depth;}).forEach(function(o){ drawPlanet(X,o.r,o.q,t,A); });
+    drawSun(X,G,t,A);
+    pos.filter(function(o){return o.q.depth>=0;}).sort(function(a,b){return a.q.depth-b.q.depth;}).forEach(function(o){ drawPlanet(X,o.r,o.q,t,A); });
+    V._pos=pos; V._G=G;
+    X.restore();
+  }
+  function spaced(s){ return s.split('').join(String.fromCharCode(8202)); }
+  function halo(X,txt,x,y,col){ X.lineWidth=3.5; X.strokeStyle='rgba(255,255,255,0.92)'; X.strokeText(txt,x,y); X.fillStyle=col; X.fillText(txt,x,y); }
+  function drawSun(X,G,t,A){
+    var br=reduce?0.5:0.5+0.5*Math.sin(t*1.57); // ~4s breath — Ground
+    var al=(V.focus?0.35:1)*A;
+    for (var i=3;i>=1;i--){ X.globalAlpha=(0.05+0.04*br)*i*al; X.fillStyle='#b593e6'; X.beginPath(); X.arc(G.cx,G.cy,24+i*5+br*4,0,6.283); X.fill(); }
+    var g=X.createRadialGradient(G.cx-6,G.cy-7,2,G.cx,G.cy,26); g.addColorStop(0,'#fff4dc'); g.addColorStop(0.45,'#e8c690'); g.addColorStop(1,'#9b78d6');
+    X.globalAlpha=al; X.fillStyle=g; X.shadowColor='rgba(181,147,230,0.7)'; X.shadowBlur=18; X.beginPath(); X.arc(G.cx,G.cy,25,0,6.283); X.fill(); X.shadowBlur=0;
+    X.fillStyle='#ffffff'; X.textAlign='center'; X.font='600 7.5px Montserrat, sans-serif'; X.fillText(spaced('PURPOSE'),G.cx,G.cy+1);
+    X.font='500 6px Montserrat, sans-serif'; X.globalAlpha=0.9*al; X.fillText(spaced('+ GROUND'),G.cx,G.cy+9);
+  }
+  function drawPlanet(X,r,q,t,A){
+    var st=status(r.slug), col=pcol(r.p), soft=r.p==='protect'?'#e0b98a':PBY[r.p].soft;
+    var al=alphaFor(r.p)*A, rad=(st==='current'?11:st==='soon'?6:8.5)*q.sc;
+    var selected = V.sel && V.sel.type==='planet' && V.sel.slug===r.slug;
+    // moons
+    if (st==='current'||st==='done'||selected){
+      r.moons.forEach(function(m,i){ var ma=t*(0.9+i*0.25)+i*2.1; var mr=rad+9+i*4;
+        var mx=q.x+mr*Math.cos(ma), my=q.y+mr*0.6*Math.sin(ma);
+        X.globalAlpha=0.9*al; X.fillStyle='#ffffff'; X.strokeStyle=col; X.lineWidth=1; X.beginPath(); X.arc(mx,my,2.4,0,6.283); X.fill(); X.stroke();
+        if (selected){ X.font='400 8px Montserrat, sans-serif'; X.textAlign='center'; halo(X,m,mx,my-6,'#4b6366'); }
+      });
+    }
+    if (st==='current'){
+      var pulse=reduce?0:Math.sin(t*2)*2;
+      X.globalAlpha=0.18*al; X.fillStyle=soft; X.beginPath(); X.arc(q.x,q.y,rad+8+pulse,0,6.283); X.fill();
+      X.globalAlpha=al; X.strokeStyle='rgba(4,65,71,0.12)'; X.lineWidth=2.4; X.beginPath(); X.arc(q.x,q.y,rad+4.5,0,6.283); X.stroke();
+      X.strokeStyle='#b07a45'; X.beginPath(); X.arc(q.x,q.y,rad+4.5,-1.571,-1.571+6.283*Math.max(0.03,S.pct)); X.stroke();
+    }
+    X.globalAlpha=al;
+    if (st==='soon'){
+      X.fillStyle='#ffffff'; X.beginPath(); X.arc(q.x,q.y,rad,0,6.283); X.fill();
+      X.setLineDash([2,2.5]); X.strokeStyle=col; X.lineWidth=1.1; X.stroke(); X.setLineDash([]);
+    } else {
+      var g=X.createRadialGradient(q.x-rad*0.4,q.y-rad*0.45,rad*0.1,q.x,q.y,rad);
+      g.addColorStop(0,'#ffffff'); g.addColorStop(0.35,soft); g.addColorStop(1,col);
+      X.shadowColor=col; X.shadowBlur=st==='open'?6:14; X.fillStyle=g; X.beginPath(); X.arc(q.x,q.y,rad,0,6.283); X.fill(); X.shadowBlur=0;
+      if (st==='done'){ X.strokeStyle='#ffffff'; X.lineWidth=1.4; X.beginPath(); X.moveTo(q.x-3,q.y); X.lineTo(q.x-0.8,q.y+2.4); X.lineTo(q.x+3.4,q.y-2.4); X.stroke(); }
+    }
+    if (selected){ X.strokeStyle=col; X.lineWidth=1; X.globalAlpha=0.6*al; X.beginPath(); X.arc(q.x,q.y,rad+12+Math.sin(t*3)*1.5,0,6.283); X.stroke(); X.globalAlpha=al; }
+    if (st!=='soon' || selected || V.focus===r.p){
+      X.font=(st==='current'?'600 10px ':'500 8.5px ')+'Montserrat, sans-serif'; X.textAlign='center';
+      halo(X,r.name,q.x,q.y+rad+(st==='current'?20:13),st==='soon'?'#6f8486':'#0c3338');
+    }
+  }
+  function drawGalaxy(X,G,t,A){
+    var rot=(reduce?0:t*0.03)+V.spin*0.6, R=G.R*1.18;
+    var pts=galaxy.map(function(s){ var a=s.a+rot*(1.2-s.d*0.6); return {x:G.cx+Math.cos(a)*s.d*R, y:G.cy+Math.sin(a)*s.d*R*0.7, s:s}; });
+    X.save(); X.translate(G.cx,G.cy); var sc=0.85+0.15*A; X.scale(sc,sc); X.translate(-G.cx,-G.cy);
+    // nebula
+    var nb=X.createRadialGradient(G.cx,G.cy,4,G.cx,G.cy,R*0.9); nb.addColorStop(0,'rgba(227,150,173,0.18)'); nb.addColorStop(0.5,'rgba(159,214,235,0.10)'); nb.addColorStop(1,'rgba(255,255,255,0)');
+    X.globalAlpha=A; X.fillStyle=nb; X.beginPath(); X.ellipse(G.cx,G.cy,R,R*0.7,0,0,6.283); X.fill();
+    // constellation lines between near neighbours
+    X.lineWidth=0.6; X.strokeStyle='#c4607f';
+    for (var i=0;i<pts.length;i++){ for (var j=i+1;j<Math.min(pts.length,i+5);j++){ var dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y, d=Math.sqrt(dx*dx+dy*dy);
+      if (d<46){ X.globalAlpha=0.16*A*(1-d/46); X.beginPath(); X.moveTo(pts[i].x,pts[i].y); X.lineTo(pts[j].x,pts[j].y); X.stroke(); } } }
+    var mySis = S.current && typeof RITUALS!=='undefined' && RITUALS[S.current] ? RITUALS[S.current].sister : null;
+    pts.forEach(function(p){
+      var tw=0.5+0.5*Math.sin(t*2+p.s.p); var isS=!!p.s.sis, mine=isS&&mySis&&p.s.sis.n===mySis.name;
+      X.globalAlpha=A*(isS?1:0.35+0.5*tw); X.fillStyle=isS?(mine?'#c4607f':'#b07a45'):(p.s.p>3?'#5aa9b5':'#c9965f');
+      if (isS){ X.shadowColor=X.fillStyle; X.shadowBlur=mine?16:8; }
+      X.beginPath(); X.arc(p.x,p.y,(isS?(mine?4.2:3):p.s.s)*(0.9+0.2*tw),0,6.283); X.fill(); X.shadowBlur=0;
+      if (isS){ X.font=(mine?'600 10px ':'500 8.5px ')+'Montserrat, sans-serif'; X.textAlign='center'; halo(X,p.s.sis.n,p.x,p.y-8,mine?'#c4607f':'#4b6366'); }
+    });
+    // you at the centre — heart
+    var hb=reduce?1:1+0.08*Math.sin(t*2.4); X.globalAlpha=A; heart(X,G.cx,G.cy,13*hb,'#c4607f');
+    X.font='600 7.5px Montserrat, sans-serif'; X.textAlign='center'; halo(X,spaced('YOU'),G.cx,G.cy+24,'#c4607f');
+    V._gpts=pts; X.restore();
+  }
+  function heart(X,x,y,s,c){ X.save(); X.fillStyle=c; X.shadowColor=c; X.shadowBlur=14; X.beginPath(); X.moveTo(x,y+s*0.45);
+    X.bezierCurveTo(x-s*1.1,y-s*0.2,x-s*0.55,y-s*0.95,x,y-s*0.35); X.bezierCurveTo(x+s*0.55,y-s*0.95,x+s*1.1,y-s*0.2,x,y+s*0.45); X.fill(); X.restore(); }
+
+  // ── Pointer: drag to spin, tap to select ──
+  var drag=null;
+  function bindPointer(){
+    cv.addEventListener('pointerdown',function(e){ drag={x:e.clientX,y:e.clientY,lx:e.clientX,moved:0,t:performance.now()}; V.vel=0; });
+    window.addEventListener('pointermove',function(e){ if(!drag) return; var dx=e.clientX-drag.lx; drag.lx=e.clientX; drag.moved+=Math.abs(dx);
+      if (Math.abs(e.clientX-drag.x)>Math.abs(e.clientY-drag.y)) { V.spin+=dx*0.008; V.vel=dx*0.008; } });
+    window.addEventListener('pointerup',function(e){ if(!drag) return; var tap=drag.moved<7 && Math.abs(e.clientY-drag.y)<10; drag=null; if(tap) hit(e); });
+    window.addEventListener('pointercancel',function(){ drag=null; });
+  }
+  function hit(e){
+    var b=cv.getBoundingClientRect(), x=e.clientX-b.left, y=e.clientY-b.top, best=null, bd=26;
+    if (V.mode==='galaxy'){
+      (V._gpts||[]).forEach(function(p){ if(!p.s.sis) return; var d=Math.hypot(p.x-x,p.y-y); if(d<bd){bd=d;best=p;} });
+      if (best) openSheet({type:'sister',sis:best.s.sis}); else if (Math.hypot(x-W/2,y-(H/2-6))<30) openSheet({type:'sisterhood'}); return;
+    }
+    var G=V._G; if (G && Math.hypot(x-G.cx,y-G.cy)<24) { openSheet({type:'sun'}); return; }
+    (V._pos||[]).forEach(function(o){ var d=Math.hypot(o.q.x-x,o.q.y-y); if(d<bd){bd=d;best=o;} });
+    if (best) { openSheet({type:'planet',slug:best.r.slug}); return; }
+    if (G && Math.hypot(x-G.cx,y-G.cy)<34) { openSheet({type:'sun'}); return; }
+    closeSheet();
+  }
+
+  // ── Info sheet ──
+  function openSheet(sel){
+    V.sel=sel; var h='', sh=$('hvSheet');
+    if (sel.type==='planet'){
+      var r=RBY[sel.slug], st=status(r.slug), col=pcol(r.p), pn=r.p==='protect'?'Guards the whole sky':PBY[r.p].name+' orbit';
+      var R=(typeof RITUALS!=='undefined'&&RITUALS[r.slug])||{};
+      var d=R.desc||''; if (d.length>190) d=d.slice(0,186).replace(/\s\S*$/,'')+'…';
+      var btn = st==='current' ? '<button class="hv-sheet-btn" onclick="hvBeginCurrent()">'+(S.day>1?'Continue · Day '+S.day:'Begin today')+' &#8594;</button>'
+        : st==='done' ? '<button class="hv-sheet-btn" onclick="selectRitual(\''+r.slug+'\')">Practice again &#8594;</button>'
+        : st==='open' ? '<button class="hv-sheet-btn" onclick="selectRitual(\''+r.slug+'\')">Start this ritual &#8594;</button>'
+        : '<button class="hv-sheet-btn soft" onclick="showToast(\'We\\\'ll let you know the moment it opens ✦\')">Coming soon · notify me</button>';
+      var lab={current:'Your current ritual',done:'Completed · still glowing',open:'Ready when you are',soon:'Coming soon'}[st];
+      h='<div class="hv-sheet-k" style="color:'+col+'">'+esc(pn)+' · '+lab+'</div><div class="hv-sheet-t">'+esc(r.name)+'</div><div class="hv-sheet-d">'+esc(d)+'</div>'
+        +'<div class="hv-moons">'+r.moons.map(function(m){return '<span class="hv-moon">☾ '+esc(m)+'</span>';}).join('')+'</div>'+btn;
+    } else if (sel.type==='sun'){
+      h='<div class="hv-sheet-k" style="color:#8a6bc4">The centre of your sky</div><div class="hv-sheet-t">Purpose + Ground</div><div class="hv-sheet-d">Everything orbits your purpose. Ground is the breath and meditation at the start of every ritual, the light that keeps each orbit steady. Watch the sun breathe: in for four, out for four.</div>';
+    } else if (sel.type==='pillar'){
+      var p=PBY[sel.key]; var rs=RIT.filter(function(r){return r.p===p.key;});
+      h='<div class="hv-sheet-k" style="color:'+p.col+'">'+(lit(p.key)?'Glowing orbit':'Waiting to glow')+'</div><div class="hv-sheet-t">'+p.name+'</div><div class="hv-sheet-d">'+esc(p.desc)+'</div>'
+        +'<div class="hv-moons">'+rs.map(function(r){ var s=status(r.slug); return '<span class="hv-moon" style="cursor:pointer" onclick="hvOpenPlanet(\''+r.slug+'\')">'+(s==='soon'?'○ ':'● ')+esc(r.name)+'</span>'; }).join('')+'</div>';
+    } else if (sel.type==='sister'){
+      var mine=S.current&&RITUALS[S.current]&&RITUALS[S.current].sister&&RITUALS[S.current].sister.name===sel.sis.n;
+      var rr=RBY[sel.sis.slug];
+      h='<div class="hv-sheet-k" style="color:#c4607f">'+(mine?'Your Ritual Sister':'A sister of the circle')+'</div><div class="hv-sheet-t">'+sel.sis.e+' '+esc(sel.sis.n)+'</div><div class="hv-sheet-d">'+esc(sel.sis.role)+(rr?' · guides '+esc(rr.name):'')+'. '+esc((RITUALS[sel.sis.slug]&&RITUALS[sel.sis.slug].sister.bio)||'')+'</div>'
+        +(mine?'<button class="hv-sheet-btn" onclick="hvOpenSister()">Send her today\'s check-in &#8594;</button>':'');
+    } else {
+      h='<div class="hv-sheet-k" style="color:#c4607f">The Sisterhood</div><div class="hv-sheet-t">You are never practicing alone</div><div class="hv-sheet-d">Every star is a Marma sister practicing her rituals today, somewhere in the world. The bright ones are the Ritual Sisters who guide each ritual. Yours shines in rose.</div>'
+        +'<button class="hv-sheet-btn" onclick="jpTabNav(\'community\',document.querySelector(\'.jp-tab[data-sec=community]\'))">Visit the Sisters &#8594;</button>';
+    }
+    sh.innerHTML='<div class="hv-sheet-card"><button class="hv-sheet-x" onclick="hvCloseSheet()" aria-label="Close">&times;</button>'+h+'</div>';
+    sh.classList.add('open');
+  }
+  function closeSheet(){ V.sel=null; var sh=$('hvSheet'); if(sh) sh.classList.remove('open'); }
+
+  function focusPillar(k, silent){
+    V.focus = (V.focus===k && !silent) ? null : k;
+    document.querySelectorAll('.hv-chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-k')===V.focus); });
+    if (V.focus && !silent) openSheet({type:'pillar',key:k}); else if(!V.focus) closeSheet();
+  }
+  function renderChips(){
+    var c=$('hvChips'); if(!c) return;
+    c.innerHTML=PILLARS.map(function(p){ return '<button class="hv-chip" data-k="'+p.key+'" style="color:'+p.col+'" onclick="hvFocus(\''+p.key+'\')"><i style="background:'+(lit(p.key)?p.col:'transparent')+';border:1px solid '+p.col+'"></i><span style="color:#0c3338">'+p.name+'</span></button>'; }).join('');
+  }
+
+  // ── Quiz ──
+  var QZ = [
+    {q:'Lately, what weighs on you most?', o:[['purpose','🌙','Feeling lost, or not enough'],['nourish','🍃','How I eat and treat my body'],['move','☀️','Low energy, heavy mornings'],['prosper','✦','Money on my mind'],['connect','♡','Feeling far from the people I love']]},
+    {q:'In a quiet moment, you wish you could…', o:[['purpose','🕯️','Remember who I am beyond my roles'],['nourish','🍵','Sit down to a slow, real meal'],['move','🌿','Wake up feeling strong'],['prosper','🗝️','Stop checking my bank balance'],['connect','🌸','Feel close to someone again']]},
+    {q:'In 30 days, the biggest relief would be…', o:[['purpose','💜','Feeling enough, just as I am'],['nourish','🥣','Peace with food'],['move','⚡','Energy that lasts all day'],['prosper','🌾','A calm plan for my money'],['connect','🤍','Deeper bonds with the people I love']]}
+  ];
+  var qa=[];
+  function quizDots(n){ document.querySelectorAll('#hvQuizDots i').forEach(function(d,i){ d.classList.toggle('on', i<n); }); }
+  function quizShow(i){
+    var st=$('hvQuizStage'); if(!st) return; quizDots(i);
+    var Q=QZ[i];
+    var html='<div class="hv-q"><div class="hv-q-text">'+Q.q+'</div><div class="hv-q-opts">'+Q.o.map(function(o,j){
+      return '<button class="hv-opt" style="--pc:'+PBY[o[0]].col+(j===4?';grid-column:span 2':'')+'" onclick="hvAnswer('+i+',\''+o[0]+'\',this)"><b>'+o[1]+'</b>'+o[2]+'</button>'; }).join('')+'</div></div>';
+    st.innerHTML=html;
+  }
+  function quizAnswer(i,k,btn){
+    btn.classList.add('picked'); qa[i]=k; focusPillar(k,true);
+    setTimeout(function(){ var q=document.querySelector('#hvQuizStage .hv-q'); if(q) q.classList.add('out');
+      setTimeout(function(){ if(i<QZ.length-1) quizShow(i+1); else quizResult(); },320); },380);
+  }
+  function quizResult(saved){
+    var k=saved;
+    if(!k){ var tally={}; qa.forEach(function(x){tally[x]=(tally[x]||0)+1;}); k=qa[qa.length-1]; var m=0; Object.keys(tally).forEach(function(x){ if(tally[x]>m){m=tally[x];k=x;} if(tally[x]===m&&x===qa[qa.length-1]) k=x; });
+      try{ localStorage.setItem('hv_quiz',k); }catch(e){} }
+    quizDots(3);
+    var p=PBY[k], slug=PICK[k], r=RBY[slug], st=status(slug);
+    var why={purpose:'Your Purpose orbit is asking for light. Everything else steadies when the root is strong.',nourish:'Your Nourish orbit is calling. Slower meals and kinder care will settle your nervous system.',move:'Your Move orbit wants to glow. Morning light and gentle strength will lift your energy.',prosper:'Your Prosper orbit is asking for calm. A quiet plan turns money worry into security.',connect:'Your Connect orbit is longing for closeness. Small daily rituals bring people back to you.'}[k];
+    var act = st==='soon' ? '<button class="hv-sheet-btn soft" onclick="jpTabNav(\'quiz\',document.querySelector(\'.jp-tab[data-sec=quiz]\'))">'+esc(r.name)+' is coming soon · full quiz</button>'
+      : st==='current' ? '<button class="hv-sheet-btn" onclick="hvBeginCurrent()">You\'re already in it &#8594;</button>'
+      : '<button class="hv-sheet-btn" onclick="selectRitual(\''+slug+'\')">Start '+esc(r.name)+' &#8594;</button>';
+    $('hvQuizStage').innerHTML='<div class="hv-q hv-res"><div class="hv-res-orb" style="background:radial-gradient(circle at 35% 30%,#fff,'+p.soft+' 45%,'+p.col+');box-shadow:0 0 0 10px '+p.soft+'22,0 18px 40px -10px '+p.col+'"></div>'
+      +'<div class="hv-res-k" style="color:'+p.col+'">Your '+p.name+' orbit is calling</div><div class="hv-res-t">'+esc(r.name)+'</div><div class="hv-res-d">'+why+'</div>'
+      +'<div class="hv-res-btns">'+act+'<button class="hv-sheet-btn soft" onclick="hvShowInSky(\''+k+'\',\''+slug+'\')">Show me in my sky</button><button class="hv-sheet-btn soft" onclick="hvRetake()">Retake</button></div></div>';
+  }
+
+  // ── Data-driven sections ──
+  function pillarsOf(slug){ var r=RBY[slug]; return r ? [r.p==='protect'?'ground':r.p,'ground'] : []; }
+  function update(d){
+    d=d||{}; V.lastD=d; S.current=d.current||''; S.completed=(d.completed||[]).slice(); S.pct=Math.max(0,Math.min(1,d.currentPct||0));
+    S.day=Math.max((typeof memberData!=='undefined'&&memberData.currentDay)||0, Math.round(S.pct*30));
+    if (S.current && !S.day) S.day=1;
+    // greeting
+    var now=new Date(), hr=now.getHours();
+    $('hvGreeting').textContent = hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+    var nm=(typeof memberData!=='undefined')&&(memberData.nickname||memberData.firstName)||'';
+    $('hvName').textContent = nm ? ', '+nm : '';
+    $('hvDate').textContent = now.toLocaleDateString('en-US',{weekday:'long'})+' · '+now.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+    var R=S.current&&typeof RITUALS!=='undefined'?RITUALS[S.current]:null, rr=RBY[S.current];
+    $('hvGreetSub').textContent = R ? 'Day '+S.day+' of '+(rr?rr.name:R.name)+'. Ten quiet minutes, just for you.' : 'Ten quiet minutes for you today.';
+    // current card
+    var ring=$('hvCurRingFill');
+    if (R){
+      $('hvCurIcon').innerHTML=R.icon; $('hvCurName').textContent=rr?rr.name:R.name;
+      $('hvCurMeta').textContent='Day '+S.day+' of 30'+(typeof mmRitualStatus!=='undefined'&&MM_FLAGS.journeyPractice&&mmRitualStatus.activeChapter?' · Chapter '+mmRitualStatus.activeChapter+' of 5':'');
+      $('hvCurTags').innerHTML=pillarsOf(S.current).map(function(k){ var c=k==='ground'?'#5aa9b5':pcol(k); return '<span class="hv-tag" style="color:'+c+'">'+k+'</span>'; }).join('');
+      $('hvCurBtn').innerHTML=(S.day>1?'Continue · Day '+S.day:'Begin today\'s ritual')+' <span>&#8594;</span>';
+      if(ring) ring.style.strokeDashoffset=String(232.5*(1-Math.max(0.03,S.pct)));
+    } else {
+      $('hvCurIcon').innerHTML='<span style="color:#b07a45">&#10022;</span>'; $('hvCurName').textContent='Choose your first ritual';
+      $('hvCurMeta').textContent='The check-in below shows where to begin'; $('hvCurTags').innerHTML='';
+      $('hvCurBtn').innerHTML='Find my ritual <span>&#8595;</span>'; if(ring) ring.style.strokeDashoffset='232.5';
+    }
+    // sister
+    var sis=R&&R.sister;
+    if (sis){ $('hvSisAv').innerHTML='<span>'+sis.emoji+'</span>'; $('hvSisName').textContent=sis.name; $('hvSisRole').textContent=sis.role; $('hvSisBio').textContent=sis.bio; }
+    // progress
+    var orbits=PILLARS.filter(function(p){return lit(p.key);}).length;
+    $('hvStatDays').textContent=S.day; $('hvStatRituals').textContent=S.completed.length; $('hvStatOrbits').innerHTML=orbits+'<small>/5</small>'; $('hvBalanceNum').textContent=orbits;
+    $('hvBars').innerHTML=PILLARS.map(function(p){
+      var v=0; RIT.forEach(function(r){ if(r.p!==p.key) return; if(S.completed.indexOf(r.slug)!==-1) v=Math.max(v,1); else if(r.slug===S.current) v=Math.max(v,S.pct); });
+      return '<div class="hv-bar-row"><span>'+p.name+'</span><div class="hv-bar-track"><div class="hv-bar-fill" data-w="'+Math.round(v*100)+'" style="background:linear-gradient(90deg,'+p.soft+','+p.col+')"></div></div><span class="hv-bar-pct">'+Math.round(v*100)+'%</span></div>';
+    }).join('');
+    setTimeout(function(){ document.querySelectorAll('.hv-bar-fill').forEach(function(b){ b.style.width=Math.max(2,+b.getAttribute('data-w'))+'%'; }); },120);
+    // my rituals
+    var order=[]; if(S.current) order.push(S.current);
+    S.completed.forEach(function(s){ if(order.indexOf(s)===-1) order.push(s); });
+    ACTIVE.forEach(function(s){ if(order.indexOf(s)===-1) order.push(s); });
+    RIT.forEach(function(r){ if(order.indexOf(r.slug)===-1) order.push(r.slug); });
+    $('hvRituals').innerHTML=order.filter(function(s){return RBY[s];}).map(function(s){
+      var r=RBY[s], st=status(s), c=pcol(r.p);
+      var lab={current:'Day '+S.day,done:'Completed',open:'Available',soon:'Soon'}[st];
+      var click= st==='current'?'hvBeginCurrent()':st==='soon'?'hvOpenPlanet(\''+s+'\')':'selectRitual(\''+s+'\')';
+      return '<div class="hv-rc '+(st==='current'?'cur':st)+'" style="--rc:'+c+'" onclick="'+click+'"><span class="hv-rc-status">'+lab+'</span><div class="hv-rc-ic">'+iconFor(s)+'</div><div class="hv-rc-name">'+esc(r.name)+'</div><div class="hv-rc-pillar">'+(r.p==='protect'?'Protection':PBY[r.p].name)+'</div>'+(st==='current'?'<div class="hv-rc-bar"><i style="width:'+Math.max(3,S.pct*100)+'%"></i></div>':'')+'</div>';
+    }).join('');
+    renderChips(); if (V.focus) focusPillar(V.focus,true);
+  }
+
+  // ── Public hooks ──
+  window.hvUpdate=update;
+  window.hvFocus=function(k){ focusPillar(k); };
+  window.hvCloseSheet=function(){ closeSheet(); if(V.focus) focusPillar(V.focus); };
+  window.hvOpenPlanet=function(s){ if(V.mode!=='sky') hvSetMode('sky',document.querySelector('.hv-toggle-btn[data-mode=sky]')); openSheet({type:'planet',slug:s}); var u=document.querySelector('.hv-universe'); if(u) u.scrollIntoView({behavior:'smooth',block:'start'}); };
+  window.hvAnswer=quizAnswer;
+  window.hvRetake=function(){ qa=[]; try{localStorage.removeItem('hv_quiz');}catch(e){} focusPillar(null,true); V.focus=null; renderChips(); quizShow(0); };
+  window.hvShowInSky=function(k,slug){ if(V.mode!=='sky') hvSetMode('sky',document.querySelector('.hv-toggle-btn[data-mode=sky]')); focusPillar(k,true); openSheet({type:'planet',slug:slug}); var u=document.querySelector('.hv-universe'); if(u) u.scrollIntoView({behavior:'smooth',block:'start'}); };
+  window.hvSetMode=function(m,btn){
+    V.mode=m; closeSheet(); V.focus=null; renderChips();
+    document.querySelectorAll('.hv-toggle-btn').forEach(function(b){ b.classList.toggle('active', b===btn); });
+    document.querySelector('.hv-toggle').classList.toggle('galaxy', m==='galaxy');
+    $('hvChips').style.opacity = m==='galaxy'?'0':'1'; $('hvChips').style.pointerEvents = m==='galaxy'?'none':'';
+    $('hvBalance').style.opacity = m==='galaxy'?'0':'1';
+    $('hvUniTitle').textContent = m==='galaxy'?'A galaxy of sisters':'Every pillar orbits you';
+    $('hvUniLead').textContent = m==='galaxy'?'Every star is a Marma sister practicing with you today. Tap the bright ones to meet the Ritual Sisters.':'Each orbit is a pillar of your life. Each planet is a ritual that makes it stronger. Tap a planet, drag to spin.';
+  };
+  window.hvBeginCurrent=function(){ if (S.current) { goToRitual(); } else { var q=$('hvQuiz'); if(q) q.scrollIntoView({behavior:'smooth',block:'start'}); } };
+  window.hvOpenSister=function(){ jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]')); var b=document.querySelector('.cm-tab-btn:last-child'); if(typeof cmTab==='function'&&b) cmTab('buddy',b); };
+
+  function init(){
+    // gold sparkles on the cover
+    var sp=$('hvSparkles'); if(sp){ for(var i=0;i<14;i++){ var d=document.createElement('i'); d.className='hv-spark'; d.style.left=(8+Math.random()*84)+'%'; d.style.top=(4+Math.random()*80)+'%'; d.style.animationDelay=(Math.random()*4)+'s'; d.style.animationDuration=(3+Math.random()*3)+'s'; sp.appendChild(d);} }
+    setup(); update(V.lastD||{completed:[],current:'',currentPct:0});
+    var saved=null; try{ saved=localStorage.getItem('hv_quiz'); }catch(e){}
+    if (saved && PBY[saved]) quizResult(saved); else quizShow(0);
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+// Keep the new home in sync with the existing progress pipeline
+(function(){
+  var _dpw = drawPillarWheel;
+  drawPillarWheel = function(d){ try{ _dpw(d); }catch(e){} try{ hvUpdate(d); }catch(e){ console.warn('home v2',e); } };
+  if (typeof lockAllRituals==='function'){ var _lar=lockAllRituals; lockAllRituals=function(){ var r=_lar.apply(this,arguments); try{ hvUpdate({completed:[],current:'',currentPct:0}); }catch(e){} return r; }; }
+})();
+
+
 // Generate stars
 (function(){
   var c=document.getElementById('starsContainer');if(!c)return;
@@ -4381,7 +5047,7 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.addEventListener('controllerchange',function(){
     if(!refreshing){refreshing=true;window.location.reload();}
   });
-  navigator.serviceWorker.register('sw.js?v=122').then(function(reg){reg.update();}).catch(function(){});
+  navigator.serviceWorker.register('sw.js?v=123').then(function(reg){reg.update();}).catch(function(){});
 }
 </script>
 </body>
