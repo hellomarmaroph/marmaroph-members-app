@@ -630,8 +630,7 @@
     margin:0 auto;
   }
   .intro-sticky-header {
-    position:sticky;
-    top:0;
+    position:relative;
     z-index:3;
     background:transparent;
     padding:18px 0 10px;
@@ -642,11 +641,10 @@
     width:100%;
     max-width:420px;
     margin:-30px auto 0;
-    height:100vh;
+    height:auto;
   }
   .scroll-universe-sticky {
-    position:sticky;
-    top:120px;
+    position:relative;
     width:100%;
     aspect-ratio:1;
     display:flex;
@@ -820,10 +818,6 @@
       <div class="scroll-universe" id="scrollUniverse">
         <div class="scroll-universe-sticky" id="scrollUniverseSticky">
           <canvas id="universeCanvas"></canvas>
-          <div class="scroll-overlay scroll-overlay-bottom" id="overlayScroll" style="opacity:0.5">
-            <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(4,65,71,0.5); font-family:Montserrat,sans-serif;">Scroll to explore</div>
-            <div style="margin-top:6px; width:1px; height:24px; background:rgba(4,65,71,0.2);"></div>
-          </div>
         </div>
       </div>
     </div>
@@ -2300,8 +2294,6 @@
 
     var scrollContainer = document.getElementById('scrollUniverse');
     var stickyWrap = document.getElementById('scrollUniverseSticky');
-    var overlayTitle = null;
-    var overlayScroll = document.getElementById('overlayScroll');
     if (!scrollContainer || !stickyWrap) return;
 
     var cvs = document.getElementById('universeCanvas');
@@ -2320,14 +2312,7 @@
 
     var ctx2 = cvs.getContext('2d');
 
-    function getScrollProgress() {
-      var rect = scrollContainer.getBoundingClientRect();
-      var scrolled = -rect.top;
-      var total = scrollContainer.offsetHeight - window.innerHeight;
-      return Math.max(0, Math.min(1, scrolled / total));
-    }
-
-    // Golden spiral galaxy: stars along spiral arms on a tilted disc
+    // Purple spiral galaxy: stars along spiral arms on a tilted disc
     var constStars = [];
     var NUM_ARMS = 3;
     var STARS_PER_ARM = 80;
@@ -2478,12 +2463,14 @@
 
     var animTime = 0;
     var lastFrame = performance.now();
+    var galaxyFadeIn = 0;
 
     function drawSolar() {
       var now = performance.now();
       var dt = (now - lastFrame) / 1000;
       lastFrame = now;
       animTime += dt;
+      if (galaxyFadeIn < 1) galaxyFadeIn = Math.min(1, galaxyFadeIn + dt * 0.8);
 
       var W = cvs.width / dpr;
       var H = cvs.height / dpr;
@@ -2493,36 +2480,12 @@
       ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx2.clearRect(0, 0, W, H);
 
-      var p = getScrollProgress();
-
-      var galaxyEnd = 0.3;
-      var zoomEnd = 0.5;
-
-      var phase, pT;
-      if (p < galaxyEnd) {
-        phase = 0; pT = p / galaxyEnd;
-      } else if (p < zoomEnd) {
-        phase = 1; pT = (p - galaxyEnd) / (zoomEnd - galaxyEnd);
-      } else {
-        phase = 2; pT = (p - zoomEnd) / (1 - zoomEnd);
-      }
-
-      if (overlayScroll) {
-        overlayScroll.style.opacity = phase === 0 && pT < 0.5 ? 0.5 * (1 - pT * 2) : 0;
-      }
-
       ctx2.globalAlpha = 1;
 
-      // ── GALAXY PHASE: Golden spiral galaxy (flat disc, tilted) ──
-      if (phase <= 1) {
-        var gAlpha = phase === 0 ? Math.max(0.4, Math.min(1, pT * 3)) : 1 - easeIO(pT);
+      // ── GALAXY: Purple spiral galaxy (purely animated, no scroll) ──
+      {
+        var gAlpha = galaxyFadeIn;
         ctx2.save();
-        if (phase === 1) {
-          var gScale = 1 + pT * 3;
-          ctx2.translate(cx, cy);
-          ctx2.scale(gScale, gScale);
-          ctx2.translate(-cx, -cy);
-        }
 
         // Rotate the galaxy disc slowly
         var rotZ = animTime * 0.06;
@@ -2600,7 +2563,7 @@
         // Sister names (warm golden text, purple star)
         for (var sgi = 0; sgi < SISTERS_GALAXY.length; sgi++) {
           var sgp = sPts[sgi];
-          var fadeIn = Math.min(1, Math.max(0, pT * 3 - sgi * 0.08));
+          var fadeIn = Math.min(1, Math.max(0, (animTime - 0.5) * 1.5 - sgi * 0.12));
           if (fadeIn > 0) {
             drawStarFlare(sgp.x, sgp.y, gAlpha * fadeIn, 6);
             ctx2.globalAlpha = gAlpha * fadeIn * 0.9;
@@ -2619,149 +2582,6 @@
         ctx2.fillText('Y O U', cx, cy);
 
         ctx2.restore();
-      }
-
-      // ── SOLAR SYSTEM (elegant on white, matching reference) ──
-      if (phase >= 1) {
-        var sAlpha = phase === 1 ? easeIO(pT) : 1;
-        var sScale = phase === 1 ? 0.3 + 0.7 * easeIO(pT) : 1;
-        var sT = animTime;
-
-        ctx2.save();
-        if (phase === 1) {
-          ctx2.translate(cx, cy);
-          ctx2.scale(sScale, sScale);
-          ctx2.translate(-cx, -cy);
-        }
-
-        // ── PURPOSE SUN (large, glowing, real sun effect) ──
-        var sunR = S * 0.14;
-        var cP = 1 + Math.sin(sT * 0.6) * 0.015;
-
-        // Outermost halo (soft purple aura)
-        var sg0 = ctx2.createRadialGradient(cx, cy, sunR * 0.5, cx, cy, sunR * 3.0 * cP);
-        sg0.addColorStop(0, 'rgba(175,145,215,' + (sAlpha * 0.2) + ')');
-        sg0.addColorStop(0.4, 'rgba(175,145,215,' + (sAlpha * 0.1) + ')');
-        sg0.addColorStop(1, 'rgba(175,145,215,0)');
-        ctx2.fillStyle = sg0;
-        ctx2.beginPath(); ctx2.arc(cx, cy, sunR * 3.0 * cP, 0, Math.PI * 2); ctx2.fill();
-
-        // Middle glow
-        var sg1 = ctx2.createRadialGradient(cx, cy, sunR * 0.2, cx, cy, sunR * 1.9 * cP);
-        sg1.addColorStop(0, 'rgba(195,165,240,' + (sAlpha * 0.4) + ')');
-        sg1.addColorStop(0.4, 'rgba(185,150,230,' + (sAlpha * 0.2) + ')');
-        sg1.addColorStop(1, 'rgba(175,140,225,0)');
-        ctx2.fillStyle = sg1;
-        ctx2.beginPath(); ctx2.arc(cx, cy, sunR * 1.9 * cP, 0, Math.PI * 2); ctx2.fill();
-
-        // Main sphere gradient (rich purple)
-        var sg2 = ctx2.createRadialGradient(cx - sunR * 0.1, cy - sunR * 0.15, sunR * 0.1, cx, cy, sunR * cP);
-        sg2.addColorStop(0, 'rgba(220,200,255,' + sAlpha + ')');
-        sg2.addColorStop(0.2, 'rgba(195,165,240,' + sAlpha + ')');
-        sg2.addColorStop(0.5, 'rgba(170,135,225,' + sAlpha + ')');
-        sg2.addColorStop(0.8, 'rgba(150,110,210,' + (sAlpha * 0.95) + ')');
-        sg2.addColorStop(1, 'rgba(135,95,200,' + (sAlpha * 0.9) + ')');
-        ctx2.fillStyle = sg2;
-        ctx2.beginPath(); ctx2.arc(cx, cy, sunR * cP, 0, Math.PI * 2); ctx2.fill();
-
-        // Specular highlight (top-left glare)
-        var sg3 = ctx2.createRadialGradient(cx - sunR * 0.3, cy - sunR * 0.3, 0, cx - sunR * 0.15, cy - sunR * 0.15, sunR * 0.6);
-        sg3.addColorStop(0, 'rgba(255,255,255,' + (sAlpha * 0.6) + ')');
-        sg3.addColorStop(0.4, 'rgba(255,255,255,' + (sAlpha * 0.2) + ')');
-        sg3.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx2.fillStyle = sg3;
-        ctx2.beginPath(); ctx2.arc(cx, cy, sunR * cP, 0, Math.PI * 2); ctx2.fill();
-
-        // Lens flare cross
-        ctx2.globalAlpha = sAlpha * (0.12 + 0.05 * Math.sin(sT * 0.8));
-        ctx2.strokeStyle = 'rgba(180,150,230,0.6)';
-        ctx2.lineWidth = 1.5;
-        var flareLen = sunR * 2.8;
-        ctx2.beginPath(); ctx2.moveTo(cx - flareLen, cy); ctx2.lineTo(cx + flareLen, cy); ctx2.stroke();
-        ctx2.beginPath(); ctx2.moveTo(cx, cy - flareLen); ctx2.lineTo(cx, cy + flareLen); ctx2.stroke();
-        ctx2.globalAlpha = sAlpha;
-
-        // Sun text
-        var sunFontLg = Math.max(13, Math.round(16 * S / 400));
-        var sunFontSm = Math.max(9, Math.round(11 * S / 400));
-        ctx2.font = '700 ' + sunFontLg + 'px Montserrat, sans-serif';
-        ctx2.fillStyle = 'rgba(90,55,140,' + sAlpha + ')';
-        ctx2.textAlign = 'center'; ctx2.textBaseline = 'middle';
-        ctx2.letterSpacing = '0.1em';
-        ctx2.fillText('PURPOSE', cx, cy - sunR * 0.08);
-        ctx2.font = '400 ' + sunFontSm + 'px Montserrat, sans-serif';
-        ctx2.fillStyle = 'rgba(120,85,170,' + (sAlpha * 0.75) + ')';
-        ctx2.fillText('+ GROUND', cx, cy + sunR * 0.22);
-
-        // Orbit rings (solid, smooth, colored ellipses)
-        for (var oi = 0; oi < ORBIT_SPECS.length; oi++) {
-          var os = ORBIT_SPECS[oi];
-          var rgb = pillarRgb[oi + 1];
-          ctx2.strokeStyle = 'rgba(' + rgb.r + ',' + rgb.g + ',' + rgb.b + ',' + (sAlpha * 0.5) + ')';
-          ctx2.lineWidth = 1.5;
-          ctx2.beginPath();
-          ctx2.ellipse(cx, cy, os.rx * S, os.ry * S, 0, 0, Math.PI * 2);
-          ctx2.stroke();
-        }
-
-        // Curved ritual text along orbits
-        var ritualNames = ['MINDFUL EATING', 'ENERGISED MORNINGS', 'SACRED CONNECTION', 'QUIET ABUNDANCE'];
-        for (var ri = 0; ri < ORBIT_SPECS.length; ri++) {
-          var ros = ORBIT_SPECS[ri];
-          var rColor = 'rgba(' + pillarRgb[ri+1].r + ',' + pillarRgb[ri+1].g + ',' + pillarRgb[ri+1].b + ',' + (sAlpha * 0.7) + ')';
-          var rFs = Math.max(8, Math.round(9 * S / 400));
-          var rStartAng = -Math.PI * 0.25 + ri * 0.3;
-          drawCurvedText(ritualNames[ri], cx, cy, ros.rx * S, ros.ry * S, rStartAng, 0.045, rFs, rColor, sAlpha * 0.7);
-        }
-
-        // Orbiting pillars with hearts, moons, and labels
-        for (var pi = 1; pi < PILLARS_DATA.length; pi++) {
-          var pil = PILLARS_DATA[pi];
-          var oi = pi - 1;
-          var os = ORBIT_SPECS[oi];
-          var spd = 0.04 + (4 - oi) * 0.008;
-          var ang = pil.start + sT * spd * (oi % 2 === 0 ? 1 : -1);
-          var hx = cx + os.rx * S * Math.cos(ang);
-          var hy = cy + os.ry * S * Math.sin(ang);
-
-          ctx2.globalAlpha = sAlpha;
-          var heartSize = Math.max(14, Math.round(18 * S / 400));
-          drawHeart(hx, hy, heartSize, pil.color);
-
-          // Pillar name above heart
-          var pillarFs = Math.max(10, Math.round(11 * S / 400));
-          ctx2.font = '700 ' + pillarFs + 'px Montserrat, sans-serif';
-          ctx2.fillStyle = pil.color;
-          ctx2.globalAlpha = sAlpha;
-          ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
-          ctx2.fillText(pil.name, hx, hy - heartSize * 1.0);
-
-          // Moon dots with labels around heart
-          var moonCount = pil.moons.length;
-          for (var mi = 0; mi < moonCount; mi++) {
-            var moonAng = ang + (mi - (moonCount - 1) / 2) * 0.6 + Math.PI * 0.5;
-            var moonDist = heartSize * 1.8;
-            var mx = hx + moonDist * Math.cos(moonAng);
-            var my = hy + moonDist * Math.sin(moonAng);
-            ctx2.globalAlpha = sAlpha * 0.7;
-            ctx2.fillStyle = 'rgba(4,65,71,0.5)';
-            ctx2.beginPath(); ctx2.arc(mx, my, 2.5, 0, Math.PI * 2); ctx2.fill();
-            var moonFs = Math.max(6, Math.round(7 * S / 400));
-            ctx2.font = '400 ' + moonFs + 'px Montserrat, sans-serif';
-            ctx2.fillStyle = 'rgba(4,65,71,0.6)';
-            ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
-            ctx2.fillText(pil.moons[mi], mx, my + 4);
-          }
-        }
-
-        ctx2.restore();
-      }
-
-      // Decorative crescents
-      if (phase === 2) {
-        var sT = animTime;
-        drawCrescent(W * 0.08, cy - H * 0.1, 7, -0.3, 0.15 + 0.03 * Math.sin(sT * 0.4));
-        drawCrescent(W * 0.92, cy + H * 0.12, 5, 0.5, 0.12 + 0.03 * Math.sin(sT * 0.35 + 1));
       }
 
       ctx2.globalAlpha = 1;
