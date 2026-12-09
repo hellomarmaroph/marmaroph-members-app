@@ -784,65 +784,33 @@
   }
 
   /* ═══════════════════════════════════════════════════════════
-     UNIVERSE THEME — matches marmaroph.com night-sky sections
+     UNIVERSE THEME (LIGHT) — the website's universe concept
      (galaxy of women, Purpose + Ground sun, gold crescents)
+     drawn on the quiz's white background, flowers kept.
      ═══════════════════════════════════════════════════════════ */
   :root {
-    --night-deep:  #071f1f;
-    --night:       #12261f;
-    --night-green: #1b2a21;
-    --teal-night:  #042828;
-    --ink:         #f7f4ef;
-    --ink-soft:    rgba(247,244,239,0.72);
-    --ink-faint:   rgba(247,244,239,0.48);
-    --copper:      #e0b08a;
-    --copper-deep: #c98d5e;
-    --gold:        #d4a853;
-    --sky:         #9fd6eb;
+    --ink:         #044147;
+    --ink-soft:    #3a5a60;
+    --ink-faint:   #7a9ea5;
+    --copper:      #b9784a;
+    --copper-soft: #e0b08a;
+    --gold:        #c9a24e;
     --lilac:       #b08fd4;
-    --glass:       rgba(255,255,255,0.035);
-    --glass-2:     rgba(255,255,255,0.06);
-    --line:        rgba(247,244,239,0.12);
-    --line-strong: rgba(247,244,239,0.22);
-    --text-dark:   var(--ink);
-    --text-mid:    var(--ink-soft);
-    --text-soft:   var(--ink-faint);
-    --border:      var(--line);
-    --emerald:     var(--ink);
-    --grad: linear-gradient(135deg, #c98d5e 0%, #e0b08a 55%, #ecc9a4 100%);
+    --glass:       rgba(255,255,255,0.72);
+    --line:        rgba(4,65,71,0.10);
+    --line-strong: rgba(4,65,71,0.18);
   }
 
-  html, body { background:var(--night-green); }
-  body {
-    color:var(--ink);
-    background:
-      radial-gradient(120% 70% at 50% 0%, #0b3433 0%, rgba(11,52,51,0) 60%),
-      radial-gradient(90% 60% at 50% 100%, #1f2e24 0%, rgba(31,46,36,0) 70%),
-      linear-gradient(180deg, var(--teal-night) 0%, var(--night) 45%, var(--night-green) 100%);
-    background-attachment:fixed;
-  }
-
-  /* Sky layers on, flowers off (they belong to the white website pages) */
-  #celestialCanvas { display:block; }
-  .floating-flower { display:none !important; }
+  body { background:#fff; }
+  #celestialCanvas { display:block; z-index:0; }
   .quiz-stars, .shooting-star-container { display:none !important; }
-
-  /* Cards & logo */
   .card { z-index:2; }
-  #s-intro .copper-logo, .quiz-logo { filter:drop-shadow(0 0 18px rgba(224,176,138,0.25)); }
-
-  /* Sound toggle */
-  .sound-toggle {
-    background:rgba(7,31,31,0.55); border:1px solid var(--line);
-    box-shadow:0 0 24px rgba(159,214,235,0.06);
-  }
-  .sound-toggle svg { stroke:var(--ink-soft); }
+  .floating-flower { z-index:1; }
 
   /* ── INTRO ── */
   .intro-universe-title {
     background:none; -webkit-text-fill-color:currentColor; color:var(--ink);
     font-weight:400; animation:titleFadeIn 1.2s ease both;
-    text-shadow:0 0 30px rgba(159,214,235,0.12);
   }
   .intro-universe-title em { color:var(--copper); font-style:italic; }
   .intro-universe-sub {
@@ -861,157 +829,70 @@
     font-size:clamp(20px,4.4vw,26px); color:var(--ink); line-height:1.25;
   }
   .universe-caption .uc-main em { color:var(--copper); }
-  .universe-caption .uc-sub {
-    font-size:11px; color:var(--ink-faint); margin-top:4px; letter-spacing:0.02em;
-  }
+  .universe-caption .uc-sub { font-size:11px; color:var(--ink-faint); margin-top:4px; }
 
   .intro-pillars { width:100%; max-width:440px; }
   #s-intro > div { width:100%; max-width:100%; }
-  @media(max-width:520px){
-    .meta-item { padding:0 7px; }
-    .meta-item strong { font-size:12px; }
-  }
-  .intro-pillar-chip { background:rgba(255,255,255,0.03) !important; }
-  .intro-pillar-chip.purpose { color:#cdb3ec; border-color:rgba(176,143,212,0.45); }
-  .intro-pillar-chip.ground  { color:#b3d8e6; border-color:rgba(139,184,201,0.45); }
-  .intro-pillar-chip.nourish { color:#9fe0bd; border-color:rgba(110,200,155,0.45); }
+  .intro-pillar-chip.nourish { color:#3f9e6f; border-color:rgba(110,200,155,0.45); background:rgba(110,200,155,0.12); }
   .intro-pillar-chip.nourish .intro-pillar-dot { background:#6ec89b; }
-  .intro-pillar-chip.move    { color:#f2c194; border-color:rgba(232,168,109,0.45); }
-  .intro-pillar-chip.connect { color:#ecaabd; border-color:rgba(212,132,154,0.45); }
-  .intro-pillar-chip.prosper { color:#e6c77c; border-color:rgba(201,162,78,0.45); }
-  .intro-pillar-dot { box-shadow:0 0 6px currentColor; }
 
   .intro-method-line { color:var(--copper); font-size:1rem; }
   .intro-method-line::before, .intro-method-line::after { content:' ✦ '; font-style:normal; font-size:0.6rem; opacity:0.8; }
   .intro-rule { background:linear-gradient(90deg, transparent, var(--copper), transparent); width:80px; height:1px; }
-  .intro-eyebrow { color:var(--sky); }
-  .intro-club-badge {
-    background:transparent; border:1px solid rgba(224,176,138,0.5); color:var(--copper);
-  }
-  .intro-value-box {
-    background:var(--glass); border:1px solid var(--line);
-    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-  }
-  .intro-value-box p { color:var(--ink-soft); }
-  .intro-value-box strong { color:var(--ink); font-weight:600; }
-  .intro-meta { border-color:var(--line); }
-  .meta-item { border-color:var(--line); }
-  .meta-item strong { color:var(--ink); }
-  .meta-item span { color:var(--ink-faint); }
+  .intro-club-badge { background:transparent; border:1px solid rgba(185,120,74,0.5); color:var(--copper); }
+  .intro-value-box { background:var(--glass); border:1px solid var(--line); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
 
   /* ── BUTTONS ── */
-  .btn-start, .btn-primary, .btn-next, .btn-reveal {
-    background:var(--grad); color:#14201a; border-radius:40px;
-    box-shadow:0 0 0 1px rgba(224,176,138,0.35), 0 8px 30px rgba(201,141,94,0.18);
-  }
-  @keyframes pulseGlow {
-    0%,100% { box-shadow:0 0 0 1px rgba(224,176,138,0.35), 0 0 22px rgba(224,176,138,0.18); }
-    50%     { box-shadow:0 0 0 1px rgba(224,176,138,0.55), 0 0 38px rgba(224,176,138,0.35); }
-  }
-  .btn-next, .btn-reveal { opacity:0.3; }
-  .btn-next.on, .btn-reveal.on { opacity:1; }
-  .btn-retake { color:var(--ink-faint); border-color:var(--line-strong); border-radius:40px; }
-  .btn-retake:hover { color:var(--ink); border-color:var(--copper); }
-  .back-btn { color:var(--ink-faint); }
+  .btn-start, .btn-primary, .btn-next, .btn-reveal { border-radius:40px; }
+  .btn-retake { border-radius:40px; }
   .back-btn:hover { color:var(--copper); }
 
   /* ── PROGRESS ── */
-  .progress-track { background:rgba(255,255,255,0.08); }
-  .progress-fill  { background:linear-gradient(90deg, var(--sky), var(--lilac), var(--copper)); box-shadow:0 0 10px rgba(224,176,138,0.5); }
+  .progress-fill { background:linear-gradient(90deg, #88c4db, var(--lilac), var(--copper-soft)); }
   .pct-text { color:var(--copper); }
 
   /* ── QUESTIONS ── */
   .q-number { color:var(--copper); }
   .q-number::before { content:'✦ '; }
-  .q-line { background:linear-gradient(90deg, var(--line-strong), transparent); }
-  .q-tag { color:var(--sky); }
-  .question-text { color:var(--ink); font-weight:400; font-size:clamp(24px,4.6vw,32px); }
-  .question-hint { color:var(--ink-faint); }
-
-  .opt {
-    background:var(--glass); border:1px solid var(--line); border-radius:14px;
-    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-  }
-  .opt:hover { background:var(--glass-2); border-color:rgba(159,214,235,0.45); }
+  .q-tag { color:var(--ink-faint); }
+  .question-text { font-size:clamp(24px,4.6vw,32px); }
+  .opt { background:var(--glass); border-radius:14px; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
   .opt.selected {
-    background:linear-gradient(135deg, rgba(176,143,212,0.14), rgba(224,176,138,0.10));
-    border-color:rgba(224,176,138,0.7);
-    box-shadow:0 0 0 1px rgba(224,176,138,0.3), 0 0 26px rgba(176,143,212,0.18);
+    background:linear-gradient(135deg, rgba(176,143,212,0.10), rgba(224,176,138,0.10));
+    border-color:var(--copper-soft);
+    box-shadow:0 0 0 1px rgba(224,176,138,0.35), 0 6px 22px rgba(176,143,212,0.15);
   }
-  .opt-dot { border-color:var(--line-strong); position:relative; }
   .opt.selected .opt-dot {
     border-color:var(--copper);
-    background:radial-gradient(circle, #fff 0 18%, var(--copper) 40%, rgba(224,176,138,0) 72%);
-    box-shadow:0 0 10px rgba(224,176,138,0.8);
+    background:radial-gradient(circle, #fff 0 18%, var(--copper-soft) 42%, var(--copper) 100%);
+    box-shadow:0 0 8px rgba(224,176,138,0.8);
   }
-  .opt-label { color:var(--ink); }
-  .opt-desc  { color:var(--ink-faint); }
-
-  .image-opt { background:var(--glass); border-color:var(--line); border-radius:14px; }
-  .image-opt .opt-label { color:var(--ink); }
-  .image-opt.selected { border-color:var(--copper); box-shadow:0 0 0 1px rgba(224,176,138,0.4), 0 0 26px rgba(176,143,212,0.2); }
+  .image-opt { border-radius:14px; }
 
   /* ── CONTACT STEP ── */
-  .email-heading { color:var(--ink); font-size:clamp(28px,5vw,36px); }
   .email-heading strong { color:var(--copper); font-style:italic; font-weight:400; }
-  .email-sub { color:var(--ink-soft); }
-  .field-group label { color:var(--sky); }
-  .field-group input {
-    background:rgba(255,255,255,0.04); border:1px solid var(--line-strong);
-    color:var(--ink); border-radius:12px;
-  }
-  .field-group input::placeholder { color:rgba(247,244,239,0.3); }
-  .field-group input:focus { border-color:var(--copper); box-shadow:0 0 0 3px rgba(224,176,138,0.15); }
-  .contact-toggle button { border:1px solid var(--line-strong); color:var(--ink-soft); border-radius:40px; }
-  .contact-toggle button.active { background:rgba(224,176,138,0.12); border-color:var(--copper); color:var(--ink); }
-  .consent-wrap span { color:var(--ink-faint); }
-  .consent-wrap input[type="checkbox"] { accent-color:var(--copper); }
+  .field-group input { border-radius:12px; background:rgba(255,255,255,0.85); }
+  .field-group input:focus { border-color:var(--copper-soft); box-shadow:0 0 0 3px rgba(224,176,138,0.18); }
+  .contact-toggle button { border-radius:40px; }
+  .contact-toggle button.active { background:rgba(224,176,138,0.12); border-color:var(--copper); }
 
   /* ── RESULTS ── */
-  .ribbon-dot { background:var(--copper); box-shadow:0 0 10px var(--copper); }
+  .ribbon-dot { background:var(--copper); box-shadow:0 0 8px var(--copper-soft); }
   .ribbon-text { color:var(--copper); }
-  .result-title { color:var(--ink); }
   .result-title em { color:var(--copper); }
   .result-title strong { font-weight:400; font-style:italic; }
-  .result-sub { color:var(--sky); }
   .result-rule { background:linear-gradient(90deg, var(--copper), transparent); height:1px; width:80px; }
-  .result-desc { color:var(--ink-soft); }
-
-  .pillar-tag.nourishment { background:rgba(110,200,155,0.14); color:#9fe0bd; }
-  .pillar-tag.purpose     { background:rgba(176,143,212,0.16); color:#cdb3ec; }
-  .pillar-tag.regulate    { background:rgba(139,184,201,0.16); color:#b3d8e6; }
-  .pillar-tag.movement    { background:rgba(232,168,109,0.16); color:#f2c194; }
-  .pillar-tag.connection  { background:rgba(212,132,154,0.16); color:#ecaabd; }
-  .pillar-tag.inactive    { background:rgba(255,255,255,0.04); color:rgba(247,244,239,0.3); }
-
   .pillar-graphic, .method-box, .diagnosis-info, .promo-banner,
-  .ritual-sisters-box, .next-ritual-box, .coming-soon-box {
-    background:var(--glass); border:1px solid var(--line); border-radius:18px;
-    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-  }
+  .ritual-sisters-box, .next-ritual-box, .coming-soon-box { border-radius:18px; }
   .pillar-graphic-title, .method-heading { color:var(--copper); }
-  .pillar-legend-item { color:var(--ink-soft); }
-  .m-label { color:var(--ink); }
-  .m-desc  { color:var(--ink-soft); }
-  .m-circle-img, .nr-circle-img { border:1px solid rgba(224,176,138,0.45); box-shadow:0 0 14px rgba(224,176,138,0.15); }
-  .diagnosis-info .di-heading, .next-ritual-box .nr-heading { color:var(--ink); font-style:italic; font-weight:500; font-size:1.2rem; }
-  .diagnosis-info .di-body, .next-ritual-box .nr-body { color:var(--ink-soft); }
-  .diagnosis-info .di-body strong, .next-ritual-box .nr-body strong { color:var(--ink); }
-
-  .promo-banner { background:linear-gradient(135deg, rgba(176,143,212,0.10), rgba(224,176,138,0.08)); border-color:rgba(224,176,138,0.3); }
+  .m-circle-img, .nr-circle-img { border:1px solid rgba(185,120,74,0.4); }
+  .diagnosis-info .di-heading, .next-ritual-box .nr-heading, .ritual-sisters-box .rs-heading { font-style:italic; font-weight:500; font-size:1.2rem; }
   .promo-banner .promo-tag { background:transparent; border:1px solid var(--copper); color:var(--copper); }
-  .promo-banner .promo-text { color:var(--ink-soft); }
-  .promo-banner .promo-text strong { color:var(--ink); }
-  .promo-banner .promo-code { background:rgba(224,176,138,0.14); color:var(--copper); border:1px dashed rgba(224,176,138,0.6); }
-
-  .ritual-sisters-box { border-color:rgba(212,132,154,0.28); }
-  .ritual-sisters-box .rs-heading { color:#ecaabd; font-style:italic; font-weight:500; font-size:1.25rem; }
-  .ritual-sisters-box .rs-body, .ritual-sisters-box .rs-feat { color:var(--ink-soft); }
-  .ritual-sisters-box .rs-body strong { color:var(--ink); }
-  .ritual-sisters-box .rs-feat::before { color:#ecaabd; }
 
   @media(max-width:520px){
     .scroll-universe-sticky { aspect-ratio:1 / 1.05; }
+    .meta-item { padding:0 7px; }
+    .meta-item strong { font-size:12px; }
   }
 
   /* ── TRANSPARENT MODE (embedded on the website) ── */
@@ -1019,7 +900,6 @@
     background:transparent !important;
   }
   html.is-transparent #celestialCanvas { display:none !important; }
-  html.is-transparent .sound-toggle { background:rgba(7,31,31,0.35); }
 </style>
 </head>
 <body>
@@ -1036,7 +916,7 @@
 
 <!-- ═══ SOUND TOGGLE ═══ -->
 <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Toggle ambient sound">
-  <svg viewBox="0 0 24 24" fill="none" stroke="rgba(247,244,239,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#7a9ea5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/>
     <path d="M15.54 8.46a5 5 0 0 1 0 7.07" id="soundWave1"/>
     <path d="M19.07 4.93a10 10 0 0 1 0 14.14" id="soundWave2"/>
@@ -1559,7 +1439,7 @@
     setTimeout(loop, 1000);
   })();
 
-  /* ── CELESTIAL BACKGROUND — website night sky ──
+  /* ── CELESTIAL BACKGROUND — website light sky ──
      Crisp twinkling stars, gold crescent moons, a few named
      sister-stars and the odd shooting star. Fixed to the viewport. */
   (function(){
@@ -1589,7 +1469,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       stars = [];
-      var n = Math.round(W * H / 2600);
+      var n = Math.round(W * H / 5200);
       for (var i = 0; i < n; i++) {
         var r = Math.random();
         stars.push({
@@ -1655,11 +1535,11 @@
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         var tw = reduce ? 0.8 : (0.55 + 0.45 * Math.sin(t * s.sp + s.ph));
-        var a = s.a * tw;
+        var a = s.a * tw * 0.4;
         ctx.globalAlpha = a;
-        ctx.fillStyle = s.warm ? '#f1d9b8' : '#dcecf4';
+        ctx.fillStyle = s.warm ? '#c9a24e' : '#087a87';
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        if (s.flare && a > 0.35) {
+        if (s.flare && a > 0.18) {
           ctx.globalAlpha = a * 0.35;
           ctx.fillRect(s.x - s.r * 4, s.y - 0.25, s.r * 8, 0.5);
           ctx.fillRect(s.x - 0.25, s.y - s.r * 4, 0.5, s.r * 8);
@@ -1669,15 +1549,15 @@
       for (var k = 0; k < sisters.length; k++) {
         var si = sisters[k], p = 0.6 + 0.4 * Math.sin(t * 0.9 + si.ph);
         var g = ctx.createRadialGradient(si.x, si.y, 0, si.x, si.y, 9);
-        g.addColorStop(0, 'rgba(196,172,236,' + (0.55 * p) + ')');
+        g.addColorStop(0, 'rgba(150,115,200,' + (0.55 * p) + ')');
         g.addColorStop(1, 'rgba(176,143,212,0)');
         ctx.globalAlpha = 1; ctx.fillStyle = g;
         ctx.beginPath(); ctx.arc(si.x, si.y, 9, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(225,214,245,' + (0.75 * p) + ')';
+        ctx.fillStyle = 'rgba(126,91,176,' + (0.75 * p) + ')';
         ctx.beginPath(); ctx.arc(si.x, si.y, 1.8, 0, Math.PI * 2); ctx.fill();
         ctx.font = '500 9px Montserrat, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(247,244,239,' + (0.32 * p + 0.1) + ')';
+        ctx.fillStyle = 'rgba(4,65,71,' + (0.32 * p + 0.1) + ')';
         ctx.fillText(si.name, si.x, si.y + 16);
       }
 
@@ -1694,8 +1574,8 @@
         ss.x += ss.vx; ss.y += ss.vy; ss.life -= 0.018;
         if (ss.life <= 0) { shooting.splice(j, 1); continue; }
         var gr = ctx.createLinearGradient(ss.x - ss.vx * 10, ss.y - ss.vy * 10, ss.x, ss.y);
-        gr.addColorStop(0, 'rgba(220,236,244,0)');
-        gr.addColorStop(1, 'rgba(240,248,252,' + (0.75 * ss.life) + ')');
+        gr.addColorStop(0, 'rgba(201,162,78,0)');
+        gr.addColorStop(1, 'rgba(185,120,74,' + (0.75 * ss.life) + ')');
         ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(ss.x - ss.vx * 10, ss.y - ss.vy * 10); ctx.lineTo(ss.x, ss.y); ctx.stroke();
       }
@@ -1896,14 +1776,14 @@
     [0.25, 0.5, 0.75, 1].forEach(function(f) {
       var pts = [];
       for (var i = 0; i < n; i++) pts.push(pt(i, R * f).join(','));
-      rings += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(247,244,239,0.10)" stroke-width="0.8"/>';
+      rings += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(4,65,71,0.08)" stroke-width="0.8"/>';
     });
 
     // Axis lines
     var axes = '';
     for (var i = 0; i < n; i++) {
       var p = pt(i, R);
-      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="rgba(247,244,239,0.10)" stroke-width="0.8"/>';
+      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="rgba(4,65,71,0.08)" stroke-width="0.8"/>';
     }
 
     // Data polygon
@@ -1915,7 +1795,7 @@
       dataPoints.push(dp.join(','));
       var needsAttention = (p.key === lowest || p.key === secondLowest) && ps[p.key] < 70;
       var dotR = needsAttention ? 5 : 3.5;
-      dots += '<circle cx="' + dp[0] + '" cy="' + dp[1] + '" r="' + dotR + '" fill="' + p.color + '" stroke="#12261f" stroke-width="1.5"/>';
+      dots += '<circle cx="' + dp[0] + '" cy="' + dp[1] + '" r="' + dotR + '" fill="' + p.color + '" stroke="#fff" stroke-width="1.5"/>';
     });
 
     // Labels
@@ -1930,12 +1810,12 @@
       var val = ps[p.key];
       var needsAttention = (p.key === lowest || p.key === secondLowest) && val < 70;
       labels += '<text x="' + lp[0] + '" y="' + lp[1] + '" text-anchor="' + anchor + '" dominant-baseline="middle" fill="' + p.color + '" font-size="9" font-weight="600" letter-spacing="0.05em">' + p.label.toUpperCase() + '</text>';
-      labels += '<text x="' + lp[0] + '" y="' + (parseFloat(lp[1]) + 12) + '" text-anchor="' + anchor + '" dominant-baseline="middle" fill="' + (needsAttention ? '#e0b08a' : p.color) + '" font-size="8" font-weight="' + (needsAttention ? '700' : '400') + '">' + val + '%' + (needsAttention ? ' needs attention' : '') + '</text>';
+      labels += '<text x="' + lp[0] + '" y="' + (parseFloat(lp[1]) + 12) + '" text-anchor="' + anchor + '" dominant-baseline="middle" fill="' + (needsAttention ? '#b9784a' : p.color) + '" font-size="8" font-weight="' + (needsAttention ? '700' : '400') + '">' + val + '%' + (needsAttention ? ' needs attention' : '') + '</text>';
     });
 
     var svg = '<svg viewBox="-50 0 400 290" width="100%" style="max-width:380px;height:auto" xmlns="http://www.w3.org/2000/svg">'
       + rings + axes
-      + '<polygon points="' + dataPoints.join(' ') + '" fill="rgba(176,143,212,0.16)" stroke="rgba(224,176,138,0.75)" stroke-width="1.5"/>'
+      + '<polygon points="' + dataPoints.join(' ') + '" fill="rgba(176,143,212,0.12)" stroke="rgba(185,120,74,0.65)" stroke-width="1.5"/>'
       + dots + labels
       + '</svg>';
 
@@ -2492,10 +2372,10 @@
 
     // ── Solar system data ──
     var PLANETS = [
-      { name:'NOURISH', color:'#6ec89b', ritual:'MINDFUL EATING',     moons:['Nutrition','Self-care','Rest'], a0: 2.6, sp: 0.16, active: true },
-      { name:'MOVE',    color:'#e8a86d', ritual:'ENERGIZED MORNINGS', moons:['Cardio','Dance','Strength'],    a0: 4.3, sp: 0.12, active: true },
-      { name:'PROSPER', color:'#d4a853', ritual:'QUIET ABUNDANCE',    moons:['Work','Finance','Growth'],      a0: 5.6, sp: 0.09, active: true },
-      { name:'CONNECT', color:'#d4849a', ritual:'',                   moons:['Partner','Family','Friends'],   a0: 0.9, sp: 0.07, active: false }
+      { name:'NOURISH', color:'#3f9e6f', ritual:'MINDFUL EATING',     moons:['Nutrition','Self-care','Rest'], a0: 2.6, sp: 0.16, active: true },
+      { name:'MOVE',    color:'#d2894a', ritual:'ENERGIZED MORNINGS', moons:['Cardio','Dance','Strength'],    a0: 4.3, sp: 0.12, active: true },
+      { name:'PROSPER', color:'#b8912e', ritual:'QUIET ABUNDANCE',    moons:['Work','Finance','Growth'],      a0: 5.6, sp: 0.09, active: true },
+      { name:'CONNECT', color:'#c26a84', ritual:'',                   moons:['Partner','Family','Friends'],   a0: 0.9, sp: 0.07, active: false }
     ];
 
     // ── Captions ──
@@ -2543,7 +2423,7 @@
       g.addColorStop(1, 'rgba(' + rgb + ',0)');
       ctx2.globalAlpha = 1; ctx2.fillStyle = g;
       ctx2.beginPath(); ctx2.arc(x, y, r * 4, 0, Math.PI * 2); ctx2.fill();
-      ctx2.fillStyle = 'rgba(240,234,252,' + (0.95 * alpha) + ')';
+      ctx2.fillStyle = 'rgba(126,91,176,' + (0.95 * alpha) + ')';
       ctx2.beginPath(); ctx2.arc(x, y, r, 0, Math.PI * 2); ctx2.fill();
     }
 
@@ -2599,7 +2479,7 @@
         // core haze
         var hz = ctx2.createRadialGradient(cx - yx * zoomP * z * GR, cy - yy * zoomP * z * GR, 0, cx - yx * zoomP * z * GR, cy - yy * zoomP * z * GR, GR * 0.5 * z);
         var hzA = 0.22 * gAlpha * Math.max(0, 1 - zoomP * 5);
-        hz.addColorStop(0, 'rgba(190,175,225,' + hzA + ')');
+        hz.addColorStop(0, 'rgba(176,143,212,' + hzA + ')');
         hz.addColorStop(1, 'rgba(160,140,210,0)');
         if (hzA > 0.005) { ctx2.fillStyle = hz; ctx2.beginPath(); ctx2.arc(cx - yx * zoomP * z * GR, cy - yy * zoomP * z * GR, GR * 0.5 * z, 0, Math.PI * 2); ctx2.fill(); }
 
@@ -2608,7 +2488,7 @@
           if (p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) continue;
           var tw = 0.6 + 0.4 * Math.sin(t * 1.3 + s.ph);
           ctx2.globalAlpha = gAlpha * s.a * tw;
-          ctx2.fillStyle = s.lil ? '#cbb8ee' : '#e6f1f7';
+          ctx2.fillStyle = s.lil ? '#9a78c8' : '#0b5a63';
           ctx2.beginPath(); ctx2.arc(p.x, p.y, s.s * (1 + zoomP * 0.6), 0, Math.PI * 2); ctx2.fill();
         }
         // constellation lines between sisters
@@ -2617,7 +2497,7 @@
         for (var L = 0; L < gLinks.length; L++) {
           var A = P(gSis[gLinks[L][0]].x, gSis[gLinks[L][0]].y), B = P(gSis[gLinks[L][1]].x, gSis[gLinks[L][1]].y);
           ctx2.globalAlpha = gAlpha * 0.35;
-          ctx2.strokeStyle = 'rgba(159,214,235,0.9)';
+          ctx2.strokeStyle = 'rgba(8,122,135,0.75)';
           ctx2.beginPath(); ctx2.moveTo(A.x, A.y); ctx2.lineTo(B.x, B.y); ctx2.stroke();
         }
         ctx2.setLineDash([]);
@@ -2626,10 +2506,10 @@
           var gs = gSis[n], sp = P(gs.x, gs.y);
           var on = fade(t, 0.4 + n * 0.12, 1.2 + n * 0.12) * gAlpha;
           if (on <= 0) continue;
-          glowDot(sp.x, sp.y, 2, '190,170,235', on * (0.7 + 0.3 * Math.sin(t * 1.4 + gs.ph)));
+          glowDot(sp.x, sp.y, 2, '150,115,200', on * (0.7 + 0.3 * Math.sin(t * 1.4 + gs.ph)));
           ctx2.globalAlpha = on * 0.75;
           ctx2.font = '500 9px Montserrat, sans-serif';
-          ctx2.fillStyle = '#f7f4ef'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
+          ctx2.fillStyle = '#044147'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
           ctx2.fillText(gs.name, sp.x, sp.y - 7);
         }
         // YOU marker
@@ -2637,14 +2517,14 @@
         var yOn = fade(t, 1.6, 2.6) * gAlpha;
         var pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
         ctx2.globalAlpha = yOn;
-        ctx2.strokeStyle = 'rgba(224,176,138,0.95)'; ctx2.lineWidth = 1.2;
+        ctx2.strokeStyle = 'rgba(185,120,74,0.95)'; ctx2.lineWidth = 1.2;
         ctx2.beginPath(); ctx2.arc(yp.x, yp.y, 7 + pulse * 2, 0, Math.PI * 2); ctx2.stroke();
         ctx2.globalAlpha = yOn * 0.35;
         ctx2.beginPath(); ctx2.arc(yp.x, yp.y, 13 + pulse * 5, 0, Math.PI * 2); ctx2.stroke();
-        heart(yp.x, yp.y, 4, '#e0b08a', yOn);
+        heart(yp.x, yp.y, 4, '#b9784a', yOn);
         ctx2.globalAlpha = yOn;
         ctx2.font = '700 9px Montserrat, sans-serif';
-        ctx2.fillStyle = '#e0b08a'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
+        ctx2.fillStyle = '#b9784a'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
         ctx2.fillText('Y O U', yp.x, yp.y + 14);
       }
 
@@ -2662,7 +2542,7 @@
           var orx = orbitBase + o * orbitStep, ory = orx * flat;
           var hiRitual = PLANETS[o].active ? 1 : 0.5;
           ctx2.globalAlpha = sAlpha * orbitsOn * 0.55 * hiRitual;
-          ctx2.strokeStyle = 'rgba(224,176,138,0.75)';
+          ctx2.strokeStyle = 'rgba(185,120,74,0.55)';
           ctx2.lineWidth = PLANETS[o].active ? 1 : 0.7;
           if (!PLANETS[o].active) ctx2.setLineDash([3, 5]);
           ctx2.beginPath(); ctx2.ellipse(cx, cy, orx, ory, 0, 0, Math.PI * 2); ctx2.stroke();
@@ -2716,7 +2596,7 @@
             if (showMoonNames && fade(t, 14.5, 15.5) > 0) {
               ctx2.globalAlpha = on * 0.45 * fade(t, 14.5, 15.5);
               ctx2.font = '400 7px Montserrat, sans-serif';
-              ctx2.fillStyle = '#f7f4ef'; ctx2.textBaseline = 'middle';
+              ctx2.fillStyle = '#044147'; ctx2.textBaseline = 'middle';
               ctx2.textAlign = mx >= px ? 'left' : 'right';
               ctx2.fillText(pl.moons[m], mx + (mx >= px ? 4 : -4), my);
             }
@@ -2734,20 +2614,20 @@
           var lx = cx + (orbitBase + 2 * orbitStep) * Math.cos(youAng);
           var ly = cy + (orbitBase + 2 * orbitStep) * flat * Math.sin(youAng);
           ctx2.globalAlpha = sAlpha * sisterOn * 0.6;
-          ctx2.strokeStyle = 'rgba(224,176,138,0.9)'; ctx2.lineWidth = 0.9;
+          ctx2.strokeStyle = 'rgba(185,120,74,0.8)'; ctx2.lineWidth = 0.9;
           ctx2.setLineDash([2, 4]);
           ctx2.beginPath(); ctx2.moveTo(lx, ly); ctx2.lineTo(sx, sy); ctx2.stroke();
           ctx2.setLineDash([]);
           var hp = (t * 0.35) % 1;
-          heart(lx + (sx - lx) * hp, ly + (sy - ly) * hp, 3.5, '#e0b08a', sAlpha * sisterOn * Math.sin(hp * Math.PI));
-          glowDot(sx, sy, 4, '196,172,236', sAlpha * sisterOn);
+          heart(lx + (sx - lx) * hp, ly + (sy - ly) * hp, 3.5, '#b9784a', sAlpha * sisterOn * Math.sin(hp * Math.PI));
+          glowDot(sx, sy, 4, '150,115,200', sAlpha * sisterOn);
           ctx2.globalAlpha = sAlpha * sisterOn;
           ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
           ctx2.font = '700 ' + Math.max(9, Math.round(S * 0.02)) + 'px Montserrat, sans-serif';
-          ctx2.fillStyle = '#e0b08a';
+          ctx2.fillStyle = '#b9784a';
           ctx2.fillText('CAMILLE', sx, sy - 12);
           ctx2.font = '600 ' + Math.max(7, Math.round(S * 0.013)) + 'px Montserrat, sans-serif';
-          ctx2.fillStyle = 'rgba(224,176,138,0.8)';
+          ctx2.fillStyle = 'rgba(185,120,74,0.85)';
           ctx2.textBaseline = 'top';
           ctx2.fillText('YOUR RITUAL SISTER', sx, sy + 10);
         }
