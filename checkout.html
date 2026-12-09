@@ -1165,11 +1165,15 @@ var PROMO_CODES = {
     description: 'Founding member: forever free',
     appliesTo: 'subscription'
   },
-  'FOUNDINGMEMBERS2026': {
-    type: 'two_weeks_free',
+  'FOUNDINGSISTER': {
+    type: 'first_month_free',
     discountPercent: 100,
-    description: 'Free 2-week trial',
+    description: 'Founding Sister: first month free, then $29/month locked for life',
     appliesTo: 'subscription'
+  },
+  // Older code still printed on some pages: opens the same Founding Sister offer
+  'FOUNDINGMEMBERS2026': {
+    alias: 'FOUNDINGSISTER'
   }
 };
 var appliedPromo = null; // { code, type, discountPercent, description }
@@ -1482,6 +1486,10 @@ function applyPromoCode() {
   }
 
   var promo = PROMO_CODES[code];
+  if (promo && promo.alias) {
+    code = promo.alias;
+    promo = PROMO_CODES[code];
+  }
   if (!promo) {
     msgEl.className = 'promo-msg error';
     msgEl.textContent = 'Invalid promo code. Please check and try again.';
@@ -1898,7 +1906,7 @@ function populateSummary() {
   if (appliedPromo && appliedPromo.type === 'forever_free') {
     note = 'Founding member: subscription is free forever.';
   } else if (appliedPromo && appliedPromo.type === 'first_month_free') {
-    note = 'First month free. Subscription renews at $29/month after that.';
+    note = 'Founding Sister: first month free. Then $29/month, locked for life. Cancel anytime.';
   } else if (appliedPromo && appliedPromo.type === 'two_weeks_free') {
     note = 'Free 2-week trial. Subscription starts at $29/month after 14 days.';
   } else {
