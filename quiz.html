@@ -803,20 +803,12 @@
 
   body { background:#fff; }
   #celestialCanvas { display:block; z-index:0; }
-  .quiz-stars, .shooting-star-container { display:none !important; }
+  .quiz-stars { display:none !important; }
+  .shooting-star-container { display:block; }
   .card { z-index:2; }
   .floating-flower { z-index:1; }
 
   /* ── INTRO ── */
-  .intro-universe-title {
-    background:none; -webkit-text-fill-color:currentColor; color:var(--ink);
-    font-weight:400; animation:titleFadeIn 1.2s ease both;
-  }
-  .intro-universe-title em { color:var(--copper); font-style:italic; }
-  .intro-universe-sub {
-    color:var(--copper); font-size:10px; font-weight:600;
-    letter-spacing:0.28em; text-transform:uppercase;
-  }
   .scroll-universe { max-width:560px; margin:-10px auto 0; }
   .intro-scroll-wrap { max-width:560px; }
   .scroll-universe-sticky { aspect-ratio:1 / 0.92; }
@@ -940,7 +932,7 @@
     <div class="intro-scroll-wrap">
       <div class="intro-sticky-header">
         <img class="brand-logo copper-logo" id="copper-logo" src="logo-copper.png" alt="Marmaroph" style="display:block; width:110px; margin:0 auto 10px;" />
-        <div class="intro-universe-title">Build a life of <em>Balance</em></div>
+        <div class="intro-universe-title">Build a life of Balance</div>
         <div class="intro-universe-sub" style="display:block">across all pillars of your life</div>
       </div>
 
@@ -1566,7 +1558,7 @@
         crescent(mo.x, mo.y + (reduce ? 0 : Math.sin(t * mo.bob + mo.ph) * 4), mo.s, mo.rot, mo.half, mo.al);
       }
 
-      if (!reduce && Math.random() < 0.004) {
+      if (false) {
         shooting.push({ x: rnd(0, W * 0.7), y: rnd(0, H * 0.45), vx: rnd(5, 8), vy: rnd(2, 3.5), life: 1 });
       }
       for (var j = shooting.length - 1; j >= 0; j--) {
