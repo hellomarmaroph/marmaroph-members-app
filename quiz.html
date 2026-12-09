@@ -630,22 +630,23 @@
     margin:0 auto;
   }
   .intro-sticky-header {
-    position:relative;
+    position:sticky;
+    top:0;
     z-index:3;
     background:transparent;
-    padding:18px 0 0;
+    padding:18px 0 10px;
     text-align:center;
   }
   .scroll-universe {
     position:relative;
     width:100%;
     max-width:420px;
-    margin:-20px auto 0;
-    height:130vh;
+    margin:-30px auto 0;
+    height:100vh;
   }
   .scroll-universe-sticky {
     position:sticky;
-    top:40px;
+    top:120px;
     width:100%;
     aspect-ratio:1;
     display:flex;
@@ -2429,21 +2430,17 @@
     function drawStarFlare(x, y, alpha, size) {
       var r = size || 3;
       ctx2.save(); ctx2.globalAlpha = alpha;
-      var grd = ctx2.createRadialGradient(x, y, 0, x, y, r * 3);
-      grd.addColorStop(0, 'rgba(210,175,100,1)');
-      grd.addColorStop(0.15, 'rgba(195,165,95,0.8)');
-      grd.addColorStop(0.4, 'rgba(180,145,75,0.3)');
-      grd.addColorStop(1, 'rgba(160,130,60,0)');
+      // Outer glow (soft purple)
+      var grd = ctx2.createRadialGradient(x, y, 0, x, y, r * 4);
+      grd.addColorStop(0, 'rgba(170,140,210,0.9)');
+      grd.addColorStop(0.2, 'rgba(155,125,200,0.5)');
+      grd.addColorStop(0.5, 'rgba(140,110,185,0.15)');
+      grd.addColorStop(1, 'rgba(130,100,175,0)');
       ctx2.fillStyle = grd;
-      ctx2.beginPath(); ctx2.arc(x, y, r * 3, 0, Math.PI * 2); ctx2.fill();
-      ctx2.fillStyle = 'rgba(200,170,90,0.95)';
-      ctx2.beginPath(); ctx2.arc(x, y, r * 0.7, 0, Math.PI * 2); ctx2.fill();
-      if (r > 3) {
-        ctx2.strokeStyle = 'rgba(195,160,80,0.6)';
-        ctx2.lineWidth = 0.6;
-        ctx2.beginPath(); ctx2.moveTo(x - r * 2.5, y); ctx2.lineTo(x + r * 2.5, y); ctx2.stroke();
-        ctx2.beginPath(); ctx2.moveTo(x, y - r * 2.5); ctx2.lineTo(x, y + r * 2.5); ctx2.stroke();
-      }
+      ctx2.beginPath(); ctx2.arc(x, y, r * 4, 0, Math.PI * 2); ctx2.fill();
+      // Core (bright lavender-white)
+      ctx2.fillStyle = 'rgba(200,185,230,0.95)';
+      ctx2.beginPath(); ctx2.arc(x, y, r * 0.6, 0, Math.PI * 2); ctx2.fill();
       ctx2.restore();
     }
 
@@ -2553,40 +2550,37 @@
           });
         }
 
-        // Soft central glow (warm golden, galaxy core)
-        var coreGrad = ctx2.createRadialGradient(cx, cy, 0, cx, cy, S * 0.1);
-        coreGrad.addColorStop(0, 'rgba(210,175,100,' + (gAlpha * 0.5) + ')');
-        coreGrad.addColorStop(0.4, 'rgba(200,165,90,' + (gAlpha * 0.25) + ')');
-        coreGrad.addColorStop(1, 'rgba(190,155,80,0)');
+        // Soft central glow (purple/lavender, galaxy core)
+        var coreGrad = ctx2.createRadialGradient(cx, cy, 0, cx, cy, S * 0.08);
+        coreGrad.addColorStop(0, 'rgba(160,130,200,' + (gAlpha * 0.4) + ')');
+        coreGrad.addColorStop(0.5, 'rgba(145,115,185,' + (gAlpha * 0.15) + ')');
+        coreGrad.addColorStop(1, 'rgba(130,100,170,0)');
         ctx2.fillStyle = coreGrad;
-        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.1, 0, Math.PI * 2); ctx2.fill();
+        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.08, 0, Math.PI * 2); ctx2.fill();
 
-        // Wider halo
-        var haloGrad = ctx2.createRadialGradient(cx, cy, S * 0.04, cx, cy, S * 0.38);
-        haloGrad.addColorStop(0, 'rgba(210,180,110,' + (gAlpha * 0.15) + ')');
-        haloGrad.addColorStop(0.5, 'rgba(200,170,100,' + (gAlpha * 0.06) + ')');
-        haloGrad.addColorStop(1, 'rgba(190,160,90,0)');
+        // Wider halo (subtle purple mist)
+        var haloGrad = ctx2.createRadialGradient(cx, cy, S * 0.03, cx, cy, S * 0.32);
+        haloGrad.addColorStop(0, 'rgba(155,125,195,' + (gAlpha * 0.1) + ')');
+        haloGrad.addColorStop(0.5, 'rgba(145,115,185,' + (gAlpha * 0.04) + ')');
+        haloGrad.addColorStop(1, 'rgba(135,105,175,0)');
         ctx2.fillStyle = haloGrad;
-        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.38, 0, Math.PI * 2); ctx2.fill();
+        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.32, 0, Math.PI * 2); ctx2.fill();
 
-        // Constellation lines (golden threads along arms)
-        for (var cli = 0; cli < constLines.length; cli++) {
-          var la = projected[constLines[cli][0]];
-          var lb = projected[constLines[cli][1]];
-          var lineAlpha = (0.3 + Math.min(la.depth, lb.depth) * 0.7) * 0.7;
-          ctx2.globalAlpha = gAlpha * lineAlpha;
-          ctx2.strokeStyle = 'rgba(190,160,90,0.8)';
-          ctx2.lineWidth = 0.7;
-          ctx2.beginPath(); ctx2.moveTo(la.x, la.y); ctx2.lineTo(lb.x, lb.y); ctx2.stroke();
-        }
-
-        // Star points (golden glowing dots)
+        // Star points only — no connecting lines (purple glowing dots)
         for (var csi = 0; csi < projected.length; csi++) {
           var cp = projected[csi];
-          var tw = 0.6 + 0.4 * Math.abs(Math.sin(animTime * 1.2 + cp.ph));
+          var tw = 0.7 + 0.3 * Math.abs(Math.sin(animTime * 1.2 + cp.ph));
           var starAlpha = gAlpha * (0.5 + cp.depth * 0.5) * cp.bright * tw;
-          var starSize = cp.big ? (3 + cp.depth * 4) : (1.2 + cp.depth * 2.2);
+          var starSize = cp.big ? (3 + cp.depth * 4) : (1 + cp.depth * 2);
           drawStarFlare(cp.x, cp.y, starAlpha, starSize);
+        }
+
+        // Scatter some tiny white dot stars for depth
+        for (var csi = 0; csi < projected.length; csi += 2) {
+          var cp = projected[csi];
+          ctx2.globalAlpha = gAlpha * cp.bright * 0.3;
+          ctx2.fillStyle = 'rgba(255,255,255,0.6)';
+          ctx2.beginPath(); ctx2.arc(cp.x, cp.y, 0.5, 0, Math.PI * 2); ctx2.fill();
         }
 
         // Sister star positions (projected onto tilted disc)
@@ -2603,24 +2597,24 @@
           });
         }
 
-        // Sister names (warm golden)
+        // Sister names (warm golden text, purple star)
         for (var sgi = 0; sgi < SISTERS_GALAXY.length; sgi++) {
           var sgp = sPts[sgi];
           var fadeIn = Math.min(1, Math.max(0, pT * 3 - sgi * 0.08));
           if (fadeIn > 0) {
-            drawStarFlare(sgp.x, sgp.y, gAlpha * fadeIn, 5);
-            ctx2.globalAlpha = gAlpha * fadeIn * 0.95;
+            drawStarFlare(sgp.x, sgp.y, gAlpha * fadeIn, 6);
+            ctx2.globalAlpha = gAlpha * fadeIn * 0.9;
             ctx2.font = '500 11px Montserrat, sans-serif';
-            ctx2.fillStyle = 'rgba(140,115,55,0.95)';
+            ctx2.fillStyle = 'rgba(170,140,70,0.95)';
             ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
             ctx2.fillText(SISTERS_GALAXY[sgi], sgp.x, sgp.y + 10);
           }
         }
 
-        // "YOU" label (centered, golden)
+        // "YOU" label (centered, warm gold)
         ctx2.globalAlpha = gAlpha;
         ctx2.font = '600 14px Montserrat, sans-serif';
-        ctx2.fillStyle = 'rgba(155,125,55,0.95)';
+        ctx2.fillStyle = 'rgba(170,140,70,0.95)';
         ctx2.textAlign = 'center'; ctx2.textBaseline = 'middle';
         ctx2.fillText('Y O U', cx, cy);
 
