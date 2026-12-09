@@ -299,6 +299,14 @@ body.mm-jp .mm-jp-hide{display:none !important}
 @keyframes noteIn{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 .note-prompt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.4;color:#fff}
 #s-home .hello{font-size:28px;margin:4px 0 0}
+.cp-card{margin:16px 18px 0;padding:20px 18px;border-radius:18px;text-align:center;border:1.5px solid rgba(212,132,154,.3);background:linear-gradient(160deg,rgba(212,132,154,.12) 0%,rgba(60,12,40,.35) 100%)}
+.cp-ico{font-size:28px}
+.cp-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#fff;margin-top:4px}
+.cp-body{font-size:12px;line-height:1.7;color:rgba(255,255,255,.65);margin-top:6px}
+.cp-link{margin-top:10px;padding:10px;border-radius:10px;background:rgba(0,0,0,.25);border:1px dashed rgba(230,185,143,.4);font-size:11px;color:var(--gold);word-break:break-all}
+.cp-sync{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:10px}
+.cp-note{margin-top:10px;text-align:left;border-left:2px solid var(--gold);padding:8px 12px;background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#fff;line-height:1.45}
+.cp-note span{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:2px}
 
 </style>
 </head>
@@ -335,6 +343,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.7)">You share a bed, a calendar and a Wi-Fi password. Somewhere between the grocery lists and the late shifts, you stopped sharing yourselves.</p>
     <p class="body-copy" style="padding:0;margin-top:12px;font-size:12px;color:rgba(255,255,255,.5)">Not couples therapy. A daily practice of 10–15 minutes: two pillows, a few breaths holding hands, a game that teaches you to love each other in the language each of you understands, and a note hidden in the pillow before you sleep.</p>
   </div>
+
+  <div id="coupleCardWelcome"></div>
 
   <div class="glass-card" style="margin-top:14px;padding:18px">
     <div class="eyebrow" style="text-align:center;margin-bottom:10px">Grounded in research</div>
@@ -591,6 +601,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <button class="btn btn-ghost soft-btn on" onclick="openTool('game','The Pillow Game')">&#128158; &nbsp;Play tonight's cards</button>
     <button class="btn btn-ghost soft-btn" id="buddyHubBtn" onclick="goWelcome()">&#128274; &nbsp;My Ritual Sister</button>
   </div>
+
+  <div id="coupleCardHome"></div>
 
   <div id="buddyHomeCard" style="display:none;margin:14px 18px 0;padding:18px;background:linear-gradient(160deg,rgba(212,132,154,.08) 0%,rgba(60,12,40,.3) 100%);border:1px solid rgba(212,132,154,.18);border-radius:16px" class="rise">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
@@ -1032,6 +1044,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div id="promiseList" style="margin-top:6px"></div>
   </div>
 
+  <div class="glass-card" style="margin-top:12px" id="digitalNoteBox"></div>
+
   <div style="padding:14px 18px 0"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Mark today's practice complete</button></div>
   <p style="font-size:12px;color:var(--gold);text-align:center;display:none;margin-top:8px" id="markMsg"></p>
 
@@ -1059,6 +1073,21 @@ body.mm-jp .mm-jp-hide{display:none !important}
   </div>
 
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="completeRitual()">Complete today's ritual ✦</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- JOIN (partner invite) -->
+<section class="screen" id="s-join">
+  <div style="text-align:center;margin:70px 0 0"><img src="logo-copper.png" alt="Marmaroph" style="width:130px;opacity:.92"></div>
+  <div class="rule-label" style="margin-top:6px"><span class="eyebrow">Sacred Connection</span></div>
+  <div class="pillow-hero" id="joinPillows"></div>
+  <div class="sec-title" id="joinTitle" style="font-size:30px">You've been invited</div>
+  <p class="body-copy" id="joinSub" style="text-align:center;margin-top:8px">A 30-day ritual for two: a few breaths holding hands, a game about your love languages, and a little note in your pillow every night. It's free for you.</p>
+  <div class="glass-card" style="margin-top:16px">
+    <label class="flbl">Your first name</label>
+    <input class="finp" id="joinName" maxlength="20" placeholder="Your name">
+    <button class="btn btn-primary" id="joinBtn" style="width:100%;margin-top:12px" onclick="doJoin()">Join our ritual ✦</button>
+  </div>
   <footer>Marmaroph</footer>
 </section>
 
@@ -2061,6 +2090,7 @@ function drawSunCal(){
       var p=pts[i],done=S.days[i],cur=i===dn;
       var r=done?4.5:(cur?4+Math.sin(ts*3)*1.6:2.4);
       if(done||cur){ctx.beginPath();ctx.arc(p[0],p[1],r*3.2,0,Math.PI*2);var gg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3.2);gg.addColorStop(0,cur?'rgba(255,214,228,.55)':'rgba(230,185,143,.45)');gg.addColorStop(1,'rgba(230,185,143,0)');ctx.fillStyle=gg;ctx.fill()}
+      if(PDAYS[i]){ctx.beginPath();ctx.arc(p[0],p[1],r+3.2,0,Math.PI*2);ctx.strokeStyle='rgba(244,195,212,.85)';ctx.lineWidth=1.4;ctx.stroke()}
       ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fillStyle=done?(i%2?'#e6b98f':'#f4c3d4'):(cur?'#fff':'rgba(255,255,255,.22)');ctx.fill();
       var lp=labels[i];
       ctx.font="500 9.5px 'Montserrat',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';
@@ -2075,6 +2105,135 @@ function drawSunCal(){
   requestAnimationFrame(frame);
 }
 
+
+/* ═════════ Couple sync (partner on his own phone) ═════════ */
+var COUPLE_API='https://www.marmaroph.com/_functions';
+var PDAYS=[];
+function coupleGet(){try{return JSON.parse(localStorage.getItem('sc_couple')||'null')}catch(e){return null}}
+function coupleSet(c){ss('sc_couple',JSON.stringify(c))}
+function cpost(path,obj){return fetch(COUPLE_API+'/'+path,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(obj)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})}
+function cget(path){return fetch(COUPLE_API+'/'+path).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);return j})})}
+function gameState(){try{return JSON.parse(localStorage.getItem('scg_state')||'null')||{}}catch(e){return {}}}
+function saveGameState(g){ss('scg_state',JSON.stringify(g))}
+function escH(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function myName(){var g=gameState();var c=coupleGet();return (g.a&&g.a!=='You')?g.a:(c&&c.myName)||''}
+
+function createInvite(){
+  var inp=document.getElementById('cpMyName');var name=(inp&&inp.value.trim())||myName();
+  if(!name){if(inp){inp.focus();inp.style.borderColor='var(--gold)'}return}
+  var btn=document.getElementById('cpCreateBtn');if(btn){btn.textContent='Creating your link...';btn.disabled=true}
+  cpost('coupleCreate',{ownerName:name,memberId:getMemberId()}).then(function(r){
+    coupleSet({code:r.code,token:r.token,role:'a',myName:name});
+    var g=gameState();g.a=name;saveGameState(g);
+    renderCoupleCards();syncNow();
+  }).catch(function(e){if(btn){btn.textContent='Try again';btn.disabled=false}showToast('Could not create the link. Check your connection.')});
+}
+function inviteLink(c){return 'https://app.marmaroph.com/marmaroph-ritual-sacred-connection.html?join='+c.code}
+function shareInvite(){var c=coupleGet();if(!c)return;var msg='💞 Join me in our Sacred Connection ritual: two pillows, a game about our love languages, and a little note every night.\n\n'+inviteLink(c);
+  if(navigator.share){navigator.share({text:msg}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}}
+function copyInvite(){var c=coupleGet();if(!c)return;try{navigator.clipboard.writeText(inviteLink(c));showToast('Link copied')}catch(e){prompt('Copy this link',inviteLink(c))}}
+
+function coupleCardHTML(){
+  var c=coupleGet();var st=window._cpState||null;
+  if(!c){
+    return '<div class="cp-card"><div class="cp-ico">💞</div><div class="cp-title">Do it together</div>'+
+      '<p class="cp-body">Your partner joins on their own phone, for free. You\'ll share your heart calendar, your love languages and types, and your morning notes.</p>'+
+      (myName()?'':'<input class="finp" id="cpMyName" placeholder="Your first name" maxlength="20" style="margin:10px 0 0">')+
+      '<button class="btn btn-primary" id="cpCreateBtn" style="width:100%;margin-top:12px" onclick="createInvite()">Invite my partner ✦</button></div>';
+  }
+  if(c.role==='a'&&!(st&&st.joined)){
+    return '<div class="cp-card"><div class="cp-ico">✉</div><div class="cp-title">Your invite is ready</div>'+
+      '<p class="cp-body">Send this link to your partner. When they open it and add their name, your rituals connect.</p>'+
+      '<div class="cp-link">'+escH(inviteLink(c).replace('https://',''))+'</div>'+
+      '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="shareInvite()">Send link</button><button class="btn btn-ghost" style="flex:1" onclick="copyInvite()">Copy</button></div>'+
+      '<p class="cp-sync">Waiting for them to join...</p></div>';
+  }
+  var pn=st?(c.role==='a'?st.partnerName:st.ownerName):'your partner';
+  var pd=st&&st.partner&&st.partner.days?st.partner.days.filter(Boolean).length:0;
+  var h='<div class="cp-card"><div class="cp-ico">💞</div><div class="cp-title">'+escH(myName()||'You')+' &amp; '+escH(pn||'your partner')+'</div>'+
+    '<p class="cp-body">'+escH(pn||'Your partner')+' has marked <b style="color:var(--gold)">'+pd+' of 30</b> days. You both see the same heart.</p>';
+  if(st&&st.inbox&&st.inbox.length){
+    st.inbox.slice(-3).reverse().forEach(function(n){var d=new Date(n.unlockAt);h+='<div class="cp-note"><span>Morning note · '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</span>'+escH(n.text)+'</div>'});
+  }
+  if(st&&st.waiting)h+='<p class="cp-sync">♥ '+st.waiting+' note'+(st.waiting>1?'s':'')+' waiting for you tomorrow morning</p>';
+  h+='<p class="cp-sync" id="cpSyncLine">'+(window._cpSyncedAt?'Synced '+new Date(window._cpSyncedAt).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'Syncing...')+'</p></div>';
+  return h;
+}
+function renderCoupleCards(){['coupleCardWelcome','coupleCardHome'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=coupleCardHTML()});renderDigitalNoteBox()}
+
+function syncNow(){
+  var c=coupleGet();if(!c)return Promise.resolve();
+  var g=gameState();
+  var side={name:myName(),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth};
+  return cpost('coupleSync',{code:c.code,token:c.token,side:side}).then(function(){
+    return cget('coupleState?code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));
+  }).then(function(st){
+    window._cpState=st;window._cpSyncedAt=Date.now();
+    var p=st.partner||{};PDAYS=p.days||[];
+    var g2=gameState();var pname=c.role==='a'?st.partnerName:st.ownerName;
+    if(pname)g2.b=pname;if(!g2.a&&myName())g2.a=myName();
+    g2.lang=g2.lang||{a:null,b:null};g2.ennea=g2.ennea||{a:null,b:null};
+    if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;
+    var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
+    saveGameState(g2);
+    renderCoupleCards();
+  }).catch(function(e){if(String(e.message).indexOf('unauthorized')>-1||String(e.message).indexOf('not found')>-1){/* link removed */}});
+}
+
+/* Join flow for the partner (?join=CODE) */
+function checkJoin(){
+  var code=new URLSearchParams(window.location.search).get('join');if(!code)return false;
+  var c=coupleGet();if(c&&c.code===code.toUpperCase())return false;
+  show('s-join');
+  cget('coupleInfo?code='+encodeURIComponent(code)).then(function(r){
+    document.getElementById('joinTitle').innerHTML=escH(r.ownerName)+' invited you';
+    if(r.joined)document.getElementById('joinSub').textContent='This invite has already been used. Ask '+r.ownerName+' for a new link.';
+  }).catch(function(){document.getElementById('joinSub').textContent='This invite link is not valid anymore. Ask your partner for a new one.'});
+  window._joinCode=code.toUpperCase();return true;
+}
+function doJoin(){
+  var n=document.getElementById('joinName').value.trim();if(!n){document.getElementById('joinName').focus();return}
+  var b=document.getElementById('joinBtn');b.textContent='Joining...';b.disabled=true;
+  cpost('coupleJoin',{code:window._joinCode,partnerName:n}).then(function(r){
+    coupleSet({code:r.code,token:r.token,role:'b',myName:n});
+    var g=gameState();g.a=n;g.b=r.ownerName;saveGameState(g);
+    try{history.replaceState(null,'',window.location.pathname)}catch(e){}
+    syncNow();goHome();showToast('You\'re in. Welcome, '+n+' ♥');
+  }).catch(function(e){b.textContent='Join our ritual ✦';b.disabled=false;showToast(String(e.message).indexOf('already')>-1?'This invite was already used.':'Could not join. Check your connection.')});
+}
+
+/* Digital pillow note (unlocks at 6am on their phone) */
+function nextMorning(){var d=new Date();var m=new Date(d.getFullYear(),d.getMonth(),d.getDate(),6,0,0);if(d.getHours()>=4)m.setDate(m.getDate()+1);return m}
+function renderDigitalNoteBox(){
+  var el=document.getElementById('digitalNoteBox');if(!el)return;var c=coupleGet();var st=window._cpState;
+  if(!c||(c.role==='a'&&!(st&&st.joined))){el.innerHTML='<p class="cp-body" style="margin:0">Invite your partner from the ritual home to also send a digital note that opens on their phone in the morning.</p>';return}
+  var pn=(st&&(c.role==='a'?st.partnerName:st.ownerName))||'your partner';
+  el.innerHTML='<div class="eyebrow" style="text-align:left;margin-bottom:8px">Also send it to '+escH(pn)+'\'s phone</div>'+
+    '<textarea class="refl-ta" id="digitalNote" rows="2" placeholder="It opens on their phone at 6am..."></textarea>'+
+    '<button class="btn btn-ghost" style="width:100%;margin-top:8px" id="dnBtn" onclick="sendDigitalNote()">Send for the morning ♥</button>';
+}
+function sendDigitalNote(){
+  var c=coupleGet();var t=document.getElementById('digitalNote');if(!c||!t||!t.value.trim())return;
+  var b=document.getElementById('dnBtn');b.disabled=true;b.textContent='Sending...';
+  cpost('coupleNote',{code:c.code,token:c.token,text:t.value.trim(),unlockAt:nextMorning().toISOString()}).then(function(){
+    t.value='';b.textContent='✓ Sent. It opens at 6am';showToast('Your note is waiting for the morning ♥');
+  }).catch(function(){b.disabled=false;b.textContent='Try again'});
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  renderCoupleCards();
+  if(!checkJoin()){syncNow()}
+  setInterval(function(){if(!document.hidden)syncNow()},45000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)syncNow()});
+});
+
+/* sync after the actions that change shared progress */
+(function(){
+  var _md=markDay;markDay=function(){_md();syncNow()};
+  var _rv=doRSVP;doRSVP=function(){_rv();syncNow()};
+  var _ct=closeTool;closeTool=function(){_ct();setTimeout(syncNow,300)};
+})();
+document.addEventListener('DOMContentLoaded',function(){var j=document.getElementById('joinPillows');if(j)j.innerHTML=pillowsSVG(220)});
 
 /* ── Journey | Practice feature flag ── */
 (function(){

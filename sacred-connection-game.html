@@ -406,11 +406,13 @@ function saveSetup(){
   G.b=document.getElementById('nB').value.trim()||'Your love';
   G.mode=_mode;save();nextProfileStep();
 }
+function linked(){try{return !!JSON.parse(localStorage.getItem('sc_couple')||'null')}catch(e){return false}}
 function nextProfileStep(){
+  var L=linked();
   if(!G.lang.a&&!G.skipA)return startQuiz('a');
-  if(!G.lang.b&&!G.skipB)return startQuiz('b');
+  if(!L&&!G.lang.b&&!G.skipB)return startQuiz('b');
   if(G.ennea.a==null)return startEnnea('a');
-  if(G.ennea.b==null)return startEnnea('b');
+  if(!L&&G.ennea.b==null)return startEnnea('b');
   goTable();
 }
 function redoProfiles(){G.lang={a:null,b:null};G.ennea={a:null,b:null};G.skipA=G.skipB=false;save();nextProfileStep()}
@@ -498,7 +500,7 @@ function renderMap(){
   ['a','b'].forEach(function(w){
     var L=G.lang[w]?LANGS[G.lang[w].p]:null,L2=G.lang[w]?LANGS[G.lang[w].s]:null,E=G.ennea[w]?ENN[G.ennea[w]]:null;
     h+='<div class="map-card"><h3>'+esc(nm(w))+'</h3><div class="map-tags">';
-    h+=L?'<span>'+L.ic+' '+L.n+'</span><span>then '+L2.short+'</span>':'<span>Love language: not yet</span>';
+    h+=L?'<span>'+L.ic+' '+L.n+'</span><span>then '+L2.short+'</span>':'<span>'+(w==='b'&&linked()?'Waiting for their quiz':'Love language: not yet')+'</span>';
     h+=E?'<span class="g">Type '+G.ennea[w]+' · '+E.n.replace('The ','')+'</span>':'<span class="g">Type: not sure yet</span>';
     h+='</div>';
     if(L)h+='<div class="map-sec">How to love '+esc(nm(w))+'</div><p class="map-p">'+L.how+'</p><div class="map-sec">What hurts most</div><p class="map-p">'+L.hurts+'</p>';
