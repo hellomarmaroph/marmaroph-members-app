@@ -890,8 +890,8 @@
   /* ── PAIN POINT FIRST ── */
   .intro-pain {
     font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-weight:400;
-    font-size:clamp(21px,4.2vw,27px); line-height:1.4; color:var(--ink);
-    max-width:500px; margin:6px auto 10px; text-align:center;
+    font-size:clamp(20px,4vw,25px); line-height:1.4; color:var(--ink);
+    max-width:500px; margin:22px auto 8px; text-align:center;
     animation:titleFadeIn 1.2s ease both;
   }
   .intro-pain strong { color:var(--copper); font-weight:500; }
@@ -969,10 +969,10 @@
     <div class="intro-scroll-wrap">
       <div class="intro-sticky-header">
         <img class="brand-logo copper-logo" id="copper-logo" src="logo-copper.png" alt="Marmaroph" style="display:block; width:110px; margin:0 auto 10px;" />
-        <p class="intro-pain">When your whole life rests on one thing, a partner, a goal, the life you pictured at 30, the fear of losing it keeps your body <strong>on alert</strong>.</p>
-        <div class="intro-pain-turn">There is a lighter way to live.</div>
         <div class="intro-universe-title">Build a life of Balance</div>
         <div class="intro-universe-sub" style="display:block">across all pillars of your life</div>
+        <p class="intro-pain">When your whole life rests on one thing, a partner, a goal, the life you pictured at a certain age, the fear of losing it keeps your body <strong>on alert</strong>.</p>
+        <div class="intro-pain-turn">There is a lighter way to live.</div>
       </div>
 
       <!-- ── Scroll-driven universe (centered, contained) ── -->
@@ -2468,10 +2468,10 @@
 
     // ── Solar system data ──
     var PLANETS = [
-      { name:'NOURISH', color:'#3f9e6f', ritual:'MINDFUL EATING',     moons:['Nutrition','Self-care','Rest'], a0: 2.6, sp: 0.16, active: true },
-      { name:'MOVE',    color:'#d2894a', ritual:'ENERGIZED MORNINGS', moons:['Cardio','Dance','Strength'],    a0: 4.3, sp: 0.12, active: true },
-      { name:'PROSPER', color:'#b8912e', ritual:'QUIET ABUNDANCE',    moons:['Work','Finance','Growth'],      a0: 5.6, sp: 0.09, active: true },
-      { name:'CONNECT', color:'#c26a84', ritual:'SACRED CONNECTION · SOON', moons:['Partner','Family','Friends'],   a0: 0.9, sp: 0.07, active: false }
+      { name:'NOURISH', color:'#3f9e6f', ritual:'MINDFUL EATING',     moons:['Nutrition','Self-care','Rest'], a0: 5.2, sp: 0.07, active: true },
+      { name:'MOVE',    color:'#d2894a', ritual:'ENERGIZED MORNINGS', moons:['Cardio','Dance','Strength'],    a0: 0.6, sp: 0.07, active: true },
+      { name:'PROSPER', color:'#b8912e', ritual:'QUIET ABUNDANCE',    moons:['Work','Finance','Growth'],      a0: 2.3, sp: 0.07, active: true },
+      { name:'CONNECT', color:'#c26a84', ritual:'SACRED CONNECTION · SOON', moons:['Partner','Family','Friends'],   a0: 3.9, sp: 0.07, active: false }
     ];
 
     // ── Captions ──
@@ -2627,8 +2627,8 @@
       // ── SOLAR SYSTEM ──
       var sAlpha = fade(t, 8.0, 9.8);
       if (sAlpha > 0.01) {
-        var sunR = S * 0.072;
-        var orbitBase = S * 0.135, orbitStep = S * 0.05, flat = 0.6, EXTRA_ORBITS = 3;
+        var sunR = S * 0.066;
+        var orbitBase = S * 0.155, orbitStep = S * 0.054, flat = 0.66, EXTRA_ORBITS = 3;
         var orbitsOn = fade(t, 11.6, 13.2);
         var planetsOn = fade(t, 12.4, 14.4);
         var sisterOn = fade(t, 17.2, 18.6);
@@ -2685,7 +2685,7 @@
         ctx2.fillText('+ GROUND', cx, cy + sunR * 0.3);
 
         // planets, moons, ritual names
-        var showMoonNames = S > 420;
+        var showMoonNames = false;
         for (var o = 0; o < PLANETS.length; o++) {
           var pl = PLANETS[o];
           var on = clamp01((t - 12.4 - o * 0.35) / 1.2) * sAlpha;
@@ -2716,7 +2716,7 @@
             }
           }
           if (pl.ritual) {
-            var labelAng = [2.6, 0.9, 1.75, 2.25][o];
+            var labelAng = [2.75, 0.4, 1.57, 2.25][o];
             orbitText(pl.ritual, cx, cy, orx, ory, labelAng, Math.max(6, S * 0.0128), pl.color, on * fade(t, 13.2, 14.6) * (pl.active ? 0.9 : 0.55));
           }
         }
