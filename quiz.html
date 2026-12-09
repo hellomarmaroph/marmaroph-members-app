@@ -770,6 +770,237 @@
     .flower-2 { width:300px; }
     .brand-logo { width:120px; }
   }
+
+  /* ═══════════════════════════════════════════════════════════
+     UNIVERSE THEME — matches marmaroph.com night-sky sections
+     (galaxy of women, Purpose + Ground sun, gold crescents)
+     ═══════════════════════════════════════════════════════════ */
+  :root {
+    --night-deep:  #071f1f;
+    --night:       #12261f;
+    --night-green: #1b2a21;
+    --teal-night:  #042828;
+    --ink:         #f7f4ef;
+    --ink-soft:    rgba(247,244,239,0.72);
+    --ink-faint:   rgba(247,244,239,0.48);
+    --copper:      #e0b08a;
+    --copper-deep: #c98d5e;
+    --gold:        #d4a853;
+    --sky:         #9fd6eb;
+    --lilac:       #b08fd4;
+    --glass:       rgba(255,255,255,0.035);
+    --glass-2:     rgba(255,255,255,0.06);
+    --line:        rgba(247,244,239,0.12);
+    --line-strong: rgba(247,244,239,0.22);
+    --text-dark:   var(--ink);
+    --text-mid:    var(--ink-soft);
+    --text-soft:   var(--ink-faint);
+    --border:      var(--line);
+    --emerald:     var(--ink);
+    --grad: linear-gradient(135deg, #c98d5e 0%, #e0b08a 55%, #ecc9a4 100%);
+  }
+
+  html, body { background:var(--night-green); }
+  body {
+    color:var(--ink);
+    background:
+      radial-gradient(120% 70% at 50% 0%, #0b3433 0%, rgba(11,52,51,0) 60%),
+      radial-gradient(90% 60% at 50% 100%, #1f2e24 0%, rgba(31,46,36,0) 70%),
+      linear-gradient(180deg, var(--teal-night) 0%, var(--night) 45%, var(--night-green) 100%);
+    background-attachment:fixed;
+  }
+
+  /* Sky layers on, flowers off (they belong to the white website pages) */
+  #celestialCanvas { display:block; }
+  .floating-flower { display:none !important; }
+  .quiz-stars, .shooting-star-container { display:none !important; }
+
+  /* Cards & logo */
+  .card { z-index:2; }
+  #s-intro .copper-logo, .quiz-logo { filter:drop-shadow(0 0 18px rgba(224,176,138,0.25)); }
+
+  /* Sound toggle */
+  .sound-toggle {
+    background:rgba(7,31,31,0.55); border:1px solid var(--line);
+    box-shadow:0 0 24px rgba(159,214,235,0.06);
+  }
+  .sound-toggle svg { stroke:var(--ink-soft); }
+
+  /* ── INTRO ── */
+  .intro-universe-title {
+    background:none; -webkit-text-fill-color:currentColor; color:var(--ink);
+    font-weight:400; animation:titleFadeIn 1.2s ease both;
+    text-shadow:0 0 30px rgba(159,214,235,0.12);
+  }
+  .intro-universe-title em { color:var(--copper); font-style:italic; }
+  .intro-universe-sub {
+    color:var(--copper); font-size:10px; font-weight:600;
+    letter-spacing:0.28em; text-transform:uppercase;
+  }
+  .scroll-universe { max-width:560px; margin:-10px auto 0; }
+  .intro-scroll-wrap { max-width:560px; }
+  .scroll-universe-sticky { aspect-ratio:1 / 0.92; }
+  .universe-caption {
+    min-height:58px; text-align:center; margin:-6px auto 6px; max-width:440px;
+    transition:opacity 0.6s ease;
+  }
+  .universe-caption .uc-main {
+    font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;
+    font-size:clamp(20px,4.4vw,26px); color:var(--ink); line-height:1.25;
+  }
+  .universe-caption .uc-main em { color:var(--copper); }
+  .universe-caption .uc-sub {
+    font-size:11px; color:var(--ink-faint); margin-top:4px; letter-spacing:0.02em;
+  }
+
+  .intro-pillars { width:100%; max-width:440px; }
+  #s-intro > div { width:100%; max-width:100%; }
+  @media(max-width:520px){
+    .meta-item { padding:0 7px; }
+    .meta-item strong { font-size:12px; }
+  }
+  .intro-pillar-chip { background:rgba(255,255,255,0.03) !important; }
+  .intro-pillar-chip.purpose { color:#cdb3ec; border-color:rgba(176,143,212,0.45); }
+  .intro-pillar-chip.ground  { color:#b3d8e6; border-color:rgba(139,184,201,0.45); }
+  .intro-pillar-chip.nourish { color:#9fe0bd; border-color:rgba(110,200,155,0.45); }
+  .intro-pillar-chip.nourish .intro-pillar-dot { background:#6ec89b; }
+  .intro-pillar-chip.move    { color:#f2c194; border-color:rgba(232,168,109,0.45); }
+  .intro-pillar-chip.connect { color:#ecaabd; border-color:rgba(212,132,154,0.45); }
+  .intro-pillar-chip.prosper { color:#e6c77c; border-color:rgba(201,162,78,0.45); }
+  .intro-pillar-dot { box-shadow:0 0 6px currentColor; }
+
+  .intro-method-line { color:var(--copper); font-size:1rem; }
+  .intro-method-line::before, .intro-method-line::after { content:' ✦ '; font-style:normal; font-size:0.6rem; opacity:0.8; }
+  .intro-rule { background:linear-gradient(90deg, transparent, var(--copper), transparent); width:80px; height:1px; }
+  .intro-eyebrow { color:var(--sky); }
+  .intro-club-badge {
+    background:transparent; border:1px solid rgba(224,176,138,0.5); color:var(--copper);
+  }
+  .intro-value-box {
+    background:var(--glass); border:1px solid var(--line);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .intro-value-box p { color:var(--ink-soft); }
+  .intro-value-box strong { color:var(--ink); font-weight:600; }
+  .intro-meta { border-color:var(--line); }
+  .meta-item { border-color:var(--line); }
+  .meta-item strong { color:var(--ink); }
+  .meta-item span { color:var(--ink-faint); }
+
+  /* ── BUTTONS ── */
+  .btn-start, .btn-primary, .btn-next, .btn-reveal {
+    background:var(--grad); color:#14201a; border-radius:40px;
+    box-shadow:0 0 0 1px rgba(224,176,138,0.35), 0 8px 30px rgba(201,141,94,0.18);
+  }
+  @keyframes pulseGlow {
+    0%,100% { box-shadow:0 0 0 1px rgba(224,176,138,0.35), 0 0 22px rgba(224,176,138,0.18); }
+    50%     { box-shadow:0 0 0 1px rgba(224,176,138,0.55), 0 0 38px rgba(224,176,138,0.35); }
+  }
+  .btn-next, .btn-reveal { opacity:0.3; }
+  .btn-next.on, .btn-reveal.on { opacity:1; }
+  .btn-retake { color:var(--ink-faint); border-color:var(--line-strong); border-radius:40px; }
+  .btn-retake:hover { color:var(--ink); border-color:var(--copper); }
+  .back-btn { color:var(--ink-faint); }
+  .back-btn:hover { color:var(--copper); }
+
+  /* ── PROGRESS ── */
+  .progress-track { background:rgba(255,255,255,0.08); }
+  .progress-fill  { background:linear-gradient(90deg, var(--sky), var(--lilac), var(--copper)); box-shadow:0 0 10px rgba(224,176,138,0.5); }
+  .pct-text { color:var(--copper); }
+
+  /* ── QUESTIONS ── */
+  .q-number { color:var(--copper); }
+  .q-number::before { content:'✦ '; }
+  .q-line { background:linear-gradient(90deg, var(--line-strong), transparent); }
+  .q-tag { color:var(--sky); }
+  .question-text { color:var(--ink); font-weight:400; font-size:clamp(24px,4.6vw,32px); }
+  .question-hint { color:var(--ink-faint); }
+
+  .opt {
+    background:var(--glass); border:1px solid var(--line); border-radius:14px;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .opt:hover { background:var(--glass-2); border-color:rgba(159,214,235,0.45); }
+  .opt.selected {
+    background:linear-gradient(135deg, rgba(176,143,212,0.14), rgba(224,176,138,0.10));
+    border-color:rgba(224,176,138,0.7);
+    box-shadow:0 0 0 1px rgba(224,176,138,0.3), 0 0 26px rgba(176,143,212,0.18);
+  }
+  .opt-dot { border-color:var(--line-strong); position:relative; }
+  .opt.selected .opt-dot {
+    border-color:var(--copper);
+    background:radial-gradient(circle, #fff 0 18%, var(--copper) 40%, rgba(224,176,138,0) 72%);
+    box-shadow:0 0 10px rgba(224,176,138,0.8);
+  }
+  .opt-label { color:var(--ink); }
+  .opt-desc  { color:var(--ink-faint); }
+
+  .image-opt { background:var(--glass); border-color:var(--line); border-radius:14px; }
+  .image-opt .opt-label { color:var(--ink); }
+  .image-opt.selected { border-color:var(--copper); box-shadow:0 0 0 1px rgba(224,176,138,0.4), 0 0 26px rgba(176,143,212,0.2); }
+
+  /* ── CONTACT STEP ── */
+  .email-heading { color:var(--ink); font-size:clamp(28px,5vw,36px); }
+  .email-heading strong { color:var(--copper); font-style:italic; font-weight:400; }
+  .email-sub { color:var(--ink-soft); }
+  .field-group label { color:var(--sky); }
+  .field-group input {
+    background:rgba(255,255,255,0.04); border:1px solid var(--line-strong);
+    color:var(--ink); border-radius:12px;
+  }
+  .field-group input::placeholder { color:rgba(247,244,239,0.3); }
+  .field-group input:focus { border-color:var(--copper); box-shadow:0 0 0 3px rgba(224,176,138,0.15); }
+  .contact-toggle button { border:1px solid var(--line-strong); color:var(--ink-soft); border-radius:40px; }
+  .contact-toggle button.active { background:rgba(224,176,138,0.12); border-color:var(--copper); color:var(--ink); }
+  .consent-wrap span { color:var(--ink-faint); }
+  .consent-wrap input[type="checkbox"] { accent-color:var(--copper); }
+
+  /* ── RESULTS ── */
+  .ribbon-dot { background:var(--copper); box-shadow:0 0 10px var(--copper); }
+  .ribbon-text { color:var(--copper); }
+  .result-title { color:var(--ink); }
+  .result-title em { color:var(--copper); }
+  .result-title strong { font-weight:400; font-style:italic; }
+  .result-sub { color:var(--sky); }
+  .result-rule { background:linear-gradient(90deg, var(--copper), transparent); height:1px; width:80px; }
+  .result-desc { color:var(--ink-soft); }
+
+  .pillar-tag.nourishment { background:rgba(110,200,155,0.14); color:#9fe0bd; }
+  .pillar-tag.purpose     { background:rgba(176,143,212,0.16); color:#cdb3ec; }
+  .pillar-tag.regulate    { background:rgba(139,184,201,0.16); color:#b3d8e6; }
+  .pillar-tag.movement    { background:rgba(232,168,109,0.16); color:#f2c194; }
+  .pillar-tag.connection  { background:rgba(212,132,154,0.16); color:#ecaabd; }
+  .pillar-tag.inactive    { background:rgba(255,255,255,0.04); color:rgba(247,244,239,0.3); }
+
+  .pillar-graphic, .method-box, .diagnosis-info, .promo-banner,
+  .ritual-sisters-box, .next-ritual-box, .coming-soon-box {
+    background:var(--glass); border:1px solid var(--line); border-radius:18px;
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  }
+  .pillar-graphic-title, .method-heading { color:var(--copper); }
+  .pillar-legend-item { color:var(--ink-soft); }
+  .m-label { color:var(--ink); }
+  .m-desc  { color:var(--ink-soft); }
+  .m-circle-img, .nr-circle-img { border:1px solid rgba(224,176,138,0.45); box-shadow:0 0 14px rgba(224,176,138,0.15); }
+  .diagnosis-info .di-heading, .next-ritual-box .nr-heading { color:var(--ink); font-style:italic; font-weight:500; font-size:1.2rem; }
+  .diagnosis-info .di-body, .next-ritual-box .nr-body { color:var(--ink-soft); }
+  .diagnosis-info .di-body strong, .next-ritual-box .nr-body strong { color:var(--ink); }
+
+  .promo-banner { background:linear-gradient(135deg, rgba(176,143,212,0.10), rgba(224,176,138,0.08)); border-color:rgba(224,176,138,0.3); }
+  .promo-banner .promo-tag { background:transparent; border:1px solid var(--copper); color:var(--copper); }
+  .promo-banner .promo-text { color:var(--ink-soft); }
+  .promo-banner .promo-text strong { color:var(--ink); }
+  .promo-banner .promo-code { background:rgba(224,176,138,0.14); color:var(--copper); border:1px dashed rgba(224,176,138,0.6); }
+
+  .ritual-sisters-box { border-color:rgba(212,132,154,0.28); }
+  .ritual-sisters-box .rs-heading { color:#ecaabd; font-style:italic; font-weight:500; font-size:1.25rem; }
+  .ritual-sisters-box .rs-body, .ritual-sisters-box .rs-feat { color:var(--ink-soft); }
+  .ritual-sisters-box .rs-body strong { color:var(--ink); }
+  .ritual-sisters-box .rs-feat::before { color:#ecaabd; }
+
+  @media(max-width:520px){
+    .scroll-universe-sticky { aspect-ratio:1 / 1.05; }
+  }
 </style>
 </head>
 <body>
@@ -786,7 +1017,7 @@
 
 <!-- ═══ SOUND TOGGLE ═══ -->
 <button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Toggle ambient sound">
-  <svg viewBox="0 0 24 24" fill="none" stroke="#7a9ea5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <svg viewBox="0 0 24 24" fill="none" stroke="rgba(247,244,239,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/>
     <path d="M15.54 8.46a5 5 0 0 1 0 7.07" id="soundWave1"/>
     <path d="M19.07 4.93a10 10 0 0 1 0 14.14" id="soundWave2"/>
@@ -810,15 +1041,16 @@
     <div class="intro-scroll-wrap">
       <div class="intro-sticky-header">
         <img class="brand-logo copper-logo" id="copper-logo" src="logo-copper.png" alt="Marmaroph" style="display:block; width:110px; margin:0 auto 10px;" />
-        <div class="intro-universe-title">Build a life of Balance</div>
+        <div class="intro-universe-title">Build a life of <em>Balance</em></div>
         <div class="intro-universe-sub" style="display:block">across all pillars of your life</div>
       </div>
 
       <!-- ── Scroll-driven universe (centered, contained) ── -->
       <div class="scroll-universe" id="scrollUniverse">
         <div class="scroll-universe-sticky" id="scrollUniverseSticky">
-          <canvas id="universeCanvas"></canvas>
+          <canvas id="universeCanvas" aria-label="A galaxy of women zooming into your own solar system of wellness pillars" role="img"></canvas>
         </div>
+        <div class="universe-caption" id="universeCaption" aria-live="polite"></div>
       </div>
     </div>
 
@@ -827,6 +1059,7 @@
       <div class="intro-pillars">
         <span class="intro-pillar-chip purpose"><span class="intro-pillar-dot"></span>Purpose</span>
         <span class="intro-pillar-chip ground"><span class="intro-pillar-dot"></span>Ground</span>
+        <span class="intro-pillar-chip nourish"><span class="intro-pillar-dot"></span>Nourish</span>
         <span class="intro-pillar-chip move"><span class="intro-pillar-dot"></span>Move</span>
         <span class="intro-pillar-chip connect"><span class="intro-pillar-dot"></span>Connect</span>
         <span class="intro-pillar-chip prosper"><span class="intro-pillar-dot"></span>Prosper</span>
@@ -1307,259 +1540,156 @@
     setTimeout(loop, 1000);
   })();
 
-  /* ── CELESTIAL BACKGROUND ── */
+  /* ── CELESTIAL BACKGROUND — website night sky ──
+     Crisp twinkling stars, gold crescent moons, a few named
+     sister-stars and the odd shooting star. Fixed to the viewport. */
   (function(){
     var c = document.getElementById('celestialCanvas');
+    if (!c) return;
     var ctx = c.getContext('2d');
-    var W, H, stars = [], constellations = [], planets = [], dustClusters = [];
-    var scrollY = 0;
-    var time = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W, H, stars = [], moons = [], sisters = [], shooting = [];
+    var NAMES = ['Aisha','Sofia','Maria','Nora','Lucía','Amara','Mei','Elena'];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function resize(){
-      W = c.width = window.innerWidth;
-      H = c.height = Math.max(window.innerHeight, document.body.scrollHeight);
-      generate();
+    function rnd(a, b){ return a + Math.random() * (b - a); }
+
+    function edgeX(){
+      // keep moons and named stars out of the reading column
+      var side = Math.random() < 0.5;
+      var colHalf = Math.min(320, W * 0.5);
+      var left = Math.max(10, W / 2 - colHalf - 10);
+      if (left < 40) return rnd(12, W - 12);
+      return side ? rnd(16, left) : rnd(W - left, W - 16);
     }
-
-    var shootingStars = [];
-    var goldCopper = ['#d4a853','#c17f3a','#e8c36d','#b8733d','#dbb96e','#a86832'];
 
     function generate(){
-      stars = []; constellations = []; planets = []; dustClusters = []; shootingStars = [];
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * dpr; c.height = H * dpr;
+      c.style.width = W + 'px'; c.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Static stars — small twinkling dots, gold & copper
-      var numStars = Math.floor((W * H) / 2500);
-      for(var i = 0; i < numStars; i++){
+      stars = [];
+      var n = Math.round(W * H / 2600);
+      for (var i = 0; i < n; i++) {
+        var r = Math.random();
         stars.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 0.4 + Math.random() * 1.2,
-          baseAlpha: 0.25 + Math.random() * 0.35,
-          twinkleSpeed: 0.8 + Math.random() * 3,
-          twinkleOffset: Math.random() * Math.PI * 2,
-          color: goldCopper[Math.floor(Math.random() * goldCopper.length)]
+          x: Math.random() * W, y: Math.random() * H,
+          r: 0.35 + r * r * 1.35,
+          a: 0.18 + Math.random() * 0.55,
+          sp: 0.4 + Math.random() * 2.2,
+          ph: Math.random() * Math.PI * 2,
+          warm: Math.random() < 0.16,
+          flare: r > 0.93
         });
       }
 
-      // Constellations — connected star groups in gold
-      var numConst = Math.floor(H / 800) + 2;
-      for(var ci = 0; ci < numConst; ci++){
-        var cx = 40 + Math.random() * (W - 80);
-        var cy = 200 + ci * (H / numConst) + Math.random() * 200;
-        var pts = [];
-        var count = 3 + Math.floor(Math.random() * 4);
-        for(var j = 0; j < count; j++){
-          pts.push({
-            x: cx + (Math.random() - 0.5) * 140,
-            y: cy + (Math.random() - 0.5) * 120
-          });
-        }
-        constellations.push({ points: pts, alpha: 0.20 + Math.random() * 0.12 });
-      }
-
-      // Planets — gold & copper gradient circles
-      var numPlanets = Math.floor(H / 1200) + 1;
-      for(var pi = 0; pi < numPlanets; pi++){
-        var pr = 2 + Math.random() * 4;
-        planets.push({
-          x: 30 + Math.random() * (W - 60),
-          y: 300 + pi * (H / numPlanets) + Math.random() * 400,
-          r: pr,
-          color: goldCopper[Math.floor(Math.random() * goldCopper.length)],
-          alpha: 0.18 + Math.random() * 0.12,
-          orbitSpeed: 0.2 + Math.random() * 0.4,
-          orbitRadius: 3 + Math.random() * 6
+      moons = [];
+      var narrow = W < 700;
+      var nm = narrow ? 3 : 5;
+      for (var m = 0; m < nm; m++) {
+        moons.push({
+          x: edgeX(), y: rnd(H * 0.08, H * 0.92),
+          s: narrow ? rnd(5, 8) : rnd(7, 13), al: narrow ? 0.3 : 0.55, rot: rnd(-0.8, 0.8),
+          half: Math.random() < 0.3,
+          bob: rnd(0.15, 0.35), ph: Math.random() * 6.28
         });
       }
 
-      // Stardust clusters — soft gold/copper patches
-      var numDust = Math.floor(H / 600) + 2;
-      for(var di = 0; di < numDust; di++){
-        dustClusters.push({
-          x: Math.random() * W,
-          y: 100 + di * (H / numDust) + Math.random() * 300,
-          rx: 60 + Math.random() * 100,
-          ry: 30 + Math.random() * 60,
-          angle: Math.random() * Math.PI,
-          alpha: 0.08 + Math.random() * 0.06,
-          color: Math.random() > 0.5 ? '212,168,83' : '193,127,58'
+      sisters = [];
+      var ns = narrow ? 0 : 4;
+      for (var k = 0; k < ns; k++) {
+        sisters.push({
+          x: edgeX(), y: rnd(H * 0.1, H * 0.9),
+          name: NAMES[(k * 3 + Math.floor(Math.random() * 3)) % NAMES.length],
+          ph: Math.random() * 6.28
         });
       }
     }
 
-    function spawnShootingStar(){
-      var startX = Math.random() * W * 0.8;
-      var startY = Math.random() * H * 0.6;
-      shootingStars.push({
-        x: startX, y: startY,
-        vx: 3 + Math.random() * 4,
-        vy: 1.5 + Math.random() * 2.5,
-        life: 1.0,
-        decay: 0.008 + Math.random() * 0.012,
-        len: 30 + Math.random() * 50,
-        color: goldCopper[Math.floor(Math.random() * goldCopper.length)]
-      });
+    function crescent(x, y, s, rot, half, alpha){
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rot);
+      ctx.globalAlpha = alpha;
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 2.4);
+      g.addColorStop(0, 'rgba(212,168,83,0.18)');
+      g.addColorStop(1, 'rgba(212,168,83,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(0, 0, s * 2.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(214,176,98,0.85)';
+      ctx.beginPath();
+      if (half) {
+        ctx.arc(0, 0, s, 0, Math.PI, false); ctx.closePath();
+      } else {
+        ctx.arc(0, 0, s, 0, Math.PI * 2, false);
+        ctx.arc(s * 0.42, -s * 0.18, s * 0.86, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      ctx.restore();
     }
 
-    function drawMoon(){
-      var mx = W - 60, my = 120;
-      if(W < 520){ mx = W - 40; my = 90; }
-      // Moon glow — warm gold
-      var glow = ctx.createRadialGradient(mx, my, 0, mx, my, 50);
-      glow.addColorStop(0, 'rgba(212,168,83,0.28)');
-      glow.addColorStop(0.5, 'rgba(212,168,83,0.10)');
-      glow.addColorStop(1, 'rgba(212,168,83,0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(mx, my, 60, 0, Math.PI * 2);
-      ctx.fill();
-      // Moon body — crescent
-      ctx.globalAlpha = 0.40;
-      ctx.fillStyle = '#d4a853';
-      ctx.beginPath();
-      ctx.arc(mx, my, 18, 0, Math.PI * 2);
-      ctx.fill();
-      // Shadow for crescent effect
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0,0,0,1)';
-      ctx.beginPath();
-      ctx.arc(mx + 8, my - 5, 16, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
-      // Re-draw the crescent with warm gold
-      ctx.globalAlpha = 0.42;
-      ctx.fillStyle = '#d4a853';
-      ctx.beginPath();
-      ctx.arc(mx, my, 18, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-
-    function draw(){
-      time += 0.016;
+    var t = 0, last = performance.now();
+    function draw(now){
+      var dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
       ctx.clearRect(0, 0, W, H);
 
-      // Stardust clusters — gold/copper
-      for(var d = 0; d < dustClusters.length; d++){
-        var dc = dustClusters[d];
-        ctx.save();
-        ctx.translate(dc.x, dc.y);
-        ctx.rotate(dc.angle);
-        var grad = ctx.createRadialGradient(0, 0, 0, 0, 0, dc.rx);
-        grad.addColorStop(0, 'rgba(' + dc.color + ',' + dc.alpha + ')');
-        grad.addColorStop(0.6, 'rgba(' + dc.color + ',' + (dc.alpha * 0.3) + ')');
-        grad.addColorStop(1, 'rgba(' + dc.color + ',0)');
-        ctx.fillStyle = grad;
-        ctx.scale(1, dc.ry / dc.rx);
-        ctx.beginPath();
-        ctx.arc(0, 0, dc.rx, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var tw = reduce ? 0.8 : (0.55 + 0.45 * Math.sin(t * s.sp + s.ph));
+        var a = s.a * tw;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = s.warm ? '#f1d9b8' : '#dcecf4';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        if (s.flare && a > 0.35) {
+          ctx.globalAlpha = a * 0.35;
+          ctx.fillRect(s.x - s.r * 4, s.y - 0.25, s.r * 8, 0.5);
+          ctx.fillRect(s.x - 0.25, s.y - s.r * 4, 0.5, s.r * 8);
+        }
       }
 
-      // Stars — small dots only, no aura, with twinkle
-      for(var i = 0; i < stars.length; i++){
-        var s = stars[i];
-        var twinkle = Math.sin(time * s.twinkleSpeed + s.twinkleOffset);
-        var alpha = s.baseAlpha + twinkle * s.baseAlpha * 0.7;
-        if(alpha < 0.02) continue;
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+      for (var k = 0; k < sisters.length; k++) {
+        var si = sisters[k], p = 0.6 + 0.4 * Math.sin(t * 0.9 + si.ph);
+        var g = ctx.createRadialGradient(si.x, si.y, 0, si.x, si.y, 9);
+        g.addColorStop(0, 'rgba(196,172,236,' + (0.55 * p) + ')');
+        g.addColorStop(1, 'rgba(176,143,212,0)');
+        ctx.globalAlpha = 1; ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(si.x, si.y, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(225,214,245,' + (0.75 * p) + ')';
+        ctx.beginPath(); ctx.arc(si.x, si.y, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '500 9px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(247,244,239,' + (0.32 * p + 0.1) + ')';
+        ctx.fillText(si.name, si.x, si.y + 16);
+      }
+
+      for (var m = 0; m < moons.length; m++) {
+        var mo = moons[m];
+        crescent(mo.x, mo.y + (reduce ? 0 : Math.sin(t * mo.bob + mo.ph) * 4), mo.s, mo.rot, mo.half, mo.al);
+      }
+
+      if (!reduce && Math.random() < 0.004) {
+        shooting.push({ x: rnd(0, W * 0.7), y: rnd(0, H * 0.45), vx: rnd(5, 8), vy: rnd(2, 3.5), life: 1 });
+      }
+      for (var j = shooting.length - 1; j >= 0; j--) {
+        var ss = shooting[j];
+        ss.x += ss.vx; ss.y += ss.vy; ss.life -= 0.018;
+        if (ss.life <= 0) { shooting.splice(j, 1); continue; }
+        var gr = ctx.createLinearGradient(ss.x - ss.vx * 10, ss.y - ss.vy * 10, ss.x, ss.y);
+        gr.addColorStop(0, 'rgba(220,236,244,0)');
+        gr.addColorStop(1, 'rgba(240,248,252,' + (0.75 * ss.life) + ')');
+        ctx.globalAlpha = 1; ctx.strokeStyle = gr; ctx.lineWidth = 1.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ss.x - ss.vx * 10, ss.y - ss.vy * 10); ctx.lineTo(ss.x, ss.y); ctx.stroke();
       }
       ctx.globalAlpha = 1;
-
-      // Constellations — gold lines
-      for(var ci = 0; ci < constellations.length; ci++){
-        var con = constellations[ci];
-        var pts = con.points;
-        ctx.strokeStyle = 'rgba(212,168,83,' + con.alpha * 0.8 + ')';
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        for(var j = 0; j < pts.length - 1; j++){
-          ctx.moveTo(pts[j].x, pts[j].y);
-          ctx.lineTo(pts[j+1].x, pts[j+1].y);
-        }
-        ctx.stroke();
-        for(var j = 0; j < pts.length; j++){
-          ctx.globalAlpha = con.alpha + Math.sin(time * 1.5 + j) * 0.03;
-          ctx.fillStyle = '#d4a853';
-          ctx.beginPath();
-          ctx.arc(pts[j].x, pts[j].y, 1.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // Planets — gold & copper
-      for(var pi = 0; pi < planets.length; pi++){
-        var p = planets[pi];
-        var px = p.x + Math.sin(time * p.orbitSpeed) * p.orbitRadius;
-        var py = p.y + Math.cos(time * p.orbitSpeed * 0.7) * p.orbitRadius * 0.5;
-        // Soft glow
-        var pg = ctx.createRadialGradient(px, py, 0, px, py, p.r * 2);
-        pg.addColorStop(0, p.color + '33');
-        pg.addColorStop(1, p.color + '00');
-        ctx.fillStyle = pg;
-        ctx.beginPath();
-        ctx.arc(px, py, p.r * 2, 0, Math.PI * 2);
-        ctx.fill();
-        // Body
-        ctx.globalAlpha = p.alpha * 1.8;
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(px, py, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-
-      // Shooting stars
-      if(Math.random() < 0.012) spawnShootingStar();
-      for(var si = shootingStars.length - 1; si >= 0; si--){
-        var ss = shootingStars[si];
-        ss.x += ss.vx;
-        ss.y += ss.vy;
-        ss.life -= ss.decay;
-        if(ss.life <= 0){ shootingStars.splice(si, 1); continue; }
-        ctx.save();
-        var angle = Math.atan2(ss.vy, ss.vx);
-        var tailX = ss.x - Math.cos(angle) * ss.len;
-        var tailY = ss.y - Math.sin(angle) * ss.len;
-        var sg = ctx.createLinearGradient(tailX, tailY, ss.x, ss.y);
-        sg.addColorStop(0, 'rgba(212,168,83,0)');
-        sg.addColorStop(0.7, 'rgba(212,168,83,' + (ss.life * 0.4) + ')');
-        sg.addColorStop(1, 'rgba(232,195,109,' + (ss.life * 0.8) + ')');
-        ctx.strokeStyle = sg;
-        ctx.lineWidth = 1.5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(tailX, tailY);
-        ctx.lineTo(ss.x, ss.y);
-        ctx.stroke();
-        // Bright head dot
-        ctx.globalAlpha = ss.life * 0.9;
-        ctx.fillStyle = '#e8c36d';
-        ctx.beginPath();
-        ctx.arc(ss.x, ss.y, 1.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // Moon (fixed near top-right)
-      drawMoon();
-
       requestAnimationFrame(draw);
     }
 
     window.addEventListener('resize', function(){
       clearTimeout(window._celestialResize);
-      window._celestialResize = setTimeout(resize, 200);
+      window._celestialResize = setTimeout(generate, 200);
     });
-
-    resize();
-    draw();
+    generate();
+    requestAnimationFrame(draw);
   })();
 
   /* ── QUIZ LOGIC ── */
@@ -1747,14 +1877,14 @@
     [0.25, 0.5, 0.75, 1].forEach(function(f) {
       var pts = [];
       for (var i = 0; i < n; i++) pts.push(pt(i, R * f).join(','));
-      rings += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(4,65,71,0.06)" stroke-width="0.8"/>';
+      rings += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(247,244,239,0.10)" stroke-width="0.8"/>';
     });
 
     // Axis lines
     var axes = '';
     for (var i = 0; i < n; i++) {
       var p = pt(i, R);
-      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="rgba(4,65,71,0.06)" stroke-width="0.8"/>';
+      axes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="rgba(247,244,239,0.10)" stroke-width="0.8"/>';
     }
 
     // Data polygon
@@ -1766,7 +1896,7 @@
       dataPoints.push(dp.join(','));
       var needsAttention = (p.key === lowest || p.key === secondLowest) && ps[p.key] < 70;
       var dotR = needsAttention ? 5 : 3.5;
-      dots += '<circle cx="' + dp[0] + '" cy="' + dp[1] + '" r="' + dotR + '" fill="' + p.color + '" stroke="#fff" stroke-width="1.5"/>';
+      dots += '<circle cx="' + dp[0] + '" cy="' + dp[1] + '" r="' + dotR + '" fill="' + p.color + '" stroke="#12261f" stroke-width="1.5"/>';
     });
 
     // Labels
@@ -1781,12 +1911,12 @@
       var val = ps[p.key];
       var needsAttention = (p.key === lowest || p.key === secondLowest) && val < 70;
       labels += '<text x="' + lp[0] + '" y="' + lp[1] + '" text-anchor="' + anchor + '" dominant-baseline="middle" fill="' + p.color + '" font-size="9" font-weight="600" letter-spacing="0.05em">' + p.label.toUpperCase() + '</text>';
-      labels += '<text x="' + lp[0] + '" y="' + (parseFloat(lp[1]) + 12) + '" text-anchor="' + anchor + '" dominant-baseline="middle" fill="' + (needsAttention ? '#e8a86d' : p.color) + '" font-size="8" font-weight="' + (needsAttention ? '700' : '400') + '">' + val + '%' + (needsAttention ? ' needs attention' : '') + '</text>';
+      labels += '<text x="' + lp[0] + '" y="' + (parseFloat(lp[1]) + 12) + '" text-anchor="' + anchor + '" dominant-baseline="middle" fill="' + (needsAttention ? '#e0b08a' : p.color) + '" font-size="8" font-weight="' + (needsAttention ? '700' : '400') + '">' + val + '%' + (needsAttention ? ' needs attention' : '') + '</text>';
     });
 
-    var svg = '<svg viewBox="0 0 300 290" width="300" height="290" xmlns="http://www.w3.org/2000/svg">'
+    var svg = '<svg viewBox="-50 0 400 290" width="100%" style="max-width:380px;height:auto" xmlns="http://www.w3.org/2000/svg">'
       + rings + axes
-      + '<polygon points="' + dataPoints.join(' ') + '" fill="rgba(136,196,219,0.15)" stroke="rgba(136,196,219,0.6)" stroke-width="1.5"/>'
+      + '<polygon points="' + dataPoints.join(' ') + '" fill="rgba(176,143,212,0.16)" stroke="rgba(224,176,138,0.75)" stroke-width="1.5"/>'
       + dots + labels
       + '</svg>';
 
@@ -2280,317 +2410,338 @@
     setTimeout(launchStar, 800);
     setTimeout(launchStar, 2200);
 
-    // ── Dynamic Solar System (Canvas) ──
-    // Full-viewport scroll-driven universe → solar system animation
+    // ── Intro universe (Canvas) ──
+    // Galaxy of women → zoom into YOU → your solar system:
+    // Purpose + Ground sun, pillar planets, ritual orbits, Ritual Sister.
 
-    var PILLARS_DATA = [
-      { name:'PURPOSE',  color:'#b08fd4', ritual:'Your Foundation', moons:['Meaning','Vision','Values'], start:0 },
-      { name:'GROUND',   color:'#8bb8c9', ritual:'Mindful Eating',  moons:['Nutrition','Selfcare','Rest'], start:-0.785 },
-      { name:'MOVE',     color:'#e8a86d', ritual:'Energised Mornings', moons:['Cardio','Dance','Weightlifting'], start:0.785 },
-      { name:'CONNECT',  color:'#d4849a', ritual:'Sacred Connection', moons:['Partner','Family','Friends'], start:2.356 },
-      { name:'PROSPER',  color:'#b8912e', ritual:'Quiet Abundance', moons:['Work','Finance','Growth'], start:3.927 }
-    ];
-    var SISTERS_GALAXY = ['Amara','Nora','Maria','Mei','Grace','Aisha','Elena','Valentina','Zara','Lucia','Priya'];
-
-    var scrollContainer = document.getElementById('scrollUniverse');
     var stickyWrap = document.getElementById('scrollUniverseSticky');
-    if (!scrollContainer || !stickyWrap) return;
-
     var cvs = document.getElementById('universeCanvas');
+    var capEl = document.getElementById('universeCaption');
+    if (!stickyWrap || !cvs) return;
+    var ctx2 = cvs.getContext('2d');
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function resizeCanvas() {
-      var w = stickyWrap.clientWidth;
-      var h = stickyWrap.clientHeight;
-      cvs.width = w * dpr;
-      cvs.height = h * dpr;
-      cvs.style.width = w + 'px';
-      cvs.style.height = h + 'px';
+      var w = stickyWrap.clientWidth, h = stickyWrap.clientHeight;
+      cvs.width = w * dpr; cvs.height = h * dpr;
+      cvs.style.width = w + 'px'; cvs.style.height = h + 'px';
     }
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    var ctx2 = cvs.getContext('2d');
+    function clamp01(x){ return Math.max(0, Math.min(1, x)); }
+    function ease(x){ x = clamp01(x); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3) / 2; }
+    function fade(t, a, b){ return clamp01((t - a) / (b - a)); }
 
-    // Purple spiral galaxy: stars along spiral arms on a tilted disc
-    var constStars = [];
-    var NUM_ARMS = 3;
-    var STARS_PER_ARM = 80;
-    var galaxyR = 0.44;
-    var TILT = 0.35; // tilt angle for 3D disc effect
-    var cosTilt = Math.cos(TILT), sinTilt = Math.sin(TILT);
-    for (var arm = 0; arm < NUM_ARMS; arm++) {
-      var armOff = (arm / NUM_ARMS) * Math.PI * 2;
-      for (var si = 0; si < STARS_PER_ARM; si++) {
-        var t = si / STARS_PER_ARM;
-        var r = t * galaxyR;
-        var angle = armOff + t * Math.PI * 2.8;
-        var spread = 0.015 + t * 0.04;
-        var gx = r * Math.cos(angle) + (Math.random() - 0.5) * spread * 2;
-        var gy = r * Math.sin(angle) + (Math.random() - 0.5) * spread * 2;
-        var gz = (Math.random() - 0.5) * 0.01;
-        var bright = 0.3 + Math.random() * 0.7 * (1 - t * 0.4);
-        var isBig = (si % 9 === 0);
-        constStars.push({ x3: gx, y3: gy, z3: gz, bright: bright, big: isBig, ph: (arm * 100 + si) * 2.1 });
+    // ── Galaxy data (unit coords, radius ≈ 1) ──
+    var SISTERS = ['Hannah','Lucía','Zara','Amara','Valentina','Nora','María','Aisha','Elena','Mei','Grace','Sofia'];
+    var gStars = [];
+    for (var arm = 0; arm < 3; arm++) {
+      for (var k = 0; k < 95; k++) {
+        var tt = k / 95, ang = arm * 2.094 + tt * 5.2, r = 0.08 + tt * 0.92;
+        var sp = 0.03 + tt * 0.09;
+        gStars.push({ x: r * Math.cos(ang) + (Math.random() - 0.5) * sp, y: r * Math.sin(ang) + (Math.random() - 0.5) * sp,
+          s: 0.4 + Math.random() * 1.1, a: 0.35 + Math.random() * 0.6, ph: Math.random() * 6.28, lil: Math.random() < 0.22 });
       }
     }
-    // Core cluster (dense center)
-    for (var ci = 0; ci < 40; ci++) {
-      var ca = Math.random() * Math.PI * 2;
-      var cr = Math.random() * 0.06;
-      constStars.push({
-        x3: cr * Math.cos(ca), y3: cr * Math.sin(ca), z3: (Math.random() - 0.5) * 0.008,
-        bright: 0.5 + Math.random() * 0.5, big: ci % 5 === 0, ph: ci * 3.7
-      });
+    for (var q = 0; q < 70; q++) {
+      var qa = Math.random() * 6.28, qr = Math.pow(Math.random(), 1.6) * 0.22;
+      gStars.push({ x: qr * Math.cos(qa), y: qr * Math.sin(qa), s: 0.4 + Math.random() * 0.9, a: 0.5 + Math.random() * 0.5, ph: Math.random() * 6.28, lil: Math.random() < 0.4 });
     }
-    // Build constellation lines (connect nearby stars along arms)
-    var constLines = [];
-    for (var li = 0; li < constStars.length; li++) {
-      for (var lj = li + 1; lj < Math.min(li + 12, constStars.length); lj++) {
-        var dx = constStars[li].x3 - constStars[lj].x3;
-        var dy = constStars[li].y3 - constStars[lj].y3;
-        var dist = Math.sqrt(dx*dx + dy*dy);
-        if (dist < 0.065 && Math.random() < 0.35) {
-          constLines.push([li, lj]);
-        }
+    var gSis = [];
+    for (var n = 0; n < SISTERS.length; n++) {
+      var sArm = n % 3, st = 0.28 + (Math.floor(n / 3) / 4) * 0.68;
+      var sAng = sArm * 2.094 + st * 5.2, sR = 0.08 + st * 0.92;
+      gSis.push({ x: sR * Math.cos(sAng), y: sR * Math.sin(sAng), name: SISTERS[n], ph: n * 1.7 });
+    }
+    var gLinks = [];
+    for (var i = 0; i < gSis.length; i++) {
+      var best = [];
+      for (var j = 0; j < gSis.length; j++) if (i !== j) {
+        var dx = gSis[i].x - gSis[j].x, dy = gSis[i].y - gSis[j].y;
+        best.push({ j: j, d: dx*dx + dy*dy });
+      }
+      best.sort(function(a, b){ return a.d - b.d; });
+      for (var b2 = 0; b2 < 2; b2++) {
+        var a1 = Math.min(i, best[b2].j), a2 = Math.max(i, best[b2].j), dup = false;
+        for (var L = 0; L < gLinks.length; L++) if (gLinks[L][0] === a1 && gLinks[L][1] === a2) dup = true;
+        if (!dup) gLinks.push([a1, a2]);
       }
     }
+    var YOU = { x: 0.34, y: -0.22 };
 
-    // Sister positions along the spiral arms
-    var sisterGPos = [];
-    var sisterArmAssign = [0,0,0,0, 1,1,1, 2,2,2,2];
-    var sisterT = [0.25, 0.45, 0.65, 0.85, 0.3, 0.55, 0.78, 0.2, 0.5, 0.7, 0.9];
-    for (var si = 0; si < SISTERS_GALAXY.length; si++) {
-      var sArm = sisterArmAssign[si];
-      var st = sisterT[si];
-      var sArmOff = (sArm / NUM_ARMS) * Math.PI * 2;
-      var sr = st * galaxyR;
-      var sAngle = sArmOff + st * Math.PI * 2.8;
-      sisterGPos.push({
-        x3: sr * Math.cos(sAngle),
-        y3: sr * Math.sin(sAngle),
-        z3: 0,
-        ph: si * 1.5
-      });
-    }
-
-    // Orbit specs: well-spaced concentric ellipses matching reference
-    var ORBIT_SPECS = [
-      { rx:0.24, ry:0.22 },
-      { rx:0.33, ry:0.30 },
-      { rx:0.41, ry:0.37 },
-      { rx:0.48, ry:0.44 }
+    // ── Solar system data ──
+    var PLANETS = [
+      { name:'NOURISH', color:'#6ec89b', ritual:'MINDFUL EATING',     moons:['Nutrition','Self-care','Rest'], a0: 2.6, sp: 0.16, active: true },
+      { name:'MOVE',    color:'#e8a86d', ritual:'ENERGIZED MORNINGS', moons:['Cardio','Dance','Strength'],    a0: 4.3, sp: 0.12, active: true },
+      { name:'PROSPER', color:'#d4a853', ritual:'QUIET ABUNDANCE',    moons:['Work','Finance','Growth'],      a0: 5.6, sp: 0.09, active: true },
+      { name:'CONNECT', color:'#d4849a', ritual:'',                   moons:['Partner','Family','Friends'],   a0: 0.9, sp: 0.07, active: false }
     ];
 
-    var bgStars = [];
-
-    function hx2rgb(h) {
-      return { r:parseInt(h.slice(1,3),16), g:parseInt(h.slice(3,5),16), b:parseInt(h.slice(5,7),16) };
+    // ── Captions ──
+    var SCENES = [
+      { at: 0,    main: 'A galaxy of women, <em>each one a radiance.</em>', sub: 'Every Marma sister is building a life that rests on more than one thing.' },
+      { at: 5.2,  main: 'In this galaxy, <em>you are not just a star.</em>', sub: '' },
+      { at: 8.4,  main: 'You are a universe. <em>Purpose is your sun.</em>', sub: 'Purpose and Ground sit at the centre. Everything else orbits around them.' },
+      { at: 12.6, main: 'Each orbit is a ritual. <em>Each ritual nourishes a pillar.</em>', sub: 'Quiet Abundance for your money, Mindful Eating for your body, Energized Mornings for your energy.' },
+      { at: 17.2, main: 'And you never do it <em>alone.</em>', sub: 'A Ritual Sister practices the ritual with you.' },
+      { at: 21.4, main: 'Which pillar of your life <em>needs you now?</em>', sub: 'Tap the sky to watch again' }
+    ];
+    var curScene = -1;
+    function setCaption(t) {
+      if (!capEl) return;
+      var idx = 0;
+      for (var s = 0; s < SCENES.length; s++) if (t >= SCENES[s].at) idx = s;
+      if (idx === curScene) return;
+      curScene = idx;
+      capEl.style.opacity = 0;
+      setTimeout(function(){
+        capEl.innerHTML = '<div class="uc-main">' + SCENES[idx].main + '</div>' + (SCENES[idx].sub ? '<div class="uc-sub">' + SCENES[idx].sub + '</div>' : '');
+        capEl.style.opacity = 1;
+      }, curScene === 0 && t < 0.2 ? 0 : 350);
     }
-    var pillarRgb = [];
-    for (var pi = 0; pi < PILLARS_DATA.length; pi++) pillarRgb.push(hx2rgb(PILLARS_DATA[pi].color));
 
-    function easeIO(x) { return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; }
-
-    function drawHeart(x, y, size, col) {
-      var w = size * 0.5, h = size * 0.6;
+    function heart(x, y, s, col, alpha) {
       ctx2.save();
-      ctx2.shadowColor = col; ctx2.shadowBlur = size * 0.6;
+      ctx2.globalAlpha = alpha;
+      ctx2.shadowColor = col; ctx2.shadowBlur = s * 1.6;
       ctx2.fillStyle = col;
       ctx2.beginPath();
-      ctx2.moveTo(x, y + h * 0.5);
-      ctx2.bezierCurveTo(x - w * 1.5, y, x - w * 0.8, y - h, x, y - h * 0.35);
-      ctx2.bezierCurveTo(x + w * 0.8, y - h, x + w * 1.5, y, x, y + h * 0.5);
+      ctx2.moveTo(x, y + s * 0.55);
+      ctx2.bezierCurveTo(x - s * 1.05, y - s * 0.05, x - s * 0.55, y - s * 0.85, x, y - s * 0.3);
+      ctx2.bezierCurveTo(x + s * 0.55, y - s * 0.85, x + s * 1.05, y - s * 0.05, x, y + s * 0.55);
       ctx2.fill();
       ctx2.shadowBlur = 0;
       ctx2.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx2.beginPath();
-      ctx2.moveTo(x, y + h * 0.5);
-      ctx2.bezierCurveTo(x - w * 1.5, y, x - w * 0.8, y - h, x, y - h * 0.35);
-      ctx2.bezierCurveTo(x + w * 0.8, y - h, x + w * 1.5, y, x, y + h * 0.5);
-      ctx2.fill();
+      ctx2.beginPath(); ctx2.arc(x - s * 0.28, y - s * 0.28, s * 0.16, 0, Math.PI * 2); ctx2.fill();
       ctx2.restore();
     }
 
-    function drawStarFlare(x, y, alpha, size) {
-      var r = size || 3;
-      ctx2.save(); ctx2.globalAlpha = alpha;
-      // Outer glow (soft purple)
-      var grd = ctx2.createRadialGradient(x, y, 0, x, y, r * 4);
-      grd.addColorStop(0, 'rgba(170,140,210,0.9)');
-      grd.addColorStop(0.2, 'rgba(155,125,200,0.5)');
-      grd.addColorStop(0.5, 'rgba(140,110,185,0.15)');
-      grd.addColorStop(1, 'rgba(130,100,175,0)');
-      ctx2.fillStyle = grd;
+    function glowDot(x, y, r, rgb, alpha) {
+      var g = ctx2.createRadialGradient(x, y, 0, x, y, r * 4);
+      g.addColorStop(0, 'rgba(' + rgb + ',' + (0.55 * alpha) + ')');
+      g.addColorStop(1, 'rgba(' + rgb + ',0)');
+      ctx2.globalAlpha = 1; ctx2.fillStyle = g;
       ctx2.beginPath(); ctx2.arc(x, y, r * 4, 0, Math.PI * 2); ctx2.fill();
-      // Core (bright lavender-white)
-      ctx2.fillStyle = 'rgba(200,185,230,0.95)';
-      ctx2.beginPath(); ctx2.arc(x, y, r * 0.6, 0, Math.PI * 2); ctx2.fill();
-      ctx2.restore();
+      ctx2.fillStyle = 'rgba(240,234,252,' + (0.95 * alpha) + ')';
+      ctx2.beginPath(); ctx2.arc(x, y, r, 0, Math.PI * 2); ctx2.fill();
     }
 
-    function drawCrescent(x, y, size, rot, alpha) {
-      ctx2.save(); ctx2.globalAlpha = alpha;
-      ctx2.translate(x, y); ctx2.rotate(rot);
-      ctx2.fillStyle = 'rgba(201,162,78,0.55)';
-      ctx2.beginPath();
-      ctx2.arc(0, 0, size, 0, Math.PI * 2, false);
-      ctx2.arc(size * 0.35, -size * 0.15, size * 0.82, 0, Math.PI * 2, true);
-      ctx2.fill();
-      ctx2.restore();
-    }
-
-    function drawCurvedText(text, cx, cy, rx, ry, startAng, letterSpacing, fontSize, color, alpha) {
+    // Text that reads left→right along the lower half of an ellipse
+    function orbitText(text, cx, cy, rx, ry, centreAng, size, color, alpha) {
       ctx2.save();
-      ctx2.font = '500 ' + fontSize + 'px Montserrat, sans-serif';
-      ctx2.fillStyle = color;
-      ctx2.globalAlpha = alpha;
+      ctx2.font = '600 ' + size + 'px Montserrat, sans-serif';
+      ctx2.fillStyle = color; ctx2.globalAlpha = alpha;
       ctx2.textAlign = 'center'; ctx2.textBaseline = 'middle';
-      var chars = text.split('');
-      for (var i = 0; i < chars.length; i++) {
-        var a = startAng + i * letterSpacing;
-        var x = cx + rx * Math.cos(a);
-        var y = cy + ry * Math.sin(a);
-        var tangent = Math.atan2(ry * Math.cos(a), -rx * Math.sin(a));
-        ctx2.save();
-        ctx2.translate(x, y);
-        ctx2.rotate(tangent + Math.PI / 2);
-        ctx2.fillText(chars[i], 0, 0);
-        ctx2.restore();
+      var spacing = size * 0.32, total = 0, widths = [];
+      for (var i = 0; i < text.length; i++) { var w = ctx2.measureText(text[i]).width + spacing; widths.push(w); total += w; }
+      var rAvg = (rx + ry) / 2, a = centreAng + (total / 2) / rAvg;
+      for (var i = 0; i < text.length; i++) {
+        var step = widths[i] / rAvg;
+        var am = a - step / 2;
+        var x = cx + (rx + size * 0.9) * Math.cos(am), y = cy + (ry + size * 0.9) * Math.sin(am);
+        var rot = Math.atan2(-ry * Math.cos(am), rx * Math.sin(am));
+        ctx2.save(); ctx2.translate(x, y); ctx2.rotate(rot); ctx2.fillText(text[i], 0, 0); ctx2.restore();
+        a -= step;
       }
       ctx2.restore();
     }
 
-    var animTime = 0;
+    var animTime = reduceMotion ? 22 : 0;
     var lastFrame = performance.now();
-    var galaxyFadeIn = 0;
 
     function drawSolar() {
       var now = performance.now();
-      var dt = (now - lastFrame) / 1000;
+      var dt = Math.min(0.05, (now - lastFrame) / 1000);
       lastFrame = now;
       animTime += dt;
-      if (galaxyFadeIn < 1) galaxyFadeIn = Math.min(1, galaxyFadeIn + dt * 0.8);
+      var t = animTime;
+      setCaption(t);
 
-      var W = cvs.width / dpr;
-      var H = cvs.height / dpr;
-      var S = Math.min(W, H);
-      var cx = W / 2, cy = H / 2;
-
+      var W = cvs.width / dpr, H = cvs.height / dpr;
+      var S = Math.min(W, H), cx = W / 2, cy = H / 2;
       ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx2.clearRect(0, 0, W, H);
 
-      ctx2.globalAlpha = 1;
+      // ── GALAXY ──
+      var zoomP = ease(fade(t, 5.2, 8.6));
+      var gAlpha = fade(t, 0, 1.2) * (1 - fade(t, 7.0, 8.8));
+      if (gAlpha > 0.01) {
+        var GR = S * 0.46;
+        var rot = t * 0.035;
+        var cr = Math.cos(rot), sr = Math.sin(rot);
+        var yx = YOU.x * cr - YOU.y * sr, yy = (YOU.x * sr + YOU.y * cr) * 0.62;
+        var z = 1 + zoomP * 7;
+        function P(px, py) {
+          var rx = px * cr - py * sr, ry = (px * sr + py * cr) * 0.62;
+          return { x: cx + ((rx - yx * zoomP) * z) * GR, y: cy + ((ry - yy * zoomP) * z) * GR };
+        }
+        // core haze
+        var hz = ctx2.createRadialGradient(cx - yx * zoomP * z * GR, cy - yy * zoomP * z * GR, 0, cx - yx * zoomP * z * GR, cy - yy * zoomP * z * GR, GR * 0.5 * z);
+        var hzA = 0.22 * gAlpha * Math.max(0, 1 - zoomP * 5);
+        hz.addColorStop(0, 'rgba(190,175,225,' + hzA + ')');
+        hz.addColorStop(1, 'rgba(160,140,210,0)');
+        if (hzA > 0.005) { ctx2.fillStyle = hz; ctx2.beginPath(); ctx2.arc(cx - yx * zoomP * z * GR, cy - yy * zoomP * z * GR, GR * 0.5 * z, 0, Math.PI * 2); ctx2.fill(); }
 
-      // ── GALAXY: Purple spiral galaxy (purely animated, no scroll) ──
-      {
-        var gAlpha = galaxyFadeIn;
-        ctx2.save();
+        for (var i = 0; i < gStars.length; i++) {
+          var s = gStars[i], p = P(s.x, s.y);
+          if (p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) continue;
+          var tw = 0.6 + 0.4 * Math.sin(t * 1.3 + s.ph);
+          ctx2.globalAlpha = gAlpha * s.a * tw;
+          ctx2.fillStyle = s.lil ? '#cbb8ee' : '#e6f1f7';
+          ctx2.beginPath(); ctx2.arc(p.x, p.y, s.s * (1 + zoomP * 0.6), 0, Math.PI * 2); ctx2.fill();
+        }
+        // constellation lines between sisters
+        ctx2.setLineDash([2, 4]);
+        ctx2.lineWidth = 0.7;
+        for (var L = 0; L < gLinks.length; L++) {
+          var A = P(gSis[gLinks[L][0]].x, gSis[gLinks[L][0]].y), B = P(gSis[gLinks[L][1]].x, gSis[gLinks[L][1]].y);
+          ctx2.globalAlpha = gAlpha * 0.35;
+          ctx2.strokeStyle = 'rgba(159,214,235,0.9)';
+          ctx2.beginPath(); ctx2.moveTo(A.x, A.y); ctx2.lineTo(B.x, B.y); ctx2.stroke();
+        }
+        ctx2.setLineDash([]);
+        // named sisters
+        for (var n = 0; n < gSis.length; n++) {
+          var gs = gSis[n], sp = P(gs.x, gs.y);
+          var on = fade(t, 0.4 + n * 0.12, 1.2 + n * 0.12) * gAlpha;
+          if (on <= 0) continue;
+          glowDot(sp.x, sp.y, 2, '190,170,235', on * (0.7 + 0.3 * Math.sin(t * 1.4 + gs.ph)));
+          ctx2.globalAlpha = on * 0.75;
+          ctx2.font = '500 9px Montserrat, sans-serif';
+          ctx2.fillStyle = '#f7f4ef'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
+          ctx2.fillText(gs.name, sp.x, sp.y - 7);
+        }
+        // YOU marker
+        var yp = P(YOU.x, YOU.y);
+        var yOn = fade(t, 1.6, 2.6) * gAlpha;
+        var pulse = 0.5 + 0.5 * Math.sin(t * 2.2);
+        ctx2.globalAlpha = yOn;
+        ctx2.strokeStyle = 'rgba(224,176,138,0.95)'; ctx2.lineWidth = 1.2;
+        ctx2.beginPath(); ctx2.arc(yp.x, yp.y, 7 + pulse * 2, 0, Math.PI * 2); ctx2.stroke();
+        ctx2.globalAlpha = yOn * 0.35;
+        ctx2.beginPath(); ctx2.arc(yp.x, yp.y, 13 + pulse * 5, 0, Math.PI * 2); ctx2.stroke();
+        heart(yp.x, yp.y, 4, '#e0b08a', yOn);
+        ctx2.globalAlpha = yOn;
+        ctx2.font = '700 9px Montserrat, sans-serif';
+        ctx2.fillStyle = '#e0b08a'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
+        ctx2.fillText('Y O U', yp.x, yp.y + 14);
+      }
 
-        // Rotate the galaxy disc slowly
-        var rotZ = animTime * 0.06;
-        var cosRz = Math.cos(rotZ), sinRz = Math.sin(rotZ);
+      // ── SOLAR SYSTEM ──
+      var sAlpha = fade(t, 8.0, 9.8);
+      if (sAlpha > 0.01) {
+        var sunR = S * 0.09;
+        var orbitBase = S * 0.215, orbitStep = S * 0.075, flat = 0.6;
+        var orbitsOn = fade(t, 11.6, 13.2);
+        var planetsOn = fade(t, 12.4, 14.4);
+        var sisterOn = fade(t, 17.2, 18.6);
 
-        // Project flat disc points with tilt for 3D look
-        var projected = [];
-        for (var csi = 0; csi < constStars.length; csi++) {
-          var cs = constStars[csi];
-          // Rotate in-plane first
-          var rx = cs.x3 * cosRz - cs.y3 * sinRz;
-          var ry = cs.x3 * sinRz + cs.y3 * cosRz;
-          var rz = cs.z3;
-          // Apply tilt (rotate around X axis)
-          var ty = ry * cosTilt - rz * sinTilt;
-          var tz = ry * sinTilt + rz * cosTilt;
-          var depth = 0.5 + tz * 2;
-          projected.push({
-            x: cx + rx * S,
-            y: cy + ty * S,
-            depth: Math.max(0.15, Math.min(1, depth)),
-            bright: cs.bright,
-            big: cs.big,
-            ph: cs.ph
-          });
+        // orbits
+        for (var o = 0; o < PLANETS.length; o++) {
+          var orx = orbitBase + o * orbitStep, ory = orx * flat;
+          var hiRitual = PLANETS[o].active ? 1 : 0.5;
+          ctx2.globalAlpha = sAlpha * orbitsOn * 0.55 * hiRitual;
+          ctx2.strokeStyle = 'rgba(224,176,138,0.75)';
+          ctx2.lineWidth = PLANETS[o].active ? 1 : 0.7;
+          if (!PLANETS[o].active) ctx2.setLineDash([3, 5]);
+          ctx2.beginPath(); ctx2.ellipse(cx, cy, orx, ory, 0, 0, Math.PI * 2); ctx2.stroke();
+          ctx2.setLineDash([]);
         }
 
-        // Soft central glow (purple/lavender, galaxy core)
-        var coreGrad = ctx2.createRadialGradient(cx, cy, 0, cx, cy, S * 0.08);
-        coreGrad.addColorStop(0, 'rgba(160,130,200,' + (gAlpha * 0.4) + ')');
-        coreGrad.addColorStop(0.5, 'rgba(145,115,185,' + (gAlpha * 0.15) + ')');
-        coreGrad.addColorStop(1, 'rgba(130,100,170,0)');
-        ctx2.fillStyle = coreGrad;
-        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.08, 0, Math.PI * 2); ctx2.fill();
+        // sun: PURPOSE + GROUND
+        var sp2 = ease(fade(t, 8.4, 10.2));
+        var breathe = 1 + 0.04 * Math.sin(t * 1.4);
+        var halo = ctx2.createRadialGradient(cx, cy, 0, cx, cy, sunR * 3.2 * breathe);
+        halo.addColorStop(0, 'rgba(176,143,212,' + (0.42 * sAlpha * sp2) + ')');
+        halo.addColorStop(0.45, 'rgba(150,115,200,' + (0.14 * sAlpha * sp2) + ')');
+        halo.addColorStop(1, 'rgba(130,100,190,0)');
+        ctx2.globalAlpha = 1; ctx2.fillStyle = halo;
+        ctx2.beginPath(); ctx2.arc(cx, cy, sunR * 3.2 * breathe, 0, Math.PI * 2); ctx2.fill();
+        var body = ctx2.createRadialGradient(cx - sunR * 0.3, cy - sunR * 0.35, sunR * 0.1, cx, cy, sunR * sp2);
+        body.addColorStop(0, '#e3d2fa'); body.addColorStop(0.55, '#b08fd4'); body.addColorStop(1, '#7e5bb0');
+        ctx2.globalAlpha = sAlpha; ctx2.fillStyle = body;
+        ctx2.beginPath(); ctx2.arc(cx, cy, Math.max(0.1, sunR * sp2), 0, Math.PI * 2); ctx2.fill();
+        ctx2.globalAlpha = sAlpha * fade(t, 9.4, 10.6);
+        ctx2.fillStyle = '#ffffff'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'middle';
+        ctx2.font = '700 ' + Math.max(8, Math.round(S * 0.021)) + 'px Montserrat, sans-serif';
+        ctx2.fillText('PURPOSE', cx, cy - sunR * 0.16);
+        ctx2.font = '500 ' + Math.max(7, Math.round(S * 0.016)) + 'px Montserrat, sans-serif';
+        ctx2.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx2.fillText('+ GROUND', cx, cy + sunR * 0.3);
 
-        // Wider halo (subtle purple mist)
-        var haloGrad = ctx2.createRadialGradient(cx, cy, S * 0.03, cx, cy, S * 0.32);
-        haloGrad.addColorStop(0, 'rgba(155,125,195,' + (gAlpha * 0.1) + ')');
-        haloGrad.addColorStop(0.5, 'rgba(145,115,185,' + (gAlpha * 0.04) + ')');
-        haloGrad.addColorStop(1, 'rgba(135,105,175,0)');
-        ctx2.fillStyle = haloGrad;
-        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.32, 0, Math.PI * 2); ctx2.fill();
-
-        // Star points only — no connecting lines (purple glowing dots)
-        for (var csi = 0; csi < projected.length; csi++) {
-          var cp = projected[csi];
-          var tw = 0.7 + 0.3 * Math.abs(Math.sin(animTime * 1.2 + cp.ph));
-          var starAlpha = gAlpha * (0.5 + cp.depth * 0.5) * cp.bright * tw;
-          var starSize = cp.big ? (3 + cp.depth * 4) : (1 + cp.depth * 2);
-          drawStarFlare(cp.x, cp.y, starAlpha, starSize);
-        }
-
-        // Scatter some tiny white dot stars for depth
-        for (var csi = 0; csi < projected.length; csi += 2) {
-          var cp = projected[csi];
-          ctx2.globalAlpha = gAlpha * cp.bright * 0.3;
-          ctx2.fillStyle = 'rgba(255,255,255,0.6)';
-          ctx2.beginPath(); ctx2.arc(cp.x, cp.y, 0.5, 0, Math.PI * 2); ctx2.fill();
-        }
-
-        // Sister star positions (projected onto tilted disc)
-        var sPts = [];
-        for (var sgi = 0; sgi < SISTERS_GALAXY.length; sgi++) {
-          var sg = sisterGPos[sgi];
-          var srx = sg.x3 * cosRz - sg.y3 * sinRz;
-          var sry = sg.x3 * sinRz + sg.y3 * cosRz;
-          var sty = sry * cosTilt;
-          sPts.push({
-            x: cx + srx * S,
-            y: cy + sty * S,
-            depth: 0.7
-          });
-        }
-
-        // Sister names (warm golden text, purple star)
-        for (var sgi = 0; sgi < SISTERS_GALAXY.length; sgi++) {
-          var sgp = sPts[sgi];
-          var fadeIn = Math.min(1, Math.max(0, (animTime - 0.5) * 1.5 - sgi * 0.12));
-          if (fadeIn > 0) {
-            drawStarFlare(sgp.x, sgp.y, gAlpha * fadeIn, 6);
-            ctx2.globalAlpha = gAlpha * fadeIn * 0.9;
-            ctx2.font = '500 11px Montserrat, sans-serif';
-            ctx2.fillStyle = 'rgba(170,140,70,0.95)';
-            ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
-            ctx2.fillText(SISTERS_GALAXY[sgi], sgp.x, sgp.y + 10);
+        // planets, moons, ritual names
+        var showMoonNames = S > 420;
+        for (var o = 0; o < PLANETS.length; o++) {
+          var pl = PLANETS[o];
+          var on = clamp01((t - 12.4 - o * 0.35) / 1.2) * sAlpha;
+          if (on <= 0) continue;
+          var orx = orbitBase + o * orbitStep, ory = orx * flat;
+          var ang = pl.a0 + (reduceMotion ? 0 : t * pl.sp);
+          var px = cx + orx * Math.cos(ang), py = cy + ory * Math.sin(ang);
+          var hs = S * (pl.active ? 0.026 : 0.02);
+          heart(px, py, hs, pl.color, on * (pl.active ? 1 : 0.6));
+          ctx2.globalAlpha = on * (pl.active ? 0.95 : 0.55);
+          ctx2.font = '700 ' + Math.max(7, Math.round(S * 0.016)) + 'px Montserrat, sans-serif';
+          ctx2.fillStyle = pl.color; ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
+          ctx2.fillText(pl.name, px, py - hs * 1.1);
+          // moons
+          for (var m = 0; m < pl.moons.length; m++) {
+            var ma = ang * 2.2 + m * 2.094 + t * 0.5;
+            var mr = hs * 2.1;
+            var mx = px + mr * Math.cos(ma), my = py + mr * 0.7 * Math.sin(ma);
+            ctx2.globalAlpha = on * 0.8;
+            ctx2.fillStyle = pl.color;
+            ctx2.beginPath(); ctx2.arc(mx, my, 1.6, 0, Math.PI * 2); ctx2.fill();
+            if (showMoonNames && fade(t, 14.5, 15.5) > 0) {
+              ctx2.globalAlpha = on * 0.45 * fade(t, 14.5, 15.5);
+              ctx2.font = '400 7px Montserrat, sans-serif';
+              ctx2.fillStyle = '#f7f4ef'; ctx2.textBaseline = 'middle';
+              ctx2.textAlign = mx >= px ? 'left' : 'right';
+              ctx2.fillText(pl.moons[m], mx + (mx >= px ? 4 : -4), my);
+            }
+          }
+          if (pl.ritual) {
+            var labelAng = [2.55, 0.95, 1.8][o];
+            orbitText(pl.ritual, cx, cy, orx, ory, labelAng, Math.max(6.5, S * 0.0145), pl.color, on * fade(t, 13.2, 14.6) * 0.9);
           }
         }
 
-        // "YOU" label (centered, warm gold)
-        ctx2.globalAlpha = gAlpha;
-        ctx2.font = '600 14px Montserrat, sans-serif';
-        ctx2.fillStyle = 'rgba(170,140,70,0.95)';
-        ctx2.textAlign = 'center'; ctx2.textBaseline = 'middle';
-        ctx2.fillText('Y O U', cx, cy);
-
-        ctx2.restore();
+        // Ritual Sister: Camille, connected to YOU by a travelling heart
+        if (sisterOn > 0) {
+          var sx = cx + S * 0.36, sy = cy - S * 0.34;
+          var youAng = PLANETS[2].a0 + (reduceMotion ? 0 : t * PLANETS[2].sp);
+          var lx = cx + (orbitBase + 2 * orbitStep) * Math.cos(youAng);
+          var ly = cy + (orbitBase + 2 * orbitStep) * flat * Math.sin(youAng);
+          ctx2.globalAlpha = sAlpha * sisterOn * 0.6;
+          ctx2.strokeStyle = 'rgba(224,176,138,0.9)'; ctx2.lineWidth = 0.9;
+          ctx2.setLineDash([2, 4]);
+          ctx2.beginPath(); ctx2.moveTo(lx, ly); ctx2.lineTo(sx, sy); ctx2.stroke();
+          ctx2.setLineDash([]);
+          var hp = (t * 0.35) % 1;
+          heart(lx + (sx - lx) * hp, ly + (sy - ly) * hp, 3.5, '#e0b08a', sAlpha * sisterOn * Math.sin(hp * Math.PI));
+          glowDot(sx, sy, 4, '196,172,236', sAlpha * sisterOn);
+          ctx2.globalAlpha = sAlpha * sisterOn;
+          ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
+          ctx2.font = '700 ' + Math.max(9, Math.round(S * 0.02)) + 'px Montserrat, sans-serif';
+          ctx2.fillStyle = '#e0b08a';
+          ctx2.fillText('CAMILLE', sx, sy - 12);
+          ctx2.font = '600 ' + Math.max(7, Math.round(S * 0.013)) + 'px Montserrat, sans-serif';
+          ctx2.fillStyle = 'rgba(224,176,138,0.8)';
+          ctx2.textBaseline = 'top';
+          ctx2.fillText('YOUR RITUAL SISTER', sx, sy + 10);
+        }
       }
 
       ctx2.globalAlpha = 1;
       window._solarAnimId = requestAnimationFrame(drawSolar);
     }
+
+    cvs.style.cursor = 'pointer';
+    cvs.addEventListener('click', function(){ animTime = 0; curScene = -1; });
     window._solarAnimId = requestAnimationFrame(drawSolar);
-    window._solarDraw = drawSolar;
-
-
+    window._solarDraw = function(){ lastFrame = performance.now(); drawSolar(); };
 
   })();
 </script>
