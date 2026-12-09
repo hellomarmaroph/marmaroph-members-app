@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Pillow Game · Marmaroph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16060f;--wine:#3b0a24;--magenta:#5a0f3e;
+  --gold:#e6b98f;--gold-soft:rgba(230,185,143,.55);--rose:#e89ab8;--rose-soft:rgba(232,154,184,.18);
+  --glass:rgba(255,255,255,.05);--bd:rgba(230,185,143,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#5a0f3e 0%,#3b0a24 45%,#16060f 100%) fixed;padding:18px 0 60px;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',serif}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);text-align:center}
+.title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:42px;line-height:1;text-align:center;color:#fff;margin:8px 0 4px}
+.sub{font-size:11.5px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7;margin:6px 0 0}
+.glass{background:var(--glass);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-top:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lbl{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px;display:block}
+.inp{width:100%;border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 12px;font-size:14px;color:#fff;background:rgba(255,255,255,.04);font-family:inherit}
+.inp:focus{outline:none;border-color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 20px;border-radius:14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;cursor:pointer;border:none;transition:.25s}
+.btn-p{background:linear-gradient(135deg,#f0c9a6 0%,#e6b98f 35%,#c9867a 75%,#a8596a 100%);color:#2a0717;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.btn-p:active{transform:scale(.98)}
+.btn-g{background:transparent;color:var(--gold);border:1px solid var(--bd)}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:12px 8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);font-family:inherit;font-size:11.5px;cursor:pointer;line-height:1.4}
+.seg button b{display:block;font-size:12.5px;color:#fff;font-weight:600;margin-bottom:2px}
+.seg button.on{border-color:var(--gold);background:rgba(230,185,143,.1)}
+.screen{display:none}.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Pillows */
+.pillows{display:flex;justify-content:center;margin:10px 0 2px}
+/* Score strip */
+.strip{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.strip div{flex:1;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 4px}
+.strip b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--gold);line-height:1}
+.strip span{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+/* Turn banner */
+.turn{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 6px}
+.turn .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15)}
+.turn .dot.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.turn .dot.done{background:var(--rose)}
+.who{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;text-align:center;color:#fff}
+.who em{color:var(--gold)}
+/* Decks */
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.deck{position:relative;border-radius:16px;padding:14px 12px 12px;cursor:pointer;text-align:left;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#fff;font-family:inherit;min-height:96px;transition:.2s;overflow:hidden}
+.deck::after{content:'';position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--c);opacity:.18}
+.deck:active{transform:scale(.97)}
+.deck .ic{font-size:20px;margin-bottom:6px}
+.deck .nm{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.deck .ds{font-size:10px;color:rgba(255,255,255,.5);line-height:1.45;margin-top:3px}
+.deck.locked{opacity:.4;cursor:default}
+.deck.locked .ds{color:rgba(255,255,255,.6)}
+.deck.wide{grid-column:1/-1;min-height:0;display:flex;align-items:center;gap:12px;padding:14px}
+.deck.wide .ic{margin:0}
+/* Card */
+.stage{perspective:1200px;margin:16px auto 0;width:100%;max-width:330px;height:420px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.back{background:linear-gradient(150deg,#6b1247 0%,#3b0a24 55%,#1d0612 100%);border:1px solid rgba(230,185,143,.35);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.back .bm{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--gold);margin-top:10px}
+.back .bs{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:6px}
+.front{transform:rotateY(180deg);background:linear-gradient(170deg,#fbf1ea 0%,#f4e2d8 100%);color:#3b0a24;padding:24px 22px;display:flex;flex-direction:column}
+.front .fdeck{font-size:9px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.front .fdeck i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.front .fq{font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.25;font-weight:500;margin:auto 0;color:#3b0a24}
+.front .ffor{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8a4a62;font-weight:600}
+.front .fnum{position:absolute;right:20px;top:20px;font-family:'Cormorant Garamond',serif;font-size:14px;color:#b0788a}
+.front .orn{position:absolute;left:0;right:0;bottom:0;height:6px}
+/* Echo */
+.echo{background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.22);border-radius:16px;padding:16px;margin-top:14px}
+.echo h4{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--rose);font-weight:400;margin-bottom:6px}
+.echo p{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.7}
+.echo ul{list-style:none;margin-top:8px}
+.echo li{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:#fff;padding:4px 0}
+/* Constellation */
+.const-wrap{display:flex;justify-content:center;margin-top:8px}
+.level{text-align:center;margin-top:4px}
+.level b{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;font-weight:400;color:var(--gold)}
+.level span{display:block;font-size:10.5px;color:rgba(255,255,255,.5);margin-top:2px}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;margin:10px 0 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:6px;transition:width 1s}
+/* Notes */
+.note{border-left:2px solid var(--gold);padding:8px 12px;margin-top:10px;background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+.note .nd{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.note .nt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.85);margin-top:2px;line-height:1.45}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:3px;margin-top:14px}
+.tabs button{flex:1;border:none;background:none;color:rgba(255,255,255,.5);font-family:inherit;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:10px 0;border-radius:11px;cursor:pointer}
+.tabs button.on{background:rgba(230,185,143,.12);color:var(--gold)}
+.repair{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.repair div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic}
+.repair small{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-size:10px;color:rgba(255,255,255,.45);margin-top:3px}
+.small{font-size:10.5px;color:rgba(255,255,255,.45);text-align:center;line-height:1.6;margin-top:10px}
+.heart-pop{position:fixed;font-size:28px;pointer-events:none;z-index:50;animation:pop 1.2s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{opacity:0;transform:translateY(-120px) scale(1)}}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.badge{width:74px;text-align:center;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.badge .bi{font-size:22px}
+.badge .bn{font-size:8.5px;letter-spacing:.06em;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.3}
+.badge.off{opacity:.3;filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═════════ SETUP ═════════ -->
+<section class="screen" id="g-setup">
+  <div class="eyebrow">Sacred Connection</div>
+  <div class="title">The Pillow Game</div>
+  <p class="sub">Two pillows, three cards, ten minutes. A game that turns you back toward each other, one question at a time.</p>
+  <div class="pillows" id="pillowsSetup"></div>
+
+  <div class="glass">
+    <span class="lbl">Your name</span>
+    <input class="inp" id="nA" placeholder="You" maxlength="18">
+    <span class="lbl" style="margin-top:12px">Your partner's name</span>
+    <input class="inp" id="nB" placeholder="Your partner" maxlength="18">
+  </div>
+
+  <div class="glass">
+    <span class="lbl">Where are you tonight?</span>
+    <div class="seg" id="modeSeg">
+      <button class="on" data-m="together" onclick="pickMode('together')"><b>On the pillows</b>Together, face to face</button>
+      <button data-m="apart" onclick="pickMode('apart')"><b>Apart tonight</b>Travel, late shift, long distance</button>
+    </div>
+  </div>
+
+  <div class="glass" style="background:rgba(232,154,184,.06);border-color:rgba(232,154,184,.2)">
+    <span class="lbl" style="color:var(--rose)">How to play</span>
+    <p style="font-size:11.5px;line-height:1.75;color:rgba(255,255,255,.7)">Each night you play <b style="color:#fff">three cards</b>: one for each of you, then one together. The one who answers speaks; the other only listens, then echoes back what they heard. No fixing, no advice, no phones. Every card lights a star in your constellation.</p>
+  </div>
+
+  <div style="margin-top:16px"><button class="btn btn-p" onclick="saveSetup()">Sit on your pillows ✦</button></div>
+</section>
+
+<!-- ═════════ TABLE (home of the game) ═════════ -->
+<section class="screen" id="g-table">
+  <div class="eyebrow">The Pillow Game</div>
+  <div class="who" id="tableNames" style="margin-top:8px"></div>
+  <div class="tabs">
+    <button class="on" data-t="play" onclick="tab('play')">Play</button>
+    <button data-t="stars" onclick="tab('stars')">Our stars</button>
+    <button data-t="book" onclick="tab('book')">Our book</button>
+    <button data-t="repair" onclick="tab('repair')">Repair</button>
+  </div>
+
+  <!-- PLAY -->
+  <div id="t-play">
+    <div class="strip">
+      <div><b id="sNights">0</b><span>Nights</span></div>
+      <div><b id="sCards">0</b><span>Cards</span></div>
+      <div><b id="sStreak">0</b><span>Streak</span></div>
+    </div>
+    <div class="turn" id="turnDots"></div>
+    <div class="who" id="turnWho"></div>
+    <p class="sub" id="turnHint" style="margin-top:2px"></p>
+    <div class="decks" id="deckGrid"></div>
+    <div id="doneToday" style="display:none" class="glass">
+      <div class="eyebrow" style="color:var(--gold)">Tonight's round is complete</div>
+      <p class="sub" style="margin-top:8px">You lit three stars together. Come back to your pillows tomorrow, or play a bonus card if you're not ready to stop.</p>
+      <button class="btn btn-g" style="margin-top:12px" onclick="bonusCard()">Play one more card</button>
+    </div>
+    <p class="small" id="modeLine"></p>
+    <button class="btn btn-g" style="margin-top:10px;font-size:10.5px;padding:10px" onclick="show('g-setup');fillSetup()">Change names or where you are</button>
+  </div>
+
+  <!-- STARS -->
+  <div id="t-stars" style="display:none">
+    <div class="const-wrap"><svg id="constSvg" width="320" height="250" viewBox="0 0 320 250"></svg></div>
+    <div class="level"><b id="lvlName">Spark</b><span id="lvlNext"></span></div>
+    <div class="bar"><i id="lvlBar" style="width:0%"></i></div>
+    <p class="small">Two circles, one overlap. Each night you play lights a star; thirty nights complete your Sacred Connection.</p>
+    <div class="eyebrow" style="margin-top:18px;color:var(--gold)">Your badges</div>
+    <div class="badge-row" id="badgeRow"></div>
+  </div>
+
+  <!-- BOOK -->
+  <div id="t-book" style="display:none">
+    <p class="sub">Things you learned about each other. Read them back on night 30.</p>
+    <div id="bookList"></div>
+  </div>
+
+  <!-- REPAIR -->
+  <div id="t-repair" style="display:none">
+    <div class="glass" style="margin-top:14px">
+      <div class="eyebrow" style="color:var(--rose)">Rough day? Repair first</div>
+      <p class="sub" style="margin-top:8px">Every couple fights. The couples who stay close are the ones who repair early. If either of you feels flooded (racing heart, can't hear anymore), take a 20-minute break first. Then come back to the pillows and choose one line.</p>
+    </div>
+    <div class="repair">
+      <div>"I feel ... about ... and I need ..."<small>Start soft. Talk about you, not about them.</small></div>
+      <div>"Can we start this conversation over?"<small>A reset, not a defeat.</small></div>
+      <div>"I can see why you'd feel that way."<small>Understanding comes before agreeing.</small></div>
+      <div>"Let me try saying that again, more gently."<small>Own your tone.</small></div>
+      <div>"I need 20 minutes. I'm coming back."<small>Name the break and the return.</small></div>
+      <div>"We're on the same team."<small>It's the two of you against the problem.</small></div>
+    </div>
+    <p class="small">Repair lines inspired by the research of Drs. John &amp; Julie Gottman. The Pillow Game is a connection practice, not couples therapy. If there is fear or harm in your relationship, please reach out to a professional or a local helpline.</p>
+  </div>
+</section>
+
+<!-- ═════════ CARD ═════════ -->
+<section class="screen" id="g-card">
+  <div class="turn" id="turnDots2"></div>
+  <div class="who" id="cardWho"></div>
+  <div class="stage"><div class="card" id="card">
+    <div class="face back"><div id="backPillows"></div><div class="bm">Sacred Connection</div><div class="bs">tap to turn the card</div></div>
+    <div class="face front" id="cardFront">
+      <div class="fdeck" id="fDeck"></div>
+      <div class="fq" id="fQ"></div>
+      <div class="ffor" id="fFor"></div>
+      <div class="fnum" id="fNum"></div>
+      <div class="orn" id="fOrn"></div>
+    </div>
+  </div></div>
+  <div id="cardActions" style="margin-top:16px;display:none">
+    <button class="btn btn-p" id="answeredBtn" onclick="toEcho()">Answered ✦</button>
+    <button class="btn btn-g" style="margin-top:8px" id="sendBtn" onclick="sendCard()">Send this card</button>
+    <button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="redraw()">Draw another from this deck</button>
+  </div>
+  <div id="echoBox" style="display:none">
+    <div class="echo">
+      <h4 id="echoTitle">Echo it back</h4>
+      <p id="echoText"></p>
+      <ul><li>"What I heard is ..."</li><li>"What touched me was ..."</li><li>"Did I get that right?"</li></ul>
+    </div>
+    <button class="btn btn-p" style="margin-top:12px" onclick="finishCard()">Thank you ♥</button>
+  </div>
+</section>
+
+<!-- ═════════ ROUND DONE ═════════ -->
+<section class="screen" id="g-done">
+  <div style="text-align:center;margin-top:20px;font-size:40px">✦</div>
+  <div class="title" id="doneTitle">Night 1</div>
+  <p class="sub" id="doneSub"></p>
+  <div class="const-wrap" style="margin-top:6px"><svg id="constSvg2" width="300" height="230" viewBox="0 0 320 250"></svg></div>
+  <div class="glass">
+    <span class="lbl">One thing I learned about you tonight</span>
+    <textarea class="inp" id="bookNote" rows="2" style="resize:none" placeholder="She's still scared of the dark at her mom's house..."></textarea>
+    <button class="btn btn-g" style="margin-top:10px" onclick="saveNote()">Save to our book</button>
+    <p class="small" id="noteMsg" style="display:none;color:var(--gold)">✦ Saved to your book.</p>
+  </div>
+  <div style="margin-top:14px"><button class="btn btn-p" onclick="closeGame()">Back to the ritual</button></div>
+  <button class="btn btn-g" style="margin-top:8px;border:none" onclick="goTable()">Stay at the table</button>
+</section>
+
+</div>
+
+<script>
+/* ── storage ── */
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+var G=JSON.parse(ls('scg_state')||'null')||{a:'',b:'',mode:'together',nights:[],cards:0,round:null,book:[],used:{}};
+function save(){ss('scg_state',JSON.stringify(G))}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function path(){return ls('sc_p')||'B'}
+
+/* ── decks ── */
+var DECKS={
+  know:{n:'Know Me',ic:'🗝',c:'#e89ab8',d:'Update your map of each other',cards:[
+    "What's something you're looking forward to this month that I might not know about?",
+    "Who has been on your mind lately, and why?",
+    "What's one small thing that made your week better?",
+    "What's stressing you right now that you haven't said out loud yet?",
+    "If you had a free Saturday all to yourself, how would you spend it?",
+    "What song takes you straight back to being a teenager?",
+    "Which friend do you wish you saw more often?",
+    "What's one part of your work you think I don't really understand?",
+    "What were you obsessed with when you were ten?",
+    "What food tastes like home to you?",
+    "What did you dream your life would look like before we met?",
+    "What's one thing you're secretly proud of this year?",
+    "What does your perfect morning look like right now, not five years ago?",
+    "What's a fear you've carried since you were little?",
+    "What's something you've changed your mind about recently?"]},
+  appreciate:{n:'Appreciate',ic:'✨',c:'#e6b98f',d:'Say out loud what you usually only think',cards:[
+    "Tell me one thing I did this week that you noticed and loved.",
+    "Name a quality of mine you'd want the people we love to learn from.",
+    "Finish this sentence: \"I feel safe with you when...\"",
+    "Which moment from our story would you relive tomorrow?",
+    "Tell me something specific you find beautiful about me today.",
+    "What's one way you've seen me grow since we met?",
+    "Name something I do that makes your life easier, even if it seems small.",
+    "When did you last feel proud to be with me?",
+    "Describe me to someone who has never met me.",
+    "Which habit of mine do you secretly find adorable?",
+    "Thank me for something I've never been thanked for.",
+    "What's one thing I said that stayed with you?"]},
+  toward:{n:'Turn Toward',ic:'🤍',c:'#f0a17f',d:'One small action for the next 24 hours',action:true,cards:[
+    "For the next 24 hours, put your phone face down whenever the other starts talking.",
+    "Send each other one message today that has nothing to do with logistics.",
+    "When you see each other next, hug for 20 seconds before anything else.",
+    "Ask \"How did that go?\" about one thing the other mentioned this week.",
+    "Make the other's favourite drink tomorrow, for no reason at all.",
+    "Today, catch one bid (a sigh, a \"look at this\", a story) and turn fully toward it.",
+    "Take a 10-minute walk together after dinner. Phones stay home.",
+    "Ask: \"What's one thing I could take off your plate this week?\"",
+    "Leave a handwritten note where the other will find it tomorrow.",
+    "Kiss for six seconds when you say goodbye tomorrow morning.",
+    "Tonight, ask about the other's day using only follow-up questions. No advice.",
+    "Protect one \"nothing\" hour together this weekend. Put it in the calendar now."]},
+  deeper:{n:'Go Deeper',ic:'🌙',c:'#c89be0',d:'Slower questions for braver nights',unlock:3,cards:[
+    "When do you feel most alone, even when I'm right next to you?",
+    "What's something you need from me that feels hard to ask for?",
+    "What did love look like in the home you grew up in?",
+    "What part of yourself do you hide at first with new people?",
+    "When did you last cry, and what was it about?",
+    "What do you wish I asked you about more often?",
+    "What does feeling respected look like for you, day to day?",
+    "Is there a hurt between us that still needs care? Say it gently.",
+    "Which belief about love did you inherit, and do you want to keep it?",
+    "When you're stressed, what do you need from me first: space, a hug, or help?",
+    "What scares you most about the future, and how can I stand beside you in it?",
+    "What do you want me to know about you that you think I still don't?"]},
+  play:{n:'Play',ic:'🎲',c:'#ff9fb0',d:'Novelty is how sparks are made',together:true,cards:[
+    "Slow-dance to one song, right there between the pillows.",
+    "Pillow pitch: you each get 30 seconds to sell a surprise date idea. Vote on the winner.",
+    "Replay your first conversation for two minutes, in character.",
+    "Staring contest. Whoever laughs first has to say one thing they love about the other.",
+    "Draw each other in 60 seconds without looking at the paper. Then swap and reveal.",
+    "Plan a dream weekend in three minutes with a pretend budget of $1,000.",
+    "Teach each other one thing you're good at in five minutes.",
+    "Invent a secret handshake. Use it all week.",
+    "Two truths and a lie, childhood edition.",
+    "Swap pillows and argue the other's side of a silly debate.",
+    "Each write a six-word story of your relationship. Read them out loud.",
+    "Choose one new thing you've never done together and put a date on it tonight."],
+    apart:[
+    "Send each other a song that feels like the other right now. Press play at the same time.",
+    "Take a photo of your view right now and send it with one sentence.",
+    "Send a voice note describing your perfect reunion evening.",
+    "Choose what the other should order for dinner tonight.",
+    "Two truths and a lie, by voice note.",
+    "Plan your next date in three messages each. No more.",
+    "Watch the same short video at the same moment and react on a call.",
+    "Each send a photo from your camera roll the other has never seen, and tell its story."]},
+  dream:{n:'Dream Together',ic:'🌅',c:'#f3d9a4',d:'Build the future you share',unlock:7,together:true,cards:[
+    "Which place do we have to see together before we're 70?",
+    "Describe an ordinary Tuesday five years from now that would make you happy.",
+    "What tradition do you want our home to be known for?",
+    "What do you want people to feel when they walk into our home?",
+    "What's one thing we could learn together this year?",
+    "If we had one year with no work, what would we do with it?",
+    "Which value do you want our relationship to stand for?",
+    "What does a rich life mean to each of us, money aside?",
+    "Which dream of yours can I help make real this year?",
+    "What do you want us to be like as an old couple?",
+    "What's one ritual we could keep for the rest of our lives?",
+    "What would you write in a letter to us, ten years from now?"]}
+};
+var ORDER=['know','appreciate','toward','deeper','play','dream'];
+
+/* ── helpers ── */
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function nightsCount(){return G.nights.length}
+function unlockAt(k){var u=DECKS[k].unlock||0;if(k==='deeper'&&path()==='C')u=0;return u}
+function streak(){
+  if(!G.nights.length)return 0;var s=0,d=new Date();
+  var set={};G.nights.forEach(function(n){set[n]=1});
+  if(!set[today()])d.setDate(d.getDate()-1);
+  while(true){var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+('-'+('0'+d.getDate()).slice(-2));if(set[k]){s++;d.setDate(d.getDate()-1)}else break}
+  return s;
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+/* ── pillow illustration ── */
+function pillowsSVG(w){
+  return '<svg width="'+w+'" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="pA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3245f"/><stop offset="1" stop-color="#5a0f3e"/></linearGradient>'+
+  '<linearGradient id="pB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1530"/><stop offset="1" stop-color="#3b0a1c"/></linearGradient></defs>'+
+  '<ellipse cx="110" cy="108" rx="96" ry="7" fill="rgba(0,0,0,.35)"/>'+
+  '<g transform="rotate(-8 70 64)"><path d="M22 30 Q70 18 118 30 Q128 64 118 98 Q70 108 22 98 Q12 64 22 30Z" fill="url(#pA)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
+  '<path d="M30 38 Q70 30 110 38" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>'+
+  '<circle cx="70" cy="64" r="3" fill="#e6b98f" opacity=".7"/>'+
+  '<path d="M22 30 l-8 -6 M118 30 l8 -6 M22 98 l-8 6 M118 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>'+
+  '<g transform="rotate(8 150 64)"><path d="M102 30 Q150 18 198 30 Q208 64 198 98 Q150 108 102 98 Q92 64 102 30Z" fill="url(#pB)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
+  '<path d="M110 38 Q150 30 190 38" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M150 70 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6z" fill="#e89ab8" opacity=".75"/>'+
+  '<path d="M102 30 l-8 -6 M198 30 l8 -6 M102 98 l-8 6 M198 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>'+
+  '</svg>';
+}
+
+/* ── setup ── */
+var _mode='together';
+function pickMode(m){_mode=m;document.querySelectorAll('#modeSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
+function fillSetup(){document.getElementById('nA').value=G.a||'';document.getElementById('nB').value=G.b||'';pickMode(G.mode||'together')}
+function saveSetup(){
+  G.a=document.getElementById('nA').value.trim()||'You';
+  G.b=document.getElementById('nB').value.trim()||'Your love';
+  G.mode=_mode;save();goTable();
+}
+
+/* ── round ── */
+function newRoundIfNeeded(){
+  if(!G.round||G.round.date!==today()){G.round={date:today(),step:0,done:false,bonus:false}}
+  save();
+}
+function turnInfo(){
+  var s=G.round.step;
+  if(G.round.bonus)return{who:'together',label:'Bonus card',name:G.a+' & '+G.b};
+  if(s===0)return{who:'a',label:'Card 1 of 3',name:G.a};
+  if(s===1)return{who:'b',label:'Card 2 of 3',name:G.b};
+  return{who:'together',label:'Card 3 of 3',name:G.a+' & '+G.b};
+}
+function dotsHTML(){var h='';for(var i=0;i<3;i++){h+='<span class="dot'+(i<G.round.step?' done':(i===G.round.step&&!G.round.done?' on':''))+'"></span>'}return h}
+function goTable(){
+  newRoundIfNeeded();show('g-table');tab('play');
+  document.getElementById('tableNames').innerHTML=esc(G.a)+' <em style="color:var(--gold)">&amp;</em> '+esc(G.b);
+  document.getElementById('sNights').textContent=nightsCount();
+  document.getElementById('sCards').textContent=G.cards;
+  document.getElementById('sStreak').textContent=streak();
+  document.getElementById('turnDots').innerHTML=dotsHTML();
+  var done=G.round.done&&!G.round.bonus;
+  document.getElementById('doneToday').style.display=done?'block':'none';
+  document.getElementById('deckGrid').style.display=done?'none':'grid';
+  var ti=turnInfo();
+  document.getElementById('turnWho').innerHTML=done?'See you tomorrow':(ti.who==='together'?'Together, <em>'+esc(G.a)+' &amp; '+esc(G.b)+'</em>':'<em>'+esc(ti.name)+'</em>, your turn');
+  document.getElementById('turnHint').textContent=done?'':(ti.who==='together'?'Pick a card you both answer or do together.':'Pick a deck. '+(ti.who==='a'?G.b:G.a)+' draws the card and reads it to you.');
+  document.getElementById('modeLine').textContent=G.mode==='apart'?'Apart tonight: play on a call, or send each card. Put your two pillows side by side at home as a promise.':'On the pillows: sit face to face, knees almost touching. Phones in another room.';
+  renderDecks(ti);
+}
+function renderDecks(ti){
+  var g=document.getElementById('deckGrid');var h='';var n=nightsCount();
+  ORDER.forEach(function(k){
+    var d=DECKS[k];var u=unlockAt(k);var locked=n<u;
+    h+='<button class="deck'+(locked?' locked':'')+'" style="--c:'+d.c+'" '+(locked?'':'onclick="draw(\''+k+'\')"')+'>'+
+      '<div class="ic">'+d.ic+'</div><div class="nm">'+d.n+'</div><div class="ds">'+(locked?'Unlocks after night '+u:d.d)+'</div></button>';
+  });
+  h+='<button class="deck wide" style="--c:#e6b98f" onclick="draw(\'surprise\')"><div class="ic">🔮</div><div><div class="nm">Surprise us</div><div class="ds">Let the pillows choose</div></div></button>';
+  g.innerHTML=h;
+}
+function tab(t){
+  ['play','stars','book','repair'].forEach(function(k){document.getElementById('t-'+k).style.display=k===t?'block':'none'});
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  if(t==='stars'){drawConst('constSvg');renderLevel();renderBadges()}
+  if(t==='book')renderBook();
+}
+
+/* ── draw a card ── */
+var cur=null;
+function pool(k){var d=DECKS[k];return (G.mode==='apart'&&d.apart)?d.apart:d.cards}
+function draw(k){
+  if(k==='surprise'){var avail=ORDER.filter(function(x){return nightsCount()>=unlockAt(x)});k=avail[Math.floor(Math.random()*avail.length)]}
+  var p=pool(k);var key=k+(G.mode==='apart'&&DECKS[k].apart?'_apart':'');
+  var used=G.used[key]||[];if(used.length>=p.length)used=[];
+  var opts=[];for(var i=0;i<p.length;i++){if(used.indexOf(i)<0)opts.push(i)}
+  var idx=opts[Math.floor(Math.random()*opts.length)];
+  used.push(idx);G.used[key]=used;save();
+  cur={k:k,i:idx,q:p[idx]};
+  openCard();
+}
+function redraw(){if(cur)draw(cur.k)}
+function openCard(){
+  var d=DECKS[cur.k];var ti=turnInfo();
+  show('g-card');
+  document.getElementById('turnDots2').innerHTML=G.round.bonus?'':dotsHTML();
+  document.getElementById('cardWho').innerHTML=ti.who==='together'?'<em>Together</em>':'For <em>'+esc(ti.name)+'</em>';
+  var c=document.getElementById('card');c.classList.remove('flip');
+  document.getElementById('backPillows').innerHTML=pillowsSVG(170);
+  document.getElementById('fDeck').innerHTML='<i style="background:'+d.c+'"></i><span style="color:#8a4a62">'+d.ic+' '+d.n+'</span>';
+  document.getElementById('fQ').textContent=cur.q;
+  var forTxt=d.action?(ti.who==='together'?'Both of you, for the next 24 hours':esc(ti.name)+' chooses to do this'):(ti.who==='together'||d.together?'Answer together':esc(ti.name)+' answers · '+esc(ti.who==='a'?G.b:G.a)+' listens');
+  document.getElementById('fFor').innerHTML=forTxt;
+  document.getElementById('fNum').textContent=(cur.i+1)+' / '+pool(cur.k).length;
+  document.getElementById('fOrn').style.background='linear-gradient(90deg,'+d.c+',#e6b98f)';
+  document.getElementById('cardActions').style.display='none';
+  document.getElementById('echoBox').style.display='none';
+  document.getElementById('sendBtn').style.display=G.mode==='apart'?'flex':'none';
+  document.getElementById('answeredBtn').textContent=d.action?'We promise ✦':(d.together&&!d.action?'We did it ✦':'Answered ✦');
+  c.onclick=function(){if(!c.classList.contains('flip')){c.classList.add('flip');setTimeout(function(){document.getElementById('cardActions').style.display='block'},500)}};
+  setTimeout(function(){c.classList.add('flip');setTimeout(function(){document.getElementById('cardActions').style.display='block'},500)},700);
+}
+function toEcho(){
+  var d=DECKS[cur.k];var ti=turnInfo();
+  document.getElementById('cardActions').style.display='none';
+  var box=document.getElementById('echoBox');box.style.display='block';
+  if(ti.who==='together'||d.together||d.action){
+    document.getElementById('echoTitle').textContent='Close the card together';
+    document.getElementById('echoText').textContent='Take turns finishing one sentence. Then hold hands for three slow breaths before you move on.';
+  }else{
+    var listener=ti.who==='a'?G.b:G.a;
+    document.getElementById('echoTitle').textContent=listener+', echo it back';
+    document.getElementById('echoText').textContent='Don\'t fix it, don\'t add your story. Just show '+(ti.who==='a'?G.a:G.b)+' they were heard. Pick one line:';
+  }
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function heart(){var h=document.createElement('div');h.className='heart-pop';h.textContent='♥';h.style.color='#e89ab8';h.style.left=(40+Math.random()*20)+'%';h.style.top='60%';document.body.appendChild(h);setTimeout(function(){h.remove()},1300)}
+function finishCard(){
+  heart();G.cards++;
+  if(G.round.bonus){G.round.bonus=false;save();goTable();return}
+  G.round.step++;
+  if(G.round.step>=3){
+    G.round.done=true;
+    if(G.nights.indexOf(today())<0)G.nights.push(today());
+    ss('scg_lastPlayed',today());
+    save();roundDone();
+    try{parent.postMessage({type:'scRoundDone',nights:nightsCount()},'*')}catch(e){}
+  }else{save();goTable()}
+}
+function bonusCard(){G.round.bonus=true;save();goTable()}
+function sendCard(){
+  var txt='💞 Pillow Game card for us tonight ('+DECKS[cur.k].n+'):\n\n"'+cur.q+'"\n\n✦ Sacred Connection · Marmaroph';
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+
+/* ── round done ── */
+function roundDone(){
+  show('g-done');var n=nightsCount();
+  document.getElementById('doneTitle').textContent='Night '+n;
+  document.getElementById('doneSub').textContent=n>=30?'Thirty nights. Your constellation is complete, and so is the proof: you can always find your way back to each other.':'Three cards, three stars. '+(30-n)+' nights left to complete your constellation.';
+  document.getElementById('bookNote').value='';document.getElementById('noteMsg').style.display='none';
+  drawConst('constSvg2',true);
+}
+function saveNote(){var t=document.getElementById('bookNote').value.trim();if(!t)return;G.book.unshift({d:today(),t:t});save();document.getElementById('noteMsg').style.display='block'}
+function renderBook(){
+  var c=document.getElementById('bookList');
+  if(!G.book.length){c.innerHTML='<div class="glass"><p class="sub">Your book is empty. After each night, write one thing you learned about each other.</p></div>';return}
+  c.innerHTML=G.book.map(function(b){var dt=new Date(b.d+'T12:00:00');return '<div class="note"><div class="nd">'+dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</div><div class="nt">'+esc(b.t)+'</div></div>'}).join('');
+}
+function closeGame(){try{if(parent&&parent!==window&&parent.closeTool){parent.closeTool();return}}catch(e){}goTable()}
+
+/* ── constellation: two circles (vesica) ── */
+function starPts(){
+  var pts=[],cx1=125,cx2=195,cy=120,r=90;
+  // 30 points: 15 on each circle, interleaved so both circles fill together
+  for(var i=0;i<15;i++){
+    var a1=-Math.PI/2+(i/15)*Math.PI*2;var a2=-Math.PI/2-(i/15)*Math.PI*2;
+    pts.push([cx1+Math.cos(a1)*r*.92,cy+Math.sin(a1)*r*.92]);
+    pts.push([cx2+Math.cos(a2)*r*.92,cy+Math.sin(a2)*r*.92]);
+  }
+  return pts.map(function(p){return [p[0]-0,p[1]]});
+}
+function drawConst(id,pulse){
+  var svg=document.getElementById(id);if(!svg)return;
+  var n=Math.min(nightsCount(),30);var pts=starPts();
+  var h='<defs><radialGradient id="glw'+id+'"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#e6b98f"/><stop offset="1" stop-color="#e6b98f" stop-opacity="0"/></radialGradient>'+
+    '<clipPath id="cl'+id+'"><circle cx="125" cy="120" r="90"/></clipPath></defs>';
+  h+='<circle cx="125" cy="120" r="90" fill="none" stroke="rgba(232,154,184,.18)" stroke-dasharray="2 4"/>';
+  h+='<circle cx="195" cy="120" r="90" fill="none" stroke="rgba(230,185,143,.18)" stroke-dasharray="2 4"/>';
+  var ov=Math.min(1,n/30);
+  h+='<circle cx="195" cy="120" r="90" clip-path="url(#cl'+id+')" fill="rgba(232,154,184,'+(0.04+ov*.22).toFixed(3)+')"/>';
+  // lines between lit stars, in order
+  for(var i=1;i<n;i++){var p=pts[i-1],q=pts[i];h+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="rgba(230,185,143,.35)" stroke-width=".7"/>'}
+  pts.forEach(function(p,i){
+    var lit=i<n;var last=i===n-1;
+    if(lit)h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(last&&pulse?9:6)+'" fill="url(#glw'+id+')" opacity=".55">'+(last?'<animate attributeName="r" values="5;10;5" dur="2.4s" repeatCount="indefinite"/>':'')+'</circle>';
+    h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(lit?2.2:1.3)+'" fill="'+(lit?(i%2?'#e6b98f':'#f4c3d4'):'rgba(255,255,255,.22)')+'"/>';
+  });
+  h+='<text x="160" y="116" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#fff">'+n+'</text>';
+  h+='<text x="160" y="132" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" letter-spacing="2" fill="rgba(255,255,255,.45)">OF 30 NIGHTS</text>';
+  h+='<text x="62" y="236" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(244,195,212,.7)">'+esc((G.a||'YOU').toUpperCase())+'</text>';
+  h+='<text x="258" y="236" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(230,185,143,.7)">'+esc((G.b||'YOUR LOVE').toUpperCase())+'</text>';
+  h+='<text x="160" y="236" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(255,255,255,.5)">US</text>';
+  svg.innerHTML=h;
+}
+var LEVELS=[{n:'Spark',at:0},{n:'Ember',at:4},{n:'Flame',at:10},{n:'Hearth',at:20},{n:'Sacred Connection',at:30}];
+function renderLevel(){
+  var n=nightsCount(),cur=LEVELS[0],next=null;
+  for(var i=0;i<LEVELS.length;i++){if(n>=LEVELS[i].at){cur=LEVELS[i];next=LEVELS[i+1]||null}}
+  document.getElementById('lvlName').textContent=cur.n;
+  document.getElementById('lvlNext').textContent=next?(next.at-n)+' more night'+((next.at-n)===1?'':'s')+' to '+next.n:'Constellation complete';
+  document.getElementById('lvlBar').style.width=Math.min(100,Math.round(n/30*100))+'%';
+}
+function renderBadges(){
+  var n=nightsCount(),st=streak();
+  var B=[
+    {i:'🕯',n:'First night',ok:n>=1},
+    {i:'🔥',n:'3-night streak',ok:st>=3},
+    {i:'🗝',n:'10 cards',ok:G.cards>=10},
+    {i:'🌙',n:'Went deeper',ok:n>=3},
+    {i:'📖',n:'First page',ok:G.book.length>=1},
+    {i:'🌅',n:'Dreamers',ok:n>=7},
+    {i:'💞',n:'7-night streak',ok:st>=7},
+    {i:'✦',n:'30 nights',ok:n>=30}
+  ];
+  document.getElementById('badgeRow').innerHTML=B.map(function(b){return '<div class="badge'+(b.ok?'':' off')+'"><div class="bi">'+b.i+'</div><div class="bn">'+b.n+'</div></div>'}).join('');
+}
+
+/* ── init ── */
+document.getElementById('pillowsSetup').innerHTML=pillowsSVG(220);
+if(G.a&&G.b){goTable()}else{fillSetup();show('g-setup')}
+</script>
+</body>
+</html>
