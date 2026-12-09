@@ -18,6 +18,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<script>
+  /* Transparent mode: on automatically when the quiz is embedded (iframe on marmaroph.com),
+     or force it with ?transparent=1. Standalone app.marmaroph.com/quiz.html keeps its own sky. */
+  (function(){
+    var q = location.search;
+    var embedded = false;
+    try { embedded = window.self !== window.top; } catch(e) { embedded = true; }
+    if ((embedded && !/[?&]transparent=0/.test(q)) || /[?&]transparent=1/.test(q)) {
+      document.documentElement.classList.add('is-transparent');
+    }
+  })();
+</script>
 <style>
   :root {
     --emerald:       #044147;
@@ -1001,6 +1013,13 @@
   @media(max-width:520px){
     .scroll-universe-sticky { aspect-ratio:1 / 1.05; }
   }
+
+  /* ── TRANSPARENT MODE (embedded on the website) ── */
+  html.is-transparent, html.is-transparent body {
+    background:transparent !important;
+  }
+  html.is-transparent #celestialCanvas { display:none !important; }
+  html.is-transparent .sound-toggle { background:rgba(7,31,31,0.35); }
 </style>
 </head>
 <body>
