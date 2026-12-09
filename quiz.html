@@ -2717,23 +2717,29 @@
           if (on <= 0) continue;
           var a = rt.ang + spin;
           var p = opos(rt.orbit, a);
-          var pr = U * (rt.soon ? 0.024 : 0.036);
+          var pr = U * (rt.soon ? 0.017 : 0.021);
           if (rt.name === 'Quiet Abundance') qaPos = p;
 
+          // heart planet (same shape as the website's pillar hearts)
+          var hsz = pr * 1.25;
+          function heartPath() {
+            ctx2.beginPath();
+            ctx2.moveTo(p.x, p.y + hsz * 0.55);
+            ctx2.bezierCurveTo(p.x - hsz * 1.05, p.y - hsz * 0.05, p.x - hsz * 0.55, p.y - hsz * 0.85, p.x, p.y - hsz * 0.3);
+            ctx2.bezierCurveTo(p.x + hsz * 0.55, p.y - hsz * 0.85, p.x + hsz * 1.05, p.y - hsz * 0.05, p.x, p.y + hsz * 0.55);
+            ctx2.closePath();
+          }
           if (rt.soon) {
             ctx2.globalAlpha = on; ctx2.fillStyle = '#ffffff';
-            ctx2.beginPath(); ctx2.arc(p.x, p.y, pr, 0, Math.PI * 2); ctx2.fill();
-            ctx2.strokeStyle = col; ctx2.lineWidth = 1.2; ctx2.setLineDash([2.5, 2.5]);
-            ctx2.beginPath(); ctx2.arc(p.x, p.y, pr, 0, Math.PI * 2); ctx2.stroke();
+            heartPath(); ctx2.fill();
+            ctx2.strokeStyle = col; ctx2.lineWidth = 1.2; ctx2.setLineDash([2.2, 2.2]);
+            heartPath(); ctx2.stroke();
             ctx2.setLineDash([]);
           } else {
             var glow = 0.75 + 0.25 * Math.sin(t * 1.6 + ri);
-            ctx2.globalAlpha = on * 0.22 * glow; ctx2.fillStyle = col;
-            ctx2.beginPath(); ctx2.arc(p.x, p.y, pr * 1.55, 0, Math.PI * 2); ctx2.fill();
-            var pg = ctx2.createRadialGradient(p.x - pr * 0.35, p.y - pr * 0.35, pr * 0.1, p.x, p.y, pr);
-            pg.addColorStop(0, 'rgba(255,255,255,0.55)'); pg.addColorStop(0.35, col); pg.addColorStop(1, col);
-            ctx2.globalAlpha = on; ctx2.fillStyle = pg;
-            ctx2.beginPath(); ctx2.arc(p.x, p.y, pr, 0, Math.PI * 2); ctx2.fill();
+            ctx2.globalAlpha = on * 0.18 * glow; ctx2.fillStyle = col;
+            ctx2.beginPath(); ctx2.arc(p.x, p.y, pr * 1.7, 0, Math.PI * 2); ctx2.fill();
+            heart(p.x, p.y, hsz, col, on);
           }
 
           // moons fan out on the outer side of the planet
