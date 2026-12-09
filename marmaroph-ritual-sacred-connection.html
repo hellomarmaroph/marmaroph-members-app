@@ -288,6 +288,16 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .mini-cards{display:flex;justify-content:center;margin-top:6px}
 .mini-cards span{width:54px;height:76px;border-radius:9px;background:linear-gradient(160deg,#fbf1ea,#f1ddd2);display:flex;align-items:center;justify-content:center;font-size:20px;transform:rotate(var(--r));margin:0 -6px;box-shadow:0 8px 20px rgba(0,0,0,.35);border-bottom:4px solid var(--c)}
 .reflect-card,.checkin-banner,.milestone-card{margin-left:18px;margin-right:18px}
+#bgDeco{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bgd{position:absolute;height:auto;transform:rotate(var(--r));animation:bgFloat 16s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(232,154,184,.35))}
+@keyframes bgFloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-16px) rotate(calc(var(--r) + 8deg))}}
+.hands-hero{display:flex;justify-content:center;margin:14px 0 4px}
+.hands-hero img{animation:breatheHeart 19s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(232,154,184,.5))}
+@keyframes breatheHeart{0%{transform:scale(.9)}21%{transform:scale(1.08)}58%{transform:scale(1.08)}100%{transform:scale(.9)}}
+.note-hero{display:flex;justify-content:center;margin:10px 0 0}
+.note-float{animation:noteIn 4s ease-in-out infinite}
+@keyframes noteIn{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.note-prompt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.4;color:#fff}
 
 </style>
 </head>
@@ -295,6 +305,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
 <div id="splashLoader"><div class="sl-veil"></div><div class="sl-inner"><div class="sl-logo">Marmaroph</div><div class="sl-sub">Sacred Connection Ritual</div><div class="sl-spinner"></div></div></div>
 <canvas id="stars"></canvas>
+<div id="bgDeco" aria-hidden="true"></div>
 
 <!-- ═══════════════════════════════════════════════════ -->
 <!-- WELCOME — Quiz + Analyzer + Unlock                 -->
@@ -322,18 +333,18 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <div class="glass-card" style="margin-top:0">
     <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.7)">You share a bed, a calendar and a Wi-Fi password. Somewhere between the grocery lists and the late shifts, you stopped sharing yourselves.</p>
-    <p class="body-copy" style="padding:0;margin-top:12px;font-size:12px;color:rgba(255,255,255,.5)">Not couples therapy. A daily practice of 10–15 minutes: two pillows, one shared breath, and a game that turns you back toward each other, one question at a time.</p>
+    <p class="body-copy" style="padding:0;margin-top:12px;font-size:12px;color:rgba(255,255,255,.5)">Not couples therapy. A daily practice of 10–15 minutes: two pillows, a few breaths holding hands, a game that teaches you to love each other in the language each of you understands, and a note hidden in the pillow before you sleep.</p>
   </div>
 
   <div class="glass-card" style="margin-top:14px;padding:18px">
     <div class="eyebrow" style="text-align:center;margin-bottom:10px">Grounded in research</div>
-    <p style="font-size:12px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7;margin-bottom:12px">Built on the work of the researchers who study what keeps couples close</p>
+    <p style="font-size:12px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7;margin-bottom:12px">Built on <i>The 5 Love Languages</i>, <i>The Road Back to You</i> and the researchers who study what keeps couples close</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+      <span class="expert">Dr. Gary Chapman</span>
+      <span class="expert">Ian Morgan Cron &amp; Suzanne Stabile</span>
       <span class="expert">Drs. John &amp; Julie Gottman</span>
       <span class="expert">Dr. Sue Johnson</span>
       <span class="expert">Esther Perel</span>
-      <span class="expert">Dr. Stan Tatkin</span>
-      <span class="expert">Dr. Arthur Aron</span>
     </div>
   </div>
 
@@ -351,25 +362,25 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg></div>
       <div class="rtl-step">S2 · Symbolism</div>
       <div class="rtl-title">The Two Pillows</div>
-      <div class="rtl-desc">Two throw pillows, one for each of you. Two whole people who choose to sit close. When the pillows come out, the world waits.</div>
+      <div class="rtl-desc">Two throw pillows, one for each of you. You sit on them to play, and every night a handwritten note goes inside them.</div>
     </div>
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z"/><path d="M12 6v6l4 2"/></svg></div>
       <div class="rtl-step">S3 · Grounding</div>
-      <div class="rtl-title">Breathe Together</div>
-      <div class="rtl-desc">Back to back on your pillows, you match your breath. Two calm nervous systems talk very differently from two stressed ones.</div>
+      <div class="rtl-title">Breathe, Holding Hands</div>
+      <div class="rtl-desc">No meditation. Face to face on your pillows, you hold hands and breathe together until your bodies slow down.</div>
     </div>
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 002-2V8"/></svg></div>
       <div class="rtl-step">S4 · Sense</div>
       <div class="rtl-title">The Pillow Game</div>
-      <div class="rtl-desc">A daily lesson from relationship science, one mindset shift, and three cards to play together. Every card lights a star in your constellation.</div>
+      <div class="rtl-desc">Discover each other's love language and Enneagram type, then play three cards a night. Plus a daily tip or technique to learn together.</div>
     </div>
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.5c.8-.3 1.6-.5 2.5-.5 2.8 0 5 2.2 5 5"/></svg></div>
       <div class="rtl-step">S5 · Share</div>
-      <div class="rtl-title">Let Today Count</div>
-      <div class="rtl-desc">Mark the day, tell each other one appreciation out loud, and count down to the Sacred Connection Evening with your Ritual Sisters.</div>
+      <div class="rtl-title">The Pillow Note</div>
+      <div class="rtl-desc">Before you sleep, each of you writes what you love or want to tell the other, and slips it inside their pillow. You wake up to it. At the end of the month: dinner with other couples.</div>
     </div>
   </div>
 
@@ -567,7 +578,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <div id="jpJourneyContent">
 
-  <div class="sun-cal-wrap"><canvas id="sunCal" width="380" height="380"></canvas></div>
+  <div class="sun-cal-wrap"><canvas id="sunCal" width="380" height="360"></canvas></div>
   <div style="text-align:center;margin-top:-6px">
     <div style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3)" id="homeChip">PATH B</div>
   </div>
@@ -643,6 +654,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="ms-title" id="celebTitle"></div>
     <p class="ms-body" id="celebBody"></p>
   </div>
+
 
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow" id="homeCalTitle">Your ritual month</span></div>
   <div class="month-cal rise">
@@ -933,23 +945,19 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title-sub">your anchor object</div>
   <div class="pillow-hero" id="pillowHero"></div>
   <div style="font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);text-align:center;margin-bottom:8px">ONE FOR YOU · ONE FOR THEM</div>
-  <p class="body-copy" style="margin-top:6px">Two throw pillows, chosen on purpose. Not one big cushion you share, but two: two whole people, each with a life of their own, who choose to sit close. When the pillows come out, the world waits.</p>
+  <p class="body-copy" style="margin-top:6px">Two throw pillows, chosen on purpose. Not one big cushion you share, but two: two whole people, each with a life of their own, who choose to sit close. You sit on them to play. At night, they keep your words to each other.</p>
 
   <div class="pillow-rules">
-    <div class="pr"><div class="pr-ico">♡</div><div><b>Together</b><span>Face to face on the floor or sofa. This is where every Pillow Game is played.</span></div></div>
-    <div class="pr"><div class="pr-ico">☾</div><div><b>Apart</b><span>Travel, a late shift, a fight that needs a night. Place the pillows side by side, touching: a visible promise that you'll come back to each other.</span></div></div>
-    <div class="pr"><div class="pr-ico">✦</div><div><b>Only for this</b><span>They're not for naps or the TV. Keeping them special keeps the signal strong.</span></div></div>
+    <div class="pr"><div class="pr-ico">♡</div><div><b>To play</b><span>Face to face on the floor or sofa, knees almost touching. This is where every Pillow Game is played.</span></div></div>
+    <div class="pr"><div class="pr-ico">✉</div><div><b>To keep your notes</b><span>Choose pillows with a zip or envelope cover. Every night, a folded note goes inside your partner's pillow, so they find it when they wake up.</span></div></div>
+    <div class="pr"><div class="pr-ico">☾</div><div><b>When you're apart</b><span>Travel, a late shift, a hard night. Place the pillows side by side, touching: a promise that you'll come back to each other.</span></div></div>
   </div>
 
   <div class="glass-card" style="margin-top:14px">
-    <div class="eyebrow" style="text-align:left;margin-bottom:8px">Today's pillow promise</div>
-    <p style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:8px">Finish the sentence, then say it out loud on your pillows tonight.</p>
-    <textarea class="refl-ta" id="bowlOffering" rows="2" placeholder="Today I appreciate you for..."></textarea>
-    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="saveBowl()">Place it on your pillow ✦</button>
-    <p style="font-size:11px;color:var(--gold);text-align:center;margin-top:6px;display:none" id="bowlMsg">✦ Placed with love. Say it out loud tonight.</p>
-    <div id="promiseList" style="margin-top:6px"></div>
+    <div class="eyebrow" style="text-align:left;margin-bottom:8px">Choosing your pillows</div>
+    <p style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.7">Pick them together. Soft textures you both like to touch (velvet, linen, wool), in two colours that belong together but aren't the same. They live in your connection nook and are only used for this ritual, so the signal stays strong.</p>
   </div>
-  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(3)">Promise placed. Continue.</button></div>
+  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(3)">Pillows ready. Continue.</button></div>
   <footer>Marmaroph</footer>
 </section>
 
@@ -957,50 +965,45 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r3">
   <div class="stage-head"><span class="back-link" onclick="goStep(2)">← Symbolism</span><span class="stage-count">3 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S3 · GROUNDING</span></div>
-  <div class="sec-title">Breathe Together</div>
-  <div class="sec-title-sub">two calm bodies, one rhythm</div>
-  <div class="deco-art float1" style="margin-top:4px"><img src="img/deco-sacred-gold.png" alt="" width="200" loading="lazy"></div>
-  <p class="body-copy" style="margin-top:6px">Sit back to back on your pillows so you can feel each other's breath. A stressed body hears criticism in a neutral sentence. A calm one can listen. Settle first, talk second.</p>
+  <div class="sec-title">Breathe, Holding Hands</div>
+  <div class="sec-title-sub">no meditation · just your breath and their hands</div>
+  <div class="hands-hero" id="handsHero"></div>
+  <p class="body-copy" style="margin-top:6px">Sit face to face on your pillows and take each other's hands. Look at each other, then breathe together. A stressed body hears criticism in a neutral sentence; a calm one can listen. Holding hands helps: in one study, holding a partner's hand quieted the brain's response to threat.</p>
   <div class="glass-card" style="text-align:center;margin-top:14px">
     <div class="eyebrow" style="margin-bottom:10px">4 · 7 · 8 Breathing</div>
     <div class="b-ring" id="bRing" onclick="startBreath()">
       <div style="text-align:center"><div style="font-size:20px;font-weight:300;color:var(--sky)" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)" id="bLabel">TAP TO START</div></div>
     </div>
-    <p style="font-size:11px;color:rgba(255,255,255,.4);margin-top:8px">3 cycles · back to back · vagus nerve activation</p>
+    <p style="font-size:11px;color:rgba(255,255,255,.45);margin-top:10px;line-height:1.6">3 cycles, holding hands · in through the nose for 4, hold for 7, out through the mouth for 8</p>
   </div>
-  <div class="sec-title" style="font-size:18px;margin-top:20px">Today's affirmation</div>
-  <div class="glass-card">
-    <p style="font-size:14px;font-style:italic;color:rgba(255,255,255,.8);line-height:1.75;text-align:center" id="todayAff">"We are on the same team."</p>
-  </div>
-  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">Grounded. Continue.</button></div>
+  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">We're calm. Continue.</button></div>
   <footer>Marmaroph</footer>
 </section>
 
 <!-- ═══════════════════════════════════════════════════ -->
-<!-- STEP 4 — SENSE (lesson + mindset + the game)       -->
+<!-- STEP 4 — SENSE (the game + daily tip + mindset)    -->
 <!-- ═══════════════════════════════════════════════════ -->
 <section class="screen" id="s-r4">
   <div class="stage-head"><span class="back-link" onclick="goStep(3)">← Grounding</span><span class="stage-count">4 / 5</span></div>
   <div class="rule-label"><span class="eyebrow" id="s4Eyebrow">S4 · SENSE</span></div>
-  <div class="sec-title" id="s4Title">Relationship Awareness</div>
-  <div class="sec-title-sub" id="s4Sub">learn · shift · play</div>
-  <div class="deco-pair float2" style="margin-top:4px"><img src="img/deco-leopard-walk2.png" alt="" width="120" loading="lazy"><img src="img/deco-leopard-walk2.png" alt="" width="120" loading="lazy" class="mirror"></div>
+  <div class="sec-title">The Pillow Game</div>
+  <div class="sec-title-sub">love languages · the Enneagram · three cards</div>
 
-  <div class="sec-title" style="font-size:18px;margin-top:6px">Today's Lesson</div>
+  <div class="glass-card game-card" style="text-align:center">
+    <div class="mini-cards"><span style="--r:-10deg;--c:#e89ab8">💬</span><span style="--r:0deg;--c:#c89be0">🧭</span><span style="--r:10deg;--c:#ff9fb0">🤍</span></div>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin:12px 0 6px">On your first night, each of you discovers your <b style="color:#fff">love language</b> (after Dr. Gary Chapman's <i>The 5 Love Languages</i>) and your <b style="color:#fff">Enneagram type</b> (after <i>The Road Back to You</i>).</p>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin:0 0 14px">Then, every night: one card where you love your partner in <i>their</i> language, one where they love you in <i>yours</i>, and one you answer together about who you really are.</p>
+    <div id="gameStatus" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="openTool('game','The Pillow Game')">Play tonight's cards ✦</button>
+  </div>
+
+  <div class="sec-title" style="font-size:18px;margin-top:22px">Today's tip</div>
+  <div class="sec-title-sub" id="s4Sub">one thing to learn together</div>
   <div id="todayLesson"></div>
 
   <div class="sec-title" style="font-size:18px;margin-top:20px">Today's Mindset Shift</div>
   <div class="sec-title-sub">old belief vs new truth</div>
   <div id="todayMindset"></div>
-
-  <div class="sec-title" style="font-size:18px;margin-top:20px">Tonight's Pillow Game</div>
-  <div class="sec-title-sub">three cards · ten minutes · one star</div>
-  <div class="glass-card game-card" style="text-align:center">
-    <div class="mini-cards"><span style="--r:-10deg;--c:#e89ab8">🗝</span><span style="--r:0deg;--c:#e6b98f">✨</span><span style="--r:10deg;--c:#ff9fb0">🎲</span></div>
-    <p style="font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.7;margin:12px 0 14px">One card for you, one for your partner, one together. The one who answers speaks; the other listens and echoes back what they heard. Every night lights a star in your constellation.</p>
-    <div id="gameStatus" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px"></div>
-    <button class="btn btn-primary" style="width:100%" onclick="openTool('game','The Pillow Game')">Play the Pillow Game ✦</button>
-  </div>
 
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(5)">We played. Continue.</button></div>
   <footer>Marmaroph</footer>
@@ -1010,14 +1013,30 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r5">
   <div class="stage-head"><span class="back-link" onclick="goStep(4)">← Sense</span><span class="stage-count">5 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S5 · SHARE</span></div>
-  <div class="sec-title">Let Today Count</div>
-  <div class="sec-title-sub">mark your practice</div>
-  <div class="deco-art float2" style="margin-top:4px"><img src="img/deco-leopard-sleep.png" alt="" width="230" loading="lazy"></div>
-  <p class="body-copy" style="margin-top:10px">Before you leave your pillows, take turns finishing one sentence out loud: <em style="color:var(--gold)">"Tonight I loved..."</em> Then mark the day.</p>
-  <div style="padding:14px 18px"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Mark today's practice complete</button></div>
-  <p style="font-size:12px;color:var(--gold);text-align:center;display:none" id="markMsg"></p>
+  <div class="sec-title">The Pillow Note</div>
+  <div class="sec-title-sub">tonight, before you sleep</div>
+  <div class="note-hero" id="noteHero"></div>
+  <p class="body-copy" style="margin-top:8px">Each of you takes a small piece of paper and writes something you love about the other, or something you want to tell them. Fold it, and slip it inside your partner's pillow. In the morning, they'll find it. Don't read it together; let it be a quiet gift.</p>
 
-  <div class="sec-title" style="font-size:18px;margin-top:20px">The Sacred Connection Evening</div>
+  <div class="glass-card" style="margin-top:14px">
+    <div class="eyebrow" style="text-align:left;margin-bottom:8px">Tonight's prompt</div>
+    <p class="note-prompt" id="notePrompt"></p>
+    <p style="font-size:11px;color:rgba(255,255,255,.45);line-height:1.6;margin-top:8px" id="noteLang"></p>
+    <div style="padding:0;margin-top:12px">
+      <div class="check-item" onclick="toggleCk(this);noteTick()" id="ckWrote"><div class="ck-dot">✓</div><div><div class="ck-text">I wrote my note on paper.</div></div></div>
+      <div class="check-item" onclick="toggleCk(this);noteTick()" id="ckHid"><div class="ck-dot">✓</div><div><div class="ck-text">I hid it inside my partner's pillow.</div></div></div>
+    </div>
+    <textarea class="refl-ta" id="bowlOffering" rows="2" placeholder="Optional: keep a copy of your note, only on your phone..." style="margin-top:10px"></textarea>
+    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="saveBowl()">Keep a copy ✦</button>
+    <p style="font-size:11px;color:var(--gold);text-align:center;margin-top:6px;display:none" id="bowlMsg">✦ Kept. You'll read all your notes on day 30.</p>
+    <div id="promiseList" style="margin-top:6px"></div>
+  </div>
+
+  <div style="padding:14px 18px 0"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Mark today's practice complete</button></div>
+  <p style="font-size:12px;color:var(--gold);text-align:center;display:none;margin-top:8px" id="markMsg"></p>
+
+  <div class="sec-title" style="font-size:18px;margin-top:22px">The Couples' Dinner</div>
+  <div class="sec-title-sub">at the end of your 30 days</div>
   <div style="text-align:center;margin:10px auto 0;position:relative">
     <div class="dinner-ring">
       <canvas id="dinnerRing" width="220" height="220"></canvas>
@@ -1027,15 +1046,15 @@ body.mm-jp .mm-jp-hide{display:none !important}
       </div>
     </div>
   </div>
-  <p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;margin:12px 18px;text-align:center">A couples evening with the women who practiced this ritual with you, and the people they love. Bring your partner, or bring a friend.</p>
-  <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" id="rsvpBtn" onclick="doRSVP()">RSVP for the Evening</button></div>
+  <p style="font-size:13px;color:rgba(255,255,255,.62);line-height:1.7;margin:12px 18px;text-align:center">Bring your partner to dinner with other couples who did the ritual this month. One long table, a few Pillow Game cards to break the ice, and new friends who know what you've been building.</p>
+  <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" id="rsvpBtn" onclick="doRSVP()">RSVP for the two of us</button></div>
 
   <div class="sec-title" style="font-size:18px;margin-top:16px">Your ritual month</div>
   <div class="month-cal"><div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="mc-body" id="calSeed"></div></div>
 
   <div class="glass-card" style="margin-top:20px;text-align:center">
     <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px">LEARN MORE</div>
-    <p style="font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:12px">The researchers, books and studies behind your 30 days of reconnection.</p>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:12px">The books, researchers and studies behind your 30 days.</p>
     <button class="btn btn-ghost" style="width:100%" onclick="showRefs()">References &amp; studies</button>
   </div>
 
@@ -1113,7 +1132,7 @@ function sv(){
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero();renderPromises()}if(n===3){document.getElementById('todayAff').textContent='"'+(AFFS[S.path]||AFFS['B'])+'"'}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero()}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.',DONE_QUOTES[dn%DONE_QUOTES.length])}
 function showDone(t,q){var dn=daysDone();var lvlN={A:'Reconnect',B:'Deepen',C:'Ignite'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' OF 30 · '+(lvlN[S.path]||'Deepen').toUpperCase();document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1131,6 +1150,10 @@ function submitFeedback(){var r=ls('sc_rating')||'';var t=document.getElementByI
 
 /* ── References ── */
 var REFS=[
+  {cat:'The Two Books Behind the Game',items:[
+    {a:'Gary Chapman',t:'The 5 Love Languages: The Secret to Love That Lasts',y:1992,note:'The five languages of love: words of affirmation, quality time, receiving gifts, acts of service and physical touch. The base of the love language quiz and the five language decks in the Pillow Game.'},
+    {a:'Ian Morgan Cron & Suzanne Stabile',t:'The Road Back to You: An Enneagram Journey to Self-Discovery (Spanish edition: El camino de regreso a ti)',y:2016,note:'A warm introduction to the nine Enneagram types and how each one loves, fears and grows. The base of the Who You Are deck and the type tips in Our map.'}
+  ]},
   {cat:'The Science of Couples',items:[
     {a:'John Gottman & Nan Silver',t:'The Seven Principles for Making Marriage Work',y:1999,note:'Decades of observational research distilled into practical principles: love maps, fondness and admiration, turning toward. The backbone of our Know Me, Appreciate and Turn Toward decks.'},
     {a:'Gottman & Levenson',t:'Marital Processes Predictive of Later Dissolution',y:1992,note:'Journal of Personality and Social Psychology. How couples interact during conflict predicted which marriages lasted. Why our ritual starts with calm, not with problems.'},
@@ -1179,9 +1202,9 @@ function renderRefs(){
 /* ── Quiz (welcome screen only) ── */
 var qA=[];
 var pD={
-  A:{n:'Reconnect',m:'Roommates is not the end of the story. It is what love looks like when it has been running on empty. You don\'t need a grand gesture. You need small moments, every day.',d:'Your 30 days focus on turning toward each other again: noticing bids, starting conversations softly, and repairing early.'},
-  B:{n:'Deepen',m:'Routine is not the enemy. It means you built something stable. Now it is time to be curious about the person you think you already know.',d:'Your 30 days focus on updating your map of each other, saying appreciation out loud, and feeling safe enough to go deeper.'},
-  C:{n:'Ignite',m:'You already have the hardest part: two people who turn toward each other. Now you add the part most couples forget. Newness.',d:'Your 30 days focus on novelty, play, celebrating each other\'s wins, and the space that keeps desire alive. Go Deeper cards unlock from night one.'}
+  A:{n:'Reconnect',m:'Roommates is not the end of the story. It is what love looks like when it has been running on empty. You don\'t need a grand gesture. You need small moments, every day.',d:'Your 30 days focus on learning each other\'s love language again, turning toward small moments, and repairing early.'},
+  B:{n:'Deepen',m:'Routine is not the enemy. It means you built something stable. Now it is time to be curious about the person you think you already know.',d:'Your 30 days focus on discovering each other\'s love language and Enneagram type, and saying appreciation out loud.'},
+  C:{n:'Ignite',m:'You already have the hardest part: two people who turn toward each other. Now you add the part most couples forget. Newness.',d:'Your 30 days focus on speaking each other\'s language daily, understanding your types, and adding newness and play.'}
 };
 
 function qa(q,v,el){
@@ -1247,7 +1270,7 @@ function renderHome(){
   // Mid-cycle check-in banners
   var cb=document.getElementById('checkinBanner');
   if(cb){
-    var checkins={7:{t:'Week 1 done',b:'Seven evenings of turning toward each other. Notice what feels different between you.'},14:{t:'Halfway there',b:'Two weeks on the pillows. The old patterns are loosening. Keep going, even on the tired nights.'},21:{t:'Three weeks in',b:'You know things about each other now that you didn\'t know a month ago. That is what closeness is made of.'}};
+    var checkins={7:{t:'Week 1 done',b:'Seven evenings of turning toward each other. Notice what feels different between you.'},14:{t:'Halfway there',b:'Two weeks on the pillows, fourteen notes in the pillow. Keep going, even on the tired nights.'},21:{t:'Three weeks in',b:'You know things about each other now that you didn\'t know a month ago. That is what closeness is made of.'}};
     var ck=checkins[dn+1];
     if(ck&&!S['dismissedCheckin'+(dn+1)]){
       cb.style.display='block';
@@ -1435,59 +1458,61 @@ function runCycle(r){
   },4000);
 }
 
-/* ── Lessons (dynamic, changes with the days, by path) ── */
-var AFFS={
-  'A':'We are not roommates. We are two people finding our way back.',
-  'B':'I am still curious about you, and you are still curious about me.',
-  'C':'We choose each other again, in a new way, today.'
-};
-
-var LS={
-  'A':[
-    {t:'Turning Toward',b:'In Dr. John Gottman\'s research with newlyweds, the couples still together six years later had turned toward each other\'s small bids for attention about 86% of the time. The couples who later divorced: about 33%. A bid can be a sigh, a "look at this", a hand on the shoulder.',i:'Connection is built in tiny moments, not grand gestures.',u:0},
-    {t:'The Bids You Miss',b:'There are three ways to answer a bid: turning toward ("Oh wow, show me"), turning away (not looking up from the phone), or turning against ("Can\'t you see I\'m busy?"). Most of us turn away without noticing. Tonight, just notice.',i:'You can\'t catch every bid. You can catch more than yesterday.',u:3},
-    {t:'The Soft Start-up',b:'Gottman\'s team found that how a conversation starts predicts how it ends, the vast majority of the time. A harsh start ("You never...") ends badly. A soft start sounds like: "I feel ___ about ___, and I need ___."',i:'Talk about your feelings, not their character.',u:6},
-    {t:'Repair Early',b:'Every couple says the wrong thing. The difference is repair: any small move that stops the spiral. A joke, a touch, "Can we start over?", "I see your point." Repair works best early, before both nervous systems are flooded.',i:'Whoever repairs first protects the two of you.',u:9},
-    {t:'The Stress-Reducing Talk',b:'Spend 20 minutes talking about stress outside the relationship: work, family, the world. The listener\'s only job is to be on the speaker\'s side. No fixing, no "but maybe they had a point."',i:'Sometimes the most loving sentence is "That sounds so hard."',u:14},
-    {t:'Rituals of Reunion',b:'How you greet each other after a day apart sets the tone for the evening. Try a six-second kiss and a two-minute "how was your day, really?" before anything else. This ritual is your bigger version of that.',i:'Small rituals, repeated, become the culture of your relationship.',u:21}
-  ],
-  'B':[
-    {t:'Love Maps',b:'A love map is the part of your brain that holds your partner\'s inner world: their worries, hopes, friends, the song that makes them cry. People change, so maps go out of date. The Know Me deck is a map update.',i:'Knowing someone is not a fact. It is a practice.',u:0},
-    {t:'Fondness & Admiration',b:'Gottman calls contempt the strongest single predictor of divorce, and fondness its antidote. Admiration has to be spoken to count. Specific beats general: not "you\'re great" but "the way you spoke to my mom today."',i:'Appreciation said out loud is appreciation felt.',u:3},
-    {t:'Are You There for Me?',b:'Dr. Sue Johnson\'s work shows that under most fights sits one question: are you there for me? She names three answers that build security: being Accessible, Responsive and Engaged. Your echo-back step is all three.',i:'Feeling heard calms the body faster than being right.',u:6},
-    {t:'The 5 to 1 Ratio',b:'In Gottman\'s research, stable couples showed about five positive interactions for every negative one during conflict. Not zero negativity: more positivity. A touch, a laugh, a "you\'re right" can tip the balance.',i:'Don\'t aim for no conflict. Aim for more warmth around it.',u:9},
-    {t:'Most Problems Are Perpetual',b:'About two-thirds of couple conflicts are never fully solved, because they come from real differences in personality and needs. Happy couples don\'t solve them. They keep talking about them with humour and respect.',i:'You don\'t have to agree to stay close.',u:14},
-    {t:'Shared Meaning',b:'The deepest layer of a relationship is the meaning you build together: your rituals, your roles, your goals, your symbols. Two pillows, a Sunday walk, a song that is yours. The Dream Together deck opens this door.',i:'You are not just sharing a life. You are writing a culture.',u:21}
-  ],
-  'C':[
-    {t:'Newness Makes Sparks',b:'Dr. Arthur Aron\'s research found that couples who did novel, slightly exciting things together reported higher relationship satisfaction than couples who did pleasant but familiar things. The brain links the thrill of newness to the person beside you.',i:'Comfort keeps you together. Novelty keeps you curious.',u:0},
-    {t:'Desire Needs a Little Space',b:'Esther Perel observes that desire often wakes up when we see our partner as a separate person: on stage, at work, laughing with friends. Two pillows, not one big cushion. Two whole people who choose each other.',i:'Closeness and mystery can live in the same home.',u:3},
-    {t:'Fast Friends',b:'In a 1997 study, Aron and colleagues paired strangers to ask each other gradually deeper questions. In under an hour, they felt remarkably close. Depth that grows step by step creates intimacy. That is why your cards get deeper over the month.',i:'Closeness is not found. It is built, one question at a time.',u:6},
-    {t:'Celebrate Each Other\'s Wins',b:'Dr. Shelly Gable found that how you respond to good news matters as much as how you respond to bad news. The best response is active and warm: "That\'s amazing, tell me everything. How did it feel?"',i:'Be the first person they want to tell.',u:9},
-    {t:'Touch Calms the Body',b:'In one study, couples who held hands and hugged before a stressful task had smaller blood pressure and heart rate spikes. In another, holding a spouse\'s hand quieted the brain\'s threat response. A 20-second hug is not a cliché. It is regulation.',i:'Your body knows how to come home. Let it.',u:14},
-    {t:'Keep Choosing New',b:'The spark isn\'t something you have or lose. It\'s something you keep making. Put one new experience in the calendar every month: a class, a city, a recipe, a dance. Protect it like an important meeting.',i:'The couple you will be in ten years is built by the plans you make tonight.',u:21}
-  ]
-};
+/* ── Daily tips: love languages, the Enneagram, and techniques ── */
+var AFFS={'A':'','B':'','C':''};
+var LS={'A':[],'B':[],'C':[]};
+var DAILY=[
+  {c:'Love Languages',t:'Five Ways to Say "I Love You"',b:'Dr. Gary Chapman noticed that people give and receive love in different "languages": words of affirmation, quality time, receiving gifts, acts of service and physical touch. Most of us love our partner in our own language and wonder why it doesn\'t land.',i:'Love isn\'t only what you give. It\'s what they can receive.'},
+  {c:'Love Languages',t:'Words of Affirmation',b:'For some people, words are oxygen. Specific beats general: not "you\'re great" but "the way you handled your mom today was so patient." Say it, write it, voice-note it.',i:'If their language is words, silence is not neutral.'},
+  {c:'Love Languages',t:'Quality Time',b:'Quality time means undivided attention, not just being in the same room. Eye contact, no phone, questions that go one level deeper. Ten present minutes beat three distracted hours.',i:'Your attention is the gift.'},
+  {c:'Love Languages',t:'Receiving Gifts',b:'For gift people, a present is visible proof that they were in your thoughts. It\'s about meaning, not money: a flower from your walk, their favourite snack, a postcard from your trip.',i:'Small, thoughtful and often beats big and rare.'},
+  {c:'Love Languages',t:'Acts of Service',b:'For service people, love is a verb. Taking a task off their plate says "I see how much you carry." The key: do what THEY want done, not what you would want.',i:'Ask "what would make your week lighter?" and then do it.'},
+  {c:'Love Languages',t:'Physical Touch',b:'For touch people, a hand on the back or a long hug says more than a speech. Most of it isn\'t sexual: holding hands, sitting close, touching in passing many times a day.',i:'Touch in passing, every day, is a love letter.'},
+  {c:'Technique',t:'Find Your Language: Three Clues',b:'Notice three things: what you complain about most (it shows what you miss), what you ask for most often, and how you naturally show love to others. Your language usually hides in all three.',i:'Your complaints are a map to your needs.'},
+  {c:'The Road Back to You',t:'The Enneagram in Love',b:'In The Road Back to You, Ian Morgan Cron and Suzanne Stabile describe nine personality types, each a different way of seeing the world. The point isn\'t to put your partner in a box. It\'s to stop taking their habits personally.',i:'Understanding why turns irritation into compassion.'},
+  {c:'The Road Back to You',t:'Gut, Heart and Head',b:'The nine types gather in three centres. Types 8, 9 and 1 lead with the gut, and their big feeling is anger. Types 2, 3 and 4 lead with the heart, and image and feelings matter most. Types 5, 6 and 7 lead with the head, and fear sits underneath.',i:'In a fight, ask: is this anger, image or fear talking?'},
+  {c:'The Road Back to You',t:'Stress and Security',b:'Under stress, each type starts behaving like another, less healthy type. When they feel safe, they grow toward a healthier one. Learning your partner\'s stress pattern helps you notice it early, before it becomes a fight.',i:'Stress changes people. Safety brings them back.'},
+  {c:'Technique',t:'The Soft Start-up',b:'Dr. John Gottman found that the first minutes of a conflict usually predict how it ends. Instead of "You never...", try: "I feel ___ about ___, and I need ___." Talk about yourself, not about their character.',i:'Start soft and the whole conversation softens.'},
+  {c:'Technique',t:'Echo Before You Answer',b:'Before you reply, repeat what you heard in your own words: "So what you\'re saying is..." Then ask "Did I get that right?" Your partner calms down when they feel understood, even before you agree.',i:'Feeling heard calms the body faster than being right.'},
+  {c:'Love Languages',t:'When Your Languages Differ',b:'Most couples don\'t share the same language. Speaking theirs may feel awkward at first, like learning any language. Chapman\'s point: love is also a choice you make every day, not just a feeling you wait for.',i:'Love them in their language, even when it isn\'t yours.'},
+  {c:'The Road Back to You',t:'Types 1 and 2 in Love',b:'Ones want things done right and are hardest on themselves; tell them they are good, not just useful. Twos pour out care and struggle to ask for any; ask them what they need and thank them out loud.',i:'Ones need rest from judgment. Twos need care in return.'},
+  {c:'The Road Back to You',t:'Types 3 and 4 in Love',b:'Threes are driven and image-aware; love them for who they are, not what they achieve. Fours feel deeply and long to be understood; stay with their feelings without rushing to fix them.',i:'Threes need to be seen. Fours need to be understood.'},
+  {c:'The Road Back to You',t:'Types 5 and 6 in Love',b:'Fives need space and time to think; give them a heads-up before big talks. Sixes scan for what could go wrong; keep small promises and listen to their worries before you dismiss them.',i:'Fives need room. Sixes need reliability.'},
+  {c:'The Road Back to You',t:'Types 7, 8 and 9 in Love',b:'Sevens chase joy and avoid pain; plan adventures, and gently stay with hard feelings. Eights are strong and protective; be direct, and know there\'s tenderness underneath. Nines keep the peace and lose their voice; ask their opinion and wait.',i:'Every type has a soft spot. Learn where your partner\'s is.'},
+  {c:'Technique',t:'The 20-Second Hug and the 6-Second Kiss',b:'A short hug is a greeting. A 20-second hug, until both of you breathe slower, is regulation. A six-second kiss when you leave or come home is long enough to feel like a moment, not a habit.',i:'Slow down the small rituals and they become big.'},
+  {c:'Technique',t:'Repair Early',b:'Every couple says the wrong thing. What matters is repair: a joke, a touch, "Can we start over?", "I see your point." Repairs work best early, before both of you are flooded. If you are, take 20 minutes and come back.',i:'Whoever repairs first protects the two of you.'},
+  {c:'Love Languages',t:'Dialects',b:'Within each language there are dialects. A words person might prefer notes over compliments; a time person might want long talks, while another wants doing things side by side. Ask, don\'t assume.',i:'Learn their dialect, not just their language.'},
+  {c:'Technique',t:'Turn Toward the Small Bids',b:'A bid is any small reach for connection: "Look at this", a sigh, a story. In Gottman\'s research, couples who stayed together turned toward these bids far more often than couples who split. Notice them tonight.',i:'Connection is built in tiny moments, not grand gestures.'},
+  {c:'The Road Back to You',t:'The Story Your Type Learned',b:'Each type carries a message it absorbed as a child about how to be loved: be perfect, be helpful, be impressive, be unique, be capable, be loyal, be happy, be strong, be easy. Naming your partner\'s story with kindness changes how you read them.',i:'Behind every habit is a child trying to be loved.'},
+  {c:'Technique',t:'The Stress-Reducing Talk',b:'Spend 20 minutes talking about stress outside your relationship: work, family, the world. The listener has one job: to be on the speaker\'s side. No fixing, no "maybe they had a point."',i:'Sometimes the most loving sentence is "That sounds so hard."'},
+  {c:'Love Languages',t:'Complaints Are Clues',b:'"You\'re always on your phone" often means quality time. "You never help" often means acts of service. When your partner complains, translate it into the language underneath before you defend yourself.',i:'A complaint is often a request in disguise.'},
+  {c:'Technique',t:'More Warmth Than Friction',b:'Gottman\'s research found that stable couples have around five positive moments for every negative one, even during conflict. Not zero friction: more warmth around it. A laugh, a touch, a "you\'re right."',i:'Don\'t aim for no conflict. Aim for more warmth.'},
+  {c:'The Road Back to You',t:'Growth, Not a New Type',b:'Growth doesn\'t mean becoming a different type. It means becoming the healthiest version of your own. Ask each other: what does my type look like on a good day? That\'s the version we\'re both rooting for.',i:'You don\'t need a new self. You need your best self.'},
+  {c:'Technique',t:'The State of Us',b:'Once a week, take 30 minutes on your pillows: three appreciations each, what went well this week, one thing to improve, and one request for next week. Short, kind and regular.',i:'Small check-ins prevent big explosions.'},
+  {c:'Love Languages',t:'Keep Their Heart Full',b:'Chapman compares love to a tank that needs regular refills. A daily small dose in their language does more than one grand gesture a year. Which small refill could you give tomorrow?',i:'Little and often fills the heart.'},
+  {c:'Technique',t:'Make Something New Together',b:'Dr. Arthur Aron\'s research found that couples who share new, slightly exciting activities report higher relationship satisfaction than couples who stick to pleasant routines. Book one new thing for this month.',i:'Comfort keeps you together. Novelty keeps you curious.'},
+  {c:'Together',t:'Your User Manual',b:'Open Our map in the Pillow Game. Read each other\'s love language and type, then each write three sentences: "To love me well, ...". Keep them inside your pillows, and bring them to the Couples\' Dinner.',i:'Thirty days ago you guessed. Now you know.'}
+];
 
 var MINDSETS=[
-  {cat:'Conflict',old:'If we fight, something is wrong with us.',nw:'Every couple has disagreements. What matters is how we talk, and how we repair.',expert:'Gottman: about 69% of couple conflicts are perpetual, rooted in lasting differences. Happy couples manage them, they don\'t solve them.'},
-  {cat:'Mind reading',old:'If they really loved me, they would know what I need.',nw:'Love is not mind reading. I can ask clearly and kindly.',expert:'Sue Johnson: clear, vulnerable requests ("I need you close tonight") are easier to answer than silent tests.'},
-  {cat:'Listening',old:'Listening means giving good advice.',nw:'Sometimes the most loving thing I can do is take their side and stay quiet.',expert:'Gottman\'s stress-reducing conversation: understanding must come before advice.'},
+  {cat:'Love languages',old:'If they loved me, they\'d show it the way I do.',nw:'They may be loving me in their language. I can learn to hear it, and teach them mine.',expert:'Gary Chapman: we tend to give love in the language we most want to receive.'},
+  {cat:'Mind reading',old:'If they really loved me, they would know what I need.',nw:'Love is not mind reading. I can ask clearly and kindly.',expert:'Sue Johnson: clear, vulnerable requests are easier to answer than silent tests.'},
+  {cat:'The Enneagram',old:'They do that just to annoy me.',nw:'That habit comes from their type\'s story. It\'s about how they learned to feel safe, not about me.',expert:'Cron & Stabile: knowing your partner\'s type turns judgment into compassion.'},
+  {cat:'Conflict',old:'If we fight, something is wrong with us.',nw:'Every couple disagrees. What matters is how we talk, and how we repair.',expert:'Gottman: about 69% of couple conflicts are perpetual. Happy couples manage them, they don\'t solve them.'},
+  {cat:'Listening',old:'Listening means giving good advice.',nw:'Sometimes the most loving thing is to take their side and stay quiet.',expert:'Gottman\'s stress-reducing conversation: understanding must come before advice.'},
+  {cat:'Effort',old:'Love should feel natural, not like work.',nw:'Love is a feeling and a choice. Choosing their language every day is love too.',expert:'Gary Chapman: love that lasts is an act of the will as much as an emotion.'},
   {cat:'The spark',old:'The spark fades. That\'s just how it is.',nw:'Sparks can be made. We can choose new things together.',expert:'Aron (2000): couples who shared novel, exciting activities reported higher relationship quality.'},
-  {cat:'Needing',old:'Needing my partner makes me weak.',nw:'A safe connection makes us both braver, not smaller.',expert:'Attachment research: secure bonds give adults a base from which to explore and take risks.'},
-  {cat:'Scorekeeping',old:'I do more, so I\'m owed.',nw:'We\'re a team. I\'ll name what I need instead of keeping score.',expert:'Gottman: keeping score is a sign of low trust. Clear requests rebuild it.'},
-  {cat:'Time',old:'We\'ll reconnect when life calms down.',nw:'Life won\'t calm down. Ten minutes a day is how we stay close in the storm.',expert:'BJ Fogg: tiny, consistent actions outlast big intentions.'},
-  {cat:'Wholeness',old:'I should be everything for them, and they for me.',nw:'I am a whole person with my own pillars. That makes me a better partner.',expert:'Esther Perel: we ask one person for what a whole village used to give. Shared roots, separate branches.'},
+  {cat:'Wholeness',old:'I should be everything for them, and they for me.',nw:'I am a whole person with my own pillars. That makes me a better partner.',expert:'Esther Perel: we ask one person for what a whole village used to give.'},
   {cat:'Criticism',old:'"You never help."',nw:'"I feel overwhelmed tonight. Could you take over the dishes?"',expert:'Gottman: soft start-ups (feeling + specific need) change how the whole conversation ends.'},
   {cat:'Repair',old:'Whoever apologizes first loses.',nw:'Whoever repairs first protects us.',expert:'Repair attempts that land early are one of the strongest signs of a lasting relationship.'},
-  {cat:'Appreciation',old:'They know I appreciate them.',nw:'If I don\'t say it, it doesn\'t land. I\'ll say it out loud.',expert:'Gottman: fondness and admiration are the antidote to contempt, but only when expressed.'},
+  {cat:'Appreciation',old:'They know I appreciate them.',nw:'If I don\'t say it, it doesn\'t land. Tonight it goes in the pillow.',expert:'Gottman: fondness and admiration are the antidote to contempt, but only when expressed.'},
   {cat:'Phones',old:'It\'s just a quick scroll while they talk.',nw:'When they talk, the phone goes face down. They are the notification.',expert:'Roberts & David (2016): partner phubbing was linked to more conflict and lower relationship satisfaction.'}
 ];
 
 var LVL_S4={
-  'A':{eye:'S4 · RECONNECT',title:'Turn Toward',sub:'learn · notice · repair'},
-  'B':{eye:'S4 · DEEPEN',title:'Know Each Other Again',sub:'learn · ask · appreciate'},
-  'C':{eye:'S4 · IGNITE',title:'Make It New',sub:'learn · play · celebrate'}
+  'A':{eye:'S4 · SENSE · RECONNECT',title:'The Pillow Game',sub:'one thing to learn together'},
+  'B':{eye:'S4 · SENSE · DEEPEN',title:'The Pillow Game',sub:'one thing to learn together'},
+  'C':{eye:'S4 · SENSE · IGNITE',title:'The Pillow Game',sub:'one thing to learn together'}
 };
 
 function renderLesson(){
@@ -1908,6 +1933,7 @@ function showToast(msg){
 /* ── Sacred Connection extras ── */
 var DONE_QUOTES=[
   "You didn't just talk. You turned toward each other.",
+  "Now go write your pillow note. They'll wake up to it.",
   "Two pillows, one evening, nothing to fix. That's how couples are made.",
   "You were curious about someone you thought you already knew.",
   "Small moments, repeated. That's the whole secret.",
@@ -1954,6 +1980,115 @@ function saveDay30Reflection(){
   if(!v[0]&&!v[1]&&!v[2])return;
   ss('sc_rd30',JSON.stringify(v));showToast('Saved. Look how far you have come ♥');
 }
+
+/* ── Daily tip (one per day, 30 days) ── */
+function renderLesson(){
+  var c=document.getElementById('todayLesson');if(!c)return;
+  var p=S.path||'B',dn=daysDone();var s4=LVL_S4[p]||LVL_S4['B'];
+  var e=document.getElementById('s4Eyebrow');if(e)e.textContent=s4.eye;
+  var l=DAILY[dn%DAILY.length];
+  c.innerHTML='<div class="lesson-card"><div class="lc-cat">DAY '+(dn+1)+' · '+l.c.toUpperCase()+'</div><div class="lc-title">'+l.t+'</div><div class="lc-body">'+l.b+'</div><div class="lc-quote">"'+l.i+'"</div></div>';
+}
+
+/* ── Pillow note (S5) ── */
+var NOTE_PROMPTS=[
+  "Something you did today that made me love you a little more...",
+  "Something I've never told you...",
+  "Thank you for...",
+  "The moment I knew you were the one...",
+  "What I admire about you that you don't see...",
+  "Tomorrow, I can't wait to...",
+  "A memory of us I keep going back to...",
+  "When you ___, I feel safe.",
+  "Something I'd like us to try together...",
+  "What I'd tell my younger self about you..."
+];
+function renderNote(){
+  var dn=daysDone();
+  var p=document.getElementById('notePrompt');if(p)p.textContent='"'+NOTE_PROMPTS[dn%NOTE_PROMPTS.length]+'"';
+  var l=document.getElementById('noteLang');
+  if(l){var g=null;try{g=JSON.parse(localStorage.getItem('scg_state')||'null')}catch(e){}
+    var names={words:'Words of Affirmation',time:'Quality Time',gifts:'Receiving Gifts',service:'Acts of Service',touch:'Physical Touch'};
+    var tips={words:'Your note IS their language tonight. Be specific.',time:'Promise them time in your note: a walk, a coffee, an evening.',gifts:'Tuck a tiny something in with the note: a flower, a sweet.',service:'Offer one thing you\'ll do for them tomorrow.',touch:'End your note with an invitation: a long hug when they wake up.'};
+    if(g&&g.lang&&g.lang.b&&g.b){l.textContent=g.b+'\'s love language is '+names[g.lang.b.p]+'. '+tips[g.lang.b.p]}else{l.textContent='Tip: write it in their love language. Find it in the Pillow Game.'}}
+  var h=document.getElementById('noteHero');if(h&&!h.innerHTML)h.innerHTML=noteSVG();
+  renderPromises();
+}
+function noteTick(){var a=document.getElementById('ckWrote'),b=document.getElementById('ckHid');if(a&&b&&a.classList.contains('checked')&&b.classList.contains('checked')){ss('sc_note_'+daysDone(),'1');showToast('Sweet dreams ♥ They\'ll find it in the morning')}}
+function noteSVG(){
+  return '<svg width="200" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A folded note going into a pillow">'+
+  '<defs><linearGradient id="npA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3245f"/><stop offset="1" stop-color="#5a0f3e"/></linearGradient></defs>'+
+  '<ellipse cx="110" cy="140" rx="90" ry="6" fill="rgba(0,0,0,.35)"/>'+
+  '<path d="M25 70 Q110 58 195 70 Q205 102 195 132 Q110 142 25 132 Q15 102 25 70Z" fill="url(#npA)" stroke="#e6b98f" stroke-opacity=".55"/>'+
+  '<path d="M45 78 L175 78" stroke="#e6b98f" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>'+
+  '<g class="note-float"><g transform="rotate(-8 110 50)"><rect x="80" y="18" width="62" height="52" rx="3" fill="#fbf1ea"/><path d="M80 18 L111 44 L142 18" fill="none" stroke="#e3c6b8" stroke-width="1.2"/>'+
+  '<path d="M111 52 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4z" fill="#c2407a"/></g></g>'+
+  '<path d="M25 70 l-8 -6 M195 70 l8 -6 M25 132 l-8 6 M195 132 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
+}
+function renderHands(){var h=document.getElementById('handsHero');if(h&&!h.innerHTML)h.innerHTML='<img src="img/sc-crystal-heart.svg" alt="" width="120">'}
+
+/* ── Heart calendar: the only calendar ── */
+function heartPt(t){return [16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]}
+function drawSunCal(){
+  var c=document.getElementById('sunCal');if(!c)return;
+  var ctx=c.getContext('2d');var dpr=window.devicePixelRatio||1;var W=380,H=360;
+  c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';ctx.scale(dpr,dpr);
+  var cx=W/2,cy=H/2+8,k=9.2,dn=daysDone();
+  if(sunAnimId)cancelAnimationFrame(sunAnimId);
+  function tOf(i){return .62+(i/29)*(Math.PI*2-1.24)}
+  var pts=[];for(var i=0;i<30;i++){var p=heartPt(tOf(i));pts.push([cx+p[0]*k,cy+p[1]*k])}
+  // label positions: pushed outward along the curve's normal
+  var hp=new Path2D();for(var j=0;j<=120;j++){var q=heartPt(j/120*Math.PI*2);if(j===0)hp.moveTo(cx+q[0]*k,cy+q[1]*k);else hp.lineTo(cx+q[0]*k,cy+q[1]*k)}hp.closePath();
+  var labels=pts.map(function(p,i){var t=tOf(i),e=.01;var a=heartPt(t-e),b=heartPt(t+e);var tx=b[0]-a[0],ty=b[1]-a[1],tl=Math.sqrt(tx*tx+ty*ty)||1;
+    var nx=ty/tl,ny=-tx/tl,d=14;
+    if(ctx.isPointInPath(hp,(p[0]+nx*4)*dpr,(p[1]+ny*4)*dpr)){nx=-nx;ny=-ny}
+    return [p[0]+nx*d,p[1]+ny*d]});
+  function heartPath(scale){ctx.beginPath();for(var j=0;j<=120;j++){var p=heartPt(j/120*Math.PI*2);var x=cx+p[0]*k*scale,y=cy+p[1]*k*scale;if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath()}
+  function frame(tm){
+    var ts=tm*.001;ctx.clearRect(0,0,W,H);
+    var g=ctx.createRadialGradient(cx,cy-20,10,cx,cy,190);g.addColorStop(0,'rgba(232,154,184,.10)');g.addColorStop(1,'rgba(232,154,184,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // fill rises with progress
+    ctx.save();heartPath(1);ctx.clip();
+    var top=cy+12*k,bottom=cy-17*k;var lvl=top-(top-bottom)*(dn/30)-Math.sin(ts*1.5)*2;
+    var fg=ctx.createLinearGradient(0,lvl,0,top);fg.addColorStop(0,'rgba(232,154,184,.30)');fg.addColorStop(1,'rgba(163,36,95,.40)');
+    if(dn>0){ctx.fillStyle=fg;ctx.fillRect(0,lvl,W,top-lvl+20)}ctx.restore();
+    heartPath(1);ctx.strokeStyle='rgba(230,185,143,.25)';ctx.lineWidth=1;ctx.stroke();
+    heartPath(.86);ctx.strokeStyle='rgba(232,154,184,.10)';ctx.lineWidth=.6;ctx.stroke();
+    // links between done days
+    if(dn>1){ctx.beginPath();for(var i=0;i<dn&&i<30;i++){if(i===0)ctx.moveTo(pts[i][0],pts[i][1]);else ctx.lineTo(pts[i][0],pts[i][1])}
+      ctx.strokeStyle='rgba(230,185,143,.75)';ctx.lineWidth=2;ctx.shadowColor='rgba(232,154,184,.7)';ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0}
+    for(var i=0;i<30;i++){
+      var p=pts[i],done=S.days[i],cur=i===dn;
+      var r=done?4.5:(cur?4+Math.sin(ts*3)*1.6:2.4);
+      if(done||cur){ctx.beginPath();ctx.arc(p[0],p[1],r*3.2,0,Math.PI*2);var gg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3.2);gg.addColorStop(0,cur?'rgba(255,214,228,.55)':'rgba(230,185,143,.45)');gg.addColorStop(1,'rgba(230,185,143,0)');ctx.fillStyle=gg;ctx.fill()}
+      ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fillStyle=done?(i%2?'#e6b98f':'#f4c3d4'):(cur?'#fff':'rgba(255,255,255,.22)');ctx.fill();
+      var lp=labels[i];
+      ctx.font="500 9.5px 'Montserrat',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle=done?'rgba(230,185,143,.85)':cur?'rgba(255,214,228,.9)':'rgba(255,255,255,.28)';
+      ctx.fillText(i+1,lp[0],lp[1]);
+    }
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font="300 54px 'Cormorant Garamond',serif";ctx.fillStyle='#fff';ctx.fillText(Math.min(dn+1,30),cx,cy-22);
+    ctx.font="600 8px 'Montserrat',sans-serif";ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText('DAY · OF 30',cx,cy+10);
+    sunAnimId=requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ── Floating crystal hearts and roses ── */
+function buildBgDeco(){
+  var el=document.getElementById('bgDeco');if(!el||el.children.length)return;
+  var items=[['heart',6,8,70],['rose',84,6,80],['heart',88,34,46],['rose',-4,40,96],['heart',10,66,52],['rose',80,70,70],['heart',48,90,40],['rose',30,20,44],['heart',66,52,34],['rose',4,92,60]];
+  items.forEach(function(it,i){
+    var im=document.createElement('img');im.src='img/sc-'+(it[0]==='heart'?'crystal-heart':'rose')+'.svg';im.alt='';
+    im.className='bgd';im.style.left=it[1]+'%';im.style.top=it[2]+'%';im.style.width=it[3]+'px';
+    im.style.setProperty('--r',(Math.round(Math.random()*50)-25)+'deg');
+    im.style.animationDuration=(14+i*2.3)+'s';im.style.animationDelay=(-i*1.7)+'s';
+    im.style.opacity=it[0]==='rose'?.42:(it[3]>60?.26:.34);
+    el.appendChild(im);
+  });
+}
+document.addEventListener('DOMContentLoaded',buildBgDeco);
 
 /* ── Journey | Practice feature flag ── */
 (function(){

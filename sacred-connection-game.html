@@ -107,6 +107,28 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
 .badge .bi{font-size:22px}
 .badge .bn{font-size:8.5px;letter-spacing:.06em;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.3}
 .badge.off{opacity:.3;filter:grayscale(1)}
+.quizq{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;text-align:center;color:#fff;margin:14px 0 4px}
+.pick{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pick button{padding:16px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;font-size:13px;line-height:1.5;cursor:pointer;text-align:left}
+.pick button:active,.pick button.on{border-color:var(--gold);background:rgba(230,185,143,.1)}
+.qbar{height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-top:14px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .3s}
+.ennea{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ennea button{padding:12px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.6);font-family:inherit;font-size:10px;line-height:1.4;cursor:pointer;text-align:left}
+.ennea button b{display:block;color:#fff;font-size:12px;font-weight:600;margin-bottom:2px}
+.ennea button.on{border-color:var(--gold);background:rgba(230,185,143,.1)}
+.ennea button.wide{grid-column:1/-1;text-align:center}
+.map-card{background:var(--glass);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-top:12px}
+.map-card h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:24px;color:#fff}
+.map-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.map-tags span{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:20px;background:rgba(232,154,184,.12);border:1px solid rgba(232,154,184,.25);color:#f4c3d4}
+.map-tags span.g{background:rgba(230,185,143,.12);border-color:rgba(230,185,143,.3);color:var(--gold)}
+.map-sec{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:10px}
+.map-p{font-size:12px;color:rgba(255,255,255,.72);line-height:1.7;margin-top:3px}
+.lang-hint{font-size:10.5px;text-align:center;color:var(--rose);margin-top:6px}
+.deck.suggest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(230,185,143,.25)}
+.deck .sg{position:absolute;right:10px;top:10px;font-size:8px;letter-spacing:.14em;font-weight:700;color:#2a0717;background:var(--gold);border-radius:10px;padding:3px 7px}
+.tabs button{font-size:9.5px;padding:10px 0}
 </style>
 </head>
 <body>
@@ -116,16 +138,14 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
 <section class="screen" id="g-setup">
   <div class="eyebrow">Sacred Connection</div>
   <div class="title">The Pillow Game</div>
-  <p class="sub">Two pillows, three cards, ten minutes. A game that turns you back toward each other, one question at a time.</p>
+  <p class="sub">Learn to love each other in the language each of you understands, and to see the person behind the habits.</p>
   <div class="pillows" id="pillowsSetup"></div>
-
   <div class="glass">
     <span class="lbl">Your name</span>
     <input class="inp" id="nA" placeholder="You" maxlength="18">
     <span class="lbl" style="margin-top:12px">Your partner's name</span>
     <input class="inp" id="nB" placeholder="Your partner" maxlength="18">
   </div>
-
   <div class="glass">
     <span class="lbl">Where are you tonight?</span>
     <div class="seg" id="modeSeg">
@@ -133,27 +153,55 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
       <button data-m="apart" onclick="pickMode('apart')"><b>Apart tonight</b>Travel, late shift, long distance</button>
     </div>
   </div>
-
   <div class="glass" style="background:rgba(232,154,184,.06);border-color:rgba(232,154,184,.2)">
     <span class="lbl" style="color:var(--rose)">How to play</span>
-    <p style="font-size:11.5px;line-height:1.75;color:rgba(255,255,255,.7)">Each night you play <b style="color:#fff">three cards</b>: one for each of you, then one together. The one who answers speaks; the other only listens, then echoes back what they heard. No fixing, no advice, no phones. Every card lights a star in your constellation.</p>
+    <p style="font-size:11.5px;line-height:1.75;color:rgba(255,255,255,.7)">First, each of you discovers your <b style="color:#fff">love language</b> and your <b style="color:#fff">Enneagram type</b>. Then every night you play three cards: you love your partner in <i>their</i> language, they love you in <i>yours</i>, and one card you answer together about who you really are. Every night lights a star in your constellation.</p>
   </div>
-
-  <div style="margin-top:16px"><button class="btn btn-p" onclick="saveSetup()">Sit on your pillows ✦</button></div>
+  <div style="margin-top:16px"><button class="btn btn-p" onclick="saveSetup()">Continue ✦</button></div>
 </section>
 
-<!-- ═════════ TABLE (home of the game) ═════════ -->
+<!-- ═════════ LOVE LANGUAGE QUIZ ═════════ -->
+<section class="screen" id="g-quiz">
+  <div class="eyebrow" id="quizWho">Love language</div>
+  <div class="title" style="font-size:32px" id="quizTitle">Which feels more like love?</div>
+  <p class="sub" id="quizSub">Answer for yourself, quickly, with your gut. There are no wrong answers.</p>
+  <div class="qbar"><i id="qBar" style="width:0%"></i></div>
+  <div class="quizq" id="quizNum"></div>
+  <div class="pick" id="quizPick"></div>
+  <button class="btn btn-g" style="margin-top:16px;border:none;font-size:10.5px" onclick="skipQuiz()">Skip for now</button>
+</section>
+
+<!-- ═════════ LANGUAGE RESULT ═════════ -->
+<section class="screen" id="g-lres">
+  <div class="eyebrow" id="lresWho"></div>
+  <div style="text-align:center;font-size:42px;margin-top:14px" id="lresIco"></div>
+  <div class="title" style="font-size:36px" id="lresName"></div>
+  <p class="sub" id="lresSub"></p>
+  <div class="map-card" id="lresTips"></div>
+  <div style="margin-top:14px"><button class="btn btn-p" id="lresNext">Continue ✦</button></div>
+</section>
+
+<!-- ═════════ ENNEAGRAM ═════════ -->
+<section class="screen" id="g-ennea">
+  <div class="eyebrow">The Road Back to You</div>
+  <div class="title" style="font-size:32px" id="ennTitle">Which type sounds most like you?</div>
+  <p class="sub">The Enneagram describes nine ways of seeing the world. Pick the one that feels uncomfortably true, not the one you'd like to be. You can change it later.</p>
+  <div class="ennea" id="ennPick"></div>
+  <p class="small">To be sure, read <i>The Road Back to You</i> by Ian Morgan Cron &amp; Suzanne Stabile, or take a full Enneagram test.</p>
+</section>
+
+<!-- ═════════ TABLE ═════════ -->
 <section class="screen" id="g-table">
   <div class="eyebrow">The Pillow Game</div>
   <div class="who" id="tableNames" style="margin-top:8px"></div>
   <div class="tabs">
     <button class="on" data-t="play" onclick="tab('play')">Play</button>
-    <button data-t="stars" onclick="tab('stars')">Our stars</button>
-    <button data-t="book" onclick="tab('book')">Our book</button>
+    <button data-t="map" onclick="tab('map')">Our map</button>
+    <button data-t="stars" onclick="tab('stars')">Stars</button>
+    <button data-t="book" onclick="tab('book')">Book</button>
     <button data-t="repair" onclick="tab('repair')">Repair</button>
   </div>
 
-  <!-- PLAY -->
   <div id="t-play">
     <div class="strip">
       <div><b id="sNights">0</b><span>Nights</span></div>
@@ -166,34 +214,35 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
     <div class="decks" id="deckGrid"></div>
     <div id="doneToday" style="display:none" class="glass">
       <div class="eyebrow" style="color:var(--gold)">Tonight's round is complete</div>
-      <p class="sub" style="margin-top:8px">You lit three stars together. Come back to your pillows tomorrow, or play a bonus card if you're not ready to stop.</p>
+      <p class="sub" style="margin-top:8px">Three stars lit. Before you sleep, write your pillow note and slip it inside your partner's pillow.</p>
       <button class="btn btn-g" style="margin-top:12px" onclick="bonusCard()">Play one more card</button>
     </div>
     <p class="small" id="modeLine"></p>
     <button class="btn btn-g" style="margin-top:10px;font-size:10.5px;padding:10px" onclick="show('g-setup');fillSetup()">Change names or where you are</button>
   </div>
 
-  <!-- STARS -->
+  <div id="t-map" style="display:none"><div id="mapContent"></div>
+    <button class="btn btn-g" style="margin-top:12px;font-size:10.5px;padding:10px" onclick="redoProfiles()">Retake the love language quiz or change types</button>
+  </div>
+
   <div id="t-stars" style="display:none">
     <div class="const-wrap"><svg id="constSvg" width="320" height="250" viewBox="0 0 320 250"></svg></div>
     <div class="level"><b id="lvlName">Spark</b><span id="lvlNext"></span></div>
     <div class="bar"><i id="lvlBar" style="width:0%"></i></div>
-    <p class="small">Two circles, one overlap. Each night you play lights a star; thirty nights complete your Sacred Connection.</p>
+    <p class="small">Two hearts, one overlap. Each night you play lights a star; thirty nights complete your Sacred Connection.</p>
     <div class="eyebrow" style="margin-top:18px;color:var(--gold)">Your badges</div>
     <div class="badge-row" id="badgeRow"></div>
   </div>
 
-  <!-- BOOK -->
   <div id="t-book" style="display:none">
     <p class="sub">Things you learned about each other. Read them back on night 30.</p>
     <div id="bookList"></div>
   </div>
 
-  <!-- REPAIR -->
   <div id="t-repair" style="display:none">
     <div class="glass" style="margin-top:14px">
       <div class="eyebrow" style="color:var(--rose)">Rough day? Repair first</div>
-      <p class="sub" style="margin-top:8px">Every couple fights. The couples who stay close are the ones who repair early. If either of you feels flooded (racing heart, can't hear anymore), take a 20-minute break first. Then come back to the pillows and choose one line.</p>
+      <p class="sub" style="margin-top:8px">Every couple fights. The couples who stay close repair early. If either of you feels flooded (racing heart, can't hear anymore), take a 20-minute break first. Then come back to the pillows, hold hands and choose one line.</p>
     </div>
     <div class="repair">
       <div>"I feel ... about ... and I need ..."<small>Start soft. Talk about you, not about them.</small></div>
@@ -203,7 +252,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
       <div>"I need 20 minutes. I'm coming back."<small>Name the break and the return.</small></div>
       <div>"We're on the same team."<small>It's the two of you against the problem.</small></div>
     </div>
-    <p class="small">Repair lines inspired by the research of Drs. John &amp; Julie Gottman. The Pillow Game is a connection practice, not couples therapy. If there is fear or harm in your relationship, please reach out to a professional or a local helpline.</p>
+    <p class="small">The Pillow Game is a connection practice, not couples therapy. If there is fear or harm in your relationship, please reach out to a professional or a local helpline.</p>
   </div>
 </section>
 
@@ -222,7 +271,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
     </div>
   </div></div>
   <div id="cardActions" style="margin-top:16px;display:none">
-    <button class="btn btn-p" id="answeredBtn" onclick="toEcho()">Answered ✦</button>
+    <button class="btn btn-p" id="answeredBtn" onclick="toEcho()">Done ✦</button>
     <button class="btn btn-g" style="margin-top:8px" id="sendBtn" onclick="sendCard()">Send this card</button>
     <button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="redraw()">Draw another from this deck</button>
   </div>
@@ -230,7 +279,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
     <div class="echo">
       <h4 id="echoTitle">Echo it back</h4>
       <p id="echoText"></p>
-      <ul><li>"What I heard is ..."</li><li>"What touched me was ..."</li><li>"Did I get that right?"</li></ul>
+      <ul id="echoList"></ul>
     </div>
     <button class="btn btn-p" style="margin-top:12px" onclick="finishCard()">Thank you ♥</button>
   </div>
@@ -244,9 +293,13 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
   <div class="const-wrap" style="margin-top:6px"><svg id="constSvg2" width="300" height="230" viewBox="0 0 320 250"></svg></div>
   <div class="glass">
     <span class="lbl">One thing I learned about you tonight</span>
-    <textarea class="inp" id="bookNote" rows="2" style="resize:none" placeholder="She's still scared of the dark at her mom's house..."></textarea>
+    <textarea class="inp" id="bookNote" rows="2" style="resize:none" placeholder="He feels most loved when I sit with him, not when I buy him things..."></textarea>
     <button class="btn btn-g" style="margin-top:10px" onclick="saveNote()">Save to our book</button>
     <p class="small" id="noteMsg" style="display:none;color:var(--gold)">✦ Saved to your book.</p>
+  </div>
+  <div class="glass" style="background:rgba(232,154,184,.06);border-color:rgba(232,154,184,.22);text-align:center">
+    <div class="eyebrow" style="color:var(--rose)">Before you sleep</div>
+    <p class="sub" style="margin-top:6px">Each of you writes a pillow note: something you love about the other or want to tell them. Fold it and slip it inside their pillow. They'll find it in the morning.</p>
   </div>
   <div style="margin-top:14px"><button class="btn btn-p" onclick="closeGame()">Back to the ritual</button></div>
   <button class="btn btn-g" style="margin-top:8px;border:none" onclick="goTable()">Stay at the table</button>
@@ -255,137 +308,93 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
 </div>
 
 <script>
-/* ── storage ── */
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
-var G=JSON.parse(ls('scg_state')||'null')||{a:'',b:'',mode:'together',nights:[],cards:0,round:null,book:[],used:{}};
+var G=JSON.parse(ls('scg_state')||'null')||{};
+['nights','book'].forEach(function(k){if(!G[k])G[k]=[]});
+if(!G.used)G.used={};if(!G.cards)G.cards=0;if(!G.mode)G.mode='together';
+if(!G.lang)G.lang={a:null,b:null};if(!G.ennea)G.ennea={a:null,b:null};
 function save(){ss('scg_state',JSON.stringify(G))}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function path(){return ls('sc_p')||'B'}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nm(w){return w==='a'?G.a:G.b}
+function other(w){return w==='a'?'b':'a'}
 
-/* ── decks ── */
-var DECKS={
-  know:{n:'Know Me',ic:'🗝',c:'#e89ab8',d:'Update your map of each other',cards:[
-    "What's something you're looking forward to this month that I might not know about?",
-    "Who has been on your mind lately, and why?",
-    "What's one small thing that made your week better?",
-    "What's stressing you right now that you haven't said out loud yet?",
-    "If you had a free Saturday all to yourself, how would you spend it?",
-    "What song takes you straight back to being a teenager?",
-    "Which friend do you wish you saw more often?",
-    "What's one part of your work you think I don't really understand?",
-    "What were you obsessed with when you were ten?",
-    "What food tastes like home to you?",
-    "What did you dream your life would look like before we met?",
-    "What's one thing you're secretly proud of this year?",
-    "What does your perfect morning look like right now, not five years ago?",
-    "What's a fear you've carried since you were little?",
-    "What's something you've changed your mind about recently?"]},
-  appreciate:{n:'Appreciate',ic:'✨',c:'#e6b98f',d:'Say out loud what you usually only think',cards:[
-    "Tell me one thing I did this week that you noticed and loved.",
-    "Name a quality of mine you'd want the people we love to learn from.",
-    "Finish this sentence: \"I feel safe with you when...\"",
-    "Which moment from our story would you relive tomorrow?",
-    "Tell me something specific you find beautiful about me today.",
-    "What's one way you've seen me grow since we met?",
-    "Name something I do that makes your life easier, even if it seems small.",
-    "When did you last feel proud to be with me?",
-    "Describe me to someone who has never met me.",
-    "Which habit of mine do you secretly find adorable?",
-    "Thank me for something I've never been thanked for.",
-    "What's one thing I said that stayed with you?"]},
-  toward:{n:'Turn Toward',ic:'🤍',c:'#f0a17f',d:'One small action for the next 24 hours',action:true,cards:[
-    "For the next 24 hours, put your phone face down whenever the other starts talking.",
-    "Send each other one message today that has nothing to do with logistics.",
-    "When you see each other next, hug for 20 seconds before anything else.",
-    "Ask \"How did that go?\" about one thing the other mentioned this week.",
-    "Make the other's favourite drink tomorrow, for no reason at all.",
-    "Today, catch one bid (a sigh, a \"look at this\", a story) and turn fully toward it.",
-    "Take a 10-minute walk together after dinner. Phones stay home.",
-    "Ask: \"What's one thing I could take off your plate this week?\"",
-    "Leave a handwritten note where the other will find it tomorrow.",
-    "Kiss for six seconds when you say goodbye tomorrow morning.",
-    "Tonight, ask about the other's day using only follow-up questions. No advice.",
-    "Protect one \"nothing\" hour together this weekend. Put it in the calendar now."]},
-  deeper:{n:'Go Deeper',ic:'🌙',c:'#c89be0',d:'Slower questions for braver nights',unlock:3,cards:[
-    "When do you feel most alone, even when I'm right next to you?",
-    "What's something you need from me that feels hard to ask for?",
-    "What did love look like in the home you grew up in?",
-    "What part of yourself do you hide at first with new people?",
-    "When did you last cry, and what was it about?",
-    "What do you wish I asked you about more often?",
-    "What does feeling respected look like for you, day to day?",
-    "Is there a hurt between us that still needs care? Say it gently.",
-    "Which belief about love did you inherit, and do you want to keep it?",
-    "When you're stressed, what do you need from me first: space, a hug, or help?",
-    "What scares you most about the future, and how can I stand beside you in it?",
-    "What do you want me to know about you that you think I still don't?"]},
-  play:{n:'Play',ic:'🎲',c:'#ff9fb0',d:'Novelty is how sparks are made',together:true,cards:[
-    "Slow-dance to one song, right there between the pillows.",
-    "Pillow pitch: you each get 30 seconds to sell a surprise date idea. Vote on the winner.",
-    "Replay your first conversation for two minutes, in character.",
-    "Staring contest. Whoever laughs first has to say one thing they love about the other.",
-    "Draw each other in 60 seconds without looking at the paper. Then swap and reveal.",
-    "Plan a dream weekend in three minutes with a pretend budget of $1,000.",
-    "Teach each other one thing you're good at in five minutes.",
-    "Invent a secret handshake. Use it all week.",
-    "Two truths and a lie, childhood edition.",
-    "Swap pillows and argue the other's side of a silly debate.",
-    "Each write a six-word story of your relationship. Read them out loud.",
-    "Choose one new thing you've never done together and put a date on it tonight."],
-    apart:[
-    "Send each other a song that feels like the other right now. Press play at the same time.",
-    "Take a photo of your view right now and send it with one sentence.",
-    "Send a voice note describing your perfect reunion evening.",
-    "Choose what the other should order for dinner tonight.",
-    "Two truths and a lie, by voice note.",
-    "Plan your next date in three messages each. No more.",
-    "Watch the same short video at the same moment and react on a call.",
-    "Each send a photo from your camera roll the other has never seen, and tell its story."]},
-  dream:{n:'Dream Together',ic:'🌅',c:'#f3d9a4',d:'Build the future you share',unlock:7,together:true,cards:[
-    "Which place do we have to see together before we're 70?",
-    "Describe an ordinary Tuesday five years from now that would make you happy.",
-    "What tradition do you want our home to be known for?",
-    "What do you want people to feel when they walk into our home?",
-    "What's one thing we could learn together this year?",
-    "If we had one year with no work, what would we do with it?",
-    "Which value do you want our relationship to stand for?",
-    "What does a rich life mean to each of us, money aside?",
-    "Which dream of yours can I help make real this year?",
-    "What do you want us to be like as an old couple?",
-    "What's one ritual we could keep for the rest of our lives?",
-    "What would you write in a letter to us, ten years from now?"]}
+/* ── The five love languages (after Dr. Gary Chapman) ── */
+var LANGS={
+  words:{n:'Words of Affirmation',ic:'💬',c:'#e89ab8',short:'Words',
+    how:'Say it out loud and be specific: what they did, what it meant, what you admire in them. Notes and voice messages count.',
+    hurts:'Criticism, sarcasm and silence land much harder on them than on most people.',
+    cards:["Tell {p} three things you admired about how they handled this week.","Finish out loud: \"{p}, one thing I never say enough is...\"","Tell {p} what you'd say about them in a toast at their 80th birthday.","Name one quality of {p}'s you'd want the people you love to learn from.","Send {p} a message tomorrow at a random hour with one sentence about why you chose them.","Tell {p} one moment this month you felt proud to be with them.","Thank {p} for something they do that nobody ever thanks them for.","Write three words that describe {p} at their best, and explain each one.","Tell {p} something specific you find beautiful about them today.","Finish out loud: \"I feel safe with you when...\""]},
+  time:{n:'Quality Time',ic:'⏳',c:'#e6b98f',short:'Time',
+    how:'Undivided attention: eye contact, no phone, no multitasking. Ten fully present minutes beat an evening half-together.',
+    hurts:'Phones at the table, cancelled plans and listening while doing something else.',
+    cards:["Ask {p} about the best and hardest part of their day, then just listen for five minutes. No advice.","Plan a 20-minute walk with {p} tomorrow. Phones stay home.","Look into {p}'s eyes for one full minute without talking. Then say what you noticed.","Ask {p}: \"What's something you'd love us to do together this month?\" Put a date on it.","Cook or make tea together tonight, side by side, no screens.","Ask {p} to teach you something they love, for five minutes.","Protect one \"nothing\" hour with {p} this weekend. Put it in the calendar now.","Ask {p}: \"What did you dream about as a child?\" and ask two follow-up questions.","Lie down next to {p} and share the three moments you'll remember from this week.","Ask {p}: \"When did you last feel I was truly present with you?\""]},
+  gifts:{n:'Receiving Gifts',ic:'🎁',c:'#f3d9a4',short:'Gifts',
+    how:'Gifts are visible proof they were in your thoughts. Price doesn\'t matter; meaning does: a stone from your walk, their snack, a flower.',
+    hurts:'Forgotten birthdays and anniversaries, or careless gifts that show no thought.',
+    cards:["Promise {p} one tiny gift this week, under $5, chosen because it made you think of them.","Tell {p} about the best gift you ever received, and why it mattered.","Ask {p}: \"What's a small thing I could bring home that would make you smile?\"","Leave something small on {p}'s pillow tomorrow: a flower, a chocolate, a drawing.","Start a note on your phone of things {p} mentions liking. Add the first one now.","Give {p} something of yours that means a lot to you, and tell its story.","Bring {p} a souvenir from your next trip, even if it's from the airport.","Ask {p}: \"Which gift from me do you still keep, and why?\"","Make {p} a playlist of five songs tonight and send it.","Pick one ordinary object in the room and give it to {p} with a sentence of meaning."]},
+  service:{n:'Acts of Service',ic:'🤲',c:'#f0a17f',short:'Service',
+    how:'Doing what they would like done: a task off their list, done without being asked twice. Actions say "I see your load."',
+    hurts:'Broken promises, laziness and making more work for them.',
+    cards:["Ask {p}: \"What's one task I could take off your plate this week?\" Then do it.","Tomorrow, do one chore {p} usually does, without saying anything.","Make {p}'s coffee or tea tomorrow morning, exactly how they like it.","Ask {p}: \"What's stressing you that I could help with?\" Choose one thing.","Prepare {p}'s things for tomorrow: bag, clothes or lunch.","Fix the small thing {p} has asked about more than once.","Cook {p}'s favourite meal this week.","Handle one call, booking or errand {p} has been avoiding.","Ask {p}: \"What does help look like to you, so I get it right?\"","Clear one space at home {p} finds stressful."]},
+  touch:{n:'Physical Touch',ic:'🤍',c:'#ff9fb0',short:'Touch',
+    how:'Non-sexual touch counts most: holding hands, a hand on the back, sitting close, a long hug. Touch in passing, many times a day.',
+    hurts:'Coldness, pulling away, and long days without any touch.',
+    cards:["Hug {p} for 20 seconds, right now, until you both breathe slower.","Hold {p}'s hands for this whole card and tell them how your day felt in your body.","Give {p} a five-minute hand, shoulder or foot massage.","Kiss {p} for six seconds every time you say goodbye tomorrow.","Slow-dance with {p} to one song between the pillows.","Fall asleep tonight touching {p}: a hand, a foot, your back.","Ask {p}: \"Where do you love being touched that isn't sexual?\"","Sit so your knees touch for the rest of tonight's game.","Trace a word on {p}'s back with your finger. They guess it.","Hold hands every time you walk together tomorrow."]}
 };
-var ORDER=['know','appreciate','toward','deeper','play','dream'];
+var LKEYS=['words','time','gifts','service','touch'];
+
+/* ── Enneagram (paraphrased from The Road Back to You's map) ── */
+var ENN={
+  1:{n:'The Perfectionist',d:'principled, wants things right',need:'To hear they\'re good, not just useful. Notice their effort, not only the result.',stress:'Under stress they get more critical, of themselves first. Invite them to rest and play.',gift:'Integrity. You always know where you stand.'},
+  2:{n:'The Helper',d:'warm, gives to be loved',need:'To be asked what THEY need, and to be thanked for what they give.',stress:'Under stress they feel unappreciated and may push. Offer care before they ask for it.',gift:'Generosity. They notice everyone\'s needs.'},
+  3:{n:'The Performer',d:'driven, image-aware',need:'To be loved for who they are, not what they achieve.',stress:'Under stress they work harder and switch feelings off. Slow down with them.',gift:'Energy and belief. They make things happen.'},
+  4:{n:'The Romantic',d:'deep, feels everything',need:'To be truly understood. Stay with their feelings without rushing to fix them.',stress:'Under stress they withdraw into longing or envy. Remind them what is good right here.',gift:'Depth and beauty. They make life feel meaningful.'},
+  5:{n:'The Investigator',d:'private, needs to think',need:'Space and time to process. Give a heads-up before big conversations.',stress:'Under stress they disappear into their head. Don\'t chase; leave the door open.',gift:'Calm wisdom and loyal, quiet presence.'},
+  6:{n:'The Loyalist',d:'loyal, scans for risk',need:'Consistency and reassurance. Keep small promises.',stress:'Under stress they imagine worst cases. Listen to worries before you dismiss them.',gift:'Faithfulness. They stay when it\'s hard.'},
+  7:{n:'The Enthusiast',d:'fun, avoids pain',need:'Freedom and adventures together.',stress:'Under stress they get scattered or escape. Gently stay with hard feelings together.',gift:'Joy. Life with them feels bigger.'},
+  8:{n:'The Challenger',d:'strong, protective',need:'Directness and honesty. Show you won\'t be pushed away.',stress:'Under stress they get controlling. Underneath, there\'s tenderness that needs safety.',gift:'Protection. They fight for the people they love.'},
+  9:{n:'The Peacemaker',d:'easygoing, avoids conflict',need:'To be asked for their opinion, and for you to wait for the answer.',stress:'Under stress they go numb or stubborn. Make it safe to disagree.',gift:'Peace. They make everyone feel at home.'}
+};
+var WHO=["Which part of your type felt uncomfortably true?","What did you learn as a child about how to be loved? Does your type explain it?","What does your type need to feel safe with me?","When you're stressed, how do you change? How can I notice it early?","What's the gift your type brings to us?","Which habit of mine makes more sense now that you know my type?","What's one thing about your type you wish I understood better?","When do you feel most like your healthiest self?","What does your type fear most in love?","How do our two types clash, and how could they help each other?","What would growth look like for you this year, in one sentence?","Read your partner's type tips in Our map. Which one is most true?"];
+
+/* ── Love language quiz: every pair of languages, once ── */
+var QZ=[
+  [['words','They tell me they\'re proud of me.'],['time','They spend a whole evening with me, no phone.']],
+  [['words','A sweet note left for me to find.'],['gifts','A small surprise they picked just for me.']],
+  [['words','Hearing "thank you, you\'re amazing."'],['service','They take a chore off my list without asking.']],
+  [['words','Kind words when I\'m down.'],['touch','A long hug when I\'m down.']],
+  [['time','A long walk together.'],['gifts','A gift that shows they were thinking of me.']],
+  [['time','Their full attention when I talk.'],['service','Their help with something that\'s stressing me.']],
+  [['time','A weekend away, just us.'],['touch','Cuddling on the sofa.']],
+  [['gifts','A souvenir from their trip.'],['service','They cook dinner when I\'m tired.']],
+  [['gifts','Flowers for no reason.'],['touch','Holding hands in public.']],
+  [['service','They fix the thing I asked about.'],['touch','A back rub after a long day.']]
+];
+var qWho='a',qIdx=0,qScore={};
 
 /* ── helpers ── */
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
 function nightsCount(){return G.nights.length}
-function unlockAt(k){var u=DECKS[k].unlock||0;if(k==='deeper'&&path()==='C')u=0;return u}
 function streak(){
-  if(!G.nights.length)return 0;var s=0,d=new Date();
-  var set={};G.nights.forEach(function(n){set[n]=1});
+  if(!G.nights.length)return 0;var s=0,d=new Date();var set={};G.nights.forEach(function(n){set[n]=1});
   if(!set[today()])d.setDate(d.getDate()-1);
-  while(true){var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+('-'+('0'+d.getDate()).slice(-2));if(set[k]){s++;d.setDate(d.getDate()-1)}else break}
+  while(true){var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(set[k]){s++;d.setDate(d.getDate()-1)}else break}
   return s;
 }
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-
-/* ── pillow illustration ── */
 function pillowsSVG(w){
   return '<svg width="'+w+'" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">'+
   '<defs><linearGradient id="pA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3245f"/><stop offset="1" stop-color="#5a0f3e"/></linearGradient>'+
   '<linearGradient id="pB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1530"/><stop offset="1" stop-color="#3b0a1c"/></linearGradient></defs>'+
   '<ellipse cx="110" cy="108" rx="96" ry="7" fill="rgba(0,0,0,.35)"/>'+
   '<g transform="rotate(-8 70 64)"><path d="M22 30 Q70 18 118 30 Q128 64 118 98 Q70 108 22 98 Q12 64 22 30Z" fill="url(#pA)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
-  '<path d="M30 38 Q70 30 110 38" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>'+
-  '<circle cx="70" cy="64" r="3" fill="#e6b98f" opacity=".7"/>'+
+  '<path d="M30 38 Q70 30 110 38" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="64" r="3" fill="#e6b98f" opacity=".7"/>'+
   '<path d="M22 30 l-8 -6 M118 30 l8 -6 M22 98 l-8 6 M118 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>'+
   '<g transform="rotate(8 150 64)"><path d="M102 30 Q150 18 198 30 Q208 64 198 98 Q150 108 102 98 Q92 64 102 30Z" fill="url(#pB)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
   '<path d="M110 38 Q150 30 190 38" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/>'+
   '<path d="M150 70 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6z" fill="#e89ab8" opacity=".75"/>'+
-  '<path d="M102 30 l-8 -6 M198 30 l8 -6 M102 98 l-8 6 M198 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>'+
-  '</svg>';
+  '<path d="M102 30 l-8 -6 M198 30 l8 -6 M102 98 l-8 6 M198 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></svg>';
 }
 
 /* ── setup ── */
@@ -395,20 +404,59 @@ function fillSetup(){document.getElementById('nA').value=G.a||'';document.getEle
 function saveSetup(){
   G.a=document.getElementById('nA').value.trim()||'You';
   G.b=document.getElementById('nB').value.trim()||'Your love';
-  G.mode=_mode;save();goTable();
+  G.mode=_mode;save();nextProfileStep();
+}
+function nextProfileStep(){
+  if(!G.lang.a&&!G.skipA)return startQuiz('a');
+  if(!G.lang.b&&!G.skipB)return startQuiz('b');
+  if(G.ennea.a==null)return startEnnea('a');
+  if(G.ennea.b==null)return startEnnea('b');
+  goTable();
+}
+function redoProfiles(){G.lang={a:null,b:null};G.ennea={a:null,b:null};G.skipA=G.skipB=false;save();nextProfileStep()}
+
+/* ── quiz ── */
+function startQuiz(w){qWho=w;qIdx=0;qScore={words:0,time:0,gifts:0,service:0,touch:0};show('g-quiz');
+  document.getElementById('quizWho').textContent=nm(w)+'\'s love language';
+  document.getElementById('quizSub').textContent=(w==='b'?'Hand the phone to '+G.b+'. ':'')+'Answer for yourself, quickly, with your gut. There are no wrong answers.';
+  renderQ()}
+function renderQ(){
+  document.getElementById('qBar').style.width=(qIdx/QZ.length*100)+'%';
+  document.getElementById('quizNum').textContent=(qIdx+1)+' of '+QZ.length+' · which feels more like love?';
+  var q=QZ[qIdx];
+  document.getElementById('quizPick').innerHTML=q.map(function(o){return '<button onclick="answerQ(\''+o[0]+'\',this)">'+o[1]+'</button>'}).join('');
+}
+function answerQ(k,el){el.classList.add('on');qScore[k]++;setTimeout(function(){qIdx++;if(qIdx<QZ.length)renderQ();else finishQuiz()},250)}
+function skipQuiz(){if(qWho==='a')G.skipA=true;else G.skipB=true;save();nextProfileStep()}
+function finishQuiz(){
+  var order=LKEYS.slice().sort(function(x,y){return qScore[y]-qScore[x]});
+  G.lang[qWho]={p:order[0],s:order[1],score:qScore};save();
+  var L=LANGS[order[0]];
+  show('g-lres');
+  document.getElementById('lresWho').textContent=nm(qWho)+'\'s love language';
+  document.getElementById('lresIco').textContent=L.ic;
+  document.getElementById('lresName').textContent=L.n;
+  document.getElementById('lresSub').textContent='Second language: '+LANGS[order[1]].n;
+  document.getElementById('lresTips').innerHTML='<div class="map-sec">How to love '+esc(nm(qWho))+'</div><p class="map-p">'+L.how+'</p><div class="map-sec">What hurts most</div><p class="map-p">'+L.hurts+'</p>';
+  document.getElementById('lresNext').onclick=nextProfileStep;
 }
 
-/* ── round ── */
-function newRoundIfNeeded(){
-  if(!G.round||G.round.date!==today()){G.round={date:today(),step:0,done:false,bonus:false}}
-  save();
+/* ── enneagram ── */
+function startEnnea(w){
+  show('g-ennea');
+  document.getElementById('ennTitle').innerHTML='<em style="color:var(--gold)">'+esc(nm(w))+'</em>, which type sounds most like you?';
+  var h='';for(var i=1;i<=9;i++){h+='<button onclick="pickEnnea(\''+w+'\','+i+')"><b>'+i+' · '+ENN[i].n.replace('The ','')+'</b>'+ENN[i].d+'</button>'}
+  h+='<button class="wide" onclick="pickEnnea(\''+w+'\',0)"><b>Not sure yet</b>Skip for now</button>';
+  document.getElementById('ennPick').innerHTML=h;
 }
+function pickEnnea(w,i){G.ennea[w]=i;save();nextProfileStep()}
+
+/* ── round ── */
+function newRoundIfNeeded(){if(!G.round||G.round.date!==today()){G.round={date:today(),step:0,done:false,bonus:false}}save()}
 function turnInfo(){
   var s=G.round.step;
-  if(G.round.bonus)return{who:'together',label:'Bonus card',name:G.a+' & '+G.b};
-  if(s===0)return{who:'a',label:'Card 1 of 3',name:G.a};
-  if(s===1)return{who:'b',label:'Card 2 of 3',name:G.b};
-  return{who:'together',label:'Card 3 of 3',name:G.a+' & '+G.b};
+  if(G.round.bonus)return{who:'together'};
+  if(s===0)return{who:'a'};if(s===1)return{who:'b'};return{who:'together'};
 }
 function dotsHTML(){var h='';for(var i=0;i<3;i++){h+='<span class="dot'+(i<G.round.step?' done':(i===G.round.step&&!G.round.done?' on':''))+'"></span>'}return h}
 function goTable(){
@@ -421,74 +469,92 @@ function goTable(){
   var done=G.round.done&&!G.round.bonus;
   document.getElementById('doneToday').style.display=done?'block':'none';
   document.getElementById('deckGrid').style.display=done?'none':'grid';
-  var ti=turnInfo();
-  document.getElementById('turnWho').innerHTML=done?'See you tomorrow':(ti.who==='together'?'Together, <em>'+esc(G.a)+' &amp; '+esc(G.b)+'</em>':'<em>'+esc(ti.name)+'</em>, your turn');
-  document.getElementById('turnHint').textContent=done?'':(ti.who==='together'?'Pick a card you both answer or do together.':'Pick a deck. '+(ti.who==='a'?G.b:G.a)+' draws the card and reads it to you.');
-  document.getElementById('modeLine').textContent=G.mode==='apart'?'Apart tonight: play on a call, or send each card. Put your two pillows side by side at home as a promise.':'On the pillows: sit face to face, knees almost touching. Phones in another room.';
-  renderDecks(ti);
+  var ti=turnInfo();var giver=ti.who,receiver=ti.who==='together'?null:other(ti.who);
+  var sugg=null;
+  if(receiver&&G.lang[receiver])sugg=G.lang[receiver].p;
+  if(ti.who==='together')sugg='who';
+  document.getElementById('turnWho').innerHTML=done?'See you tomorrow':(ti.who==='together'?'Together, <em>'+esc(G.a)+' &amp; '+esc(G.b)+'</em>':'<em>'+esc(nm(giver))+'</em>, love '+esc(nm(receiver))+' in their language');
+  document.getElementById('turnHint').innerHTML=done?'':(ti.who==='together'?'Pick <b>Who You Are</b> to learn about each other\'s types, or any deck.':(sugg?esc(nm(receiver))+'\'s love language is <b style="color:var(--gold)">'+LANGS[sugg].n+'</b>. Draw from it.':'Pick a deck. Take the love language quiz in Our map to get suggestions.'));
+  document.getElementById('modeLine').textContent=G.mode==='apart'?'Apart tonight: play on a call or send each card. Your pillows wait side by side at home.':'On the pillows: face to face, holding hands. Phones in another room.';
+  renderDecks(sugg);
 }
-function renderDecks(ti){
-  var g=document.getElementById('deckGrid');var h='';var n=nightsCount();
-  ORDER.forEach(function(k){
-    var d=DECKS[k];var u=unlockAt(k);var locked=n<u;
-    h+='<button class="deck'+(locked?' locked':'')+'" style="--c:'+d.c+'" '+(locked?'':'onclick="draw(\''+k+'\')"')+'>'+
-      '<div class="ic">'+d.ic+'</div><div class="nm">'+d.n+'</div><div class="ds">'+(locked?'Unlocks after night '+u:d.d)+'</div></button>';
-  });
+function renderDecks(sugg){
+  var g=document.getElementById('deckGrid');var h='';
+  LKEYS.forEach(function(k){var d=LANGS[k];
+    h+='<button class="deck'+(sugg===k?' suggest':'')+'" style="--c:'+d.c+'" onclick="draw(\''+k+'\')">'+(sugg===k?'<span class="sg">THEIR LANGUAGE</span>':'')+'<div class="ic">'+d.ic+'</div><div class="nm">'+d.short+'</div><div class="ds">'+d.n+'</div></button>'});
+  h+='<button class="deck'+(sugg==='who'?' suggest':'')+'" style="--c:#c89be0" onclick="draw(\'who\')">'+(sugg==='who'?'<span class="sg">TOGETHER</span>':'')+'<div class="ic">🧭</div><div class="nm">Who You Are</div><div class="ds">Your Enneagram types</div></button>';
   h+='<button class="deck wide" style="--c:#e6b98f" onclick="draw(\'surprise\')"><div class="ic">🔮</div><div><div class="nm">Surprise us</div><div class="ds">Let the pillows choose</div></div></button>';
   g.innerHTML=h;
 }
 function tab(t){
-  ['play','stars','book','repair'].forEach(function(k){document.getElementById('t-'+k).style.display=k===t?'block':'none'});
+  ['play','map','stars','book','repair'].forEach(function(k){document.getElementById('t-'+k).style.display=k===t?'block':'none'});
   document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
   if(t==='stars'){drawConst('constSvg');renderLevel();renderBadges()}
   if(t==='book')renderBook();
+  if(t==='map')renderMap();
+}
+function renderMap(){
+  var h='';
+  ['a','b'].forEach(function(w){
+    var L=G.lang[w]?LANGS[G.lang[w].p]:null,L2=G.lang[w]?LANGS[G.lang[w].s]:null,E=G.ennea[w]?ENN[G.ennea[w]]:null;
+    h+='<div class="map-card"><h3>'+esc(nm(w))+'</h3><div class="map-tags">';
+    h+=L?'<span>'+L.ic+' '+L.n+'</span><span>then '+L2.short+'</span>':'<span>Love language: not yet</span>';
+    h+=E?'<span class="g">Type '+G.ennea[w]+' · '+E.n.replace('The ','')+'</span>':'<span class="g">Type: not sure yet</span>';
+    h+='</div>';
+    if(L)h+='<div class="map-sec">How to love '+esc(nm(w))+'</div><p class="map-p">'+L.how+'</p><div class="map-sec">What hurts most</div><p class="map-p">'+L.hurts+'</p>';
+    if(E)h+='<div class="map-sec">What a '+E.n.replace('The ','')+' needs</div><p class="map-p">'+E.need+'</p><div class="map-sec">Under stress</div><p class="map-p">'+E.stress+'</p><div class="map-sec">Their gift to you</div><p class="map-p">'+E.gift+'</p>';
+    h+='</div>';
+  });
+  h+='<p class="small">Love languages after Dr. Gary Chapman, <i>The 5 Love Languages</i>. Enneagram types after Ian Morgan Cron &amp; Suzanne Stabile, <i>The Road Back to You</i>. Tips written by Marmaroph.</p>';
+  document.getElementById('mapContent').innerHTML=h;
 }
 
 /* ── draw a card ── */
 var cur=null;
-function pool(k){var d=DECKS[k];return (G.mode==='apart'&&d.apart)?d.apart:d.cards}
+function pool(k){return k==='who'?WHO:LANGS[k].cards}
 function draw(k){
-  if(k==='surprise'){var avail=ORDER.filter(function(x){return nightsCount()>=unlockAt(x)});k=avail[Math.floor(Math.random()*avail.length)]}
-  var p=pool(k);var key=k+(G.mode==='apart'&&DECKS[k].apart?'_apart':'');
-  var used=G.used[key]||[];if(used.length>=p.length)used=[];
+  if(k==='surprise'){var all=LKEYS.concat(['who']);k=all[Math.floor(Math.random()*all.length)]}
+  var p=pool(k);var used=G.used[k]||[];if(used.length>=p.length)used=[];
   var opts=[];for(var i=0;i<p.length;i++){if(used.indexOf(i)<0)opts.push(i)}
-  var idx=opts[Math.floor(Math.random()*opts.length)];
-  used.push(idx);G.used[key]=used;save();
-  cur={k:k,i:idx,q:p[idx]};
-  openCard();
+  var idx=opts[Math.floor(Math.random()*opts.length)];used.push(idx);G.used[k]=used;save();
+  var ti=turnInfo();var receiver=ti.who==='together'?null:other(ti.who);
+  var q=p[idx].replace(/\{p\}/g,receiver?nm(receiver):'your partner');
+  if(!receiver&&k!=='who')q=q.replace(/your partner('s)?/g,function(m,s){return s?'each other\'s':'each other'});
+  cur={k:k,i:idx,q:q};openCard();
 }
 function redraw(){if(cur)draw(cur.k)}
+function deckInfo(k){return k==='who'?{n:'Who You Are',ic:'🧭',c:'#c89be0'}:LANGS[k]}
 function openCard(){
-  var d=DECKS[cur.k];var ti=turnInfo();
+  var d=deckInfo(cur.k);var ti=turnInfo();
   show('g-card');
   document.getElementById('turnDots2').innerHTML=G.round.bonus?'':dotsHTML();
-  document.getElementById('cardWho').innerHTML=ti.who==='together'?'<em>Together</em>':'For <em>'+esc(ti.name)+'</em>';
+  document.getElementById('cardWho').innerHTML=ti.who==='together'?'<em>Together</em>':'<em>'+esc(nm(ti.who))+'</em> → '+esc(nm(other(ti.who)));
   var c=document.getElementById('card');c.classList.remove('flip');
   document.getElementById('backPillows').innerHTML=pillowsSVG(170);
   document.getElementById('fDeck').innerHTML='<i style="background:'+d.c+'"></i><span style="color:#8a4a62">'+d.ic+' '+d.n+'</span>';
   document.getElementById('fQ').textContent=cur.q;
-  var forTxt=d.action?(ti.who==='together'?'Both of you, for the next 24 hours':esc(ti.name)+' chooses to do this'):(ti.who==='together'||d.together?'Answer together':esc(ti.name)+' answers · '+esc(ti.who==='a'?G.b:G.a)+' listens');
-  document.getElementById('fFor').innerHTML=forTxt;
+  document.getElementById('fFor').innerHTML=cur.k==='who'?'Both answer · one at a time':(ti.who==='together'?'For each other':esc(nm(ti.who))+' gives · '+esc(nm(other(ti.who)))+' receives');
   document.getElementById('fNum').textContent=(cur.i+1)+' / '+pool(cur.k).length;
   document.getElementById('fOrn').style.background='linear-gradient(90deg,'+d.c+',#e6b98f)';
   document.getElementById('cardActions').style.display='none';
   document.getElementById('echoBox').style.display='none';
   document.getElementById('sendBtn').style.display=G.mode==='apart'?'flex':'none';
-  document.getElementById('answeredBtn').textContent=d.action?'We promise ✦':(d.together&&!d.action?'We did it ✦':'Answered ✦');
   c.onclick=function(){if(!c.classList.contains('flip')){c.classList.add('flip');setTimeout(function(){document.getElementById('cardActions').style.display='block'},500)}};
   setTimeout(function(){c.classList.add('flip');setTimeout(function(){document.getElementById('cardActions').style.display='block'},500)},700);
 }
 function toEcho(){
-  var d=DECKS[cur.k];var ti=turnInfo();
+  var ti=turnInfo();
   document.getElementById('cardActions').style.display='none';
   var box=document.getElementById('echoBox');box.style.display='block';
-  if(ti.who==='together'||d.together||d.action){
-    document.getElementById('echoTitle').textContent='Close the card together';
-    document.getElementById('echoText').textContent='Take turns finishing one sentence. Then hold hands for three slow breaths before you move on.';
+  if(cur.k==='who'){
+    document.getElementById('echoTitle').textContent='Echo it back';
+    document.getElementById('echoText').textContent='After each answer, the listener repeats it in their own words. No fixing, no "but you also...".';
+    document.getElementById('echoList').innerHTML='<li>"What I heard is ..."</li><li>"That makes sense, because ..."</li><li>"Did I get that right?"</li>';
   }else{
-    var listener=ti.who==='a'?G.b:G.a;
-    document.getElementById('echoTitle').textContent=listener+', echo it back';
-    document.getElementById('echoText').textContent='Don\'t fix it, don\'t add your story. Just show '+(ti.who==='a'?G.a:G.b)+' they were heard. Pick one line:';
+    var rec=ti.who==='together'?'each other':nm(other(ti.who));
+    document.getElementById('echoTitle').textContent=ti.who==='together'?'Receive it':esc(rec)+', receive it';
+    document.getElementById('echoText').textContent='Love lands when it\'s received. Tell them how it felt, in one line:';
+    document.getElementById('echoList').innerHTML='<li>"That felt like love because ..."</li><li>"I felt seen when you ..."</li><li>"More of this, please."</li>';
   }
   box.scrollIntoView({behavior:'smooth',block:'center'});
 }
@@ -498,24 +564,19 @@ function finishCard(){
   if(G.round.bonus){G.round.bonus=false;save();goTable();return}
   G.round.step++;
   if(G.round.step>=3){
-    G.round.done=true;
-    if(G.nights.indexOf(today())<0)G.nights.push(today());
-    ss('scg_lastPlayed',today());
+    G.round.done=true;if(G.nights.indexOf(today())<0)G.nights.push(today());
     save();roundDone();
     try{parent.postMessage({type:'scRoundDone',nights:nightsCount()},'*')}catch(e){}
   }else{save();goTable()}
 }
 function bonusCard(){G.round.bonus=true;save();goTable()}
-function sendCard(){
-  var txt='💞 Pillow Game card for us tonight ('+DECKS[cur.k].n+'):\n\n"'+cur.q+'"\n\n✦ Sacred Connection · Marmaroph';
-  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
-}
+function sendCard(){window.open('https://wa.me/?text='+encodeURIComponent('💞 Pillow Game card for us tonight ('+deckInfo(cur.k).n+'):\n\n"'+cur.q+'"\n\n✦ Sacred Connection · Marmaroph'),'_blank')}
 
-/* ── round done ── */
+/* ── round done, book ── */
 function roundDone(){
   show('g-done');var n=nightsCount();
   document.getElementById('doneTitle').textContent='Night '+n;
-  document.getElementById('doneSub').textContent=n>=30?'Thirty nights. Your constellation is complete, and so is the proof: you can always find your way back to each other.':'Three cards, three stars. '+(30-n)+' nights left to complete your constellation.';
+  document.getElementById('doneSub').textContent=n>=30?'Thirty nights. Your constellation is complete, and you know each other\'s language now.':'Three cards, three stars. '+(30-n)+' nights left to complete your constellation.';
   document.getElementById('bookNote').value='';document.getElementById('noteMsg').style.display='none';
   drawConst('constSvg2',true);
 }
@@ -527,66 +588,46 @@ function renderBook(){
 }
 function closeGame(){try{if(parent&&parent!==window&&parent.closeTool){parent.closeTool();return}}catch(e){}goTable()}
 
-/* ── constellation: two circles (vesica) ── */
-function starPts(){
-  var pts=[],cx1=125,cx2=195,cy=120,r=90;
-  // 30 points: 15 on each circle, interleaved so both circles fill together
-  for(var i=0;i<15;i++){
-    var a1=-Math.PI/2+(i/15)*Math.PI*2;var a2=-Math.PI/2-(i/15)*Math.PI*2;
-    pts.push([cx1+Math.cos(a1)*r*.92,cy+Math.sin(a1)*r*.92]);
-    pts.push([cx2+Math.cos(a2)*r*.92,cy+Math.sin(a2)*r*.92]);
-  }
-  return pts.map(function(p){return [p[0]-0,p[1]]});
-}
+/* ── constellation: two overlapping hearts ── */
+function hpt(t){return [16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]}
+var HK=4.9,HC=[[128,116],[192,116]];
+function heartD(c){var d='';for(var j=0;j<=90;j++){var q=hpt(j/90*Math.PI*2);d+=(j?'L':'M')+(c[0]+q[0]*HK).toFixed(1)+' '+(c[1]+q[1]*HK).toFixed(1)}return d+'Z'}
+function starPts(){var pts=[];
+  for(var i=0;i<15;i++){var t=.35+(i/14)*(Math.PI*2-.7);
+    var a=hpt(t),b=hpt(Math.PI*2-t);
+    pts.push([HC[0][0]+a[0]*HK,HC[0][1]+a[1]*HK]);pts.push([HC[1][0]+b[0]*HK,HC[1][1]+b[1]*HK])}
+  return pts}
 function drawConst(id,pulse){
   var svg=document.getElementById(id);if(!svg)return;
-  var n=Math.min(nightsCount(),30);var pts=starPts();
-  var h='<defs><radialGradient id="glw'+id+'"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#e6b98f"/><stop offset="1" stop-color="#e6b98f" stop-opacity="0"/></radialGradient>'+
-    '<clipPath id="cl'+id+'"><circle cx="125" cy="120" r="90"/></clipPath></defs>';
-  h+='<circle cx="125" cy="120" r="90" fill="none" stroke="rgba(232,154,184,.18)" stroke-dasharray="2 4"/>';
-  h+='<circle cx="195" cy="120" r="90" fill="none" stroke="rgba(230,185,143,.18)" stroke-dasharray="2 4"/>';
-  var ov=Math.min(1,n/30);
-  h+='<circle cx="195" cy="120" r="90" clip-path="url(#cl'+id+')" fill="rgba(232,154,184,'+(0.04+ov*.22).toFixed(3)+')"/>';
-  // lines between lit stars, in order
-  for(var i=1;i<n;i++){var p=pts[i-1],q=pts[i];h+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="rgba(230,185,143,.35)" stroke-width=".7"/>'}
-  pts.forEach(function(p,i){
-    var lit=i<n;var last=i===n-1;
+  var n=Math.min(nightsCount(),30),pts=starPts();
+  var h='<defs><radialGradient id="glw'+id+'"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#e6b98f"/><stop offset="1" stop-color="#e6b98f" stop-opacity="0"/></radialGradient><clipPath id="cl'+id+'"><path d="'+heartD(HC[0])+'"/></clipPath></defs>';
+  h+='<path d="'+heartD(HC[0])+'" fill="rgba(232,154,184,.05)" stroke="rgba(232,154,184,.35)" stroke-dasharray="2 4"/>';
+  h+='<path d="'+heartD(HC[1])+'" fill="rgba(230,185,143,.04)" stroke="rgba(230,185,143,.35)" stroke-dasharray="2 4"/>';
+  h+='<path d="'+heartD(HC[1])+'" clip-path="url(#cl'+id+')" fill="rgba(232,154,184,'+(0.06+Math.min(1,n/30)*.3).toFixed(3)+')"/>';
+  for(var i=2;i<n;i++){var p=pts[i-2],q=pts[i];h+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="rgba(230,185,143,.4)" stroke-width=".8"/>'}
+  pts.forEach(function(p,i){var lit=i<n,last=i===n-1;
     if(lit)h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(last&&pulse?9:6)+'" fill="url(#glw'+id+')" opacity=".55">'+(last?'<animate attributeName="r" values="5;10;5" dur="2.4s" repeatCount="indefinite"/>':'')+'</circle>';
-    h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(lit?2.2:1.3)+'" fill="'+(lit?(i%2?'#e6b98f':'#f4c3d4'):'rgba(255,255,255,.22)')+'"/>';
-  });
-  h+='<text x="160" y="116" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#fff">'+n+'</text>';
-  h+='<text x="160" y="132" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" letter-spacing="2" fill="rgba(255,255,255,.45)">OF 30 NIGHTS</text>';
-  h+='<text x="62" y="236" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(244,195,212,.7)">'+esc((G.a||'YOU').toUpperCase())+'</text>';
-  h+='<text x="258" y="236" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(230,185,143,.7)">'+esc((G.b||'YOUR LOVE').toUpperCase())+'</text>';
-  h+='<text x="160" y="236" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(255,255,255,.5)">US</text>';
+    h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(lit?2.3:1.3)+'" fill="'+(lit?(i%2?'#e6b98f':'#f4c3d4'):'rgba(255,255,255,.25)')+'"/>'});
+  h+='<text x="160" y="104" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#fff">'+n+'</text>';
+  h+='<text x="160" y="119" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="6.5" letter-spacing="2" fill="rgba(255,255,255,.5)">OF 30 NIGHTS</text>';
+  h+='<text x="62" y="240" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(244,195,212,.75)">'+esc((G.a||'YOU').toUpperCase())+'</text>';
+  h+='<text x="258" y="240" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(230,185,143,.75)">'+esc((G.b||'YOUR LOVE').toUpperCase())+'</text>';
+  h+='<text x="160" y="240" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(255,255,255,.55)">US</text>';
   svg.innerHTML=h;
 }
 var LEVELS=[{n:'Spark',at:0},{n:'Ember',at:4},{n:'Flame',at:10},{n:'Hearth',at:20},{n:'Sacred Connection',at:30}];
-function renderLevel(){
-  var n=nightsCount(),cur=LEVELS[0],next=null;
-  for(var i=0;i<LEVELS.length;i++){if(n>=LEVELS[i].at){cur=LEVELS[i];next=LEVELS[i+1]||null}}
-  document.getElementById('lvlName').textContent=cur.n;
-  document.getElementById('lvlNext').textContent=next?(next.at-n)+' more night'+((next.at-n)===1?'':'s')+' to '+next.n:'Constellation complete';
-  document.getElementById('lvlBar').style.width=Math.min(100,Math.round(n/30*100))+'%';
-}
-function renderBadges(){
-  var n=nightsCount(),st=streak();
-  var B=[
-    {i:'🕯',n:'First night',ok:n>=1},
-    {i:'🔥',n:'3-night streak',ok:st>=3},
-    {i:'🗝',n:'10 cards',ok:G.cards>=10},
-    {i:'🌙',n:'Went deeper',ok:n>=3},
-    {i:'📖',n:'First page',ok:G.book.length>=1},
-    {i:'🌅',n:'Dreamers',ok:n>=7},
-    {i:'💞',n:'7-night streak',ok:st>=7},
-    {i:'✦',n:'30 nights',ok:n>=30}
-  ];
-  document.getElementById('badgeRow').innerHTML=B.map(function(b){return '<div class="badge'+(b.ok?'':' off')+'"><div class="bi">'+b.i+'</div><div class="bn">'+b.n+'</div></div>'}).join('');
-}
+function renderLevel(){var n=nightsCount(),c=LEVELS[0],nx=null;
+  for(var i=0;i<LEVELS.length;i++){if(n>=LEVELS[i].at){c=LEVELS[i];nx=LEVELS[i+1]||null}}
+  document.getElementById('lvlName').textContent=c.n;
+  document.getElementById('lvlNext').textContent=nx?(nx.at-n)+' more night'+((nx.at-n)===1?'':'s')+' to '+nx.n:'Constellation complete';
+  document.getElementById('lvlBar').style.width=Math.min(100,Math.round(n/30*100))+'%'}
+function renderBadges(){var n=nightsCount(),st=streak();
+  var B=[{i:'🕯',n:'First night',ok:n>=1},{i:'💬',n:'Languages known',ok:!!(G.lang.a&&G.lang.b)},{i:'🧭',n:'Types named',ok:!!(G.ennea.a&&G.ennea.b)},{i:'🔥',n:'3-night streak',ok:st>=3},{i:'📖',n:'First page',ok:G.book.length>=1},{i:'🗝',n:'20 cards',ok:G.cards>=20},{i:'💞',n:'7-night streak',ok:st>=7},{i:'✦',n:'30 nights',ok:n>=30}];
+  document.getElementById('badgeRow').innerHTML=B.map(function(b){return '<div class="badge'+(b.ok?'':' off')+'"><div class="bi">'+b.i+'</div><div class="bn">'+b.n+'</div></div>'}).join('')}
 
 /* ── init ── */
 document.getElementById('pillowsSetup').innerHTML=pillowsSVG(220);
-if(G.a&&G.b){goTable()}else{fillSetup();show('g-setup')}
+if(G.a&&G.b){nextProfileStep()}else{fillSetup();show('g-setup')}
 </script>
 </body>
 </html>
