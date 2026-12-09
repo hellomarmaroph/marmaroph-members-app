@@ -292,12 +292,13 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .bgd{position:absolute;height:auto;transform:rotate(var(--r));animation:bgFloat 16s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(232,154,184,.35))}
 @keyframes bgFloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-16px) rotate(calc(var(--r) + 8deg))}}
 .hands-hero{display:flex;justify-content:center;margin:14px 0 4px}
-.hands-hero img{animation:breatheHeart 19s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(232,154,184,.5))}
+.hands-hero img{animation:dfloat1 8s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(230,185,143,.25))}
 @keyframes breatheHeart{0%{transform:scale(.9)}21%{transform:scale(1.08)}58%{transform:scale(1.08)}100%{transform:scale(.9)}}
 .note-hero{display:flex;justify-content:center;margin:10px 0 0}
 .note-float{animation:noteIn 4s ease-in-out infinite}
 @keyframes noteIn{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 .note-prompt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.4;color:#fff}
+#s-home .hello{font-size:28px;margin:4px 0 0}
 
 </style>
 </head>
@@ -516,8 +517,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="rule-label" style="margin-top:2px"><span class="eyebrow">The Sanctuary Club</span></div>
     <div class="hello">Hi, beautiful</div>
     <div style="position:relative;text-align:center;margin-top:0;padding:10px 0 8px">
-      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:56px;line-height:.94;color:#fff;text-shadow:0 2px 24px rgba(26,7,20,.35)">Sacred<br>Connection</div>
-      <div style="font-size:12px;font-weight:700;letter-spacing:.48em;text-transform:uppercase;color:var(--gold);margin-top:12px;text-shadow:0 1px 8px rgba(26,7,20,.4)">R I T U A L</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:38px;line-height:1;color:#fff;text-shadow:0 2px 24px rgba(26,7,20,.35)">Sacred Connection</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:8px;text-shadow:0 1px 8px rgba(26,7,20,.4)">R I T U A L</div>
     </div>
   </div>
 
@@ -2025,7 +2026,7 @@ function noteSVG(){
   '<path d="M111 52 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4z" fill="#c2407a"/></g></g>'+
   '<path d="M25 70 l-8 -6 M195 70 l8 -6 M25 132 l-8 6 M195 132 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 }
-function renderHands(){var h=document.getElementById('handsHero');if(h&&!h.innerHTML)h.innerHTML='<img src="img/sc-crystal-heart.svg" alt="" width="120">'}
+function renderHands(){var h=document.getElementById('handsHero');if(h&&!h.innerHTML)h.innerHTML='<img src="img/deco-sacred-gold.png" alt="" width="200" style="opacity:.6">'}
 
 /* ── Heart calendar: the only calendar ── */
 function heartPt(t){return [16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]}
@@ -2078,9 +2079,9 @@ function drawSunCal(){
 /* ── Floating crystal hearts and roses ── */
 function buildBgDeco(){
   var el=document.getElementById('bgDeco');if(!el||el.children.length)return;
-  var items=[['heart',6,8,70],['rose',84,6,80],['heart',88,34,46],['rose',-4,40,96],['heart',10,66,52],['rose',80,70,70],['heart',48,90,40],['rose',30,20,44],['heart',66,52,34],['rose',4,92,60]];
+  var items=[['rose',84,6,80],['rose',-4,40,96],['rose',80,70,70],['rose',30,20,44],['rose',4,92,60]];
   items.forEach(function(it,i){
-    var im=document.createElement('img');im.src='img/sc-'+(it[0]==='heart'?'crystal-heart':'rose')+'.svg';im.alt='';
+    var im=document.createElement('img');im.src='img/sc-rose.svg';im.alt='';
     im.className='bgd';im.style.left=it[1]+'%';im.style.top=it[2]+'%';im.style.width=it[3]+'px';
     im.style.setProperty('--r',(Math.round(Math.random()*50)-25)+'deg');
     im.style.animationDuration=(14+i*2.3)+'s';im.style.animationDelay=(-i*1.7)+'s';
