@@ -887,6 +887,42 @@
     .meta-item strong { font-size:12px; }
   }
 
+  /* ── PAIN POINT FIRST ── */
+  .intro-pain {
+    font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-weight:400;
+    font-size:clamp(21px,4.2vw,27px); line-height:1.4; color:var(--ink);
+    max-width:500px; margin:6px auto 10px; text-align:center;
+    animation:titleFadeIn 1.2s ease both;
+  }
+  .intro-pain strong { color:var(--copper); font-weight:500; }
+  .intro-pain-turn {
+    font-size:10px; font-weight:600; letter-spacing:0.26em; text-transform:uppercase;
+    color:var(--ink-faint); text-align:center; margin:4px 0 18px;
+    animation:titleFadeIn 1.2s ease 0.6s both;
+  }
+  .intro-pain-turn::before, .intro-pain-turn::after { content:' ✦ '; color:var(--copper); }
+
+  /* ── EARLY CTA + RESUME ── */
+  .intro-cta-early { display:flex; flex-direction:column; align-items:center; gap:10px; margin:8px 0 4px; }
+  .intro-cta-early .btn-start { animation:pulseGlow 3s ease 2s infinite; }
+  .btn-resume {
+    background:none; border:1px solid rgba(185,120,74,0.45); color:var(--copper);
+    font-family:'Montserrat',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.12em;
+    text-transform:uppercase; padding:10px 22px; border-radius:40px; cursor:pointer;
+  }
+  .btn-resume:hover { background:rgba(224,176,138,0.10); }
+
+  /* ── PROGRESS ENCOURAGEMENT ── */
+  .progress-msg {
+    max-width:600px; margin:8px auto 0; min-height:16px;
+    font-family:'Cormorant Garamond',Georgia,serif; font-style:italic;
+    font-size:15px; color:var(--copper); transition:opacity 0.4s ease;
+  }
+  .email-ready {
+    font-size:10px; font-weight:600; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--copper); margin-bottom:10px;
+  }
+
   /* ── TRANSPARENT MODE (embedded on the website) ── */
   html.is-transparent, html.is-transparent body {
     background:transparent !important;
@@ -921,6 +957,7 @@
     <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
     <div class="pct-text" id="pctText">0%</div>
   </div>
+  <div class="progress-msg" id="progressMsg"></div>
 </div>
 
 <div class="card">
@@ -932,6 +969,8 @@
     <div class="intro-scroll-wrap">
       <div class="intro-sticky-header">
         <img class="brand-logo copper-logo" id="copper-logo" src="logo-copper.png" alt="Marmaroph" style="display:block; width:110px; margin:0 auto 10px;" />
+        <p class="intro-pain">When your whole life rests on one thing, a partner, a goal, the life you pictured at 30, the fear of losing it keeps your body <strong>on alert</strong>.</p>
+        <div class="intro-pain-turn">There is a lighter way to live.</div>
         <div class="intro-universe-title">Build a life of Balance</div>
         <div class="intro-universe-sub" style="display:block">across all pillars of your life</div>
       </div>
@@ -942,6 +981,10 @@
           <canvas id="universeCanvas" aria-label="A galaxy of women zooming into your own solar system of wellness pillars" role="img"></canvas>
         </div>
         <div class="universe-caption" id="universeCaption" aria-live="polite"></div>
+        <div class="intro-cta-early">
+          <button class="btn-start" onclick="startQuiz()">Find My Ritual · 4 Min →</button>
+          <button class="btn-resume" id="btnResume" style="display:none" onclick="resumeQuiz()"></button>
+        </div>
       </div>
     </div>
 
@@ -966,7 +1009,6 @@
       <!-- ── Value Proposition ── -->
       <div class="intro-value-box">
         <p>
-          When your whole life rests on one thing, a partner, a goal, the life you pictured at 30, the fear of losing it keeps your body <strong>on alert</strong>.<br><br>
           Daily 10 to 15 minute rituals nourish <strong>every pillar of your life</strong>, one at a time, starting with your purpose.<br><br>
           With a <strong>Ritual Sister</strong> beside you.<br><br>
           <strong>Do this test to find out.</strong>
@@ -1212,6 +1254,7 @@
   <!-- ═══ EMAIL GATE ═══ -->
   <div class="screen" id="s-email">
     <button class="back-btn" onclick="goBack('email')">← Back</button>
+    <div class="email-ready">✦ Your ritual is ready</div>
     <h2 class="email-heading">Where should we send your <strong>diagnosis?</strong></h2>
     <p class="email-sub">Enter your name and choose how you'd like to receive your personalised ritual result, so you can come back to it anytime.</p>
     <div class="field-group">
@@ -1426,9 +1469,9 @@
     }
     function loop(){
       spawnStar();
-      setTimeout(loop, 2000 + Math.random()*4000);
+      setTimeout(loop, 700 + Math.random()*1500);
     }
-    setTimeout(loop, 1000);
+    setTimeout(loop, 400);
   })();
 
   /* ── CELESTIAL BACKGROUND — website light sky ──
@@ -1461,7 +1504,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       stars = [];
-      var n = Math.round(W * H / 5200);
+      var n = Math.round(W * H / 2600);
       for (var i = 0; i < n; i++) {
         var r = Math.random();
         stars.push({
@@ -1527,7 +1570,7 @@
       for (var i = 0; i < stars.length; i++) {
         var s = stars[i];
         var tw = reduce ? 0.8 : (0.55 + 0.45 * Math.sin(t * s.sp + s.ph));
-        var a = s.a * tw * 0.4;
+        var a = s.a * tw * 0.5;
         ctx.globalAlpha = a;
         ctx.fillStyle = s.warm ? '#c9a24e' : '#087a87';
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
@@ -1616,6 +1659,14 @@
     var pct = Math.round((q / TOTAL) * 100);
     document.getElementById('progressBar').style.width = pct + '%';
     document.getElementById('pctText').textContent = pct + '%';
+    var MSGS = { 1:'Be honest, there are no wrong answers.', 4:'Lovely. Your universe is starting to appear.', 6:'A third of the way there.',
+                 8:'Halfway. Your pillars are taking shape.', 11:'Only five more to go.', 13:'Almost there. Your ritual is nearly ready.',
+                 15:'Last one. Your ritual is waiting for you.' };
+    var pm = document.getElementById('progressMsg');
+    if (pm) {
+      var m = ''; for (var k = q; k >= 1; k--) if (MSGS[k]) { m = MSGS[k]; break; }
+      pm.textContent = m;
+    }
   }
 
   function startQuiz() {
@@ -1634,7 +1685,57 @@
     el.classList.add('selected');
     answers[q] = type;
     document.getElementById('nx-' + q).classList.add('on');
+    saveProgress(q);
+    // gently move on to the next question
+    clearTimeout(window._autoNext);
+    window._autoNext = setTimeout(function(){
+      var scr = document.getElementById('s-' + q);
+      if (scr && scr.classList.contains('active') && answers[q] === type) document.getElementById('nx-' + q).click();
+    }, 550);
   }
+
+  /* ── PROGRESS SAVE & RESUME ── */
+  var PROGRESS_KEY = 'marmaroph_quiz_progress';
+  function saveProgress(q) {
+    try {
+      var picks = {};
+      Object.keys(answers).forEach(function(k){
+        var opts = document.getElementById('o-' + k).querySelectorAll('.opt');
+        for (var i = 0; i < opts.length; i++) if (opts[i].classList.contains('selected')) picks[k] = i;
+      });
+      var n = parseInt(String(q).replace('q',''), 10) || 1;
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify({ answers: answers, picks: picks, q: Math.min(15, n + 1), at: Date.now() }));
+    } catch(e) {}
+  }
+  function clearProgress() { try { localStorage.removeItem(PROGRESS_KEY); } catch(e) {} }
+  function loadProgress() {
+    try {
+      var d = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
+      if (!d || !d.answers || Date.now() - d.at > 1000 * 60 * 60 * 24 * 14) return null;
+      return d;
+    } catch(e) { return null; }
+  }
+  function resumeQuiz() {
+    var d = loadProgress();
+    if (!d) { startQuiz(); return; }
+    Object.keys(d.answers).forEach(function(k){ answers[k] = d.answers[k]; });
+    Object.keys(d.picks || {}).forEach(function(k){
+      var opts = document.getElementById('o-' + k).querySelectorAll('.opt');
+      if (opts[d.picks[k]]) opts[d.picks[k]].classList.add('selected');
+      document.getElementById('nx-' + k).classList.add('on');
+    });
+    startQuiz();
+    var q = d.q || 1;
+    if (q > 1) { show('s-q' + q); setProgress(q); }
+  }
+  (function offerResume(){
+    var d = loadProgress();
+    var btn = document.getElementById('btnResume');
+    if (d && btn && Object.keys(d.answers).length > 0) {
+      btn.textContent = '✦ Continue where you left off · Question ' + (d.q || 1);
+      btn.style.display = '';
+    }
+  })();
 
   function goNext(next) {
     if (next === 'email') {
@@ -1927,6 +2028,7 @@
 
     var labels = { A: 'Energized Mornings', M: 'Mindful Eating', Q: 'Quiet Abundance' };
     var links = { A: 'https://www.marmaroph.com/homewellnessthemes/essential-mornings', M: 'https://www.marmaroph.com/homewellnessthemes/mindful-eating-home-wellness-ritual', Q: 'https://www.marmaroph.com/homewellnessthemes/quiet-abundance' };
+    clearProgress();
     sendToWixCRM(name, email, whatsapp, labels[ritual]);
     sendDiagnosisEmail(name, email, ritual);
     show('s-result-' + ritual);
@@ -1999,6 +2101,8 @@
   }
 
   function retake() {
+    clearProgress();
+    var rb = document.getElementById('btnResume'); if (rb) rb.style.display = 'none';
     scores.A = 0; scores.M = 0; scores.Q = 0; scores.N = 0;
     Object.keys(answers).forEach(function(k){ delete answers[k]; });
     document.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('selected'); });
@@ -2297,7 +2401,7 @@
       ], { duration: dur, easing: 'ease-out' });
       setTimeout(function() { el.remove(); }, dur + 50);
     }
-    setInterval(launchStar, 3000 + Math.random() * 4000);
+    setInterval(launchStar, 1400 + Math.random() * 900);
     setTimeout(launchStar, 800);
     setTimeout(launchStar, 2200);
 
@@ -2367,7 +2471,7 @@
       { name:'NOURISH', color:'#3f9e6f', ritual:'MINDFUL EATING',     moons:['Nutrition','Self-care','Rest'], a0: 2.6, sp: 0.16, active: true },
       { name:'MOVE',    color:'#d2894a', ritual:'ENERGIZED MORNINGS', moons:['Cardio','Dance','Strength'],    a0: 4.3, sp: 0.12, active: true },
       { name:'PROSPER', color:'#b8912e', ritual:'QUIET ABUNDANCE',    moons:['Work','Finance','Growth'],      a0: 5.6, sp: 0.09, active: true },
-      { name:'CONNECT', color:'#c26a84', ritual:'',                   moons:['Partner','Family','Friends'],   a0: 0.9, sp: 0.07, active: false }
+      { name:'CONNECT', color:'#c26a84', ritual:'SACRED CONNECTION · SOON', moons:['Partner','Family','Friends'],   a0: 0.9, sp: 0.07, active: false }
     ];
 
     // ── Captions ──
@@ -2375,7 +2479,7 @@
       { at: 0,    main: 'A galaxy of women, <em>each one a radiance.</em>', sub: 'Every Marma sister is building a life that rests on more than one thing.' },
       { at: 5.2,  main: 'In this galaxy, <em>you are not just a star.</em>', sub: '' },
       { at: 8.4,  main: 'You are a universe. <em>Purpose is your sun.</em>', sub: 'Purpose and Ground sit at the centre. Everything else orbits around them.' },
-      { at: 12.6, main: 'Each orbit is a ritual. <em>Each ritual nourishes a pillar.</em>', sub: 'Quiet Abundance for your money, Mindful Eating for your body, Energized Mornings for your energy.' },
+      { at: 12.6, main: 'Each orbit is a ritual. <em>Each ritual nourishes a pillar.</em>', sub: 'Quiet Abundance for your money, Mindful Eating for your body, Energized Mornings for your energy. New orbits keep opening.' },
       { at: 17.2, main: 'And you never do it <em>alone.</em>', sub: 'A Ritual Sister practices the ritual with you.' },
       { at: 21.4, main: 'Which pillar of your life <em>needs you now?</em>', sub: 'Tap the sky to watch again' }
     ];
@@ -2523,8 +2627,8 @@
       // ── SOLAR SYSTEM ──
       var sAlpha = fade(t, 8.0, 9.8);
       if (sAlpha > 0.01) {
-        var sunR = S * 0.09;
-        var orbitBase = S * 0.215, orbitStep = S * 0.075, flat = 0.6;
+        var sunR = S * 0.072;
+        var orbitBase = S * 0.135, orbitStep = S * 0.05, flat = 0.6, EXTRA_ORBITS = 3;
         var orbitsOn = fade(t, 11.6, 13.2);
         var planetsOn = fade(t, 12.4, 14.4);
         var sisterOn = fade(t, 17.2, 18.6);
@@ -2539,6 +2643,24 @@
           if (!PLANETS[o].active) ctx2.setLineDash([3, 5]);
           ctx2.beginPath(); ctx2.ellipse(cx, cy, orx, ory, 0, 0, Math.PI * 2); ctx2.stroke();
           ctx2.setLineDash([]);
+        }
+
+        // more orbits: new rituals opening
+        for (var eo = 0; eo < EXTRA_ORBITS; eo++) {
+          var oi = PLANETS.length + eo;
+          var erx = orbitBase + oi * orbitStep, ery = erx * flat;
+          ctx2.globalAlpha = sAlpha * orbitsOn * 0.32;
+          ctx2.strokeStyle = 'rgba(185,120,74,0.55)'; ctx2.lineWidth = 0.7;
+          ctx2.setLineDash([2, 6]);
+          ctx2.beginPath(); ctx2.ellipse(cx, cy, erx, ery, 0, 0, Math.PI * 2); ctx2.stroke();
+          ctx2.setLineDash([]);
+          var ea = 1.3 + eo * 2.2 + (reduceMotion ? 0 : t * (0.06 - eo * 0.012));
+          var ex = cx + erx * Math.cos(ea), ey = cy + ery * Math.sin(ea);
+          var tw2 = 0.55 + 0.45 * Math.sin(t * 2 + eo);
+          ctx2.globalAlpha = sAlpha * planetsOn * tw2 * 0.8;
+          ctx2.fillStyle = '#b08fd4';
+          ctx2.fillRect(ex - 4, ey - 0.4, 8, 0.8); ctx2.fillRect(ex - 0.4, ey - 4, 0.8, 8);
+          ctx2.beginPath(); ctx2.arc(ex, ey, 1.6, 0, Math.PI * 2); ctx2.fill();
         }
 
         // sun: PURPOSE + GROUND
@@ -2556,7 +2678,7 @@
         ctx2.beginPath(); ctx2.arc(cx, cy, Math.max(0.1, sunR * sp2), 0, Math.PI * 2); ctx2.fill();
         ctx2.globalAlpha = sAlpha * fade(t, 9.4, 10.6);
         ctx2.fillStyle = '#ffffff'; ctx2.textAlign = 'center'; ctx2.textBaseline = 'middle';
-        ctx2.font = '700 ' + Math.max(8, Math.round(S * 0.021)) + 'px Montserrat, sans-serif';
+        ctx2.font = '700 ' + Math.max(7, Math.round(S * 0.018)) + 'px Montserrat, sans-serif';
         ctx2.fillText('PURPOSE', cx, cy - sunR * 0.16);
         ctx2.font = '500 ' + Math.max(7, Math.round(S * 0.016)) + 'px Montserrat, sans-serif';
         ctx2.fillStyle = 'rgba(255,255,255,0.8)';
@@ -2571,7 +2693,7 @@
           var orx = orbitBase + o * orbitStep, ory = orx * flat;
           var ang = pl.a0 + (reduceMotion ? 0 : t * pl.sp);
           var px = cx + orx * Math.cos(ang), py = cy + ory * Math.sin(ang);
-          var hs = S * (pl.active ? 0.026 : 0.02);
+          var hs = S * (pl.active ? 0.023 : 0.018);
           heart(px, py, hs, pl.color, on * (pl.active ? 1 : 0.6));
           ctx2.globalAlpha = on * (pl.active ? 0.95 : 0.55);
           ctx2.font = '700 ' + Math.max(7, Math.round(S * 0.016)) + 'px Montserrat, sans-serif';
@@ -2594,8 +2716,8 @@
             }
           }
           if (pl.ritual) {
-            var labelAng = [2.55, 0.95, 1.8][o];
-            orbitText(pl.ritual, cx, cy, orx, ory, labelAng, Math.max(6.5, S * 0.0145), pl.color, on * fade(t, 13.2, 14.6) * 0.9);
+            var labelAng = [2.6, 0.9, 1.75, 2.25][o];
+            orbitText(pl.ritual, cx, cy, orx, ory, labelAng, Math.max(6, S * 0.0128), pl.color, on * fade(t, 13.2, 14.6) * (pl.active ? 0.9 : 0.55));
           }
         }
 
