@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Marmaroph — Sacred Connection Ritual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a0714;--navy-mid:#2a0a20;--navy-light:#3b0a2c;
+  --gold:#e6b98f;--gold-light:#f3d6bd;--gold-soft:rgba(230,185,143,.55);
+  --sky:#e89ab8;--glass:rgba(255,255,255,.05);--glass-border:rgba(230,185,143,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Montserrat',sans-serif;font-weight:300;background:radial-gradient(140% 90% at 50% 0%,#5a0f3e 0%,#3b0a24 38%,#24071a 70%,#14050f 100%);color:#fff;position:relative;overflow:hidden}
+canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.screen{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;padding:0 0 80px;z-index:10;display:none;-webkit-overflow-scrolling:touch}
+.screen.active{display:block}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:300}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--sky);text-align:center}
+.rule-label{display:flex;align-items:center;gap:14px;justify-content:center;margin:18px 20px 10px;position:relative;z-index:4}
+.rule-label::before,.rule-label::after{content:'';height:1px;width:34px;background:var(--gold-soft)}
+.sec-rule{display:flex;align-items:center;justify-content:center;margin:16px 0}
+.sr-ico{font-size:12px;color:var(--gold-soft);letter-spacing:4px}
+.hello{font-family:'Cormorant Garamond',serif;font-size:44px;font-style:italic;color:var(--gold);text-align:center;margin:6px 0 4px;letter-spacing:.03em}
+.sec-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-style:italic;font-weight:400;color:var(--gold);text-align:center;margin:24px 18px 5px;line-height:1.25}
+.sec-title-sub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);text-align:center;margin-bottom:10px}
+.glass{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:16px 18px;margin:10px 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.glass-card{background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:16px;padding:18px;margin:10px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 24px;border-radius:12px;font-size:12px;font-weight:600;letter-spacing:.06em;cursor:pointer;border:none;transition:.25s;font-family:'Montserrat',sans-serif}
+.btn-primary{background:linear-gradient(135deg,#e6b98f 0%,#d79c86 40%,#a8596a 80%,#c27a7a 100%);color:#2a0717;box-shadow:0 4px 24px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.25) inset}
+.btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--glass-border)}
+.sun-cal-wrap{display:flex;justify-content:center;padding:6px 0}
+.sun-cal-wrap canvas{cursor:default}
+.stage-head{display:flex;align-items:center;justify-content:space-between;padding:56px 18px 10px;position:relative;z-index:5}
+.back-link{font-size:11px;color:var(--gold-soft);background:rgba(255,255,255,.06);border:1px solid var(--glass-border);padding:7px 14px;border-radius:20px;cursor:pointer}
+.stage-count{font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.35)}
+.month-cal{margin:0 18px;background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden;padding:6px 6px 12px}
+.mc-head{display:grid;grid-template-columns:repeat(7,1fr)}
+.mc-head span{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);text-align:center;padding:9px 0}
+.mc-body{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mc-day{font-family:'Cormorant Garamond',serif;font-size:15px;color:rgba(255,255,255,.35);width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;margin:0 auto;cursor:default;transition:all .2s;position:relative;flex-direction:column}
+.mc-day.done{background:rgba(230,185,143,.15);color:var(--gold)}
+.mc-day.done::after{content:"✓";font-size:7px;color:var(--gold);position:absolute;bottom:2px}
+.mc-day.today{border:1.5px solid var(--gold);color:#fff;font-weight:600;background:rgba(230,185,143,.08)}
+.mc-day.empty{background:transparent}
+.quiz-wrap{padding:0 18px}
+.quiz-q{font-size:14px;font-weight:600;color:#fff;margin-bottom:12px;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:6px}
+.quiz-opt{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;transition:.2s}
+.quiz-opt:active{background:rgba(230,185,143,.08)}
+.quiz-opt.sel{background:rgba(230,185,143,.1);border-color:var(--gold);color:#fff}
+.quiz-opt-h{font-size:13px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:2px}
+.quiz-opt-d{font-size:11px;color:rgba(255,255,255,.45)}
+.quiz-step{display:none}.quiz-step.on{display:block}
+.quiz-result{display:none;text-align:center;padding:14px 0}
+.quiz-result.show{display:block}
+.qr-letter{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:200;color:var(--gold);line-height:1}
+.qr-name{font-size:17px;font-weight:700;color:#fff;margin:6px 0 13px}
+.diag-wrap{padding:0 18px}
+.diag-q{margin-bottom:18px}
+.diag-label{font-size:11px;font-weight:600;color:var(--gold);margin-bottom:8px;letter-spacing:.04em}
+.diag-opts{display:flex;flex-direction:column;gap:5px}
+.diag-opt{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:12px;color:rgba(255,255,255,.7);cursor:pointer;text-align:left;transition:.2s}
+.diag-opt:active{background:rgba(230,185,143,.08)}
+.diag-opt.sel{background:rgba(230,185,143,.1);border-color:var(--gold);color:#fff}
+.diag-result{background:rgba(232,154,184,.06);border:1px solid rgba(232,154,184,.15);border-radius:16px;padding:20px;margin:14px 0;display:none}
+.diag-result.show{display:block}
+.dr-score{font-family:'Cormorant Garamond',serif;font-size:42px;color:var(--gold);text-align:center;line-height:1}
+.dr-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);text-align:center;margin:6px 0 12px}
+.dr-body{font-size:13px;line-height:1.8;color:rgba(255,255,255,.8)}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.ck-dot{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:.2s}
+.check-item.checked .ck-dot{background:var(--gold);border-color:var(--gold);color:#1a0714}
+.ck-text{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6}
+.lesson-card{margin:10px 18px;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden}
+.lc-cat{font-size:8px;letter-spacing:.35em;text-transform:uppercase;padding:10px 16px;background:rgba(255,255,255,.03);color:var(--gold)}
+.lc-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;padding:14px 16px 8px;line-height:1.2;color:#fff;font-style:italic}
+.lc-body{font-size:13px;line-height:1.85;padding:0 16px 14px;color:rgba(255,255,255,.75)}
+.lc-quote{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--gold-soft);padding:12px 16px;border-top:1px solid var(--glass-border);text-align:center;line-height:1.6}
+.mindset-pair{margin:10px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mp-side{background:rgba(255,255,255,.03);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.7}
+.mp-old{border-left:2px solid rgba(255,80,80,.3);color:rgba(255,255,255,.5)}
+.mp-new{border-left:2px solid var(--gold);color:rgba(255,255,255,.85)}
+.mp-label{font-size:8.5px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:6px}
+.mp-old .mp-label{color:rgba(255,80,80,.5)}
+.mp-new .mp-label{color:var(--gold)}
+.expense-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:10px;margin-bottom:6px}
+.expense-name{font-size:12px;font-weight:500;color:rgba(255,255,255,.8)}
+.expense-amt{font-size:12px;color:var(--gold);font-weight:600}
+.expense-date{font-size:9px;color:rgba(255,255,255,.25);margin-left:8px}
+.sav-bar-wrap{height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:6px 0}
+.sav-bar{height:100%;background:linear-gradient(90deg,var(--sky),var(--gold));border-radius:4px;transition:width .5s}
+.countdown-box{text-align:center;padding:20px 18px}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:#fff}
+.cd-unit{font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.35)}
+.done-hero{text-align:center;padding:60px 20px 20px}
+.done-star{font-size:52px;margin-bottom:12px}
+.done-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;font-style:italic;color:#fff;line-height:1.2;margin-bottom:6px}
+.done-day{font-size:10px;letter-spacing:.25em;color:var(--gold-soft)}
+.done-quote{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:rgba(255,255,255,.7);text-align:center;padding:14px 28px;line-height:1.75}
+.bowl-circle{width:190px;height:190px;border-radius:50%;margin:14px auto 6px;border:2px solid rgba(230,185,143,.4);box-shadow:0 0 0 8px rgba(230,185,143,.06),0 0 60px rgba(230,185,143,.1),0 18px 40px rgba(26,7,20,.5);background:radial-gradient(circle at 40% 35%,rgba(230,185,143,.12),rgba(26,7,20,.4));display:flex;align-items:center;justify-content:center;font-size:64px;color:var(--gold)}
+.finp{width:100%;border:1.5px solid rgba(255,255,255,.1);border-radius:8px;padding:10px 12px;font-size:14px;color:#fff;background:rgba(255,255,255,.04);transition:border-color .2s;font-family:inherit}
+.finp:focus{border-color:var(--gold);outline:none}
+.finp::placeholder{color:rgba(255,255,255,.25)}
+.flbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:4px}
+.fgrp{margin-bottom:11px}
+.refl-ta{width:100%;min-height:60px;border:1.5px solid rgba(255,255,255,.1);border-radius:8px;padding:10px 12px;font-size:13px;color:#fff;resize:none;background:rgba(255,255,255,.03);font-family:inherit}
+.refl-ta:focus{border-color:var(--gold);outline:none}
+.refl-q-box{background:rgba(232,154,184,.06);border-left:3px solid var(--sky);border-radius:0 8px 8px 0;padding:10px 13px;margin-bottom:10px}
+.refl-ql{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+.refl-qt{font-size:12px;font-style:italic;color:rgba(255,255,255,.7);line-height:1.6}
+#splashLoader{position:fixed;inset:0;z-index:100;background:#16060f;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+#splashLoader.hide{opacity:0;pointer-events:none}
+.sl-veil{position:absolute;inset:0;background:rgba(26,7,20,.35);z-index:1}
+.sl-inner{position:relative;z-index:2;text-align:center;padding:0 24px;width:100%}
+.sl-logo{font-family:'Cormorant Garamond',serif;font-size:32px;font-style:italic;color:#fff;margin-bottom:6px;text-shadow:0 2px 20px rgba(26,7,20,.7)}
+.sl-sub{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.sl-spinner{width:28px;height:28px;border:2px solid rgba(230,185,143,.2);border-top-color:var(--gold);border-radius:50%;animation:slSpin .9s linear infinite;margin:16px auto 0}
+@keyframes slSpin{to{transform:rotate(360deg)}}
+.wa-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px 20px;margin:10px 18px;text-align:center}
+.wa-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-style:italic;color:var(--gold);margin-bottom:10px}
+.wa-body{font-size:13px;line-height:1.75;color:rgba(255,255,255,.6);margin-bottom:14px}
+.body-copy{font-size:13px;line-height:1.85;color:rgba(255,255,255,.7);padding:0 18px}
+.deco-art{display:flex;justify-content:center;padding:10px 0;pointer-events:none}
+.deco-art img{display:block;max-width:100%;height:auto;opacity:.55;filter:drop-shadow(0 0 18px rgba(230,185,143,.25))}
+.deco-art.float1{animation:dfloat1 8s ease-in-out infinite}
+.deco-art.float2{animation:dfloat2 10s ease-in-out infinite}
+.deco-art.float3{animation:dfloat3 12s ease-in-out infinite}
+@keyframes dfloat1{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(.5deg)}}
+@keyframes dfloat2{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(-.4deg)}}
+@keyframes dfloat3{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-5px) rotate(.3deg)}66%{transform:translateY(-3px) rotate(-.3deg)}}
+/* Dinner countdown ring */
+.dinner-ring{position:relative;width:220px;height:220px;margin:0 auto}
+.dinner-ring canvas{display:block}
+.dinner-ring-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dinner-ring-inner .cd-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:#fff;line-height:1}
+.dinner-ring-inner .cd-unit{font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.35)}
+/* Shooting stars */
+.shooting-star{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;pointer-events:none;z-index:1;opacity:0}
+footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.12);text-align:center;padding:18px 0;margin-top:10px}
+/* Progress bar */
+.progress-wrap{margin:0 18px;position:relative;z-index:4}
+.progress-meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
+.progress-meta b{color:var(--gold)}
+.progress-track{height:7px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;border:1px solid var(--glass-border)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sky),var(--gold));width:0%;transition:width 1.4s cubic-bezier(.4,0,.2,1);border-radius:10px}
+.day-strip{display:flex;align-items:baseline;justify-content:center;gap:18px;margin:14px 0 0;position:relative;z-index:4}
+.day-strip .dn{font-family:'Cormorant Garamond',serif;font-size:50px;font-weight:300;line-height:1;color:#fff}
+.day-strip .dn span{font-size:16px;color:rgba(255,255,255,.45)}
+.day-strip .chip{background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:20px;padding:5px 14px;font-size:9px;font-weight:700;letter-spacing:.15em;color:var(--gold-soft);transform:translateY(-8px)}
+/* Month picker (dropdown style) */
+.month-pick{padding:0 18px;margin-top:10px}
+.month-pick .glass-card{margin:0;padding:16px}
+.month-pick-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.month-pick select{width:100%;padding:12px 14px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 5l3 3 3-3' stroke='rgba(255,255,255,0.4)' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;transition:border-color .2s}
+.month-pick select:focus{outline:none;border-color:var(--gold)}
+.month-pick select option{background:var(--navy);color:#fff}
+.month-pick .yr-sel{width:90px}
+/* Before photo on Space page */
+.before-photo-wrap{padding:0 18px;margin-top:14px}
+.before-photo-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:14px;text-align:center}
+.before-photo-card img{width:100%;border-radius:10px;margin-bottom:8px}
+.before-photo-card .bp-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-soft)}
+/* Ritual timeline */
+.rtl{position:relative;padding-left:32px;margin:14px 22px 0}
+.rtl::before{content:'';position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--gold),var(--sky),rgba(255,255,255,.08))}
+.rtl-node{position:relative;margin-bottom:18px}
+.rtl-node:last-child{margin-bottom:0}
+.rtl-dot{position:absolute;left:-27px;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid var(--glass-border);background:var(--navy);display:flex;align-items:center;justify-content:center}
+.rtl-dot svg{width:8px;height:8px}
+.rtl-step{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.rtl-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:#fff;line-height:1.2;margin-bottom:2px}
+.rtl-desc{font-size:11px;color:rgba(255,255,255,.45);line-height:1.6}
+/* Themed icon circle */
+.ico-circle{width:42px;height:42px;border-radius:50%;background:rgba(230,185,143,.08);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ico-circle svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* Flow card */
+.flow-card{background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:14px;padding:16px 18px;margin:8px 18px;display:flex;gap:14px;align-items:flex-start}
+.flow-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold-soft);line-height:1;flex-shrink:0;width:28px;text-align:center}
+.flow-body{flex:1}
+.flow-title{font-size:12px;font-weight:700;color:var(--gold);margin-bottom:3px;letter-spacing:.06em}
+.flow-desc{font-size:11px;color:rgba(255,255,255,.5);line-height:1.65}
+/* Arrow connector */
+.flow-arrow{display:flex;justify-content:center;padding:2px 0;color:rgba(230,185,143,.3)}
+.flow-arrow svg{width:16px;height:16px}
+/* Tool overlay */
+.tool-overlay{position:fixed;inset:0;z-index:200;background:#16060f;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.tool-overlay.open{transform:translateY(0)}
+.to-bar{display:flex;align-items:center;justify-content:space-between;padding:54px 16px 10px;background:rgba(26,7,20,.95);border-bottom:1px solid var(--glass-border);flex-shrink:0}
+.to-title{font-size:12px;font-weight:600;color:#fff;letter-spacing:.08em}
+.to-close{width:32px;height:32px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:50%;cursor:pointer;color:rgba(255,255,255,.6);font-size:16px;display:flex;align-items:center;justify-content:center}
+.tool-overlay iframe{flex:1;border:none;width:100%;background:#16060f}
+#toolLoader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;background:#16060f;transition:opacity .4s}
+#toolLoader.hide{opacity:0;pointer-events:none}
+#toolLoader .sl-spinner{width:28px;height:28px;border:2px solid rgba(230,185,143,.2);border-top-color:var(--gold);border-radius:50%;animation:slSpin .9s linear infinite}
+/* Hub grid & cards */
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px;position:relative;z-index:4}
+.hub-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;padding:17px 15px;cursor:pointer;text-align:left;transition:all .3s ease;font-family:'Montserrat',sans-serif;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hub-card:hover{background:rgba(212,132,154,.1);border-color:rgba(212,132,154,.45);transform:translateY(-2px)}
+.hub-card:active{transform:scale(.97)}
+.hub-card .hc-s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold);margin-bottom:7px}
+.hub-card .hc-title{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+.hub-card .hc-sub{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.55)}
+.hub-card.wide{grid-column:1/-1}
+.hub-card.locked{opacity:.55;cursor:default}
+.hub-card.locked:hover{transform:none;background:var(--glass);border-color:var(--glass-border)}
+/* Reflect card */
+.reflect-card{background:rgba(212,132,154,.06);border:1px solid rgba(212,132,154,.15);border-radius:14px;padding:20px 16px;margin-top:16px}
+.reflect-card h4{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);margin-bottom:4px;font-style:italic}
+.reflect-card p{font-size:11.5px;color:rgba(255,255,255,.6);line-height:1.7}
+/* Day 30 compare */
+.reflect-compare{display:flex;gap:12px;margin-top:14px}
+.reflect-compare .rc-col{flex:1;border-radius:12px;padding:14px 12px}
+.reflect-compare .rc-day1{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.reflect-compare .rc-day30{background:rgba(230,185,143,.08);border:1px solid rgba(230,185,143,.2)}
+.reflect-compare .rc-label{font-family:Montserrat,sans-serif;font-size:8px;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.4);margin-bottom:8px}
+.reflect-compare .rc-day30 .rc-label{color:var(--gold)}
+.reflect-compare .rc-text{font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(255,255,255,.75);line-height:1.6;font-style:italic}
+.reflect-compare .rc-day30 .rc-text{color:var(--gold)}
+/* Check-in banner */
+.checkin-banner{background:rgba(212,132,154,.08);border:1px solid rgba(212,132,154,.15);border-radius:14px;padding:18px 16px;margin-top:16px;position:relative}
+.checkin-banner .cb-day{font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:rgba(212,132,154,.7);margin-bottom:6px}
+.checkin-banner .cb-title{font-family:'Cormorant Garamond',serif;font-size:17px;color:#fff;margin-bottom:6px;font-style:italic}
+.checkin-banner .cb-body{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.7}
+.checkin-banner .cb-close{position:absolute;top:10px;right:12px;background:none;border:none;color:rgba(255,255,255,.3);font-size:16px;cursor:pointer}
+/* Milestone card */
+.milestone-card{background:linear-gradient(135deg,rgba(230,185,143,.1),rgba(212,132,154,.06));border:1px solid rgba(243,214,189,.15);border-radius:14px;padding:16px;margin-top:16px;text-align:center}
+.milestone-card .ms-icon{font-size:28px;margin-bottom:6px}
+.milestone-card .ms-title{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);font-style:italic}
+.milestone-card .ms-body{font-size:11px;color:rgba(255,255,255,.6);line-height:1.7;margin-top:4px}
+
+/* ── JP flag utilities ── */
+.mm-jp-only{display:none !important}
+body.mm-jp .mm-jp-only{display:block !important}
+body.mm-jp .mm-jp-only.mm-jp-flex{display:flex !important}
+body.mm-jp .mm-jp-only.mm-jp-inline{display:inline !important}
+body.mm-jp .mm-jp-hide{display:none !important}
+
+/* ── Journey | Practice tab bar ── */
+.jp-tab-bar{display:flex;gap:0;margin:10px 18px 6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:3px;position:relative;z-index:6}
+.jp-tab{flex:1;padding:10px 0;text-align:center;font-size:11px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.45);border-radius:11px;cursor:pointer;transition:all .25s;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:none;background:none}
+.jp-tab.active{background:rgba(232,154,184,.12);color:var(--sky);font-weight:600;border:1px solid rgba(232,154,184,.2)}
+.jp-tab .jp-tab-ico{font-size:14px}
+
+/* ── Practice tool grid ── */
+.practice-grid-wrap{padding:0 18px}
+.practice-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.practice-tool-card{padding:16px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);cursor:pointer;text-align:left;min-height:44px;transition:background .2s,border-color .2s}
+.practice-tool-card:active{background:rgba(232,154,184,.08);border-color:rgba(232,154,184,.15)}
+.practice-tool-card .ptc-ico{font-size:22px;margin-bottom:8px}
+.practice-tool-card .ptc-title{font-size:11.5px;font-weight:500;color:rgba(255,255,255,.85);margin-bottom:3px;letter-spacing:.02em}
+.practice-tool-card .ptc-sub{font-size:9.5px;color:rgba(255,255,255,.4);line-height:1.4}
+.practice-tool-card.ptc-wide{grid-column:1/-1}
+.practice-section-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px;font-weight:600}
+/* ── Sacred Connection additions ── */
+.pill-connect{font-size:8px;letter-spacing:.2em;text-transform:uppercase;background:rgba(212,132,154,.14);color:#f0a9c0;padding:3px 12px;border-radius:16px;border:1px solid rgba(212,132,154,.3);font-weight:600}
+.expert{font-size:10px;padding:5px 12px;background:rgba(212,132,154,.1);border:1px solid rgba(212,132,154,.22);border-radius:20px;color:#f0b3c6}
+.deco-pair{display:flex;justify-content:center;padding:10px 0;pointer-events:none}
+.deco-pair img{display:block;height:auto;opacity:.6;filter:drop-shadow(0 0 18px rgba(230,185,143,.25))}
+.deco-pair .mirror{transform:scaleX(-1)}
+.deco-pair.float1{animation:dfloat1 8s ease-in-out infinite}
+.deco-pair.float2{animation:dfloat2 10s ease-in-out infinite}
+.deco-art img{opacity:.6}
+.wa-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:24px;background:rgba(37,211,102,.15);border:1.5px solid rgba(37,211,102,.35);color:#25d366;font-size:12px;font-weight:600;cursor:default;font-family:'Montserrat',sans-serif;letter-spacing:.04em}
+.sister-card{margin:12px 18px 0;padding:24px 20px;text-align:center;border:1.5px solid rgba(212,132,154,.25);background:linear-gradient(160deg,rgba(212,132,154,.08) 0%,rgba(60,12,40,.3) 100%);border-radius:20px}
+.soft-btn{flex:1;border:1.5px solid rgba(212,132,154,.18);background:linear-gradient(160deg,rgba(212,132,154,.1) 0%,rgba(60,12,40,.3) 100%);border-radius:16px;padding:14px 10px;font-size:10px;font-weight:700;color:rgba(255,255,255,.45);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.soft-btn.on{border-color:rgba(212,132,154,.45);color:#fff;background:linear-gradient(160deg,rgba(212,132,154,.28) 0%,rgba(60,12,40,.5) 100%)}
+.sync-btn{flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center}
+.sync-btn span{display:block;font-size:16px;margin-bottom:4px}
+.rc-cap{font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(232,154,184,.75);margin-bottom:8px}
+.rc-ta{background:transparent;border:none;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:13px;width:100%;min-height:40px;resize:none}
+.fb-star{background:none;border:none;font-size:24px;color:rgba(255,255,255,.2);cursor:pointer}
+.hub-card{font-family:'Montserrat',sans-serif}
+.pillow-hero{display:flex;justify-content:center;margin:12px 0 8px;animation:dfloat1 8s ease-in-out infinite}
+.pillow-rules{margin:14px 18px 0;display:flex;flex-direction:column;gap:8px}
+.pr{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:14px;padding:12px 14px}
+.pr-ico{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(212,132,154,.14);color:var(--gold);font-size:14px}
+.pr b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;font-weight:700}
+.pr span{font-size:12px;color:rgba(255,255,255,.62);line-height:1.6}
+.promise{border-left:2px solid var(--gold);padding:6px 10px;margin-top:8px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.02);border-radius:0 8px 8px 0}
+.promise span{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.b-ring{width:88px;height:88px;border-radius:50%;border:2px solid var(--sky);background:rgba(232,154,184,.08);display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:pointer;transition:transform .5s}
+.game-card{background:linear-gradient(160deg,rgba(212,132,154,.1),rgba(60,12,40,.35))}
+.mini-cards{display:flex;justify-content:center;margin-top:6px}
+.mini-cards span{width:54px;height:76px;border-radius:9px;background:linear-gradient(160deg,#fbf1ea,#f1ddd2);display:flex;align-items:center;justify-content:center;font-size:20px;transform:rotate(var(--r));margin:0 -6px;box-shadow:0 8px 20px rgba(0,0,0,.35);border-bottom:4px solid var(--c)}
+.reflect-card,.checkin-banner,.milestone-card{margin-left:18px;margin-right:18px}
+#bgDeco{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.bgd{position:absolute;height:auto;transform:rotate(var(--r));animation:bgFloat 16s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(232,154,184,.35))}
+@keyframes bgFloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-16px) rotate(calc(var(--r) + 8deg))}}
+.hands-hero{display:flex;justify-content:center;margin:14px 0 4px}
+.hands-hero img{animation:dfloat1 8s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(230,185,143,.25))}
+@keyframes breatheHeart{0%{transform:scale(.9)}21%{transform:scale(1.08)}58%{transform:scale(1.08)}100%{transform:scale(.9)}}
+.note-hero{display:flex;justify-content:center;margin:10px 0 0}
+.note-float{animation:noteIn 4s ease-in-out infinite}
+@keyframes noteIn{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.note-prompt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.4;color:#fff}
+#s-home .hello{font-size:28px;margin:4px 0 0}
+
+</style>
+</head>
+<body>
+
+<div id="splashLoader"><div class="sl-veil"></div><div class="sl-inner"><div class="sl-logo">Marmaroph</div><div class="sl-sub">Sacred Connection Ritual</div><div class="sl-spinner"></div></div></div>
+<canvas id="stars"></canvas>
+<div id="bgDeco" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- WELCOME — Quiz + Analyzer + Unlock                 -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="screen active" id="s-welcome">
+  <div class="stage-head">
+    <span class="back-link" onclick="window.location.href='index.html'" style="cursor:pointer">← My Sanctuary</span>
+  </div>
+
+  <div style="text-align:center;margin:6px 0 0"><img src="logo-copper.png" alt="Marmaroph" style="width:140px;opacity:0.92;filter:drop-shadow(0 2px 12px rgba(0,0,0,0.15))"></div>
+
+  <div style="padding:12px 0 0;text-align:center">
+    <div class="eyebrow">The Sanctuary Club</div>
+    <div style="display:flex;justify-content:center;margin:6px 0">
+      <span class="mm-jp-hide pill-connect">✦ Connect pillar</span>
+      <span class="mm-jp-only mm-jp-inline pill-connect">✦ Connect + Ground</span>
+    </div>
+    <div class="sec-title" style="font-size:38px;margin-top:12px">Sacred Connection</div>
+    <div class="sec-title-sub">R I T U A L &nbsp;·&nbsp; with your partner</div>
+    <div class="sec-rule"><span class="sr-ico">✦ ✦ ✦</span></div>
+  </div>
+
+  <!-- Two koi: the classic feng shui symbol of a couple -->
+  <div class="deco-pair float1"><img src="img/deco-koi-gold.png" alt="" width="150" loading="lazy"><img src="img/deco-koi-gold.png" alt="" width="150" loading="lazy" class="mirror"></div>
+
+  <div class="glass-card" style="margin-top:0">
+    <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.7)">You share a bed, a calendar and a Wi-Fi password. Somewhere between the grocery lists and the late shifts, you stopped sharing yourselves.</p>
+    <p class="body-copy" style="padding:0;margin-top:12px;font-size:12px;color:rgba(255,255,255,.5)">Not couples therapy. A daily practice of 10–15 minutes: two pillows, a few breaths holding hands, a game that teaches you to love each other in the language each of you understands, and a note hidden in the pillow before you sleep.</p>
+  </div>
+
+  <div class="glass-card" style="margin-top:14px;padding:18px">
+    <div class="eyebrow" style="text-align:center;margin-bottom:10px">Grounded in research</div>
+    <p style="font-size:12px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7;margin-bottom:12px">Built on <i>The 5 Love Languages</i>, <i>The Road Back to You</i> and the researchers who study what keeps couples close</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+      <span class="expert">Dr. Gary Chapman</span>
+      <span class="expert">Ian Morgan Cron &amp; Suzanne Stabile</span>
+      <span class="expert">Drs. John &amp; Julie Gottman</span>
+      <span class="expert">Dr. Sue Johnson</span>
+      <span class="expert">Esther Perel</span>
+    </div>
+  </div>
+
+  <div class="sec-title" style="font-size:22px;margin-top:28px">How the method unfolds</div>
+  <div class="sec-title-sub">your journey · the five S's</div>
+
+  <div class="rtl">
+    <div class="rtl-node">
+      <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="rtl-step">S1 · Space</div>
+      <div class="rtl-title">Your Connection Nook</div>
+      <div class="rtl-desc">One corner where the two of you sit face to face. Soft light, no screens, nothing to fix or finish.</div>
+    </div>
+    <div class="rtl-node">
+      <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg></div>
+      <div class="rtl-step">S2 · Symbolism</div>
+      <div class="rtl-title">The Two Pillows</div>
+      <div class="rtl-desc">Two throw pillows, one for each of you. You sit on them to play, and every night a handwritten note goes inside them.</div>
+    </div>
+    <div class="rtl-node">
+      <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z"/><path d="M12 6v6l4 2"/></svg></div>
+      <div class="rtl-step">S3 · Grounding</div>
+      <div class="rtl-title">Breathe, Holding Hands</div>
+      <div class="rtl-desc">No meditation. Face to face on your pillows, you hold hands and breathe together until your bodies slow down.</div>
+    </div>
+    <div class="rtl-node">
+      <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 002-2V8"/></svg></div>
+      <div class="rtl-step">S4 · Sense</div>
+      <div class="rtl-title">The Pillow Game</div>
+      <div class="rtl-desc">Discover each other's love language and Enneagram type, then play three cards a night. Plus a daily tip or technique to learn together.</div>
+    </div>
+    <div class="rtl-node">
+      <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.5c.8-.3 1.6-.5 2.5-.5 2.8 0 5 2.2 5 5"/></svg></div>
+      <div class="rtl-step">S5 · Share</div>
+      <div class="rtl-title">The Pillow Note</div>
+      <div class="rtl-desc">Before you sleep, each of you writes what you love or want to tell the other, and slips it inside their pillow. You wake up to it. At the end of the month: dinner with other couples.</div>
+    </div>
+  </div>
+
+  <div class="deco-art float3" style="margin-top:8px"><img src="img/deco-sacred-gold.png" alt="" width="200" loading="lazy"></div>
+
+  <div class="sec-title" style="font-size:22px;margin-top:32px">Before you begin</div>
+  <div class="sec-title-sub">two steps to prepare your ritual</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px;margin-top:14px">
+    <div class="flow-card" onclick="document.getElementById('quizWrap').scrollIntoView({behavior:'smooth'})" style="cursor:pointer;text-align:center;padding:18px 12px;margin:0;display:block">
+      <div class="flow-num" style="margin:0 auto 8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center">1</div>
+      <div class="flow-title" style="font-size:14px;margin-bottom:6px">Connection Check</div>
+      <div class="flow-desc" style="font-size:10.5px">Three questions to find your path</div>
+    </div>
+    <div class="flow-card" onclick="openTool('space','Connection Nook Analyser')" style="cursor:pointer;text-align:center;padding:18px 12px;margin:0;display:block">
+      <div class="flow-num" style="margin:0 auto 8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center">2</div>
+      <div class="flow-title" style="font-size:14px;margin-bottom:6px">Space Analyser</div>
+      <div class="flow-desc" style="font-size:10.5px">Upload &amp; redesign your nook</div>
+    </div>
+  </div>
+
+  <div class="deco-art float1" style="margin-top:8px"><img src="img/deco-sun-gold.png" alt="" width="220" loading="lazy"></div>
+
+  <div class="sec-title" style="font-size:22px;margin-top:32px">Your Connection Check</div>
+  <div class="sec-title-sub">three questions to find your path</div>
+  <p class="body-copy" style="margin-bottom:14px;font-size:12px">Every couple starts from a different place. Answer for how it feels today, not how it looked on your best holiday.</p>
+
+  <div class="quiz-wrap" id="quizWrap">
+    <div class="quiz-step on" id="qs1">
+      <p class="quiz-q">1. Right now, the two of you feel most like...</p>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qa(1,'A',this)"><div class="quiz-opt-h">Roommates who run a home</div><div class="quiz-opt-d">We talk about bills, plans and who's picking up what.</div></div>
+        <div class="quiz-opt" onclick="qa(1,'B',this)"><div class="quiz-opt-h">Good, but on autopilot</div><div class="quiz-opt-d">There's love. There's also a lot of routine.</div></div>
+        <div class="quiz-opt" onclick="qa(1,'C',this)"><div class="quiz-opt-h">Close, and we want more</div><div class="quiz-opt-d">We're solid. We want more spark and depth.</div></div>
+      </div>
+    </div>
+    <div class="quiz-step" id="qs2">
+      <p class="quiz-q">2. When something bothers you, you usually...</p>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qa(2,'A',this)"><div class="quiz-opt-h">Keep it in</div><div class="quiz-opt-d">It's easier than starting a conversation that might go wrong.</div></div>
+        <div class="quiz-opt" onclick="qa(2,'B',this)"><div class="quiz-opt-h">Bring it up, and it turns into a fight</div><div class="quiz-opt-d">We talk, but it gets heated fast.</div></div>
+        <div class="quiz-opt" onclick="qa(2,'C',this)"><div class="quiz-opt-h">Talk it through</div><div class="quiz-opt-d">It's not always easy, but we get there.</div></div>
+      </div>
+    </div>
+    <div class="quiz-step" id="qs3">
+      <p class="quiz-q">3. Your last real conversation (not logistics) was...</p>
+      <div class="quiz-opts">
+        <div class="quiz-opt" onclick="qa(3,'A',this)"><div class="quiz-opt-h">I honestly can't remember</div><div class="quiz-opt-d">Life has been loud.</div></div>
+        <div class="quiz-opt" onclick="qa(3,'B',this)"><div class="quiz-opt-h">Sometime last week</div><div class="quiz-opt-d">On a good day, when we had the energy.</div></div>
+        <div class="quiz-opt" onclick="qa(3,'C',this)"><div class="quiz-opt-h">Today or yesterday</div><div class="quiz-opt-d">We make time, and we want to protect it.</div></div>
+      </div>
+    </div>
+    <div class="quiz-step" id="qs-r">
+      <div class="quiz-result show">
+        <div style="font-size:10px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:8px">YOUR PATH</div>
+        <div class="qr-letter" id="qr-l">B</div>
+        <div class="qr-name" id="qr-n">Deepen</div>
+      </div>
+      <div class="glass-card" style="margin:10px 0">
+        <div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:6px">Marmi says</div>
+        <p style="font-size:13px;font-style:italic;color:rgba(255,255,255,.7);line-height:1.75" id="qr-m"></p>
+      </div>
+      <p class="body-copy" style="margin-bottom:16px;font-size:12px" id="qr-d"></p>
+    </div>
+  </div>
+
+  <div class="deco-pair float2" style="margin:14px 0"><img src="img/deco-whale-gold.png" alt="" width="130" loading="lazy"><img src="img/deco-whale-gold.png" alt="" width="130" loading="lazy" class="mirror"></div>
+
+    <div class="wa-card" style="margin-top:20px">
+      <div class="wa-title">Your ritual sisters</div>
+      <p class="wa-body">You are not doing this alone. Join the women who started the Sacred Connection ritual <span class="waMonthLine">with you</span>.</p>
+      <div style="margin-top:12px">
+        <button class="wa-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.493l4.624-1.214A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.994-1.951l-.42-.312-2.749.722.734-2.684-.343-.544A9.963 9.963 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+          Join on WhatsApp · Coming soon
+        </button>
+      </div>
+    </div>
+
+  <div class="glass rise sister-card">
+    <div style="font-size:40px;margin-bottom:8px">&#128145;</div>
+    <div class="rule-label" style="margin-bottom:8px"><span class="eyebrow">Your Ritual Sister</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.3;color:#fff;margin-bottom:4px">Thea</p>
+    <p class="body-copy" style="font-size:11.5px;line-height:1.6;color:rgba(232,154,184,.8);margin-bottom:10px;font-style:italic">The Bond Sister</p>
+    <p class="body-copy" style="font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.7);margin-bottom:16px">Thea understands the language of partnership. She reminds you that loving someone well starts with staying whole yourself, and that the smallest moments are where couples are made.</p>
+    <button class="btn btn-primary" id="buddyToggleBtn" onclick="show('s-buddy-profile');renderBuddyProfileForm()" style="font-size:11px">&#10047; &nbsp;Message My Sister</button>
+    <p id="buddyActiveMsg" style="display:none;font-size:10.5px;color:rgba(232,154,184,.85);margin-top:8px">&#10003; You have an active sister. <span style="text-decoration:underline;cursor:pointer" onclick="show('s-buddy-hub');renderBuddyHub()">Open Sister Hub</span></p>
+  </div>
+
+    <div class="sec-title" style="font-size:18px;margin-top:20px">Daily reminders</div>
+    <div class="sec-title-sub">stay on track with gentle nudges</div>
+    <div class="glass-card" style="padding:16px 18px">
+      <p style="font-size:11px;color:rgba(255,255,255,.5);text-align:center;line-height:1.7">Notifications are coming soon. We will remind you each evening to bring out the pillows, gently, without pressure.</p>
+    </div>
+
+    <div class="sec-title" style="font-size:18px;margin-top:20px">Do not disturb during Ritual</div>
+    <div class="sec-title-sub">protect your time together</div>
+    <div class="glass-card" style="padding:16px 18px;text-align:center">
+      <p style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:10px">Both phones go to another room, or face down on silent. Even a phone on the table makes a conversation feel less close.</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M18.36 19.36L5.64 6.64M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600">Two phones, both silent</span>
+      </div>
+    </div>
+
+    <div class="sec-title" style="font-size:18px;margin-top:28px">When do you want to start?</div>
+    <div class="sec-title-sub">choose your 30-day window</div>
+    <div class="month-pick">
+      <div class="glass-card">
+        <div class="month-pick-grid">
+          <div><select id="ritualMonthSel" onchange="pickMonthDrop()"></select></div>
+          <div><select id="ritualYearSel" class="yr-sel" onchange="pickMonthDrop()"></select></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goHome()">Begin the Ritual ✦</button></div>
+
+  <footer>Marmaroph Home &amp; Living</footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- HOME — Daily Hub with Heart Calendar               -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="screen" id="s-home">
+  <div class="stage-head">
+    <span class="back-link" onclick="goWelcome()">← My Ritual</span>
+    <span class="back-link" onclick="window.location.href='index.html'" style="cursor:pointer">← My Sanctuary</span>
+  </div>
+
+  <div class="rise">
+    <div style="text-align:center;margin:10px 0 0"><img src="logo-copper.png" alt="Marmaroph" style="width:140px;opacity:0.92;filter:drop-shadow(0 2px 12px rgba(0,0,0,0.15))"></div>
+    <div class="rule-label" style="margin-top:2px"><span class="eyebrow">The Sanctuary Club</span></div>
+    <div class="hello">Hi, beautiful</div>
+    <div style="position:relative;text-align:center;margin-top:0;padding:10px 0 8px">
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:38px;line-height:1;color:#fff;text-shadow:0 2px 24px rgba(26,7,20,.35)">Sacred Connection</div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:8px;text-shadow:0 1px 8px rgba(26,7,20,.4)">R I T U A L</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap rise">
+    <div class="progress-meta"><span>Your 30 days</span><b id="pctLabel">0%</b></div>
+    <div class="progress-track"><div class="progress-fill" id="homeFill"></div></div>
+    <div class="day-strip">
+      <div class="dn" id="dayNum">1<span>/30</span></div>
+      <div class="chip" id="chipStreak">✦ 0 streak</div>
+    </div>
+    <div style="display:flex;justify-content:center;margin:6px 0 0">
+      <span class="mm-jp-hide pill-connect">✦ Connect pillar</span>
+      <span class="mm-jp-only mm-jp-inline pill-connect">✦ Connect + Ground</span>
+    </div>
+  </div>
+
+  <div class="jp-tab-bar mm-jp-only mm-jp-flex" id="jpTabBar">
+    <button class="jp-tab active" data-tab="journey" onclick="switchJPTab('journey')"><span class="jp-tab-ico">✦</span> Journey</button>
+    <button class="jp-tab" data-tab="practice" onclick="switchJPTab('practice')"><span class="jp-tab-ico">⚙</span> Practice</button>
+  </div>
+
+  <div class="mm-jp-only" id="jpPracticeContent" style="display:none !important">
+    <div class="practice-grid-wrap">
+      <div class="practice-section-title">Grounding</div>
+      <div class="practice-tool-grid">
+        <button class="practice-tool-card ptc-wide" onclick="openTool('breathwork','Grounding Breath')">
+          <div class="ptc-ico">🌬</div>
+          <div class="ptc-title">Grounding Breath</div>
+          <div class="ptc-sub">4-7-8, Box Breathing &amp; Wim Hof guided timer</div>
+        </button>
+      </div>
+      <div class="practice-section-title">Connection tools</div>
+      <div class="practice-tool-grid">
+        <button class="practice-tool-card" onclick="openTool('game','The Pillow Game')">
+          <div class="ptc-ico">💞</div>
+          <div class="ptc-title">The Pillow Game</div>
+          <div class="ptc-sub">Three cards a night, played together</div>
+        </button>
+        <button class="practice-tool-card" onclick="openTool('space','Connection Nook Analyser')">
+          <div class="ptc-ico">🏠</div>
+          <div class="ptc-title">Nook Analyser</div>
+          <div class="ptc-sub">Diagnose your connection nook</div>
+        </button>
+        <button class="practice-tool-card" onclick="openLink&&openLink(typeof LINKS!=='undefined'&&LINKS.PLAYLIST_URL||'#')">
+          <div class="ptc-ico">🎵</div>
+          <div class="ptc-title">Playlist</div>
+          <div class="ptc-sub">Songs for your evenings together</div>
+        </button>
+        <button class="practice-tool-card" onclick="showRefs()">
+          <div class="ptc-ico">📚</div>
+          <div class="ptc-title">Science &amp; References</div>
+          <div class="ptc-sub">Studies behind every lesson</div>
+        </button>
+      </div>
+    </div>
+    <footer>Marmaroph Home &amp; Living</footer>
+  </div>
+
+  <div id="jpJourneyContent">
+
+  <div class="sun-cal-wrap"><canvas id="sunCal" width="380" height="360"></canvas></div>
+  <div style="text-align:center;margin-top:-6px">
+    <div style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3)" id="homeChip">PATH B</div>
+  </div>
+
+  <div class="btn-row rise" style="margin-top:12px;padding:6px 18px 0">
+    <button class="btn btn-primary" style="width:100%" onclick="goStep(1)">Begin today's ritual</button>
+  </div>
+
+  <div class="rise" style="display:flex;flex-direction:row;gap:10px;padding:10px 18px 0;position:relative;z-index:4">
+    <button class="btn btn-ghost soft-btn on" onclick="openTool('game','The Pillow Game')">&#128158; &nbsp;Play tonight's cards</button>
+    <button class="btn btn-ghost soft-btn" id="buddyHubBtn" onclick="goWelcome()">&#128274; &nbsp;My Ritual Sister</button>
+  </div>
+
+  <div id="buddyHomeCard" style="display:none;margin:14px 18px 0;padding:18px;background:linear-gradient(160deg,rgba(212,132,154,.08) 0%,rgba(60,12,40,.3) 100%);border:1px solid rgba(212,132,154,.18);border-radius:16px" class="rise">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <div id="buddyAvatar" style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,rgba(212,132,154,.3),rgba(60,12,40,.5));border:1.5px solid rgba(212,132,154,.28);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">
+        <span style="font-size:20px">&#10047;</span>
+      </div>
+      <div style="flex:1;min-width:0">
+        <p id="buddyNameHome" style="font-family:'Cormorant Garamond',serif;font-size:17px;color:#fff;margin-bottom:2px">Your Ritual Sister</p>
+        <p id="buddyStatusHome" style="font-size:10.5px;color:rgba(232,154,184,.75)">Waiting for your match...</p>
+      </div>
+    </div>
+    <div id="buddyQuickActions" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn btn-primary" onclick="show('s-buddy-hub');renderBuddyHub()" style="font-size:10px;padding:9px 0">View Sister</button>
+      <button class="btn btn-ghost" onclick="show('s-buddy-hub');renderBuddyHub();setTimeout(function(){var c=document.getElementById('buddyChatInput');if(c)c.focus()},300)" style="font-size:10px;padding:9px 0">Send Message</button>
+    </div>
+  </div>
+
+  <!-- Day 1 reflection -->
+  <div class="reflect-card rise" id="rd1Form" style="display:none">
+    <h4>Before you begin</h4>
+    <p>Answer three questions honestly, just for you. On day 30, you will see how far the two of you have come.</p>
+    <div class="fgrp"><label class="flbl">How connected do you feel to your partner right now?</label><textarea class="refl-ta" id="rq1" rows="2" placeholder="Be honest with yourself..."></textarea></div>
+    <div class="fgrp"><label class="flbl">What do you miss most about the two of you?</label><textarea class="refl-ta" id="rq2" rows="2" placeholder="Name it clearly..."></textarea></div>
+    <div class="fgrp"><label class="flbl">What do you hope will shift in these 30 days?</label><textarea class="refl-ta" id="rq3" rows="2" placeholder="One thing..."></textarea></div>
+    <button class="btn btn-ghost" style="width:100%" onclick="saveRD1()">Save my reflection</button>
+  </div>
+  <div class="reflect-card rise" id="rd1View" style="display:none">
+    <h4>✦ Your Day 1 words</h4>
+    <p style="font-style:italic">Look how far you have come.</p>
+    <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.7" id="rd1Text"></div>
+  </div>
+
+  <!-- Day 30 before/after reveal -->
+  <div class="reflect-card rise" id="reflectDay30" style="display:none">
+    <h4>Look how far you have come</h4>
+    <p>30 days ago, you wrote these words. Read them now.</p>
+    <div style="margin-top:14px">
+      <div class="rc-cap">How connected you felt</div>
+      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Money"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text rc-ta" id="rc30Money" placeholder="How connected do you feel now?"></textarea></div></div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="rc-cap">What you missed most</div>
+      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Independence"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text rc-ta" id="rc30Independence" placeholder="Did it come back?"></textarea></div></div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="rc-cap">What you hoped would shift</div>
+      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Hope"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text rc-ta" id="rc30Hope" placeholder="Did it shift?"></textarea></div></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:14px" onclick="saveDay30Reflection()">Save our transformation</button>
+  </div>
+
+  <div class="checkin-banner rise" id="checkinBanner" style="display:none">
+    <button class="cb-close" onclick="this.parentElement.style.display='none'">&times;</button>
+    <div class="cb-day" id="checkinDay"></div>
+    <div class="cb-title" id="checkinTitle"></div>
+    <p class="cb-body" id="checkinBody"></p>
+  </div>
+
+  <div class="milestone-card rise" id="microCelebration" style="display:none">
+    <div class="ms-icon" id="celebIcon"></div>
+    <div class="ms-title" id="celebTitle"></div>
+    <p class="ms-body" id="celebBody"></p>
+  </div>
+
+
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow" id="homeCalTitle">Your ritual month</span></div>
+  <div class="month-cal rise">
+    <div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="mc-body" id="calHome"></div>
+  </div>
+
+  <div class="rule-label" style="margin-top:18px"><span class="eyebrow">Add to your calendar</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 18px 0" class="rise">
+    <button class="sync-btn" onclick="syncGoogle()"><span>◷</span>Google</button>
+    <button class="sync-btn" onclick="syncOutlook()"><span>◫</span>Outlook</button>
+    <button class="sync-btn" onclick="syncICS()"><span></span>Apple</button>
+    <button class="sync-btn" onclick="typeof syncNotion==='function'&&syncNotion(this)"><span>▤</span>Notion</button>
+  </div>
+
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Sanctuary Tools</span></div>
+  <p class="body-copy" style="font-size:10.5px;text-align:center;color:rgba(255,255,255,.5);margin-top:4px;margin-bottom:12px;font-style:italic">These tools support your ritual. Access them any time.</p>
+  <div class="hub-grid rise" style="padding:0 18px">
+    <button class="hub-card wide" onclick="openTool('game','The Pillow Game')">
+      <div class="hc-s">&#9829;</div><div class="hc-title">The Pillow Game</div>
+      <div class="hc-sub">Three cards a night · your constellation of 30 nights</div>
+    </button>
+    <button class="hub-card" onclick="openTool('space','Connection Nook Analyser')">
+      <div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div>
+      <div class="hc-sub">Diagnose &amp; transform your connection nook</div>
+    </button>
+    <button class="hub-card" onclick="openLink&&openLink(typeof LINKS!=='undefined'&&LINKS.PLAYLIST_URL||'#')">
+      <div class="hc-s">▶</div><div class="hc-title">Playlist</div>
+      <div class="hc-sub">Songs for your evenings together</div>
+    </button>
+  </div>
+
+  <div class="deco-art float2" style="margin-top:6px"><img src="img/deco-leopard-sleep2.png" alt="" width="230" loading="lazy"></div>
+
+  <div style="padding:0 18px;margin-top:12px">
+    <button class="hub-card wide" id="quizCard" onclick="typeof tryQuiz==='function'?tryQuiz():alert('Complete day 20 to unlock your next ritual.')" style="width:100%;margin:0;display:flex;flex-direction:column;align-items:center;padding:18px;text-align:center">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold)">✦ &nbsp;Find your next ritual</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:4px">Unlocks at the end of your 30 days</div>
+    </button>
+  </div>
+
+  <div class="wa-card" style="margin-top:16px">
+    <div class="wa-title">Your ritual sisters</div>
+    <div class="wa-body">You are not doing this alone. Join the women who started the Sacred Connection ritual this month.</div>
+    <div style="margin-top:12px">
+      <button class="wa-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.493l4.624-1.214A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.239 0-4.308-.724-5.994-1.951l-.42-.312-2.749.722.734-2.684-.343-.544A9.963 9.963 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+        Join on WhatsApp · Coming soon
+      </button>
+    </div>
+  </div>
+
+  <div class="glass rise" style="margin-top:22px;padding:22px 20px">
+    <div class="rule-label"><span class="eyebrow">Your feedback</span></div>
+    <p class="body-copy" style="font-size:11.5px;margin-top:8px;text-align:center">Did this ritual bring the two of you closer?</p>
+    <div style="display:flex;justify-content:center;gap:8px;margin-top:12px" id="feedbackStars">
+      <button class="fb-star" onclick="rateStar(1)">★</button>
+      <button class="fb-star" onclick="rateStar(2)">★</button>
+      <button class="fb-star" onclick="rateStar(3)">★</button>
+      <button class="fb-star" onclick="rateStar(4)">★</button>
+      <button class="fb-star" onclick="rateStar(5)">★</button>
+    </div>
+    <textarea id="feedbackText" placeholder="What did you enjoy most? What could be better? Any card you wish existed?" style="width:100%;min-height:80px;margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass);color:#fff;font-family:'Montserrat',sans-serif;font-size:11px;resize:vertical"></textarea>
+    <button class="btn btn-primary" style="margin-top:16px" onclick="submitFeedback()">Send feedback</button>
+  </div>
+
+  </div><!-- /jpJourneyContent -->
+
+  <footer>Marmaroph Home &amp; Living</footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- BUDDY PROFILE                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="screen" id="s-buddy-profile">
+  <div style="padding:24px 20px 0">
+    <button class="back-link" onclick="goWelcome()">&#8592; Back</button>
+  </div>
+  <div style="text-align:center;padding:20px 24px 0">
+    <div class="rule-label" style="margin-bottom:6px"><span class="eyebrow">Ritual Sister</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#fff;line-height:1.3;margin-bottom:6px">Let us find your match</p>
+    <p class="body-copy" style="font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:18px">Fill in your profile so we can pair you with someone who shares your rhythm.</p>
+  </div>
+  <div style="padding:0 20px 30px">
+    <div style="text-align:center;margin-bottom:18px">
+      <div id="buddyPhotoPreview" onclick="document.getElementById('buddyPhotoInput').click()" style="width:80px;height:80px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,rgba(212,132,154,.15),rgba(60,12,40,.3));border:2px dashed rgba(212,132,154,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden">
+        <span style="font-size:28px;opacity:.4">&#128247;</span>
+      </div>
+      <input type="file" id="buddyPhotoInput" accept="image/*" style="display:none" onchange="previewBuddyPhoto(this)">
+      <p style="font-size:10px;color:rgba(212,132,154,.8);font-weight:600">Tap to add photo</p>
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(212,132,154,.9);font-weight:700;display:block;margin-bottom:6px">Display name</label>
+      <input type="text" id="bpName" placeholder="How your Ritual Sister will know you" style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(212,132,154,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:13px;font-family:'Montserrat',sans-serif">
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(212,132,154,.9);font-weight:700;display:block;margin-bottom:6px">Location</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <input type="text" id="bpCity" placeholder="City" style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(212,132,154,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:12px;font-family:'Montserrat',sans-serif">
+        <input type="text" id="bpCountry" placeholder="Country" style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(212,132,154,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:12px;font-family:'Montserrat',sans-serif">
+      </div>
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(212,132,154,.9);font-weight:700;display:block;margin-bottom:6px">Timezone</label>
+      <select id="bpTimezone" style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(212,132,154,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:12px;font-family:'Montserrat',sans-serif;-webkit-appearance:none">
+        <option value="" style="color:#333">Select your timezone</option>
+        <option value="UTC-8" style="color:#333">Pacific (UTC-8)</option>
+        <option value="UTC-5" style="color:#333">Eastern (UTC-5)</option>
+        <option value="UTC+0" style="color:#333">GMT / London (UTC+0)</option>
+        <option value="UTC+1" style="color:#333">Central Europe (UTC+1)</option>
+        <option value="UTC+2" style="color:#333">Eastern Europe (UTC+2)</option>
+        <option value="UTC+3" style="color:#333">Middle East (UTC+3)</option>
+        <option value="UTC+5:30" style="color:#333">India (UTC+5:30)</option>
+        <option value="UTC+8" style="color:#333">East Asia (UTC+8)</option>
+        <option value="UTC+10" style="color:#333">Australia East (UTC+10)</option>
+      </select>
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(212,132,154,.9);font-weight:700;display:block;margin-bottom:8px">Interests <span style="opacity:.6">(pick up to 5)</span></label>
+      <div id="bpInterestTags" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(212,132,154,.9);font-weight:700;display:block;margin-bottom:6px">Life stage</label>
+      <select id="bpLifeStage" style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(212,132,154,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:12px;font-family:'Montserrat',sans-serif;-webkit-appearance:none">
+        <option value="" style="color:#333">Select</option>
+        <option value="student" style="color:#333">Student</option>
+        <option value="early-career" style="color:#333">Early career</option>
+        <option value="established" style="color:#333">Established professional</option>
+        <option value="new-mother" style="color:#333">New mother</option>
+        <option value="homemaker" style="color:#333">Homemaker</option>
+        <option value="transitioning" style="color:#333">Life transition</option>
+        <option value="retired" style="color:#333">Retired</option>
+      </select>
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(212,132,154,.9);font-weight:700;display:block;margin-bottom:6px">Check-in preference</label>
+      <div style="display:flex;gap:8px">
+        <label style="flex:1;text-align:center;padding:10px 8px;border-radius:10px;border:1px solid rgba(212,132,154,.25);background:rgba(255,255,255,.06);cursor:pointer;font-size:11px;font-weight:600;color:rgba(255,255,255,.85)" id="callPrefVideo" onclick="setBuddyCallPref('video')">
+          <span style="display:block;font-size:18px;margin-bottom:4px">&#127909;</span> Video call
+        </label>
+        <label style="flex:1;text-align:center;padding:10px 8px;border-radius:10px;border:1px solid rgba(212,132,154,.25);background:rgba(255,255,255,.06);cursor:pointer;font-size:11px;font-weight:600;color:rgba(255,255,255,.85)" id="callPrefChat" onclick="setBuddyCallPref('chat')">
+          <span style="display:block;font-size:18px;margin-bottom:4px">&#128172;</span> Chat only
+        </label>
+        <label style="flex:1;text-align:center;padding:10px 8px;border-radius:10px;border:1px solid rgba(212,132,154,.25);background:rgba(255,255,255,.06);cursor:pointer;font-size:11px;font-weight:600;color:rgba(255,255,255,.85)" id="callPrefBoth" onclick="setBuddyCallPref('both')">
+          <span style="display:block;font-size:18px;margin-bottom:4px">&#10024;</span> Both
+        </label>
+      </div>
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(212,132,154,.9);font-weight:700;display:block;margin-bottom:6px">A little about you</label>
+      <textarea id="bpBio" placeholder="What brings you to this ritual? What are you hoping to shift?" style="width:100%;min-height:70px;background:rgba(255,255,255,.08);border:1px solid rgba(212,132,154,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:12px;font-family:'Montserrat',sans-serif;resize:vertical"></textarea>
+    </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:16px">
+      <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer" onclick="var c=document.getElementById('bpGuidelines');c.checked=!c.checked">
+        <input type="checkbox" id="bpGuidelines" style="margin-top:3px;accent-color:rgba(212,132,154,.8);flex-shrink:0">
+        <span style="font-size:11px;color:rgba(255,255,255,.85);line-height:1.5;font-weight:500">I agree to be kind, respectful, and supportive. I understand this is a sacred space for growth and will honour my sister's boundaries.</span>
+      </label>
+    </div>
+    <button class="btn btn-primary" onclick="saveBuddyProfile()" style="width:100%;font-size:12px" id="bpSubmitBtn">&#10047; &nbsp;Activate &amp; Find My Sister</button>
+    <p id="bpError" style="display:none;text-align:center;font-size:11px;color:#e57373;margin-top:10px"></p>
+    <p id="bpSuccess" style="display:none;text-align:center;font-size:11px;color:rgba(212,132,154,.8);margin-top:10px"></p>
+  </div>
+  <footer>Marmaroph Home &amp; Living</footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- BUDDY HUB                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="screen" id="s-buddy-hub">
+  <div style="padding:20px 20px 0">
+    <button class="back-link" onclick="goHome()">&#8592; My Ritual</button>
+  </div>
+  <div style="text-align:center;padding:10px 24px 0">
+    <div style="display:flex;justify-content:center;align-items:center;margin-bottom:14px">
+      <div id="hubMyAvatar" style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,rgba(212,132,154,.3),rgba(60,12,40,.5));border:3px solid rgba(212,132,154,.5);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:2;box-shadow:0 4px 16px rgba(0,0,0,.3)">
+        <span style="font-size:24px;color:rgba(212,132,154,.6)">&#10047;</span>
+      </div>
+      <div id="hubBuddyAvatar" style="width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,rgba(60,12,40,.5),rgba(212,132,154,.3));border:3px solid rgba(212,132,154,.5);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;z-index:1;margin-left:-18px;box-shadow:0 4px 16px rgba(0,0,0,.3)">
+        <span style="font-size:24px;color:rgba(212,132,154,.6)">&#10047;</span>
+      </div>
+    </div>
+    <p id="hubWelcomeMsg" style="font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-bottom:4px;line-height:1.3">Welcome to the Sister Hub</p>
+    <p id="hubBuddySubtext" style="font-family:'Cormorant Garamond',serif;font-size:14px;color:rgba(212,132,154,.7);margin-bottom:4px;line-height:1.4;font-style:italic">Your ritual sister is on her way...</p>
+    <p id="hubBuddyLocation" style="font-size:10.5px;color:rgba(212,132,154,.5);margin-bottom:14px"></p>
+    <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px">
+      <button class="btn btn-ghost" onclick="startBuddyVideoCall()" id="hubVideoBtn" style="font-size:10px;padding:10px 16px;border-radius:20px;border:1px solid rgba(212,132,154,.3);background:linear-gradient(135deg,rgba(212,132,154,.08),rgba(60,12,40,.12))">&#127909; Video Call</button>
+      <button class="btn btn-ghost" onclick="sendMotivation()" id="hubMotivateBtn" style="font-size:10px;padding:10px 16px;border-radius:20px;border:1px solid rgba(212,132,154,.3);background:linear-gradient(135deg,rgba(212,132,154,.08),rgba(60,12,40,.12))">&#128150; Motivate</button>
+      <button class="btn btn-ghost" onclick="scrollToBuddyProfile()" style="font-size:10px;padding:10px 16px;border-radius:20px;border:1px solid rgba(212,132,154,.3);background:linear-gradient(135deg,rgba(212,132,154,.08),rgba(60,12,40,.12))">&#128100; Profile</button>
+    </div>
+  </div>
+  <div style="text-align:center;padding:0 30px 8px">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:12px;color:rgba(212,132,154,.45);letter-spacing:.08em">Growing together, one ritual at a time</p>
+  </div>
+  <div style="margin:6px 40px 14px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,132,154,.2),transparent)"></div>
+  <div class="glass rise" style="margin:0 18px 12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(212,132,154,.15);background:linear-gradient(135deg,rgba(212,132,154,.04),rgba(60,12,40,.08))">
+    <p style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(212,132,154,.55);margin-bottom:10px;font-weight:600">How are you feeling today?</p>
+    <div id="feelingPicker" style="display:flex;gap:6px;justify-content:center;margin-bottom:8px">
+      <button onclick="shareDailyFeeling('radiant')" class="feeling-btn" data-feel="radiant" style="font-size:24px;background:none;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer;transition:all .3s" title="Radiant">&#9728;&#65039;</button>
+      <button onclick="shareDailyFeeling('calm')" class="feeling-btn" data-feel="calm" style="font-size:24px;background:none;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer;transition:all .3s" title="Calm">&#128524;</button>
+      <button onclick="shareDailyFeeling('strong')" class="feeling-btn" data-feel="strong" style="font-size:24px;background:none;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer;transition:all .3s" title="Strong">&#128170;</button>
+      <button onclick="shareDailyFeeling('tired')" class="feeling-btn" data-feel="tired" style="font-size:24px;background:none;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer;transition:all .3s" title="Tired">&#128564;</button>
+      <button onclick="shareDailyFeeling('struggling')" class="feeling-btn" data-feel="struggling" style="font-size:24px;background:none;border:2px solid transparent;border-radius:14px;padding:8px 10px;cursor:pointer;transition:all .3s" title="Struggling">&#128148;</button>
+    </div>
+    <p id="feelingConfirm" style="display:none;text-align:center;font-size:10px;color:rgba(212,132,154,.7)"></p>
+  </div>
+  <div class="glass rise" style="margin:0 18px 12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(212,132,154,.15);background:linear-gradient(135deg,rgba(212,132,154,.04),rgba(60,12,40,.08))">
+    <p style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(212,132,154,.55);margin-bottom:10px;font-weight:600">Messages</p>
+    <div id="buddyChatMessages" style="max-height:220px;overflow-y:auto;margin-bottom:10px;padding-right:4px">
+      <p style="text-align:center;font-size:11px;color:rgba(255,255,255,.3);padding:20px 0">Messages will appear here</p>
+    </div>
+    <div style="display:flex;gap:8px;overflow:hidden">
+      <input type="text" id="buddyChatInput" placeholder="Write a message..." maxlength="280" style="flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(212,132,154,.18);border-radius:14px;padding:11px 14px;color:#fff;font-size:12px;font-family:'Montserrat',sans-serif">
+      <button class="btn btn-primary" onclick="sendBuddyMessage()" style="font-size:11px;padding:11px 16px;flex-shrink:0;border-radius:14px;min-width:auto;width:auto;max-width:70px">Send</button>
+    </div>
+  </div>
+  <div class="glass rise" style="margin:0 18px 12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(212,132,154,.15);background:linear-gradient(135deg,rgba(212,132,154,.04),rgba(60,12,40,.08))">
+    <p style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(212,132,154,.55);margin-bottom:10px;font-weight:600">Sister's Journey</p>
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px">
+      <div style="flex:1">
+        <div style="height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden">
+          <div id="buddyProgressBar" style="height:100%;width:0%;background:linear-gradient(90deg,rgba(212,132,154,.7),rgba(60,12,40,.9));border-radius:4px;transition:width .6s ease"></div>
+        </div>
+      </div>
+      <p id="buddyProgressText" style="font-size:11px;color:rgba(255,255,255,.5);flex-shrink:0;font-weight:500">0 / 30</p>
+    </div>
+    <p id="buddyStreakText" style="font-size:10.5px;color:rgba(212,132,154,.5)"></p>
+  </div>
+  <div class="glass rise" style="margin:0 18px 12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(212,132,154,.15);background:linear-gradient(135deg,rgba(212,132,154,.04),rgba(60,12,40,.08))">
+    <p style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(212,132,154,.55);margin-bottom:10px;font-weight:600">Your Sister's Badges</p>
+    <div id="buddyBadgesGrid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+      <p style="font-size:11px;color:rgba(255,255,255,.3)">No badges yet</p>
+    </div>
+  </div>
+  <div class="glass rise" id="buddyFullProfile" style="margin:0 18px 12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(212,132,154,.15);background:linear-gradient(135deg,rgba(212,132,154,.04),rgba(60,12,40,.08))">
+    <p style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(212,132,154,.55);margin-bottom:10px;font-weight:600">Sister's Profile</p>
+    <p id="hubBuddyBio" style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:10px;font-style:italic"></p>
+    <div id="buddyProfileInterests" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+    <p id="buddyProfileLifeStage" style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:6px"></p>
+    <p id="buddyProfileCallPref" style="font-size:11px;color:rgba(255,255,255,.45)"></p>
+  </div>
+  <div style="padding:0 18px 30px;text-align:center">
+    <button class="btn btn-ghost" onclick="show('s-buddy-profile');renderBuddyProfileForm()" style="font-size:10px;margin-bottom:8px;border-radius:20px;padding:10px 24px">&#9998; Edit My Profile</button>
+  </div>
+  <footer>Marmaroph Home &amp; Living</footer>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- STEP 1 — SPACE                                     -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="screen" id="s-r1">
+  <div class="stage-head"><span class="back-link" onclick="goHome()">← Home</span><span class="stage-count">1 / 5</span></div>
+  <div class="rule-label"><span class="eyebrow">S1 · SPACE</span></div>
+  <div class="sec-title">Your Connection Nook</div>
+  <div class="sec-title-sub">a place that belongs to the two of you</div>
+  <p class="body-copy" style="margin-top:10px">Most couples only meet in transit: the kitchen at 7am, the sofa with a screen, the bed at midnight. A nook gives your relationship a place to live that isn't a to-do list.</p>
+  <div class="sec-title" style="font-size:18px;margin-top:20px">Set up your nook</div>
+  <div style="padding:0 18px">
+    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Choose a spot where you can sit face to face: a rug, a corner of the sofa, the end of the bed.</div></div></div>
+    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Clear the screens. Laptop closed, TV off, both phones in another room.</div></div></div>
+    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Soften the light. One candle or a warm lamp, no overhead light.</div></div></div>
+    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Place your two pillows facing each other, close enough for your knees to almost touch.</div></div></div>
+    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Sit there together for two minutes. No agenda. Just arrive.</div></div></div>
+  </div>
+  <div style="padding:16px 18px 0">
+    <button class="btn btn-primary" style="width:100%;margin-bottom:10px" onclick="openTool('space','Connection Nook Analyser')">✦ Diagnose your space</button>
+  </div>
+
+  <div class="before-photo-wrap" id="spaceBeforeWrap" style="display:none">
+    <div class="before-photo-card">
+      <div class="bp-label" style="margin-bottom:8px">Your space before</div>
+      <img id="spaceBeforeImg" src="" alt="Before photo">
+      <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:4px">Captured with the Sanctuary Analyser</div>
+    </div>
+  </div>
+
+  <div style="padding:12px 18px 0">
+    <button class="btn btn-primary" style="width:100%" onclick="goStep(2)">Our nook is set. Continue.</button>
+  </div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- STEP 2 — SYMBOLISM -->
+<section class="screen" id="s-r2">
+  <div class="stage-head"><span class="back-link" onclick="goStep(1)">← Space</span><span class="stage-count">2 / 5</span></div>
+  <div class="rule-label"><span class="eyebrow">S2 · SYMBOLISM</span></div>
+  <div class="sec-title">The Two Pillows</div>
+  <div class="sec-title-sub">your anchor object</div>
+  <div class="pillow-hero" id="pillowHero"></div>
+  <div style="font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);text-align:center;margin-bottom:8px">ONE FOR YOU · ONE FOR THEM</div>
+  <p class="body-copy" style="margin-top:6px">Two throw pillows, chosen on purpose. Not one big cushion you share, but two: two whole people, each with a life of their own, who choose to sit close. You sit on them to play. At night, they keep your words to each other.</p>
+
+  <div class="pillow-rules">
+    <div class="pr"><div class="pr-ico">♡</div><div><b>To play</b><span>Face to face on the floor or sofa, knees almost touching. This is where every Pillow Game is played.</span></div></div>
+    <div class="pr"><div class="pr-ico">✉</div><div><b>To keep your notes</b><span>Choose pillows with a zip or envelope cover. Every night, a folded note goes inside your partner's pillow, so they find it when they wake up.</span></div></div>
+    <div class="pr"><div class="pr-ico">☾</div><div><b>When you're apart</b><span>Travel, a late shift, a hard night. Place the pillows side by side, touching: a promise that you'll come back to each other.</span></div></div>
+  </div>
+
+  <div class="glass-card" style="margin-top:14px">
+    <div class="eyebrow" style="text-align:left;margin-bottom:8px">Choosing your pillows</div>
+    <p style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.7">Pick them together. Soft textures you both like to touch (velvet, linen, wool), in two colours that belong together but aren't the same. They live in your connection nook and are only used for this ritual, so the signal stays strong.</p>
+  </div>
+  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(3)">Pillows ready. Continue.</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- STEP 3 — GROUNDING -->
+<section class="screen" id="s-r3">
+  <div class="stage-head"><span class="back-link" onclick="goStep(2)">← Symbolism</span><span class="stage-count">3 / 5</span></div>
+  <div class="rule-label"><span class="eyebrow">S3 · GROUNDING</span></div>
+  <div class="sec-title">Breathe, Holding Hands</div>
+  <div class="sec-title-sub">no meditation · just your breath and their hands</div>
+  <div class="hands-hero" id="handsHero"></div>
+  <p class="body-copy" style="margin-top:6px">Sit face to face on your pillows and take each other's hands. Look at each other, then breathe together. A stressed body hears criticism in a neutral sentence; a calm one can listen. Holding hands helps: in one study, holding a partner's hand quieted the brain's response to threat.</p>
+  <div class="glass-card" style="text-align:center;margin-top:14px">
+    <div class="eyebrow" style="margin-bottom:10px">4 · 7 · 8 Breathing</div>
+    <div class="b-ring" id="bRing" onclick="startBreath()">
+      <div style="text-align:center"><div style="font-size:20px;font-weight:300;color:var(--sky)" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)" id="bLabel">TAP TO START</div></div>
+    </div>
+    <p style="font-size:11px;color:rgba(255,255,255,.45);margin-top:10px;line-height:1.6">3 cycles, holding hands · in through the nose for 4, hold for 7, out through the mouth for 8</p>
+  </div>
+  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">We're calm. Continue.</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- STEP 4 — SENSE (the game + daily tip + mindset)    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="screen" id="s-r4">
+  <div class="stage-head"><span class="back-link" onclick="goStep(3)">← Grounding</span><span class="stage-count">4 / 5</span></div>
+  <div class="rule-label"><span class="eyebrow" id="s4Eyebrow">S4 · SENSE</span></div>
+  <div class="sec-title">The Pillow Game</div>
+  <div class="sec-title-sub">love languages · the Enneagram · three cards</div>
+
+  <div class="glass-card game-card" style="text-align:center">
+    <div class="mini-cards"><span style="--r:-10deg;--c:#e89ab8">💬</span><span style="--r:0deg;--c:#c89be0">🧭</span><span style="--r:10deg;--c:#ff9fb0">🤍</span></div>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin:12px 0 6px">On your first night, each of you discovers your <b style="color:#fff">love language</b> (after Dr. Gary Chapman's <i>The 5 Love Languages</i>) and your <b style="color:#fff">Enneagram type</b> (after <i>The Road Back to You</i>).</p>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin:0 0 14px">Then, every night: one card where you love your partner in <i>their</i> language, one where they love you in <i>yours</i>, and one you answer together about who you really are.</p>
+    <div id="gameStatus" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="openTool('game','The Pillow Game')">Play tonight's cards ✦</button>
+  </div>
+
+  <div class="sec-title" style="font-size:18px;margin-top:22px">Today's tip</div>
+  <div class="sec-title-sub" id="s4Sub">one thing to learn together</div>
+  <div id="todayLesson"></div>
+
+  <div class="sec-title" style="font-size:18px;margin-top:20px">Today's Mindset Shift</div>
+  <div class="sec-title-sub">old belief vs new truth</div>
+  <div id="todayMindset"></div>
+
+  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(5)">We played. Continue.</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- STEP 5 — SHARE -->
+<section class="screen" id="s-r5">
+  <div class="stage-head"><span class="back-link" onclick="goStep(4)">← Sense</span><span class="stage-count">5 / 5</span></div>
+  <div class="rule-label"><span class="eyebrow">S5 · SHARE</span></div>
+  <div class="sec-title">The Pillow Note</div>
+  <div class="sec-title-sub">tonight, before you sleep</div>
+  <div class="note-hero" id="noteHero"></div>
+  <p class="body-copy" style="margin-top:8px">Each of you takes a small piece of paper and writes something you love about the other, or something you want to tell them. Fold it, and slip it inside your partner's pillow. In the morning, they'll find it. Don't read it together; let it be a quiet gift.</p>
+
+  <div class="glass-card" style="margin-top:14px">
+    <div class="eyebrow" style="text-align:left;margin-bottom:8px">Tonight's prompt</div>
+    <p class="note-prompt" id="notePrompt"></p>
+    <p style="font-size:11px;color:rgba(255,255,255,.45);line-height:1.6;margin-top:8px" id="noteLang"></p>
+    <div style="padding:0;margin-top:12px">
+      <div class="check-item" onclick="toggleCk(this);noteTick()" id="ckWrote"><div class="ck-dot">✓</div><div><div class="ck-text">I wrote my note on paper.</div></div></div>
+      <div class="check-item" onclick="toggleCk(this);noteTick()" id="ckHid"><div class="ck-dot">✓</div><div><div class="ck-text">I hid it inside my partner's pillow.</div></div></div>
+    </div>
+    <textarea class="refl-ta" id="bowlOffering" rows="2" placeholder="Optional: keep a copy of your note, only on your phone..." style="margin-top:10px"></textarea>
+    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="saveBowl()">Keep a copy ✦</button>
+    <p style="font-size:11px;color:var(--gold);text-align:center;margin-top:6px;display:none" id="bowlMsg">✦ Kept. You'll read all your notes on day 30.</p>
+    <div id="promiseList" style="margin-top:6px"></div>
+  </div>
+
+  <div style="padding:14px 18px 0"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Mark today's practice complete</button></div>
+  <p style="font-size:12px;color:var(--gold);text-align:center;display:none;margin-top:8px" id="markMsg"></p>
+
+  <div class="sec-title" style="font-size:18px;margin-top:22px">The Couples' Dinner</div>
+  <div class="sec-title-sub">at the end of your 30 days</div>
+  <div style="text-align:center;margin:10px auto 0;position:relative">
+    <div class="dinner-ring">
+      <canvas id="dinnerRing" width="220" height="220"></canvas>
+      <div class="dinner-ring-inner">
+        <div class="cd-num" id="cdNum">-</div>
+        <div class="cd-unit">DAYS LEFT</div>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:rgba(255,255,255,.62);line-height:1.7;margin:12px 18px;text-align:center">Bring your partner to dinner with other couples who did the ritual this month. One long table, a few Pillow Game cards to break the ice, and new friends who know what you've been building.</p>
+  <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" id="rsvpBtn" onclick="doRSVP()">RSVP for the two of us</button></div>
+
+  <div class="sec-title" style="font-size:18px;margin-top:16px">Your ritual month</div>
+  <div class="month-cal"><div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="mc-body" id="calSeed"></div></div>
+
+  <div class="glass-card" style="margin-top:20px;text-align:center">
+    <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px">LEARN MORE</div>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:12px">The books, researchers and studies behind your 30 days.</p>
+    <button class="btn btn-ghost" style="width:100%" onclick="showRefs()">References &amp; studies</button>
+  </div>
+
+  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="completeRitual()">Complete today's ritual ✦</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- DONE -->
+<section class="screen" id="s-done">
+  <div class="done-hero"><div class="done-star">♥</div><div class="done-title" id="doneTitle">Day 1 is yours</div><div class="done-day" id="doneDay">DAY 1 OF 30</div></div>
+  <div class="done-quote" id="doneQuote">"You didn't just talk. You turned toward each other."</div>
+  <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" onclick="goHome()">Back to my ritual</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- REFERENCES — Research & Studies                     -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="screen" id="s-refs">
+  <div class="stage-head">
+    <span class="back-link" onclick="goHome()">← My ritual</span>
+    <span class="stage-count">References</span>
+  </div>
+  <div class="rule-label"><span class="eyebrow">The science behind your ritual</span></div>
+  <div class="sec-title" style="font-size:26px">Research &amp; Studies</div>
+  <div class="sec-title-sub">why this works</div>
+  <div id="refsContent" style="padding:0 18px 24px"></div>
+  <p style="font-size:10.5px;color:rgba(255,255,255,.35);line-height:1.7;text-align:center;padding:0 24px 10px">Sacred Connection is a connection practice, not couples therapy. If there is fear, control or harm in your relationship, please reach out to a professional or a local helpline.</p>
+  <footer>Marmaroph</footer>
+</section>
+
+<script>
+/* ── localStorage ── */
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+
+/* ── State ── */
+var S={
+  path:ls('sc_p')||'',
+  level:+ls('sc_lvl')||0,
+  days:JSON.parse(ls('sc_d')||'[]'),
+  mE:+ls('sc_me')||0,mS:+ls('sc_ms')||0,
+  exp:JSON.parse(ls('sc_ex')||'[]'),
+  rsvp:ls('sc_rv')==='1',
+  rd1:JSON.parse(ls('sc_rd1')||'null'),
+  bowl:JSON.parse(ls('sc_bowl')||'[]'),
+  income:+ls('sc_inc')||0,
+  assets:+ls('sc_ast')||0,
+  mainGoal:JSON.parse(ls('sc_mg')||'null'),
+  milestones:JSON.parse(ls('sc_mst')||'[]'),
+  profile:JSON.parse(ls('sc_prof')||'null'),
+  dailyTrack:JSON.parse(ls('sc_dt')||'[]'),
+  startMonth:ls('sc_sm')||'',
+  buddyActive:ls('sc_buddy')==='1',
+  buddyProfile:JSON.parse(ls('sc_bp')||'null'),
+  buddyPhotoData:ls('sc_bph')||''
+};
+if(!S.days.length)S.days=new Array(30).fill(false);
+function sv(){
+  ss('sc_p',S.path);ss('sc_lvl',S.level);ss('sc_d',JSON.stringify(S.days));
+  ss('sc_me',S.mE);ss('sc_ms',S.mS);ss('sc_ex',JSON.stringify(S.exp));
+  ss('sc_rv',S.rsvp?'1':'0');ss('sc_rd1',JSON.stringify(S.rd1));
+  ss('sc_bowl',JSON.stringify(S.bowl));ss('sc_inc',S.income);
+  ss('sc_ast',S.assets);ss('sc_mg',JSON.stringify(S.mainGoal));
+  ss('sc_mst',JSON.stringify(S.milestones));
+  ss('sc_prof',JSON.stringify(S.profile));
+  ss('sc_dt',JSON.stringify(S.dailyTrack));
+  ss('sc_sm',S.startMonth);
+  ss('sc_buddy',S.buddyActive?'1':'0');
+  ss('sc_bp',JSON.stringify(S.buddyProfile));
+  ss('sc_bph',S.buddyPhotoData||'');
+}
+
+/* ── Navigation ── */
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
+function goWelcome(){show('s-welcome')}
+function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
+function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero()}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.',DONE_QUOTES[dn%DONE_QUOTES.length])}
+function showDone(t,q){var dn=daysDone();var lvlN={A:'Reconnect',B:'Deepen',C:'Ignite'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' OF 30 · '+(lvlN[S.path]||'Deepen').toUpperCase();document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
+function showRefs(){show('s-refs');renderRefs()}
+
+/* ── Calendar sync ── */
+function syncGoogle(){var d=S.startDate||new Date();var t='Sacred+Connection+Ritual';window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+t+'&dates='+fmtGD(d)+'/'+fmtGD(new Date(d.getTime()+30*864e5))+'&recur=RRULE:FREQ=DAILY;COUNT=30','_blank')}
+function syncOutlook(){window.open('https://outlook.live.com/calendar/0/deeplink/compose?subject=Sacred+Connection+Ritual&body=Daily+ritual+practice+with+your+partner','_blank')}
+function syncICS(){var c='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:Sacred Connection Ritual\nDTSTART:'+fmtIC(S.startDate||new Date())+'\nRRULE:FREQ=DAILY;COUNT=30\nEND:VEVENT\nEND:VCALENDAR';var b=new Blob([c],{type:'text/calendar'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sacred-connection.ics';a.click()}
+function fmtGD(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+function fmtIC(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)+'T060000'}
+
+/* ── Feedback ── */
+function rateStar(n){var stars=document.querySelectorAll('#feedbackStars .fb-star');stars.forEach(function(s,i){s.style.color=i<n?'var(--gold)':'rgba(255,255,255,.2)'}); ss('sc_rating',n)}
+function submitFeedback(){var r=ls('sc_rating')||'';var t=document.getElementById('feedbackText');ss('sc_feedback',JSON.stringify({rating:r,text:t?t.value:'',ts:Date.now()}));if(t)t.value='';alert('Thank you for your feedback.')}
+
+/* ── References ── */
+var REFS=[
+  {cat:'The Two Books Behind the Game',items:[
+    {a:'Gary Chapman',t:'The 5 Love Languages: The Secret to Love That Lasts',y:1992,note:'The five languages of love: words of affirmation, quality time, receiving gifts, acts of service and physical touch. The base of the love language quiz and the five language decks in the Pillow Game.'},
+    {a:'Ian Morgan Cron & Suzanne Stabile',t:'The Road Back to You: An Enneagram Journey to Self-Discovery (Spanish edition: El camino de regreso a ti)',y:2016,note:'A warm introduction to the nine Enneagram types and how each one loves, fears and grows. The base of the Who You Are deck and the type tips in Our map.'}
+  ]},
+  {cat:'The Science of Couples',items:[
+    {a:'John Gottman & Nan Silver',t:'The Seven Principles for Making Marriage Work',y:1999,note:'Decades of observational research distilled into practical principles: love maps, fondness and admiration, turning toward. The backbone of our Know Me, Appreciate and Turn Toward decks.'},
+    {a:'Gottman & Levenson',t:'Marital Processes Predictive of Later Dissolution',y:1992,note:'Journal of Personality and Social Psychology. How couples interact during conflict predicted which marriages lasted. Why our ritual starts with calm, not with problems.'},
+    {a:'Driver & Gottman',t:'Daily Marital Interactions and Positive Affect During Marital Conflict',y:2004,note:'Family Process. Small everyday "bids" for attention, and how partners respond to them, shape how warm couples stay, even during disagreements.'},
+    {a:'John & Julie Gottman',t:'Eight Dates: Essential Conversations for a Lifetime of Love',y:2019,note:'Structured conversations on trust, conflict, intimacy, money, family, play, growth and dreams. Inspiration for our Go Deeper and Dream Together decks.'}
+  ]},
+  {cat:'Attachment & Emotional Bonds',items:[
+    {a:'Sue Johnson',t:'Hold Me Tight: Seven Conversations for a Lifetime of Love',y:2008,note:'Emotionally Focused Therapy for couples. At the heart of most fights is one question: are you there for me? Our echo-back step is built to answer it.'},
+    {a:'Stan Tatkin',t:'Wired for Love',y:2011,note:'How partners can regulate each other\'s nervous systems. The idea behind breathing back to back before you talk.'},
+    {a:'Coan, Schaefer & Davidson',t:'Lending a Hand: Social Regulation of the Neural Response to Threat',y:2006,note:'Psychological Science. Holding a spouse\'s hand reduced brain activity linked to threat, more so in happier marriages. Touch is not decoration.'},
+    {a:'Stephen Porges',t:'The Polyvagal Theory',y:2011,note:'How safety cues (a calm voice, a soft face, slow breathing) help the nervous system shift out of defence and into connection.'}
+  ]},
+  {cat:'Closeness, Novelty & Desire',items:[
+    {a:'Aron, Melinat, Aron, Vallone & Bator',t:'The Experimental Generation of Interpersonal Closeness',y:1997,note:'Personality and Social Psychology Bulletin. Gradually deeper, mutual self-disclosure created closeness between strangers in under an hour. Why our cards get deeper night by night.'},
+    {a:'Aron, Norman, Aron, McKenna & Heyman',t:'Couples\' Shared Participation in Novel and Arousing Activities and Experienced Relationship Quality',y:2000,note:'Journal of Personality and Social Psychology. Doing something new and a little exciting together was linked to higher relationship satisfaction. The science behind the Play deck.'},
+    {a:'Esther Perel',t:'Mating in Captivity',y:2006,note:'Desire needs a little space: seeing your partner as a whole, separate person. Why the ritual uses two pillows, not one.'},
+    {a:'Gable, Reis, Impett & Asher',t:'What Do You Do When Things Go Right?',y:2004,note:'Journal of Personality and Social Psychology. How partners respond to each other\'s good news was strongly linked to relationship quality.'}
+  ]},
+  {cat:'Everyday Habits of Connection',items:[
+    {a:'Roberts & David',t:'My Life Has Become a Major Distraction from My Cell Phone: Partner Phubbing and Relationship Satisfaction',y:2016,note:'Computers in Human Behavior. Being snubbed for a phone was linked to more conflict and lower satisfaction. Why both phones leave the nook.'},
+    {a:'Grewen, Anderson, Girdler & Light',t:'Warm Partner Contact Is Related to Lower Cardiovascular Reactivity',y:2003,note:'Behavioral Medicine. Couples who held hands and hugged before a stressful task showed smaller blood pressure and heart rate responses.'},
+    {a:'James Clear',t:'Atomic Habits',y:2018,note:'Habit stacking and identity-based change. The framework behind our 30-day structure and streaks.'},
+    {a:'BJ Fogg',t:'Tiny Habits',y:2019,note:'Stanford research on starting with the smallest possible action. Why three cards a night, not an hour of talking.'}
+  ]},
+  {cat:'Why Relationships Matter',items:[
+    {a:'Robert Waldinger & Marc Schulz',t:'The Good Life: Lessons from the World\'s Longest Scientific Study of Happiness',y:2023,note:'The Harvard Study of Adult Development, running since 1938. The quality of our relationships was one of the strongest predictors of health and happiness later in life.'},
+    {a:'Holt-Lunstad, Smith & Layton',t:'Social Relationships and Mortality Risk: A Meta-analytic Review',y:2010,note:'PLOS Medicine. Across 148 studies, stronger social relationships were linked to a higher likelihood of survival.'}
+  ]}
+];
+function renderRefs(){
+  var c=document.getElementById('refsContent');if(!c)return;
+  var h='';
+  REFS.forEach(function(sec){
+    h+='<div class="sec-title" style="font-size:16px;margin-top:18px">'+sec.cat+'</div>';
+    sec.items.forEach(function(r){
+      h+='<div class="glass-card" style="margin:8px 0 0;padding:14px 16px">';
+      h+='<div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.85);line-height:1.5">'+r.t+'</div>';
+      h+='<div style="font-size:11px;color:var(--gold);margin-top:4px">'+r.a+' ('+r.y+')</div>';
+      h+='<p style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.65;margin-top:8px">'+r.note+'</p>';
+      h+='</div>';
+    });
+  });
+  c.innerHTML=h;
+}
+
+/* ── Quiz (welcome screen only) ── */
+var qA=[];
+var pD={
+  A:{n:'Reconnect',m:'Roommates is not the end of the story. It is what love looks like when it has been running on empty. You don\'t need a grand gesture. You need small moments, every day.',d:'Your 30 days focus on learning each other\'s love language again, turning toward small moments, and repairing early.'},
+  B:{n:'Deepen',m:'Routine is not the enemy. It means you built something stable. Now it is time to be curious about the person you think you already know.',d:'Your 30 days focus on discovering each other\'s love language and Enneagram type, and saying appreciation out loud.'},
+  C:{n:'Ignite',m:'You already have the hardest part: two people who turn toward each other. Now you add the part most couples forget. Newness.',d:'Your 30 days focus on speaking each other\'s language daily, understanding your types, and adding newness and play.'}
+};
+
+function qa(q,v,el){
+  qA[q]=v;
+  el.parentNode.querySelectorAll('.quiz-opt').forEach(function(o){o.classList.remove('sel')});
+  el.classList.add('sel');
+  setTimeout(function(){
+    document.getElementById('qs'+q).classList.remove('on');
+    if(q<3){document.getElementById('qs'+(q+1)).classList.add('on')}
+    else{showQuizResult()}
+  },350);
+}
+function showQuizResult(){
+  var p=qA[1]||'B';S.path=p;sv();
+  var d=pD[p];
+  document.getElementById('qs-r').classList.add('on');
+  document.getElementById('qr-l').textContent=p;
+  document.getElementById('qr-n').textContent=d.n;
+  document.getElementById('qr-m').textContent=d.m;
+  document.getElementById('qr-d').textContent=d.d;
+  var st=document.querySelector('.sec-title');
+  if(st){document.querySelector('.screen.active').scrollTo({top:st.offsetTop+400,behavior:'smooth'});}
+}
+
+
+/* ── Home ── */
+function daysDone(){return S.days.filter(Boolean).length}
+function getStreak(){var s=0;for(var i=S.days.length-1;i>=0;i--){if(S.days[i])s++;else if(s>0)break}return s}
+function renderHome(){
+  var dn=daysDone();
+  var pct=Math.round((dn/30)*100);
+  document.getElementById('homeChip').textContent='PATH '+S.path+' · DAY '+(dn+1)+' OF 30';
+
+  // Progress bar
+  var pctEl=document.getElementById('pctLabel');if(pctEl)pctEl.textContent=pct+'%';
+  var fillEl=document.getElementById('homeFill');if(fillEl)setTimeout(function(){fillEl.style.width=pct+'%'},100);
+  var dayEl=document.getElementById('dayNum');if(dayEl)dayEl.innerHTML=(dn+1)+'<span>/30</span>';
+  var streakEl=document.getElementById('chipStreak');if(streakEl)streakEl.textContent='✦ '+getStreak()+' streak';
+
+  // Day 1 reflection
+  if(S.rd1){
+    document.getElementById('rd1Form').style.display='none';
+    document.getElementById('rd1View').style.display='block';
+    document.getElementById('rd1Text').innerHTML=S.rd1.map(function(t,i){
+      var labels=['How connected I felt','What I missed most','My 30-day hope'];
+      return '<div style="margin-bottom:8px"><div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:2px">'+labels[i]+'</div><div style="font-size:12px;color:rgba(255,255,255,.65)">'+t+'</div></div>';
+    }).join('');
+  }else if(dn===0){
+    document.getElementById('rd1Form').style.display='block';
+  }
+
+  // Day 30 before/after reveal
+  var d30=document.getElementById('reflectDay30');
+  if(d30){
+    if(dn>=29&&S.rd1){
+      d30.style.display='block';
+      var rc1m=document.getElementById('rc1Money');if(rc1m&&S.rd1[0])rc1m.textContent=S.rd1[0];
+      var rc1i=document.getElementById('rc1Independence');if(rc1i&&S.rd1[1])rc1i.textContent=S.rd1[1];
+      var rc1h=document.getElementById('rc1Hope');if(rc1h&&S.rd1[2])rc1h.textContent=S.rd1[2];
+    }else{d30.style.display='none';}
+  }
+
+  // Mid-cycle check-in banners
+  var cb=document.getElementById('checkinBanner');
+  if(cb){
+    var checkins={7:{t:'Week 1 done',b:'Seven evenings of turning toward each other. Notice what feels different between you.'},14:{t:'Halfway there',b:'Two weeks on the pillows, fourteen notes in the pillow. Keep going, even on the tired nights.'},21:{t:'Three weeks in',b:'You know things about each other now that you didn\'t know a month ago. That is what closeness is made of.'}};
+    var ck=checkins[dn+1];
+    if(ck&&!S['dismissedCheckin'+(dn+1)]){
+      cb.style.display='block';
+      var cd=document.getElementById('checkinDay');if(cd)cd.textContent='Day '+(dn+1);
+      var ct=document.getElementById('checkinTitle');if(ct)ct.textContent=ck.t;
+      var cbody=document.getElementById('checkinBody');if(cbody)cbody.textContent=ck.b;
+    }else{cb.style.display='none';}
+  }
+
+  // Micro-celebrations
+  var mc=document.getElementById('microCelebration');
+  if(mc){
+    var milestones={3:{i:'🕯',t:'Three evenings',b:'Three nights on your pillows. The habit is taking root.'},10:{i:'💞',t:'Ten nights',b:'Ten nights of choosing each other on purpose.'},20:{i:'🔥',t:'Twenty nights strong',b:'Twenty nights. Your constellation is nearly complete.'},30:{i:'✦',t:'Ritual complete',b:'Thirty days. You found your way back to each other, and now you know the way.'}};
+    var ml=milestones[dn];
+    if(ml){
+      mc.style.display='block';
+      var ci=document.getElementById('celebIcon');if(ci)ci.textContent=ml.i;
+      var ctt=document.getElementById('celebTitle');if(ctt)ctt.textContent=ml.t;
+      var cbb=document.getElementById('celebBody');if(cbb)cbb.textContent=ml.b;
+    }else{mc.style.display='none';}
+  }
+
+  // Buddy card
+  var bCard=document.getElementById('buddyHomeCard');
+  if(bCard)bCard.style.display=S.buddyActive?'block':'none';
+}
+
+/* ── Month Picker (dropdown) ── */
+function buildMonthPicker(){
+  var mSel=document.getElementById('ritualMonthSel');
+  var ySel=document.getElementById('ritualYearSel');
+  if(!mSel||!ySel)return;
+  var now=new Date();
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var savedM=-1,savedY=-1;
+  if(S.startMonth){var parts=S.startMonth.split('-');savedY=parseInt(parts[0]);savedM=parseInt(parts[1])-1;}
+  mSel.innerHTML='';
+  for(var i=0;i<12;i++){
+    var opt=document.createElement('option');
+    opt.value=i;opt.textContent=months[i];
+    if(savedM>=0?i===savedM:i===now.getMonth())opt.selected=true;
+    mSel.appendChild(opt);
+  }
+  ySel.innerHTML='';
+  for(var y=now.getFullYear();y<=now.getFullYear()+2;y++){
+    var opt=document.createElement('option');
+    opt.value=y;opt.textContent=y;
+    if(savedY>=0?y===savedY:y===now.getFullYear())opt.selected=true;
+    ySel.appendChild(opt);
+  }
+  if(!S.startMonth)pickMonthDrop();
+}
+function pickMonthDrop(){
+  var mSel=document.getElementById('ritualMonthSel');
+  var ySel=document.getElementById('ritualYearSel');
+  if(!mSel||!ySel)return;
+  var mi=parseInt(mSel.value);
+  var yr=parseInt(ySel.value);
+  S.startMonth=yr+'-'+(mi<9?'0':'')+(mi+1);
+  sv();
+}
+/* ── Before photo from analyzer ── */
+function loadBeforePhoto(){
+  try{
+    var data=localStorage.getItem('sc_space_before');
+    if(data){
+      document.getElementById('spaceBeforeImg').src=data;
+      document.getElementById('spaceBeforeWrap').style.display='block';
+    }
+  }catch(e){}
+}
+function saveRD1(){var a=document.getElementById('rq1').value.trim(),b=document.getElementById('rq2').value.trim(),c=document.getElementById('rq3').value.trim();if(!a&&!b&&!c)return;S.rd1=[a,b,c];sv();renderHome()}
+
+/* ═══════════════════════════════════════════════════ */
+/* SUN CALENDAR — brighter rays                       */
+/* ═══════════════════════════════════════════════════ */
+var sunAnimId=null;
+function drawSunCal(){
+  var c=document.getElementById('sunCal');if(!c)return;
+  var ctx=c.getContext('2d');
+  var dpr=window.devicePixelRatio||1;
+  var size=380;
+  c.width=size*dpr;c.height=size*dpr;
+  c.style.width=size+'px';c.style.height=size+'px';
+  ctx.scale(dpr,dpr);
+  var cx=size/2,cy=size/2,dn=daysDone();
+  if(sunAnimId)cancelAnimationFrame(sunAnimId);
+
+  function frame(t){
+    ctx.clearRect(0,0,size,size);var ts=t*.001;
+    var grd=ctx.createRadialGradient(cx,cy,35,cx,cy,180);
+    grd.addColorStop(0,'rgba(230,185,143,.07)');grd.addColorStop(.5,'rgba(230,185,143,.02)');grd.addColorStop(1,'rgba(230,185,143,0)');
+    ctx.fillStyle=grd;ctx.fillRect(0,0,size,size);
+    ctx.beginPath();ctx.arc(cx,cy,155,0,Math.PI*2);ctx.strokeStyle='rgba(230,185,143,.08)';ctx.lineWidth=.5;ctx.stroke();
+
+    for(var i=0;i<30;i++){
+      var angle=(i/30)*Math.PI*2-Math.PI/2;
+      var done=S.days[i],isCurrent=i===dn;
+      var innerR=50,outerR=done?140:115;
+      if(isCurrent){var pulse=Math.sin(ts*3)*.5+.5;outerR=115+pulse*25}
+      var x1=cx+Math.cos(angle)*innerR,y1=cy+Math.sin(angle)*innerR;
+      var x2=cx+Math.cos(angle)*outerR,y2=cy+Math.sin(angle)*outerR;
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+      if(done){
+        ctx.strokeStyle='rgba(230,185,143,'+(0.75+Math.sin(ts*1.5+i*.3)*.2)+')';ctx.lineWidth=3.5;
+        ctx.shadowColor='rgba(230,185,143,.5)';ctx.shadowBlur=14;
+      }else if(isCurrent){
+        var shimA=Math.sin(ts*3)*.35+.6;
+        ctx.strokeStyle='rgba(230,185,143,'+shimA+')';ctx.lineWidth=2.8;
+        ctx.shadowColor='rgba(230,185,143,.6)';ctx.shadowBlur=16;
+      }else{
+        ctx.strokeStyle='rgba(255,255,255,.15)';ctx.lineWidth=1.5;ctx.shadowBlur=0;
+      }
+      ctx.stroke();ctx.shadowBlur=0;
+
+      if(done||isCurrent||i<dn+4){
+        var labelR=outerR+(done?12:10);
+        var lx=cx+Math.cos(angle)*labelR,ly=cy+Math.sin(angle)*labelR;
+        ctx.save();
+        ctx.font="500 10px 'Montserrat',sans-serif";
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillStyle=done?'rgba(230,185,143,.8)':isCurrent?'rgba(230,185,143,.7)':'rgba(255,255,255,.25)';
+        ctx.fillText(i+1,lx,ly);
+        ctx.restore();
+      }
+    }
+    var sunGrd=ctx.createRadialGradient(cx,cy,0,cx,cy,44);
+    sunGrd.addColorStop(0,'rgba(230,185,143,.25)');sunGrd.addColorStop(.6,'rgba(230,185,143,.1)');sunGrd.addColorStop(1,'rgba(230,185,143,.03)');
+    ctx.beginPath();ctx.arc(cx,cy,44,0,Math.PI*2);ctx.fillStyle=sunGrd;ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,42,0,Math.PI*2);ctx.strokeStyle='rgba(230,185,143,.4)';ctx.lineWidth=1.2;ctx.stroke();
+    ctx.font="600 32px 'Montserrat',sans-serif";
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='rgba(230,185,143,.95)';
+    ctx.fillText(dn+1,cx,cy-4);
+    ctx.font="600 8px 'Montserrat',sans-serif";
+    ctx.fillStyle='rgba(255,255,255,.35)';
+    ctx.fillText('OF 30',cx,cy+16);
+    for(var p=0;p<10;p++){
+      var pa=ts*.4+p*.628,pr=50+Math.sin(ts*1.8+p)*8;
+      var px=cx+Math.cos(pa)*pr,py=cy+Math.sin(pa)*pr;
+      var pA=Math.sin(ts*2.5+p*1.1)*.35+.3;
+      ctx.beginPath();ctx.arc(px,py,1.2,0,Math.PI*2);
+      ctx.fillStyle='rgba(230,185,143,'+pA+')';ctx.fill();
+    }
+    sunAnimId=requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ── Calendar ── */
+function buildCal(id){
+  var g=document.getElementById(id);if(!g)return;
+  var dn=daysDone(),today=new Date();
+  var first=new Date(today.getFullYear(),today.getMonth(),1);
+  var offset=first.getDay();
+  var dim=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();
+  g.innerHTML='';
+  for(var i=0;i<offset;i++){var bl=document.createElement('div');bl.className='mc-day empty';g.appendChild(bl)}
+  for(var d=1;d<=dim;d++){
+    var cell=document.createElement('div');
+    cell.className='mc-day'+(d===today.getDate()?' today':'')+(d<=dn?' done':'');
+    cell.textContent=d;g.appendChild(cell);
+  }
+}
+
+function toggleCk(el){el.classList.toggle('checked');var dot=el.querySelector('.ck-dot');if(dot)dot.style.color=el.classList.contains('checked')?'#1a0714':'transparent'}
+function saveBowl(){var t=document.getElementById('bowlOffering').value.trim();if(!t)return;S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block'}
+
+/* ── Breathing ── */
+var bOn=false;
+function startBreath(){if(bOn)return;bOn=true;runCycle(0)}
+function runCycle(r){
+  if(r>=3){document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
+  var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
+  ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;
+  var t1=setInterval(function(){i--;cnt.textContent=i>0?i:''},1000);
+  ring.style.transition='transform 4s ease';ring.style.transform='scale(1.28)';
+  setTimeout(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;
+    var t2=setInterval(function(){h--;cnt.textContent=h>0?h:''},1000);
+    setTimeout(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;
+      ring.style.transition='transform 8s ease';ring.style.transform='scale(1)';
+      var t3=setInterval(function(){e--;cnt.textContent=e>0?e:''},1000);
+      setTimeout(function(){clearInterval(t3);runCycle(r+1)},8000);
+    },7000);
+  },4000);
+}
+
+/* ── Daily tips: love languages, the Enneagram, and techniques ── */
+var AFFS={'A':'','B':'','C':''};
+var LS={'A':[],'B':[],'C':[]};
+var DAILY=[
+  {c:'Love Languages',t:'Five Ways to Say "I Love You"',b:'Dr. Gary Chapman noticed that people give and receive love in different "languages": words of affirmation, quality time, receiving gifts, acts of service and physical touch. Most of us love our partner in our own language and wonder why it doesn\'t land.',i:'Love isn\'t only what you give. It\'s what they can receive.'},
+  {c:'Love Languages',t:'Words of Affirmation',b:'For some people, words are oxygen. Specific beats general: not "you\'re great" but "the way you handled your mom today was so patient." Say it, write it, voice-note it.',i:'If their language is words, silence is not neutral.'},
+  {c:'Love Languages',t:'Quality Time',b:'Quality time means undivided attention, not just being in the same room. Eye contact, no phone, questions that go one level deeper. Ten present minutes beat three distracted hours.',i:'Your attention is the gift.'},
+  {c:'Love Languages',t:'Receiving Gifts',b:'For gift people, a present is visible proof that they were in your thoughts. It\'s about meaning, not money: a flower from your walk, their favourite snack, a postcard from your trip.',i:'Small, thoughtful and often beats big and rare.'},
+  {c:'Love Languages',t:'Acts of Service',b:'For service people, love is a verb. Taking a task off their plate says "I see how much you carry." The key: do what THEY want done, not what you would want.',i:'Ask "what would make your week lighter?" and then do it.'},
+  {c:'Love Languages',t:'Physical Touch',b:'For touch people, a hand on the back or a long hug says more than a speech. Most of it isn\'t sexual: holding hands, sitting close, touching in passing many times a day.',i:'Touch in passing, every day, is a love letter.'},
+  {c:'Technique',t:'Find Your Language: Three Clues',b:'Notice three things: what you complain about most (it shows what you miss), what you ask for most often, and how you naturally show love to others. Your language usually hides in all three.',i:'Your complaints are a map to your needs.'},
+  {c:'The Road Back to You',t:'The Enneagram in Love',b:'In The Road Back to You, Ian Morgan Cron and Suzanne Stabile describe nine personality types, each a different way of seeing the world. The point isn\'t to put your partner in a box. It\'s to stop taking their habits personally.',i:'Understanding why turns irritation into compassion.'},
+  {c:'The Road Back to You',t:'Gut, Heart and Head',b:'The nine types gather in three centres. Types 8, 9 and 1 lead with the gut, and their big feeling is anger. Types 2, 3 and 4 lead with the heart, and image and feelings matter most. Types 5, 6 and 7 lead with the head, and fear sits underneath.',i:'In a fight, ask: is this anger, image or fear talking?'},
+  {c:'The Road Back to You',t:'Stress and Security',b:'Under stress, each type starts behaving like another, less healthy type. When they feel safe, they grow toward a healthier one. Learning your partner\'s stress pattern helps you notice it early, before it becomes a fight.',i:'Stress changes people. Safety brings them back.'},
+  {c:'Technique',t:'The Soft Start-up',b:'Dr. John Gottman found that the first minutes of a conflict usually predict how it ends. Instead of "You never...", try: "I feel ___ about ___, and I need ___." Talk about yourself, not about their character.',i:'Start soft and the whole conversation softens.'},
+  {c:'Technique',t:'Echo Before You Answer',b:'Before you reply, repeat what you heard in your own words: "So what you\'re saying is..." Then ask "Did I get that right?" Your partner calms down when they feel understood, even before you agree.',i:'Feeling heard calms the body faster than being right.'},
+  {c:'Love Languages',t:'When Your Languages Differ',b:'Most couples don\'t share the same language. Speaking theirs may feel awkward at first, like learning any language. Chapman\'s point: love is also a choice you make every day, not just a feeling you wait for.',i:'Love them in their language, even when it isn\'t yours.'},
+  {c:'The Road Back to You',t:'Types 1 and 2 in Love',b:'Ones want things done right and are hardest on themselves; tell them they are good, not just useful. Twos pour out care and struggle to ask for any; ask them what they need and thank them out loud.',i:'Ones need rest from judgment. Twos need care in return.'},
+  {c:'The Road Back to You',t:'Types 3 and 4 in Love',b:'Threes are driven and image-aware; love them for who they are, not what they achieve. Fours feel deeply and long to be understood; stay with their feelings without rushing to fix them.',i:'Threes need to be seen. Fours need to be understood.'},
+  {c:'The Road Back to You',t:'Types 5 and 6 in Love',b:'Fives need space and time to think; give them a heads-up before big talks. Sixes scan for what could go wrong; keep small promises and listen to their worries before you dismiss them.',i:'Fives need room. Sixes need reliability.'},
+  {c:'The Road Back to You',t:'Types 7, 8 and 9 in Love',b:'Sevens chase joy and avoid pain; plan adventures, and gently stay with hard feelings. Eights are strong and protective; be direct, and know there\'s tenderness underneath. Nines keep the peace and lose their voice; ask their opinion and wait.',i:'Every type has a soft spot. Learn where your partner\'s is.'},
+  {c:'Technique',t:'The 20-Second Hug and the 6-Second Kiss',b:'A short hug is a greeting. A 20-second hug, until both of you breathe slower, is regulation. A six-second kiss when you leave or come home is long enough to feel like a moment, not a habit.',i:'Slow down the small rituals and they become big.'},
+  {c:'Technique',t:'Repair Early',b:'Every couple says the wrong thing. What matters is repair: a joke, a touch, "Can we start over?", "I see your point." Repairs work best early, before both of you are flooded. If you are, take 20 minutes and come back.',i:'Whoever repairs first protects the two of you.'},
+  {c:'Love Languages',t:'Dialects',b:'Within each language there are dialects. A words person might prefer notes over compliments; a time person might want long talks, while another wants doing things side by side. Ask, don\'t assume.',i:'Learn their dialect, not just their language.'},
+  {c:'Technique',t:'Turn Toward the Small Bids',b:'A bid is any small reach for connection: "Look at this", a sigh, a story. In Gottman\'s research, couples who stayed together turned toward these bids far more often than couples who split. Notice them tonight.',i:'Connection is built in tiny moments, not grand gestures.'},
+  {c:'The Road Back to You',t:'The Story Your Type Learned',b:'Each type carries a message it absorbed as a child about how to be loved: be perfect, be helpful, be impressive, be unique, be capable, be loyal, be happy, be strong, be easy. Naming your partner\'s story with kindness changes how you read them.',i:'Behind every habit is a child trying to be loved.'},
+  {c:'Technique',t:'The Stress-Reducing Talk',b:'Spend 20 minutes talking about stress outside your relationship: work, family, the world. The listener has one job: to be on the speaker\'s side. No fixing, no "maybe they had a point."',i:'Sometimes the most loving sentence is "That sounds so hard."'},
+  {c:'Love Languages',t:'Complaints Are Clues',b:'"You\'re always on your phone" often means quality time. "You never help" often means acts of service. When your partner complains, translate it into the language underneath before you defend yourself.',i:'A complaint is often a request in disguise.'},
+  {c:'Technique',t:'More Warmth Than Friction',b:'Gottman\'s research found that stable couples have around five positive moments for every negative one, even during conflict. Not zero friction: more warmth around it. A laugh, a touch, a "you\'re right."',i:'Don\'t aim for no conflict. Aim for more warmth.'},
+  {c:'The Road Back to You',t:'Growth, Not a New Type',b:'Growth doesn\'t mean becoming a different type. It means becoming the healthiest version of your own. Ask each other: what does my type look like on a good day? That\'s the version we\'re both rooting for.',i:'You don\'t need a new self. You need your best self.'},
+  {c:'Technique',t:'The State of Us',b:'Once a week, take 30 minutes on your pillows: three appreciations each, what went well this week, one thing to improve, and one request for next week. Short, kind and regular.',i:'Small check-ins prevent big explosions.'},
+  {c:'Love Languages',t:'Keep Their Heart Full',b:'Chapman compares love to a tank that needs regular refills. A daily small dose in their language does more than one grand gesture a year. Which small refill could you give tomorrow?',i:'Little and often fills the heart.'},
+  {c:'Technique',t:'Make Something New Together',b:'Dr. Arthur Aron\'s research found that couples who share new, slightly exciting activities report higher relationship satisfaction than couples who stick to pleasant routines. Book one new thing for this month.',i:'Comfort keeps you together. Novelty keeps you curious.'},
+  {c:'Together',t:'Your User Manual',b:'Open Our map in the Pillow Game. Read each other\'s love language and type, then each write three sentences: "To love me well, ...". Keep them inside your pillows, and bring them to the Couples\' Dinner.',i:'Thirty days ago you guessed. Now you know.'}
+];
+
+var MINDSETS=[
+  {cat:'Love languages',old:'If they loved me, they\'d show it the way I do.',nw:'They may be loving me in their language. I can learn to hear it, and teach them mine.',expert:'Gary Chapman: we tend to give love in the language we most want to receive.'},
+  {cat:'Mind reading',old:'If they really loved me, they would know what I need.',nw:'Love is not mind reading. I can ask clearly and kindly.',expert:'Sue Johnson: clear, vulnerable requests are easier to answer than silent tests.'},
+  {cat:'The Enneagram',old:'They do that just to annoy me.',nw:'That habit comes from their type\'s story. It\'s about how they learned to feel safe, not about me.',expert:'Cron & Stabile: knowing your partner\'s type turns judgment into compassion.'},
+  {cat:'Conflict',old:'If we fight, something is wrong with us.',nw:'Every couple disagrees. What matters is how we talk, and how we repair.',expert:'Gottman: about 69% of couple conflicts are perpetual. Happy couples manage them, they don\'t solve them.'},
+  {cat:'Listening',old:'Listening means giving good advice.',nw:'Sometimes the most loving thing is to take their side and stay quiet.',expert:'Gottman\'s stress-reducing conversation: understanding must come before advice.'},
+  {cat:'Effort',old:'Love should feel natural, not like work.',nw:'Love is a feeling and a choice. Choosing their language every day is love too.',expert:'Gary Chapman: love that lasts is an act of the will as much as an emotion.'},
+  {cat:'The spark',old:'The spark fades. That\'s just how it is.',nw:'Sparks can be made. We can choose new things together.',expert:'Aron (2000): couples who shared novel, exciting activities reported higher relationship quality.'},
+  {cat:'Wholeness',old:'I should be everything for them, and they for me.',nw:'I am a whole person with my own pillars. That makes me a better partner.',expert:'Esther Perel: we ask one person for what a whole village used to give.'},
+  {cat:'Criticism',old:'"You never help."',nw:'"I feel overwhelmed tonight. Could you take over the dishes?"',expert:'Gottman: soft start-ups (feeling + specific need) change how the whole conversation ends.'},
+  {cat:'Repair',old:'Whoever apologizes first loses.',nw:'Whoever repairs first protects us.',expert:'Repair attempts that land early are one of the strongest signs of a lasting relationship.'},
+  {cat:'Appreciation',old:'They know I appreciate them.',nw:'If I don\'t say it, it doesn\'t land. Tonight it goes in the pillow.',expert:'Gottman: fondness and admiration are the antidote to contempt, but only when expressed.'},
+  {cat:'Phones',old:'It\'s just a quick scroll while they talk.',nw:'When they talk, the phone goes face down. They are the notification.',expert:'Roberts & David (2016): partner phubbing was linked to more conflict and lower relationship satisfaction.'}
+];
+
+var LVL_S4={
+  'A':{eye:'S4 · SENSE · RECONNECT',title:'The Pillow Game',sub:'one thing to learn together'},
+  'B':{eye:'S4 · SENSE · DEEPEN',title:'The Pillow Game',sub:'one thing to learn together'},
+  'C':{eye:'S4 · SENSE · IGNITE',title:'The Pillow Game',sub:'one thing to learn together'}
+};
+
+function renderLesson(){
+  var c=document.getElementById('todayLesson');if(!c)return;
+  var p=S.path||'B',lsList=LS[p]||LS['B'],dn=daysDone();
+  var s4=LVL_S4[p]||LVL_S4['B'];
+  var s4e=document.getElementById('s4Eyebrow');if(s4e)s4e.textContent=s4.eye;
+  var s4t=document.getElementById('s4Title');if(s4t)s4t.textContent=s4.title;
+  var s4s=document.getElementById('s4Sub');if(s4s)s4s.textContent=s4.sub;
+  var l=null,idx=0;
+  for(var i=lsList.length-1;i>=0;i--){if(dn>=lsList[i].u){l=lsList[i];idx=i;break}}
+  if(!l){c.innerHTML='<div class="glass-card"><p style="font-size:12px;color:rgba(255,255,255,.5)">Complete the quiz to unlock your first lesson.</p></div>';return}
+  c.innerHTML='<div class="lesson-card"><div class="lc-cat">LESSON '+(idx+1)+' OF '+lsList.length+'</div><div class="lc-title">'+l.t+'</div><div class="lc-body">'+l.b+'</div><div class="lc-quote">"'+l.i+'"</div></div>';
+  document.getElementById('todayAff').textContent='"'+(AFFS[p]||AFFS['B'])+'"';
+}
+
+/* ONE mindset pair per day (rotating) */
+function renderTodayMindset(){
+  var c=document.getElementById('todayMindset');if(!c)return;
+  var dn=daysDone();
+  var m=MINDSETS[dn%MINDSETS.length];
+  c.innerHTML='<div style="margin:10px 18px"><div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-bottom:6px">'+m.cat+'</div>'+
+    '<div class="mindset-pair" style="margin:0"><div class="mp-side mp-old"><div class="mp-label">Old belief</div>'+m.old+'</div><div class="mp-side mp-new"><div class="mp-label">New truth</div>'+m.nw+'</div></div>'+
+    '<div style="background:rgba(232,154,184,.05);border-radius:8px;padding:8px 12px;margin-top:6px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:3px">What experts say</div><p style="font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;font-style:italic">'+m.expert+'</p></div></div>';
+}
+
+/* ── Mark day ── */
+function markDay(){var dn=daysDone(),ix=Math.min(dn,29);if(S.days[ix])return;S.days[ix]=true;sv();buildCal('calSeed');var btn=document.getElementById('markBtn');btn.textContent='✓ Day '+(ix+1)+' is yours';btn.style.opacity='.65';document.getElementById('markMsg').style.display='block';document.getElementById('markMsg').textContent='✦ Day '+(ix+1)+' marked.'}
+function doRSVP(){S.rsvp=true;sv();var b=document.getElementById('rsvpBtn');b.textContent='✓ RSVP Confirmed';b.style.opacity='.65';b.onclick=null}
+var timerInt=null;
+function startTimer(){var t=document.getElementById('cdNum');if(!t)return;if(timerInt)clearInterval(timerInt);function tick(){var now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,0,20,0,0),diff=Math.max(0,end-now),d=Math.floor(diff/86400000);t.textContent=d}tick();timerInt=setInterval(tick,60000)}
+
+
+/* ═══════════════════════════════════════════════════ */
+/* CELESTIAL CANVAS (main background)                  */
+/* ═══════════════════════════════════════════════════ */
+var starPts=[],constellations=[],shimmerPts=[],planets=[];
+function initCelestial(){
+  for(var i=0;i<500;i++){
+    var bright=Math.random(),tint=Math.random();
+    var rgb=tint<.15?'255,205,190':tint<.3?'255,180,210':tint<.45?'255,200,120':'255,255,255';
+    starPts.push({x:Math.random(),y:Math.random(),r:bright<.85?(Math.random()*.5+.2):(bright<.95?(Math.random()*.8+.5):(Math.random()*1.4+.8)),rgb:rgb,base:bright<.85?(Math.random()*.25+.05):(Math.random()*.4+.3),speed:Math.random()*1.5+.4,phase:Math.random()*6.28,flash:0,flashChance:bright<.85?.0002:.0008});
+  }
+  var cDefs=[
+    [[.12,.15],[.14,.18],[.17,.2],[.2,.19],[.23,.17],[.25,.14],[.22,.12],[.18,.13]],
+    [[.7,.08],[.73,.06],[.76,.05],[.79,.06],[.82,.08],[.8,.1],[.75,.11]],
+    [[.55,.75],[.58,.73],[.62,.74],[.65,.72],[.68,.73],[.72,.71]],
+    [[.85,.45],[.88,.42],[.91,.45]],
+    [[.08,.6],[.1,.57],[.12,.6],[.1,.63]],
+    // Tiger constellation
+    [[.3,.85],[.33,.82],[.37,.83],[.4,.8],[.43,.82],[.46,.84],[.42,.87],[.38,.88],[.34,.87]],
+    [[.88,.65],[.9,.68],[.92,.72],[.91,.76],[.88,.78],[.85,.76]]
+  ];
+  for(var c=0;c<cDefs.length;c++){constellations.push({pts:cDefs[c],phase:Math.random()*6.28,speed:.3+Math.random()*.3})}
+  for(var s=0;s<80;s++){shimmerPts.push({x:Math.random(),y:Math.random(),r:Math.random()*.4+.2,speed:Math.random()*.3+.1,drift:Math.random()*.0002-.0001,phase:Math.random()*6.28})}
+  planets.push({x:.92,y:.18,r:3.5,ring:true,color:'220,150,170'});
+  planets.push({x:.05,y:.38,r:2.5,ring:false,color:'200,120,170'});
+  planets.push({x:.5,y:.93,r:2.8,ring:false,color:'200,170,130'});
+  planets.push({x:.78,y:.82,r:2,ring:true,color:'230,170,150'});
+}
+function drawCelestial(){
+  var c=document.getElementById('stars');if(!c)return;
+  var ctx=c.getContext('2d');
+  var W=c.width=window.innerWidth,H=c.height=window.innerHeight;
+  function frame(t){
+    ctx.clearRect(0,0,W,H);var ts=t*.001;
+    for(var i=0;i<starPts.length;i++){
+      var p=starPts[i],twinkle=Math.sin(ts*p.speed+p.phase)*.5+.5;
+      var a=p.base+twinkle*(1-p.base)*.7;
+      if(p.flash>0){a=Math.min(1,a+p.flash);p.flash*=.85;if(p.flash<.02)p.flash=0}
+      else if(Math.random()<p.flashChance){p.flash=Math.random()*.6+.3}
+      a=Math.max(0,Math.min(1,a));var x=p.x*W,y=p.y*H;
+      if(p.r>1){ctx.beginPath();ctx.arc(x,y,p.r*3,0,6.28);ctx.fillStyle='rgba('+p.rgb+','+(a*.06)+')';ctx.fill()}
+      if(p.r>1.2&&a>.5){var sLen=p.r*4*a;ctx.strokeStyle='rgba('+p.rgb+','+(a*.15)+')';ctx.lineWidth=.3;ctx.beginPath();ctx.moveTo(x-sLen,y);ctx.lineTo(x+sLen,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y-sLen);ctx.lineTo(x,y+sLen);ctx.stroke()}
+      ctx.beginPath();ctx.arc(x,y,p.r,0,6.28);ctx.fillStyle='rgba('+p.rgb+','+a.toFixed(3)+')';ctx.fill();
+    }
+    for(var ci=0;ci<constellations.length;ci++){
+      var con=constellations[ci],cA=Math.sin(ts*con.speed+con.phase)*.15+.2;
+      ctx.strokeStyle='rgba(230,185,143,'+cA+')';ctx.lineWidth=.4;ctx.beginPath();
+      for(var j=0;j<con.pts.length;j++){var cp=con.pts[j];if(j===0)ctx.moveTo(cp[0]*W,cp[1]*H);else ctx.lineTo(cp[0]*W,cp[1]*H)}
+      ctx.stroke();
+      for(var j=0;j<con.pts.length;j++){var cp=con.pts[j];ctx.beginPath();ctx.arc(cp[0]*W,cp[1]*H,1.2,0,6.28);ctx.fillStyle='rgba(230,185,143,'+(cA+.15)+')';ctx.fill()}
+    }
+    for(var si=0;si<shimmerPts.length;si++){
+      var sp=shimmerPts[si];sp.y-=sp.speed*.0003;sp.x+=sp.drift;
+      if(sp.y<-.01){sp.y=1.01;sp.x=Math.random()}
+      var sa=Math.sin(ts*2+sp.phase)*.3+.2;ctx.beginPath();ctx.arc(sp.x*W,sp.y*H,sp.r,0,6.28);ctx.fillStyle='rgba(230,185,143,'+sa+')';ctx.fill();
+    }
+    for(var pi=0;pi<planets.length;pi++){
+      var pl=planets[pi],px=pl.x*W,py=pl.y*H;
+      var pg=ctx.createRadialGradient(px,py,0,px,py,pl.r*5);
+      pg.addColorStop(0,'rgba('+pl.color+',.12)');pg.addColorStop(1,'rgba('+pl.color+',0)');
+      ctx.fillStyle=pg;ctx.fillRect(px-pl.r*5,py-pl.r*5,pl.r*10,pl.r*10);
+      ctx.beginPath();ctx.arc(px,py,pl.r,0,6.28);ctx.fillStyle='rgba('+pl.color+',.5)';ctx.fill();
+      if(pl.ring){ctx.beginPath();ctx.ellipse(px,py,pl.r*3,pl.r*.8,-.3,0,6.28);ctx.strokeStyle='rgba('+pl.color+',.2)';ctx.lineWidth=.5;ctx.stroke()}
+    }
+    // Moon crescent top right
+    var mx=W*.85,my=H*.12;
+    ctx.beginPath();ctx.arc(mx,my,8,0,6.28);ctx.fillStyle='rgba(230,185,143,.08)';ctx.fill();
+    ctx.beginPath();ctx.arc(mx,my,8,0,6.28);ctx.strokeStyle='rgba(230,185,143,.15)';ctx.lineWidth=.5;ctx.stroke();
+    ctx.beginPath();ctx.arc(mx+3,my-1,6,0,6.28);ctx.fillStyle='rgba(26,7,20,.8)';ctx.fill();
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  window.addEventListener('resize',function(){W=c.width=window.innerWidth;H=c.height=window.innerHeight});
+}
+
+/* ── Tool overlay ── */
+var TOOL_URLS={space:'connection-nook-analyser.html',game:'sacred-connection-game.html',breathwork:'breathwork-timer.html'};
+function openTool(name,title){
+  var ov=document.getElementById('toolOverlay');
+  document.getElementById('toTitle').textContent=title||'Tool';
+  var ldr=document.getElementById('toolLoader');ldr.classList.remove('hide');
+  var fr=document.getElementById('toolFrame');
+  fr.src=TOOL_URLS[name]||'';
+  ov.classList.add('open');
+}
+function closeTool(){
+  var ov=document.getElementById('toolOverlay');
+  ov.classList.remove('open');
+  var fr=document.getElementById('toolFrame');
+  setTimeout(function(){fr.src='about:blank'},400);
+}
+
+/* ── Listen for a finished Pillow Game round ── */
+window.addEventListener('message',function(e){
+  if(e.data&&e.data.type==='scRoundDone'){updateGameStatus();showToast('Tonight\'s cards are played ♥')}
+});
+
+/* ── Dinner ring countdown (circle frame) ── */
+function drawDinnerRing(){
+  var c=document.getElementById('dinnerRing');if(!c)return;
+  var ctx=c.getContext('2d'),s=220,cx=s/2,cy=s/2,r=90;
+  ctx.clearRect(0,0,s,s);
+  // Track
+  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=6;ctx.stroke();
+  // Progress arc
+  var dn=daysDone(),pct=dn/30;
+  if(pct>0){
+    ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);
+    var g=ctx.createLinearGradient(cx-r,cy,cx+r,cy);
+    g.addColorStop(0,'rgba(232,154,184,.8)');g.addColorStop(1,'rgba(230,185,143,.9)');
+    ctx.strokeStyle=g;ctx.lineWidth=6;ctx.lineCap='round';ctx.stroke();
+  }
+  // Decorative dots around ring
+  for(var i=0;i<30;i++){
+    var a=-Math.PI/2+Math.PI*2*i/30;
+    var dx=cx+Math.cos(a)*(r+14),dy=cy+Math.sin(a)*(r+14);
+    ctx.beginPath();ctx.arc(dx,dy,i<dn?2:1,0,Math.PI*2);
+    ctx.fillStyle=i<dn?'rgba(230,185,143,.6)':'rgba(255,255,255,.12)';ctx.fill();
+  }
+  // Outer glow ring
+  ctx.beginPath();ctx.arc(cx,cy,r+24,0,Math.PI*2);
+  ctx.strokeStyle='rgba(230,185,143,.06)';ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,r-14,0,Math.PI*2);
+  ctx.strokeStyle='rgba(230,185,143,.04)';ctx.lineWidth=.5;ctx.stroke();
+}
+
+/* ── Shooting stars ── */
+var _ssId=0;
+function spawnShootingStar(){
+  var star=document.createElement('div');
+  star.className='shooting-star';
+  /* Random direction: 0=top-left→bottom-right, 1=top-right→bottom-left, 2=top→bottom-left, 3=right→left */
+  var dir=Math.floor(Math.random()*4);
+  var x,y,dx,dy;
+  if(dir===0){x=Math.random()*60;y=Math.random()*30;dx=200+Math.random()*200;dy=100+Math.random()*120;}
+  else if(dir===1){x=40+Math.random()*60;y=Math.random()*30;dx=-(200+Math.random()*200);dy=100+Math.random()*120;}
+  else if(dir===2){x=Math.random()*100;y=Math.random()*20;dx=-(60+Math.random()*140);dy=180+Math.random()*120;}
+  else{x=70+Math.random()*30;y=Math.random()*50;dx=-(250+Math.random()*150);dy=40+Math.random()*80;}
+  var dur=.4+Math.random()*1.0;
+  var id='ss'+(_ssId++);
+  var kf='@keyframes '+id+'{0%{opacity:0;transform:translate(0,0)}5%{opacity:1}80%{opacity:.6}100%{opacity:0;transform:translate('+dx+'px,'+dy+'px)}}';
+  var st=document.createElement('style');st.textContent=kf;document.head.appendChild(st);
+  star.style.cssText='left:'+x+'%;top:'+y+'%;animation:'+id+' '+dur+'s linear forwards';
+  var trailLen=30+Math.random()*60;
+  var trailAngle=Math.atan2(dy,dx)*180/Math.PI;
+  var trail=document.createElement('span');
+  trail.style.cssText='position:absolute;top:0;left:0;width:'+trailLen+'px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5));transform-origin:left center;transform:rotate('+trailAngle+'deg)';
+  star.appendChild(trail);
+  document.body.appendChild(star);
+  setTimeout(function(){star.remove();st.remove()},dur*1000+100);
+}
+function shootingStarLoop(){
+  spawnShootingStar();
+  setTimeout(shootingStarLoop,3000+Math.random()*6000);
+}
+
+/* ── Init ── */
+/* -- Buddy System -- */
+var BUDDY_API='https://www.marmaroph.com/_functions';
+var BUDDY_RITUAL='sacred-connection';
+var _buddyCallPref='both';
+var _buddyPair=null;
+var _buddyProfile=null;
+var _chatPoll=null;
+var INTEREST_OPTIONS=['Relationships','Communication','Date ideas','Love languages','Meditation','Feng Shui','Journaling','Self-care','Breathwork','Gratitude','Travel','Cooking together','Moon rituals','Digital detox','Nature walks'];
+function getMemberId(){return(new URLSearchParams(window.location.search)).get('memberId')||''}
+function updateBuddyUI(){
+  var btn=document.getElementById('buddyToggleBtn');
+  var msg=document.getElementById('buddyActiveMsg');
+  var card=document.getElementById('buddyHomeCard');
+  var hubBtn=document.getElementById('buddyHubBtn');
+  if(S.buddyActive){
+    if(btn){btn.textContent='✖  Pause Sister matching';btn.classList.add('btn-ghost');btn.classList.remove('btn-primary');}
+    if(msg)msg.style.display='block';
+    if(card)card.style.display='block';
+    if(hubBtn){hubBtn.innerHTML='&#10047; &nbsp;My Ritual Sister';hubBtn.onclick=function(){show('s-buddy-hub');renderBuddyHub()};hubBtn.style.cssText='flex:1;border:1.5px solid rgba(212,132,154,.35);background:linear-gradient(160deg,rgba(212,132,154,.2) 0%,rgba(60,12,40,.45) 100%);border-radius:16px;padding:14px 10px;font-size:10px;font-weight:700;color:#fff;backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(212,132,154,.15)';}
+    loadBuddyHomeCard();
+  } else {
+    if(btn){btn.innerHTML='&#10047; &nbsp;Find My Ritual Sister';btn.classList.remove('btn-ghost');btn.classList.add('btn-primary');}
+    if(msg)msg.style.display='none';
+    if(card)card.style.display='none';
+    if(hubBtn){hubBtn.innerHTML='&#128274; &nbsp;My Ritual Sister';hubBtn.onclick=function(){show('s-buddy-profile');renderBuddyProfileForm()};hubBtn.style.cssText='flex:1;border:1.5px solid rgba(212,132,154,.15);background:linear-gradient(160deg,rgba(212,132,154,.08) 0%,rgba(60,12,40,.25) 100%);border-radius:16px;padding:14px 10px;font-size:10px;font-weight:700;color:rgba(255,255,255,.35);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2)';}
+  }
+}
+function loadBuddyHomeCard(){
+  if(!S.buddyActive)return;
+  var mid=getMemberId();if(!mid)return;
+  fetch(BUDDY_API+'/buddyPair?memberId='+mid+'&ritualId='+BUDDY_RITUAL).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.pair){
+      _buddyPair=d.pair;var buddy=d.buddyProfile||{};
+      var avatar=document.getElementById('buddyAvatar');
+      if(avatar&&buddy.photo){avatar.innerHTML='<img src="'+buddy.photo+'" style="width:100%;height:100%;object-fit:cover">';}
+      var n=document.getElementById('buddyNameHome');if(n)n.textContent=buddy.displayName||'Your Sister';
+      var s=document.getElementById('buddyStatusHome');if(s)s.textContent=(buddy.city||'')+((buddy.city&&buddy.country)?' \u00b7 ':'')+('Day '+(d.buddyProgress||0)+' / 30');
+    }
+  }).catch(function(){});
+}
+function renderBuddyProfileForm(){
+  var tags=document.getElementById('bpInterestTags');
+  if(!tags||tags.children.length>0)return;
+  var sel=S.buddyProfile&&S.buddyProfile.interestTags||[];
+  INTEREST_OPTIONS.forEach(function(t){
+    var b=document.createElement('button');
+    b.textContent=t;b.className='interest-tag';
+    b.style.cssText='padding:6px 12px;border-radius:20px;font-size:10.5px;font-family:Montserrat,sans-serif;cursor:pointer;transition:all .2s;border:1px solid rgba(212,132,154,.2);background:rgba(255,255,255,.04);color:rgba(255,255,255,.6)';
+    if(sel.indexOf(t)>-1){b.style.background='rgba(212,132,154,.2)';b.style.borderColor='rgba(212,132,154,.5)';b.style.color='#fff';b.dataset.on='1';}
+    b.onclick=function(){
+      if(b.dataset.on==='1'){b.dataset.on='';b.style.background='rgba(255,255,255,.04)';b.style.borderColor='rgba(212,132,154,.2)';b.style.color='rgba(255,255,255,.6)';}
+      else{var cnt=tags.querySelectorAll('[data-on="1"]').length;if(cnt>=5)return;b.dataset.on='1';b.style.background='rgba(212,132,154,.2)';b.style.borderColor='rgba(212,132,154,.5)';b.style.color='#fff';}
+    };
+    tags.appendChild(b);
+  });
+  if(S.buddyProfile){
+    var p=S.buddyProfile;
+    if(p.displayName)document.getElementById('bpName').value=p.displayName;
+    if(p.city)document.getElementById('bpCity').value=p.city;
+    if(p.country)document.getElementById('bpCountry').value=p.country;
+    if(p.timezone)document.getElementById('bpTimezone').value=p.timezone;
+    if(p.lifeStage)document.getElementById('bpLifeStage').value=p.lifeStage;
+    if(p.bio)document.getElementById('bpBio').value=p.bio;
+    if(p.callPref){_buddyCallPref=p.callPref;setBuddyCallPref(p.callPref);}
+    if(p.guidelinesAccepted)document.getElementById('bpGuidelines').checked=true;
+  }
+}
+function setBuddyCallPref(v){
+  _buddyCallPref=v;
+  ['video','chat','both'].forEach(function(k){
+    var el=document.getElementById('callPref'+k.charAt(0).toUpperCase()+k.slice(1));
+    if(el){el.style.borderColor=k===v?'rgba(212,132,154,.5)':'rgba(212,132,154,.15)';el.style.background=k===v?'rgba(212,132,154,.15)':'rgba(255,255,255,.04)';}
+  });
+}
+function previewBuddyPhoto(input){
+  if(!input.files||!input.files[0])return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var prev=document.getElementById('buddyPhotoPreview');
+    if(prev)prev.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover">';
+    S.buddyPhotoData=e.target.result;sv();
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+function saveBuddyProfile(){
+  var errEl=document.getElementById('bpError');var sucEl=document.getElementById('bpSuccess');
+  if(errEl)errEl.style.display='none';if(sucEl)sucEl.style.display='none';
+  var name=document.getElementById('bpName').value.trim();
+  var city=document.getElementById('bpCity').value.trim();
+  var country=document.getElementById('bpCountry').value.trim();
+  var tz=document.getElementById('bpTimezone').value;
+  var lifeStage=document.getElementById('bpLifeStage').value;
+  var bio=document.getElementById('bpBio').value.trim();
+  var guidelines=document.getElementById('bpGuidelines').checked;
+  var tags=[];document.querySelectorAll('#bpInterestTags [data-on="1"]').forEach(function(b){tags.push(b.textContent)});
+  if(!name){if(errEl){errEl.textContent='Please enter your display name.';errEl.style.display='block';}return;}
+  if(!city||!country){if(errEl){errEl.textContent='Please enter your location.';errEl.style.display='block';}return;}
+  if(tags.length===0){if(errEl){errEl.textContent='Please select at least one interest.';errEl.style.display='block';}return;}
+  if(!guidelines){if(errEl){errEl.textContent='Please accept the community guidelines.';errEl.style.display='block';}return;}
+  var profile={displayName:name,city:city,country:country,timezone:tz,interestTags:tags,lifeStage:lifeStage,callPref:_buddyCallPref,bio:bio,photo:S.buddyPhotoData||'',guidelinesAccepted:true};
+  S.buddyProfile=profile;S.buddyActive=true;sv();
+  var btn2=document.getElementById('bpSubmitBtn');if(btn2){btn2.textContent='Saving...';btn2.disabled=true;}
+  var mid=getMemberId();
+  if(mid){
+    fetch(BUDDY_API+'/buddyProfile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:mid,profile:profile})}).then(function(r){return r.json()}).then(function(){
+      return fetch(BUDDY_API+'/buddyRequest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:mid,ritualId:BUDDY_RITUAL})});
+    }).then(function(){
+      if(btn2){btn2.textContent='\u2714 Profile Saved';btn2.disabled=false;}
+      if(sucEl){sucEl.textContent='You are in the matching pool! We will pair you at the start of the next cycle.';sucEl.style.display='block';}
+      updateBuddyUI();
+    }).catch(function(){
+      if(btn2){btn2.textContent='\u2726 Activate & Find My Sister';btn2.disabled=false;}
+      if(sucEl){sucEl.textContent='Profile saved locally. It will sync when connected.';sucEl.style.display='block';}
+      updateBuddyUI();
+    });
+  } else {
+    if(btn2){btn2.textContent='\u2714 Profile Saved';btn2.disabled=false;}
+    if(sucEl){sucEl.textContent='Profile saved. Sister matching will begin when you are signed in.';sucEl.style.display='block';}
+    updateBuddyUI();
+  }
+}
+function renderBuddyHub(){
+  var mid=getMemberId();if(!mid){renderBuddyHubOffline();return;}
+  var myAv=document.getElementById('hubMyAvatar');
+  if(myAv&&S.buddyProfile&&S.buddyProfile.photo)myAv.innerHTML='<img src="'+S.buddyProfile.photo+'" style="width:100%;height:100%;object-fit:cover">';
+  else if(myAv&&S.buddyProfile&&S.buddyProfile.displayName)myAv.innerHTML='<span style="font-size:22px;color:rgba(212,132,154,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+S.buddyProfile.displayName.charAt(0).toUpperCase()+'</span>';
+  var myName=S.buddyProfile&&S.buddyProfile.displayName?S.buddyProfile.displayName:'you';
+  fetch(BUDDY_API+'/buddyPair?memberId='+mid+'&ritualId='+BUDDY_RITUAL).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.pair){renderBuddyHubWaiting(myName);return;}
+    _buddyPair=d.pair;var buddy=d.buddyProfile||{};_buddyProfile=buddy;
+    var av=document.getElementById('hubBuddyAvatar');
+    if(av&&buddy.photo)av.innerHTML='<img src="'+buddy.photo+'" style="width:100%;height:100%;object-fit:cover">';
+    else if(av&&buddy.displayName)av.innerHTML='<span style="font-size:22px;color:rgba(212,132,154,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+buddy.displayName.charAt(0).toUpperCase()+'</span>';
+    var wm=document.getElementById('hubWelcomeMsg');if(wm)wm.innerHTML='Welcome back, <em>'+myName+'</em>';
+    var sub=document.getElementById('hubBuddySubtext');if(sub)sub.innerHTML='Your Ritual Sister <strong>'+(buddy.displayName||'your sister')+'</strong> is here';
+    var loc=document.getElementById('hubBuddyLocation');if(loc)loc.textContent=(buddy.city||'')+((buddy.city&&buddy.country)?' \u00b7 ':'')+(buddy.country||'');
+    var bio2=document.getElementById('hubBuddyBio');if(bio2)bio2.textContent=buddy.bio||'';
+    if(buddy.interestTags&&buddy.interestTags.length){
+      var ig=document.getElementById('buddyProfileInterests');
+      if(ig){ig.innerHTML='';buddy.interestTags.forEach(function(t){ig.innerHTML+='<span style="padding:5px 12px;border-radius:20px;font-size:10px;background:rgba(212,132,154,.1);border:1px solid rgba(212,132,154,.25);color:rgba(255,255,255,.75)">'+t+'</span>'});}
+    }
+    var ls2=document.getElementById('buddyProfileLifeStage');if(ls2&&buddy.lifeStage)ls2.textContent='Life stage: '+buddy.lifeStage;
+    var cp=document.getElementById('buddyProfileCallPref');if(cp&&buddy.callPref)cp.textContent='Prefers: '+(buddy.callPref==='video'?'Video calls':buddy.callPref==='chat'?'Chat only':'Video & Chat');
+    var pb=document.getElementById('buddyProgressBar');var pt=document.getElementById('buddyProgressText');
+    var prog=d.buddyProgress||0;if(pb)pb.style.width=Math.round(prog/30*100)+'%';if(pt)pt.textContent=prog+' / 30';
+    var st=document.getElementById('buddyStreakText');if(st&&d.buddyStreak)st.textContent='\ud83d\udd25 '+d.buddyStreak+' day streak';
+    loadBuddyMessages();loadBuddyBadges(d.buddyMemberId);
+    if(_chatPoll)clearInterval(_chatPoll);_chatPoll=setInterval(loadBuddyMessages,15000);
+  }).catch(function(){renderBuddyHubOffline()});
+}
+function renderBuddyHubWaiting(myName){
+  var wm=document.getElementById('hubWelcomeMsg');if(wm)wm.innerHTML='Welcome, <em>'+(myName||'sister')+'</em>';
+  var sub=document.getElementById('hubBuddySubtext');if(sub)sub.textContent='We are finding your Ritual Sister...';
+  var loc=document.getElementById('hubBuddyLocation');if(loc)loc.textContent='You are in the matching pool';
+  var bio2=document.getElementById('hubBuddyBio');if(bio2)bio2.textContent='We pair sisters at the start of each ritual cycle. Hold tight \u2014 your sister is on her way.';
+}
+function renderBuddyHubOffline(){
+  var wm=document.getElementById('hubWelcomeMsg');if(wm)wm.textContent='Sister Hub';
+  var sub=document.getElementById('hubBuddySubtext');if(sub)sub.textContent='Sign in through the Sanctuary to connect with your Ritual Sister.';
+  var loc=document.getElementById('hubBuddyLocation');if(loc)loc.textContent='';
+  var bio2=document.getElementById('hubBuddyBio');if(bio2)bio2.textContent='';
+}
+function loadBuddyMessages(){
+  if(!_buddyPair)return;var mid=getMemberId();
+  fetch(BUDDY_API+'/buddyMessages?pairId='+_buddyPair._id+'&memberId='+mid+'&limit=20').then(function(r){return r.json()}).then(function(d){
+    var c=document.getElementById('buddyChatMessages');if(!c)return;
+    if(!d.messages||d.messages.length===0){c.innerHTML='<p style="text-align:center;font-size:11px;color:rgba(255,255,255,.3);padding:20px 0">Start the conversation! Say hello to your sister.</p>';return;}
+    var html='';d.messages.reverse().forEach(function(m){
+      var mine=m.fromMember===mid;var align=mine?'flex-end':'flex-start';
+      var bg=mine?'rgba(212,132,154,.15)':'rgba(60,12,40,.3)';var border=mine?'rgba(212,132,154,.2)':'rgba(255,255,255,.08)';
+      if(m.type==='feeling'){html+='<div style="text-align:center;padding:6px 0"><span style="font-size:10px;color:rgba(212,132,154,.5)">'+(mine?'You':(_buddyProfile&&_buddyProfile.displayName||'Your sister'))+' felt '+m.text+'</span></div>';}
+      else{html+='<div style="display:flex;justify-content:'+align+';margin-bottom:6px"><div style="max-width:80%;padding:8px 12px;border-radius:12px;background:'+bg+';border:1px solid '+border+'"><p style="font-size:11.5px;color:#fff;line-height:1.5;word-break:break-word">'+m.text+'</p><p style="font-size:9px;color:rgba(255,255,255,.3);margin-top:3px">'+formatMsgTime(m.createdAt)+'</p></div></div>';}
+    });c.innerHTML=html;c.scrollTop=c.scrollHeight;
+  }).catch(function(){});
+}
+function formatMsgTime(d){if(!d)return'';var dt=new Date(d);var h=dt.getHours(),m=dt.getMinutes();return(h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+function sendBuddyMessage(){
+  var input=document.getElementById('buddyChatInput');if(!input)return;
+  var text=input.value.trim();if(!text)return;
+  if(!_buddyPair){showToast('No sister paired yet');return;}
+  var mid=getMemberId();if(!mid)return;input.value='';
+  var c=document.getElementById('buddyChatMessages');
+  if(c){var empty=c.querySelector('p[style*="text-align:center"]');if(empty&&empty.parentNode===c)c.innerHTML='';
+    c.innerHTML+='<div style="display:flex;justify-content:flex-end;margin-bottom:6px"><div style="max-width:80%;padding:8px 12px;border-radius:12px;background:rgba(212,132,154,.15);border:1px solid rgba(212,132,154,.2)"><p style="font-size:11.5px;color:#fff;line-height:1.5">'+text+'</p><p style="font-size:9px;color:rgba(255,255,255,.3);margin-top:3px">now</p></div></div>';
+    c.scrollTop=c.scrollHeight;}
+  fetch(BUDDY_API+'/buddyMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pairId:_buddyPair._id,memberId:mid,type:'note',text:text})}).catch(function(){});
+}
+function shareDailyFeeling(feeling){
+  var emojis={radiant:'\u2600\ufe0f',calm:'\ud83d\ude0c',strong:'\ud83d\udcaa',tired:'\ud83d\ude34',struggling:'\ud83d\udc94'};
+  document.querySelectorAll('.feeling-btn').forEach(function(b){
+    b.style.borderColor=b.dataset.feel===feeling?'rgba(212,132,154,.5)':'transparent';
+    b.style.background=b.dataset.feel===feeling?'rgba(212,132,154,.12)':'none';
+  });
+  var conf=document.getElementById('feelingConfirm');
+  if(conf){conf.textContent='You shared: '+(emojis[feeling]||'')+' '+feeling;conf.style.display='block';}
+  S.todayFeeling=feeling;sv();
+  if(_buddyPair&&getMemberId()){fetch(BUDDY_API+'/buddyMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pairId:_buddyPair._id,memberId:getMemberId(),type:'feeling',text:feeling})}).catch(function(){});}
+}
+function sendMotivation(){
+  if(!_buddyPair){showToast('No sister paired yet');return;}
+  var msgs=["You've got this! \ud83c\udf1f","Keep going, I believe in you \ud83d\udcab","We're in this together \ud83e\udd1d","One day at a time \u2728","So proud of your progress \ud83c\udf3f"];
+  var text=msgs[Math.floor(Math.random()*msgs.length)];
+  var mid=getMemberId();if(!mid)return;
+  fetch(BUDDY_API+'/buddyMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pairId:_buddyPair._id,memberId:mid,type:'motivation',text:text})}).then(function(){showToast('Motivation sent! \ud83d\udc9b');loadBuddyMessages();}).catch(function(){showToast('Saved for when you reconnect');});
+}
+function startBuddyVideoCall(){
+  if(!_buddyPair){showToast('No sister paired yet');return;}
+  window.open('https://meet.jit.si/marmaroph-'+_buddyPair._id.slice(-8),'_blank');
+}
+function loadBuddyBadges(buddyMemberId){
+  if(!buddyMemberId)return;
+  fetch(BUDDY_API+'/memberBadges?memberId='+buddyMemberId).then(function(r){return r.json()}).then(function(d){
+    var g=document.getElementById('buddyBadgesGrid');if(!g)return;
+    if(!d.badges||d.badges.length===0){g.innerHTML='<p style="font-size:11px;color:rgba(255,255,255,.3)">No badges yet</p>';return;}
+    var html='';d.badges.forEach(function(b){
+      var icons={milestone:'\ud83c\udfc6',streak:'\ud83d\udd25',sisterhood:'\ud83e\udd1d',consistency:'\u2b50',explorer:'\ud83c\udf0d'};
+      html+='<div style="text-align:center;padding:8px 6px;min-width:60px" title="'+b.name+'"><div style="font-size:22px;margin-bottom:2px">'+(icons[b.category]||'\ud83c\udfc5')+'</div><p style="font-size:9px;color:rgba(255,255,255,.5);line-height:1.3">'+b.name+'</p></div>';
+    });g.innerHTML=html;
+  }).catch(function(){});
+}
+function scrollToBuddyProfile(){var el=document.getElementById('buddyFullProfile');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function showToast(msg){
+  var t=document.createElement('div');t.textContent=msg;
+  t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(212,132,154,.9);color:#fff;padding:10px 22px;border-radius:24px;font-size:12px;font-family:Montserrat,sans-serif;z-index:9999;animation:fadeIn .3s';
+  document.body.appendChild(t);setTimeout(function(){t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(function(){t.remove()},300)},2500);
+}
+
+/* ── Sacred Connection extras ── */
+var DONE_QUOTES=[
+  "You didn't just talk. You turned toward each other.",
+  "Now go write your pillow note. They'll wake up to it.",
+  "Two pillows, one evening, nothing to fix. That's how couples are made.",
+  "You were curious about someone you thought you already knew.",
+  "Small moments, repeated. That's the whole secret.",
+  "Tonight you chose each other again, on purpose."
+];
+function pillowsSVG(w){
+  return '<svg width="'+w+'" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two throw pillows">'+
+  '<defs><linearGradient id="spA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3245f"/><stop offset="1" stop-color="#5a0f3e"/></linearGradient>'+
+  '<linearGradient id="spB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1530"/><stop offset="1" stop-color="#3b0a1c"/></linearGradient>'+
+  '<radialGradient id="spG"><stop offset="0" stop-color="#e6b98f" stop-opacity=".35"/><stop offset="1" stop-color="#e6b98f" stop-opacity="0"/></radialGradient></defs>'+
+  '<ellipse cx="110" cy="62" rx="105" ry="56" fill="url(#spG)"/>'+
+  '<ellipse cx="110" cy="108" rx="96" ry="7" fill="rgba(0,0,0,.35)"/>'+
+  '<g transform="rotate(-8 70 64)"><path d="M22 30 Q70 18 118 30 Q128 64 118 98 Q70 108 22 98 Q12 64 22 30Z" fill="url(#spA)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
+  '<path d="M30 38 Q70 30 110 38" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>'+
+  '<circle cx="70" cy="64" r="3" fill="#e6b98f" opacity=".7"/>'+
+  '<path d="M22 30 l-8 -6 M118 30 l8 -6 M22 98 l-8 6 M118 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>'+
+  '<g transform="rotate(8 150 64)"><path d="M102 30 Q150 18 198 30 Q208 64 198 98 Q150 108 102 98 Q92 64 102 30Z" fill="url(#spB)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
+  '<path d="M110 38 Q150 30 190 38" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M150 70 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6z" fill="#e89ab8" opacity=".75"/>'+
+  '<path d="M102 30 l-8 -6 M198 30 l8 -6 M102 98 l-8 6 M198 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>'+
+  '</svg>';
+}
+function renderPillowHero(){var el=document.getElementById('pillowHero');if(el&&!el.innerHTML)el.innerHTML=pillowsSVG(250)}
+function saveBowl(){
+  var t=document.getElementById('bowlOffering').value.trim();if(!t)return;
+  S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();
+  document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block';renderPromises();
+}
+function renderPromises(){
+  var c=document.getElementById('promiseList');if(!c)return;
+  var list=S.bowl.slice(-3).reverse();
+  c.innerHTML=list.map(function(p){var t=String(p.t).replace(/[&<>"]/g,function(ch){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]});return '<div class="promise"><span>'+p.dt+'</span>'+t+'</div>'}).join('');
+}
+function updateGameStatus(){
+  var el=document.getElementById('gameStatus');if(!el)return;
+  var g=null;try{g=JSON.parse(localStorage.getItem('scg_state')||'null')}catch(e){}
+  var n=g&&g.nights?g.nights.length:0;
+  var d=new Date();var today=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var playedToday=g&&g.nights&&g.nights.indexOf(today)>-1;
+  el.innerHTML=playedToday?'✓ Tonight\'s cards are played · '+n+' of 30 stars':(n?'✦ '+n+' of 30 stars lit':'✦ Your first night');
+}
+function saveDay30Reflection(){
+  var v=[document.getElementById('rc30Money').value.trim(),document.getElementById('rc30Independence').value.trim(),document.getElementById('rc30Hope').value.trim()];
+  if(!v[0]&&!v[1]&&!v[2])return;
+  ss('sc_rd30',JSON.stringify(v));showToast('Saved. Look how far you have come ♥');
+}
+
+/* ── Daily tip (one per day, 30 days) ── */
+function renderLesson(){
+  var c=document.getElementById('todayLesson');if(!c)return;
+  var p=S.path||'B',dn=daysDone();var s4=LVL_S4[p]||LVL_S4['B'];
+  var e=document.getElementById('s4Eyebrow');if(e)e.textContent=s4.eye;
+  var l=DAILY[dn%DAILY.length];
+  c.innerHTML='<div class="lesson-card"><div class="lc-cat">DAY '+(dn+1)+' · '+l.c.toUpperCase()+'</div><div class="lc-title">'+l.t+'</div><div class="lc-body">'+l.b+'</div><div class="lc-quote">"'+l.i+'"</div></div>';
+}
+
+/* ── Pillow note (S5) ── */
+var NOTE_PROMPTS=[
+  "Something you did today that made me love you a little more...",
+  "Something I've never told you...",
+  "Thank you for...",
+  "The moment I knew you were the one...",
+  "What I admire about you that you don't see...",
+  "Tomorrow, I can't wait to...",
+  "A memory of us I keep going back to...",
+  "When you ___, I feel safe.",
+  "Something I'd like us to try together...",
+  "What I'd tell my younger self about you..."
+];
+function renderNote(){
+  var dn=daysDone();
+  var p=document.getElementById('notePrompt');if(p)p.textContent='"'+NOTE_PROMPTS[dn%NOTE_PROMPTS.length]+'"';
+  var l=document.getElementById('noteLang');
+  if(l){var g=null;try{g=JSON.parse(localStorage.getItem('scg_state')||'null')}catch(e){}
+    var names={words:'Words of Affirmation',time:'Quality Time',gifts:'Receiving Gifts',service:'Acts of Service',touch:'Physical Touch'};
+    var tips={words:'Your note IS their language tonight. Be specific.',time:'Promise them time in your note: a walk, a coffee, an evening.',gifts:'Tuck a tiny something in with the note: a flower, a sweet.',service:'Offer one thing you\'ll do for them tomorrow.',touch:'End your note with an invitation: a long hug when they wake up.'};
+    if(g&&g.lang&&g.lang.b&&g.b){l.textContent=g.b+'\'s love language is '+names[g.lang.b.p]+'. '+tips[g.lang.b.p]}else{l.textContent='Tip: write it in their love language. Find it in the Pillow Game.'}}
+  var h=document.getElementById('noteHero');if(h&&!h.innerHTML)h.innerHTML=noteSVG();
+  renderPromises();
+}
+function noteTick(){var a=document.getElementById('ckWrote'),b=document.getElementById('ckHid');if(a&&b&&a.classList.contains('checked')&&b.classList.contains('checked')){ss('sc_note_'+daysDone(),'1');showToast('Sweet dreams ♥ They\'ll find it in the morning')}}
+function noteSVG(){
+  return '<svg width="200" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A folded note going into a pillow">'+
+  '<defs><linearGradient id="npA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3245f"/><stop offset="1" stop-color="#5a0f3e"/></linearGradient></defs>'+
+  '<ellipse cx="110" cy="140" rx="90" ry="6" fill="rgba(0,0,0,.35)"/>'+
+  '<path d="M25 70 Q110 58 195 70 Q205 102 195 132 Q110 142 25 132 Q15 102 25 70Z" fill="url(#npA)" stroke="#e6b98f" stroke-opacity=".55"/>'+
+  '<path d="M45 78 L175 78" stroke="#e6b98f" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>'+
+  '<g class="note-float"><g transform="rotate(-8 110 50)"><rect x="80" y="18" width="62" height="52" rx="3" fill="#fbf1ea"/><path d="M80 18 L111 44 L142 18" fill="none" stroke="#e3c6b8" stroke-width="1.2"/>'+
+  '<path d="M111 52 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4z" fill="#c2407a"/></g></g>'+
+  '<path d="M25 70 l-8 -6 M195 70 l8 -6 M25 132 l-8 6 M195 132 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
+}
+function renderHands(){var h=document.getElementById('handsHero');if(h&&!h.innerHTML)h.innerHTML='<img src="img/deco-sacred-gold.png" alt="" width="200" style="opacity:.6">'}
+
+/* ── Heart calendar: the only calendar ── */
+function heartPt(t){return [16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]}
+function drawSunCal(){
+  var c=document.getElementById('sunCal');if(!c)return;
+  var ctx=c.getContext('2d');var dpr=window.devicePixelRatio||1;var W=380,H=360;
+  c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px';ctx.scale(dpr,dpr);
+  var cx=W/2,cy=H/2+8,k=9.2,dn=daysDone();
+  if(sunAnimId)cancelAnimationFrame(sunAnimId);
+  function tOf(i){return .62+(i/29)*(Math.PI*2-1.24)}
+  var pts=[];for(var i=0;i<30;i++){var p=heartPt(tOf(i));pts.push([cx+p[0]*k,cy+p[1]*k])}
+  // label positions: pushed outward along the curve's normal
+  var hp=new Path2D();for(var j=0;j<=120;j++){var q=heartPt(j/120*Math.PI*2);if(j===0)hp.moveTo(cx+q[0]*k,cy+q[1]*k);else hp.lineTo(cx+q[0]*k,cy+q[1]*k)}hp.closePath();
+  var labels=pts.map(function(p,i){var t=tOf(i),e=.01;var a=heartPt(t-e),b=heartPt(t+e);var tx=b[0]-a[0],ty=b[1]-a[1],tl=Math.sqrt(tx*tx+ty*ty)||1;
+    var nx=ty/tl,ny=-tx/tl,d=14;
+    if(ctx.isPointInPath(hp,(p[0]+nx*4)*dpr,(p[1]+ny*4)*dpr)){nx=-nx;ny=-ny}
+    return [p[0]+nx*d,p[1]+ny*d]});
+  function heartPath(scale){ctx.beginPath();for(var j=0;j<=120;j++){var p=heartPt(j/120*Math.PI*2);var x=cx+p[0]*k*scale,y=cy+p[1]*k*scale;if(j===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath()}
+  function frame(tm){
+    var ts=tm*.001;ctx.clearRect(0,0,W,H);
+    var g=ctx.createRadialGradient(cx,cy-20,10,cx,cy,190);g.addColorStop(0,'rgba(232,154,184,.10)');g.addColorStop(1,'rgba(232,154,184,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // fill rises with progress
+    ctx.save();heartPath(1);ctx.clip();
+    var top=cy+12*k,bottom=cy-17*k;var lvl=top-(top-bottom)*(dn/30)-Math.sin(ts*1.5)*2;
+    var fg=ctx.createLinearGradient(0,lvl,0,top);fg.addColorStop(0,'rgba(232,154,184,.30)');fg.addColorStop(1,'rgba(163,36,95,.40)');
+    if(dn>0){ctx.fillStyle=fg;ctx.fillRect(0,lvl,W,top-lvl+20)}ctx.restore();
+    heartPath(1);ctx.strokeStyle='rgba(230,185,143,.25)';ctx.lineWidth=1;ctx.stroke();
+    heartPath(.86);ctx.strokeStyle='rgba(232,154,184,.10)';ctx.lineWidth=.6;ctx.stroke();
+    // links between done days
+    if(dn>1){ctx.beginPath();for(var i=0;i<dn&&i<30;i++){if(i===0)ctx.moveTo(pts[i][0],pts[i][1]);else ctx.lineTo(pts[i][0],pts[i][1])}
+      ctx.strokeStyle='rgba(230,185,143,.75)';ctx.lineWidth=2;ctx.shadowColor='rgba(232,154,184,.7)';ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0}
+    for(var i=0;i<30;i++){
+      var p=pts[i],done=S.days[i],cur=i===dn;
+      var r=done?4.5:(cur?4+Math.sin(ts*3)*1.6:2.4);
+      if(done||cur){ctx.beginPath();ctx.arc(p[0],p[1],r*3.2,0,Math.PI*2);var gg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3.2);gg.addColorStop(0,cur?'rgba(255,214,228,.55)':'rgba(230,185,143,.45)');gg.addColorStop(1,'rgba(230,185,143,0)');ctx.fillStyle=gg;ctx.fill()}
+      ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fillStyle=done?(i%2?'#e6b98f':'#f4c3d4'):(cur?'#fff':'rgba(255,255,255,.22)');ctx.fill();
+      var lp=labels[i];
+      ctx.font="500 9.5px 'Montserrat',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle=done?'rgba(230,185,143,.85)':cur?'rgba(255,214,228,.9)':'rgba(255,255,255,.28)';
+      ctx.fillText(i+1,lp[0],lp[1]);
+    }
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font="300 54px 'Cormorant Garamond',serif";ctx.fillStyle='#fff';ctx.fillText(Math.min(dn+1,30),cx,cy-22);
+    ctx.font="600 8px 'Montserrat',sans-serif";ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText('DAY · OF 30',cx,cy+10);
+    sunAnimId=requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ── Floating crystal hearts and roses ── */
+function buildBgDeco(){
+  var el=document.getElementById('bgDeco');if(!el||el.children.length)return;
+  var items=[['rose',84,6,80],['rose',-4,40,96],['rose',80,70,70],['rose',30,20,44],['rose',4,92,60]];
+  items.forEach(function(it,i){
+    var im=document.createElement('img');im.src='img/sc-rose.svg';im.alt='';
+    im.className='bgd';im.style.left=it[1]+'%';im.style.top=it[2]+'%';im.style.width=it[3]+'px';
+    im.style.setProperty('--r',(Math.round(Math.random()*50)-25)+'deg');
+    im.style.animationDuration=(14+i*2.3)+'s';im.style.animationDelay=(-i*1.7)+'s';
+    im.style.opacity=it[0]==='rose'?.42:(it[3]>60?.26:.34);
+    el.appendChild(im);
+  });
+}
+document.addEventListener('DOMContentLoaded',buildBgDeco);
+
+/* ── Journey | Practice feature flag ── */
+(function(){
+  try{var f=JSON.parse(localStorage.getItem('mm_feature_flags')||'{}');
+  if(f.journeyPractice)document.body.classList.add('mm-jp')}catch(e){}
+})();
+function switchJPTab(tab){
+  var jc=document.getElementById('jpJourneyContent');
+  var pc=document.getElementById('jpPracticeContent');
+  if(!jc||!pc)return;
+  if(tab==='practice'){jc.style.display='none';pc.style.cssText='display:block !important'}
+  else{jc.style.display='';pc.style.cssText='display:none !important'}
+  var bar=document.getElementById('jpTabBar');
+  if(bar){var btns=bar.querySelectorAll('.jp-tab');
+  for(var i=0;i<btns.length;i++){btns[i].classList.toggle('active',btns[i].getAttribute('data-tab')===tab)}}
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  initCelestial();drawCelestial();
+  buildMonthPicker();
+  drawDinnerRing();
+  setTimeout(shootingStarLoop,2000);
+  setTimeout(function(){var sl=document.getElementById('splashLoader');sl.classList.add('hide');setTimeout(function(){sl.style.display='none'},600)},1800);
+  updateBuddyUI();
+  /* JP: handle startScreen + tool params */
+  var sp=new URLSearchParams(window.location.search);
+  var ss=sp.get('startScreen');
+  if(ss==='s-tools'&&document.body.classList.contains('mm-jp')){
+    show('s-home');switchJPTab('practice');
+    var tn=sp.get('tool');
+    if(tn&&typeof openTool==='function'){
+      var titles={breathwork:'Grounding Breath',game:'The Pillow Game',space:'Connection Nook Analyser'};
+      setTimeout(function(){openTool(tn,titles[tn]||tn)},400);
+    }
+  } else if(S.path){goHome()}
+  if(S.rsvp){var b=document.getElementById('rsvpBtn');if(b){b.textContent='✓ RSVP Confirmed';b.style.opacity='.65';b.onclick=null}}
+});
+</script>
+
+<!-- Tool overlay -->
+<div class="tool-overlay" id="toolOverlay">
+  <div class="to-bar">
+    <span class="to-title" id="toTitle">Tool</span>
+    <div class="to-close" onclick="closeTool()">✕</div>
+  </div>
+  <div id="toolLoader"><div class="sl-spinner"></div></div>
+  <iframe id="toolFrame" title="Marmaroph tool" onload="var tl=document.getElementById('toolLoader');if(tl)tl.classList.add('hide')"></iframe>
+</div>
+
+</body>
+</html>

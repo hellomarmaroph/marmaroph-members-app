@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Pillow Game · Marmaroph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16060f;--wine:#3b0a24;--magenta:#5a0f3e;
+  --gold:#e6b98f;--gold-soft:rgba(230,185,143,.55);--rose:#e89ab8;--rose-soft:rgba(232,154,184,.18);
+  --glass:rgba(255,255,255,.05);--bd:rgba(230,185,143,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:radial-gradient(120% 80% at 50% 0%,#5a0f3e 0%,#3b0a24 45%,#16060f 100%) fixed;padding:18px 0 60px;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',serif}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);text-align:center}
+.title{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:42px;line-height:1;text-align:center;color:#fff;margin:8px 0 4px}
+.sub{font-size:11.5px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7;margin:6px 0 0}
+.glass{background:var(--glass);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-top:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lbl{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:6px;display:block}
+.inp{width:100%;border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 12px;font-size:14px;color:#fff;background:rgba(255,255,255,.04);font-family:inherit}
+.inp:focus{outline:none;border-color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 20px;border-radius:14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;cursor:pointer;border:none;transition:.25s}
+.btn-p{background:linear-gradient(135deg,#f0c9a6 0%,#e6b98f 35%,#c9867a 75%,#a8596a 100%);color:#2a0717;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.btn-p:active{transform:scale(.98)}
+.btn-g{background:transparent;color:var(--gold);border:1px solid var(--bd)}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:12px 8px;border-radius:12px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);font-family:inherit;font-size:11.5px;cursor:pointer;line-height:1.4}
+.seg button b{display:block;font-size:12.5px;color:#fff;font-weight:600;margin-bottom:2px}
+.seg button.on{border-color:var(--gold);background:rgba(230,185,143,.1)}
+.screen{display:none}.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Pillows */
+.pillows{display:flex;justify-content:center;margin:10px 0 2px}
+/* Score strip */
+.strip{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.strip div{flex:1;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 4px}
+.strip b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--gold);line-height:1}
+.strip span{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+/* Turn banner */
+.turn{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 6px}
+.turn .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15)}
+.turn .dot.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.turn .dot.done{background:var(--rose)}
+.who{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;text-align:center;color:#fff}
+.who em{color:var(--gold)}
+/* Decks */
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.deck{position:relative;border-radius:16px;padding:14px 12px 12px;cursor:pointer;text-align:left;border:1px solid rgba(255,255,255,.12);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:#fff;font-family:inherit;min-height:96px;transition:.2s;overflow:hidden}
+.deck::after{content:'';position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--c);opacity:.18}
+.deck:active{transform:scale(.97)}
+.deck .ic{font-size:20px;margin-bottom:6px}
+.deck .nm{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.deck .ds{font-size:10px;color:rgba(255,255,255,.5);line-height:1.45;margin-top:3px}
+.deck.locked{opacity:.4;cursor:default}
+.deck.locked .ds{color:rgba(255,255,255,.6)}
+.deck.wide{grid-column:1/-1;min-height:0;display:flex;align-items:center;gap:12px;padding:14px}
+.deck.wide .ic{margin:0}
+/* Card */
+.stage{perspective:1200px;margin:16px auto 0;width:100%;max-width:330px;height:420px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.back{background:linear-gradient(150deg,#6b1247 0%,#3b0a24 55%,#1d0612 100%);border:1px solid rgba(230,185,143,.35);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.back .bm{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;color:var(--gold);margin-top:10px}
+.back .bs{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:6px}
+.front{transform:rotateY(180deg);background:linear-gradient(170deg,#fbf1ea 0%,#f4e2d8 100%);color:#3b0a24;padding:24px 22px;display:flex;flex-direction:column}
+.front .fdeck{font-size:9px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.front .fdeck i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.front .fq{font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.25;font-weight:500;margin:auto 0;color:#3b0a24}
+.front .ffor{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8a4a62;font-weight:600}
+.front .fnum{position:absolute;right:20px;top:20px;font-family:'Cormorant Garamond',serif;font-size:14px;color:#b0788a}
+.front .orn{position:absolute;left:0;right:0;bottom:0;height:6px}
+/* Echo */
+.echo{background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.22);border-radius:16px;padding:16px;margin-top:14px}
+.echo h4{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--rose);font-weight:400;margin-bottom:6px}
+.echo p{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.7}
+.echo ul{list-style:none;margin-top:8px}
+.echo li{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:#fff;padding:4px 0}
+/* Constellation */
+.const-wrap{display:flex;justify-content:center;margin-top:8px}
+.level{text-align:center;margin-top:4px}
+.level b{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;font-weight:400;color:var(--gold)}
+.level span{display:block;font-size:10.5px;color:rgba(255,255,255,.5);margin-top:2px}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden;margin:10px 0 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:6px;transition:width 1s}
+/* Notes */
+.note{border-left:2px solid var(--gold);padding:8px 12px;margin-top:10px;background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+.note .nd{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+.note .nt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.85);margin-top:2px;line-height:1.45}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:3px;margin-top:14px}
+.tabs button{flex:1;border:none;background:none;color:rgba(255,255,255,.5);font-family:inherit;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:10px 0;border-radius:11px;cursor:pointer}
+.tabs button.on{background:rgba(230,185,143,.12);color:var(--gold)}
+.repair{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.repair div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic}
+.repair small{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-size:10px;color:rgba(255,255,255,.45);margin-top:3px}
+.small{font-size:10.5px;color:rgba(255,255,255,.45);text-align:center;line-height:1.6;margin-top:10px}
+.heart-pop{position:fixed;font-size:28px;pointer-events:none;z-index:50;animation:pop 1.2s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{opacity:0;transform:translateY(-120px) scale(1)}}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.badge{width:74px;text-align:center;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.badge .bi{font-size:22px}
+.badge .bn{font-size:8.5px;letter-spacing:.06em;color:rgba(255,255,255,.6);margin-top:4px;line-height:1.3}
+.badge.off{opacity:.3;filter:grayscale(1)}
+.quizq{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;text-align:center;color:#fff;margin:14px 0 4px}
+.pick{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pick button{padding:16px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;font-size:13px;line-height:1.5;cursor:pointer;text-align:left}
+.pick button:active,.pick button.on{border-color:var(--gold);background:rgba(230,185,143,.1)}
+.qbar{height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-top:14px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .3s}
+.ennea{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ennea button{padding:12px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:rgba(255,255,255,.6);font-family:inherit;font-size:10px;line-height:1.4;cursor:pointer;text-align:left}
+.ennea button b{display:block;color:#fff;font-size:12px;font-weight:600;margin-bottom:2px}
+.ennea button.on{border-color:var(--gold);background:rgba(230,185,143,.1)}
+.ennea button.wide{grid-column:1/-1;text-align:center}
+.map-card{background:var(--glass);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-top:12px}
+.map-card h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:24px;color:#fff}
+.map-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.map-tags span{font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:20px;background:rgba(232,154,184,.12);border:1px solid rgba(232,154,184,.25);color:#f4c3d4}
+.map-tags span.g{background:rgba(230,185,143,.12);border-color:rgba(230,185,143,.3);color:var(--gold)}
+.map-sec{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:10px}
+.map-p{font-size:12px;color:rgba(255,255,255,.72);line-height:1.7;margin-top:3px}
+.lang-hint{font-size:10.5px;text-align:center;color:var(--rose);margin-top:6px}
+.deck.suggest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 22px rgba(230,185,143,.25)}
+.deck .sg{position:absolute;right:10px;top:10px;font-size:8px;letter-spacing:.14em;font-weight:700;color:#2a0717;background:var(--gold);border-radius:10px;padding:3px 7px}
+.tabs button{font-size:9.5px;padding:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═════════ SETUP ═════════ -->
+<section class="screen" id="g-setup">
+  <div class="eyebrow">Sacred Connection</div>
+  <div class="title">The Pillow Game</div>
+  <p class="sub">Learn to love each other in the language each of you understands, and to see the person behind the habits.</p>
+  <div class="pillows" id="pillowsSetup"></div>
+  <div class="glass">
+    <span class="lbl">Your name</span>
+    <input class="inp" id="nA" placeholder="You" maxlength="18">
+    <span class="lbl" style="margin-top:12px">Your partner's name</span>
+    <input class="inp" id="nB" placeholder="Your partner" maxlength="18">
+  </div>
+  <div class="glass">
+    <span class="lbl">Where are you tonight?</span>
+    <div class="seg" id="modeSeg">
+      <button class="on" data-m="together" onclick="pickMode('together')"><b>On the pillows</b>Together, face to face</button>
+      <button data-m="apart" onclick="pickMode('apart')"><b>Apart tonight</b>Travel, late shift, long distance</button>
+    </div>
+  </div>
+  <div class="glass" style="background:rgba(232,154,184,.06);border-color:rgba(232,154,184,.2)">
+    <span class="lbl" style="color:var(--rose)">How to play</span>
+    <p style="font-size:11.5px;line-height:1.75;color:rgba(255,255,255,.7)">First, each of you discovers your <b style="color:#fff">love language</b> and your <b style="color:#fff">Enneagram type</b>. Then every night you play three cards: you love your partner in <i>their</i> language, they love you in <i>yours</i>, and one card you answer together about who you really are. Every night lights a star in your constellation.</p>
+  </div>
+  <div style="margin-top:16px"><button class="btn btn-p" onclick="saveSetup()">Continue ✦</button></div>
+</section>
+
+<!-- ═════════ LOVE LANGUAGE QUIZ ═════════ -->
+<section class="screen" id="g-quiz">
+  <div class="eyebrow" id="quizWho">Love language</div>
+  <div class="title" style="font-size:32px" id="quizTitle">Which feels more like love?</div>
+  <p class="sub" id="quizSub">Answer for yourself, quickly, with your gut. There are no wrong answers.</p>
+  <div class="qbar"><i id="qBar" style="width:0%"></i></div>
+  <div class="quizq" id="quizNum"></div>
+  <div class="pick" id="quizPick"></div>
+  <button class="btn btn-g" style="margin-top:16px;border:none;font-size:10.5px" onclick="skipQuiz()">Skip for now</button>
+</section>
+
+<!-- ═════════ LANGUAGE RESULT ═════════ -->
+<section class="screen" id="g-lres">
+  <div class="eyebrow" id="lresWho"></div>
+  <div style="text-align:center;font-size:42px;margin-top:14px" id="lresIco"></div>
+  <div class="title" style="font-size:36px" id="lresName"></div>
+  <p class="sub" id="lresSub"></p>
+  <div class="map-card" id="lresTips"></div>
+  <div style="margin-top:14px"><button class="btn btn-p" id="lresNext">Continue ✦</button></div>
+</section>
+
+<!-- ═════════ ENNEAGRAM ═════════ -->
+<section class="screen" id="g-ennea">
+  <div class="eyebrow">The Road Back to You</div>
+  <div class="title" style="font-size:32px" id="ennTitle">Which type sounds most like you?</div>
+  <p class="sub">The Enneagram describes nine ways of seeing the world. Pick the one that feels uncomfortably true, not the one you'd like to be. You can change it later.</p>
+  <div class="ennea" id="ennPick"></div>
+  <p class="small">To be sure, read <i>The Road Back to You</i> by Ian Morgan Cron &amp; Suzanne Stabile, or take a full Enneagram test.</p>
+</section>
+
+<!-- ═════════ TABLE ═════════ -->
+<section class="screen" id="g-table">
+  <div class="eyebrow">The Pillow Game</div>
+  <div class="who" id="tableNames" style="margin-top:8px"></div>
+  <div class="tabs">
+    <button class="on" data-t="play" onclick="tab('play')">Play</button>
+    <button data-t="map" onclick="tab('map')">Our map</button>
+    <button data-t="stars" onclick="tab('stars')">Stars</button>
+    <button data-t="book" onclick="tab('book')">Book</button>
+    <button data-t="repair" onclick="tab('repair')">Repair</button>
+  </div>
+
+  <div id="t-play">
+    <div class="strip">
+      <div><b id="sNights">0</b><span>Nights</span></div>
+      <div><b id="sCards">0</b><span>Cards</span></div>
+      <div><b id="sStreak">0</b><span>Streak</span></div>
+    </div>
+    <div class="turn" id="turnDots"></div>
+    <div class="who" id="turnWho"></div>
+    <p class="sub" id="turnHint" style="margin-top:2px"></p>
+    <div class="decks" id="deckGrid"></div>
+    <div id="doneToday" style="display:none" class="glass">
+      <div class="eyebrow" style="color:var(--gold)">Tonight's round is complete</div>
+      <p class="sub" style="margin-top:8px">Three stars lit. Before you sleep, write your pillow note and slip it inside your partner's pillow.</p>
+      <button class="btn btn-g" style="margin-top:12px" onclick="bonusCard()">Play one more card</button>
+    </div>
+    <p class="small" id="modeLine"></p>
+    <button class="btn btn-g" style="margin-top:10px;font-size:10.5px;padding:10px" onclick="show('g-setup');fillSetup()">Change names or where you are</button>
+  </div>
+
+  <div id="t-map" style="display:none"><div id="mapContent"></div>
+    <button class="btn btn-g" style="margin-top:12px;font-size:10.5px;padding:10px" onclick="redoProfiles()">Retake the love language quiz or change types</button>
+  </div>
+
+  <div id="t-stars" style="display:none">
+    <div class="const-wrap"><svg id="constSvg" width="320" height="250" viewBox="0 0 320 250"></svg></div>
+    <div class="level"><b id="lvlName">Spark</b><span id="lvlNext"></span></div>
+    <div class="bar"><i id="lvlBar" style="width:0%"></i></div>
+    <p class="small">Two hearts, one overlap. Each night you play lights a star; thirty nights complete your Sacred Connection.</p>
+    <div class="eyebrow" style="margin-top:18px;color:var(--gold)">Your badges</div>
+    <div class="badge-row" id="badgeRow"></div>
+  </div>
+
+  <div id="t-book" style="display:none">
+    <p class="sub">Things you learned about each other. Read them back on night 30.</p>
+    <div id="bookList"></div>
+  </div>
+
+  <div id="t-repair" style="display:none">
+    <div class="glass" style="margin-top:14px">
+      <div class="eyebrow" style="color:var(--rose)">Rough day? Repair first</div>
+      <p class="sub" style="margin-top:8px">Every couple fights. The couples who stay close repair early. If either of you feels flooded (racing heart, can't hear anymore), take a 20-minute break first. Then come back to the pillows, hold hands and choose one line.</p>
+    </div>
+    <div class="repair">
+      <div>"I feel ... about ... and I need ..."<small>Start soft. Talk about you, not about them.</small></div>
+      <div>"Can we start this conversation over?"<small>A reset, not a defeat.</small></div>
+      <div>"I can see why you'd feel that way."<small>Understanding comes before agreeing.</small></div>
+      <div>"Let me try saying that again, more gently."<small>Own your tone.</small></div>
+      <div>"I need 20 minutes. I'm coming back."<small>Name the break and the return.</small></div>
+      <div>"We're on the same team."<small>It's the two of you against the problem.</small></div>
+    </div>
+    <p class="small">The Pillow Game is a connection practice, not couples therapy. If there is fear or harm in your relationship, please reach out to a professional or a local helpline.</p>
+  </div>
+</section>
+
+<!-- ═════════ CARD ═════════ -->
+<section class="screen" id="g-card">
+  <div class="turn" id="turnDots2"></div>
+  <div class="who" id="cardWho"></div>
+  <div class="stage"><div class="card" id="card">
+    <div class="face back"><div id="backPillows"></div><div class="bm">Sacred Connection</div><div class="bs">tap to turn the card</div></div>
+    <div class="face front" id="cardFront">
+      <div class="fdeck" id="fDeck"></div>
+      <div class="fq" id="fQ"></div>
+      <div class="ffor" id="fFor"></div>
+      <div class="fnum" id="fNum"></div>
+      <div class="orn" id="fOrn"></div>
+    </div>
+  </div></div>
+  <div id="cardActions" style="margin-top:16px;display:none">
+    <button class="btn btn-p" id="answeredBtn" onclick="toEcho()">Done ✦</button>
+    <button class="btn btn-g" style="margin-top:8px" id="sendBtn" onclick="sendCard()">Send this card</button>
+    <button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="redraw()">Draw another from this deck</button>
+  </div>
+  <div id="echoBox" style="display:none">
+    <div class="echo">
+      <h4 id="echoTitle">Echo it back</h4>
+      <p id="echoText"></p>
+      <ul id="echoList"></ul>
+    </div>
+    <button class="btn btn-p" style="margin-top:12px" onclick="finishCard()">Thank you ♥</button>
+  </div>
+</section>
+
+<!-- ═════════ ROUND DONE ═════════ -->
+<section class="screen" id="g-done">
+  <div style="text-align:center;margin-top:20px;font-size:40px">✦</div>
+  <div class="title" id="doneTitle">Night 1</div>
+  <p class="sub" id="doneSub"></p>
+  <div class="const-wrap" style="margin-top:6px"><svg id="constSvg2" width="300" height="230" viewBox="0 0 320 250"></svg></div>
+  <div class="glass">
+    <span class="lbl">One thing I learned about you tonight</span>
+    <textarea class="inp" id="bookNote" rows="2" style="resize:none" placeholder="He feels most loved when I sit with him, not when I buy him things..."></textarea>
+    <button class="btn btn-g" style="margin-top:10px" onclick="saveNote()">Save to our book</button>
+    <p class="small" id="noteMsg" style="display:none;color:var(--gold)">✦ Saved to your book.</p>
+  </div>
+  <div class="glass" style="background:rgba(232,154,184,.06);border-color:rgba(232,154,184,.22);text-align:center">
+    <div class="eyebrow" style="color:var(--rose)">Before you sleep</div>
+    <p class="sub" style="margin-top:6px">Each of you writes a pillow note: something you love about the other or want to tell them. Fold it and slip it inside their pillow. They'll find it in the morning.</p>
+  </div>
+  <div style="margin-top:14px"><button class="btn btn-p" onclick="closeGame()">Back to the ritual</button></div>
+  <button class="btn btn-g" style="margin-top:8px;border:none" onclick="goTable()">Stay at the table</button>
+</section>
+
+</div>
+
+<script>
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+var G=JSON.parse(ls('scg_state')||'null')||{};
+['nights','book'].forEach(function(k){if(!G[k])G[k]=[]});
+if(!G.used)G.used={};if(!G.cards)G.cards=0;if(!G.mode)G.mode='together';
+if(!G.lang)G.lang={a:null,b:null};if(!G.ennea)G.ennea={a:null,b:null};
+function save(){ss('scg_state',JSON.stringify(G))}
+function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nm(w){return w==='a'?G.a:G.b}
+function other(w){return w==='a'?'b':'a'}
+
+/* ── The five love languages (after Dr. Gary Chapman) ── */
+var LANGS={
+  words:{n:'Words of Affirmation',ic:'💬',c:'#e89ab8',short:'Words',
+    how:'Say it out loud and be specific: what they did, what it meant, what you admire in them. Notes and voice messages count.',
+    hurts:'Criticism, sarcasm and silence land much harder on them than on most people.',
+    cards:["Tell {p} three things you admired about how they handled this week.","Finish out loud: \"{p}, one thing I never say enough is...\"","Tell {p} what you'd say about them in a toast at their 80th birthday.","Name one quality of {p}'s you'd want the people you love to learn from.","Send {p} a message tomorrow at a random hour with one sentence about why you chose them.","Tell {p} one moment this month you felt proud to be with them.","Thank {p} for something they do that nobody ever thanks them for.","Write three words that describe {p} at their best, and explain each one.","Tell {p} something specific you find beautiful about them today.","Finish out loud: \"I feel safe with you when...\""]},
+  time:{n:'Quality Time',ic:'⏳',c:'#e6b98f',short:'Time',
+    how:'Undivided attention: eye contact, no phone, no multitasking. Ten fully present minutes beat an evening half-together.',
+    hurts:'Phones at the table, cancelled plans and listening while doing something else.',
+    cards:["Ask {p} about the best and hardest part of their day, then just listen for five minutes. No advice.","Plan a 20-minute walk with {p} tomorrow. Phones stay home.","Look into {p}'s eyes for one full minute without talking. Then say what you noticed.","Ask {p}: \"What's something you'd love us to do together this month?\" Put a date on it.","Cook or make tea together tonight, side by side, no screens.","Ask {p} to teach you something they love, for five minutes.","Protect one \"nothing\" hour with {p} this weekend. Put it in the calendar now.","Ask {p}: \"What did you dream about as a child?\" and ask two follow-up questions.","Lie down next to {p} and share the three moments you'll remember from this week.","Ask {p}: \"When did you last feel I was truly present with you?\""]},
+  gifts:{n:'Receiving Gifts',ic:'🎁',c:'#f3d9a4',short:'Gifts',
+    how:'Gifts are visible proof they were in your thoughts. Price doesn\'t matter; meaning does: a stone from your walk, their snack, a flower.',
+    hurts:'Forgotten birthdays and anniversaries, or careless gifts that show no thought.',
+    cards:["Promise {p} one tiny gift this week, under $5, chosen because it made you think of them.","Tell {p} about the best gift you ever received, and why it mattered.","Ask {p}: \"What's a small thing I could bring home that would make you smile?\"","Leave something small on {p}'s pillow tomorrow: a flower, a chocolate, a drawing.","Start a note on your phone of things {p} mentions liking. Add the first one now.","Give {p} something of yours that means a lot to you, and tell its story.","Bring {p} a souvenir from your next trip, even if it's from the airport.","Ask {p}: \"Which gift from me do you still keep, and why?\"","Make {p} a playlist of five songs tonight and send it.","Pick one ordinary object in the room and give it to {p} with a sentence of meaning."]},
+  service:{n:'Acts of Service',ic:'🤲',c:'#f0a17f',short:'Service',
+    how:'Doing what they would like done: a task off their list, done without being asked twice. Actions say "I see your load."',
+    hurts:'Broken promises, laziness and making more work for them.',
+    cards:["Ask {p}: \"What's one task I could take off your plate this week?\" Then do it.","Tomorrow, do one chore {p} usually does, without saying anything.","Make {p}'s coffee or tea tomorrow morning, exactly how they like it.","Ask {p}: \"What's stressing you that I could help with?\" Choose one thing.","Prepare {p}'s things for tomorrow: bag, clothes or lunch.","Fix the small thing {p} has asked about more than once.","Cook {p}'s favourite meal this week.","Handle one call, booking or errand {p} has been avoiding.","Ask {p}: \"What does help look like to you, so I get it right?\"","Clear one space at home {p} finds stressful."]},
+  touch:{n:'Physical Touch',ic:'🤍',c:'#ff9fb0',short:'Touch',
+    how:'Non-sexual touch counts most: holding hands, a hand on the back, sitting close, a long hug. Touch in passing, many times a day.',
+    hurts:'Coldness, pulling away, and long days without any touch.',
+    cards:["Hug {p} for 20 seconds, right now, until you both breathe slower.","Hold {p}'s hands for this whole card and tell them how your day felt in your body.","Give {p} a five-minute hand, shoulder or foot massage.","Kiss {p} for six seconds every time you say goodbye tomorrow.","Slow-dance with {p} to one song between the pillows.","Fall asleep tonight touching {p}: a hand, a foot, your back.","Ask {p}: \"Where do you love being touched that isn't sexual?\"","Sit so your knees touch for the rest of tonight's game.","Trace a word on {p}'s back with your finger. They guess it.","Hold hands every time you walk together tomorrow."]}
+};
+var LKEYS=['words','time','gifts','service','touch'];
+
+/* ── Enneagram (paraphrased from The Road Back to You's map) ── */
+var ENN={
+  1:{n:'The Perfectionist',d:'principled, wants things right',need:'To hear they\'re good, not just useful. Notice their effort, not only the result.',stress:'Under stress they get more critical, of themselves first. Invite them to rest and play.',gift:'Integrity. You always know where you stand.'},
+  2:{n:'The Helper',d:'warm, gives to be loved',need:'To be asked what THEY need, and to be thanked for what they give.',stress:'Under stress they feel unappreciated and may push. Offer care before they ask for it.',gift:'Generosity. They notice everyone\'s needs.'},
+  3:{n:'The Performer',d:'driven, image-aware',need:'To be loved for who they are, not what they achieve.',stress:'Under stress they work harder and switch feelings off. Slow down with them.',gift:'Energy and belief. They make things happen.'},
+  4:{n:'The Romantic',d:'deep, feels everything',need:'To be truly understood. Stay with their feelings without rushing to fix them.',stress:'Under stress they withdraw into longing or envy. Remind them what is good right here.',gift:'Depth and beauty. They make life feel meaningful.'},
+  5:{n:'The Investigator',d:'private, needs to think',need:'Space and time to process. Give a heads-up before big conversations.',stress:'Under stress they disappear into their head. Don\'t chase; leave the door open.',gift:'Calm wisdom and loyal, quiet presence.'},
+  6:{n:'The Loyalist',d:'loyal, scans for risk',need:'Consistency and reassurance. Keep small promises.',stress:'Under stress they imagine worst cases. Listen to worries before you dismiss them.',gift:'Faithfulness. They stay when it\'s hard.'},
+  7:{n:'The Enthusiast',d:'fun, avoids pain',need:'Freedom and adventures together.',stress:'Under stress they get scattered or escape. Gently stay with hard feelings together.',gift:'Joy. Life with them feels bigger.'},
+  8:{n:'The Challenger',d:'strong, protective',need:'Directness and honesty. Show you won\'t be pushed away.',stress:'Under stress they get controlling. Underneath, there\'s tenderness that needs safety.',gift:'Protection. They fight for the people they love.'},
+  9:{n:'The Peacemaker',d:'easygoing, avoids conflict',need:'To be asked for their opinion, and for you to wait for the answer.',stress:'Under stress they go numb or stubborn. Make it safe to disagree.',gift:'Peace. They make everyone feel at home.'}
+};
+var WHO=["Which part of your type felt uncomfortably true?","What did you learn as a child about how to be loved? Does your type explain it?","What does your type need to feel safe with me?","When you're stressed, how do you change? How can I notice it early?","What's the gift your type brings to us?","Which habit of mine makes more sense now that you know my type?","What's one thing about your type you wish I understood better?","When do you feel most like your healthiest self?","What does your type fear most in love?","How do our two types clash, and how could they help each other?","What would growth look like for you this year, in one sentence?","Read your partner's type tips in Our map. Which one is most true?"];
+
+/* ── Love language quiz: every pair of languages, once ── */
+var QZ=[
+  [['words','They tell me they\'re proud of me.'],['time','They spend a whole evening with me, no phone.']],
+  [['words','A sweet note left for me to find.'],['gifts','A small surprise they picked just for me.']],
+  [['words','Hearing "thank you, you\'re amazing."'],['service','They take a chore off my list without asking.']],
+  [['words','Kind words when I\'m down.'],['touch','A long hug when I\'m down.']],
+  [['time','A long walk together.'],['gifts','A gift that shows they were thinking of me.']],
+  [['time','Their full attention when I talk.'],['service','Their help with something that\'s stressing me.']],
+  [['time','A weekend away, just us.'],['touch','Cuddling on the sofa.']],
+  [['gifts','A souvenir from their trip.'],['service','They cook dinner when I\'m tired.']],
+  [['gifts','Flowers for no reason.'],['touch','Holding hands in public.']],
+  [['service','They fix the thing I asked about.'],['touch','A back rub after a long day.']]
+];
+var qWho='a',qIdx=0,qScore={};
+
+/* ── helpers ── */
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});document.getElementById(id).classList.add('on');window.scrollTo(0,0)}
+function nightsCount(){return G.nights.length}
+function streak(){
+  if(!G.nights.length)return 0;var s=0,d=new Date();var set={};G.nights.forEach(function(n){set[n]=1});
+  if(!set[today()])d.setDate(d.getDate()-1);
+  while(true){var k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);if(set[k]){s++;d.setDate(d.getDate()-1)}else break}
+  return s;
+}
+function pillowsSVG(w){
+  return '<svg width="'+w+'" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><linearGradient id="pA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3245f"/><stop offset="1" stop-color="#5a0f3e"/></linearGradient>'+
+  '<linearGradient id="pB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a1530"/><stop offset="1" stop-color="#3b0a1c"/></linearGradient></defs>'+
+  '<ellipse cx="110" cy="108" rx="96" ry="7" fill="rgba(0,0,0,.35)"/>'+
+  '<g transform="rotate(-8 70 64)"><path d="M22 30 Q70 18 118 30 Q128 64 118 98 Q70 108 22 98 Q12 64 22 30Z" fill="url(#pA)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
+  '<path d="M30 38 Q70 30 110 38" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="64" r="3" fill="#e6b98f" opacity=".7"/>'+
+  '<path d="M22 30 l-8 -6 M118 30 l8 -6 M22 98 l-8 6 M118 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>'+
+  '<g transform="rotate(8 150 64)"><path d="M102 30 Q150 18 198 30 Q208 64 198 98 Q150 108 102 98 Q92 64 102 30Z" fill="url(#pB)" stroke="#e6b98f" stroke-opacity=".55" stroke-width="1.2"/>'+
+  '<path d="M110 38 Q150 30 190 38" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/>'+
+  '<path d="M150 70 c-6 -8 -16 -2 -10 6 l10 9 l10 -9 c6 -8 -4 -14 -10 -6z" fill="#e89ab8" opacity=".75"/>'+
+  '<path d="M102 30 l-8 -6 M198 30 l8 -6 M102 98 l-8 6 M198 98 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></g></svg>';
+}
+
+/* ── setup ── */
+var _mode='together';
+function pickMode(m){_mode=m;document.querySelectorAll('#modeSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===m)})}
+function fillSetup(){document.getElementById('nA').value=G.a||'';document.getElementById('nB').value=G.b||'';pickMode(G.mode||'together')}
+function saveSetup(){
+  G.a=document.getElementById('nA').value.trim()||'You';
+  G.b=document.getElementById('nB').value.trim()||'Your love';
+  G.mode=_mode;save();nextProfileStep();
+}
+function nextProfileStep(){
+  if(!G.lang.a&&!G.skipA)return startQuiz('a');
+  if(!G.lang.b&&!G.skipB)return startQuiz('b');
+  if(G.ennea.a==null)return startEnnea('a');
+  if(G.ennea.b==null)return startEnnea('b');
+  goTable();
+}
+function redoProfiles(){G.lang={a:null,b:null};G.ennea={a:null,b:null};G.skipA=G.skipB=false;save();nextProfileStep()}
+
+/* ── quiz ── */
+function startQuiz(w){qWho=w;qIdx=0;qScore={words:0,time:0,gifts:0,service:0,touch:0};show('g-quiz');
+  document.getElementById('quizWho').textContent=nm(w)+'\'s love language';
+  document.getElementById('quizSub').textContent=(w==='b'?'Hand the phone to '+G.b+'. ':'')+'Answer for yourself, quickly, with your gut. There are no wrong answers.';
+  renderQ()}
+function renderQ(){
+  document.getElementById('qBar').style.width=(qIdx/QZ.length*100)+'%';
+  document.getElementById('quizNum').textContent=(qIdx+1)+' of '+QZ.length+' · which feels more like love?';
+  var q=QZ[qIdx];
+  document.getElementById('quizPick').innerHTML=q.map(function(o){return '<button onclick="answerQ(\''+o[0]+'\',this)">'+o[1]+'</button>'}).join('');
+}
+function answerQ(k,el){el.classList.add('on');qScore[k]++;setTimeout(function(){qIdx++;if(qIdx<QZ.length)renderQ();else finishQuiz()},250)}
+function skipQuiz(){if(qWho==='a')G.skipA=true;else G.skipB=true;save();nextProfileStep()}
+function finishQuiz(){
+  var order=LKEYS.slice().sort(function(x,y){return qScore[y]-qScore[x]});
+  G.lang[qWho]={p:order[0],s:order[1],score:qScore};save();
+  var L=LANGS[order[0]];
+  show('g-lres');
+  document.getElementById('lresWho').textContent=nm(qWho)+'\'s love language';
+  document.getElementById('lresIco').textContent=L.ic;
+  document.getElementById('lresName').textContent=L.n;
+  document.getElementById('lresSub').textContent='Second language: '+LANGS[order[1]].n;
+  document.getElementById('lresTips').innerHTML='<div class="map-sec">How to love '+esc(nm(qWho))+'</div><p class="map-p">'+L.how+'</p><div class="map-sec">What hurts most</div><p class="map-p">'+L.hurts+'</p>';
+  document.getElementById('lresNext').onclick=nextProfileStep;
+}
+
+/* ── enneagram ── */
+function startEnnea(w){
+  show('g-ennea');
+  document.getElementById('ennTitle').innerHTML='<em style="color:var(--gold)">'+esc(nm(w))+'</em>, which type sounds most like you?';
+  var h='';for(var i=1;i<=9;i++){h+='<button onclick="pickEnnea(\''+w+'\','+i+')"><b>'+i+' · '+ENN[i].n.replace('The ','')+'</b>'+ENN[i].d+'</button>'}
+  h+='<button class="wide" onclick="pickEnnea(\''+w+'\',0)"><b>Not sure yet</b>Skip for now</button>';
+  document.getElementById('ennPick').innerHTML=h;
+}
+function pickEnnea(w,i){G.ennea[w]=i;save();nextProfileStep()}
+
+/* ── round ── */
+function newRoundIfNeeded(){if(!G.round||G.round.date!==today()){G.round={date:today(),step:0,done:false,bonus:false}}save()}
+function turnInfo(){
+  var s=G.round.step;
+  if(G.round.bonus)return{who:'together'};
+  if(s===0)return{who:'a'};if(s===1)return{who:'b'};return{who:'together'};
+}
+function dotsHTML(){var h='';for(var i=0;i<3;i++){h+='<span class="dot'+(i<G.round.step?' done':(i===G.round.step&&!G.round.done?' on':''))+'"></span>'}return h}
+function goTable(){
+  newRoundIfNeeded();show('g-table');tab('play');
+  document.getElementById('tableNames').innerHTML=esc(G.a)+' <em style="color:var(--gold)">&amp;</em> '+esc(G.b);
+  document.getElementById('sNights').textContent=nightsCount();
+  document.getElementById('sCards').textContent=G.cards;
+  document.getElementById('sStreak').textContent=streak();
+  document.getElementById('turnDots').innerHTML=dotsHTML();
+  var done=G.round.done&&!G.round.bonus;
+  document.getElementById('doneToday').style.display=done?'block':'none';
+  document.getElementById('deckGrid').style.display=done?'none':'grid';
+  var ti=turnInfo();var giver=ti.who,receiver=ti.who==='together'?null:other(ti.who);
+  var sugg=null;
+  if(receiver&&G.lang[receiver])sugg=G.lang[receiver].p;
+  if(ti.who==='together')sugg='who';
+  document.getElementById('turnWho').innerHTML=done?'See you tomorrow':(ti.who==='together'?'Together, <em>'+esc(G.a)+' &amp; '+esc(G.b)+'</em>':'<em>'+esc(nm(giver))+'</em>, love '+esc(nm(receiver))+' in their language');
+  document.getElementById('turnHint').innerHTML=done?'':(ti.who==='together'?'Pick <b>Who You Are</b> to learn about each other\'s types, or any deck.':(sugg?esc(nm(receiver))+'\'s love language is <b style="color:var(--gold)">'+LANGS[sugg].n+'</b>. Draw from it.':'Pick a deck. Take the love language quiz in Our map to get suggestions.'));
+  document.getElementById('modeLine').textContent=G.mode==='apart'?'Apart tonight: play on a call or send each card. Your pillows wait side by side at home.':'On the pillows: face to face, holding hands. Phones in another room.';
+  renderDecks(sugg);
+}
+function renderDecks(sugg){
+  var g=document.getElementById('deckGrid');var h='';
+  LKEYS.forEach(function(k){var d=LANGS[k];
+    h+='<button class="deck'+(sugg===k?' suggest':'')+'" style="--c:'+d.c+'" onclick="draw(\''+k+'\')">'+(sugg===k?'<span class="sg">THEIR LANGUAGE</span>':'')+'<div class="ic">'+d.ic+'</div><div class="nm">'+d.short+'</div><div class="ds">'+d.n+'</div></button>'});
+  h+='<button class="deck'+(sugg==='who'?' suggest':'')+'" style="--c:#c89be0" onclick="draw(\'who\')">'+(sugg==='who'?'<span class="sg">TOGETHER</span>':'')+'<div class="ic">🧭</div><div class="nm">Who You Are</div><div class="ds">Your Enneagram types</div></button>';
+  h+='<button class="deck wide" style="--c:#e6b98f" onclick="draw(\'surprise\')"><div class="ic">🔮</div><div><div class="nm">Surprise us</div><div class="ds">Let the pillows choose</div></div></button>';
+  g.innerHTML=h;
+}
+function tab(t){
+  ['play','map','stars','book','repair'].forEach(function(k){document.getElementById('t-'+k).style.display=k===t?'block':'none'});
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  if(t==='stars'){drawConst('constSvg');renderLevel();renderBadges()}
+  if(t==='book')renderBook();
+  if(t==='map')renderMap();
+}
+function renderMap(){
+  var h='';
+  ['a','b'].forEach(function(w){
+    var L=G.lang[w]?LANGS[G.lang[w].p]:null,L2=G.lang[w]?LANGS[G.lang[w].s]:null,E=G.ennea[w]?ENN[G.ennea[w]]:null;
+    h+='<div class="map-card"><h3>'+esc(nm(w))+'</h3><div class="map-tags">';
+    h+=L?'<span>'+L.ic+' '+L.n+'</span><span>then '+L2.short+'</span>':'<span>Love language: not yet</span>';
+    h+=E?'<span class="g">Type '+G.ennea[w]+' · '+E.n.replace('The ','')+'</span>':'<span class="g">Type: not sure yet</span>';
+    h+='</div>';
+    if(L)h+='<div class="map-sec">How to love '+esc(nm(w))+'</div><p class="map-p">'+L.how+'</p><div class="map-sec">What hurts most</div><p class="map-p">'+L.hurts+'</p>';
+    if(E)h+='<div class="map-sec">What a '+E.n.replace('The ','')+' needs</div><p class="map-p">'+E.need+'</p><div class="map-sec">Under stress</div><p class="map-p">'+E.stress+'</p><div class="map-sec">Their gift to you</div><p class="map-p">'+E.gift+'</p>';
+    h+='</div>';
+  });
+  h+='<p class="small">Love languages after Dr. Gary Chapman, <i>The 5 Love Languages</i>. Enneagram types after Ian Morgan Cron &amp; Suzanne Stabile, <i>The Road Back to You</i>. Tips written by Marmaroph.</p>';
+  document.getElementById('mapContent').innerHTML=h;
+}
+
+/* ── draw a card ── */
+var cur=null;
+function pool(k){return k==='who'?WHO:LANGS[k].cards}
+function draw(k){
+  if(k==='surprise'){var all=LKEYS.concat(['who']);k=all[Math.floor(Math.random()*all.length)]}
+  var p=pool(k);var used=G.used[k]||[];if(used.length>=p.length)used=[];
+  var opts=[];for(var i=0;i<p.length;i++){if(used.indexOf(i)<0)opts.push(i)}
+  var idx=opts[Math.floor(Math.random()*opts.length)];used.push(idx);G.used[k]=used;save();
+  var ti=turnInfo();var receiver=ti.who==='together'?null:other(ti.who);
+  var q=p[idx].replace(/\{p\}/g,receiver?nm(receiver):'your partner');
+  if(!receiver&&k!=='who')q=q.replace(/your partner('s)?/g,function(m,s){return s?'each other\'s':'each other'});
+  cur={k:k,i:idx,q:q};openCard();
+}
+function redraw(){if(cur)draw(cur.k)}
+function deckInfo(k){return k==='who'?{n:'Who You Are',ic:'🧭',c:'#c89be0'}:LANGS[k]}
+function openCard(){
+  var d=deckInfo(cur.k);var ti=turnInfo();
+  show('g-card');
+  document.getElementById('turnDots2').innerHTML=G.round.bonus?'':dotsHTML();
+  document.getElementById('cardWho').innerHTML=ti.who==='together'?'<em>Together</em>':'<em>'+esc(nm(ti.who))+'</em> → '+esc(nm(other(ti.who)));
+  var c=document.getElementById('card');c.classList.remove('flip');
+  document.getElementById('backPillows').innerHTML=pillowsSVG(170);
+  document.getElementById('fDeck').innerHTML='<i style="background:'+d.c+'"></i><span style="color:#8a4a62">'+d.ic+' '+d.n+'</span>';
+  document.getElementById('fQ').textContent=cur.q;
+  document.getElementById('fFor').innerHTML=cur.k==='who'?'Both answer · one at a time':(ti.who==='together'?'For each other':esc(nm(ti.who))+' gives · '+esc(nm(other(ti.who)))+' receives');
+  document.getElementById('fNum').textContent=(cur.i+1)+' / '+pool(cur.k).length;
+  document.getElementById('fOrn').style.background='linear-gradient(90deg,'+d.c+',#e6b98f)';
+  document.getElementById('cardActions').style.display='none';
+  document.getElementById('echoBox').style.display='none';
+  document.getElementById('sendBtn').style.display=G.mode==='apart'?'flex':'none';
+  c.onclick=function(){if(!c.classList.contains('flip')){c.classList.add('flip');setTimeout(function(){document.getElementById('cardActions').style.display='block'},500)}};
+  setTimeout(function(){c.classList.add('flip');setTimeout(function(){document.getElementById('cardActions').style.display='block'},500)},700);
+}
+function toEcho(){
+  var ti=turnInfo();
+  document.getElementById('cardActions').style.display='none';
+  var box=document.getElementById('echoBox');box.style.display='block';
+  if(cur.k==='who'){
+    document.getElementById('echoTitle').textContent='Echo it back';
+    document.getElementById('echoText').textContent='After each answer, the listener repeats it in their own words. No fixing, no "but you also...".';
+    document.getElementById('echoList').innerHTML='<li>"What I heard is ..."</li><li>"That makes sense, because ..."</li><li>"Did I get that right?"</li>';
+  }else{
+    var rec=ti.who==='together'?'each other':nm(other(ti.who));
+    document.getElementById('echoTitle').textContent=ti.who==='together'?'Receive it':esc(rec)+', receive it';
+    document.getElementById('echoText').textContent='Love lands when it\'s received. Tell them how it felt, in one line:';
+    document.getElementById('echoList').innerHTML='<li>"That felt like love because ..."</li><li>"I felt seen when you ..."</li><li>"More of this, please."</li>';
+  }
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function heart(){var h=document.createElement('div');h.className='heart-pop';h.textContent='♥';h.style.color='#e89ab8';h.style.left=(40+Math.random()*20)+'%';h.style.top='60%';document.body.appendChild(h);setTimeout(function(){h.remove()},1300)}
+function finishCard(){
+  heart();G.cards++;
+  if(G.round.bonus){G.round.bonus=false;save();goTable();return}
+  G.round.step++;
+  if(G.round.step>=3){
+    G.round.done=true;if(G.nights.indexOf(today())<0)G.nights.push(today());
+    save();roundDone();
+    try{parent.postMessage({type:'scRoundDone',nights:nightsCount()},'*')}catch(e){}
+  }else{save();goTable()}
+}
+function bonusCard(){G.round.bonus=true;save();goTable()}
+function sendCard(){window.open('https://wa.me/?text='+encodeURIComponent('💞 Pillow Game card for us tonight ('+deckInfo(cur.k).n+'):\n\n"'+cur.q+'"\n\n✦ Sacred Connection · Marmaroph'),'_blank')}
+
+/* ── round done, book ── */
+function roundDone(){
+  show('g-done');var n=nightsCount();
+  document.getElementById('doneTitle').textContent='Night '+n;
+  document.getElementById('doneSub').textContent=n>=30?'Thirty nights. Your constellation is complete, and you know each other\'s language now.':'Three cards, three stars. '+(30-n)+' nights left to complete your constellation.';
+  document.getElementById('bookNote').value='';document.getElementById('noteMsg').style.display='none';
+  drawConst('constSvg2',true);
+}
+function saveNote(){var t=document.getElementById('bookNote').value.trim();if(!t)return;G.book.unshift({d:today(),t:t});save();document.getElementById('noteMsg').style.display='block'}
+function renderBook(){
+  var c=document.getElementById('bookList');
+  if(!G.book.length){c.innerHTML='<div class="glass"><p class="sub">Your book is empty. After each night, write one thing you learned about each other.</p></div>';return}
+  c.innerHTML=G.book.map(function(b){var dt=new Date(b.d+'T12:00:00');return '<div class="note"><div class="nd">'+dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</div><div class="nt">'+esc(b.t)+'</div></div>'}).join('');
+}
+function closeGame(){try{if(parent&&parent!==window&&parent.closeTool){parent.closeTool();return}}catch(e){}goTable()}
+
+/* ── constellation: two overlapping hearts ── */
+function hpt(t){return [16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]}
+var HK=4.9,HC=[[128,116],[192,116]];
+function heartD(c){var d='';for(var j=0;j<=90;j++){var q=hpt(j/90*Math.PI*2);d+=(j?'L':'M')+(c[0]+q[0]*HK).toFixed(1)+' '+(c[1]+q[1]*HK).toFixed(1)}return d+'Z'}
+function starPts(){var pts=[];
+  for(var i=0;i<15;i++){var t=.35+(i/14)*(Math.PI*2-.7);
+    var a=hpt(t),b=hpt(Math.PI*2-t);
+    pts.push([HC[0][0]+a[0]*HK,HC[0][1]+a[1]*HK]);pts.push([HC[1][0]+b[0]*HK,HC[1][1]+b[1]*HK])}
+  return pts}
+function drawConst(id,pulse){
+  var svg=document.getElementById(id);if(!svg)return;
+  var n=Math.min(nightsCount(),30),pts=starPts();
+  var h='<defs><radialGradient id="glw'+id+'"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#e6b98f"/><stop offset="1" stop-color="#e6b98f" stop-opacity="0"/></radialGradient><clipPath id="cl'+id+'"><path d="'+heartD(HC[0])+'"/></clipPath></defs>';
+  h+='<path d="'+heartD(HC[0])+'" fill="rgba(232,154,184,.05)" stroke="rgba(232,154,184,.35)" stroke-dasharray="2 4"/>';
+  h+='<path d="'+heartD(HC[1])+'" fill="rgba(230,185,143,.04)" stroke="rgba(230,185,143,.35)" stroke-dasharray="2 4"/>';
+  h+='<path d="'+heartD(HC[1])+'" clip-path="url(#cl'+id+')" fill="rgba(232,154,184,'+(0.06+Math.min(1,n/30)*.3).toFixed(3)+')"/>';
+  for(var i=2;i<n;i++){var p=pts[i-2],q=pts[i];h+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="rgba(230,185,143,.4)" stroke-width=".8"/>'}
+  pts.forEach(function(p,i){var lit=i<n,last=i===n-1;
+    if(lit)h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(last&&pulse?9:6)+'" fill="url(#glw'+id+')" opacity=".55">'+(last?'<animate attributeName="r" values="5;10;5" dur="2.4s" repeatCount="indefinite"/>':'')+'</circle>';
+    h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(lit?2.3:1.3)+'" fill="'+(lit?(i%2?'#e6b98f':'#f4c3d4'):'rgba(255,255,255,.25)')+'"/>'});
+  h+='<text x="160" y="104" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#fff">'+n+'</text>';
+  h+='<text x="160" y="119" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="6.5" letter-spacing="2" fill="rgba(255,255,255,.5)">OF 30 NIGHTS</text>';
+  h+='<text x="62" y="240" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(244,195,212,.75)">'+esc((G.a||'YOU').toUpperCase())+'</text>';
+  h+='<text x="258" y="240" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(230,185,143,.75)">'+esc((G.b||'YOUR LOVE').toUpperCase())+'</text>';
+  h+='<text x="160" y="240" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" letter-spacing="1.5" fill="rgba(255,255,255,.55)">US</text>';
+  svg.innerHTML=h;
+}
+var LEVELS=[{n:'Spark',at:0},{n:'Ember',at:4},{n:'Flame',at:10},{n:'Hearth',at:20},{n:'Sacred Connection',at:30}];
+function renderLevel(){var n=nightsCount(),c=LEVELS[0],nx=null;
+  for(var i=0;i<LEVELS.length;i++){if(n>=LEVELS[i].at){c=LEVELS[i];nx=LEVELS[i+1]||null}}
+  document.getElementById('lvlName').textContent=c.n;
+  document.getElementById('lvlNext').textContent=nx?(nx.at-n)+' more night'+((nx.at-n)===1?'':'s')+' to '+nx.n:'Constellation complete';
+  document.getElementById('lvlBar').style.width=Math.min(100,Math.round(n/30*100))+'%'}
+function renderBadges(){var n=nightsCount(),st=streak();
+  var B=[{i:'🕯',n:'First night',ok:n>=1},{i:'💬',n:'Languages known',ok:!!(G.lang.a&&G.lang.b)},{i:'🧭',n:'Types named',ok:!!(G.ennea.a&&G.ennea.b)},{i:'🔥',n:'3-night streak',ok:st>=3},{i:'📖',n:'First page',ok:G.book.length>=1},{i:'🗝',n:'20 cards',ok:G.cards>=20},{i:'💞',n:'7-night streak',ok:st>=7},{i:'✦',n:'30 nights',ok:n>=30}];
+  document.getElementById('badgeRow').innerHTML=B.map(function(b){return '<div class="badge'+(b.ok?'':' off')+'"><div class="bi">'+b.i+'</div><div class="bn">'+b.n+'</div></div>'}).join('')}
+
+/* ── init ── */
+document.getElementById('pillowsSetup').innerHTML=pillowsSVG(220);
+if(G.a&&G.b){nextProfileStep()}else{fillSetup();show('g-setup')}
+</script>
+</body>
+</html>

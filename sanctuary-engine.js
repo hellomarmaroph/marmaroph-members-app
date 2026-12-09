@@ -1063,6 +1063,68 @@ var RITUAL_CONFIGS = {
            scents:[{name:'Frankincense',note:'Sacred practice',emoji:'💧'},{name:'Myrrh',note:'Deep grounding',emoji:'🪵'},{name:'White Sage',note:'Space purifying',emoji:'🌿'}],
            note:'Metal energy attracts mentors and guidance — learning from a teacher, following guided practice.'}
     }
+  },
+
+  // ── SACRED CONNECTION ─────────────────────────────────────────
+  sacredConnection: {
+    ritualId: 'sacred_connection',
+    name: 'Connection Nook Analyser',
+    pillar: 'Sacred Connection',
+    spaceLabel: 'a connection nook where a couple sits face to face on two throw pillows',
+    expertTitle: 'Sacred Connection ritual designer',
+    usageKey: 'sc_space_usage',
+    limit: 3,
+    validSpaces: ['living room','living room corner','sofa','loveseat','rug','floor area','reading nook','bedroom','bedroom corner','window seat','balcony','patio','terrace','den','lounge'],
+    invalidSpaces: ['bathroom','toilet','shower','laundry','garage','car interior','construction site','kitchen work area','office desk with no seating'],
+    styleMap: {
+      japandi:'Japandi: calm, low, natural wood, minimal, clean lines',
+      modern_organic:'Modern Organic: soft curves, natural materials, warm neutrals',
+      warm_med:'Warm Minimal / Mediterranean: limewash, arches, stone, linen',
+      scandinavian:'Scandinavian: light, bright, functional, cozy textiles',
+      natural_boho:'Natural Boho: rattan, jute, plants, layered textures',
+      classic:'Classic Contemporary: tailored, timeless, balanced'
+    },
+    personalityFields: [
+      {key:'spot',  label:'This space is'},
+      {key:'feel',  label:'It currently feels'},
+      {key:'calm',  label:'Ease in deep talks'},
+      {key:'money', label:'Connection right now'},
+      {key:'safe',  label:'What helps us open up'},
+      {key:'goal',  label:'Ritual goal'}
+    ],
+    scoreFormat: '{"overall":0,"materials":0,"lighting":0,"feng_shui":0,"ritual":0,"connection":0}\nmaterials/lighting/feng_shui/ritual/connection each out of 20, overall out of 100. Be critical.',
+    diagnosisContext: 'intimacy, partnership and connection energy',
+    essentials: 'CONNECTION NOOK ESSENTIALS: Two throw pillows, one per partner (the ritual anchor). A soft rug or sofa corner where two people sit face to face. Warm low light (candles, 2200K lamps). Pairs of objects. Zero screens in view.',
+    analysisSection: '## CONNECTION DESIGN ANALYSIS\n' +
+      'This section addresses the space as a nook for two. Bullet points:\n' +
+      '1. RITUAL READINESS: Can two people sit here face to face on two pillows and feel calm and unobserved?\n' +
+      '2. SENSORY LAYERS: What does this space sound, smell and feel like? What is missing for intimacy?\n' +
+      '3. DISTRACTIONS: Which screens, work items or clutter pull attention away from each other?\n' +
+      '4. LIGHTING LAYERS: What is needed for a soft, flattering evening ritual?\n' +
+      '5. THE TWO PILLOWS: Exact placement, fabric, size and colour of the two throw pillows.',
+    directivesFormat: '{"windows_visible":true,"space_is_dark":false,"camera_angle":"slightly elevated showing the full sitting area","light_layers":["floor lamp","candles"],"custom_palette":null}',
+    imageContext: 'an intimate connection nook for a couple with two throw pillows facing each other',
+    imageExtras: function(d) {
+      return 'Include: two plump throw pillows facing each other (deep magenta velvet and burgundy linen), a soft rug, two lit candles, two ceramic cups, a small deck of cards. No people. ';
+    },
+    directionExtras: {
+      N:  {pillow:'Deep wine velvet', light_day:'2700K warm white, maximize natural light.', light_night:'Floor lamp + candles at 2200K amber.', scents:['Sandalwood','Vetiver','Frankincense'], fit:'moderate',
+           note:'Water energy brings depth and emotional flow. Warm this nook with Earth and Fire: terracotta, candlelight, rose and burgundy textiles, so deep talks feel safe, not cold.'},
+      NE: {pillow:'Blush linen with ochre', light_day:'2700K warm, natural light from windows.', light_night:'Copper lamp + beeswax candles at 2200K.', scents:['Cedarwood','Bergamot','Rose'], fit:'supportive',
+           note:'Earth energy of self-knowledge. A good place to learn about each other. Add pairs of objects and soft Fire touches: copper, amber light, a single red bloom.'},
+      E:  {pillow:'Sage and blush mix', light_day:'Full natural light, filtered through plants.', light_night:'Brass lamp + candles.', scents:['Eucalyptus','Geranium','Lemongrass'], fit:'supportive',
+           note:'Wood energy of family and growth. Supports a couple growing together. Living plants and natural wood, with rose textiles to keep it romantic.'},
+      SE: {pillow:'Burgundy with brass tassels', light_day:'Abundant natural light.', light_night:'Warm brass lamp + cluster of beeswax candles.', scents:['Ylang Ylang','Orange','Cinnamon'], fit:'strong',
+           note:'Wood energy of abundance. A generous, nourishing corner for two. Add lush plants and warm Fire accents for warmth between you.'},
+      S:  {pillow:'Deep magenta velvet', light_day:'Bright, warm natural light.', light_night:'Statement lamp + taper candles.', scents:['Rose','Cinnamon','Clove'], fit:'strong',
+           note:'Fire energy of passion and visibility. Excellent for the Play and Ignite path. Reds, magentas and candlelight amplify warmth and desire.'},
+      SW: {pillow:'Burgundy and rose pair', light_day:'Soft warm light, gentle not harsh.', light_night:'Paired lamps + floating candles.', scents:['Rose','Jasmine','Sandalwood'], fit:'ideal',
+           note:'THE relationship corner in Feng Shui (Kun, the receptive Earth). The most powerful place for a couples ritual. Activate with pairs: two pillows, two candles, two cups, rose quartz, warm ceramics.'},
+      W:  {pillow:'Cream bouclé with blush', light_day:'Clean bright light.', light_night:'Brushed brass lamp + pillar candle.', scents:['Rose Geranium','Lemon','Peppermint'], fit:'supportive',
+           note:'Metal energy of joy and creativity. Good for playful nights. Soften Metal with round shapes, warm metallics and plush textiles.'},
+      NW: {pillow:'Plum velvet', light_day:'Strong natural light.', light_night:'Architectural lamp + gold-rimmed candle holders.', scents:['Frankincense','Myrrh','Rose'], fit:'moderate',
+           note:'Metal energy of support and helpful people. Good for feeling like a team. Add warmth with Earth tones and candlelight so it does not feel formal.'}
+    }
   }
 };
 
