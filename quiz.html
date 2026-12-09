@@ -630,23 +630,22 @@
     margin:0 auto;
   }
   .intro-sticky-header {
-    position:sticky;
-    top:0;
+    position:relative;
     z-index:3;
     background:transparent;
-    padding:18px 0 10px;
+    padding:18px 0 0;
     text-align:center;
   }
   .scroll-universe {
     position:relative;
     width:100%;
     max-width:420px;
-    margin:0 auto;
-    height:200vh;
+    margin:-20px auto 0;
+    height:130vh;
   }
   .scroll-universe-sticky {
     position:sticky;
-    top:100px;
+    top:40px;
     width:100%;
     aspect-ratio:1;
     display:flex;
@@ -2327,49 +2326,67 @@
       return Math.max(0, Math.min(1, scrolled / total));
     }
 
-    // Golden constellation sphere: star points on a sphere surface
+    // Golden spiral galaxy: stars along spiral arms on a tilted disc
     var constStars = [];
-    var NUM_CONST_STARS = 200;
-    var sphereR = 0.46;
-    for (var csi = 0; csi < NUM_CONST_STARS; csi++) {
-      var phi = Math.acos(1 - 2 * (csi + 0.5) / NUM_CONST_STARS);
-      var theta = Math.PI * (1 + Math.sqrt(5)) * csi;
-      var sx3d = Math.sin(phi) * Math.cos(theta);
-      var sy3d = Math.sin(phi) * Math.sin(theta);
-      var sz3d = Math.cos(phi);
-      var bright = 0.3 + Math.random() * 0.7;
-      var isBig = (csi % 7 === 0);
-      constStars.push({ x3: sx3d, y3: sy3d, z3: sz3d, bright: bright, big: isBig, ph: csi * 2.1 });
+    var NUM_ARMS = 3;
+    var STARS_PER_ARM = 80;
+    var galaxyR = 0.44;
+    var TILT = 0.35; // tilt angle for 3D disc effect
+    var cosTilt = Math.cos(TILT), sinTilt = Math.sin(TILT);
+    for (var arm = 0; arm < NUM_ARMS; arm++) {
+      var armOff = (arm / NUM_ARMS) * Math.PI * 2;
+      for (var si = 0; si < STARS_PER_ARM; si++) {
+        var t = si / STARS_PER_ARM;
+        var r = t * galaxyR;
+        var angle = armOff + t * Math.PI * 2.8;
+        var spread = 0.015 + t * 0.04;
+        var gx = r * Math.cos(angle) + (Math.random() - 0.5) * spread * 2;
+        var gy = r * Math.sin(angle) + (Math.random() - 0.5) * spread * 2;
+        var gz = (Math.random() - 0.5) * 0.01;
+        var bright = 0.3 + Math.random() * 0.7 * (1 - t * 0.4);
+        var isBig = (si % 9 === 0);
+        constStars.push({ x3: gx, y3: gy, z3: gz, bright: bright, big: isBig, ph: (arm * 100 + si) * 2.1 });
+      }
     }
-    // Build constellation lines (connect nearby stars)
+    // Core cluster (dense center)
+    for (var ci = 0; ci < 40; ci++) {
+      var ca = Math.random() * Math.PI * 2;
+      var cr = Math.random() * 0.06;
+      constStars.push({
+        x3: cr * Math.cos(ca), y3: cr * Math.sin(ca), z3: (Math.random() - 0.5) * 0.008,
+        bright: 0.5 + Math.random() * 0.5, big: ci % 5 === 0, ph: ci * 3.7
+      });
+    }
+    // Build constellation lines (connect nearby stars along arms)
     var constLines = [];
-    for (var li = 0; li < NUM_CONST_STARS; li++) {
-      for (var lj = li + 1; lj < NUM_CONST_STARS; lj++) {
+    for (var li = 0; li < constStars.length; li++) {
+      for (var lj = li + 1; lj < Math.min(li + 12, constStars.length); lj++) {
         var dx = constStars[li].x3 - constStars[lj].x3;
         var dy = constStars[li].y3 - constStars[lj].y3;
-        var dz = constStars[li].z3 - constStars[lj].z3;
-        var dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
-        if (dist < 0.52 && Math.random() < 0.45) {
+        var dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 0.065 && Math.random() < 0.35) {
           constLines.push([li, lj]);
         }
       }
     }
 
-    // Sister positions on the sphere (larger bright stars)
+    // Sister positions along the spiral arms
     var sisterGPos = [];
-    var sisterPhis = [0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 0.75, 1.05, 1.65, 1.35];
-    var sisterThetas = [0.5, 1.3, 2.1, 3.0, 3.8, 4.6, 5.4, 0.0, 2.6, 4.2, 5.8];
+    var sisterArmAssign = [0,0,0,0, 1,1,1, 2,2,2,2];
+    var sisterT = [0.25, 0.45, 0.65, 0.85, 0.3, 0.55, 0.78, 0.2, 0.5, 0.7, 0.9];
     for (var si = 0; si < SISTERS_GALAXY.length; si++) {
-      var sphi = sisterPhis[si];
-      var stheta = sisterThetas[si];
+      var sArm = sisterArmAssign[si];
+      var st = sisterT[si];
+      var sArmOff = (sArm / NUM_ARMS) * Math.PI * 2;
+      var sr = st * galaxyR;
+      var sAngle = sArmOff + st * Math.PI * 2.8;
       sisterGPos.push({
-        x3: Math.sin(sphi) * Math.cos(stheta) * 0.85,
-        y3: Math.sin(sphi) * Math.sin(stheta) * 0.85,
-        z3: Math.cos(sphi) * 0.85,
+        x3: sr * Math.cos(sAngle),
+        y3: sr * Math.sin(sAngle),
+        z3: 0,
         ph: si * 1.5
       });
     }
-    var sisterConns = [];
 
     // Orbit specs: well-spaced concentric ellipses matching reference
     var ORBIT_SPECS = [
@@ -2413,17 +2430,17 @@
       var r = size || 3;
       ctx2.save(); ctx2.globalAlpha = alpha;
       var grd = ctx2.createRadialGradient(x, y, 0, x, y, r * 3);
-      grd.addColorStop(0, 'rgba(255,245,220,1)');
-      grd.addColorStop(0.15, 'rgba(240,220,170,0.7)');
-      grd.addColorStop(0.4, 'rgba(220,195,130,0.2)');
-      grd.addColorStop(1, 'rgba(200,170,100,0)');
+      grd.addColorStop(0, 'rgba(210,175,100,1)');
+      grd.addColorStop(0.15, 'rgba(195,165,95,0.8)');
+      grd.addColorStop(0.4, 'rgba(180,145,75,0.3)');
+      grd.addColorStop(1, 'rgba(160,130,60,0)');
       ctx2.fillStyle = grd;
       ctx2.beginPath(); ctx2.arc(x, y, r * 3, 0, Math.PI * 2); ctx2.fill();
-      ctx2.fillStyle = 'rgba(255,250,235,0.95)';
-      ctx2.beginPath(); ctx2.arc(x, y, r * 0.6, 0, Math.PI * 2); ctx2.fill();
+      ctx2.fillStyle = 'rgba(200,170,90,0.95)';
+      ctx2.beginPath(); ctx2.arc(x, y, r * 0.7, 0, Math.PI * 2); ctx2.fill();
       if (r > 3) {
-        ctx2.strokeStyle = 'rgba(255,245,210,0.5)';
-        ctx2.lineWidth = 0.5;
+        ctx2.strokeStyle = 'rgba(195,160,80,0.6)';
+        ctx2.lineWidth = 0.6;
         ctx2.beginPath(); ctx2.moveTo(x - r * 2.5, y); ctx2.lineTo(x + r * 2.5, y); ctx2.stroke();
         ctx2.beginPath(); ctx2.moveTo(x, y - r * 2.5); ctx2.lineTo(x, y + r * 2.5); ctx2.stroke();
       }
@@ -2499,7 +2516,7 @@
 
       ctx2.globalAlpha = 1;
 
-      // ── GALAXY PHASE: Golden constellation sphere ──
+      // ── GALAXY PHASE: Golden spiral galaxy (flat disc, tilted) ──
       if (phase <= 1) {
         var gAlpha = phase === 0 ? Math.max(0.4, Math.min(1, pT * 3)) : 1 - easeIO(pT);
         ctx2.save();
@@ -2510,43 +2527,56 @@
           ctx2.translate(-cx, -cy);
         }
 
-        // Rotate the sphere slowly
-        var rotY = animTime * 0.12;
-        var cosR = Math.cos(rotY), sinR = Math.sin(rotY);
+        // Rotate the galaxy disc slowly
+        var rotZ = animTime * 0.06;
+        var cosRz = Math.cos(rotZ), sinRz = Math.sin(rotZ);
 
-        // Project 3D sphere points to 2D
+        // Project flat disc points with tilt for 3D look
         var projected = [];
         for (var csi = 0; csi < constStars.length; csi++) {
           var cs = constStars[csi];
-          var rx = cs.x3 * cosR + cs.z3 * sinR;
-          var rz = -cs.x3 * sinR + cs.z3 * cosR;
-          var depth = (rz + 1) / 2;
+          // Rotate in-plane first
+          var rx = cs.x3 * cosRz - cs.y3 * sinRz;
+          var ry = cs.x3 * sinRz + cs.y3 * cosRz;
+          var rz = cs.z3;
+          // Apply tilt (rotate around X axis)
+          var ty = ry * cosTilt - rz * sinTilt;
+          var tz = ry * sinTilt + rz * cosTilt;
+          var depth = 0.5 + tz * 2;
           projected.push({
-            x: cx + rx * sphereR * S,
-            y: cy + cs.y3 * sphereR * S,
-            depth: depth,
+            x: cx + rx * S,
+            y: cy + ty * S,
+            depth: Math.max(0.15, Math.min(1, depth)),
             bright: cs.bright,
             big: cs.big,
             ph: cs.ph
           });
         }
 
-        // Soft central glow (warm golden)
-        var coreGrad = ctx2.createRadialGradient(cx, cy, 0, cx, cy, S * 0.2);
-        coreGrad.addColorStop(0, 'rgba(240,220,170,' + (gAlpha * 0.25) + ')');
-        coreGrad.addColorStop(0.5, 'rgba(230,210,160,' + (gAlpha * 0.1) + ')');
-        coreGrad.addColorStop(1, 'rgba(220,200,150,0)');
+        // Soft central glow (warm golden, galaxy core)
+        var coreGrad = ctx2.createRadialGradient(cx, cy, 0, cx, cy, S * 0.1);
+        coreGrad.addColorStop(0, 'rgba(210,175,100,' + (gAlpha * 0.5) + ')');
+        coreGrad.addColorStop(0.4, 'rgba(200,165,90,' + (gAlpha * 0.25) + ')');
+        coreGrad.addColorStop(1, 'rgba(190,155,80,0)');
         ctx2.fillStyle = coreGrad;
-        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.2, 0, Math.PI * 2); ctx2.fill();
+        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.1, 0, Math.PI * 2); ctx2.fill();
 
-        // Constellation lines (fine golden threads)
+        // Wider halo
+        var haloGrad = ctx2.createRadialGradient(cx, cy, S * 0.04, cx, cy, S * 0.38);
+        haloGrad.addColorStop(0, 'rgba(210,180,110,' + (gAlpha * 0.15) + ')');
+        haloGrad.addColorStop(0.5, 'rgba(200,170,100,' + (gAlpha * 0.06) + ')');
+        haloGrad.addColorStop(1, 'rgba(190,160,90,0)');
+        ctx2.fillStyle = haloGrad;
+        ctx2.beginPath(); ctx2.arc(cx, cy, S * 0.38, 0, Math.PI * 2); ctx2.fill();
+
+        // Constellation lines (golden threads along arms)
         for (var cli = 0; cli < constLines.length; cli++) {
           var la = projected[constLines[cli][0]];
           var lb = projected[constLines[cli][1]];
-          var lineAlpha = Math.min(la.depth, lb.depth) * 0.5;
+          var lineAlpha = (0.3 + Math.min(la.depth, lb.depth) * 0.7) * 0.7;
           ctx2.globalAlpha = gAlpha * lineAlpha;
-          ctx2.strokeStyle = 'rgba(215,190,135,0.7)';
-          ctx2.lineWidth = 0.5;
+          ctx2.strokeStyle = 'rgba(190,160,90,0.8)';
+          ctx2.lineWidth = 0.7;
           ctx2.beginPath(); ctx2.moveTo(la.x, la.y); ctx2.lineTo(lb.x, lb.y); ctx2.stroke();
         }
 
@@ -2554,43 +2584,43 @@
         for (var csi = 0; csi < projected.length; csi++) {
           var cp = projected[csi];
           var tw = 0.6 + 0.4 * Math.abs(Math.sin(animTime * 1.2 + cp.ph));
-          var starAlpha = gAlpha * (0.3 + cp.depth * 0.7) * cp.bright * tw;
-          var starSize = cp.big ? (3 + cp.depth * 4) : (1 + cp.depth * 2);
+          var starAlpha = gAlpha * (0.5 + cp.depth * 0.5) * cp.bright * tw;
+          var starSize = cp.big ? (3 + cp.depth * 4) : (1.2 + cp.depth * 2.2);
           drawStarFlare(cp.x, cp.y, starAlpha, starSize);
         }
 
-        // Sister star positions (projected onto sphere)
+        // Sister star positions (projected onto tilted disc)
         var sPts = [];
         for (var sgi = 0; sgi < SISTERS_GALAXY.length; sgi++) {
           var sg = sisterGPos[sgi];
-          var srx = sg.x3 * cosR + sg.z3 * sinR;
-          var srz = -sg.x3 * sinR + sg.z3 * cosR;
-          var sd = (srz + 1) / 2;
+          var srx = sg.x3 * cosRz - sg.y3 * sinRz;
+          var sry = sg.x3 * sinRz + sg.y3 * cosRz;
+          var sty = sry * cosTilt;
           sPts.push({
-            x: cx + srx * sphereR * S,
-            y: cy + sg.y3 * sphereR * S,
-            depth: sd
+            x: cx + srx * S,
+            y: cy + sty * S,
+            depth: 0.7
           });
         }
 
-        // Sister names (warm golden, fade with depth)
+        // Sister names (warm golden)
         for (var sgi = 0; sgi < SISTERS_GALAXY.length; sgi++) {
           var sgp = sPts[sgi];
           var fadeIn = Math.min(1, Math.max(0, pT * 3 - sgi * 0.08));
-          if (fadeIn > 0 && sgp.depth > 0.3) {
-            drawStarFlare(sgp.x, sgp.y, gAlpha * fadeIn * sgp.depth, 4);
-            ctx2.globalAlpha = gAlpha * fadeIn * sgp.depth * 0.9;
-            ctx2.font = '500 10px Montserrat, sans-serif';
-            ctx2.fillStyle = 'rgba(160,135,80,0.9)';
+          if (fadeIn > 0) {
+            drawStarFlare(sgp.x, sgp.y, gAlpha * fadeIn, 5);
+            ctx2.globalAlpha = gAlpha * fadeIn * 0.95;
+            ctx2.font = '500 11px Montserrat, sans-serif';
+            ctx2.fillStyle = 'rgba(140,115,55,0.95)';
             ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
-            ctx2.fillText(SISTERS_GALAXY[sgi], sgp.x, sgp.y + 8);
+            ctx2.fillText(SISTERS_GALAXY[sgi], sgp.x, sgp.y + 10);
           }
         }
 
         // "YOU" label (centered, golden)
-        ctx2.globalAlpha = gAlpha * 0.9;
-        ctx2.font = '600 13px Montserrat, sans-serif';
-        ctx2.fillStyle = 'rgba(185,155,80,0.9)';
+        ctx2.globalAlpha = gAlpha;
+        ctx2.font = '600 14px Montserrat, sans-serif';
+        ctx2.fillStyle = 'rgba(155,125,55,0.95)';
         ctx2.textAlign = 'center'; ctx2.textBaseline = 'middle';
         ctx2.fillText('Y O U', cx, cy);
 
