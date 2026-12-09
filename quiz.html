@@ -2674,17 +2674,9 @@
           ctx2.beginPath(); ctx2.ellipse(cx, cy, orx, ory, 0, 0, Math.PI * 2); ctx2.stroke();
           ctx2.globalAlpha = on * 0.9; ctx2.lineWidth = 1.4;
           ctx2.beginPath(); ctx2.ellipse(cx, cy, orx, ory, 0, 0, Math.PI * 2); ctx2.stroke();
-          // label sits just inside the orbit on the right
-          ctx2.globalAlpha = on;
-          ctx2.font = '700 ' + labelSize + 'px Montserrat, sans-serif';
-          ctx2.fillStyle = ORBITS[o].color; ctx2.textBaseline = 'middle'; ctx2.textAlign = 'right';
-          // centred in the gap between this orbit and the one inside it
-          var prevR = o === 0 ? sunR * 1.12 : ORBITS[o - 1].r * U;
-          var gap = orx - prevR - 6, fs = labelSize;
-          ctx2.font = '700 ' + fs + 'px Montserrat, sans-serif';
-          while (ctx2.measureText(ORBITS[o].name).width > gap && fs > 5) { fs -= 0.5; ctx2.font = '700 ' + fs + 'px Montserrat, sans-serif'; }
-          ctx2.textAlign = 'center';
-          if (fs >= 6.5) ctx2.fillText(ORBITS[o].name, cx + (orx + prevR) / 2, cy);
+          // pillar name curved along the inside of its orbit, at the bottom
+          var ps = Math.max(6, U * 0.0135);
+          orbitText(ORBITS[o].name, cx, cy, orx - ps * 1.75, ory - ps * 1.75, Math.PI / 2, ps, ORBITS[o].color, on);
         }
 
         // sun: PURPOSE + GROUND
