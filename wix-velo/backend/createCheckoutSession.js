@@ -73,10 +73,18 @@ export async function post_createCheckoutSession(request) {
       subscription_data: subscriptionData,
       success_url: `https://app.marmaroph.com/checkout.html?success=true&memberId=${memberId}`,
       cancel_url: `https://app.marmaroph.com/checkout.html?memberId=${memberId}`,
-      metadata: { memberId, ritual, shipName, birthDate, clientCountry, whatsappNumber }
+      metadata: { memberId, ritual, shipName, birthDate, clientCountry, whatsappNumber },
+      // Always save a card, even when the first invoice is $0 (free month / trial),
+      // so a free member can become a paying one when the free period ends.
+      payment_method_collection: 'always'
     };
 
-    if (promoType === 'two_weeks_free') {
+    if (promoType === 'first_month_free') {
+      // Founding Sister (code FOUNDINGSISTER): 100% off the first invoice only,
+      // max 100 redemptions, set on the Stripe coupon itself.
+      sessionParams.discounts = [{ coupon: promoCode }];
+
+    } else if (promoType === 'two_weeks_free') {
       // ══════════════════════════════════════════════════
       // FREE 2-WEEK TRIAL: No coupon needed, just trial days
       // The customer gets 14 days free, then billing starts
