@@ -962,7 +962,7 @@
   @keyframes hvLine { to { opacity: 1; transform: none; } }
   .hv-orn { width: 132px; height: 30px; display: block; margin: 0 auto 10px; }
   .hv-greet-eyebrow { font-family: var(--fb); font-size: 10px; font-weight: 400; letter-spacing: .38em; text-transform: uppercase; color: var(--tl); padding-left: .38em; }
-  .hv-greet-title { font-family: var(--fh); font-weight: 300; font-size: clamp(42px,12.5vw,66px); line-height: 1; letter-spacing: .14em; padding-left: .14em; text-transform: uppercase; color: var(--tx); margin: 12px 0 12px; }
+  .hv-greet-title { font-family: var(--fh); font-weight: 500; font-size: clamp(44px,13vw,64px); line-height: 1.05; letter-spacing: .5px; color: var(--tx); margin: 8px 0 10px; }
   .hv-greet-sub { font-family: var(--fh); font-style: italic; font-weight: 400; font-size: 21px; line-height: 1.35; color: var(--tx2); max-width: 30ch; margin: 0 auto; text-wrap: balance; }
   .hv-greet-meta { margin-top: 16px; font-family: var(--fb); font-size: 9.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--tx2); }
   .hv-greet-meta b { color: var(--tl); font-weight: 500; }
@@ -975,7 +975,7 @@
   .hv-sec-head { margin-bottom: 16px; }
   .hv-sec-head.center { text-align: center; }
   .hv-eyebrow { font-family: var(--fb); font-size: 9.5px; font-weight: 500; letter-spacing: 2.6px; text-transform: uppercase; color: var(--copper); }
-  .hv-title { font-family: var(--fh); font-size: 25px; font-weight: 300; color: var(--ink); line-height: 1.2; margin-top: 4px; letter-spacing: .14em; text-transform: uppercase; text-align: center; text-wrap: balance; }
+  .hv-title { font-family: var(--fh); font-size: 30px; font-weight: 500; color: var(--ink); line-height: 1.15; margin-top: 4px; letter-spacing: -.2px; text-align: center; text-wrap: balance; }
   .hv-title::after { content: ''; display: block; width: 46px; height: 1px; margin: 14px auto 0; background: linear-gradient(90deg,transparent,#b4935f,transparent); }
   .hv-sec-head { text-align: center; }
   .hv-sec { margin-bottom: 60px; }
@@ -983,9 +983,23 @@
 
   /* current ritual */
   .hv-current-wrap { margin-top: 0; }
-  .hv-current { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 24px; background: rgba(255,255,255,0.72);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(176,122,69,0.18);
-    box-shadow: 0 18px 50px -20px rgba(4,65,71,0.28), inset 0 1px 0 rgba(255,255,255,.9); }
+  .hv-current { --cg1: #f3d48e; --cg2: #0a6b72; position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 20px 18px; border-radius: 26px;
+    background:
+      radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--cg1) 55%, transparent) 0, transparent 60%),
+      radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--cg2) 45%, transparent) 0, transparent 65%),
+      linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.28));
+    backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    border: 1px solid rgba(255,255,255,.75);
+    box-shadow: 0 24px 50px -22px rgba(4,65,71,.45), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35); }
+  .hv-current::before { content: ''; position: absolute; top: -60%; left: -30%; width: 60%; height: 220%; transform: rotate(18deg); pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); animation: hvGlass 7s ease-in-out 2s infinite; }
+  @keyframes hvGlass { 0% { left: -60%; } 35%,100% { left: 130%; } }
+  .hv-current > * { position: relative; }
+  .hv-current .hv-ring-icon { background: rgba(255,255,255,.75); box-shadow: inset 0 0 0 1px rgba(255,255,255,.9); }
+  .hv-current .hv-ring-track { stroke: rgba(255,255,255,.6); }
+  .hv-current .hv-ring-fill { stroke: url(#hvCurGrad); }
+  .hv-current .hv-current-name { background: linear-gradient(120deg, #044147, color-mix(in srgb, var(--cg2) 80%, #044147)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hv-current .hv-current-meta { color: #2f4a4c; font-weight: 400; }
   .hv-ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
   .hv-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .hv-ring-track { fill: none; stroke: rgba(4,65,71,0.08); stroke-width: 4; }
@@ -1249,7 +1263,7 @@
         <section class="hv-sec hv-current-wrap">
           <div class="hv-current" id="hvCurrent">
             <div class="hv-ring" id="hvCurRing">
-              <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="37" class="hv-ring-track"/><circle cx="42" cy="42" r="37" class="hv-ring-fill" id="hvCurRingFill"/></svg>
+              <svg viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="hvCurGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" id="hvCurG1" stop-color="#f3d48e"/><stop offset="1" id="hvCurG2" stop-color="#b07a45"/></linearGradient></defs><circle cx="42" cy="42" r="37" class="hv-ring-track"/><circle cx="42" cy="42" r="37" class="hv-ring-fill" id="hvCurRingFill"/></svg>
               <div class="hv-ring-icon" id="hvCurIcon"></div>
             </div>
             <div class="hv-current-info">
@@ -4705,7 +4719,9 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     var R=S.current&&typeof RITUALS!=='undefined'?RITUALS[S.current]:null, rr=RBY[S.current];
     $('hvDate').innerHTML = now.toLocaleDateString('en-US',{weekday:'long'})+' · '+now.toLocaleDateString('en-US',{month:'long',day:'numeric'})+(R?'<br><span style="display:inline-block;margin-top:7px">Day '+S.day+' of <b>'+esc(rr?rr.name:R.name)+'</b></span>':'');
     // current card
-    var ring=$('hvCurRingFill');
+    var ring=$('hvCurRingFill'), cc=$('hvCurrent');
+    if (cc){ var pk=rr?rr.p:'prosper'; cc.style.setProperty('--cg1', S.current?psoft(pk):'#f3d48e'); cc.style.setProperty('--cg2', S.current?pcol(pk):'#0a6b72');
+      var g1=$('hvCurG1'), g2=$('hvCurG2'); if(g1&&g2){ g1.setAttribute('stop-color',psoft(pk)); g2.setAttribute('stop-color',pcol(pk)); } }
     if (R){
       $('hvCurIcon').innerHTML=R.icon; $('hvCurName').textContent=rr?rr.name:R.name;
       $('hvCurMeta').textContent='Day '+S.day+' of 30'+(typeof mmRitualStatus!=='undefined'&&MM_FLAGS.journeyPractice&&mmRitualStatus.activeChapter?' · Chapter '+mmRitualStatus.activeChapter+' of 5':'');
