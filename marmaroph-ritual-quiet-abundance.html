@@ -205,6 +205,24 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .hub-card:active{transform:scale(.97)}
 .hub-card .hc-s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold);margin-bottom:7px}
 .hub-card .hc-title{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+
+/* Quiet Ledger animated entry card */
+.qlx{margin:0 0 6px;border-radius:24px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(212,179,102,.28);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .35s ease,box-shadow .35s ease}
+.qlx:active{transform:scale(.985)}
+.qlx-cover{height:210px;position:relative}
+.qlx-top{position:absolute;left:14px;right:14px;top:14px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start}
+.qlx-chip{font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f4dba0;padding:7px 11px;border-radius:20px;background:rgba(11,16,38,.45);border:1px solid rgba(212,179,102,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.qlx-pct{position:absolute;right:14px;bottom:12px;z-index:2;font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;color:#fff;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.qlx-pct small{display:block;font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px}
+.qlx-body{padding:14px 16px 16px}
+.qlx-phrase{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.75);text-align:center;line-height:1.45;margin-bottom:12px}
+.qlx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.qlx-stats>div{text-align:center;padding:9px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.qlx-stats b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:17px;color:#fff}
+.qlx-stats span{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.hub-card.hub-ql{position:relative;overflow:hidden;padding:0;min-height:150px;border-color:rgba(212,179,102,.3)}
+.hub-ql .hql-art{position:absolute;inset:0;opacity:.95}
+.hub-ql .hql-in{position:relative;z-index:2;padding:17px 15px;height:100%;background:linear-gradient(180deg,rgba(11,16,38,.15),rgba(11,16,38,.0) 40%,rgba(11,16,38,.75))}
 .hub-card .hc-sub{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.55)}
 .hub-card.wide{grid-column:1/-1}
 .hub-card.locked{opacity:.55;cursor:default}
@@ -669,9 +687,10 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Sanctuary Tools</span></div>
   <p class="body-copy" style="font-size:10.5px;text-align:center;color:rgba(255,255,255,.5);margin-top:4px;margin-bottom:12px;font-style:italic">These tools support your ritual. Access them any time.</p>
   <div class="hub-grid rise">
-    <button class="hub-card" onclick="openTool('finance','My Finances')">
-      <div class="hc-s">&#9830;</div><div class="hc-title">Quiet Ledger</div>
-      <div class="hc-sub">Your financial diagnosis &amp; money tracker</div>
+    <button class="hub-card hub-ql" onclick="openTool('finance','My Finances')">
+      <div class="hql-art" data-qlc data-compact="1"></div>
+      <div class="hql-in"><div class="hc-s">&#9830;</div><div class="hc-title">Quiet Ledger</div>
+      <div class="hc-sub" data-ql="hub">Your level, your goal &amp; money tracker</div></div>
     </button>
     <button class="hub-card" onclick="openTool('space','Abundance Corner Analyser')">
       <div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div>
@@ -1006,10 +1025,15 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <div class="sec-title" style="font-size:18px;margin-top:20px">Your Quiet Ledger</div>
   <div class="sec-title-sub">clarity, not anxiety</div>
-  <div class="glass-card" style="text-align:center">
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-    <p style="font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:14px">Your finances are not something to fear. They are something to understand. Open your financial sanctuary and take calm, intentional control of your money.</p>
-    <button class="btn btn-primary" style="width:100%" onclick="openTool('finance','My Finances')">Open My Quiet Ledger</button>
+  <div class="qlx" onclick="openTool('finance','My Finances')" role="button" tabindex="0" aria-label="Open my Quiet Ledger">
+    <div class="qlx-cover" data-qlc>
+      <div class="qlx-top"><span class="qlx-chip" data-ql="chip">Find your level</span></div><div class="qlx-pct" data-ql="pct"></div>
+    </div>
+    <div class="qlx-body">
+      <div class="qlx-phrase" data-ql="phrase"></div>
+      <div class="qlx-stats" data-ql="stats"></div>
+      <button class="btn btn-primary qlx-btn" style="width:100%">Open My Quiet Ledger ✦</button>
+    </div>
   </div>
 
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(5)">Lesson done. Continue.</button></div>
@@ -2043,5 +2067,24 @@ document.addEventListener('DOMContentLoaded',function(){
   <iframe id="toolFrame" title="Marmaroph tool" onload="var tl=document.getElementById('toolLoader');if(tl)tl.classList.add('hide')"></iframe>
 </div>
 
+<script src="ql-cover.js"></script>
+<script>
+function refreshLedgerCards(){
+  if(!window.QLCover)return;
+  var m=QLCover.summary(),cur=m.cur||'$',fmt=function(n){return cur+Math.round(n).toLocaleString('en-US')};
+  document.querySelectorAll('[data-qlc]').forEach(function(el){QLCover.render(el,{level:m.level,pct:m.pct,compact:true})});
+  document.querySelectorAll('[data-ql="chip"]').forEach(function(el){el.textContent=m.level?('Level '+m.level+' · '+m.name):'Find your level'});
+  document.querySelectorAll('[data-ql="pct"]').forEach(function(el){el.innerHTML=m.started&&m.level?Math.round(m.pct*100)+'%<small>of your goal</small>':''});
+  document.querySelectorAll('[data-ql="phrase"]').forEach(function(el){el.textContent='“'+QLCover.phrase()+'”'});
+  document.querySelectorAll('[data-ql="hub"]').forEach(function(el){el.textContent=m.level?('Level '+m.level+' · '+Math.round(m.pct*100)+'% of your goal'):'Your level, your goal & money tracker'});
+  document.querySelectorAll('[data-ql="stats"]').forEach(function(el){
+    el.innerHTML=m.started?'<div><b>'+fmt(m.live)+'</b><span>to live on</span></div><div><b>'+m.rate+'%</b><span>saved first</span></div><div><b>'+m.unsorted+'</b><span>to sort</span></div>':
+      '<div><b>3</b><span>questions</span></div><div><b>4</b><span>levels</span></div><div><b>1</b><span>goal each</span></div>';
+  });
+}
+document.addEventListener('DOMContentLoaded',refreshLedgerCards);
+(function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(refreshLedgerCards,450)}}})();
+window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
+</script>
 </body>
 </html>
