@@ -390,6 +390,28 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .seg{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:12px;padding:3px;margin-bottom:12px}
 .seg div{flex:1;text-align:center;font-size:11px;font-weight:600;padding:9px 4px;border-radius:9px;color:rgba(255,255,255,.5);cursor:pointer}
 .seg div.sel{background:rgba(212,179,102,.16);color:var(--gold)}
+
+.pie-stage{display:flex;justify-content:center;margin:10px 0 14px;position:relative}
+.pie-stage::before{content:'';position:absolute;width:62%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(91,155,224,.28),rgba(224,96,126,.14) 45%,transparent 70%);filter:blur(18px);pointer-events:none}
+.pie{position:relative;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.pie path,.pie circle[data-tip]{cursor:pointer;transition:opacity .2s}.pie path:hover{opacity:.88}
+.pie-lbl{fill:#fff;font-family:Montserrat,sans-serif;font-weight:700;paint-order:stroke;stroke:rgba(11,16,38,.35);stroke-width:2px;letter-spacing:.02em}
+.sl-item{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden}
+.sl-item::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--c);opacity:.7}
+.sl-k i{border-radius:50%!important;width:9px!important;height:9px!important}
+#monthShare,#rvShare{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%,rgba(212,179,102,.05));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.flow{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);border-radius:18px;margin:0 16px 12px;padding:6px 16px 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.fl-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(255,255,255,.6)}
+.fl-row b{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff}
+.fl-row:first-child{cursor:pointer}.fl-row i{font-style:normal;opacity:.5}
+.fl-save b{color:var(--gold)}
+.fl-live{border-bottom:none}.fl-live span{color:#fff;font-weight:600}.fl-live b{font-size:24px}
+.rate-pill{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:2px 4px;border-radius:12px;border:1px solid rgba(212,179,102,.35);color:var(--gold);font-size:10px;font-weight:700}
+.rate-pill button{width:18px;height:18px;border-radius:50%;border:none;background:rgba(212,179,102,.15);color:var(--gold);cursor:pointer;font-size:12px;line-height:1}
+.fl-split{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.fl-split>div{text-align:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:9px 4px}
+.fl-split .mg-val{font-size:16px}
+.pyf{display:flex;align-items:center;gap:10px}
 .link{background:none;border:none;color:var(--sky);font-size:11px;cursor:pointer;font-family:var(--sans);text-decoration:underline;text-underline-offset:3px}
 
 </style>
@@ -427,6 +449,9 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
         <option value="$">$ US dollar</option><option value="AED ">AED dirham</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="COP ">COP peso</option><option value="A$">A$ Australian dollar</option><option value="C$">C$ Canadian dollar</option><option value="MX$">MX$ Mexican peso</option>
       </select></div>
     <div class="fgrp"><label class="flbl">Monthly income, after tax</label><input class="finp" type="number" inputmode="decimal" id="suIncome" placeholder="Your salary and any regular income"></div>
+    <div class="fgrp"><label class="flbl">Pay yourself first</label>
+      <div class="pyf"><input type="range" class="proj-slider" min="10" max="50" step="5" value="10" id="suRate" oninput="suRatePreview()"><div class="proj-val" id="suRateVal">10%</div></div>
+      <div class="subtext" style="margin:6px 0 0" id="suRateTxt">At least 10% of your income saves itself on payday. You live on the rest.</div></div>
     <div id="setupLevelFields"></div>
     <button class="btn btn-primary" style="width:100%" onclick="finishSetup()">Begin my ledger ✦</button>
   </div>
@@ -445,7 +470,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 
   <div class="heading">This month</div>
   <div class="subtext" id="monthLabel"></div>
-  <div class="month-grid" id="monthGrid"></div>
+  <div id="monthGrid"></div>
   <div class="glass" style="padding:14px 16px" id="monthShare"></div>
 
   <div id="sortCta"></div>
@@ -586,7 +611,7 @@ var TYPES={need:{l:'Need',c:'#5b9be0',t:'t-need',d:'d-need'},happy:{l:'Makes me 
 var TYPE_ORDER=['need','happy','show'];
 
 function blankState(){return{v:2,level:0,cur:'$',baseIncome:0,income:{},tx:[],debts:[],paid:{},cushionMonths:6,deposits:[],saved:{},
-  goal:null,longGoal:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0}}
+  goal:null,longGoal:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0,saveRate:10,autoSaved:{},autoStart:''}}
 var Q=(function(){try{var s=JSON.parse(ls('ql_v2')||'null');if(s&&s.v===2)return Object.assign(blankState(),s)}catch(e){}return null})();
 function sv(){ss('ql_v2',JSON.stringify(Q))}
 
@@ -621,6 +646,25 @@ function fmtDate(iso){var d=new Date(iso+'T12:00:00');return d.toLocaleDateStrin
 function money(n,dec){n=+n||0;var neg=n<0;n=Math.abs(n);var s=n.toLocaleString('en-US',{minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0});return (neg?'−':'')+Q.cur+s}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2600)}
+
+/* ── pay yourself first: at least 10% saves itself on payday ── */
+function saveRate(){return Math.max(10,Math.min(60,+Q.saveRate||10))}
+function autoFor(mk){return Math.round(incomeFor(mk)*saveRate())/100}
+function liveOn(mk){return incomeFor(mk)-autoFor(mk)}
+function nextMk(mk){var p=mk.split('-');var d=new Date(+p[0],+p[1],1);return monthKey(d)}
+function applyAutoSave(){
+  if(!Q.baseIncome)return;
+  var cur=monthKey();if(!Q.autoStart||Q.autoStart>cur)Q.autoStart=cur;
+  var pot=Q.deposits.find(function(d){return d.auto});
+  if(!pot){pot={name:'Pay-yourself-first savings',amount:0,rate:0,maturity:'',auto:true};Q.deposits.unshift(pot)}
+  for(var mk=Q.autoStart,guard=0;mk<=cur&&guard<240;mk=nextMk(mk),guard++){
+    var want=autoFor(mk),had=Q.autoSaved[mk]||0,diff=Math.round((want-had)*100)/100;
+    if(!diff)continue;
+    Q.autoSaved[mk]=want;Q.saved[mk]=Math.max(0,(Q.saved[mk]||0)+diff);pot.amount=Math.max(0,pot.amount+diff);
+  }
+  sv();
+}
+function setRate(v){Q.saveRate=Math.max(10,Math.min(60,+v||10));applyAutoSave();renderHome()}
 
 /* ── derived numbers ── */
 function incomeFor(mk){return Q.income[mk]!=null?Q.income[mk]:Q.baseIncome}
@@ -668,7 +712,7 @@ function showView(id){
   document.querySelectorAll('#mainScroll > .view').forEach(function(v){v.classList.remove('active')});
   document.getElementById(id).classList.add('active');document.getElementById('mainScroll').scrollTop=0;
 }
-function goHome(){showView('v-home');renderHome()}
+function goHome(){applyAutoSave();showView('v-home');renderHome()}
 
 /* ═══════════ DIAGNOSIS ═══════════ */
 var DQ=[
@@ -705,9 +749,9 @@ function openSetup(){
   document.getElementById('setupTitle').textContent=L.name;
   document.getElementById('setupSub').textContent=L.sub;
   document.getElementById('suCur').value=Q.cur;
-  document.getElementById('suIncome').value=Q.baseIncome||'';
+  document.getElementById('suIncome').value=Q.baseIncome||'';document.getElementById('suRate').value=saveRate();document.getElementById('suIncome').oninput=suRatePreview;document.getElementById('suCur').onchange=suRatePreview;suRatePreview();
   var f='';
-  if(Q.level===1)f='<div class="edu-box" style="margin:0 0 12px"><div class="eb-title">Your only goal: kill the debt</div><p>No savings goals, no investments yet. Add each debt on your ledger and every spare '+'coin goes to the one with the highest interest.</p></div>';
+  if(Q.level===1)f='<div class="edu-box" style="margin:0 0 12px"><div class="eb-title">Your only goal: kill the debt</div><p>Your automatic 10% builds a small cushion so emergencies never go on a card again; everything else spare goes to the debt with the highest interest.</p></div>';
   if(Q.level===2)f='<div class="fgrp"><label class="flbl">Your cushion goal</label><div class="seg" id="suMonths"><div onclick="pickSeg(this,6)">6 months of salary</div><div onclick="pickSeg(this,12)">1 year of salary</div></div></div>'+
     '<div class="fgrp"><label class="flbl">Already saved (optional)</label><input class="finp" type="number" inputmode="decimal" id="suSaved" placeholder="Savings or term deposits you have today"></div>';
   if(Q.level>=3)f='<div class="fgrp"><label class="flbl">Your cushion: months of salary already saved</label><div class="seg" id="suMonths"><div onclick="pickSeg(this,6)">6 months</div><div onclick="pickSeg(this,12)">1 year</div></div></div>'+
@@ -718,16 +762,22 @@ function openSetup(){
   var seg=document.getElementById('suMonths');if(seg)seg.children[Q.cushionMonths===12?1:0].classList.add('sel');
 }
 function pickSeg(el,v){Q.cushionMonths=v;Array.prototype.forEach.call(el.parentNode.children,function(c){c.classList.remove('sel')});el.classList.add('sel')}
+function suRatePreview(){
+  var r=+document.getElementById('suRate').value,inc=parseFloat(document.getElementById('suIncome').value)||0,c=document.getElementById('suCur').value;
+  document.getElementById('suRateVal').textContent=r+'%';
+  var f=function(n){return c+Math.round(n).toLocaleString('en-US')};
+  document.getElementById('suRateTxt').innerHTML=inc?'Your income is '+f(inc)+'. <b style="color:var(--gold)">'+f(inc*r/100)+'</b> saves itself on payday and you live on <b style="color:#fff">'+f(inc*(1-r/100))+'</b>.':'At least 10% of your income saves itself on payday. You live on the rest.';
+}
 function finishSetup(){
   Q.cur=document.getElementById('suCur').value;
   var inc=parseFloat(document.getElementById('suIncome').value)||0;
   if(!inc){toast('Add your monthly income so your goal can be measured');return}
-  Q.baseIncome=inc;
+  Q.baseIncome=inc;Q.saveRate=+document.getElementById('suRate').value||10;
   var s=document.getElementById('suSaved');
   if(s&&parseFloat(s.value)>0&&!Q.deposits.length)Q.deposits.push({name:'Savings today',amount:parseFloat(s.value),rate:0,maturity:''});
   var gn=document.getElementById('suGoalName');
   if(gn&&gn.value.trim()){Q.goal={name:gn.value.trim(),target:parseFloat(document.getElementById('suGoalAmt').value)||0,by:document.getElementById('suGoalBy').value||''}}
-  sv();goHome();
+  sv();applyAutoSave();goHome();
 }
 
 /* ═══════════ HOME ═══════════ */
@@ -781,21 +831,33 @@ function renderReviewBanner(){
   if(txFor(pm).length&&!Q.reviewed[pm]){el.innerHTML='<div class="review-banner" onclick="openReview(\''+pm+'\')"><div style="font-size:22px">✦</div><div style="flex:1"><div class="rb-h">Your '+monthName(pm).split(' ')[0]+' review is ready</div><div class="rb-d">See where your money went and what to change for your level.</div></div><div style="color:var(--gold)">›</div></div>'}
   else el.innerHTML='';
 }
+var PIE_GRAD={need:['#a9d0ff','#5b9be0','#2f6fbf'],happy:['#f3d68f','#bf9440','#8a6522'],show:['#ffb1c2','#e0607e','#a83656']};
+var pieN=0;
 function pieChart(r,size){
-  size=size||180;var tot=r.sorted,cx=size/2,R=size/2-4,a0=-Math.PI/2,h='<svg class="pie" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Share of spending">';
-  if(!tot)return h+'<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="rgba(255,255,255,.06)"/></svg>';
-  var parts=TYPE_ORDER.filter(function(k){return r[k]>0});
-  if(parts.length===1){var k1=parts[0];return h+'<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="'+TYPES[k1].c+'" data-tip="'+TYPES[k1].l+': 100% · '+money(r[k1])+'"/><text x="'+cx+'" y="'+(cx+6)+'" text-anchor="middle" fill="#0b1026" font-family="Montserrat" font-weight="700" font-size="16">100%</text></svg>'}
+  size=size||180;pieN++;var id='pz'+pieN,tot=r.sorted,pad=14,S=size+pad*2,cx=S/2,R=size/2,a0=-Math.PI/2;
+  var defs='<defs>';
+  TYPE_ORDER.forEach(function(k){var g=PIE_GRAD[k];defs+='<radialGradient id="'+id+k+'" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="'+g[0]+'"/><stop offset=".55" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></radialGradient>'});
+  defs+='<linearGradient id="'+id+'gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+    '<radialGradient id="'+id+'sh" cx="50%" cy="50%" r="50%"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>'+
+    '<linearGradient id="'+id+'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#d4b366" stop-opacity=".45"/></linearGradient>'+
+    '<clipPath id="'+id+'c"><circle cx="'+cx+'" cy="'+cx+'" r="'+R+'"/></clipPath></defs>';
+  var h='<svg class="pie" width="'+S+'" height="'+S+'" viewBox="0 0 '+S+' '+S+'" role="img" aria-label="Share of spending">'+defs+
+    '<circle cx="'+cx+'" cy="'+cx+'" r="'+(R+9)+'" fill="rgba(255,255,255,.035)" stroke="url(#'+id+'rim)" stroke-width="1"/>';
+  if(!tot)return h+'<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="rgba(255,255,255,.05)"/></svg>';
+  var parts=TYPE_ORDER.filter(function(k){return r[k]>0}),labels='';
   parts.forEach(function(k){
-    var f=r[k]/tot,a1=a0+f*Math.PI*2,large=f>0.5?1:0;
-    var x0=cx+R*Math.cos(a0),y0=cx+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cx+R*Math.sin(a1);
-    h+='<path d="M'+cx+' '+cx+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+TYPES[k].c+'" stroke="#0e1430" stroke-width="2" stroke-linejoin="round" data-tip="'+TYPES[k].l+': '+Math.round(f*100)+'% · '+money(r[k])+'"/>';
-    if(f>=0.08){var am=(a0+a1)/2,lr=R*0.62;h+='<text x="'+(cx+lr*Math.cos(am)).toFixed(1)+'" y="'+(cx+lr*Math.sin(am)+5).toFixed(1)+'" text-anchor="middle" fill="#0b1026" font-family="Montserrat" font-weight="700" font-size="'+(size>150?14:11)+'" pointer-events="none">'+Math.round(f*100)+'%</text>'}
+    var f=r[k]/tot,a1=a0+f*Math.PI*2,tip=TYPES[k].l+': '+Math.round(f*100)+'% · '+money(r[k]);
+    if(parts.length===1){h+='<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="url(#'+id+k+')" data-tip="'+tip+'"/>'}
+    else{var am=(a0+a1)/2,ox=0,oy=0,c=cx,large=f>0.5?1:0;
+      h+='<path transform="translate('+ox.toFixed(2)+' '+oy.toFixed(2)+')" d="M'+c+' '+c+' L'+(c+R*Math.cos(a0)).toFixed(2)+' '+(c+R*Math.sin(a0)).toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+(c+R*Math.cos(a1)).toFixed(2)+' '+(c+R*Math.sin(a1)).toFixed(2)+' Z" fill="url(#'+id+k+')" stroke="rgba(255,255,255,.35)" stroke-width=".8" stroke-linejoin="round" data-tip="'+tip+'"/>'}
+    if(f>=0.07){var m=(a0+a1)/2,lr=parts.length===1?0:R*0.6;labels+='<text x="'+(cx+lr*Math.cos(m)).toFixed(1)+'" y="'+(cx+lr*Math.sin(m)+5).toFixed(1)+'" text-anchor="middle" class="pie-lbl" font-size="'+(size>150?15:12)+'">'+Math.round(f*100)+'%</text>'}
     a0=a1;
   });
-  return h+'</svg>';
+  h+='<g clip-path="url(#'+id+'c)" pointer-events="none"><circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="url(#'+id+'sh)"/><ellipse cx="'+cx+'" cy="'+(cx-R*0.42)+'" rx="'+(R*0.92)+'" ry="'+(R*0.62)+'" fill="url(#'+id+'gl)"/></g>';
+  h+='<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1" pointer-events="none"/>';
+  return h+'<g pointer-events="none">'+labels+'</g></svg>';
 }
-function pieBlock(r,size){return '<div style="display:flex;justify-content:center;margin:12px 0 12px">'+pieChart(r,size)+'</div>'+shareLegend(r)}
+function pieBlock(r,size){return '<div class="pie-stage">'+pieChart(r,size)+'</div>'+shareLegend(r)}
 function shareBar(r,mini){
   var tot=r.sorted;if(!tot)return '<div class="share-bar'+(mini?' mini':'')+'" style="background:rgba(255,255,255,.05);border-radius:6px"></div>';
   var h='<div class="share-bar'+(mini?' mini':'')+'">';
@@ -804,24 +866,27 @@ function shareBar(r,mini){
 }
 function shareLegend(r){
   var tot=r.sorted||1,h='<div class="share-legend">';
-  TYPE_ORDER.forEach(function(k){h+='<div class="sl-item"><div class="sl-k"><i style="background:'+TYPES[k].c+'"></i>'+TYPES[k].l+'</div><div class="sl-p">'+Math.round(r[k]/tot*100)+'%</div><div class="sl-a">'+money(r[k])+'</div></div>'});
+  TYPE_ORDER.forEach(function(k){var g=PIE_GRAD[k];h+='<div class="sl-item" style="--c:'+g[1]+'"><div class="sl-k"><i style="background:linear-gradient(135deg,'+g[0]+','+g[2]+')"></i>'+TYPES[k].l+'</div><div class="sl-p">'+Math.round(r[k]/tot*100)+'%</div><div class="sl-a">'+money(r[k])+'</div></div>'});
   return h+'</div>';
 }
 function renderMonth(){
-  var mk=monthKey(),r=split(mk),inc=incomeFor(mk),put=(Q.paid[mk]||0)+(Q.saved[mk]||0);
-  document.getElementById('monthLabel').textContent=monthName(mk)+' · income and every expense';
-  var left=inc-r.total-put;
-  document.getElementById('monthGrid').innerHTML=
-    '<div class="mg-cell" onclick="editIncome()" style="cursor:pointer"><div class="mg-val">'+money(inc)+'</div><div class="mg-lbl">Income ✎</div></div>'+
-    '<div class="mg-cell"><div class="mg-val">'+money(r.total)+'</div><div class="mg-lbl">Spent</div></div>'+
-    '<div class="mg-cell"><div class="mg-val" style="color:'+(left<0?'#f08aa2':'var(--gold)')+'">'+money(left)+'</div><div class="mg-lbl">'+(Q.level===1?'Left for debt':Q.level===2?'Left to save':'Left over')+'</div></div>';
+  var mk=monthKey(),r=split(mk),inc=incomeFor(mk),auto=autoFor(mk),live=liveOn(mk),extra=Math.max(0,(Q.saved[mk]||0)-(Q.autoSaved[mk]||0)),paid=Q.paid[mk]||0;
+  var left=live-r.total-paid-extra;
+  document.getElementById('monthLabel').textContent=monthName(mk)+' · you pay yourself first, then live on the rest';
+  document.getElementById('monthGrid').innerHTML='<div class="flow">'+
+    '<div class="fl-row" onclick="editIncome()"><span>Income <i>✎</i></span><b>'+money(inc)+'</b></div>'+
+    '<div class="fl-row fl-save"><span>Saved first · automatic <span class="rate-pill"><button onclick="setRate(saveRate()-5)" aria-label="Save less">−</button>'+saveRate()+'%<button onclick="setRate(saveRate()+5)" aria-label="Save more">+</button></span></span><b>−'+money(auto)+'</b></div>'+
+    '<div class="fl-row fl-live"><span>Yours to live on</span><b>'+money(live)+'</b></div>'+
+    '<div class="fl-split"><div><div class="mg-val">'+money(r.total)+'</div><div class="mg-lbl">Spent</div></div>'+
+    (Q.level===1?'<div><div class="mg-val">'+money(paid)+'</div><div class="mg-lbl">To debt</div></div>':'<div><div class="mg-val">'+money(extra)+'</div><div class="mg-lbl">Extra saved</div></div>')+
+    '<div><div class="mg-val" style="color:'+(left<0?'#f08aa2':'var(--gold)')+'">'+money(left)+'</div><div class="mg-lbl">'+(Q.level===1?'Left for debt':'Left')+'</div></div></div></div>';
   document.getElementById('monthShare').innerHTML=r.sorted?
-    '<div class="flbl" style="margin:0">Where it went so far</div>'+pieBlock(r,170)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' still unsorted</div>':''):
+    '<div class="flbl" style="margin:0">Where it went so far</div>'+pieBlock(r,180)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' still unsorted</div>':''):
     '<div class="flbl" style="margin:0">Where it went so far</div><div class="subtext" style="margin:6px 0 0">Sort your first expenses and your month takes shape here.</div>';
 }
 function editIncome(){
   var mk=monthKey(),v=prompt('Income for '+monthName(mk)+' (after tax)',incomeFor(mk));
-  if(v===null)return;v=parseFloat(v);if(isNaN(v))return;Q.income[mk]=v;Q.baseIncome=v;sv();renderHome();
+  if(v===null)return;v=parseFloat(v);if(isNaN(v))return;Q.income[mk]=v;Q.baseIncome=v;sv();applyAutoSave();renderHome();
 }
 function unsorted(){return Q.tx.filter(function(t){return !t.type}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
 function renderSortCta(){
@@ -863,6 +928,8 @@ function renderLevelTools(){
         (d.balance>0?'<div class="mini-form" style="margin-top:6px"><input class="finp" type="number" inputmode="decimal" id="pay_'+i+'" placeholder="Payment made" style="padding:8px 10px;font-size:12px"><button class="btn btn-ghost btn-sm" onclick="logPayment('+i+')">Log</button></div>':'')+
         '<button class="dc-del" style="position:static;margin-top:6px" onclick="removeDebt('+i+')">remove</button></div>';
     });
+    var pot=Q.deposits.find(function(d){return d.auto});
+    if(pot&&pot.amount)h+='<div class="dep-row"><div><div class="dn">Starter cushion</div><div class="dm">your automatic '+saveRate()+'% · keeps emergencies off your cards</div></div><div class="dv">'+money(pot.amount)+'</div></div>';
     h+='<div class="glass"><div class="fgrp"><label class="flbl">Add a debt</label><input class="finp" type="text" id="dName" placeholder="e.g. Visa card, Tabby, car loan"></div>'+
       '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:8px"><input class="finp" type="number" inputmode="decimal" id="dBal" placeholder="Amount owed"><input class="finp" type="number" inputmode="decimal" id="dRate" placeholder="Interest % (APR)"></div>'+
       '<div class="fgrp"><input class="finp" type="number" inputmode="decimal" id="dMin" placeholder="Minimum payment per month"></div>'+
@@ -1051,9 +1118,9 @@ function openReview(mk){
   document.getElementById('rvShare').innerHTML=r.sorted?'<div class="flbl" style="margin:0">Share of what you spent · '+money(r.sorted)+' sorted</div>'+pieBlock(r,200)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' not sorted yet, so not in the graph. <button class="link" onclick="startSort()">Sort now</button></div>':''):
     '<div class="subtext" style="margin:0">No sorted expenses this month yet.</div>';
   document.getElementById('rvGrid').innerHTML=
-    '<div class="mg-cell"><div class="mg-val">'+money(inc)+'</div><div class="mg-lbl">Income</div></div>'+
+    '<div class="mg-cell"><div class="mg-val">'+money(liveOn(mk))+'</div><div class="mg-lbl">Lived on</div></div>'+
     '<div class="mg-cell"><div class="mg-val">'+money(r.total)+'</div><div class="mg-lbl">Spent</div></div>'+
-    '<div class="mg-cell"><div class="mg-val" style="color:var(--gold)">'+money(put)+'</div><div class="mg-lbl">'+(Q.level===1?'To debt':'Saved')+'</div></div>';
+    '<div class="mg-cell"><div class="mg-val" style="color:var(--gold)">'+money(Q.saved[mk]||0)+'</div><div class="mg-lbl">Saved ('+Math.round((Q.saved[mk]||0)/(inc||1)*100)+'%)</div></div>';
   document.getElementById('rvLevelLine').textContent='Recommendations for Level '+Q.level+' · '+LEVELS[Q.level].name;
   document.getElementById('rvRecos').innerHTML=recos(mk).map(function(x){return '<div class="reco '+(x.k||'')+'"><div class="r-ic">'+(x.k==='warn'?'!':x.k==='good'?'✓':'✦')+'</div><div><div class="r-h">'+x.h+'</div><div class="r-b">'+x.b+'</div></div></div>'}).join('');
   var months=monthsWithData().slice(0,6),th='';
@@ -1071,7 +1138,9 @@ function recos(mk){
   var pN=r.need/T,pH=r.happy/T,pS=r.show/T,put=(Q.paid[mk]||0)+(Q.saved[mk]||0),left=inc-r.total-put,halfShow=r.show/2;
   var top=highestDebt();
   /* overspending */
-  if(inc&&r.total+put>inc)out.push({k:'warn',h:'You spent more than you earned',b:'You went '+money(r.total+put-inc)+' over your income. '+(Q.level===1?'That gap usually lands on a card and becomes new debt. Pause every card you\'re paying off and pay with debit only.':'That gap comes out of your cushion. Next month, decide your saving on payday and spend only what remains.')});
+  var live=liveOn(mk),out1=r.total+(Q.paid[mk]||0)+Math.max(0,(Q.saved[mk]||0)-(Q.autoSaved[mk]||0));
+  if(inc&&out1>live)out.push({k:'warn',h:'You went past what you live on',b:'You live on '+money(live)+' after your automatic '+saveRate()+'%, and you used '+money(out1)+'. The '+money(out1-live)+' gap '+(Q.level===1?'usually lands on a card and becomes new debt. Pay with debit only and leave your savings untouched.':'comes out of your savings. Next month, keep spending inside the '+money(live)+'.')});
+  else if(inc)out.push({k:'good',h:'Your '+saveRate()+'% saved itself',b:money(autoFor(mk))+' went to your savings before you spent anything, and you lived on '+money(live)+'. '+(saveRate()<20?'When it feels easy, move it up 5% at a time. Saving more gets you to the next level sooner.':'That is a strong rate. Keep it.')});
   /* show-off */
   if(pS>=0.15){
     var tail=Q.level===1&&top?' Moving half of it ('+money(halfShow)+') to '+esc(top.name)+' every month brings your debt-free date '+debtGain(halfShow)+'.':
@@ -1091,8 +1160,8 @@ function recos(mk){
       out.push({h:'Ask for a lower rate',b:'Call your card issuer and ask for a lower interest rate or a balance transfer. Asking is free and often works, especially if you pay on time.'});}
   }
   if(Q.level===2){
-    var rate=inc?put/inc:0,t=cushionTarget();
-    out.push({k:rate>=0.2?'good':'',h:'You saved '+Math.round(rate*100)+'% of your income',b:(rate>=0.2?'Strong. ':'Aim for 20% ('+money(inc*0.2)+'). ')+'Set an automatic transfer for the day after payday, so saving happens before spending.'});
+    var t=cushionTarget();
+    out.push({h:'Make the bank do it',b:'Set a standing order in your bank for the day after payday: '+money(autoFor(mk))+' into your savings or a term deposit. Your ledger already counts it; the standing order makes sure the money really moves.'});
     out.push({h:'Ladder your term deposits',b:'Split your cushion into deposits that mature at 3, 6 and 12 months. One matures often, so the money is reachable in an emergency without breaking a deposit early. Compare rates at every maturity.'});
     if(t)out.push({h:money(Math.max(0,t-cushionSaved()))+' to go',b:'Your goal is '+Q.cushionMonths+' months of salary ('+money(t)+'). When it is full, you step into Level 3.'});
   }
