@@ -35,7 +35,10 @@
     '@keyframes qlcGlow{0%,100%{opacity:.55}50%{opacity:.9}}'+
     '.qlc .shine{animation:qlcShine 5.5s ease-in-out infinite}'+
     '@keyframes qlcShine{0%,100%{opacity:.25}50%{opacity:.55}}'+
-    '@media (prefers-reduced-motion:reduce){.qlc *{animation:none!important;transition:none!important}.qlc .seg{stroke-dashoffset:0}.qlc .pt{opacity:.5}}';
+    '.qlc .qlc-img{position:absolute;inset:-6%;background-size:cover;background-position:center;animation:qlcKen 26s ease-in-out infinite alternate;filter:saturate(1.08) contrast(1.04)}'+
+    '@keyframes qlcKen{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(-1.5%,1%)}100%{transform:scale(1.14) translate(1.5%,-1.5%)}}'+
+    '.qlc .qlc-veil{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,transparent 40%,rgba(6,12,30,.55)),linear-gradient(180deg,rgba(6,12,30,.35),transparent 35%,transparent 60%,rgba(11,16,38,.92))}'+
+    '@media (prefers-reduced-motion:reduce){.qlc .qlc-img{animation:none!important}.qlc *{animation:none!important;transition:none!important}.qlc .seg{stroke-dashoffset:0}.qlc .pt{opacity:.5}}';
     document.head.appendChild(s);
   }
   function rnd(seed){return function(){seed=(seed*9301+49297)%233280;return seed/233280}}
@@ -43,6 +46,14 @@
     return 'M'+x+' '+(y-r)+' Q'+(x+r*.18)+' '+(y-r*.18)+' '+(x+r)+' '+y+' Q'+(x+r*.18)+' '+(y+r*.18)+' '+x+' '+(y+r)+' Q'+(x-r*.18)+' '+(y+r*.18)+' '+(x-r)+' '+y+' Q'+(x-r*.18)+' '+(y-r*.18)+' '+x+' '+(y-r)+'Z';
   }
   var uid=0;
+  function overlay(o){
+    uid++;var r=rnd(11+(o.level||0)),h='<svg class="qlc-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="qo'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dba0"/><stop offset="1" stop-color="#c99a45"/></linearGradient></defs>';
+    for(var i=0;i<34;i++){h+='<circle class="tw" cx="'+(r()*400).toFixed(1)+'" cy="'+(r()*220).toFixed(1)+'" r="'+(r()*1+.4).toFixed(2)+'" fill="#fff8e6" style="--d:'+(2.5+r()*4).toFixed(1)+'s;--dl:'+(r()*4).toFixed(1)+'s"/>'}
+    for(i=0;i<6;i++){h+='<path class="tw" d="'+sparkle(20+r()*360,15+r()*190,2+r()*2.5)+'" fill="url(#qo'+uid+')" style="--d:'+(3+r()*3).toFixed(1)+'s;--dl:'+(r()*3).toFixed(1)+'s"/>'}
+    for(i=0;i<18;i++){var px=r()*400,py=230+r()*60;h+='<circle class="pt" cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+(.8+r()*1.5).toFixed(1)+'" fill="url(#qo'+uid+')" style="--d:'+(5+r()*5).toFixed(1)+'s;--dl:'+(r()*7).toFixed(1)+'s;--x:'+((r()-.5)*60).toFixed(0)+'px"/>'}
+    h+='<line class="shoot" x1="380" y1="18" x2="352" y2="30" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>';
+    return h+'</svg>';
+  }
   function svg(o){
     uid++;var id='qlc'+uid,level=Math.max(0,Math.min(4,o.level||0)),pct=Math.max(0,Math.min(1,o.pct||0)),compact=!!o.compact,r=rnd(7);
     var h='<svg class="qlc-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'+
@@ -92,7 +103,16 @@
     h+='<rect width="400" height="300" fill="url(#'+id+'fade)"/>';
     return h+'</svg>';
   }
-  function render(el,o){css();el.classList.add('qlc');var old=el.querySelector('svg.qlc-art');var tmp=document.createElement('div');tmp.innerHTML=svg(o||{});if(old)old.replaceWith(tmp.firstChild);else el.insertBefore(tmp.firstChild,el.firstChild)}
+  function render(el,o){
+    css();o=o||{};el.classList.add('qlc');
+    el.querySelectorAll(':scope > .qlc-img, :scope > .qlc-veil, :scope > svg.qlc-art').forEach(function(n){n.remove()});
+    var img=o.image||(o.level?('img/ql/level-'+o.level+'.jpg'):'');
+    var tmp=document.createElement('div');
+    if(img){tmp.innerHTML='<div class="qlc-img" style="background-image:url(\''+img+'\')"></div><div class="qlc-veil"></div>'+overlay(o)}
+    else tmp.innerHTML=svg(o);
+    var kids=Array.prototype.slice.call(tmp.childNodes).reverse();
+    kids.forEach(function(k){el.insertBefore(k,el.firstChild)});
+  }
   function summary(){
     var Q=null;try{Q=JSON.parse(localStorage.getItem('ql_v2')||'null')}catch(e){}
     var lvl=(Q&&Q.level)||+(localStorage.getItem('qa_lvl')||0)||0;

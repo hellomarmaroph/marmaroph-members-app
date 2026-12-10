@@ -443,7 +443,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="quiz-step" id="qs-r">
       <div class="quiz-result show">
         <div style="font-size:10px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:8px">YOUR LEVEL</div>
-        <div class="orb" style="--s:130px" id="qrOrb"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/level-2.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div><div class="qr-letter" id="qr-l" style="font-size:13px;letter-spacing:.3em;margin-top:4px">2</div>
+        <div class="qr-letter" id="qr-l">2</div>
         <div class="qr-name" id="qr-n">Breathing Room</div>
       </div>
       <div class="glass-card" style="margin:10px 0">
@@ -1273,7 +1273,7 @@ function showQuizResult(){
   var p=qA[1]==='debt'?'1':(qA[3]==='full'?'3':'2');S.path=p;S.level=+p;sv();
   var d=pD[p];
   document.getElementById('qs-r').classList.add('on');
-  document.getElementById('qr-l').textContent='LEVEL '+p;var qo=document.querySelector('#qrOrb img');if(qo)qo.src='img/ql/level-'+p+'.jpg';try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
+  document.getElementById('qr-l').textContent=p;try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
   document.getElementById('qr-n').textContent=d.n;
   document.getElementById('qr-m').textContent=d.m;
   document.getElementById('qr-d').textContent=d.d;
