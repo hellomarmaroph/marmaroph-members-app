@@ -223,6 +223,19 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .hub-card.hub-ql{position:relative;overflow:hidden;padding:0;min-height:150px;border-color:rgba(212,179,102,.3)}
 .hub-ql .hql-art{position:absolute;inset:0;opacity:.95}
 .hub-ql .hql-in{position:relative;z-index:2;padding:17px 15px;height:100%;background:linear-gradient(180deg,rgba(11,16,38,.15),rgba(11,16,38,.0) 40%,rgba(11,16,38,.75))}
+
+/* round framed step images */
+.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:6px auto 14px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
+.orb::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:orbSpin 60s linear infinite}
+.orb::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #d4b366;box-shadow:0 0 0 5px rgba(212,179,102,.08),0 0 34px rgba(212,179,102,.28),inset 0 0 22px rgba(0,0,0,.35);pointer-events:none}
+.orb .orb-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0b1834}
+.orb img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:orbZoom 18s ease-in-out infinite alternate;display:block}
+.orb .orb-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.22),transparent 45%);pointer-events:none}
+.orb .orb-star{position:absolute;top:-14px;left:50%;transform:translateX(-50%);color:#f4dba0;font-size:13px;text-shadow:0 0 10px rgba(244,219,160,.8);z-index:2}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes orbZoom{from{transform:scale(1.12)}to{transform:scale(1.24) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.orb,.orb::before,.orb img{animation:none!important}}
 .hub-card .hc-sub{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.55)}
 .hub-card.wide{grid-column:1/-1}
 .hub-card.locked{opacity:.55;cursor:default}
@@ -430,7 +443,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="quiz-step" id="qs-r">
       <div class="quiz-result show">
         <div style="font-size:10px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:8px">YOUR LEVEL</div>
-        <div class="qr-letter" id="qr-l">B</div>
+        <div class="orb" style="--s:130px" id="qrOrb"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/level-2.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div><div class="qr-letter" id="qr-l" style="font-size:13px;letter-spacing:.3em;margin-top:4px">2</div>
         <div class="qr-name" id="qr-n">Breathing Room</div>
       </div>
       <div class="glass-card" style="margin:10px 0">
@@ -929,6 +942,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r1">
   <div class="stage-head"><span class="back-link" onclick="goHome()">← Home</span><span class="stage-count">1 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S1 · SPACE</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-space.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">Your Abundance Corner</div>
   <div class="sec-title-sub">a dedicated place for your finances</div>
   <p class="body-copy" style="margin-top:10px">A ritual without a space is just a habit that fades. Before you can change your relationship with money, you need a physical place where that relationship lives.</p>
@@ -962,6 +976,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r2">
   <div class="stage-head"><span class="back-link" onclick="goStep(1)">← Space</span><span class="stage-count">2 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S2 · SYMBOLISM</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-symbolism.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">The Abundance Bowl</div>
   <div class="sec-title-sub">your physical anchor</div>
   <div class="bowl-circle"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m-7.07-3.93l1.41-1.41m9.9-9.9l1.41-1.41M2 12h2m16 0h2m-3.93 7.07l-1.41-1.41m-9.9-9.9L4.93 4.93"/></svg></div>
@@ -981,6 +996,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r3">
   <div class="stage-head"><span class="back-link" onclick="goStep(2)">← Symbolism</span><span class="stage-count">3 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S3 · GROUNDING</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-grounding.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">Money Mindset Reset</div>
   <div class="sec-title-sub">breathe before you count</div>
   <!-- Sacred constellations accent -->
@@ -1011,6 +1027,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r4">
   <div class="stage-head"><span class="back-link" onclick="goStep(3)">← Grounding</span><span class="stage-count">4 / 5</span></div>
   <div class="rule-label"><span class="eyebrow" id="s4Eyebrow">S4 · SENSE</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-sense.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title" id="s4Title">Financial Awareness</div>
   <div class="sec-title-sub" id="s4Sub">learn · shift · track</div>
   <!-- Jaguar sideways accent -->
@@ -1043,7 +1060,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <!-- STEP 5 — SEED -->
 <section class="screen" id="s-r5">
   <div class="stage-head"><span class="back-link" onclick="goStep(4)">← Sense</span><span class="stage-count">5 / 5</span></div>
-  <div class="rule-label"><span class="eyebrow">S5 · SEED</span></div>
+  <div class="rule-label"><span class="eyebrow">S5 · SHARE</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-share.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">Let Today Count</div>
   <div class="sec-title-sub">mark your practice</div>
   <!-- Jaguar front accent -->
@@ -1255,7 +1273,7 @@ function showQuizResult(){
   var p=qA[1]==='debt'?'1':(qA[3]==='full'?'3':'2');S.path=p;S.level=+p;sv();
   var d=pD[p];
   document.getElementById('qs-r').classList.add('on');
-  document.getElementById('qr-l').textContent=p;try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
+  document.getElementById('qr-l').textContent='LEVEL '+p;var qo=document.querySelector('#qrOrb img');if(qo)qo.src='img/ql/level-'+p+'.jpg';try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
   document.getElementById('qr-n').textContent=d.n;
   document.getElementById('qr-m').textContent=d.m;
   document.getElementById('qr-d').textContent=d.d;
