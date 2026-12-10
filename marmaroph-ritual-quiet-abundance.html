@@ -377,34 +377,33 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <div class="quiz-wrap" id="quizWrap">
     <div class="quiz-step on" id="qs1">
-      <p class="quiz-q">1. Your most urgent financial reality right now is...</p>
+      <p class="quiz-q">1. Do you carry debt that takes money out of your pocket?</p>
       <div class="quiz-opts">
-        <div class="quiz-opt" onclick="qa(1,'A',this)"><div class="quiz-opt-h">I carry consumer debt</div><div class="quiz-opt-d">Credit cards, personal loans. Getting free comes first.</div></div>
-        <div class="quiz-opt" onclick="qa(1,'B',this)"><div class="quiz-opt-h">I need a safety foundation</div><div class="quiz-opt-d">Debt-free, but no real savings cushion yet.</div></div>
-        <div class="quiz-opt" onclick="qa(1,'C',this)"><div class="quiz-opt-h">I am ready to grow</div><div class="quiz-opt-d">Foundation exists. Now I want to build wealth.</div></div>
+        <div class="quiz-opt" onclick="qa(1,'debt',this)"><div class="quiz-opt-h">Yes, I do</div><div class="quiz-opt-d">Credit cards, buy-now-pay-later, personal loans, a car loan.</div></div>
+        <div class="quiz-opt" onclick="qa(1,'nodebt',this)"><div class="quiz-opt-h">No, or only a mortgage on my home</div><div class="quiz-opt-d">Nothing that charges me interest on things I bought.</div></div>
       </div>
     </div>
     <div class="quiz-step" id="qs2">
-      <p class="quiz-q">2. When you think about money, the feeling that shows up most is...</p>
+      <p class="quiz-q">2. When payday arrives, what is left from last month?</p>
       <div class="quiz-opts">
-        <div class="quiz-opt" onclick="qa(2,'A',this)"><div class="quiz-opt-h">Trapped or behind</div><div class="quiz-opt-d">Like I am always catching up.</div></div>
-        <div class="quiz-opt" onclick="qa(2,'B',this)"><div class="quiz-opt-h">Ready but unsure</div><div class="quiz-opt-d">I want to build something. I just do not know where to start.</div></div>
-        <div class="quiz-opt" onclick="qa(2,'C',this)"><div class="quiz-opt-h">Stable and curious</div><div class="quiz-opt-d">I feel grounded. I want my money to work harder.</div></div>
+        <div class="quiz-opt" onclick="qa(2,'zero',this)"><div class="quiz-opt-h">Nothing</div><div class="quiz-opt-d">I wait for payday.</div></div>
+        <div class="quiz-opt" onclick="qa(2,'little',this)"><div class="quiz-opt-h">A little</div><div class="quiz-opt-d">But I don't save it on purpose.</div></div>
+        <div class="quiz-opt" onclick="qa(2,'saves',this)"><div class="quiz-opt-h">Enough to save</div><div class="quiz-opt-d">I put money aside every month.</div></div>
       </div>
     </div>
     <div class="quiz-step" id="qs3">
-      <p class="quiz-q">3. Your savings situation today is...</p>
+      <p class="quiz-q">3. How much do you have saved today?</p>
       <div class="quiz-opts">
-        <div class="quiz-opt" onclick="qa(3,'A',this)"><div class="quiz-opt-h">No savings yet</div><div class="quiz-opt-d">Debt first. Savings feel out of reach right now.</div></div>
-        <div class="quiz-opt" onclick="qa(3,'B',this)"><div class="quiz-opt-h">Some savings, not enough</div><div class="quiz-opt-d">Less than 3 months of expenses saved.</div></div>
-        <div class="quiz-opt" onclick="qa(3,'C',this)"><div class="quiz-opt-h">3+ months saved</div><div class="quiz-opt-d">Foundation is there. I want to put it to work.</div></div>
+        <div class="quiz-opt" onclick="qa(3,'none',this)"><div class="quiz-opt-h">Nothing, or less than a month</div><div class="quiz-opt-d">Less than one month of salary.</div></div>
+        <div class="quiz-opt" onclick="qa(3,'some',this)"><div class="quiz-opt-h">Some, not enough</div><div class="quiz-opt-d">Less than 6 months of salary.</div></div>
+        <div class="quiz-opt" onclick="qa(3,'full',this)"><div class="quiz-opt-h">6 months of salary or more</div><div class="quiz-opt-d">My cushion is there. I want to grow.</div></div>
       </div>
     </div>
     <div class="quiz-step" id="qs-r">
       <div class="quiz-result show">
-        <div style="font-size:10px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:8px">YOUR PATH</div>
+        <div style="font-size:10px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:8px">YOUR LEVEL</div>
         <div class="qr-letter" id="qr-l">B</div>
-        <div class="qr-name" id="qr-n">Foundation Builder</div>
+        <div class="qr-name" id="qr-n">Breathing Room</div>
       </div>
       <div class="glass-card" style="margin:10px 0">
         <div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:6px">Marmi says</div>
@@ -560,7 +559,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- Sun calendar -->
   <div class="sun-cal-wrap"><canvas id="sunCal" width="380" height="380"></canvas></div>
   <div style="text-align:center;margin-top:-6px">
-    <div style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3)" id="homeChip">PATH B</div>
+    <div style="font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3)" id="homeChip">LEVEL 2</div>
   </div>
 
   <!-- Begin ritual button -->
@@ -1094,6 +1093,7 @@ var S={
   buddyPhotoData:ls('qa_bph')||''
 };
 if(!S.days.length)S.days=new Array(30).fill(false);
+if({A:1,B:1,C:1}[S.path]){S.path={A:'1',B:'2',C:'3'}[S.path];S.level=+S.path}
 function sv(){
   ss('qa_p',S.path);ss('qa_lvl',S.level);ss('qa_d',JSON.stringify(S.days));
   ss('qa_me',S.mE);ss('qa_ms',S.mS);ss('qa_ex',JSON.stringify(S.exp));
@@ -1115,7 +1115,7 @@ function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
 function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===4){renderLesson();renderTodayMindset()}if(n===5){buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
-function showDone(t,q){var dn=daysDone();var lvlN={1:'Debt Freedom',2:'Foundation',3:'Quiet Saver',4:'Wealth in Motion'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
+function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Quiet Saver',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
 
 /* ── Calendar sync ── */
@@ -1187,12 +1187,13 @@ function renderRefs(){
 /* ── Quiz (welcome screen only) ── */
 var qA=[];
 var pD={
-  A:{n:'Debt Freedom',m:'You are not behind. You are starting. Those are different things. This debt does not define your worth or your future.',d:'Your 30 days focus on mapping your debt, choosing your strategy, and building momentum one payment at a time.'},
-  B:{n:'Foundation Builder',m:'Money has never been your enemy. It has been a language you were never taught. Today you begin to learn it.',d:'Your 30 days focus on building your Peace Fund. From your first month saved to a full 3 to 6 month foundation.'},
-  C:{n:'Wealth in Motion',m:'Every woman who built wealth started with one decision to pay attention. You have built the foundation. Now you grow.',d:'Your 30 days unlock investing education progressively. Save first, then grow.'}
+  '1':{n:'Clear the Weight',m:'You are not behind. You are starting. Those are different things. This debt does not define your worth or your future.',d:'Your one goal is to kill the debt. No savings goals, no investments yet: every spare coin goes to the debt with the highest interest. When it is gone, you step into Level 2.'},
+  '2':{n:'Breathing Room',m:'Money has never been your enemy. It has been a language you were never taught. Today you begin to learn it.',d:'Your goal is a cushion of 6 or 12 months of your salary in term deposits, so payday stops being a rescue. When it is full, you step into Level 3.'},
+  '3':{n:'Quiet Saver',m:'Every woman who built wealth started with one decision to pay attention. You have built the foundation. Now you choose what it is for.',d:'Your cushion is built. You set your own goal, choose a long-term one, and make your first investment. That is the door to Level 4, Make It Grow.'}
 };
 function qa(q,v,el){
   qA[q]=v;
+  if(q===1&&v==='debt'){el.parentNode.querySelectorAll('.quiz-opt').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');setTimeout(function(){document.getElementById('qs1').classList.remove('on');showQuizResult()},350);return}
   el.parentNode.querySelectorAll('.quiz-opt').forEach(function(o){o.classList.remove('sel')});
   el.classList.add('sel');
   setTimeout(function(){
@@ -1202,10 +1203,10 @@ function qa(q,v,el){
   },350);
 }
 function showQuizResult(){
-  var p=qA[1]||'B';S.path=p;sv();
+  var p=qA[1]==='debt'?'1':(qA[3]==='full'?'3':'2');S.path=p;S.level=+p;sv();
   var d=pD[p];
   document.getElementById('qs-r').classList.add('on');
-  document.getElementById('qr-l').textContent=p;
+  document.getElementById('qr-l').textContent=p;try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
   document.getElementById('qr-n').textContent=d.n;
   document.getElementById('qr-m').textContent=d.m;
   document.getElementById('qr-d').textContent=d.d;
@@ -1221,7 +1222,7 @@ function getStreak(){var s=0;for(var i=S.days.length-1;i>=0;i--){if(S.days[i])s+
 function renderHome(){
   var dn=daysDone();
   var pct=Math.round((dn/30)*100);
-  document.getElementById('homeChip').textContent='PATH '+S.path+' · DAY '+(dn+1)+' OF 30';
+  document.getElementById('homeChip').textContent='LEVEL '+S.path+' · DAY '+(dn+1)+' OF 30';
 
   // Progress bar
   var pctEl=document.getElementById('pctLabel');if(pctEl)pctEl.textContent=pct+'%';
@@ -1461,20 +1462,20 @@ var LS={
     {t:'Your Payoff Timeline',b:'Once you know your total debt and monthly payment capacity, you can calculate your freedom date. A date changes everything.',i:'Debt with a date feels like a project, not a life sentence.',u:21}
   ],
   '2':[
-    {t:'The Peace Fund',b:'Three to six months of living expenses in a separate, accessible account. Not invested, not spent. It exists to fund a crisis without borrowing. We call it the Peace Fund because that is what it gives you: peace.',i:'A Peace Fund does not prevent emergencies. It prevents them from becoming debt.',u:0},
-    {t:'Why 3 to 6 Months?',b:'Three months covers most job losses. Six months covers career transitions and health events. Start with one month. Then three. Then six.',i:'Each milestone changes how you sleep at night.',u:3},
-    {t:'Where to Keep It',b:'A high-yield savings account. Not your checking account, not invested. Accessible within 1 to 2 business days. The separation is the point.',i:'Keeping it separate creates a psychological barrier. That barrier protects you.',u:6},
-    {t:'Automating Your Savings',b:'Set up an automatic transfer the day after income arrives. You do not save what is left. You spend what remains after saving.',i:'Automation removes the decision. Removed decisions cannot be skipped.',u:9},
-    {t:'The 50/30/20 Rule',b:'50% needs, 30% wants, 20% savings and debt repayment. This is not rigid. It is a compass.',i:'The 50/30/20 rule is a compass, not a cage.',u:14},
-    {t:'When Your Foundation Is Complete',b:'Six months saved does not mean you stop. It means new savings flow toward a named goal: a home, a business, studies, freedom.',i:'A complete foundation is not the end. It is the moment it becomes interesting.',u:21}
+    {t:'Your Cushion',b:'Your goal on this level is a cushion of 6 or 12 months of your salary. It exists so a crisis never becomes debt, and so payday stops being a rescue.',i:'A cushion does not prevent emergencies. It prevents them from becoming debt.',u:0},
+    {t:'Need, Joy or Show-off',b:'Sort every expense. Needs keep your life running, joy is what truly makes you happy, and show-off is what you would not buy if you could not post it. The show-off pile is where your cushion is hiding.',i:'If you could not post it, would you still buy it?',u:3},
+    {t:'Why Term Deposits',b:'A term deposit locks money for a set time at a fixed rate. The return is low but steady, and the lock is the point: money you cannot reach on impulse is money that stays.',i:'Boring and steady is exactly what a cushion should be.',u:6},
+    {t:'Pay Yourself First',b:'Set an automatic transfer for the day after payday. You do not save what is left. You spend what remains after saving. Aim for 20% of your income.',i:'Automation removes the decision. Removed decisions cannot be skipped.',u:9},
+    {t:'The Deposit Ladder',b:'Split your cushion into deposits that mature at 3, 6 and 12 months. One matures often, so the money is reachable in an emergency without breaking a deposit early. Compare rates at every maturity.',i:'A ladder gives you both: a steady return and money within reach.',u:14},
+    {t:'When Your Cushion Is Full',b:'With 6 or 12 months of salary saved, you stop reacting and start choosing. You step into Level 3, where you name your own goal.',i:'A full cushion is not the end. It is the moment it becomes interesting.',u:21}
   ],
   '3':[
-    {t:'Your Safety Net Is Built. Now Grow It.',b:'You have savings, but under six months. Your money is safe but losing purchasing power. Inflation averages 3% per year. A high-yield savings account is a start, but it is not the finish line.',i:'Saving preserves money. Growing it requires the next step.',u:0},
-    {t:'Low-Risk Investing: Your First Step',b:'Term deposits, government bonds, and money market funds earn more than savings accounts with very little risk. These are not exciting. They are effective.',i:'Boring investments are the ones that let you sleep at night.',u:3},
-    {t:'Understanding Risk vs Return',b:'Higher returns always mean higher risk. At this stage, you want steady, predictable growth. Not a rollercoaster.',i:'The goal is not to get rich fast. It is to never go backwards.',u:6},
-    {t:'Dollar-Cost Averaging',b:'Invest a fixed amount at regular intervals, regardless of market conditions. You buy more when prices are low and less when high. Time in the market beats timing the market.',i:'Consistency beats cleverness. Every single time.',u:9},
-    {t:'Building Toward Six Months',b:'Every dollar beyond three months of savings is a dollar closer to unshakeable security. The peace of six months changes how you make every decision.',i:'At six months, you stop reacting and start choosing.',u:14},
-    {t:'Ready for Level 4',b:'When your safety net covers six months, you have earned the right to think bigger. Higher-risk investments, diversified portfolios, true wealth building.',i:'Security first. Then ambition. Never the other way around.',u:21}
+    {t:'Your Cushion Is Built. Keep It Whole.',b:'Your term deposits are what make every next risk safe. Reaching your goal faster by spending them takes you back a level.',i:'Security first. Then ambition. Never the other way around.',u:0},
+    {t:'Name Your Own Goal',b:'A home deposit, a sabbatical, a studio, a year abroad. Write it in your own words with an amount and a date. A named goal is much easier to save for than a vague one.',i:'Money saved for something has a voice. Money saved for nothing gets spent.',u:3},
+    {t:'Why Saving Alone Is Not Enough',b:'Inflation slowly eats money that only sits still. Term deposits protect money; long-term investments are what grow it beyond inflation.',i:'Saving preserves money. Investing grows it. Both are necessary, in that order.',u:6},
+    {t:'Your Long-Term Goal',b:'Retiring early, a rental home, a freedom fund. Long-term goals live 10 years or more away, which is exactly what gives investments time to grow.',i:'Time is the ingredient you cannot buy later.',u:9},
+    {t:'Your First Investment',b:'Many women start with a low-cost, diversified index fund or their workplace retirement plan, with a small amount every month. Learn before you buy, and never invest your cushion.',i:'Do not wait until you understand everything. Start small, then learn as you go.',u:14},
+    {t:'The Door to Level 4',b:'When you reach your own goal and your first investment is in place, you step into Level 4, Make It Grow: wealth in motion.',i:'Every woman who built wealth started with one decision to pay attention.',u:21}
   ],
   '4':[
     {t:'Why Saving Alone Is Not Enough',b:'If inflation averages 3% and savings earns 0.5%, you lose purchasing power every year money sits still.',i:'Saving preserves money. Investing grows it. Both are necessary, in that order.',u:0},
@@ -1492,7 +1493,7 @@ var MINDSETS=[
   {cat:'Debt',old:'I will always have debt. Everyone does.',nw:'Debt is a chapter, not my identity. I can write the next one differently.',expert:'Dave Ramsey: pay the smallest balance first. The psychological win matters more than the math.'},
   {cat:'Earning',old:'I am not good with money.',nw:'I am learning to be good with money. That is different from being bad at it.',expert:'Suze Orman: people first, then money, then things.'},
   {cat:'Investing',old:'Investing is for rich people.',nw:'Investing is how ordinary people become financially free.',expert:'JL Collins: a single low-cost index fund beats most professional managers over 20 years.'},
-  {cat:'Emergency',old:'If something bad happens, I will figure it out.',nw:'I plan for emergencies before they arrive. That is what the Peace Fund is for.',expert:'3 to 6 months of expenses in an accessible account is the foundation everything else is built on.'},
+  {cat:'Emergency',old:'If something bad happens, I will figure it out.',nw:'I plan for emergencies before they arrive. That is what my cushion is for.',expert:'6 to 12 months of salary set aside in term deposits is the foundation everything else is built on.'},
   {cat:'Retirement',old:'Retirement is too far away to worry about now.',nw:'Time is my greatest asset. Every year I wait costs me more than I realize.',expert:'A contribution at 25 is worth roughly 4x the same contribution at 45.'},
   {cat:'Income',old:'I just need to earn more and problems will be solved.',nw:'More income without a plan just means more spending. The plan comes first.',expert:'The Richest Man in Babylon: a part of all you earn is yours to keep.'},
   {cat:'Self-Worth',old:'Money is not spiritual. Wanting more is greedy.',nw:'Financial stability is self-care. Having enough to be generous is deeply spiritual.',expert:'Jen Sincero: guilt around money keeps it away.'},
@@ -1502,10 +1503,10 @@ var MINDSETS=[
 ];
 
 var LVL_S4={
-  '1':{eye:'S4 · DEBT FREEDOM',title:'Clear the Weight',sub:'learn · track · eliminate'},
-  '2':{eye:'S4 · FOUNDATION',title:'Build Your Safety Net',sub:'learn · save · automate'},
-  '3':{eye:'S4 · QUIET SAVER',title:'Grow Your Safety Net',sub:'learn · protect · grow'},
-  '4':{eye:'S4 · WEALTH IN MOTION',title:'Financial Awareness',sub:'learn · invest · build'}
+  '1':{eye:'S4 · CLEAR THE WEIGHT',title:'Kill the Debt',sub:'learn · track · eliminate'},
+  '2':{eye:'S4 · BREATHING ROOM',title:'Build Your Cushion',sub:'learn · save · lock it in'},
+  '3':{eye:'S4 · QUIET SAVER',title:'Your Goal, Your Terms',sub:'learn · choose · begin to grow'},
+  '4':{eye:'S4 · MAKE IT GROW',title:'Wealth in Motion',sub:'learn · invest · build'}
 };
 function renderLesson(){
   var c=document.getElementById('todayLesson');if(!c)return;
