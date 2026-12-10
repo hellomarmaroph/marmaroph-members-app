@@ -257,6 +257,16 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .practice-tool-card .ptc-sub{font-size:9.5px;color:rgba(255,255,255,.4);line-height:1.4}
 .practice-tool-card.ptc-wide{grid-column:1/-1}
 .practice-section-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px;font-weight:600}
+/* Quiet Abundance meditations (YouTube) */
+.video-embed{position:relative;width:100%;padding-bottom:56.25%;border-radius:12px;overflow:hidden;margin:10px 0;background:rgba(0,0,0,.3)}
+.video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px}
+.yt-link{display:block;text-align:center;margin:8px 0 2px;color:var(--gold);font-size:12px;font-weight:600;text-decoration:none;letter-spacing:.04em}
+.med-group{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin:20px 18px 8px}
+.med-item{display:flex;align-items:center;gap:12px;width:calc(100% - 36px);margin:0 18px 8px;padding:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;color:#fff;text-align:left;cursor:pointer;font-family:inherit}
+.med-item img{width:96px;height:54px;object-fit:cover;border-radius:8px;flex-shrink:0}
+.med-item .mi-t{font-size:12.5px;font-weight:500;line-height:1.35}
+.med-item .mi-s{font-size:10px;color:rgba(255,255,255,.45);margin-top:3px}
+.med-item.now{border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -538,10 +548,10 @@ body.mm-jp .mm-jp-hide{display:none !important}
           <div class="ptc-title">Corner Analyser</div>
           <div class="ptc-sub">Diagnose your abundance corner</div>
         </button>
-        <button class="practice-tool-card" onclick="openLink&&openLink(typeof LINKS!=='undefined'&&LINKS.PLAYLIST_URL||'#')">
+        <button class="practice-tool-card" onclick="openMedLibrary()">
           <div class="ptc-ico">🎵</div>
-          <div class="ptc-title">Meditation</div>
-          <div class="ptc-sub">Abundance ritual playlist</div>
+          <div class="ptc-title">Meditations</div>
+          <div class="ptc-sub">Your Quiet Abundance guided meditations</div>
         </button>
         <button class="practice-tool-card" onclick="showRefs()">
           <div class="ptc-ico">📚</div>
@@ -667,9 +677,9 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div>
       <div class="hc-sub">Diagnose &amp; transform your abundance corner</div>
     </button>
-    <button class="hub-card" onclick="openLink&&openLink(typeof LINKS!=='undefined'&&LINKS.PLAYLIST_URL||'#')">
-      <div class="hc-s">▶</div><div class="hc-title">Playlist</div>
-      <div class="hc-sub">Music for your abundance ritual</div>
+    <button class="hub-card" onclick="openMedLibrary()">
+      <div class="hc-s">▶</div><div class="hc-title">Meditations</div>
+      <div class="hc-sub">Every guided meditation for your path</div>
     </button>
   </div>
 
@@ -968,6 +978,10 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="glass-card">
     <p style="font-size:14px;font-style:italic;color:rgba(255,255,255,.8);line-height:1.75;text-align:center" id="todayAff">"Money has never been your enemy."</p>
   </div>
+  <div class="sec-title" style="font-size:18px;margin-top:20px">This week's meditation</div>
+  <div class="sec-title-sub" id="qaMedSub">press play and arrive</div>
+  <div class="glass-card" id="qaMedFrame"></div>
+  <button class="btn btn-ghost" style="width:calc(100% - 36px);margin:10px 18px 0" onclick="openMedLibrary()">All my meditations</button>
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">Grounded. Continue.</button></div>
   <footer>Marmaroph</footer>
 </section>
@@ -1037,6 +1051,17 @@ body.mm-jp .mm-jp-hide{display:none !important}
   </div>
 
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="completeRitual()">Complete today's ritual ✦</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<!-- MEDITATION LIBRARY -->
+<section class="screen" id="s-meds">
+  <div class="stage-head"><span class="back-link" onclick="medBack()">← Back</span><span class="stage-count"></span></div>
+  <div class="rule-label"><span class="eyebrow">QUIET ABUNDANCE</span></div>
+  <div class="sec-title">Guided Meditations</div>
+  <div class="sec-title-sub">for your path</div>
+  <div class="glass-card" id="medPlayer" style="display:none"></div>
+  <div id="medList"></div>
   <footer>Marmaroph</footer>
 </section>
 
@@ -1113,7 +1138,7 @@ function sv(){
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===4){renderLesson();renderTodayMindset()}if(n===5){buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(n===3){renderQAMed()}if(n===1){loadBeforePhoto()}if(n===4){renderLesson();renderTodayMindset()}if(n===5){buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Quiet Saver',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1218,6 +1243,41 @@ function showQuizResult(){
 
 /* ── Home ── */
 function daysDone(){return S.days.filter(Boolean).length}
+
+/* ── Quiet Abundance guided meditations (YouTube ids filled after upload) ── */
+var QA_MEDS={
+ 'p1-w1':{t:'Turning Toward the Number',m:15,y:'ZUXDr_E68D4'},'p1-w2':{t:'The Story Behind the Swipe',m:16,y:'yFZI7oIB9ng'},
+ 'p1-w3':{t:'Your Debt-Free Day',m:14,y:'KEGqnau5ONU'},'p1-w4':{t:'Lighter',m:16,y:'2-b3hLVU3PM'},
+ 'p1-x1':{t:'Bowl Reading',m:12,y:'QfvPx_Ik05E',n:'Monthly check-in'},'p1-x2':{t:'The Payday Ritual',m:6,y:'mmfECy2cx6w',n:'Every payday'},
+ 'p1-x3':{t:'First Balance Closed',m:11,y:'qs05Bn38P-g',n:'When you close your first balance'},'p1-x4':{t:'The Messy Middle',m:12,y:'ZDxen1GpmFE',n:'When it feels endless'},
+ 'p1-x5':{t:'I Slipped',m:12,y:'9Z9cY-HDzzo',n:'After overspending'},'p1-x6':{t:'The Unexpected Bill',m:11,y:'DHk329DOQAQ',n:'When a surprise bill arrives'},
+ 'p1-x7':{t:'Halfway',m:11,y:'t2SXz8eZB7w',n:'Halfway to debt free'},'p1-x8':{t:'The Last Balance',m:15,y:'6wu9isFmsVY',n:'Your debt-free day'},
+ 'p2-w1':{t:'Between Paychecks',m:14,y:'wbFqOnRpFRg'},'p2-w2':{t:'What Am I Really Buying?',m:17,y:'d2Uak0Coba8'},
+ 'p2-w3':{t:'The First Gap',m:14,y:'0Va0mTDhtC0'},'p2-w4':{t:'Enough',m:16,y:'-V_OJN42dmE'},
+ 'p3-w1':{t:'The Safety That Isn\u2019t',m:15,y:'xCN5kQta124'},'p3-w2':{t:'Wealthy and Still Good',m:15,y:'B2AID4ivUQs'},
+ 'p3-w3':{t:'The Woman You Invest For',m:15,y:'WtAZ3jdYJFY'},'p3-w4':{t:'Quiet Wealth',m:16,y:'rppDsN3WMXg'}
+};
+var QA_PATH_NAMES={'1':'Path 1 · Unwinding the Loop','2':'Path 2 · Making Room','3':'Path 3 · From Saved to Free'};
+function qaPath(){var p=String(S.path||'2');return QA_PATH_NAMES[p]?p:(+p>3?'3':'2')}
+function qaWeek(){return Math.min(4,Math.floor(daysDone()/7)+1)}
+function qaEmbed(code){var v=QA_MEDS[code];if(!v)return '';
+  if(!v.y)return '<div style="text-align:center;padding:22px 8px;color:rgba(255,255,255,.5);font-size:12px">▶ '+v.t+'<br><span style="font-size:10px">Coming very soon</span></div>';
+  return '<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/'+v.y+'?rel=0&modestbranding=1&playsinline=1" title="'+v.t+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><a class="yt-link" href="https://youtu.be/'+v.y+'" target="_blank" rel="noopener">Open in YouTube ↗</a>'}
+function renderQAMed(){var p=qaPath(),w=qaWeek(),code='p'+p+'-w'+w,f=document.getElementById('qaMedFrame');if(!f)return;
+  var sub=document.getElementById('qaMedSub');if(sub)sub.textContent='Week '+w+' · '+QA_MEDS[code].t+' · '+QA_MEDS[code].m+' min';
+  f.innerHTML=qaEmbed(code)}
+var _medFrom=null;
+function openMedLibrary(){_medFrom=(document.querySelector('.screen.active')||{}).id||null;renderMedLibrary();show('s-meds')}
+function medBack(){var pl=document.getElementById('medPlayer');if(pl){pl.innerHTML='';pl.style.display='none'}if(_medFrom&&document.getElementById(_medFrom))show(_medFrom);else if(typeof goHome==='function')goHome()}
+function playMed(code){var pl=document.getElementById('medPlayer');pl.innerHTML='<div class="eyebrow" style="text-align:left;margin-bottom:4px">Now playing</div><div style="font-size:14px;color:#fff">'+QA_MEDS[code].t+'</div>'+qaEmbed(code);pl.style.display='block';var sc=document.getElementById('s-meds');if(sc)sc.scrollTop=0}
+function medRow(code,label,now){var v=QA_MEDS[code];var th=v.y?'<img src="https://i.ytimg.com/vi/'+v.y+'/mqdefault.jpg" alt="" loading="lazy">':'<div style="width:96px;height:54px;border-radius:8px;background:rgba(255,255,255,.06);flex-shrink:0"></div>';
+  return '<button class="med-item'+(now?' now':'')+'" onclick="playMed(\''+code+'\')">'+th+'<div><div class="mi-t">'+v.t+'</div><div class="mi-s">'+label+' · '+v.m+' min'+(now?' · this week':'')+'</div></div></button>'}
+function renderMedLibrary(){var p=qaPath(),w=qaWeek(),h='';
+  h+='<div class="med-group">'+QA_PATH_NAMES[p]+'</div>';
+  for(var i=1;i<=4;i++)h+=medRow('p'+p+'-w'+i,'Week '+i,i===w);
+  if(p==='1'){h+='<div class="med-group">The Debt-Free Journey · for the moments that come</div>';for(var k=1;k<=8;k++){var c='p1-x'+k;h+=medRow(c,QA_MEDS[c].n,false)}}
+  ['1','2','3'].forEach(function(o){if(o===p)return;h+='<div class="med-group">'+QA_PATH_NAMES[o]+'</div>';for(var i=1;i<=4;i++)h+=medRow('p'+o+'-w'+i,'Week '+i,false)});
+  document.getElementById('medList').innerHTML=h}
 function getStreak(){var s=0;for(var i=S.days.length-1;i>=0;i--){if(S.days[i])s++;else if(s>0)break}return s}
 function renderHome(){
   var dn=daysDone();
