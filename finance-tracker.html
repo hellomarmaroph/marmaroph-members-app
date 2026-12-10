@@ -329,6 +329,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .share-bar div{height:100%;position:relative;min-width:0;cursor:pointer;transition:filter .2s}
 .share-bar div:first-child{border-radius:4px 0 0 4px}.share-bar div:last-child{border-radius:0 4px 4px 0}
 .share-bar div:hover{filter:brightness(1.15)}
+.pie path{cursor:pointer;transition:opacity .2s}.pie path:hover{opacity:.85}
 .share-bar.mini{height:10px;margin:6px 0}
 .share-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .sl-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px}
@@ -780,6 +781,21 @@ function renderReviewBanner(){
   if(txFor(pm).length&&!Q.reviewed[pm]){el.innerHTML='<div class="review-banner" onclick="openReview(\''+pm+'\')"><div style="font-size:22px">✦</div><div style="flex:1"><div class="rb-h">Your '+monthName(pm).split(' ')[0]+' review is ready</div><div class="rb-d">See where your money went and what to change for your level.</div></div><div style="color:var(--gold)">›</div></div>'}
   else el.innerHTML='';
 }
+function pieChart(r,size){
+  size=size||180;var tot=r.sorted,cx=size/2,R=size/2-4,a0=-Math.PI/2,h='<svg class="pie" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'" role="img" aria-label="Share of spending">';
+  if(!tot)return h+'<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="rgba(255,255,255,.06)"/></svg>';
+  var parts=TYPE_ORDER.filter(function(k){return r[k]>0});
+  if(parts.length===1){var k1=parts[0];return h+'<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="'+TYPES[k1].c+'" data-tip="'+TYPES[k1].l+': 100% · '+money(r[k1])+'"/><text x="'+cx+'" y="'+(cx+6)+'" text-anchor="middle" fill="#0b1026" font-family="Montserrat" font-weight="700" font-size="16">100%</text></svg>'}
+  parts.forEach(function(k){
+    var f=r[k]/tot,a1=a0+f*Math.PI*2,large=f>0.5?1:0;
+    var x0=cx+R*Math.cos(a0),y0=cx+R*Math.sin(a0),x1=cx+R*Math.cos(a1),y1=cx+R*Math.sin(a1);
+    h+='<path d="M'+cx+' '+cx+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z" fill="'+TYPES[k].c+'" stroke="#0e1430" stroke-width="2" stroke-linejoin="round" data-tip="'+TYPES[k].l+': '+Math.round(f*100)+'% · '+money(r[k])+'"/>';
+    if(f>=0.08){var am=(a0+a1)/2,lr=R*0.62;h+='<text x="'+(cx+lr*Math.cos(am)).toFixed(1)+'" y="'+(cx+lr*Math.sin(am)+5).toFixed(1)+'" text-anchor="middle" fill="#0b1026" font-family="Montserrat" font-weight="700" font-size="'+(size>150?14:11)+'" pointer-events="none">'+Math.round(f*100)+'%</text>'}
+    a0=a1;
+  });
+  return h+'</svg>';
+}
+function pieBlock(r,size){return '<div style="display:flex;justify-content:center;margin:12px 0 12px">'+pieChart(r,size)+'</div>'+shareLegend(r)}
 function shareBar(r,mini){
   var tot=r.sorted;if(!tot)return '<div class="share-bar'+(mini?' mini':'')+'" style="background:rgba(255,255,255,.05);border-radius:6px"></div>';
   var h='<div class="share-bar'+(mini?' mini':'')+'">';
@@ -800,7 +816,7 @@ function renderMonth(){
     '<div class="mg-cell"><div class="mg-val">'+money(r.total)+'</div><div class="mg-lbl">Spent</div></div>'+
     '<div class="mg-cell"><div class="mg-val" style="color:'+(left<0?'#f08aa2':'var(--gold)')+'">'+money(left)+'</div><div class="mg-lbl">'+(Q.level===1?'Left for debt':Q.level===2?'Left to save':'Left over')+'</div></div>';
   document.getElementById('monthShare').innerHTML=r.sorted?
-    '<div class="flbl" style="margin:0">Where it went so far</div>'+shareBar(r)+shareLegend(r)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' still unsorted</div>':''):
+    '<div class="flbl" style="margin:0">Where it went so far</div>'+pieBlock(r,170)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' still unsorted</div>':''):
     '<div class="flbl" style="margin:0">Where it went so far</div><div class="subtext" style="margin:6px 0 0">Sort your first expenses and your month takes shape here.</div>';
 }
 function editIncome(){
@@ -966,7 +982,7 @@ function undoSwipe(){var t=done.pop();if(!t)return;t.type=null;sv();deck.unshift
 function showSortDone(){
   var r={need:0,happy:0,show:0,unsorted:0};done.forEach(function(t){r[t.type]+=t.amt});r.sorted=r.need+r.happy+r.show;
   var h='<div class="sw-empty"><div class="sec-title" style="font-style:italic">All sorted ✦</div><div class="subtext" style="margin:4px 0 14px">'+(done.length?'This round':'Nothing waiting. Add an expense or sync your wallet.')+'</div></div>';
-  if(done.length)h+='<div class="glass">'+shareBar(r)+shareLegend(r)+'</div>';
+  if(done.length)h+='<div class="glass">'+pieBlock(r,170)+'</div>';
   document.getElementById('swDone').innerHTML=h;
 }
 
@@ -1032,7 +1048,7 @@ function openReview(mk){
   var sel=document.getElementById('rvMonth');sel.innerHTML=monthsWithData().map(function(m){return '<option value="'+m+'"'+(m===mk?' selected':'')+'>'+monthName(m)+(m===monthKey()?' (so far)':'')+'</option>'}).join('');
   var r=split(mk),inc=incomeFor(mk),put=(Q.paid[mk]||0)+(Q.saved[mk]||0),left=inc-r.total-put;
   document.getElementById('rvTitle').textContent=monthName(mk).split(' ')[0]+' at a glance';
-  document.getElementById('rvShare').innerHTML=r.sorted?'<div class="flbl" style="margin:0">Share of what you spent · '+money(r.sorted)+' sorted</div>'+shareBar(r)+shareLegend(r)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' not sorted yet, so not in the graph. <button class="link" onclick="startSort()">Sort now</button></div>':''):
+  document.getElementById('rvShare').innerHTML=r.sorted?'<div class="flbl" style="margin:0">Share of what you spent · '+money(r.sorted)+' sorted</div>'+pieBlock(r,200)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' not sorted yet, so not in the graph. <button class="link" onclick="startSort()">Sort now</button></div>':''):
     '<div class="subtext" style="margin:0">No sorted expenses this month yet.</div>';
   document.getElementById('rvGrid').innerHTML=
     '<div class="mg-cell"><div class="mg-val">'+money(inc)+'</div><div class="mg-lbl">Income</div></div>'+
