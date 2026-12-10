@@ -286,7 +286,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
 
 /* ═══ Quiet Ledger v2 — four levels ═══ */
-:root{--need:#5b9be0;--happy:#bf9440;--show:#e0607e;--gold-soft:rgba(212,179,102,.45)}
+:root{--need:#2fa69a;--happy:#c98458;--show:#b07ad6;--gold-soft:rgba(212,179,102,.45)}
 .hide{display:none!important}
 .lv-path{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 16px 14px;position:relative}
 .lv-path::before{content:'';position:absolute;left:24px;right:24px;top:17px;height:1px;background:linear-gradient(90deg,rgba(212,179,102,.5),rgba(255,255,255,.08))}
@@ -320,9 +320,9 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .tx-meta{font-size:9.5px;color:rgba(255,255,255,.35);margin-top:1px}
 .tx-amt{font-size:12px;font-weight:600;color:rgba(255,255,255,.8)}
 .tx-tag{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);cursor:pointer;background:none;font-family:var(--sans)}
-.t-need{color:#8fbdf0!important;border-color:rgba(91,155,224,.45)!important}
-.t-happy{color:#e2bd6c!important;border-color:rgba(191,148,64,.5)!important}
-.t-show{color:#f08aa2!important;border-color:rgba(224,96,126,.5)!important}
+.t-need{color:#7fd8cb!important;border-color:rgba(47,166,154,.5)!important}
+.t-happy{color:#e6ad85!important;border-color:rgba(201,132,88,.5)!important}
+.t-show{color:#d2aef0!important;border-color:rgba(176,122,214,.5)!important}
 .d-need{background:var(--need)}.d-happy{background:var(--happy)}.d-show{background:var(--show)}
 /* share bar */
 .share-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px;margin:10px 0 8px;background:transparent}
@@ -360,10 +360,10 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .sw-btn .sb-c{width:56px;height:56px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid;background:rgba(255,255,255,.03);transition:transform .15s}
 .sw-btn:active .sb-c{transform:scale(.9)}
 .sw-btn .sb-l{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-.sb-need .sb-c{border-color:var(--need);color:#8fbdf0}
-.sb-show .sb-c{border-color:var(--show);color:#f08aa2;width:46px;height:46px;margin-top:5px}
-.sb-happy .sb-c{border-color:var(--happy);color:#e2bd6c}
-.swipe-hint.left{color:#8fbdf0}.swipe-hint.right{color:#e2bd6c}.swipe-hint.top{color:#f08aa2}
+.sb-need .sb-c{border-color:var(--need);color:#7fd8cb}
+.sb-show .sb-c{border-color:var(--show);color:#d2aef0;width:46px;height:46px;margin-top:5px}
+.sb-happy .sb-c{border-color:var(--happy);color:#e6ad85}
+.swipe-hint.left{color:#7fd8cb}.swipe-hint.right{color:#e6ad85}.swipe-hint.top{color:#d2aef0}
 .sw-empty{text-align:center;padding:30px 24px}
 /* wallet */
 .wl-tabs{display:flex;gap:6px;margin-bottom:12px}
@@ -392,7 +392,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .seg div.sel{background:rgba(212,179,102,.16);color:var(--gold)}
 
 .pie-stage{display:flex;justify-content:center;margin:10px 0 14px;position:relative}
-.pie-stage::before{content:'';position:absolute;width:62%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(91,155,224,.28),rgba(224,96,126,.14) 45%,transparent 70%);filter:blur(18px);pointer-events:none}
+.pie-stage::before{content:'';position:absolute;width:62%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(47,166,154,.3),rgba(201,132,88,.14) 45%,transparent 70%);filter:blur(18px);pointer-events:none}
 .pie{position:relative;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
 .pie path,.pie circle[data-tip]{cursor:pointer;transition:opacity .2s}.pie path:hover{opacity:.88}
 .pie-lbl{fill:#fff;font-family:Montserrat,sans-serif;font-weight:700;paint-order:stroke;stroke:rgba(11,16,38,.35);stroke-width:2px;letter-spacing:.02em}
@@ -607,7 +607,7 @@ var LEVELS={
   3:{name:'Quiet Saver',short:'Savings',eye:'LEVEL 3 · QUIET SAVER',goal:'Your goal, your terms',sub:'Your cushion is built. Name your own goal, set a long-term one, and make your first investment.'},
   4:{name:'Make It Grow',short:'Wealth',eye:'LEVEL 4 · MAKE IT GROW',goal:'Wealth in motion',sub:'Your money works while you rest. Keep investing toward your long-term goal.'}
 };
-var TYPES={need:{l:'Need',c:'#5b9be0',t:'t-need',d:'d-need'},happy:{l:'Makes me happy',c:'#bf9440',t:'t-happy',d:'d-happy'},show:{l:'Show-off',c:'#e0607e',t:'t-show',d:'d-show'}};
+var TYPES={need:{l:'Need',c:'#2fa69a',t:'t-need',d:'d-need'},happy:{l:'Makes me happy',c:'#c98458',t:'t-happy',d:'d-happy'},show:{l:'Show-off',c:'#b07ad6',t:'t-show',d:'d-show'}};
 var TYPE_ORDER=['need','happy','show'];
 
 function blankState(){return{v:2,level:0,cur:'$',baseIncome:0,income:{},tx:[],debts:[],paid:{},cushionMonths:6,deposits:[],saved:{},
@@ -807,17 +807,17 @@ function renderGoal(){
     if(!Q.debts.length){h+='<div class="goal-sub">Add your debts below to see your debt-free date.</div>'}
     else{
       var cap=debtMonthlyCapacity(),mo=debtMonths(cap);
-      h+=ring(orig?1-td/orig:0,'#e0607e','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(td)+'</b> left to clear'+(mo&&mo!==Infinity?' · debt-free around <b style="color:var(--gold)">'+addMonths(mo)+'</b>':'')+'</div>';
+      h+=ring(orig?1-td/orig:0,'#c98458','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(td)+'</b> left to clear'+(mo&&mo!==Infinity?' · debt-free around <b style="color:var(--gold)">'+addMonths(mo)+'</b>':'')+'</div>';
     }
     h+='<div class="goal-next">Clear it and you step into Level 2 · Breathing Room</div>';
   }else if(Q.level===2){
     var t=cushionTarget(),s=cushionSaved(),m=avgMonthly('saved')||Math.max(0,incomeFor(monthKey())-split(monthKey()).total);
     var left=Math.max(0,t-s),mo2=m>0?Math.ceil(left/m):Infinity;
-    h+=ring(t?s/t:0,'#5b9be0','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(s)+'</b> of '+money(t)+' · '+Q.cushionMonths+' months of salary in term deposits'+(left>0&&mo2!==Infinity?'<br>at this pace, full around <b style="color:var(--gold)">'+addMonths(mo2)+'</b>':'')+'</div>';
+    h+=ring(t?s/t:0,'#2fa69a','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(s)+'</b> of '+money(t)+' · '+Q.cushionMonths+' months of salary in term deposits'+(left>0&&mo2!==Infinity?'<br>at this pace, full around <b style="color:var(--gold)">'+addMonths(mo2)+'</b>':'')+'</div>';
     h+='<div class="goal-next">Fill it and you step into Level 3 · Quiet Saver</div>';
   }else if(Q.level===3){
     if(!Q.goal||!Q.goal.target){h+='<div class="goal-sub">Name your goal below. It is yours to choose.</div>'}
-    else{var gs=goalSaved();h+='<div class="goal-title" style="font-size:16px;color:var(--gold)">'+esc(Q.goal.name)+'</div>'+ring(gs/Q.goal.target,'#bf9440','#7ee0a0')+'<div class="goal-sub"><b style="color:#fff">'+money(gs)+'</b> of '+money(Q.goal.target)+(Q.goal.by?' · by '+monthName(Q.goal.by):'')+'<br>'+(Q.investments.length?'First investment made ✓':'Next step: make your first long-term investment')+'</div>'}
+    else{var gs=goalSaved();h+='<div class="goal-title" style="font-size:16px;color:var(--gold)">'+esc(Q.goal.name)+'</div>'+ring(gs/Q.goal.target,'#c98458','#7ee0a0')+'<div class="goal-sub"><b style="color:#fff">'+money(gs)+'</b> of '+money(Q.goal.target)+(Q.goal.by?' · by '+monthName(Q.goal.by):'')+'<br>'+(Q.investments.length?'First investment made ✓':'Next step: make your first long-term investment')+'</div>'}
     h+='<div class="goal-next">Reach it with a first investment in place and you step into Level 4 · Make It Grow</div>';
   }else{
     var lg=Q.longGoal,inv=investedTotal();
@@ -831,13 +831,13 @@ function renderReviewBanner(){
   if(txFor(pm).length&&!Q.reviewed[pm]){el.innerHTML='<div class="review-banner" onclick="openReview(\''+pm+'\')"><div style="font-size:22px">✦</div><div style="flex:1"><div class="rb-h">Your '+monthName(pm).split(' ')[0]+' review is ready</div><div class="rb-d">See where your money went and what to change for your level.</div></div><div style="color:var(--gold)">›</div></div>'}
   else el.innerHTML='';
 }
-var PIE_GRAD={need:['#a9d0ff','#5b9be0','#2f6fbf'],happy:['#f3d68f','#bf9440','#8a6522'],show:['#ffb1c2','#e0607e','#a83656']};
+var PIE_GRAD={need:['#9ee6da','#2fa69a','#0e6660'],happy:['#f2c9a3','#c98458','#86492a'],show:['#e2c8f7','#b07ad6','#6a3d98']};
 var pieN=0;
 function pieChart(r,size){
   size=size||180;pieN++;var id='pz'+pieN,tot=r.sorted,pad=14,S=size+pad*2,cx=S/2,R=size/2,a0=-Math.PI/2;
   var defs='<defs>';
   TYPE_ORDER.forEach(function(k){var g=PIE_GRAD[k];defs+='<radialGradient id="'+id+k+'" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="'+g[0]+'"/><stop offset=".55" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></radialGradient>'});
-  defs+='<linearGradient id="'+id+'gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+  defs+='<linearGradient id="'+id+'gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
     '<radialGradient id="'+id+'sh" cx="50%" cy="50%" r="50%"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>'+
     '<linearGradient id="'+id+'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#d4b366" stop-opacity=".45"/></linearGradient>'+
     '<clipPath id="'+id+'c"><circle cx="'+cx+'" cy="'+cx+'" r="'+R+'"/></clipPath></defs>';
