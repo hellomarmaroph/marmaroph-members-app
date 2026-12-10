@@ -986,7 +986,7 @@
   .hv-chip span { color: var(--ink); }
   .hv-chip.on { background: linear-gradient(#fff,#fff) padding-box, var(--g) border-box; box-shadow: 0 6px 18px -8px rgba(4,65,71,.35); }
   .hv-sheet { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .6s cubic-bezier(.2,.7,.2,1), opacity .4s, margin .4s; }
-  .hv-sheet.open { max-height: 420px; opacity: 1; margin-top: 16px; }
+  .hv-sheet.open { max-height: 560px; opacity: 1; margin-top: 16px; }
   .hv-sheet-card { position: relative; padding: 20px 20px 18px; border-radius: 22px; background: linear-gradient(160deg,rgba(255,255,255,.95),rgba(251,248,243,.9)); border: 1px solid var(--hair); box-shadow: 0 20px 44px -24px rgba(4,65,71,.35); }
   .hv-sheet-x { position: absolute; top: 12px; right: 14px; border: none; background: none; font-size: 18px; color: var(--ink2); cursor: pointer; line-height: 1; }
   .hv-sheet-k { font-size: 9px; letter-spacing: 2.4px; text-transform: uppercase; font-weight: 500; }
@@ -1040,7 +1040,14 @@
   .hv-stat-num small { font-size: 16px; color: var(--ink2); font-weight: 400; }
   .hv-stat-lbl { font-size: 8.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink2); margin-top: 6px; }
   .hv-bars { margin-top: 18px; display: flex; flex-direction: column; gap: 11px; }
-  .hv-bar-row { display: grid; grid-template-columns: 74px 1fr 38px; gap: 10px; align-items: center; font-size: 10.5px; color: var(--ink); letter-spacing: .6px; }
+  .hv-bar-row { display: grid; grid-template-columns: 78px 1fr 58px; gap: 10px; align-items: center; font-size: 10.5px; color: var(--ink); letter-spacing: .6px; cursor: pointer; }
+  .hv-bar-row em { display: block; font-style: normal; font-size: 8px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--copper); margin-top: 1px; }
+  .hv-bar-moons { display: flex; gap: 4px; justify-content: flex-end; }
+  .hv-bar-moons i { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
+  .hv-mlist { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .hv-mrow { display: grid; grid-template-columns: 16px 82px 1fr; align-items: center; gap: 8px; font-size: 11px; color: var(--ink2); cursor: pointer; }
+  .hv-mrow i { width: 14px; height: 14px; border-radius: 50%; box-sizing: border-box; }
+  .hv-mrow b { font-weight: 600; color: var(--ink); }
   .hv-bar-track { height: 6px; border-radius: 6px; background: rgba(4,65,71,.06); overflow: hidden; }
   .hv-bar-fill { height: 100%; width: 0; border-radius: 6px; transition: width 1.6s cubic-bezier(.2,.7,.2,1); }
   .hv-bar-pct { text-align: right; color: var(--ink2); font-size: 10px; }
@@ -1254,7 +1261,7 @@
 
         <!-- Progress -->
         <section class="hv-sec">
-          <div class="hv-sec-head"><h2 class="hv-title">Your Progress</h2></div>
+          <div class="hv-sec-head"><h2 class="hv-title">Your Progress</h2><p class="hv-lead" style="text-align:left;margin-left:0">Each pillar fills moon by moon, ritual by ritual</p></div>
           <div class="hv-stats">
             <div class="hv-stat"><div class="hv-stat-num" id="hvStatDays">0</div><div class="hv-stat-lbl">days practiced</div></div>
             <div class="hv-stat"><div class="hv-stat-num" id="hvStatRituals">0</div><div class="hv-stat-lbl">rituals completed</div></div>
@@ -4278,19 +4285,45 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
   var PROTECT = {key:'protect', name:'Sanctuary Protection', col:'#b0773f', r:1.06};
   var PBY = {}; PILLARS.forEach(function(p){ PBY[p.key]=p; });
   var RIT = [
-    {slug:'im-enough',          name:"I'm Enough",          p:'purpose', a:-2.3, moons:['Self-worth','Creativity']},
-    {slug:'bloom-in-gratitude', name:'Bloom in Gratitude',  p:'purpose', a:0.7,  moons:['Gratitude','Calm']},
-    {slug:'healing-heart',      name:'Healing Heart',       p:'purpose', a:2.5,  moons:['Release','Renewal']},
-    {slug:'mindful-eating',     name:'Mindful Eating',      p:'nourish', a:-0.8, moons:['Food','Self-care','Rest']},
-    {slug:'new-beginnings',     name:'New Beginnings',      p:'nourish', a:1.7,  moons:['Pregnancy','Body']},
-    {slug:'nurtured-mother',    name:'Nurtured Mother',     p:'nourish', a:3.5,  moons:['Baby','Energy']},
-    {slug:'energised-mornings', name:'Energized Mornings',  p:'move',    a:2.9,  moons:['Energy','Strength','Dance']},
-    {slug:'quiet-abundance',    name:'Quiet Abundance',     p:'prosper', a:0.4,  moons:['Money','Work','Success']},
-    {slug:'sacred-connection',  name:'Sacred Connection',   p:'connect', a:1.9,  moons:['Partner','Love']},
+    {slug:'im-enough',          name:"I'm Enough",          p:'purpose', a:-2.3, moons:['Self-worth','Meaning']},
+    {slug:'bloom-in-gratitude', name:'Bloom in Gratitude',  p:'purpose', a:0.7,  moons:['Gratitude']},
+    {slug:'healing-heart',      name:'Healing Heart',       p:'purpose', a:2.5,  moons:['Healing']},
+    {slug:'mindful-eating',     name:'Mindful Eating',      p:'nourish', a:-0.8, moons:['Food','Rest']},
+    {slug:'new-beginnings',     name:'New Beginnings',      p:'nourish', a:1.7,  moons:['Body']},
+    {slug:'nurtured-mother',    name:'Nurtured Mother',     p:'nourish', a:3.5,  moons:['Motherhood']},
+    {slug:'energised-mornings', name:'Energized Mornings',  p:'move',    a:2.9,  moons:['Energy','Strength']},
+    {slug:'quiet-abundance',    name:'Quiet Abundance',     p:'prosper', a:0.4,  moons:['Money']},
+    {slug:'sacred-connection',  name:'Sacred Connection',   p:'connect', a:1.9,  moons:['Partner']},
     {slug:'kindred-bonds',      name:'Kindred Bonds',       p:'connect', a:-1.1, moons:['Family','Friends']},
     {slug:'sanctuary-protection', name:'Sanctuary Protection', p:'protect', a:-0.35, moons:['Boundaries','Peace']}
   ];
   var RBY = {}; RIT.forEach(function(r){ RBY[r.slug]=r; });
+  // Each pillar is filled by its moons; a ritual lights only some of them
+  var PMOONS = {
+    purpose:['Self-worth','Gratitude','Healing','Meaning'],
+    nourish:['Food','Rest','Body','Motherhood'],
+    move:['Energy','Strength','Joy','Flexibility'],
+    prosper:['Money','Work','Success','Wealth'],
+    connect:['Partner','Family','Friends','Sisters']
+  };
+  var LEVELS = ['Waiting','Seed','Sprout','Bloom','Radiant'];
+  function lastPractice(slug){ try{ var m=JSON.parse(localStorage.getItem('hv_practice')||'{}'); return m[slug]||0; }catch(e){ return 0; } }
+  function markPractice(slug){ if(!slug) return; try{ var m=JSON.parse(localStorage.getItem('hv_practice')||'{}'); m[slug]=Date.now(); localStorage.setItem('hv_practice',JSON.stringify(m)); }catch(e){} }
+  // light of a finished ritual: full for 2 weeks after practice, then dims slowly to 40%, never out
+  function glow(slug){
+    var t=lastPractice(slug); if(!t){ markPractice(slug); return 1; }
+    var days=(Date.now()-t)/864e5; if(days<=14) return 1; return Math.max(0.4, 1-(days-14)/46*0.6);
+  }
+  function moonValue(k,m){ // 0..1
+    if (m==='Sisters') return S.current?1:(S.completed.length?0.6:0);
+    var v=0; RIT.forEach(function(r){ if(r.p!==k || r.moons.indexOf(m)===-1) return;
+      if (r.slug===S.current) v=Math.max(v, 0.25+0.75*S.pct);
+      else if (S.completed.indexOf(r.slug)!==-1) v=Math.max(v, glow(r.slug)); });
+    return v;
+  }
+  function moonSource(k,m){ if(m==='Sisters') return 'your Ritual Sister and the gatherings'; var r=RIT.filter(function(r){return r.p===k&&r.moons.indexOf(m)!==-1;})[0]; return r?r.name:null; }
+  function pillarFill(k){ var ms=PMOONS[k]; if(!ms) return 0; var t=0; ms.forEach(function(m){ t+=moonValue(k,m); }); return t/ms.length; }
+  function pillarLevel(k){ var ms=PMOONS[k]; var n=ms.filter(function(m){ return moonValue(k,m)>=0.5; }).length; return LEVELS[n]; }
   var ACTIVE = ['quiet-abundance','mindful-eating','energised-mornings'];
   var PICK = {purpose:'im-enough', nourish:'mindful-eating', move:'energised-mornings', prosper:'quiet-abundance', connect:'sacred-connection'};
 
@@ -4312,7 +4345,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
   function ograd(X,G,p){ // gradient stroke around an orbit
     if (X.createConicGradient){ var g=X.createConicGradient(0,G.cx,G.cy); g.addColorStop(0,p.soft); g.addColorStop(0.5,p.col); g.addColorStop(1,p.soft); return g; }
     var l=X.createLinearGradient(G.cx-G.R*p.r,0,G.cx+G.R*p.r,0); l.addColorStop(0,p.soft); l.addColorStop(1,p.col); return l; }
-  function lit(k){ return RIT.some(function(r){ return r.p===k && (r.slug===S.current || S.completed.indexOf(r.slug)!==-1); }); }
+  function lit(k){ return pillarFill(k)>0; }
   function iconFor(slug){ var r=(typeof RITUALS!=='undefined')&&RITUALS[slug]; return r ? r.icon : '&#10022;'; }
 
   // ── Canvas ──
@@ -4380,9 +4413,9 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     // orbits
     PILLARS.forEach(function(p){
       var on=lit(p.key), al=alphaFor(p.key)*A;
-      var og=ograd(X,G,p);
-      if (on){ X.globalAlpha=0.22*al; X.strokeStyle=og; X.lineWidth=9; X.beginPath(); X.ellipse(G.cx,G.cy,G.R*p.r,G.R*p.r*G.k,0,0,6.283); X.stroke(); }
-      X.globalAlpha=(on?1:0.55)*al; X.strokeStyle=og; X.lineWidth=on?2.4:1.4;
+      var og=ograd(X,G,p), f=pillarFill(p.key);
+      if (on){ X.globalAlpha=(0.08+0.3*f)*al; X.strokeStyle=og; X.lineWidth=9; X.beginPath(); X.ellipse(G.cx,G.cy,G.R*p.r,G.R*p.r*G.k,0,0,6.283); X.stroke(); }
+      X.globalAlpha=(on?0.6+0.4*f:0.5)*al; X.strokeStyle=og; X.lineWidth=on?1.4+2.6*f:1.3;
       X.beginPath(); X.ellipse(G.cx,G.cy,G.R*p.r,G.R*p.r*G.k,0,0,6.283); X.stroke();
       if (V.focus===p.key){ // travelling light along focused orbit
         var th=t*0.9; X.globalAlpha=A; X.fillStyle=p.col; X.shadowColor=p.col; X.shadowBlur=12;
@@ -4499,18 +4532,24 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
       var R=(typeof RITUALS!=='undefined'&&RITUALS[r.slug])||{};
       var d=R.desc||''; if (d.length>190) d=d.slice(0,186).replace(/\s\S*$/,'')+'…';
       var btn = st==='current' ? '<button class="hv-sheet-btn" onclick="hvBeginCurrent()">'+(S.day>1?'Continue · Day '+S.day:'Begin today')+' &#8594;</button>'
-        : st==='done' ? '<button class="hv-sheet-btn" onclick="selectRitual(\''+r.slug+'\')">Practice again &#8594;</button>'
+        : st==='done' ? '<button class="hv-sheet-btn" onclick="hvPracticeAgain(\''+r.slug+'\')">Practice again &#8594;</button>'
         : st==='open' ? '<button class="hv-sheet-btn" onclick="selectRitual(\''+r.slug+'\')">Start this ritual &#8594;</button>'
         : '<button class="hv-sheet-btn soft" onclick="showToast(\'We\\\'ll let you know the moment it opens ✦\')">Coming soon · notify me</button>';
       var lab={current:'Your current ritual',done:'Completed · still glowing',open:'Ready when you are',soon:'Coming soon'}[st];
       h='<div class="hv-sheet-k" style="color:'+col+'">'+esc(pn)+' · '+lab+'</div><div class="hv-sheet-t">'+esc(r.name)+'</div><div class="hv-sheet-d">'+esc(d)+'</div>'
-        +'<div class="hv-moons">'+r.moons.map(function(m){return '<span class="hv-moon">☾ '+esc(m)+'</span>';}).join('')+'</div>'+btn;
+        +(r.p!=='protect'?'<div class="hv-sheet-d" style="margin-top:10px;font-size:11px">Lights '+r.moons.length+' of '+PMOONS[r.p].length+' moons of '+PBY[r.p].name+':</div>':'')
+        +'<div class="hv-moons">'+r.moons.map(function(m){return '<span class="hv-moon">☾ '+esc(m)+'</span>';}).join('')+'</div>'
+        +(st==='done'&&glow(r.slug)<1?'<div class="hv-sheet-d" style="font-size:11px;color:#b07a45">Its light is dimming. Practice it again to make it shine.</div>':'')+btn;
     } else if (sel.type==='sun'){
       h='<div class="hv-sheet-k" style="color:#8a6bc4">The centre of your sky</div><div class="hv-sheet-t">Purpose + Ground</div><div class="hv-sheet-d">Everything orbits your purpose. Ground is the breath and meditation at the start of every ritual, the light that keeps each orbit steady. Watch the sun breathe: in for four, out for four.</div>';
     } else if (sel.type==='pillar'){
       var p=PBY[sel.key]; var rs=RIT.filter(function(r){return r.p===p.key;});
-      h='<div class="hv-sheet-k" style="color:'+p.col+'">'+(lit(p.key)?'Glowing orbit':'Waiting to glow')+'</div><div class="hv-sheet-t">'+p.name+'</div><div class="hv-sheet-d">'+esc(p.desc)+'</div>'
-        +'<div class="hv-moons">'+rs.map(function(r){ var s=status(r.slug); return '<span class="hv-moon" style="cursor:pointer" onclick="hvOpenPlanet(\''+r.slug+'\')">'+(s==='soon'?'○ ':'● ')+esc(r.name)+'</span>'; }).join('')+'</div>';
+      var lv=pillarLevel(p.key), pf=Math.round(pillarFill(p.key)*100);
+      h='<div class="hv-sheet-k" style="color:'+p.col+'">'+lv+' · '+pf+'% lit</div><div class="hv-sheet-t">'+p.name+'</div><div class="hv-sheet-d">'+esc(p.desc)+'</div>'
+        +'<div class="hv-mlist">'+PMOONS[p.key].map(function(m){ var v=moonValue(p.key,m), src=moonSource(p.key,m), rs2=src&&RIT.filter(function(r){return r.name===src;})[0];
+          var note = v>=0.99?'Shining':v>0?(v<0.5?'Starting to glow':'Dimming · practice to relight'):(src?'Lit by '+src:'A new ritual is coming');
+          if (v>0 && v<0.99 && rs2 && rs2.slug===S.current) note='Growing with you';
+          return '<div class="hv-mrow"'+(rs2?' onclick="hvOpenPlanet(\''+rs2.slug+'\')"':'')+'><i style="background:'+(v>0?pgrad(p.key,135):'#fff')+';opacity:'+(v>0?(0.35+0.65*v):1)+';border:1px '+(v>0?'solid transparent':'dashed '+p.col)+'"></i><b>'+esc(m)+'</b><span>'+esc(note)+'</span></div>'; }).join('')+'</div>';
     } else if (sel.type==='sister'){
       var mine=S.current&&RITUALS[S.current]&&RITUALS[S.current].sister&&RITUALS[S.current].sister.name===sel.sis.n;
       var rr=RBY[sel.sis.slug];
@@ -4604,10 +4643,11 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     var orbits=PILLARS.filter(function(p){return lit(p.key);}).length;
     $('hvStatDays').textContent=S.day; $('hvStatRituals').textContent=S.completed.length; $('hvStatOrbits').innerHTML=orbits+'<small>/5</small>'; $('hvBalanceNum').textContent=orbits;
     $('hvBars').innerHTML=PILLARS.map(function(p){
-      var v=0; RIT.forEach(function(r){ if(r.p!==p.key) return; if(S.completed.indexOf(r.slug)!==-1) v=Math.max(v,1); else if(r.slug===S.current) v=Math.max(v,S.pct); });
-      return '<div class="hv-bar-row"><span>'+p.name+'</span><div class="hv-bar-track"><div class="hv-bar-fill" data-w="'+Math.round(v*100)+'" style="background:'+pgrad(p.key,90)+'"></div></div><span class="hv-bar-pct">'+Math.round(v*100)+'%</span></div>';
+      var v=pillarFill(p.key), lv=pillarLevel(p.key);
+      var dots=PMOONS[p.key].map(function(m){ var mv=moonValue(p.key,m); return '<i style="background:'+(mv>0?pgrad(p.key,135):'transparent')+';opacity:'+(mv>0?0.35+0.65*mv:1)+';border:1px '+(mv>0?'solid transparent':'dashed rgba(4,65,71,.25)')+'"></i>'; }).join('');
+      return '<div class="hv-bar-row" onclick="hvFocus(\''+p.key+'\');document.querySelector(\'.hv-universe\').scrollIntoView({behavior:\'smooth\'})"><span>'+p.name+'<em>'+lv+'</em></span><div class="hv-bar-track"><div class="hv-bar-fill" data-w="'+Math.round(v*100)+'" style="background:'+pgrad(p.key,90)+'"></div></div><span class="hv-bar-moons">'+dots+'</span></div>';
     }).join('');
-    setTimeout(function(){ document.querySelectorAll('.hv-bar-fill').forEach(function(b){ b.style.width=Math.max(2,+b.getAttribute('data-w'))+'%'; }); },120);
+    setTimeout(function(){ document.querySelectorAll('.hv-bar-fill').forEach(function(b){ var w=+b.getAttribute('data-w'); b.style.width=(w?Math.max(3,w):0)+'%'; }); },120);
     // my rituals
     var order=[]; if(S.current) order.push(S.current);
     S.completed.forEach(function(s){ if(order.indexOf(s)===-1) order.push(s); });
@@ -4639,7 +4679,8 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     $('hvUniTitle').textContent = m==='galaxy'?'A galaxy of sisters':'Every pillar orbits you';
     $('hvUniLead').textContent = m==='galaxy'?'Every star is a sister practicing with you':'Tap a planet \u00b7 drag to spin';
   };
-  window.hvBeginCurrent=function(){ if (S.current) { goToRitual(); } else { var q=$('hvQuiz'); if(q) q.scrollIntoView({behavior:'smooth',block:'start'}); } };
+  window.hvPracticeAgain=function(slug){ markPractice(slug); selectRitual(slug); };
+  window.hvBeginCurrent=function(){ if (S.current) { markPractice(S.current); goToRitual(); } else { var q=$('hvQuiz'); if(q) q.scrollIntoView({behavior:'smooth',block:'start'}); } };
   window.hvOpenSister=function(){ jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]')); var b=document.querySelector('.cm-tab-btn:last-child'); if(typeof cmTab==='function'&&b) cmTab('buddy',b); };
 
   function init(){
