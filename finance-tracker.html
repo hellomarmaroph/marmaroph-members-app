@@ -284,6 +284,136 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
+
+/* ═══ Quiet Ledger v2 — four levels ═══ */
+:root{--need:#2fa69a;--happy:#c98458;--show:#b07ad6;--gold-soft:rgba(212,179,102,.45)}
+.hide{display:none!important}
+.lv-path{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 16px 14px;position:relative}
+.lv-path::before{content:'';position:absolute;left:24px;right:24px;top:17px;height:1px;background:linear-gradient(90deg,rgba(212,179,102,.5),rgba(255,255,255,.08))}
+.lv-step{position:relative;z-index:1;width:25%;text-align:center}
+.lv-dot{width:34px;height:34px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:16px;border:1px solid rgba(255,255,255,.14);background:#0b1026;color:rgba(255,255,255,.35)}
+.lv-step.done .lv-dot{background:rgba(212,179,102,.18);border-color:var(--gold);color:var(--gold)}
+.lv-step.now .lv-dot{background:linear-gradient(135deg,#e8c96e,var(--gold));color:#0b1026;border-color:var(--gold);box-shadow:0 0 18px rgba(212,179,102,.45)}
+.lv-step.horizon .lv-dot{border-style:dashed}
+.lv-name{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);line-height:1.4}
+.lv-step.now .lv-name{color:var(--gold)}
+.goal-card{background:linear-gradient(145deg,rgba(212,179,102,.08),rgba(107,159,212,.05));border:1px solid rgba(212,179,102,.22);border-radius:20px;padding:20px 18px;margin:0 16px 14px;text-align:center}
+.goal-eye{font-size:8.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.goal-title{font-family:var(--serif);font-style:italic;font-size:22px;color:#fff;margin:4px 0 2px}
+.goal-sub{font-size:11px;color:rgba(255,255,255,.45);line-height:1.55}
+.goal-ring{display:block;margin:12px auto 4px}
+.goal-next{font-size:10px;color:rgba(255,255,255,.35);margin-top:8px;letter-spacing:.04em}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 16px 12px}
+.mg-cell{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:10px 6px;text-align:center}
+.mg-val{font-family:var(--serif);font-size:18px;color:#fff}
+.mg-lbl{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:2px}
+.sort-cta{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,rgba(212,179,102,.1),rgba(224,96,126,.06));border:1px solid rgba(212,179,102,.25);border-radius:18px;padding:16px;margin:0 16px 12px;cursor:pointer}
+.sort-cta .sc-badge{min-width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#e8c96e,var(--gold));color:#0b1026;font-family:var(--serif);font-size:22px;display:flex;align-items:center;justify-content:center}
+.sort-cta .sc-h{font-size:13px;font-weight:600;color:#fff}
+.sort-cta .sc-d{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.45}
+.row-btns{display:flex;gap:8px;margin:0 16px 12px}
+.row-btns .btn{flex:1;padding:12px 8px;font-size:11px}
+.tx-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--glass);border:1px solid rgba(255,255,255,.05);border-radius:12px;margin:0 16px 6px}
+.tx-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:rgba(255,255,255,.2)}
+.tx-main{flex:1;min-width:0}
+.tx-name{font-size:12px;font-weight:500;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-meta{font-size:9.5px;color:rgba(255,255,255,.35);margin-top:1px}
+.tx-amt{font-size:12px;font-weight:600;color:rgba(255,255,255,.8)}
+.tx-tag{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);cursor:pointer;background:none;font-family:var(--sans)}
+.t-need{color:#7fd8cb!important;border-color:rgba(47,166,154,.5)!important}
+.t-happy{color:#e6ad85!important;border-color:rgba(201,132,88,.5)!important}
+.t-show{color:#d2aef0!important;border-color:rgba(176,122,214,.5)!important}
+.d-need{background:var(--need)}.d-happy{background:var(--happy)}.d-show{background:var(--show)}
+/* share bar */
+.share-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px;margin:10px 0 8px;background:transparent}
+.share-bar div{height:100%;position:relative;min-width:0;cursor:pointer;transition:filter .2s}
+.share-bar div:first-child{border-radius:4px 0 0 4px}.share-bar div:last-child{border-radius:0 4px 4px 0}
+.share-bar div:hover{filter:brightness(1.15)}
+.pie path{cursor:pointer;transition:opacity .2s}.pie path:hover{opacity:.85}
+.share-bar.mini{height:10px;margin:6px 0}
+.share-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sl-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px}
+.sl-k{display:flex;align-items:center;gap:5px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.sl-k i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.sl-p{font-family:var(--serif);font-size:22px;color:#fff;margin-top:2px}
+.sl-a{font-size:10px;color:rgba(255,255,255,.4)}
+.trend-row{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;margin-bottom:6px}
+.trend-m{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.trend-row .share-bar{height:14px;margin:0}
+.tip{position:fixed;z-index:200;pointer-events:none;background:rgba(11,16,38,.96);border:1px solid rgba(212,179,102,.35);border-radius:8px;padding:6px 9px;font-size:11px;color:#fff;white-space:nowrap;transform:translate(-50%,-115%);display:none}
+.reco{display:flex;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:13px 14px;margin:0 16px 8px}
+.reco .r-ic{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(212,179,102,.12);color:var(--gold)}
+.reco .r-h{font-size:12px;font-weight:600;color:#fff;margin-bottom:3px}
+.reco .r-b{font-size:11px;color:rgba(255,255,255,.55);line-height:1.6}
+.reco.warn .r-ic{background:rgba(224,96,126,.14);color:#f08aa2}
+.reco.good .r-ic{background:rgba(80,200,120,.12);color:#7ee0a0}
+.review-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(91,155,224,.12),rgba(212,179,102,.1));border:1px solid rgba(91,155,224,.3);border-radius:16px;padding:14px 16px;margin:0 16px 12px;cursor:pointer}
+.review-banner .rb-h{font-family:var(--serif);font-size:17px;color:#fff}
+.review-banner .rb-d{font-size:10.5px;color:rgba(255,255,255,.5)}
+/* swipe v2 */
+.sw-q{font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(255,255,255,.55);text-align:center;margin:0 28px 6px;line-height:1.5}
+.swipe-card{background:linear-gradient(145deg,#141a37,#0f1532)!important}
+.swipe-card .sc-src{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:3px 8px;margin-top:10px}
+.swipe-card .sc-test{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:14px;line-height:1.5;border-top:1px solid rgba(255,255,255,.06);padding-top:10px}
+.sw-btns{display:flex;justify-content:center;gap:18px;margin:4px 0 10px}
+.sw-btn{width:64px;text-align:center;cursor:pointer;background:none;border:none;font-family:var(--sans)}
+.sw-btn .sb-c{width:56px;height:56px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid;background:rgba(255,255,255,.03);transition:transform .15s}
+.sw-btn:active .sb-c{transform:scale(.9)}
+.sw-btn .sb-l{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.sb-need .sb-c{border-color:var(--need);color:#7fd8cb}
+.sb-show .sb-c{border-color:var(--show);color:#d2aef0;width:46px;height:46px;margin-top:5px}
+.sb-happy .sb-c{border-color:var(--happy);color:#e6ad85}
+.swipe-hint.left{color:#7fd8cb}.swipe-hint.right{color:#e6ad85}.swipe-hint.top{color:#d2aef0}
+.sw-empty{text-align:center;padding:30px 24px}
+/* wallet */
+.wl-tabs{display:flex;gap:6px;margin-bottom:12px}
+.wl-tabs .chip{flex:1;text-align:center}
+.wl-steps{counter-reset:s;list-style:none}
+.wl-steps li{counter-increment:s;position:relative;padding:0 0 10px 30px;font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.6}
+.wl-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:rgba(212,179,102,.14);color:var(--gold);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wl-steps b{color:#fff;font-weight:600}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;background:rgba(255,255,255,.06);border-radius:6px;padding:2px 6px;color:#e8d9b0}
+.dq-opt{padding:13px 14px;border-radius:12px;border:1.5px solid var(--glass-border);background:var(--glass);margin-bottom:8px;cursor:pointer;transition:all .2s}
+.dq-opt.sel{border-color:var(--gold);background:rgba(212,179,102,.09)}
+.dq-opt .dq-h{font-size:12.5px;font-weight:600;color:#fff}
+.dq-opt .dq-d{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:2px}
+.dq-q{font-family:var(--serif);font-size:18px;color:#fff;margin:4px 2px 10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:300;background:rgba(11,16,38,.95);border:1px solid rgba(212,179,102,.35);color:#fff;font-size:12px;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:86%;text-align:center}
+.toast.on{opacity:1}
+.mini-form{display:grid;grid-template-columns:1fr 92px;gap:8px}
+.disc{font-size:9.5px;color:rgba(255,255,255,.28);text-align:center;margin:18px 24px 0;line-height:1.6}
+.dep-row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;margin:0 16px 6px}
+.dep-row .dn{font-size:12px;color:rgba(255,255,255,.85);font-weight:500}
+.dep-row .dm{font-size:9.5px;color:rgba(255,255,255,.35)}
+.dep-row .dv{font-family:var(--serif);font-size:17px;color:var(--gold)}
+.x-btn{background:none;border:none;color:rgba(255,120,120,.45);font-size:11px;cursor:pointer;margin-left:8px}
+.seg{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg div{flex:1;text-align:center;font-size:11px;font-weight:600;padding:9px 4px;border-radius:9px;color:rgba(255,255,255,.5);cursor:pointer}
+.seg div.sel{background:rgba(212,179,102,.16);color:var(--gold)}
+
+.pie-stage{display:flex;justify-content:center;margin:10px 0 14px;position:relative}
+.pie-stage::before{content:'';position:absolute;width:62%;aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(47,166,154,.3),rgba(201,132,88,.14) 45%,transparent 70%);filter:blur(18px);pointer-events:none}
+.pie{position:relative;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.pie path,.pie circle[data-tip]{cursor:pointer;transition:opacity .2s}.pie path:hover{opacity:.88}
+.pie-lbl{fill:#fff;font-family:Montserrat,sans-serif;font-weight:700;paint-order:stroke;stroke:rgba(11,16,38,.35);stroke-width:2px;letter-spacing:.02em}
+.sl-item{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden}
+.sl-item::after{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--c);opacity:.7}
+.sl-k i{border-radius:50%!important;width:9px!important;height:9px!important}
+#monthShare,#rvShare{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%,rgba(212,179,102,.05));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.25);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.flow{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);border-radius:18px;margin:0 16px 12px;padding:6px 16px 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.fl-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(255,255,255,.6)}
+.fl-row b{font-family:var(--serif);font-weight:400;font-size:19px;color:#fff}
+.fl-row:first-child{cursor:pointer}.fl-row i{font-style:normal;opacity:.5}
+.fl-save b{color:var(--gold)}
+.fl-live{border-bottom:none}.fl-live span{color:#fff;font-weight:600}.fl-live b{font-size:24px}
+.rate-pill{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:2px 4px;border-radius:12px;border:1px solid rgba(212,179,102,.35);color:var(--gold);font-size:10px;font-weight:700}
+.rate-pill button{width:18px;height:18px;border-radius:50%;border:none;background:rgba(212,179,102,.15);color:var(--gold);cursor:pointer;font-size:12px;line-height:1}
+.fl-split{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.fl-split>div{text-align:center;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:9px 4px}
+.fl-split .mg-val{font-size:16px}
+.pyf{display:flex;align-items:center;gap:10px}
+.link{background:none;border:none;color:var(--sky);font-size:11px;cursor:pointer;font-family:var(--sans);text-decoration:underline;text-underline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -294,169 +424,143 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 </button>
 <div class="main" id="mainScroll">
 
-<!-- ═══════════════════════════════════════ -->
-<!-- ONBOARDING                              -->
-<!-- ═══════════════════════════════════════ -->
-<div class="view active" id="v-onboard">
-  <div style="padding:32px 18px 0;text-align:center">
+<!-- ═══════════ DIAGNOSIS (levels 1–3) ═══════════ -->
+<div class="view" id="v-diag">
+  <div style="padding:40px 18px 0;text-align:center">
     <img src="img/deco-tiger.png" class="deco-img deco-img-sm gold" alt="" style="margin-bottom:8px;opacity:.15">
     <div class="sec-lbl">QUIET ABUNDANCE</div>
-    <div class="sec-title" style="font-size:28px">Your Quiet Ledger</div>
-    <div class="sec-sub" style="margin-bottom:8px">Independence and freedom start with being in control of your finances</div>
-    <div class="motiv-quote">"A woman who understands her money understands her power."</div>
-    <div class="motiv-attr">The Quiet Abundance Method</div>
+    <div class="sec-title" style="font-size:28px;font-style:italic">Your Quiet Ledger</div>
+    <div class="sec-sub">Three honest questions place you on your level. Each level has one goal, and that goal is the next level.</div>
   </div>
+  <div class="glass" id="dqBox"></div>
+  <div style="padding:0 16px"><button class="btn btn-primary hide" style="width:100%" id="dqNext" onclick="dqContinue()">Continue</button></div>
+</div>
 
-  <div class="glass" style="margin-top:8px">
-    <div class="flbl" style="margin-bottom:10px;font-size:10px;color:rgba(255,255,255,.6)">Do you currently have debt?</div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <div class="chip" style="width:100%;text-align:center" onclick="pickDebt(this,'yes')">Yes, I have debt</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="pickDebt(this,'no')">No, I am debt-free</div>
-    </div>
+<!-- ═══════════ SETUP (income + level basics) ═══════════ -->
+<div class="view" id="v-setup">
+  <div style="padding:40px 18px 6px;text-align:center">
+    <div class="sec-lbl" id="setupEye">LEVEL 1</div>
+    <div class="sec-title" style="font-size:26px;font-style:italic" id="setupTitle">Clear the Weight</div>
+    <div class="sec-sub" id="setupSub"></div>
   </div>
-
-  <!-- Debt type: Good vs Bad -->
-  <div id="debtTypeSection" style="display:none">
-    <div class="heading">Does your debt make you money?</div>
-    <div class="subtext">Not all debt is equal. The question is: does it put money in your pocket or take it out?</div>
-
-    <div style="padding:0 16px">
-      <div class="edu-box" style="margin-bottom:12px">
-        <div class="eb-title" style="color:var(--danger)">Bad debt — takes money out</div>
-        <p>Credit cards, personal loans, buy-now-pay-later, car loans on a car you only drive. This debt costs you money every single month and the thing you bought is losing value. A $5,000 credit card at 24% APR costs $1,200/year in interest alone.</p>
-      </div>
-      <div class="edu-box" style="margin-bottom:14px">
-        <div class="eb-title" style="color:var(--success)">Good debt — puts money in</div>
-        <p>A mortgage on a rental property that earns rent. A business loan for a business that generates income. An investment loan that produces returns higher than the interest. The debt pays for itself and then some.</p>
-      </div>
-    </div>
-
-    <div class="heading" style="font-size:13px">What kind of debt do you have?</div>
-    <div class="subtext">Select all that apply</div>
-    <div style="padding:0 16px;display:flex;flex-direction:column;gap:8px" id="debtTypeList">
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'consumer')"><span style="color:var(--danger)">&#x25CF;</span> Credit cards &amp; personal loans</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'car')"><span style="color:var(--danger)">&#x25CF;</span> Car loan (personal use only)</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'bnpl')"><span style="color:var(--danger)">&#x25CF;</span> Buy-now-pay-later / Afterpay</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'mortgage_home')"><span style="color:rgba(255,255,255,.3)">&#x25CF;</span> Mortgage (home I live in)</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'mortgage_rental')"><span style="color:var(--success)">&#x25CF;</span> Mortgage (rental / income property)</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'business')"><span style="color:var(--success)">&#x25CF;</span> Business loan (generating income)</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'investment')"><span style="color:var(--success)">&#x25CF;</span> Investment loan</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="toggleDebtType(this,'other')"><span style="color:rgba(255,255,255,.3)">&#x25CF;</span> Other debt</div>
-    </div>
-    <div id="otherDebtInput" style="display:none;padding:8px 16px 0">
-      <input class="finp" type="text" id="otherDebtDesc" placeholder="What kind of debt?">
-    </div>
-    <div id="consumerEdu" style="display:none;margin-top:14px">
-      <div class="edu-box" style="border-color:var(--danger)">
-        <div class="eb-title" style="color:var(--danger)">This is your priority</div>
-        <p>Consumer debt, car loans, and buy-now-pay-later are the most dangerous. They carry the highest interest rates (20-30%), and the things you bought with them are losing value every day. The Quiet Abundance method locks your focus here first. No savings goals, no investments, until this weight is lifted.</p>
-        <p style="margin-top:8px;color:var(--gold)">Good debt can wait. Bad debt cannot.</p>
-      </div>
-    </div>
-    <div id="goodDebtEdu" style="display:none;margin-top:14px">
-      <div class="edu-box" style="border-color:var(--success)">
-        <div class="eb-title" style="color:var(--success)">Good debt is a tool, not a burden</div>
-        <p>Your income-producing debt is working for you. A rental mortgage that earns rent, a business loan that generates revenue — these are leveraged investments. Focus on making sure the income always exceeds the repayments.</p>
-      </div>
-    </div>
-    <div style="padding:16px 16px 0">
-      <button class="btn btn-primary" style="width:100%;display:none" id="debtContinueBtn" onclick="completeOnboard()">Continue</button>
-    </div>
-  </div>
-
-  <!-- No debt path -->
-  <div id="noDebtSection" style="display:none">
-    <div class="heading">Do you have a peace fund?</div>
-    <div class="subtext">An emergency fund covering 4-6 months of expenses</div>
-    <div style="padding:0 16px;display:flex;flex-direction:column;gap:8px">
-      <div class="chip" style="width:100%;text-align:center" onclick="pickPeaceFund(this,'no')">Not yet</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="pickPeaceFund(this,'partial')">I have some savings but not 4-6 months</div>
-      <div class="chip" style="width:100%;text-align:center" onclick="pickPeaceFund(this,'yes')">Yes, I have 4-6 months covered</div>
-    </div>
-  </div>
-
-  <!-- Start month -->
-  <div id="monthSection" style="display:none">
-    <div class="heading" style="font-size:15px;letter-spacing:.15em;text-transform:uppercase;font-family:var(--sans);font-weight:700;color:var(--sky)">Choose your starting month</div>
-    <div class="subtext">Select the month and year when your financial journey begins</div>
-    <div class="glass">
-      <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end">
-        <div class="fgrp" style="margin:0"><select class="finp" id="startMonthSel" onchange="updateStartMonth()"></select></div>
-        <div class="fgrp" style="margin:0"><select class="finp" id="startYearSel" onchange="updateStartMonth()" style="width:90px"></select></div>
-      </div>
-    </div>
-    <div style="padding:8px 16px 0">
-      <button class="btn btn-primary" style="width:100%" id="startBtn" onclick="finishOnboard()">Begin my journey ✦</button>
-    </div>
+  <div class="glass">
+    <div class="fgrp"><label class="flbl">Currency</label>
+      <select class="finp" id="suCur">
+        <option value="$">$ US dollar</option><option value="AED ">AED dirham</option><option value="€">€ euro</option><option value="£">£ pound</option><option value="COP ">COP peso</option><option value="A$">A$ Australian dollar</option><option value="C$">C$ Canadian dollar</option><option value="MX$">MX$ Mexican peso</option>
+      </select></div>
+    <div class="fgrp"><label class="flbl">Monthly income, after tax</label><input class="finp" type="number" inputmode="decimal" id="suIncome" placeholder="Your salary and any regular income"></div>
+    <div class="fgrp"><label class="flbl">Pay yourself first</label>
+      <div class="pyf"><input type="range" class="proj-slider" min="10" max="50" step="5" value="10" id="suRate" oninput="suRatePreview()"><div class="proj-val" id="suRateVal">10%</div></div>
+      <div class="subtext" style="margin:6px 0 0" id="suRateTxt">At least 10% of your income saves itself on payday. You live on the rest.</div></div>
+    <div id="setupLevelFields"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="finishSetup()">Begin my ledger ✦</button>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════ -->
-<!-- SWIPE CARD GAME                          -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ═══════════ HOME ═══════════ -->
+<div class="view" id="v-home">
+  <div style="padding:44px 18px 8px;text-align:center">
+    <div class="sec-lbl">QUIET ABUNDANCE</div>
+    <div class="sec-title" style="font-size:26px;font-style:italic">Your Quiet Ledger</div>
+  </div>
+  <div class="lv-path" id="lvPath"></div>
+  <div id="levelUpBox"></div>
+  <div id="goalCard"></div>
+  <div id="reviewBanner"></div>
+
+  <div class="heading">This month</div>
+  <div class="subtext" id="monthLabel"></div>
+  <div id="monthGrid"></div>
+  <div class="glass" style="padding:14px 16px" id="monthShare"></div>
+
+  <div id="sortCta"></div>
+  <div class="row-btns">
+    <button class="btn btn-ghost" onclick="openAdd()">＋ Add expense</button>
+    <button class="btn btn-ghost" style="border-color:rgba(212,179,102,.35);color:var(--gold)" onclick="document.getElementById('walletFile').click()">⟳ Sync wallet</button>
+  </div>
+  <input type="file" id="walletFile" accept=".txt,.csv,text/plain,text/csv" class="hide" onchange="handleWalletFile(this)">
+  <div class="glass hide" id="addBox">
+    <div class="mini-form" style="margin-bottom:8px">
+      <input class="finp" type="text" id="addDesc" placeholder="What was it?">
+      <input class="finp" type="number" inputmode="decimal" id="addAmt" placeholder="Amount">
+    </div>
+    <div class="fgrp"><input class="finp" type="date" id="addDate"></div>
+    <button class="btn btn-primary" style="width:100%" onclick="addManual()">Add to today's sort</button>
+  </div>
+
+  <div class="heading">Daily list</div>
+  <div class="subtext">tap a label to change it</div>
+  <div id="txList"></div>
+
+  <div id="levelTools"></div>
+
+  <div class="heading">Connect your wallet</div>
+  <div class="subtext">every Apple Pay or Google Wallet tap, logged for you</div>
+  <div class="glass" id="walletBox"></div>
+  <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
+
+  <div class="row-btns" style="margin-top:6px">
+    <button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button>
+    <button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button>
+  </div>
+  <div class="disc">The Quiet Ledger is education and self-reflection, not financial advice. Everything stays on your phone.</div>
+  <footer>Marmaroph Home &amp; Living</footer>
+</div>
+
+<!-- ═══════════ SWIPE SORT ═══════════ -->
 <div class="view" id="v-swipe">
-  <div style="padding:48px 18px 12px;text-align:center">
-    <div class="sec-lbl">EXPENSE SORTER</div>
-    <div class="sec-title">Know Your Spending</div>
-    <div class="subtext" style="margin-top:4px">Swipe each expense to categorize it</div>
+  <div style="padding:44px 18px 6px;text-align:center">
+    <div class="sec-lbl">TODAY'S SORT</div>
+    <div class="sec-title" style="font-style:italic">Need, joy or show?</div>
   </div>
-
-  <div class="swipe-dir">
-    <div class="swipe-dir-item" id="sd-happy"><div class="sdi-icon">&#x2190;</div>Happy</div>
-    <div class="swipe-dir-item" id="sd-fixed"><div class="sdi-icon">&#x2191;</div>Fixed</div>
-    <div class="swipe-dir-item" id="sd-showoff"><div class="sdi-icon">&#x2192;</div>Show-off</div>
-  </div>
-
+  <div class="sw-q">If you couldn't post it, would you still buy it?</div>
   <div class="swipe-counter" id="swipeCounter">0 / 0</div>
   <div class="swipe-progress"><div class="swipe-progress-fill" id="swipeProgressFill" style="width:0"></div></div>
-
-  <div class="swipe-arena">
-    <div class="swipe-stack" id="swipeStack">
-      <div class="swipe-hint top" id="hintTop">FIXED</div>
-      <div class="swipe-hint left" id="hintLeft">HAPPY</div>
-      <div class="swipe-hint right" id="hintRight">SHOW-OFF</div>
+  <div class="swipe-arena" style="height:330px">
+    <div class="swipe-stack" id="swipeStack" style="height:300px">
+      <div class="swipe-hint top" id="hintTop">SHOW-OFF</div>
+      <div class="swipe-hint left" id="hintLeft">NEED</div>
+      <div class="swipe-hint right" id="hintRight">MAKES ME HAPPY</div>
     </div>
   </div>
-
-  <div style="padding:16px;text-align:center">
-    <div class="edu-box" style="margin-bottom:12px">
-      <div class="eb-title">How to sort</div>
-      <p><b style="color:var(--sky)">Fixed</b> (swipe up) &mdash; Rent, bills, insurance. Non-negotiable.</p>
-      <p style="margin-top:4px"><b style="color:var(--success)">Happy</b> (swipe left) &mdash; Genuinely makes you happy, Instagram or not.</p>
-      <p style="margin-top:4px"><b style="color:var(--danger)">Show-off</b> (swipe right) &mdash; If you couldn't post it, would you still buy it?</p>
-    </div>
+  <div id="swBtns" class="sw-btns">
+    <button class="sw-btn sb-need" onclick="swipeBtn('need')"><div class="sb-c">←</div><div class="sb-l">Need</div></button>
+    <button class="sw-btn sb-show" onclick="swipeBtn('show')"><div class="sb-c">↑</div><div class="sb-l">Show-off</div></button>
+    <button class="sw-btn sb-happy" onclick="swipeBtn('happy')"><div class="sb-c">→</div><div class="sb-l">Makes me happy</div></button>
   </div>
-
-  <!-- Results shown after all cards swiped -->
-  <div id="swipeResults" style="display:none;padding:0 16px 24px">
-    <div class="heading" style="margin-top:0">Your Spending DNA</div>
-    <div class="subtext">here is how your money flows</div>
-    <div id="srBar"></div>
-    <div id="srLegend"></div>
-    <div id="srFixed"></div>
-    <div id="srHappy"></div>
-    <div id="srShowoff"></div>
-    <div id="srInsight"></div>
-    <div style="margin-top:16px">
-      <button class="btn btn-primary" style="width:100%" onclick="finishSwipe()">Save &amp; return to ledger</button>
-    </div>
-  </div>
-
-  <div style="padding:0 16px 20px">
-    <button class="btn btn-ghost" style="width:100%" onclick="cancelSwipe()">Back to ledger</button>
-  </div>
+  <div style="text-align:center;margin-bottom:8px"><button class="link" id="undoBtn" onclick="undoSwipe()">Undo last</button></div>
+  <div id="swDone"></div>
+  <div style="padding:6px 16px 24px"><button class="btn btn-ghost" style="width:100%" onclick="goHome()">Back to my ledger</button></div>
 </div>
 
-<!-- ═══════════════════════════════════════ -->
-<!-- STATEMENT IMPORT                         -->
-<!-- ═══════════════════════════════════════ -->
+<!-- ═══════════ MONTH REVIEW ═══════════ -->
+<div class="view" id="v-review">
+  <div style="padding:44px 18px 6px;text-align:center">
+    <div class="sec-lbl">MONTH REVIEW</div>
+    <div class="sec-title" style="font-style:italic;font-size:26px" id="rvTitle"></div>
+  </div>
+  <div style="padding:0 16px 10px"><select class="finp" id="rvMonth" onchange="openReview(this.value)"></select></div>
+  <div class="glass" id="rvShare"></div>
+  <div class="month-grid" id="rvGrid"></div>
+  <div class="heading">What your month says</div>
+  <div class="subtext" id="rvLevelLine"></div>
+  <div id="rvRecos"></div>
+  <div class="heading">Last months</div>
+  <div class="subtext">share of spending, month by month</div>
+  <div class="glass" id="rvTrend"></div>
+  <div id="rvShow"></div>
+  <div style="padding:8px 16px 0"><button class="btn btn-primary" style="width:100%" onclick="markReviewed()">Close the month ✦</button></div>
+  <div class="disc">Recommendations are educational and based only on what you logged. They are not financial advice.</div>
+  <div style="padding:10px 16px 30px"><button class="btn btn-ghost" style="width:100%" onclick="goHome()">Back to my ledger</button></div>
+</div>
+
+<!-- ═══════════ STATEMENT IMPORT ═══════════ -->
 <div class="view" id="v-import">
   <div style="padding:48px 18px 12px;text-align:center">
     <div class="sec-lbl">BANK STATEMENT</div>
     <div class="sec-title">Import Your Expenses</div>
     <div class="subtext" style="margin-top:4px">Upload a CSV or PDF bank statement</div>
   </div>
-
   <div style="padding:0 16px">
     <div class="import-drop" id="importDrop" onclick="document.getElementById('importFile').click()">
       <div class="id-icon">&#x1F4C4;</div>
@@ -465,317 +569,643 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
     </div>
     <input type="file" id="importFile" accept=".csv,.pdf" style="display:none" onchange="handleImportFile(this)">
   </div>
-
   <div id="importStatus" style="padding:0 16px"></div>
   <div id="importPreview" style="padding:0 16px"></div>
-
   <div style="padding:0 16px">
-    <div class="edu-box" style="margin-top:16px">
+    <div class="edu-box" style="margin-top:16px;margin-left:0;margin-right:0">
       <div class="eb-title">Your data stays private</div>
-      <p>Everything is processed on your phone. No data is uploaded to any server. Your bank statement never leaves your device.</p>
-    </div>
-
-    <div class="edu-box" style="margin-top:8px">
-      <div class="eb-title">Supported formats</div>
-      <p><b style="color:var(--sky)">CSV</b> — Most banks let you export transactions as CSV. Look for "Download" or "Export" in your banking app.</p>
-      <p style="margin-top:4px"><b style="color:var(--gold)">PDF</b> — Monthly statements in PDF format. We extract the transaction lines automatically.</p>
+      <p>Everything is processed on your phone. Your bank statement never leaves your device.</p>
     </div>
   </div>
-
   <div id="importActions" style="display:none;padding:16px">
-    <button class="btn btn-primary" style="width:100%;margin-bottom:8px" onclick="importToSwipe()">Categorize these expenses &#x2728;</button>
-    <button class="btn btn-ghost" style="width:100%" onclick="importToDaily()">Add to daily tracker</button>
+    <button class="btn btn-primary" style="width:100%" onclick="importToSort()">Add these to my sort ✦</button>
   </div>
-
   <div style="padding:0 16px 20px">
-    <button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="showTracker()">Back to ledger</button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="goHome()">Back to my ledger</button>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════ -->
-<!-- MAIN TRACKER                            -->
-<!-- ═══════════════════════════════════════ -->
-<div class="view" id="v-tracker">
-  <div style="padding:48px 18px 12px;text-align:center">
-    <div class="sec-lbl">QUIET ABUNDANCE</div>
-    <div class="sec-title" id="trackerTitle">Your Quiet Ledger</div>
-  </div>
-
-  <!-- ══ TIER A: Debt Freedom ══ -->
-  <div class="view" id="tier-A">
-    <div class="deco-section"><img src="img/deco-tiger.png" class="deco-img gold" alt="" style="max-width:140px;opacity:.1"></div>
-    <div class="motiv-quote">"Every dollar you pay off is a step closer to the woman you are becoming."</div>
-    <div class="motiv-attr">Your Debt Freedom Journey</div>
-    <div id="debtGoalTop"></div>
-
-    <!-- Freedom Timeline -->
-    <div class="heading">Your Freedom Timeline</div>
-    <div class="subtext">when each debt disappears</div>
-    <div class="tl tl-gold" id="debtTimeline"></div>
-    <div id="debtProjection"></div>
-
-    <!-- Income & Expenses -->
-    <div class="heading">Monthly Overview</div>
-    <div class="subtext">your income and fixed expenses</div>
-    <div class="glass">
-      <div class="fgrp"><label class="flbl">Monthly Income ($)</label><input class="finp" type="number" id="aIncome" placeholder="After tax" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Monthly Fixed Expenses ($)</label><input class="finp" type="number" id="aExpenses" placeholder="Rent, utilities, food, transport..." onchange="saveFinData()"></div>
-      <div id="aSurplusViz"></div>
-    </div>
-
-    <!-- Debts list -->
-    <div class="heading">Your Debts</div>
-    <div class="subtext">list every consumer debt with its interest rate</div>
-    <div id="debtsList"></div>
-    <div class="glass" id="addDebtForm">
-      <div class="fgrp"><label class="flbl">Debt name</label><input class="finp" type="text" id="dName" placeholder="e.g. Chase Visa, Car loan..."></div>
-      <div class="fgrp"><label class="flbl">This debt...</label>
-        <div style="display:flex;gap:6px;margin-top:4px">
-          <button class="chip sel" id="dKindBad" onclick="pickDebtKind('bad')" style="flex:1;text-align:center;border-color:var(--danger);color:var(--danger)">Takes money out</button>
-          <button class="chip" id="dKindGood" onclick="pickDebtKind('good')" style="flex:1;text-align:center;border-color:var(--success);color:var(--success)">Puts money in</button>
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div class="fgrp"><label class="flbl">Balance ($)</label><input class="finp" type="number" id="dBalance" placeholder="Owed"></div>
-        <div class="fgrp"><label class="flbl">Interest rate (%)</label><input class="finp" type="number" id="dRate" placeholder="APR" step="0.1"></div>
-      </div>
-      <div class="fgrp"><label class="flbl">Minimum payment ($)</label><input class="finp" type="number" id="dMinPay" placeholder="Monthly minimum"></div>
-      <button class="btn btn-ghost" style="width:100%" onclick="addDebt()">Add this debt</button>
-    </div>
-
-    <div class="rate-info">
-      <div class="ri-title">Understanding your interest</div>
-      <p>Credit cards typically charge 20-30% APR. Personal loans 8-15%. Car loans 5-10%. The higher the rate, the more urgently that debt needs to go. We attack the highest-rate debt first (avalanche method) while making minimums on everything else.</p>
-    </div>
-
-    <!-- Monthly payments -->
-    <div class="heading">Monthly Payment Progress</div>
-    <div class="subtext">track what you have paid this month</div>
-    <div id="monthlyPayments"></div>
-
-    <!-- Daily spending -->
-    <div class="heading">Daily Spending</div>
-    <div class="subtext">every dollar tracked is a dollar chosen</div>
-    <div style="padding:0 16px 8px;display:flex;gap:6px"><button class="btn btn-ghost" style="flex:1;border-color:var(--gold);color:var(--gold)" onclick="startSwipeGame()">&#x2728; Categorize</button><button class="btn btn-ghost" style="flex:1;border-color:var(--sky);color:var(--sky)" onclick="showView('v-import')">&#x1F4C4; Import Statement</button></div>
-    <div id="dailyTrackerA"></div>
-
-    <!-- AI Plan -->
-    <div class="deco-section" style="padding-top:12px"><img src="img/deco-leopard.png" class="deco-img gold deco-img-sm" alt="" style="opacity:.06;max-width:80px"></div>
-    <div style="padding:8px 16px 0">
-      <button class="btn btn-primary" style="width:100%" onclick="generatePlan('A')">Generate My Debt Freedom Plan</button>
-    </div>
-    <div id="planA"></div>
-  </div>
-
-  <!-- ══ TIER B: Peace Fund ══ -->
-  <div class="view" id="tier-B">
-    <div class="deco-section"><img src="img/deco-leopard.png" class="deco-img gold" alt="" style="max-width:140px;opacity:.1"></div>
-    <div class="motiv-quote">"Peace is not the absence of problems. It is the presence of a fund that says: I am ready."</div>
-    <div class="motiv-attr">Your Peace Fund Journey</div>
-    <div id="peaceFundGoal"></div>
-
-    <!-- Peace Fund Timeline -->
-    <div class="heading">Your Peace Timeline</div>
-    <div class="subtext">building your financial safety net</div>
-    <div class="tl tl-sky" id="peaceTimeline"></div>
-    <div id="peaceProjection"></div>
-
-    <!-- Income & Expenses -->
-    <div class="heading">Monthly Overview</div>
-    <div class="subtext">your complete financial picture</div>
-    <div class="glass">
-      <div class="fgrp"><label class="flbl">Monthly Income ($)</label><input class="finp" type="number" id="bIncome" placeholder="After tax" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Monthly Expenses ($)</label><input class="finp" type="number" id="bExpenses" placeholder="All monthly expenses" onchange="saveFinData()"></div>
-      <div id="bSurplusViz"></div>
-    </div>
-
-    <!-- Savings -->
-    <div class="heading">The 10% Rule</div>
-    <div class="subtext">a part of all you earn is yours to keep</div>
-    <div class="edu-box">
-      <div class="eb-title">Automate your peace</div>
-      <p>Set up an automatic transfer of at least 10% of your income on payday. This is not optional spending money. This is your peace fund. The money that lets you sleep at night.</p>
-    </div>
-    <div class="glass">
-      <div class="fgrp"><label class="flbl">Current Peace Fund Balance ($)</label><input class="finp" type="number" id="bSavings" placeholder="Emergency savings" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Monthly Auto-Save Amount ($)</label><input class="finp" type="number" id="bAutoSave" placeholder="10% of income recommended" onchange="saveFinData()"></div>
-      <div id="peaceFundRing"></div>
-    </div>
-
-    <!-- Investments -->
-    <div class="heading">Investments</div>
-    <div class="subtext">growing your money intentionally</div>
-    <div class="glass">
-      <div class="fgrp"><label class="flbl">Total Invested ($)</label><input class="finp" type="number" id="bInvested" placeholder="All investment accounts" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Risk Profile</label>
-        <select class="finp" id="bRisk" onchange="F.riskProfile=this.value;sv()">
-          <option value="">Select...</option>
-          <option value="conservative">Conservative</option>
-          <option value="moderate">Moderate</option>
-          <option value="aggressive">Aggressive</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Assets -->
-    <div class="heading">Assets</div>
-    <div class="subtext">what you own and whether it earns or costs</div>
-    <div id="assetsList"></div>
-    <div class="glass">
-      <div class="fgrp"><label class="flbl">Asset name</label><input class="finp" type="text" id="asName" placeholder="e.g. Car, Home, Business..."></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div class="fgrp"><label class="flbl">Value ($)</label><input class="finp" type="number" id="asValue" placeholder="Current value"></div>
-        <div class="fgrp"><label class="flbl">Type</label>
-          <select class="finp" id="asType"><option value="">Select...</option><option value="income">Income-producing</option><option value="cost">Money-taking</option><option value="neutral">Neutral</option></select>
-        </div>
-      </div>
-      <button class="btn btn-ghost" style="width:100%" onclick="addAsset()">Add asset</button>
-    </div>
-
-    <!-- Daily spending -->
-    <div class="heading">Daily Spending</div>
-    <div class="subtext">mindful money, peaceful mind</div>
-    <div style="padding:0 16px 8px;display:flex;gap:6px"><button class="btn btn-ghost" style="flex:1;border-color:var(--gold);color:var(--gold)" onclick="startSwipeGame()">&#x2728; Categorize</button><button class="btn btn-ghost" style="flex:1;border-color:var(--sky);color:var(--sky)" onclick="showView('v-import')">&#x1F4C4; Import Statement</button></div>
-    <div id="dailyTrackerB"></div>
-
-    <!-- AI Plan -->
-    <div class="deco-section" style="padding-top:12px"><img src="img/deco-koi.png" class="deco-img gold deco-img-sm" alt="" style="opacity:.06;max-width:80px"></div>
-    <div style="padding:8px 16px 0">
-      <button class="btn btn-sky" style="width:100%" onclick="generatePlan('B')">Generate My Peace Fund Plan</button>
-    </div>
-    <div id="planB"></div>
-  </div>
-
-  <!-- ══ TIER C: Wealth Building ══ -->
-  <div class="view" id="tier-C">
-    <div class="deco-section"><img src="img/deco-koi.png" class="deco-img gold" alt="" style="max-width:160px;opacity:.12"></div>
-    <div class="motiv-quote">"Wealth is not about having a lot. It is about having enough to live on your own terms."</div>
-    <div class="motiv-attr">Your Wealth Building Journey</div>
-    <div id="wealthGoalTop"></div>
-
-    <!-- Wealth Timeline -->
-    <div class="heading">Your Wealth Timeline</div>
-    <div class="subtext">milestones on the way to your goal</div>
-    <div class="tl tl-green" id="wealthTimeline"></div>
-    <div id="wealthProjection"></div>
-
-    <!-- Dashboard -->
-    <div class="heading">Wealth Dashboard</div>
-    <div class="subtext">your complete financial universe</div>
-    <div id="wealthStats"></div>
-
-    <!-- Custom goal -->
-    <div class="heading">Your Wealth Goal</div>
-    <div class="subtext">what are you building toward?</div>
-    <div class="glass" id="wealthGoalForm">
-      <div class="fgrp"><label class="flbl">Goal name</label><input class="finp" type="text" id="wGoalName" placeholder="e.g. Retire at 55, Buy rental property..."></div>
-      <div class="fgrp"><label class="flbl">Target amount ($)</label><input class="finp" type="number" id="wGoalTarget" placeholder="Your number"></div>
-      <div class="fgrp"><label class="flbl">Timeline (years)</label><input class="finp" type="number" id="wGoalYears" placeholder="How many years?"></div>
-      <button class="btn btn-ghost" style="width:100%" onclick="setWealthGoal()">Set my goal</button>
-    </div>
-
-    <!-- Portfolio -->
-    <div class="heading">Portfolio</div>
-    <div class="subtext">your investment allocation</div>
-    <div class="glass">
-      <div class="fgrp"><label class="flbl">Stocks / Index Funds ($)</label><input class="finp" type="number" id="wStocks" placeholder="0" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Bonds ($)</label><input class="finp" type="number" id="wBonds" placeholder="0" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Real Estate ($)</label><input class="finp" type="number" id="wRealEstate" placeholder="0" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Cash / Savings ($)</label><input class="finp" type="number" id="wCash" placeholder="0" onchange="saveFinData()"></div>
-      <div class="fgrp"><label class="flbl">Other Investments ($)</label><input class="finp" type="number" id="wOther" placeholder="0" onchange="saveFinData()"></div>
-      <div id="portfolioChart"></div>
-    </div>
-
-    <!-- Assets & Net Worth -->
-    <div class="heading">Your Assets</div>
-    <div class="subtext">everything you own that holds or grows value</div>
-    <div class="glass" style="margin-bottom:8px">
-      <div class="edu-box" style="border-color:var(--success);margin-bottom:12px">
-        <div class="eb-title" style="color:var(--success)">Good debt builds wealth</div>
-        <p style="font-size:11px">A mortgage on a rental property, a business loan, an investment loan — these put money <em>in</em> your pocket. Track them here alongside your income-producing assets.</p>
-      </div>
-      <div class="fgrp"><label class="flbl">Asset name</label><input class="finp" type="text" id="asNameC" placeholder="e.g. Rental property, Business, ETF portfolio..."></div>
-      <div class="fgrp"><label class="flbl">Value ($)</label><input class="finp" type="number" id="asValueC" placeholder="Current value"></div>
-      <div class="fgrp"><label class="flbl">Type</label>
-        <select class="finp" id="asTypeC">
-          <option value="income">Income-producing</option>
-          <option value="neutral">Neutral (home, car)</option>
-          <option value="cost">Money-taking</option>
-        </select>
-      </div>
-      <button class="btn btn-ghost" style="width:100%" onclick="addAssetC()">Add asset</button>
-    </div>
-    <div id="assetsListC"></div>
-    <div id="netWorthSummary"></div>
-
-    <!-- Daily spending -->
-    <div class="heading">Daily Spending</div>
-    <div class="subtext">wealth is built one conscious choice at a time</div>
-    <div style="padding:0 16px 8px;display:flex;gap:6px"><button class="btn btn-ghost" style="flex:1;border-color:var(--gold);color:var(--gold)" onclick="startSwipeGame()">&#x2728; Categorize</button><button class="btn btn-ghost" style="flex:1;border-color:var(--sky);color:var(--sky)" onclick="showView('v-import')">&#x1F4C4; Import Statement</button></div>
-    <div id="dailyTrackerC"></div>
-
-    <!-- AI Plan -->
-    <div class="deco-section" style="padding-top:12px"><img src="img/deco-tiger.png" class="deco-img gold deco-img-sm" alt="" style="opacity:.06;max-width:80px"></div>
-    <div style="padding:8px 16px 0">
-      <button class="btn btn-green" style="width:100%" onclick="generatePlan('C')">Generate My Wealth Building Plan</button>
-    </div>
-    <div id="planC"></div>
-  </div>
-
-  <footer>Marmaroph Home &amp; Living</footer>
 </div>
-
-</div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
 
 <script>
-/* ═══════════════════════════════════════ */
-/* STATE                                    */
-/* ═══════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   QUIET LEDGER v2 — four levels
+   1 Clear the Weight (debt)      goal: zero bad debt
+   2 Breathing Room (paycheck)    goal: 6 or 12 months of salary in term deposits
+   3 Quiet Saver (short-term)     goal: her own goal + a long-term goal, first investment
+   4 Make It Grow (wealth)        reached, never assigned
+   ═══════════════════════════════════════════════════════ */
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-var F={
-  tier:ls('fin_tier')||'',
-  hasDebt:ls('fin_hasDebt')||'',
-  debtTypes:JSON.parse(ls('fin_debtTypes')||'[]'),
-  peaceFundStatus:ls('fin_pfStatus')||'',
-  startMonth:ls('fin_startMonth')||'',
-  pendingTier:ls('fin_pendingTier')||'',
-
-  income:+ls('fin_income')||0,
-  expenses:+ls('fin_expenses')||0,
-  debts:JSON.parse(ls('fin_debts')||'[]'),
-  debtPayments:JSON.parse(ls('fin_debtPay')||'{}'),
-
-  savings:+ls('fin_savings')||0,
-  autoSave:+ls('fin_autoSave')||0,
-  invested:+ls('fin_invested')||0,
-  riskProfile:ls('fin_risk')||'',
-  assets:JSON.parse(ls('fin_assets')||'[]'),
-
-  wealthGoal:JSON.parse(ls('fin_wGoal')||'null'),
-  portfolio:JSON.parse(ls('fin_portfolio')||'{"stocks":0,"bonds":0,"realEstate":0,"cash":0,"other":0}'),
-
-  daily:JSON.parse(ls('fin_daily')||'[]'),
-  planA:ls('fin_planA')||'',planB:ls('fin_planB')||'',planC:ls('fin_planC')||'',
-  lastMonth:ls('fin_lastMonth')||''
+var LEVELS={
+  1:{name:'Clear the Weight',short:'Debt',eye:'LEVEL 1 · CLEAR THE WEIGHT',goal:'Kill the debt',sub:'Every bad debt to zero. Nothing else competes with this goal.'},
+  2:{name:'Breathing Room',short:'Paycheck',eye:'LEVEL 2 · BREATHING ROOM',goal:'Your cushion in term deposits',sub:'6 or 12 months of your salary, saved in term deposits, so payday stops being a rescue.'},
+  3:{name:'Quiet Saver',short:'Savings',eye:'LEVEL 3 · QUIET SAVER',goal:'Your goal, your terms',sub:'Your cushion is built. Name your own goal, set a long-term one, and make your first investment.'},
+  4:{name:'Make It Grow',short:'Wealth',eye:'LEVEL 4 · MAKE IT GROW',goal:'Wealth in motion',sub:'Your money works while you rest. Keep investing toward your long-term goal.'}
 };
+var TYPES={need:{l:'Need',c:'#2fa69a',t:'t-need',d:'d-need'},happy:{l:'Makes me happy',c:'#c98458',t:'t-happy',d:'d-happy'},show:{l:'Show-off',c:'#b07ad6',t:'t-show',d:'d-show'}};
+var TYPE_ORDER=['need','happy','show'];
 
-function sv(){
-  ss('fin_tier',F.tier);ss('fin_hasDebt',F.hasDebt);
-  ss('fin_debtTypes',JSON.stringify(F.debtTypes));
-  ss('fin_pfStatus',F.peaceFundStatus);ss('fin_startMonth',F.startMonth);
-  ss('fin_pendingTier',F.pendingTier);
-  ss('fin_income',F.income);ss('fin_expenses',F.expenses);
-  ss('fin_debts',JSON.stringify(F.debts));ss('fin_debtPay',JSON.stringify(F.debtPayments));
-  ss('fin_savings',F.savings);ss('fin_autoSave',F.autoSave);
-  ss('fin_invested',F.invested);ss('fin_risk',F.riskProfile);
-  ss('fin_assets',JSON.stringify(F.assets));
-  ss('fin_wGoal',JSON.stringify(F.wealthGoal));ss('fin_portfolio',JSON.stringify(F.portfolio));
-  ss('fin_daily',JSON.stringify(F.daily));
-  ss('fin_planA',F.planA);ss('fin_planB',F.planB);ss('fin_planC',F.planC);
-  ss('fin_lastMonth',F.lastMonth);
+function blankState(){return{v:2,level:0,cur:'$',baseIncome:0,income:{},tx:[],debts:[],paid:{},cushionMonths:6,deposits:[],saved:{},
+  goal:null,longGoal:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0,saveRate:10,autoSaved:{},autoStart:''}}
+var Q=(function(){try{var s=JSON.parse(ls('ql_v2')||'null');if(s&&s.v===2)return Object.assign(blankState(),s)}catch(e){}return null})();
+function sv(){ss('ql_v2',JSON.stringify(Q))}
+
+/* ── one-time migration from the old 3-tier ledger ── */
+function migrate(){
+  Q=blankState();
+  var oldTier=ls('fin_tier');
+  var map={A:1,B:2,C:3};
+  try{
+    var inc=+ls('fin_income')||0;if(inc)Q.baseIncome=inc;
+    var debts=JSON.parse(ls('fin_debts')||'[]');
+    Q.debts=debts.filter(function(d){return (d.debtKind||'bad')==='bad'}).map(function(d){return{name:d.name,balance:+d.balance||0,original:+(d.originalBalance||d.balance)||0,rate:+d.rate||0,minPay:+d.minPay||0}});
+    var sav=+ls('fin_savings')||0;if(sav)Q.deposits.push({name:'Savings',amount:sav,rate:0,maturity:''});
+    var wg=JSON.parse(ls('fin_wGoal')||'null');if(wg)Q.goal={name:wg.name,target:+wg.target||0,by:''};
+    var daily=JSON.parse(ls('fin_daily')||'[]');
+    daily.forEach(function(e){var d=new Date(e.dt);Q.tx.push({id:uid(),date:isNaN(d)?todayISO():isoOf(d),desc:e.desc,amt:+e.amt||0,src:'manual',type:null})});
+  }catch(e){}
+  var lvl=+ls('qa_lvl')||map[oldTier]||0;
+  if(lvl>=1&&lvl<=4)Q.level=lvl;
+  sv();
 }
+
+/* ── dates & money ── */
+function pad(n){return String(n).padStart(2,'0')}
+function isoOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function todayISO(){return isoOf(new Date())}
+function monthKey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function prevMonthKey(){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);return monthKey(d)}
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function monthName(mk,short){var p=mk.split('-');var n=MONTHS[+p[1]-1];return short?n.slice(0,3):n+' '+p[0]}
+function fmtDate(iso){var d=new Date(iso+'T12:00:00');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
+function money(n,dec){n=+n||0;var neg=n<0;n=Math.abs(n);var s=n.toLocaleString('en-US',{minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0});return (neg?'−':'')+Q.cur+s}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('on')},2600)}
+
+/* ── pay yourself first: at least 10% saves itself on payday ── */
+function saveRate(){return Math.max(10,Math.min(60,+Q.saveRate||10))}
+function autoFor(mk){return Math.round(incomeFor(mk)*saveRate())/100}
+function liveOn(mk){return incomeFor(mk)-autoFor(mk)}
+function nextMk(mk){var p=mk.split('-');var d=new Date(+p[0],+p[1],1);return monthKey(d)}
+function applyAutoSave(){
+  if(!Q.baseIncome)return;
+  var cur=monthKey();if(!Q.autoStart||Q.autoStart>cur)Q.autoStart=cur;
+  var pot=Q.deposits.find(function(d){return d.auto});
+  if(!pot){pot={name:'Pay-yourself-first savings',amount:0,rate:0,maturity:'',auto:true};Q.deposits.unshift(pot)}
+  for(var mk=Q.autoStart,guard=0;mk<=cur&&guard<240;mk=nextMk(mk),guard++){
+    var want=autoFor(mk),had=Q.autoSaved[mk]||0,diff=Math.round((want-had)*100)/100;
+    if(!diff)continue;
+    Q.autoSaved[mk]=want;Q.saved[mk]=Math.max(0,(Q.saved[mk]||0)+diff);pot.amount=Math.max(0,pot.amount+diff);
+  }
+  sv();
+}
+function setRate(v){Q.saveRate=Math.max(10,Math.min(60,+v||10));applyAutoSave();renderHome()}
+
+/* ── derived numbers ── */
+function incomeFor(mk){return Q.income[mk]!=null?Q.income[mk]:Q.baseIncome}
+function txFor(mk){return Q.tx.filter(function(t){return t.date.slice(0,7)===mk})}
+function split(mk){
+  var r={need:0,happy:0,show:0,unsorted:0,total:0,count:0};
+  txFor(mk).forEach(function(t){r.count++;r.total+=t.amt;if(t.type)r[t.type]+=t.amt;else r.unsorted+=t.amt});
+  r.sorted=r.need+r.happy+r.show;return r;
+}
+function totalDebt(){return Q.debts.reduce(function(s,d){return s+Math.max(0,d.balance)},0)}
+function totalOriginalDebt(){return Q.debts.reduce(function(s,d){return s+(d.original||d.balance)},0)}
+function cushionSaved(){return Q.deposits.reduce(function(s,d){return s+(+d.amount||0)},0)}
+function cushionTarget(){return (Q.baseIncome||0)*(Q.cushionMonths||6)}
+function investedTotal(){return Q.investments.reduce(function(s,i){return s+(+i.amount||0)},0)}
+function goalSaved(){return Math.max(0,cushionSaved()-cushionTarget())+investedTotal()}
+
+/* months to pay off all debt, avalanche, paying `monthly` in total */
+function debtMonths(monthly){
+  var ds=Q.debts.filter(function(d){return d.balance>0}).map(function(d){return{b:d.balance,r:d.rate/1200,m:d.minPay}});
+  if(!ds.length)return 0;if(monthly<=0)return Infinity;
+  for(var mo=1;mo<=600;mo++){
+    ds.forEach(function(d){d.b+=d.b*d.r});
+    var pay=monthly;
+    ds.sort(function(a,b){return b.r-a.r});
+    ds.forEach(function(d){var p=Math.min(d.b,d.m,pay);d.b-=p;pay-=p});
+    ds.forEach(function(d){if(pay>0&&d.b>0){var p=Math.min(d.b,pay);d.b-=p;pay-=p}});
+    ds=ds.filter(function(d){return d.b>0.5});
+    if(!ds.length)return mo;
+  }
+  return Infinity;
+}
+function avgMonthly(field){ /* average of last 3 months with data, for debt payments / savings */
+  var keys=Object.keys(Q[field]).sort().slice(-3);if(!keys.length)return 0;
+  return keys.reduce(function(s,k){return s+Q[field][k]},0)/keys.length;
+}
+function debtMonthlyCapacity(){
+  var p=avgMonthly('paid');var mins=Q.debts.reduce(function(s,d){return s+(d.balance>0?d.minPay:0)},0);
+  return Math.max(p,mins);
+}
+function addMonths(n){var d=new Date();d.setMonth(d.getMonth()+n);return MONTHS[d.getMonth()]+' '+d.getFullYear()}
+function highestDebt(){return Q.debts.filter(function(d){return d.balance>0}).sort(function(a,b){return b.rate-a.rate})[0]}
+
+/* ═══════════ VIEWS ═══════════ */
+function showView(id){
+  document.querySelectorAll('#mainScroll > .view').forEach(function(v){v.classList.remove('active')});
+  document.getElementById(id).classList.add('active');document.getElementById('mainScroll').scrollTop=0;
+}
+function goHome(){applyAutoSave();showView('v-home');renderHome()}
+
+/* ═══════════ DIAGNOSIS ═══════════ */
+var DQ=[
+  {q:'Do you carry debt that takes money out of your pocket?',d:'Credit cards, buy-now-pay-later, personal loans, a car loan.',o:[{h:'Yes, I do',v:'debt'},{h:'No, or only a mortgage on my home',v:'nodebt'}]},
+  {q:'When payday arrives, what is left from last month?',o:[{h:'Nothing. I wait for payday.',v:'zero'},{h:'A little, but I don\'t save it on purpose',v:'little'},{h:'Enough that I save every month',v:'saves'}]},
+  {q:'How much do you have saved today?',o:[{h:'Nothing, or less than one month of salary',v:'none'},{h:'Some, but less than 6 months of salary',v:'some'},{h:'6 months of salary or more',v:'full'}]}
+];
+var dqA=[],dqI=0;
+function startDiag(){dqA=[];dqI=0;showView('v-diag');renderDQ()}
+function renderDQ(){
+  var q=DQ[dqI];
+  var h='<div class="flbl" style="color:var(--gold)">QUESTION '+(dqI+1)+' OF '+DQ.length+'</div><div class="dq-q">'+q.q+'</div>'+(q.d?'<div class="subtext" style="margin:-6px 2px 12px">'+q.d+'</div>':'');
+  q.o.forEach(function(o,i){h+='<div class="dq-opt'+(dqA[dqI]===o.v?' sel':'')+'" onclick="pickDQ('+i+')"><div class="dq-h">'+o.h+'</div></div>'});
+  document.getElementById('dqBox').innerHTML=h;
+  document.getElementById('dqNext').classList.toggle('hide',!dqA[dqI]);
+}
+function pickDQ(i){dqA[dqI]=DQ[dqI].o[i].v;renderDQ();setTimeout(dqContinue,300)}
+function dqContinue(){
+  if(!dqA[dqI])return;
+  if(dqI===0&&dqA[0]==='debt'){placeLevel(1);return}
+  if(dqI<DQ.length-1){dqI++;renderDQ();return}
+  placeLevel(dqA[2]==='full'?3:2);
+}
+function placeLevel(l){
+  var prev=Q.level;Q.level=l;Q.history.push({level:l,date:todayISO(),how:'check'});sv();syncRitual(l,prev);
+  openSetup();
+}
+function retakeDiag(){if(confirm('Retake the level check? Your expenses and goals stay.'))startDiag()}
+
+/* ═══════════ SETUP ═══════════ */
+function openSetup(){
+  var L=LEVELS[Q.level];showView('v-setup');
+  document.getElementById('setupEye').textContent='YOU ARE ON LEVEL '+Q.level;
+  document.getElementById('setupTitle').textContent=L.name;
+  document.getElementById('setupSub').textContent=L.sub;
+  document.getElementById('suCur').value=Q.cur;
+  document.getElementById('suIncome').value=Q.baseIncome||'';document.getElementById('suRate').value=saveRate();document.getElementById('suIncome').oninput=suRatePreview;document.getElementById('suCur').onchange=suRatePreview;suRatePreview();
+  var f='';
+  if(Q.level===1)f='<div class="edu-box" style="margin:0 0 12px"><div class="eb-title">Your only goal: kill the debt</div><p>Your automatic 10% builds a small cushion so emergencies never go on a card again; everything else spare goes to the debt with the highest interest.</p></div>';
+  if(Q.level===2)f='<div class="fgrp"><label class="flbl">Your cushion goal</label><div class="seg" id="suMonths"><div onclick="pickSeg(this,6)">6 months of salary</div><div onclick="pickSeg(this,12)">1 year of salary</div></div></div>'+
+    '<div class="fgrp"><label class="flbl">Already saved (optional)</label><input class="finp" type="number" inputmode="decimal" id="suSaved" placeholder="Savings or term deposits you have today"></div>';
+  if(Q.level>=3)f='<div class="fgrp"><label class="flbl">Your cushion: months of salary already saved</label><div class="seg" id="suMonths"><div onclick="pickSeg(this,6)">6 months</div><div onclick="pickSeg(this,12)">1 year</div></div></div>'+
+    '<div class="fgrp"><label class="flbl">Total saved today</label><input class="finp" type="number" inputmode="decimal" id="suSaved" placeholder="Savings and term deposits"></div>'+
+    '<div class="fgrp"><label class="flbl">Your goal (you choose it)</label><input class="finp" type="text" id="suGoalName" placeholder="e.g. Home deposit, a sabbatical, my studio"></div>'+
+    '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="suGoalAmt" placeholder="Amount"><input class="finp" type="month" id="suGoalBy"></div>';
+  document.getElementById('setupLevelFields').innerHTML=f;
+  var seg=document.getElementById('suMonths');if(seg)seg.children[Q.cushionMonths===12?1:0].classList.add('sel');
+}
+function pickSeg(el,v){Q.cushionMonths=v;Array.prototype.forEach.call(el.parentNode.children,function(c){c.classList.remove('sel')});el.classList.add('sel')}
+function suRatePreview(){
+  var r=+document.getElementById('suRate').value,inc=parseFloat(document.getElementById('suIncome').value)||0,c=document.getElementById('suCur').value;
+  document.getElementById('suRateVal').textContent=r+'%';
+  var f=function(n){return c+Math.round(n).toLocaleString('en-US')};
+  document.getElementById('suRateTxt').innerHTML=inc?'Your income is '+f(inc)+'. <b style="color:var(--gold)">'+f(inc*r/100)+'</b> saves itself on payday and you live on <b style="color:#fff">'+f(inc*(1-r/100))+'</b>.':'At least 10% of your income saves itself on payday. You live on the rest.';
+}
+function finishSetup(){
+  Q.cur=document.getElementById('suCur').value;
+  var inc=parseFloat(document.getElementById('suIncome').value)||0;
+  if(!inc){toast('Add your monthly income so your goal can be measured');return}
+  Q.baseIncome=inc;Q.saveRate=+document.getElementById('suRate').value||10;
+  var s=document.getElementById('suSaved');
+  if(s&&parseFloat(s.value)>0&&!Q.deposits.length)Q.deposits.push({name:'Savings today',amount:parseFloat(s.value),rate:0,maturity:''});
+  var gn=document.getElementById('suGoalName');
+  if(gn&&gn.value.trim()){Q.goal={name:gn.value.trim(),target:parseFloat(document.getElementById('suGoalAmt').value)||0,by:document.getElementById('suGoalBy').value||''}}
+  sv();applyAutoSave();goHome();
+}
+
+/* ═══════════ HOME ═══════════ */
+function renderHome(){
+  renderPath();renderGoal();renderReviewBanner();renderMonth();renderSortCta();renderTxList();renderLevelTools();renderWallet();
+}
+function renderPath(){
+  var h='';
+  [1,2,3,4].forEach(function(n){
+    var cls=n<Q.level?'done':n===Q.level?'now':'';if(n===4&&Q.level<4)cls+=' horizon';
+    h+='<div class="lv-step '+cls+'"><div class="lv-dot">'+(n<Q.level?'✓':n)+'</div><div class="lv-name">'+LEVELS[n].short+'</div></div>';
+  });
+  document.getElementById('lvPath').innerHTML=h;
+}
+function ring(pct,c1,c2){
+  pct=Math.max(0,Math.min(1,pct||0));var r=52,C=2*Math.PI*r;
+  return '<svg class="goal-ring" width="132" height="132" viewBox="0 0 132 132"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs>'+
+    '<circle cx="66" cy="66" r="'+r+'" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/>'+
+    (pct>0.004?'<circle cx="66" cy="66" r="'+r+'" fill="none" stroke="url(#rg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(C*pct).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 66 66)"/>':'')+
+    '<text x="66" y="64" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond,serif" font-size="30">'+Math.round(pct*100)+'%</text>'+
+    '<text x="66" y="84" text-anchor="middle" fill="rgba(255,255,255,.4)" font-family="Montserrat" font-size="8" letter-spacing="1.5">OF YOUR GOAL</text></svg>';
+}
+function renderGoal(){
+  var L=LEVELS[Q.level],h='<div class="goal-card"><div class="goal-eye">'+L.eye+'</div><div class="goal-title">'+L.goal+'</div>';
+  if(Q.level===1){
+    var td=totalDebt(),orig=totalOriginalDebt();
+    if(!Q.debts.length){h+='<div class="goal-sub">Add your debts below to see your debt-free date.</div>'}
+    else{
+      var cap=debtMonthlyCapacity(),mo=debtMonths(cap);
+      h+=ring(orig?1-td/orig:0,'#c98458','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(td)+'</b> left to clear'+(mo&&mo!==Infinity?' · debt-free around <b style="color:var(--gold)">'+addMonths(mo)+'</b>':'')+'</div>';
+    }
+    h+='<div class="goal-next">Clear it and you step into Level 2 · Breathing Room</div>';
+  }else if(Q.level===2){
+    var t=cushionTarget(),s=cushionSaved(),m=avgMonthly('saved')||Math.max(0,incomeFor(monthKey())-split(monthKey()).total);
+    var left=Math.max(0,t-s),mo2=m>0?Math.ceil(left/m):Infinity;
+    h+=ring(t?s/t:0,'#2fa69a','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(s)+'</b> of '+money(t)+' · '+Q.cushionMonths+' months of salary in term deposits'+(left>0&&mo2!==Infinity?'<br>at this pace, full around <b style="color:var(--gold)">'+addMonths(mo2)+'</b>':'')+'</div>';
+    h+='<div class="goal-next">Fill it and you step into Level 3 · Quiet Saver</div>';
+  }else if(Q.level===3){
+    if(!Q.goal||!Q.goal.target){h+='<div class="goal-sub">Name your goal below. It is yours to choose.</div>'}
+    else{var gs=goalSaved();h+='<div class="goal-title" style="font-size:16px;color:var(--gold)">'+esc(Q.goal.name)+'</div>'+ring(gs/Q.goal.target,'#c98458','#7ee0a0')+'<div class="goal-sub"><b style="color:#fff">'+money(gs)+'</b> of '+money(Q.goal.target)+(Q.goal.by?' · by '+monthName(Q.goal.by):'')+'<br>'+(Q.investments.length?'First investment made ✓':'Next step: make your first long-term investment')+'</div>'}
+    h+='<div class="goal-next">Reach it with a first investment in place and you step into Level 4 · Make It Grow</div>';
+  }else{
+    var lg=Q.longGoal,inv=investedTotal();
+    h+=(lg&&lg.target?ring(inv/lg.target,'#d4b366','#7ee0a0')+'<div class="goal-sub">'+esc(lg.name)+' · <b style="color:#fff">'+money(inv)+'</b> of '+money(lg.target)+'</div>':'<div class="goal-sub">Set your long-term goal below and keep investing toward it.</div>');
+  }
+  h+='</div>';
+  document.getElementById('goalCard').innerHTML=h;
+}
+function renderReviewBanner(){
+  var pm=prevMonthKey(),el=document.getElementById('reviewBanner');
+  if(txFor(pm).length&&!Q.reviewed[pm]){el.innerHTML='<div class="review-banner" onclick="openReview(\''+pm+'\')"><div style="font-size:22px">✦</div><div style="flex:1"><div class="rb-h">Your '+monthName(pm).split(' ')[0]+' review is ready</div><div class="rb-d">See where your money went and what to change for your level.</div></div><div style="color:var(--gold)">›</div></div>'}
+  else el.innerHTML='';
+}
+var PIE_GRAD={need:['#9ee6da','#2fa69a','#0e6660'],happy:['#f2c9a3','#c98458','#86492a'],show:['#e2c8f7','#b07ad6','#6a3d98']};
+var pieN=0;
+function pieChart(r,size){
+  size=size||180;pieN++;var id='pz'+pieN,tot=r.sorted,pad=14,S=size+pad*2,cx=S/2,R=size/2,a0=-Math.PI/2;
+  var defs='<defs>';
+  TYPE_ORDER.forEach(function(k){var g=PIE_GRAD[k];defs+='<radialGradient id="'+id+k+'" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="'+g[0]+'"/><stop offset=".55" stop-color="'+g[1]+'"/><stop offset="1" stop-color="'+g[2]+'"/></radialGradient>'});
+  defs+='<linearGradient id="'+id+'gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
+    '<radialGradient id="'+id+'sh" cx="50%" cy="50%" r="50%"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>'+
+    '<linearGradient id="'+id+'rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#d4b366" stop-opacity=".45"/></linearGradient>'+
+    '<clipPath id="'+id+'c"><circle cx="'+cx+'" cy="'+cx+'" r="'+R+'"/></clipPath></defs>';
+  var h='<svg class="pie" width="'+S+'" height="'+S+'" viewBox="0 0 '+S+' '+S+'" role="img" aria-label="Share of spending">'+defs+
+    '<circle cx="'+cx+'" cy="'+cx+'" r="'+(R+9)+'" fill="rgba(255,255,255,.035)" stroke="url(#'+id+'rim)" stroke-width="1"/>';
+  if(!tot)return h+'<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="rgba(255,255,255,.05)"/></svg>';
+  var parts=TYPE_ORDER.filter(function(k){return r[k]>0}),labels='';
+  parts.forEach(function(k){
+    var f=r[k]/tot,a1=a0+f*Math.PI*2,tip=TYPES[k].l+': '+Math.round(f*100)+'% · '+money(r[k]);
+    if(parts.length===1){h+='<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="url(#'+id+k+')" data-tip="'+tip+'"/>'}
+    else{var am=(a0+a1)/2,ox=0,oy=0,c=cx,large=f>0.5?1:0;
+      h+='<path transform="translate('+ox.toFixed(2)+' '+oy.toFixed(2)+')" d="M'+c+' '+c+' L'+(c+R*Math.cos(a0)).toFixed(2)+' '+(c+R*Math.sin(a0)).toFixed(2)+' A'+R+' '+R+' 0 '+large+' 1 '+(c+R*Math.cos(a1)).toFixed(2)+' '+(c+R*Math.sin(a1)).toFixed(2)+' Z" fill="url(#'+id+k+')" stroke="rgba(255,255,255,.35)" stroke-width=".8" stroke-linejoin="round" data-tip="'+tip+'"/>'}
+    if(f>=0.07){var m=(a0+a1)/2,lr=parts.length===1?0:R*0.6;labels+='<text x="'+(cx+lr*Math.cos(m)).toFixed(1)+'" y="'+(cx+lr*Math.sin(m)+5).toFixed(1)+'" text-anchor="middle" class="pie-lbl" font-size="'+(size>150?15:12)+'">'+Math.round(f*100)+'%</text>'}
+    a0=a1;
+  });
+  h+='<g clip-path="url(#'+id+'c)" pointer-events="none"><circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="url(#'+id+'sh)"/><ellipse cx="'+cx+'" cy="'+(cx-R*0.42)+'" rx="'+(R*0.92)+'" ry="'+(R*0.62)+'" fill="url(#'+id+'gl)"/></g>';
+  h+='<circle cx="'+cx+'" cy="'+cx+'" r="'+R+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1" pointer-events="none"/>';
+  return h+'<g pointer-events="none">'+labels+'</g></svg>';
+}
+function pieBlock(r,size){return '<div class="pie-stage">'+pieChart(r,size)+'</div>'+shareLegend(r)}
+function shareBar(r,mini){
+  var tot=r.sorted;if(!tot)return '<div class="share-bar'+(mini?' mini':'')+'" style="background:rgba(255,255,255,.05);border-radius:6px"></div>';
+  var h='<div class="share-bar'+(mini?' mini':'')+'">';
+  TYPE_ORDER.forEach(function(k){if(r[k]>0){var p=r[k]/tot*100;h+='<div style="width:'+p.toFixed(2)+'%;background:'+TYPES[k].c+'" data-tip="'+TYPES[k].l+': '+Math.round(p)+'% · '+money(r[k])+'"></div>'}});
+  return h+'</div>';
+}
+function shareLegend(r){
+  var tot=r.sorted||1,h='<div class="share-legend">';
+  TYPE_ORDER.forEach(function(k){var g=PIE_GRAD[k];h+='<div class="sl-item" style="--c:'+g[1]+'"><div class="sl-k"><i style="background:linear-gradient(135deg,'+g[0]+','+g[2]+')"></i>'+TYPES[k].l+'</div><div class="sl-p">'+Math.round(r[k]/tot*100)+'%</div><div class="sl-a">'+money(r[k])+'</div></div>'});
+  return h+'</div>';
+}
+function renderMonth(){
+  var mk=monthKey(),r=split(mk),inc=incomeFor(mk),auto=autoFor(mk),live=liveOn(mk),extra=Math.max(0,(Q.saved[mk]||0)-(Q.autoSaved[mk]||0)),paid=Q.paid[mk]||0;
+  var left=live-r.total-paid-extra;
+  document.getElementById('monthLabel').textContent=monthName(mk)+' · you pay yourself first, then live on the rest';
+  document.getElementById('monthGrid').innerHTML='<div class="flow">'+
+    '<div class="fl-row" onclick="editIncome()"><span>Income <i>✎</i></span><b>'+money(inc)+'</b></div>'+
+    '<div class="fl-row fl-save"><span>Saved first · automatic <span class="rate-pill"><button onclick="setRate(saveRate()-5)" aria-label="Save less">−</button>'+saveRate()+'%<button onclick="setRate(saveRate()+5)" aria-label="Save more">+</button></span></span><b>−'+money(auto)+'</b></div>'+
+    '<div class="fl-row fl-live"><span>Yours to live on</span><b>'+money(live)+'</b></div>'+
+    '<div class="fl-split"><div><div class="mg-val">'+money(r.total)+'</div><div class="mg-lbl">Spent</div></div>'+
+    (Q.level===1?'<div><div class="mg-val">'+money(paid)+'</div><div class="mg-lbl">To debt</div></div>':'<div><div class="mg-val">'+money(extra)+'</div><div class="mg-lbl">Extra saved</div></div>')+
+    '<div><div class="mg-val" style="color:'+(left<0?'#f08aa2':'var(--gold)')+'">'+money(left)+'</div><div class="mg-lbl">'+(Q.level===1?'Left for debt':'Left')+'</div></div></div></div>';
+  document.getElementById('monthShare').innerHTML=r.sorted?
+    '<div class="flbl" style="margin:0">Where it went so far</div>'+pieBlock(r,180)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' still unsorted</div>':''):
+    '<div class="flbl" style="margin:0">Where it went so far</div><div class="subtext" style="margin:6px 0 0">Sort your first expenses and your month takes shape here.</div>';
+}
+function editIncome(){
+  var mk=monthKey(),v=prompt('Income for '+monthName(mk)+' (after tax)',incomeFor(mk));
+  if(v===null)return;v=parseFloat(v);if(isNaN(v))return;Q.income[mk]=v;Q.baseIncome=v;sv();applyAutoSave();renderHome();
+}
+function unsorted(){return Q.tx.filter(function(t){return !t.type}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
+function renderSortCta(){
+  var n=unsorted().length,el=document.getElementById('sortCta');
+  el.innerHTML=n?'<div class="sort-cta" onclick="startSort()"><div class="sc-badge">'+n+'</div><div style="flex:1"><div class="sc-h">Sort '+(n===1?'this expense':'these expenses')+'</div><div class="sc-d">Swipe left for need, right for happy, up for show-off.</div></div><div style="color:var(--gold);font-size:20px">›</div></div>':
+    '<div class="sort-cta" style="cursor:default;opacity:.75"><div class="sc-badge" style="background:rgba(255,255,255,.08);color:var(--gold)">✓</div><div><div class="sc-h">All sorted</div><div class="sc-d">New wallet taps and added expenses wait for you here.</div></div></div>';
+}
+function renderTxList(){
+  var mk=monthKey(),list=txFor(mk).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}),h='',last='';
+  if(!list.length){document.getElementById('txList').innerHTML='<div class="subtext">Nothing logged yet this month.</div>';return}
+  list.slice(0,60).forEach(function(t){
+    if(t.date!==last){h+='<div class="flbl" style="margin:10px 18px 6px;color:rgba(255,255,255,.35)">'+fmtDate(t.date)+'</div>';last=t.date}
+    var T=t.type?TYPES[t.type]:null;
+    h+='<div class="tx-row"><div class="tx-dot '+(T?T.d:'')+'"></div><div class="tx-main"><div class="tx-name">'+esc(t.desc)+'</div><div class="tx-meta">'+(t.src==='wallet'?'Wallet':t.src==='bank'?'Bank statement':'Added by you')+'</div></div><div class="tx-amt">'+money(t.amt,true)+'</div><button class="tx-tag '+(T?T.t:'')+'" onclick="cycleType(\''+t.id+'\')">'+(T?T.l:'Sort')+'</button><button class="x-btn" onclick="delTx(\''+t.id+'\')" aria-label="Delete">✕</button></div>';
+  });
+  if(list.length>60)h+='<div class="subtext" style="text-align:center">+'+(list.length-60)+' more in the month review</div>';
+  document.getElementById('txList').innerHTML=h;
+}
+function cycleType(id){var t=Q.tx.find(function(x){return x.id===id});if(!t)return;var i=TYPE_ORDER.indexOf(t.type);t.type=TYPE_ORDER[(i+1)%3];sv();renderHome()}
+function delTx(id){Q.tx=Q.tx.filter(function(x){return x.id!==id});sv();renderHome()}
+function openAdd(){var b=document.getElementById('addBox');b.classList.toggle('hide');document.getElementById('addDate').value=todayISO();if(!b.classList.contains('hide'))document.getElementById('addDesc').focus()}
+function addManual(){
+  var d=document.getElementById('addDesc').value.trim(),a=parseFloat(document.getElementById('addAmt').value);
+  if(!d||!(a>0)){toast('Add what it was and the amount');return}
+  Q.tx.push({id:uid(),date:document.getElementById('addDate').value||todayISO(),desc:d,amt:a,src:'manual',type:null});sv();
+  document.getElementById('addDesc').value='';document.getElementById('addAmt').value='';document.getElementById('addBox').classList.add('hide');
+  renderHome();toast('Added. Sort it when you are ready.');
+}
+
+/* ═══════════ LEVEL TOOLS ═══════════ */
+function renderLevelTools(){
+  var h='';
+  if(Q.level===1){
+    h+='<div class="heading">Your debts</div><div class="subtext">highest interest first: that is where every spare coin goes</div>';
+    Q.debts.slice().sort(function(a,b){return b.rate-a.rate}).forEach(function(d){
+      var i=Q.debts.indexOf(d),pct=d.original?(1-d.balance/d.original)*100:0;
+      h+='<div class="debt-card"><div class="dc-name">'+(d.balance<=0?'✓ ':'')+esc(d.name)+'</div><div class="dc-info">'+d.rate+'% APR · '+money(d.minPay)+'/mo minimum</div><div class="dc-amt" style="color:'+(d.balance<=0?'var(--success)':'#f08aa2')+'">'+money(d.balance)+'</div>'+
+        '<div class="prog-wrap"><div class="prog-fill prog-gold" style="width:'+pct.toFixed(1)+'%"></div></div>'+
+        (d.balance>0?'<div class="mini-form" style="margin-top:6px"><input class="finp" type="number" inputmode="decimal" id="pay_'+i+'" placeholder="Payment made" style="padding:8px 10px;font-size:12px"><button class="btn btn-ghost btn-sm" onclick="logPayment('+i+')">Log</button></div>':'')+
+        '<button class="dc-del" style="position:static;margin-top:6px" onclick="removeDebt('+i+')">remove</button></div>';
+    });
+    var pot=Q.deposits.find(function(d){return d.auto});
+    if(pot&&pot.amount)h+='<div class="dep-row"><div><div class="dn">Starter cushion</div><div class="dm">your automatic '+saveRate()+'% · keeps emergencies off your cards</div></div><div class="dv">'+money(pot.amount)+'</div></div>';
+    h+='<div class="glass"><div class="fgrp"><label class="flbl">Add a debt</label><input class="finp" type="text" id="dName" placeholder="e.g. Visa card, Tabby, car loan"></div>'+
+      '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:8px"><input class="finp" type="number" inputmode="decimal" id="dBal" placeholder="Amount owed"><input class="finp" type="number" inputmode="decimal" id="dRate" placeholder="Interest % (APR)"></div>'+
+      '<div class="fgrp"><input class="finp" type="number" inputmode="decimal" id="dMin" placeholder="Minimum payment per month"></div>'+
+      '<button class="btn btn-ghost" style="width:100%" onclick="addDebt()">Add debt</button></div>';
+  }
+  if(Q.level===2||Q.level===3){
+    h+='<div class="heading">'+(Q.level===2?'Your term deposits':'Your cushion')+'</div><div class="subtext">'+(Q.level===2?'low return, steady, locked away from impulse':'keep it whole: it is what makes the next risk safe')+'</div>';
+    Q.deposits.forEach(function(d,i){h+='<div class="dep-row"><div><div class="dn">'+esc(d.name)+'</div><div class="dm">'+(d.rate?d.rate+'% · ':'')+(d.maturity?'matures '+monthName(d.maturity):'savings')+'</div></div><div style="display:flex;align-items:center"><div class="dv">'+money(d.amount)+'</div><button class="x-btn" onclick="removeDeposit('+i+')">✕</button></div></div>'});
+    h+='<div class="glass"><div class="fgrp"><label class="flbl">Add a deposit or savings</label><input class="finp" type="text" id="tdName" placeholder="e.g. Term deposit · Emirates NBD"></div>'+
+      '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:8px"><input class="finp" type="number" inputmode="decimal" id="tdAmt" placeholder="Amount"><input class="finp" type="number" inputmode="decimal" id="tdRate" placeholder="Rate %"></div>'+
+      '<div class="fgrp"><label class="flbl">Matures (term deposits only)</label><input class="finp" type="month" id="tdMat"></div>'+
+      '<button class="btn btn-ghost" style="width:100%" onclick="addDeposit()">Add</button>'+
+      (Q.level===2?'<div class="subtext" style="margin:10px 0 0">Saved this month: <b style="color:var(--gold)">'+money(Q.saved[monthKey()]||0)+'</b> · <button class="link" onclick="logSaved()">log a transfer</button></div>':'')+'</div>';
+  }
+  if(Q.level>=3){
+    h+='<div class="heading">'+(Q.level===3?'Your goal':'Your goals')+'</div><div class="subtext">set by you, in your words</div><div class="glass">'+
+      (Q.level===3?'<div class="fgrp"><label class="flbl">Short-term goal</label><input class="finp" type="text" id="gName" value="'+esc(Q.goal?Q.goal.name:'')+'" placeholder="Home deposit, sabbatical, my studio..."></div><div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="gAmt" value="'+(Q.goal?Q.goal.target||'':'')+'" placeholder="Amount"><input class="finp" type="month" id="gBy" value="'+(Q.goal?Q.goal.by:'')+'"></div>':'')+
+      '<div class="fgrp"><label class="flbl">Long-term goal</label><input class="finp" type="text" id="lgName" value="'+esc(Q.longGoal?Q.longGoal.name:'')+'" placeholder="Retire at 55, a rental home, freedom fund..."></div>'+
+      '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="lgAmt" value="'+(Q.longGoal?Q.longGoal.target||'':'')+'" placeholder="Amount"><input class="finp" type="number" id="lgYears" value="'+(Q.longGoal?Q.longGoal.years||'':'')+'" placeholder="In years"></div>'+
+      '<button class="btn btn-ghost" style="width:100%" onclick="saveGoals()">Save my goals</button></div>';
+    h+='<div class="heading">Your investments</div><div class="subtext">'+(Q.level===3?'beyond the cushion: your first steps into growth':'money that works while you rest')+'</div>';
+    Q.investments.forEach(function(v,i){h+='<div class="dep-row"><div><div class="dn">'+esc(v.name)+'</div><div class="dm">'+esc(v.kind||'')+'</div></div><div style="display:flex;align-items:center"><div class="dv">'+money(v.amount)+'</div><button class="x-btn" onclick="removeInv('+i+')">✕</button></div></div>'});
+    h+='<div class="glass"><div class="mini-form" style="grid-template-columns:1fr 120px;margin-bottom:8px"><input class="finp" type="text" id="ivName" placeholder="e.g. Global index fund"><input class="finp" type="number" inputmode="decimal" id="ivAmt" placeholder="Amount"></div>'+
+      '<select class="finp" id="ivKind" style="margin-bottom:10px"><option>Index fund / ETF</option><option>Retirement account</option><option>Bonds</option><option>Property</option><option>Business</option><option>Other</option></select>'+
+      '<button class="btn btn-ghost" style="width:100%" onclick="addInv()">Add investment</button></div>';
+  }
+  document.getElementById('levelTools').innerHTML=h;
+}
+function addDebt(){
+  var n=document.getElementById('dName').value.trim(),b=parseFloat(document.getElementById('dBal').value)||0;
+  if(!n||!b){toast('Add a name and what you owe');return}
+  Q.debts.push({name:n,balance:b,original:b,rate:parseFloat(document.getElementById('dRate').value)||0,minPay:parseFloat(document.getElementById('dMin').value)||0});sv();renderHome();
+}
+function removeDebt(i){if(!confirm('Remove '+Q.debts[i].name+'?'))return;Q.debts.splice(i,1);sv();renderHome()}
+function logPayment(i){
+  var a=parseFloat(document.getElementById('pay_'+i).value)||0;if(!a)return;
+  var d=Q.debts[i];d.balance=Math.max(0,d.balance-a);var mk=monthKey();Q.paid[mk]=(Q.paid[mk]||0)+a;sv();
+  if(d.balance<=0)toast('✦ '+d.name+' is cleared');
+  checkLevelUp();renderHome();
+}
+function addDeposit(){
+  var n=document.getElementById('tdName').value.trim()||'Term deposit',a=parseFloat(document.getElementById('tdAmt').value)||0;if(!a){toast('Add the amount');return}
+  Q.deposits.push({name:n,amount:a,rate:parseFloat(document.getElementById('tdRate').value)||0,maturity:document.getElementById('tdMat').value||''});
+  var mk=monthKey();Q.saved[mk]=(Q.saved[mk]||0)+a;sv();checkLevelUp();renderHome();
+}
+function removeDeposit(i){if(!confirm('Remove this deposit?'))return;Q.deposits.splice(i,1);sv();renderHome()}
+function logSaved(){var v=parseFloat(prompt('How much did you move into savings this month?'));if(!(v>0))return;
+  var mk=monthKey();Q.saved[mk]=(Q.saved[mk]||0)+v;
+  var d=Q.deposits.find(function(x){return !x.maturity});if(d)d.amount+=v;else Q.deposits.push({name:'Savings',amount:v,rate:0,maturity:''});
+  sv();checkLevelUp();renderHome()}
+function saveGoals(){
+  var gn=document.getElementById('gName');
+  if(gn)Q.goal={name:gn.value.trim()||'My goal',target:parseFloat(document.getElementById('gAmt').value)||0,by:document.getElementById('gBy').value||''};
+  var ln=document.getElementById('lgName').value.trim();
+  if(ln)Q.longGoal={name:ln,target:parseFloat(document.getElementById('lgAmt').value)||0,years:parseFloat(document.getElementById('lgYears').value)||0};
+  sv();checkLevelUp();renderHome();toast('Goals saved');
+}
+function addInv(){var n=document.getElementById('ivName').value.trim(),a=parseFloat(document.getElementById('ivAmt').value)||0;if(!n||!a){toast('Add a name and amount');return}
+  Q.investments.push({name:n,amount:a,kind:document.getElementById('ivKind').value});sv();checkLevelUp();renderHome()}
+function removeInv(i){Q.investments.splice(i,1);sv();renderHome()}
+
+/* ═══════════ LEVEL-UP ═══════════ */
+function checkLevelUp(){
+  var next=0;
+  if(Q.level===1&&Q.debts.length&&totalDebt()<=0)next=2;
+  if(Q.level===2&&cushionTarget()>0&&cushionSaved()>=cushionTarget())next=3;
+  if(Q.level===3&&Q.goal&&Q.goal.target>0&&goalSaved()>=Q.goal.target&&Q.investments.length)next=4;
+  if(!next)return;
+  var prev=Q.level;Q.level=next;Q.history.push({level:next,date:todayISO(),how:'goal'});sv();syncRitual(next,prev);
+  var msg={2:['Debt is gone.','The weight is off. Now you build Breathing Room: '+'6 or 12 months of salary in term deposits.'],3:['Your cushion is full.','You are a Quiet Saver now. Name your own goal and choose a long-term one.'],4:['You did it.','Level 4 · Make It Grow. Your money now works while you rest.']}[next];
+  document.getElementById('levelUpBox').innerHTML='<div class="lvlup-banner"><div class="lvl-title">✦ '+msg[0]+'</div><div class="lvl-sub">'+msg[1]+'</div>'+(next===2?'<div class="seg" style="margin:0"><div onclick="Q.cushionMonths=6;sv();this.parentNode.parentNode.remove();renderHome()">6 months</div><div onclick="Q.cushionMonths=12;sv();this.parentNode.parentNode.remove();renderHome()">1 year</div></div>':'')+'</div>';
+}
+function syncRitual(level,prev){
+  ss('qa_lvl',level);
+  if(ls('qa_p'))ss('qa_p',String(level));
+  if(level!==prev){try{window.parent.postMessage({type:'levelUp',level:level},'*')}catch(e){}}
+}
+
+/* ═══════════ SWIPE SORT ═══════════ */
+var deck=[],done=[];
+function startSort(){deck=unsorted();done=[];showView('v-swipe');document.getElementById('swDone').innerHTML='';renderStack()}
+function renderStack(){
+  var stack=document.getElementById('swipeStack'),total=deck.length+done.length;
+  document.getElementById('swipeCounter').textContent=done.length+' / '+total;
+  document.getElementById('swipeProgressFill').style.width=(total?done.length/total*100:0)+'%';
+  stack.querySelectorAll('.swipe-card').forEach(function(c){c.remove()});
+  document.getElementById('undoBtn').style.visibility=done.length?'visible':'hidden';
+  var empty=!deck.length;document.getElementById('swBtns').style.display=empty?'none':'flex';
+  if(empty){showSortDone();return}
+  deck.slice(0,3).reverse().forEach(function(t,i,arr){
+    var depth=arr.length-1-i,el=document.createElement('div');el.className='swipe-card';
+    el.style.transform='translateY('+depth*8+'px) scale('+(1-depth*.04)+')';el.style.opacity=depth?.45:1;el.style.zIndex=10-depth;
+    el.innerHTML='<div class="sc-cat">'+fmtDate(t.date)+'</div><div class="sc-name">'+esc(t.desc)+'</div><div class="sc-amt">'+money(t.amt,true)+'</div><div class="sc-src">'+(t.src==='wallet'?'From your wallet':t.src==='bank'?'From your statement':'Added by you')+'</div>'+
+      '<div class="sc-test">Would I still buy it if I couldn\'t post it? If no, it\'s a show-off.</div>';
+    if(!depth)bindDrag(el,t);stack.appendChild(el);
+  });
+}
+function bindDrag(el,t){
+  var sx=0,sy=0,dx=0,dy=0,on=false,hT=document.getElementById('hintTop'),hL=document.getElementById('hintLeft'),hR=document.getElementById('hintRight');
+  function start(x,y){sx=x;sy=y;dx=dy=0;on=true;el.classList.add('dragging')}
+  function move(x,y){if(!on)return;dx=x-sx;dy=y-sy;el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+dx*.07+'deg)';
+    hT.style.opacity=dy<-40&&Math.abs(dy)>Math.abs(dx)?1:0;hL.style.opacity=dx<-40&&Math.abs(dx)>Math.abs(dy)?1:0;hR.style.opacity=dx>40&&Math.abs(dx)>Math.abs(dy)?1:0}
+  function end(){if(!on)return;on=false;el.classList.remove('dragging');hT.style.opacity=hL.style.opacity=hR.style.opacity=0;
+    if(dy<-70&&Math.abs(dy)>Math.abs(dx))fling(t,'show',el);else if(dx<-70&&Math.abs(dx)>Math.abs(dy))fling(t,'need',el);else if(dx>70&&Math.abs(dx)>Math.abs(dy))fling(t,'happy',el);
+    else{el.style.transition='transform .25s';el.style.transform=''}}
+  el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);start(e.clientX,e.clientY)});
+  el.addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function fling(t,type,el){
+  var v={need:[-700,0],happy:[700,0],show:[0,-700]}[type];
+  if(el){el.classList.add('fly');el.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+v[0]*.05+'deg)';el.style.opacity=0}
+  t.type=type;t.sortedAt=Date.now();sv();deck.shift();done.push(t);setTimeout(renderStack,el?300:0);
+}
+function swipeBtn(type){if(!deck.length)return;var el=document.querySelector('#swipeStack .swipe-card:last-child');fling(deck[0],type,el)}
+function undoSwipe(){var t=done.pop();if(!t)return;t.type=null;sv();deck.unshift(t);renderStack()}
+function showSortDone(){
+  var r={need:0,happy:0,show:0,unsorted:0};done.forEach(function(t){r[t.type]+=t.amt});r.sorted=r.need+r.happy+r.show;
+  var h='<div class="sw-empty"><div class="sec-title" style="font-style:italic">All sorted ✦</div><div class="subtext" style="margin:4px 0 14px">'+(done.length?'This round':'Nothing waiting. Add an expense or sync your wallet.')+'</div></div>';
+  if(done.length)h+='<div class="glass">'+pieBlock(r,170)+'</div>';
+  document.getElementById('swDone').innerHTML=h;
+}
+
+/* ═══════════ WALLET ═══════════ */
+var walletTab='apple';
+function renderWallet(){
+  var a=walletTab==='apple',h='<div class="wl-tabs"><div class="chip'+(a?' sel':'')+'" onclick="walletTab=\'apple\';renderWallet()">Apple Wallet</div><div class="chip'+(!a?' sel':'')+'" onclick="walletTab=\'google\';renderWallet()">Google Wallet</div></div>';
+  if(a)h+='<ol class="wl-steps">'+
+    '<li>Open <b>Shortcuts</b> › <b>Automation</b> › <b>＋</b> and choose <b>Wallet</b> (called Transaction on older iPhones). Select your cards and turn on <b>Run Immediately</b>.</li>'+
+    '<li>Tap <b>New Blank Automation</b> and add <b>Format Date</b> with the custom format <span class="code">yyyy-MM-dd</span> (Current Date).</li>'+
+    '<li>Add <b>Text</b> and type: <span class="code">Formatted Date | Merchant | Amount</span>, picking Merchant and Amount from <b>Shortcut Input</b>.</li>'+
+    '<li>Add <b>Append to Text File</b>, file name <span class="code">Quiet Ledger</span>, saved in iCloud Drive › Shortcuts.</li>'+
+    '<li>Every Apple Pay tap now lands in that file. At your evening ritual tap <b>Sync wallet</b>, pick <b>Quiet Ledger.txt</b> and sort.</li></ol>';
+  else h+='<ol class="wl-steps">'+
+    '<li>Google Wallet doesn\'t share purchases with other apps, so we read its payment notification. Install <b>MacroDroid</b> (free).</li>'+
+    '<li>New macro › Trigger <b>Notification Received</b> › app <b>Google Wallet</b>.</li>'+
+    '<li>Action <b>Write to File</b> › file <span class="code">Quiet Ledger.txt</span> in Downloads, <b>append</b>, text: <span class="code">[year]-[month_digit]-[dayofmonth] | [notification]</span>.</li>'+
+    '<li>At your evening ritual tap <b>Sync wallet</b>, pick <b>Quiet Ledger.txt</b> and sort.</li></ol>';
+  h+='<div class="subtext" style="margin:2px 0 0">Syncing again is safe: purchases already in your ledger are skipped. Not using a wallet? Import a bank statement or add expenses by hand.</div>';
+  document.getElementById('walletBox').innerHTML=h;
+}
+function handleWalletFile(input){
+  var f=input.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(e){var n=parseWalletText(e.target.result);input.value='';
+    if(n.added){toast(n.added+' new '+(n.added===1?'purchase':'purchases')+' to sort');renderHome();setTimeout(startSort,500)}
+    else toast(n.lines?'No new purchases since your last sync':'That file looks empty')};
+  rd.readAsText(f);
+}
+function walletAmount(s){
+  var m=String(s).match(/-?\d[\d.,\s]*\d|\d/g);if(!m)return 0;
+  var raw=m.sort(function(a,b){return b.length-a.length})[0].replace(/\s/g,'');
+  var lc=raw.lastIndexOf(','),ld=raw.lastIndexOf('.');
+  if(lc>ld&&raw.length-lc===3)raw=raw.replace(/\./g,'').replace(',','.');else raw=raw.replace(/,/g,'');
+  return Math.abs(parseFloat(raw))||0;
+}
+function walletDate(s){
+  s=String(s||'').trim();var m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
+  var d=new Date(s);return isNaN(d)?todayISO():isoOf(d);
+}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return 'w'+h}
+function parseWalletText(text){
+  var lines=text.split(/\r?\n/).map(function(l){return l.trim()}).filter(Boolean),added=0,occ={};
+  lines.forEach(function(line){
+    occ[line]=(occ[line]||0)+1;var key=hashStr(line+'#'+occ[line]);
+    if(Q.walletSeen[key])return;
+    var parts=line.split(/\s*[|;\t]\s*/),date,desc,amt;
+    if(parts.length>=3){date=walletDate(parts[0]);desc=parts[1];amt=walletAmount(parts[2])}
+    else{date=walletDate(parts[0]);var rest=parts.slice(parts.length>1?1:0).join(' ');amt=walletAmount(rest);
+      var at=rest.match(/\b(?:at|to|with|en)\s+(.+?)(?:\s+(?:with|using|on)\b|$)/i);desc=at?at[1]:rest.replace(/[\d.,$€£]+|AED|USD|COP/gi,'').trim()}
+    Q.walletSeen[key]=1;
+    if(!(amt>0))return;
+    Q.tx.push({id:uid(),date:date,desc:(desc||'Wallet purchase').slice(0,60),amt:amt,src:'wallet',type:null});added++;
+  });
+  sv();return{added:added,lines:lines.length};
+}
+
+/* ═══════════ MONTH REVIEW ═══════════ */
+function monthsWithData(){var s={};Q.tx.forEach(function(t){s[t.date.slice(0,7)]=1});s[monthKey()]=1;return Object.keys(s).sort().reverse()}
+var rvMonth='';
+function openReview(mk){
+  rvMonth=mk;showView('v-review');
+  var sel=document.getElementById('rvMonth');sel.innerHTML=monthsWithData().map(function(m){return '<option value="'+m+'"'+(m===mk?' selected':'')+'>'+monthName(m)+(m===monthKey()?' (so far)':'')+'</option>'}).join('');
+  var r=split(mk),inc=incomeFor(mk),put=(Q.paid[mk]||0)+(Q.saved[mk]||0),left=inc-r.total-put;
+  document.getElementById('rvTitle').textContent=monthName(mk).split(' ')[0]+' at a glance';
+  document.getElementById('rvShare').innerHTML=r.sorted?'<div class="flbl" style="margin:0">Share of what you spent · '+money(r.sorted)+' sorted</div>'+pieBlock(r,200)+(r.unsorted?'<div class="subtext" style="margin:8px 0 0">'+money(r.unsorted)+' not sorted yet, so not in the graph. <button class="link" onclick="startSort()">Sort now</button></div>':''):
+    '<div class="subtext" style="margin:0">No sorted expenses this month yet.</div>';
+  document.getElementById('rvGrid').innerHTML=
+    '<div class="mg-cell"><div class="mg-val">'+money(liveOn(mk))+'</div><div class="mg-lbl">Lived on</div></div>'+
+    '<div class="mg-cell"><div class="mg-val">'+money(r.total)+'</div><div class="mg-lbl">Spent</div></div>'+
+    '<div class="mg-cell"><div class="mg-val" style="color:var(--gold)">'+money(Q.saved[mk]||0)+'</div><div class="mg-lbl">Saved ('+Math.round((Q.saved[mk]||0)/(inc||1)*100)+'%)</div></div>';
+  document.getElementById('rvLevelLine').textContent='Recommendations for Level '+Q.level+' · '+LEVELS[Q.level].name;
+  document.getElementById('rvRecos').innerHTML=recos(mk).map(function(x){return '<div class="reco '+(x.k||'')+'"><div class="r-ic">'+(x.k==='warn'?'!':x.k==='good'?'✓':'✦')+'</div><div><div class="r-h">'+x.h+'</div><div class="r-b">'+x.b+'</div></div></div>'}).join('');
+  var months=monthsWithData().slice(0,6),th='';
+  months.forEach(function(m){var rr=split(m);th+='<div class="trend-row"><div class="trend-m">'+monthName(m,true)+'</div>'+shareBar(rr)+'</div>'});
+  th+='<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">'+TYPE_ORDER.map(function(k){return '<span class="sl-k"><i style="background:'+TYPES[k].c+'"></i>'+TYPES[k].l+'</span>'}).join('')+'</div>';
+  document.getElementById('rvTrend').innerHTML=th;
+  var shows=txFor(mk).filter(function(t){return t.type==='show'}).sort(function(a,b){return b.amt-a.amt}).slice(0,5);
+  document.getElementById('rvShow').innerHTML=shows.length?'<div class="heading">Biggest show-offs</div><div class="subtext">the ones that failed the post test</div>'+shows.map(function(t){return '<div class="tx-row"><div class="tx-dot d-show"></div><div class="tx-main"><div class="tx-name">'+esc(t.desc)+'</div><div class="tx-meta">'+fmtDate(t.date)+'</div></div><div class="tx-amt">'+money(t.amt,true)+'</div></div>'}).join(''):'';
+}
+function markReviewed(){Q.reviewed[rvMonth]=1;sv();toast('Month closed. On to the next one.');goHome()}
+
+function recos(mk){
+  var r=split(mk),inc=incomeFor(mk),T=r.sorted,out=[];
+  if(!T){return[{h:'Start with today',b:'Sort a few expenses and your recommendations appear here. Ten days of sorting is enough to see your pattern.'}]}
+  var pN=r.need/T,pH=r.happy/T,pS=r.show/T,put=(Q.paid[mk]||0)+(Q.saved[mk]||0),left=inc-r.total-put,halfShow=r.show/2;
+  var top=highestDebt();
+  /* overspending */
+  var live=liveOn(mk),out1=r.total+(Q.paid[mk]||0)+Math.max(0,(Q.saved[mk]||0)-(Q.autoSaved[mk]||0));
+  if(inc&&out1>live)out.push({k:'warn',h:'You went past what you live on',b:'You live on '+money(live)+' after your automatic '+saveRate()+'%, and you used '+money(out1)+'. The '+money(out1-live)+' gap '+(Q.level===1?'usually lands on a card and becomes new debt. Pay with debit only and leave your savings untouched.':'comes out of your savings. Next month, keep spending inside the '+money(live)+'.')});
+  else if(inc)out.push({k:'good',h:'Your '+saveRate()+'% saved itself',b:money(autoFor(mk))+' went to your savings before you spent anything, and you lived on '+money(live)+'. '+(saveRate()<20?'When it feels easy, move it up 5% at a time. Saving more gets you to the next level sooner.':'That is a strong rate. Keep it.')});
+  /* show-off */
+  if(pS>=0.15){
+    var tail=Q.level===1&&top?' Moving half of it ('+money(halfShow)+') to '+esc(top.name)+' every month brings your debt-free date '+debtGain(halfShow)+'.':
+      Q.level===2?' Half of it ('+money(halfShow)+') in a term deposit every month fills your cushion '+cushionGain(halfShow)+'.':
+      ' Half of it ('+money(halfShow)+') invested monthly is '+money(fv(halfShow,0.05,10))+' in 10 years at a 5% average return.';
+    out.push({k:'warn',h:Math.round(pS*100)+'% went to show-off',b:'That is '+money(r.show)+' on things you wouldn\'t buy if you couldn\'t post them. Before the next one, wait 24 hours and ask the post question again.'+tail});
+  }else out.push({k:'good',h:'Only '+Math.round(pS*100)+'% show-off',b:'Your money is going to what you need and what truly makes you happy. Keep asking the post question.'});
+  /* needs */
+  if(inc&&r.need/inc>0.6)out.push({h:'Needs take '+Math.round(r.need/inc*100)+'% of your income',b:'Above 50–60% leaves little room for your goal. Look at your three biggest needs (rent, phone, insurance, transport): one call to renegotiate or switch can free money every month.'});
+  /* happy */
+  if(pH>0.35)out.push({h:'Joy is '+Math.round(pH*100)+'% of your spending',b:'Happy spending is welcome here. Give it a monthly joy budget'+(inc?' of about '+money(inc*0.2)+' (20% of income)':'')+' so it stays a choice and not a leak.'});
+  /* level-specific */
+  if(Q.level===1){
+    if(!Q.debts.length)out.push({h:'Add your debts',b:'Your debt-free date needs your balances, interest rates and minimum payments.'});
+    else if(top){var mo=debtMonths(debtMonthlyCapacity());
+      out.push({h:'One target: '+esc(top.name),b:'It charges the most ('+top.rate+'% APR). Pay the minimum on everything else and send every spare coin here. '+(mo!==Infinity&&mo?'At your current payments you\'re debt-free around '+addMonths(mo)+'.':'Log your payments so we can date your freedom.')+(left>0?' You had '+money(left)+' left this month: it belongs to this debt.':'')});
+      out.push({h:'Ask for a lower rate',b:'Call your card issuer and ask for a lower interest rate or a balance transfer. Asking is free and often works, especially if you pay on time.'});}
+  }
+  if(Q.level===2){
+    var t=cushionTarget();
+    out.push({h:'Make the bank do it',b:'Set a standing order in your bank for the day after payday: '+money(autoFor(mk))+' into your savings or a term deposit. Your ledger already counts it; the standing order makes sure the money really moves.'});
+    out.push({h:'Ladder your term deposits',b:'Split your cushion into deposits that mature at 3, 6 and 12 months. One matures often, so the money is reachable in an emergency without breaking a deposit early. Compare rates at every maturity.'});
+    if(t)out.push({h:money(Math.max(0,t-cushionSaved()))+' to go',b:'Your goal is '+Q.cushionMonths+' months of salary ('+money(t)+'). When it is full, you step into Level 3.'});
+  }
+  if(Q.level===3){
+    out.push({h:'Keep your cushion whole',b:'Don\'t spend your term deposits to reach your goal faster. They are what make the next risk safe.'});
+    if(!Q.goal||!Q.goal.target)out.push({h:'Name your goal',b:'Write it in your own words with an amount and a date. A named goal is much easier to save for.'});
+    else{var need=Math.max(0,Q.goal.target-goalSaved()),mths=Q.goal.by?monthsUntil(Q.goal.by):0;
+      out.push({h:'For '+esc(Q.goal.name),b:need?(mths>0?'Put aside about '+money(need/mths)+' a month to reach it by '+monthName(Q.goal.by)+'.':money(need)+' to go.'):'Goal reached ✦'});}
+    if(!Q.investments.length)out.push({h:'Your first long-term step',b:'Learn about low-cost, diversified index funds or your workplace retirement plan, and start small, even '+money(Math.max(50,Math.round(inc*0.05)))+' a month. Time matters more than the amount.'});
+  }
+  if(Q.level===4){
+    out.push({h:'Automate and stay calm',b:'Invest the same amount every month, whatever the market does. Review once a quarter, not every day.'});
+    if(Q.longGoal&&Q.longGoal.target&&Q.longGoal.years){var pm=pmtFor(Q.longGoal.target-investedTotal(),0.05,Q.longGoal.years);out.push({h:'For '+esc(Q.longGoal.name),b:'About '+money(pm)+' a month for '+Q.longGoal.years+' years at a 5% average return reaches it.'})}
+  }
+  return out;
+}
+function monthsUntil(ym){var p=ym.split('-'),n=new Date();return (+p[0]-n.getFullYear())*12+(+p[1]-1-n.getMonth())}
+function fv(m,r,y){var i=r/12,n=y*12;return m*((Math.pow(1+i,n)-1)/i)}
+function pmtFor(target,r,y){if(target<=0)return 0;var i=r/12,n=y*12;return target*i/(Math.pow(1+i,n)-1)}
+function debtGain(extra){var c=debtMonthlyCapacity(),a=debtMonths(c),b=debtMonths(c+extra);if(a===Infinity&&b!==Infinity)return 'within reach: about '+b+' months';if(a===Infinity||b===Infinity||a-b<=0)return 'closer';return (a-b)+(a-b===1?' month':' months')+' sooner'}
+function cushionGain(extra){var t=cushionTarget()-cushionSaved(),m=avgMonthly('saved');if(t<=0)return 'even faster';if(!m)return 'in about '+Math.ceil(t/extra)+' months on its own';var a=Math.ceil(t/m),b=Math.ceil(t/(m+extra));return a-b>0?(a-b)+' months sooner':'sooner'}
+
+/* tooltips on bar segments */
+(function(){var tip=null;
+  document.addEventListener('pointerover',function(e){var s=e.target.closest&&e.target.closest('[data-tip]');tip=tip||document.getElementById('tip');if(!tip)return;
+    if(s){tip.textContent=s.getAttribute('data-tip');var b=s.getBoundingClientRect();tip.style.left=(b.left+b.width/2)+'px';tip.style.top=b.top+'px';tip.style.display='block'}else tip.style.display='none'});
+})();
+
+/* ═══════════ STATEMENT IMPORT → SORT ═══════════ */
+function importToSort(){
+  var have={};Q.tx.forEach(function(t){have[t.date+'|'+t.desc+'|'+t.amt]=1});var n=0;
+  importedExpenses.forEach(function(e){var d=walletDate(e.dt),k=d+'|'+e.desc+'|'+e.amt;if(have[k])return;have[k]=1;Q.tx.push({id:uid(),date:d,desc:e.desc,amt:e.amt,src:'bank',type:null});n++});
+  sv();toast(n+' expenses added to your sort');goHome();if(n)setTimeout(startSort,500);
+}
+
+/* ═══════════ INIT ═══════════ */
+function closeFinance(){try{parent.closeTool()}catch(e){window.history.back()}}
+document.addEventListener('DOMContentLoaded',function(){
+  initBg();initGlitterOverlay();
+  if(!Q)migrate();
+  var ritualLvl=+ls('qa_lvl')||0;
+  if(!Q.level&&ritualLvl>=1&&ritualLvl<=3){Q.level=ritualLvl;sv()}
+  if(!Q.level)startDiag();else if(!Q.baseIncome)openSetup();else goHome();
+});
 
 /* ═══════════════════════════════════════ */
 /* CELESTIAL BACKGROUND                     */
@@ -928,836 +1358,6 @@ function initBg(){
   }
   requestAnimationFrame(frame);
 }
-
-/* ═══════════════════════════════════════ */
-/* ONBOARDING                               */
-/* ═══════════════════════════════════════ */
-function pickDebt(el,val){
-  F.hasDebt=val;
-  document.querySelectorAll('#v-onboard > .glass .chip').forEach(function(c){c.classList.remove('sel')});
-  if(el)el.classList.add('sel');
-  if(val==='yes'){
-    document.getElementById('debtTypeSection').style.display='block';
-    document.getElementById('noDebtSection').style.display='none';
-    document.getElementById('monthSection').style.display='none';
-  }else{
-    document.getElementById('debtTypeSection').style.display='none';
-    document.getElementById('noDebtSection').style.display='block';
-    document.getElementById('monthSection').style.display='none';
-  }
-}
-
-var BAD_DEBT_TYPES=['consumer','car','bnpl'];
-var GOOD_DEBT_TYPES=['mortgage_rental','business','investment'];
-function toggleDebtType(el,type){
-  el.classList.toggle('sel');
-  var idx=F.debtTypes.indexOf(type);
-  if(idx===-1)F.debtTypes.push(type);else F.debtTypes.splice(idx,1);
-  document.getElementById('otherDebtInput').style.display=F.debtTypes.indexOf('other')!==-1?'block':'none';
-  var hasBad=F.debtTypes.some(function(t){return BAD_DEBT_TYPES.indexOf(t)!==-1});
-  var hasGood=F.debtTypes.some(function(t){return GOOD_DEBT_TYPES.indexOf(t)!==-1});
-  document.getElementById('consumerEdu').style.display=hasBad?'block':'none';
-  document.getElementById('goodDebtEdu').style.display=hasGood&&!hasBad?'block':'none';
-  document.getElementById('debtContinueBtn').style.display=F.debtTypes.length?'flex':'none';
-}
-
-function completeOnboard(){
-  var hasBad=F.debtTypes.some(function(t){return BAD_DEBT_TYPES.indexOf(t)!==-1});
-  if(hasBad) F.pendingTier='A';
-  else F.pendingTier='B';
-  sv();
-  showMonthPicker();
-}
-
-function pickPeaceFund(el,val){
-  F.peaceFundStatus=val;
-  document.querySelectorAll('#noDebtSection .chip').forEach(function(c){c.classList.remove('sel')});
-  if(el)el.classList.add('sel');
-  F.pendingTier=(val==='yes')?'C':'B';
-  sv();
-  showMonthPicker();
-}
-
-function showMonthPicker(){
-  document.getElementById('monthSection').style.display='block';
-  var mSel=document.getElementById('startMonthSel');
-  var ySel=document.getElementById('startYearSel');
-  var now=new Date();
-  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  mSel.innerHTML='';
-  for(var i=0;i<12;i++){
-    var opt=document.createElement('option');
-    opt.value=i;opt.textContent=months[i];
-    if(i===now.getMonth())opt.selected=true;
-    mSel.appendChild(opt);
-  }
-  ySel.innerHTML='';
-  for(var y=now.getFullYear();y<=now.getFullYear()+2;y++){
-    var opt=document.createElement('option');
-    opt.value=y;opt.textContent=y;
-    if(y===now.getFullYear())opt.selected=true;
-    ySel.appendChild(opt);
-  }
-  updateStartMonth();
-  document.getElementById('mainScroll').scrollTop=document.getElementById('monthSection').offsetTop-60;
-}
-
-function updateStartMonth(){
-  var mSel=document.getElementById('startMonthSel');
-  var ySel=document.getElementById('startYearSel');
-  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var mi=parseInt(mSel.value);
-  var yr=parseInt(ySel.value);
-  F.startMonth=months[mi]+' '+yr;
-}
-
-function finishOnboard(){
-  F.tier=F.pendingTier;sv();
-  showTracker();
-}
-
-/* ═══════════════════════════════════════ */
-/* TRACKER                                  */
-/* ═══════════════════════════════════════ */
-function showView(id){
-  document.querySelectorAll('.view').forEach(function(v){if(v.parentElement.id==='mainScroll')v.classList.remove('active')});
-  var el=document.getElementById(id);if(el)el.classList.add('active');
-  document.getElementById('mainScroll').scrollTop=0;
-}
-function showTracker(){
-  showView('v-tracker');
-  showTier(F.tier);
-}
-
-function showTier(tier){
-  document.getElementById('tier-A').classList.remove('active');
-  document.getElementById('tier-B').classList.remove('active');
-  document.getElementById('tier-C').classList.remove('active');
-  document.getElementById('tier-'+tier).classList.add('active');
-  if(tier==='A')renderTierA();
-  if(tier==='B')renderTierB();
-  if(tier==='C')renderTierC();
-  document.getElementById('mainScroll').scrollTop=0;
-}
-
-/* ═══════════════════════════════════════ */
-/* DAILY SPENDING CATEGORIES + PSYCH Qs     */
-/* ═══════════════════════════════════════ */
-var CATS=[
-  {id:'food',label:'Food & Drink',color:'#e8a87c',needsQ:false},
-  {id:'transport',label:'Transport',color:'#85cdca',needsQ:false},
-  {id:'bills',label:'Bills',color:'#6b9fd4',needsQ:false},
-  {id:'health',label:'Health',color:'#7bc67e',needsQ:false},
-  {id:'shopping',label:'Shopping',color:'#d4b366',needsQ:true},
-  {id:'entertainment',label:'Entertainment',color:'#c490d1',needsQ:true},
-  {id:'personal',label:'Personal',color:'#e8758a',needsQ:true},
-  {id:'beauty',label:'Beauty',color:'#f0a6ca',needsQ:true},
-  {id:'travel',label:'Travel',color:'#88d8b0',needsQ:true},
-  {id:'other',label:'Other',color:'rgba(255,255,255,.4)',needsQ:false}
-];
-
-var pendingExp=null;
-var pendingAnswers={};
-
-function renderDailyTracker(containerId){
-  var c=document.getElementById(containerId);if(!c)return;
-  var today=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-  var todayItems=F.daily.filter(function(e){return e.dt===today});
-  var total=todayItems.reduce(function(s,e){return s+e.amt},0);
-
-  var catHtml=CATS.map(function(cat){
-    return '<div class="chip" style="font-size:10px;padding:5px 10px" onclick="pickExpCat(this,\''+cat.id+'\',\''+containerId+'\')">'+cat.label+'</div>';
-  }).join('');
-
-  var html='<div class="glass">'+
-    '<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:8px">'+
-      '<input class="finp" type="text" id="expD_'+containerId+'" placeholder="What did you spend on?">'+
-      '<input class="finp" type="number" id="expA_'+containerId+'" placeholder="$" style="width:80px">'+
-    '</div>'+
-    '<div class="flbl" style="margin-bottom:4px">Category</div>'+
-    '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px" id="catRow_'+containerId+'">'+catHtml+'</div>'+
-    '<button class="btn btn-ghost" style="width:100%" onclick="addExpense(\''+containerId+'\')">Log this expense</button>'+
-  '</div>';
-  html+='<div id="psychQ_'+containerId+'" style="display:none"></div>';
-  if(todayItems.length){
-    html+='<div style="padding:8px 16px"><div class="flbl" style="color:var(--gold);font-size:10px">Today: $'+total.toLocaleString()+'</div></div>';
-    todayItems.slice().reverse().forEach(function(e){
-      var cat=CATS.find(function(c){return c.id===e.cat})||CATS[CATS.length-1];
-      html+='<div class="exp-row" style="margin:0 16px 5px">'+
-        '<div><div class="exp-name">'+e.desc+'</div><div class="exp-cat" style="color:'+cat.color+'">'+cat.label+'</div></div>'+
-        '<div style="text-align:right"><div class="exp-amt">$'+e.amt.toLocaleString()+'</div></div>'+
-      '</div>';
-    });
-  }
-  // Insight graphs
-  html+='<div id="insightGraphs_'+containerId+'"></div>';
-  html+='<div class="chart-wrap" style="margin-top:12px"><canvas id="chart_'+containerId+'" height="160"></canvas></div>';
-  c.innerHTML=html;
-  setTimeout(function(){drawDailyChart('chart_'+containerId);renderInsightGraphs(containerId)},50);
-}
-
-var selectedCat='';
-function pickExpCat(el,catId,containerId){
-  selectedCat=catId;
-  var row=document.getElementById('catRow_'+containerId);
-  if(row)row.querySelectorAll('.chip').forEach(function(c){c.classList.remove('sel')});
-  el.classList.add('sel');
-}
-
-function addExpense(containerId){
-  var dEl=document.getElementById('expD_'+containerId);
-  var aEl=document.getElementById('expA_'+containerId);
-  if(!dEl||!dEl.value.trim())return;
-  var cat=selectedCat||'other';
-  var catObj=CATS.find(function(c){return c.id===cat});
-  pendingExp={desc:dEl.value.trim(),amt:parseFloat(aEl?aEl.value:0)||0,cat:cat,containerId:containerId};
-  pendingAnswers={};
-
-  if(catObj&&catObj.needsQ){
-    showPsychQuestions(containerId);
-  }else{
-    saveFinalExpense(containerId);
-  }
-}
-
-function showPsychQuestions(containerId){
-  var pq=document.getElementById('psychQ_'+containerId);
-  pendingAnswers={impress:'',happiness:0,instagram:'',priority:''};
-  var html='<div class="psych-q fade-up">'+
-    '<div class="pq-label" style="font-weight:600;color:var(--gold);margin-bottom:12px">Before you save, reflect honestly</div>'+
-
-    '<div class="pq-label">Is this purchase to impress others?</div>'+
-    '<div class="pq-opts">'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'impress\',\'yes\',\''+containerId+'\')">Yes, mostly</div>'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'impress\',\'partly\',\''+containerId+'\')">Partly</div>'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'impress\',\'no\',\''+containerId+'\')">No, purely for me</div>'+
-    '</div>'+
-
-    '<div class="pq-label" style="margin-top:10px">How happy does this purchase genuinely make you? (1-10)</div>'+
-    '<div class="hap-scale" id="hapScale_'+containerId+'">';
-  for(var i=1;i<=10;i++){
-    html+='<div class="hap-dot" onclick="pickHappiness(this,'+i+',\''+containerId+'\')">'+i+'</div>';
-  }
-  html+='</div>'+
-
-    '<div class="pq-label" style="margin-top:10px">If you could not post it on Instagram, would you still do it?</div>'+
-    '<div class="pq-opts">'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'instagram\',\'yes\',\''+containerId+'\')">Absolutely yes</div>'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'instagram\',\'maybe\',\''+containerId+'\')">Probably not</div>'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'instagram\',\'no\',\''+containerId+'\')">Honestly, no</div>'+
-    '</div>'+
-
-    '<div class="pq-label" style="margin-top:10px">What is the priority level of this purchase?</div>'+
-    '<div class="pq-opts">'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'priority\',\'essential\',\''+containerId+'\')">Essential</div>'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'priority\',\'nice\',\''+containerId+'\')">Nice to have</div>'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'priority\',\'impulse\',\''+containerId+'\')">Impulse</div>'+
-      '<div class="pq-opt" onclick="pickPQ(this,\'priority\',\'luxury\',\''+containerId+'\')">Luxury treat</div>'+
-    '</div>'+
-
-    '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="saveFinalExpense(\''+containerId+'\')">Save expense</button>'+
-  '</div>';
-  pq.innerHTML=html;
-  pq.style.display='block';
-}
-
-function pickPQ(el,key,val,containerId){
-  pendingAnswers[key]=val;
-  el.parentElement.querySelectorAll('.pq-opt').forEach(function(o){o.classList.remove('sel')});
-  el.classList.add('sel');
-}
-
-function pickHappiness(el,val,containerId){
-  pendingAnswers.happiness=val;
-  el.parentElement.querySelectorAll('.hap-dot').forEach(function(d){d.classList.remove('sel')});
-  el.classList.add('sel');
-}
-
-function saveFinalExpense(containerId){
-  if(!pendingExp)return;
-  var now=new Date();
-  F.daily.push({
-    desc:pendingExp.desc,
-    amt:pendingExp.amt,
-    cat:pendingExp.cat,
-    impress:pendingAnswers.impress||'',
-    happiness:pendingAnswers.happiness||0,
-    instagram:pendingAnswers.instagram||'',
-    priority:pendingAnswers.priority||'',
-    dt:now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
-    time:now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})
-  });
-  sv();selectedCat='';pendingExp=null;pendingAnswers={};
-  renderDailyTracker(containerId);
-}
-
-/* ═══════════════════════════════════════ */
-/* INSIGHT GRAPHS (from psych answers)      */
-/* ═══════════════════════════════════════ */
-function renderInsightGraphs(containerId){
-  var c=document.getElementById('insightGraphs_'+containerId);if(!c)return;
-  var withAnswers=F.daily.filter(function(e){return e.happiness>0});
-  if(withAnswers.length<2){c.innerHTML='';return}
-
-  // Average happiness
-  var avgHap=(withAnswers.reduce(function(s,e){return s+e.happiness},0)/withAnswers.length).toFixed(1);
-  // Impress breakdown
-  var impressYes=withAnswers.filter(function(e){return e.impress==='yes'}).length;
-  var impressPartly=withAnswers.filter(function(e){return e.impress==='partly'}).length;
-  var impressNo=withAnswers.filter(function(e){return e.impress==='no'}).length;
-  var impressTotal=impressYes+impressPartly+impressNo;
-  // Instagram breakdown
-  var igYes=withAnswers.filter(function(e){return e.instagram==='yes'}).length;
-  var igMaybe=withAnswers.filter(function(e){return e.instagram==='maybe'}).length;
-  var igNo=withAnswers.filter(function(e){return e.instagram==='no'}).length;
-  // Priority breakdown
-  var priEssential=withAnswers.filter(function(e){return e.priority==='essential'}).length;
-  var priNice=withAnswers.filter(function(e){return e.priority==='nice'}).length;
-  var priImpulse=withAnswers.filter(function(e){return e.priority==='impulse'}).length;
-  var priLuxury=withAnswers.filter(function(e){return e.priority==='luxury'}).length;
-  // $ by priority
-  var amtImpulse=withAnswers.filter(function(e){return e.priority==='impulse'}).reduce(function(s,e){return s+e.amt},0);
-  var amtForOthers=withAnswers.filter(function(e){return e.impress==='yes'}).reduce(function(s,e){return s+e.amt},0);
-
-  var html='<div class="glass" style="margin-top:12px">'+
-    '<div class="flbl" style="color:var(--sky);font-size:10px;margin-bottom:10px">YOUR SPENDING INSIGHTS</div>'+
-
-    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">'+
-      '<div class="glass-sm" style="text-align:center"><div class="stat-val" style="color:var(--gold)">'+avgHap+'</div><div class="stat-lbl">Avg Happiness</div></div>'+
-      '<div class="glass-sm" style="text-align:center"><div class="stat-val" style="color:var(--danger)">$'+amtImpulse.toLocaleString()+'</div><div class="stat-lbl">Impulse Spending</div></div>'+
-    '</div>';
-
-  if(impressTotal>0){
-    var pctForOthers=Math.round((impressYes/impressTotal)*100);
-    html+='<div style="margin-bottom:10px"><div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:4px">Buying to impress others: '+pctForOthers+'%</div>'+
-      '<div style="display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden">'+
-        '<div style="width:'+(impressYes/impressTotal*100)+'%;background:var(--danger)" title="Yes"></div>'+
-        '<div style="width:'+(impressPartly/impressTotal*100)+'%;background:rgba(255,180,80,.6)" title="Partly"></div>'+
-        '<div style="width:'+(impressNo/impressTotal*100)+'%;background:var(--success)" title="For me"></div>'+
-      '</div>'+
-      '<div style="display:flex;justify-content:space-between;font-size:8px;color:rgba(255,255,255,.3);margin-top:2px"><span>For others</span><span>For me</span></div>'+
-    '</div>';
-  }
-
-  if(amtForOthers>0){
-    html+='<div style="font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:8px">You have spent <span style="color:var(--danger);font-weight:600">$'+amtForOthers.toLocaleString()+'</span> on purchases primarily to impress others. That money could be building your peace fund.</div>';
-  }
-
-  // Priority chart
-  var priTotal=priEssential+priNice+priImpulse+priLuxury;
-  if(priTotal>0){
-    html+='<div style="margin-bottom:6px"><div style="font-size:10px;color:rgba(255,255,255,.5);margin-bottom:4px">Purchase priorities</div>'+
-      '<div style="display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden">'+
-        (priEssential?'<div style="width:'+(priEssential/priTotal*100)+'%;background:var(--success)" title="Essential"></div>':'')+
-        (priNice?'<div style="width:'+(priNice/priTotal*100)+'%;background:var(--sky)" title="Nice to have"></div>':'')+
-        (priImpulse?'<div style="width:'+(priImpulse/priTotal*100)+'%;background:var(--danger)" title="Impulse"></div>':'')+
-        (priLuxury?'<div style="width:'+(priLuxury/priTotal*100)+'%;background:var(--gold)" title="Luxury"></div>':'')+
-      '</div>'+
-      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;font-size:8px;color:rgba(255,255,255,.3)">'+
-        '<span style="display:flex;align-items:center;gap:2px"><span style="width:6px;height:6px;border-radius:1px;background:var(--success)"></span>Essential</span>'+
-        '<span style="display:flex;align-items:center;gap:2px"><span style="width:6px;height:6px;border-radius:1px;background:var(--sky)"></span>Nice</span>'+
-        '<span style="display:flex;align-items:center;gap:2px"><span style="width:6px;height:6px;border-radius:1px;background:var(--danger)"></span>Impulse</span>'+
-        '<span style="display:flex;align-items:center;gap:2px"><span style="width:6px;height:6px;border-radius:1px;background:var(--gold)"></span>Luxury</span>'+
-      '</div></div>';
-  }
-
-  html+='</div>';
-  c.innerHTML=html;
-}
-
-/* ═══════════════════════════════════════ */
-/* 7-DAY CHART                              */
-/* ═══════════════════════════════════════ */
-function drawDailyChart(canvasId){
-  var canvas=document.getElementById(canvasId);if(!canvas)return;
-  var ctx=canvas.getContext('2d');
-  var dpr=window.devicePixelRatio||1;
-  var rect=canvas.getBoundingClientRect();
-  canvas.width=rect.width*dpr;canvas.height=160*dpr;
-  ctx.scale(dpr,dpr);var W=rect.width,H=160;
-  var days=[];
-  for(var i=6;i>=0;i--){
-    var d=new Date();d.setDate(d.getDate()-i);
-    var key=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-    var label=d.toLocaleDateString('en-US',{weekday:'short'});
-    var total=F.daily.filter(function(e){return e.dt===key}).reduce(function(s,e){return s+e.amt},0);
-    days.push({label:label,total:total});
-  }
-  var max=Math.max.apply(null,days.map(function(d){return d.total}))||100;
-  var barW=(W-60)/7,padL=30,padB=24,chartH=H-padB-20;
-  ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
-  for(var g=0;g<=4;g++){
-    var gy=20+chartH*(1-g/4);ctx.beginPath();ctx.moveTo(padL,gy);ctx.lineTo(W-10,gy);ctx.stroke();
-    ctx.fillStyle='rgba(255,255,255,.15)';ctx.font='8px Montserrat';ctx.textAlign='right';ctx.fillText('$'+Math.round(max*g/4),padL-4,gy+3);
-  }
-  days.forEach(function(d,i){
-    var x=padL+i*barW+barW*.15,bw=barW*.7,bh=max>0?(d.total/max)*chartH:0,y=20+chartH-bh;
-    var grad=ctx.createLinearGradient(0,y,0,20+chartH);
-    if(i===6){grad.addColorStop(0,'rgba(212,179,102,.8)');grad.addColorStop(1,'rgba(212,179,102,.2)');}
-    else{grad.addColorStop(0,'rgba(107,159,212,.5)');grad.addColorStop(1,'rgba(107,159,212,.1)');}
-    ctx.fillStyle=grad;ctx.beginPath();
-    var r=Math.min(4,bh/2);
-    if(bh>0){ctx.moveTo(x,20+chartH);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.lineTo(x+bw-r,y);ctx.quadraticCurveTo(x+bw,y,x+bw,y+r);ctx.lineTo(x+bw,20+chartH);}
-    ctx.fill();
-    if(d.total>0){ctx.fillStyle=i===6?'rgba(212,179,102,.9)':'rgba(255,255,255,.4)';ctx.font='bold 9px Montserrat';ctx.textAlign='center';ctx.fillText('$'+d.total,x+bw/2,y-5);}
-    ctx.fillStyle=i===6?'rgba(212,179,102,.9)':'rgba(255,255,255,.3)';ctx.font=i===6?'bold 9px Montserrat':'9px Montserrat';ctx.textAlign='center';ctx.fillText(d.label,x+bw/2,H-6);
-  });
-}
-
-/* ═══════════════════════════════════════ */
-/* SHARED RENDER HELPERS                    */
-/* ═══════════════════════════════════════ */
-function saveFinData(){
-  var ai=document.getElementById('aIncome')||document.getElementById('bIncome');
-  var ae=document.getElementById('aExpenses')||document.getElementById('bExpenses');
-  if(ai)F.income=parseFloat(ai.value)||0;
-  if(ae)F.expenses=parseFloat(ae.value)||0;
-  var bs=document.getElementById('bSavings');if(bs)F.savings=parseFloat(bs.value)||0;
-  var ba=document.getElementById('bAutoSave');if(ba)F.autoSave=parseFloat(ba.value)||0;
-  var bv=document.getElementById('bInvested');if(bv)F.invested=parseFloat(bv.value)||0;
-  var ws=document.getElementById('wStocks');if(ws)F.portfolio.stocks=parseFloat(ws.value)||0;
-  var wb=document.getElementById('wBonds');if(wb)F.portfolio.bonds=parseFloat(wb.value)||0;
-  var wr=document.getElementById('wRealEstate');if(wr)F.portfolio.realEstate=parseFloat(wr.value)||0;
-  var wc=document.getElementById('wCash');if(wc)F.portfolio.cash=parseFloat(wc.value)||0;
-  var wo=document.getElementById('wOther');if(wo)F.portfolio.other=parseFloat(wo.value)||0;
-  sv();
-  renderSurplus('aSurplusViz');renderSurplus('bSurplusViz');
-  renderPeaceFundRing();renderWealthStats();renderPortfolioChart();
-}
-
-function renderSurplus(vizId){
-  var v=document.getElementById(vizId);if(!v)return;
-  if(!F.income&&!F.expenses){v.innerHTML='';return}
-  var surplus=F.income-F.expenses;
-  var rate=F.income>0?((surplus/F.income)*100).toFixed(0):0;
-  v.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">'+
-    '<div class="glass-sm" style="text-align:center"><div class="stat-val" style="color:'+(surplus>=0?'var(--gold)':'var(--danger)')+'">$'+Math.abs(surplus).toLocaleString()+'</div><div class="stat-lbl">'+(surplus>=0?'Monthly surplus':'Monthly deficit')+'</div></div>'+
-    '<div class="glass-sm" style="text-align:center"><div class="stat-val" style="color:var(--sky)">'+rate+'%</div><div class="stat-lbl">Free cash rate</div></div></div>';
-}
-
-/* ═══════════════════════════════════════ */
-/* TIER A: DEBT FREEDOM                     */
-/* ═══════════════════════════════════════ */
-function renderTierA(){
-  fillInputs('A');renderDebtGoalTop();renderDebtsList();renderMonthlyPayments();renderDebtTimeline();renderDebtProjection();
-  renderDailyTracker('dailyTrackerA');renderSurplus('aSurplusViz');
-  if(F.planA)renderSavedPlan('planA',F.planA);
-}
-function fillInputs(tier){
-  if(tier==='A'){var ai=document.getElementById('aIncome');if(ai)ai.value=F.income||'';var ae=document.getElementById('aExpenses');if(ae)ae.value=F.expenses||'';}
-  if(tier==='B'){var bi=document.getElementById('bIncome');if(bi)bi.value=F.income||'';var be=document.getElementById('bExpenses');if(be)be.value=F.expenses||'';var bs=document.getElementById('bSavings');if(bs)bs.value=F.savings||'';var ba=document.getElementById('bAutoSave');if(ba)ba.value=F.autoSave||'';var bv=document.getElementById('bInvested');if(bv)bv.value=F.invested||'';var br=document.getElementById('bRisk');if(br)br.value=F.riskProfile||'';}
-  if(tier==='C'){var ws=document.getElementById('wStocks');if(ws)ws.value=F.portfolio.stocks||'';var wb=document.getElementById('wBonds');if(wb)wb.value=F.portfolio.bonds||'';var wr=document.getElementById('wRealEstate');if(wr)wr.value=F.portfolio.realEstate||'';var wc=document.getElementById('wCash');if(wc)wc.value=F.portfolio.cash||'';var wo=document.getElementById('wOther');if(wo)wo.value=F.portfolio.other||'';}
-}
-function renderDebtGoalTop(){
-  var c=document.getElementById('debtGoalTop');if(!c)return;
-  var totalDebt=F.debts.reduce(function(s,d){return s+d.balance},0);
-  var totalPaid=F.debts.reduce(function(s,d){return s+(d.originalBalance||d.balance)-d.balance},0);
-  var pct=totalDebt+totalPaid>0?((totalPaid/(totalDebt+totalPaid))*100).toFixed(1):0;
-  c.innerHTML='<div class="glass" style="text-align:center">'+
-    '<div class="sec-lbl">DEBT FREEDOM GOAL</div>'+
-    '<div style="font-family:var(--serif);font-size:32px;color:var(--danger);margin:4px 0">$'+totalDebt.toLocaleString()+'</div>'+
-    '<div style="font-size:10px;color:rgba(255,255,255,.3)">total remaining</div>'+
-    '<div class="prog-wrap" style="margin:10px 0"><div class="prog-fill prog-gold" style="width:'+pct+'%"></div></div>'+
-    '<div style="font-size:10px;color:rgba(255,255,255,.3)">'+pct+'% paid off</div></div>';
-}
-var _debtKindPick='bad';
-function pickDebtKind(k){
-  _debtKindPick=k;
-  var bb=document.getElementById('dKindBad'),gb=document.getElementById('dKindGood');
-  if(bb){bb.classList.toggle('sel',k==='bad')}
-  if(gb){gb.classList.toggle('sel',k==='good')}
-}
-function addDebt(){
-  var n=document.getElementById('dName'),b=document.getElementById('dBalance'),r=document.getElementById('dRate'),m=document.getElementById('dMinPay');
-  if(!n||!n.value.trim()||!b)return;
-  F.debts.push({name:n.value.trim(),balance:parseFloat(b.value)||0,originalBalance:parseFloat(b.value)||0,rate:parseFloat(r?r.value:0)||0,minPay:parseFloat(m?m.value:0)||0,debtKind:_debtKindPick||'bad'});
-  sv();n.value='';b.value='';if(r)r.value='';if(m)m.value='';
-  _debtKindPick='bad';pickDebtKind('bad');
-  renderDebtsList();renderDebtGoalTop();renderDebtTimeline();
-}
-function removeDebt(idx){F.debts.splice(idx,1);sv();renderDebtsList();renderDebtGoalTop();renderDebtTimeline();}
-function renderDebtsList(){
-  var c=document.getElementById('debtsList');if(!c)return;
-  if(!F.debts.length){c.innerHTML='';return}
-  c.innerHTML=F.debts.map(function(d,i){
-    var kind=d.debtKind||'bad';
-    var kindColor=kind==='good'?'var(--success)':'var(--danger)';
-    var kindLabel=kind==='good'?'GOOD DEBT':'BAD DEBT';
-    return '<div class="debt-card"><div style="display:flex;justify-content:space-between;align-items:center"><div class="dc-name">'+d.name+'</div><div style="font-size:9px;font-weight:700;color:'+kindColor+';letter-spacing:.5px">'+kindLabel+'</div></div><div class="dc-info">'+d.rate+'% APR &middot; $'+d.minPay+'/mo minimum</div><div class="dc-amt">$'+d.balance.toLocaleString()+'</div><button class="dc-del" onclick="removeDebt('+i+')">remove</button></div>';
-  }).join('');
-}
-function renderMonthlyPayments(){
-  var c=document.getElementById('monthlyPayments');if(!c)return;
-  if(!F.debts.length){c.innerHTML='<div style="padding:0 18px"><p style="font-size:11px;color:rgba(255,255,255,.25)">Add your debts above to track payments.</p></div>';return}
-  var month=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  var html='<div style="padding:0 16px"><div class="flbl" style="color:var(--sky)">'+month+'</div></div>';
-  F.debts.forEach(function(d,i){
-    var key=month+'_'+i;var paid=F.debtPayments[key]||0;var pct=d.minPay>0?Math.min((paid/d.minPay)*100,100):0;
-    html+='<div class="glass" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.8)">'+d.name+'</div><div style="font-size:10px;color:rgba(255,255,255,.3)">$'+paid+' of $'+d.minPay+' minimum</div></div><div style="display:flex;gap:4px"><input class="finp" type="number" id="pay_'+i+'" placeholder="$" style="width:70px;padding:6px 8px;font-size:12px"><button class="btn btn-ghost btn-sm" onclick="logPayment('+i+')">Pay</button></div></div><div class="prog-wrap"><div class="prog-fill prog-green" style="width:'+pct+'%"></div></div></div>';
-  });
-  c.innerHTML=html;
-}
-function logPayment(idx){
-  var inp=document.getElementById('pay_'+idx);if(!inp)return;var amt=parseFloat(inp.value)||0;if(!amt)return;
-  var month=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});var key=month+'_'+idx;
-  F.debtPayments[key]=(F.debtPayments[key]||0)+amt;F.debts[idx].balance=Math.max(0,F.debts[idx].balance-amt);
-  sv();inp.value='';renderMonthlyPayments();renderDebtGoalTop();renderDebtTimeline();checkDebtFreedom();
-}
-function checkDebtFreedom(){
-  var totalDebt=F.debts.reduce(function(s,d){return s+d.balance},0);
-  if(totalDebt<=0&&F.debts.length>0){
-    F.tier='B';sv();notifyParentLevelUp(2);
-    var top=document.getElementById('debtGoalTop');
-    if(top){top.innerHTML='<div class="unlock-banner fade-up"><div class="ub-title">&#10024; Debt Freedom Achieved</div><div class="ub-sub">Your Peace Fund journey is now unlocked</div><button class="btn btn-primary" style="margin-top:12px" onclick="showTier(\'B\')">Begin Peace Fund</button></div>';}
-  }
-}
-function renderDebtTimeline(){
-  var c=document.getElementById('debtTimeline');if(!c)return;
-  if(!F.debts.length){c.innerHTML='<div style="padding:0 18px"><p style="font-size:11px;color:rgba(255,255,255,.25)">Add debts to see your freedom timeline.</p></div>';return}
-  var sorted=F.debts.slice().sort(function(a,b){return b.rate-a.rate});
-  var surplus=Math.max(0,F.income-F.expenses);var extraPay=Math.max(0,surplus-sorted.reduce(function(s,d){return s+d.minPay},0));
-  var html='';
-  sorted.forEach(function(d,i){
-    var monthsToPayoff=0;
-    if(d.balance>0&&d.minPay>0){var extra=i===0?extraPay:0;var totalPay=d.minPay+extra;var monthRate=d.rate/100/12;
-      if(monthRate>0&&totalPay>d.balance*monthRate){monthsToPayoff=Math.ceil(Math.log(totalPay/(totalPay-d.balance*monthRate))/Math.log(1+monthRate));}
-      else if(monthRate===0){monthsToPayoff=Math.ceil(d.balance/totalPay);}else{monthsToPayoff=999;}}
-    var pct=d.originalBalance>0?((d.originalBalance-d.balance)/d.originalBalance*100):0;var done=d.balance<=0;
-    html+='<div class="tl-node"><div class="tl-dot'+(done?' done':pct>0?' active':'')+'"></div><div class="tl-name">'+(done?'&#10003; ':'')+d.name+' ('+d.rate+'%)</div><div class="tl-sub">$'+d.balance.toLocaleString()+' remaining'+(monthsToPayoff>0&&monthsToPayoff<999?' &middot; ~'+monthsToPayoff+' months':'')+'</div><div class="tl-bar"><div class="tl-fill" style="width:'+pct+'%"></div></div></div>';
-  });
-  c.innerHTML=html;
-}
-
-/* ═══════════════════ EARN MORE PROJECTIONS ═══════════════════ */
-function renderDebtProjection(){
-  var c=document.getElementById('debtProjection');if(!c)return;
-  if(!F.debts.length||!F.debts.some(function(d){return d.balance>0})){c.innerHTML='';return}
-  var totalDebt=F.debts.reduce(function(s,d){return s+d.balance},0);
-  var totalMin=F.debts.reduce(function(s,d){return s+d.minPay},0);
-  var surplus=Math.max(0,F.income-F.expenses);
-  var avgRate=F.debts.reduce(function(s,d){return s+d.rate},0)/F.debts.length;
-  function calcMonths(extra){
-    var pay=totalMin+surplus+extra;var monthRate=avgRate/100/12;
-    if(pay<=0)return 999;
-    if(monthRate>0&&pay>totalDebt*monthRate)return Math.ceil(Math.log(pay/(pay-totalDebt*monthRate))/Math.log(1+monthRate));
-    if(monthRate===0)return Math.ceil(totalDebt/pay);
-    return 999;
-  }
-  var baseMonths=calcMonths(0);
-  var sliderVal=F._debtSlider||0;
-  var accMonths=calcMonths(sliderVal);
-  var saved=baseMonths-accMonths;
-  c.innerHTML='<div class="proj-box">'+
-    '<div class="proj-label">What if you earned more?</div>'+
-    '<div class="proj-row"><input type="range" class="proj-slider" min="0" max="2000" step="50" value="'+sliderVal+'" oninput="updateDebtSlider(this.value)"><div class="proj-val" id="debtSliderVal">+$'+sliderVal+'/mo</div></div>'+
-    '<div class="proj-result">'+
-      '<div class="proj-stat"><div class="ps-num">'+(baseMonths<999?baseMonths+'mo':'&#8734;')+'</div><div class="ps-lbl">Current pace</div></div>'+
-      '<div class="proj-stat highlight"><div class="ps-num">'+(accMonths<999?accMonths+'mo':'&#8734;')+'</div><div class="ps-lbl">With extra income</div></div>'+
-    '</div>'+
-    (saved>0?'<div class="proj-compare">'+saved+(saved===1?' month':' months')+' faster to freedom</div>':'')+
-  '</div>';
-}
-function updateDebtSlider(v){
-  F._debtSlider=parseInt(v)||0;
-  renderDebtProjection();
-}
-function renderPeaceProjection(){
-  var c=document.getElementById('peaceProjection');if(!c)return;
-  var target=F.expenses*6||10000;var remaining=target-F.savings;
-  if(remaining<=0){c.innerHTML='';return}
-  var monthly=F.autoSave||Math.max(0,F.income-F.expenses);
-  function calcMonths(extra){var pay=monthly+extra;return pay>0?Math.ceil(remaining/pay):999;}
-  var baseMonths=calcMonths(0);
-  var sliderVal=F._peaceSlider||0;
-  var accMonths=calcMonths(sliderVal);
-  var saved=baseMonths-accMonths;
-  c.innerHTML='<div class="proj-box">'+
-    '<div class="proj-label">What if you earned more?</div>'+
-    '<div class="proj-row"><input type="range" class="proj-slider" min="0" max="2000" step="50" value="'+sliderVal+'" oninput="updatePeaceSlider(this.value)"><div class="proj-val" id="peaceSliderVal">+$'+sliderVal+'/mo</div></div>'+
-    '<div class="proj-result">'+
-      '<div class="proj-stat"><div class="ps-num">'+(baseMonths<999?baseMonths+'mo':'&#8734;')+'</div><div class="ps-lbl">Current pace</div></div>'+
-      '<div class="proj-stat highlight"><div class="ps-num">'+(accMonths<999?accMonths+'mo':'&#8734;')+'</div><div class="ps-lbl">With extra income</div></div>'+
-    '</div>'+
-    (saved>0?'<div class="proj-compare">'+saved+(saved===1?' month':' months')+' faster to peace</div>':'')+
-  '</div>';
-}
-function updatePeaceSlider(v){
-  F._peaceSlider=parseInt(v)||0;
-  renderPeaceProjection();
-}
-
-/* ═══════════ LEVEL-UP NOTIFICATIONS ═══════════ */
-function notifyParentLevelUp(newLevel){
-  try{window.parent.postMessage({type:'levelUp',level:newLevel},'*');}catch(e){}
-}
-
-/* ═══════════════════════════════════════ */
-/* TIER B: PEACE FUND                       */
-/* ═══════════════════════════════════════ */
-function renderTierB(){
-  fillInputs('B');renderSurplus('bSurplusViz');renderPeaceFundGoal();renderPeaceFundRing();renderPeaceTimeline();renderPeaceProjection();
-  renderAssetsList();renderDailyTracker('dailyTrackerB');
-  if(F.planB)renderSavedPlan('planB',F.planB);
-}
-function renderPeaceFundGoal(){
-  var c=document.getElementById('peaceFundGoal');if(!c)return;
-  var target=F.expenses*6||10000;var pct=target>0?Math.min((F.savings/target)*100,100).toFixed(1):0;
-  var months=F.autoSave>0&&F.savings<target?Math.ceil((target-F.savings)/F.autoSave):0;
-  c.innerHTML='<div class="glass" style="text-align:center"><div class="sec-lbl">PEACE FUND GOAL</div>'+
-    '<div style="font-family:var(--serif);font-size:12px;font-style:italic;color:rgba(255,255,255,.4);margin:2px 0">6 months of expenses = freedom to breathe</div>'+
-    '<div style="font-family:var(--serif);font-size:32px;color:var(--gold);margin:6px 0">$'+F.savings.toLocaleString()+'</div>'+
-    '<div style="font-size:10px;color:rgba(255,255,255,.3)">of $'+target.toLocaleString()+' goal</div>'+
-    '<div class="prog-wrap" style="margin:10px 0"><div class="prog-fill prog-sky" style="width:'+pct+'%"></div></div>'+
-    '<div style="font-size:10px;color:rgba(255,255,255,.3)">'+pct+'% funded'+(months>0?' &middot; ~'+months+' months to go':'')+'</div></div>';
-  if(F.savings>=target&&target>0){
-    c.innerHTML+='<div class="unlock-banner fade-up" style="margin-top:-4px"><div class="ub-title">&#10024; Peace Fund Complete</div><div class="ub-sub">Wealth building is now unlocked</div><button class="btn btn-primary" style="margin-top:12px" onclick="F.tier=\'C\';sv();notifyParentLevelUp(4);showTier(\'C\')">Begin Wealth Building</button></div>';
-  }
-}
-function renderPeaceTimeline(){
-  var c=document.getElementById('peaceTimeline');if(!c)return;
-  var target=F.expenses*6||10000;
-  var milestones=[
-    {name:'First $1,000',target:1000},{name:'1 month of expenses',target:Math.round(F.expenses||1667)},
-    {name:'3 months',target:Math.round((F.expenses||1667)*3)},{name:'6 months (Peace!)',target:target}
-  ];
-  var html='';
-  milestones.forEach(function(m){
-    var pct=m.target>0?Math.min((F.savings/m.target)*100,100):0;var done=pct>=100;
-    html+='<div class="tl-node"><div class="tl-dot'+(done?' done':pct>0?' active':'')+'"></div><div class="tl-name">'+(done?'&#10003; ':'')+m.name+'</div><div class="tl-sub">$'+m.target.toLocaleString()+'</div><div class="tl-bar"><div class="tl-fill" style="width:'+pct+'%"></div></div></div>';
-  });
-  c.innerHTML=html;
-}
-function renderPeaceFundRing(){
-  var wrap=document.getElementById('peaceFundRing');if(!wrap)return;
-  var target=F.expenses*6||10000;var pct=Math.min(F.savings/target,1);
-  wrap.innerHTML='<canvas id="pfRingCanvas" width="120" height="120" style="display:block;margin:8px auto"></canvas><div style="font-size:10px;color:rgba(255,255,255,.3);text-align:center;margin-top:2px">'+(pct*100).toFixed(0)+'% of peace fund</div>';
-  var canvas=document.getElementById('pfRingCanvas');if(!canvas)return;var ctx=canvas.getContext('2d');
-  var cx=60,cy=60,r=46,lw=8;
-  ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=lw;ctx.stroke();
-  if(pct>0){ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);var grad=ctx.createLinearGradient(0,0,120,120);grad.addColorStop(0,'#6b9fd4');grad.addColorStop(1,'#d4b366');ctx.strokeStyle=grad;ctx.lineWidth=lw;ctx.lineCap='round';ctx.stroke();}
-  ctx.fillStyle='#fff';ctx.font='600 16px Montserrat';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('$'+Math.round(F.savings/1000)+'k',cx,cy-4);
-  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='8px Montserrat';ctx.fillText('of $'+Math.round(target/1000)+'k',cx,cy+12);
-}
-function addAsset(){
-  var n=document.getElementById('asName'),v=document.getElementById('asValue'),t=document.getElementById('asType');
-  if(!n||!n.value.trim())return;F.assets.push({name:n.value.trim(),value:parseFloat(v?v.value:0)||0,type:t?t.value:'neutral'});
-  sv();n.value='';if(v)v.value='';if(t)t.value='';renderAssetsList();
-}
-function removeAsset(idx){F.assets.splice(idx,1);sv();renderAssetsList();}
-function renderAssetsList(){
-  var c=document.getElementById('assetsList');if(!c)return;
-  if(!F.assets.length){c.innerHTML='';return}
-  var colors={income:'var(--success)',cost:'var(--danger)',neutral:'rgba(255,255,255,.4)'};
-  var labels={income:'Income-producing',cost:'Money-taking',neutral:'Neutral'};
-  c.innerHTML=F.assets.map(function(a,i){
-    return '<div class="asset-row"><div><div class="ar-name">'+a.name+'</div><div class="ar-type" style="color:'+(colors[a.type]||colors.neutral)+'">'+(labels[a.type]||'')+'</div></div><div style="display:flex;align-items:center;gap:8px"><div class="ar-val">$'+a.value.toLocaleString()+'</div><button style="background:none;border:none;color:rgba(255,80,80,.4);font-size:10px;cursor:pointer" onclick="removeAsset('+i+')">&#10005;</button></div></div>';
-  }).join('');
-}
-
-/* ═══════════════════════════════════════ */
-/* TIER C: WEALTH BUILDING                  */
-/* ═══════════════════════════════════════ */
-function renderTierC(){
-  fillInputs('C');renderWealthGoalTop();renderWealthTimeline();renderWealthProjection();renderWealthStats();renderPortfolioChart();
-  renderAssetsListC();renderNetWorthSummary();renderDailyTracker('dailyTrackerC');
-  if(F.planC)renderSavedPlan('planC',F.planC);
-  if(F.wealthGoal)document.getElementById('wealthGoalForm').style.display='none';
-}
-function setWealthGoal(){
-  var n=document.getElementById('wGoalName'),t=document.getElementById('wGoalTarget'),y=document.getElementById('wGoalYears');
-  if(!n||!n.value.trim()||!t)return;
-  F.wealthGoal={name:n.value.trim(),target:parseFloat(t.value)||0,years:parseFloat(y?y.value:0)||10};
-  sv();document.getElementById('wealthGoalForm').style.display='none';renderWealthGoalTop();renderWealthTimeline();
-}
-function renderWealthGoalTop(){
-  var c=document.getElementById('wealthGoalTop');if(!c)return;
-  if(!F.wealthGoal){c.innerHTML='';return}
-  var totalWealth=F.savings+F.invested+F.portfolio.stocks+F.portfolio.bonds+F.portfolio.realEstate+F.portfolio.cash+F.portfolio.other;
-  var pct=F.wealthGoal.target>0?Math.min((totalWealth/F.wealthGoal.target)*100,100).toFixed(1):0;
-  c.innerHTML='<div class="glass" style="text-align:center"><div class="sec-lbl">WEALTH GOAL</div>'+
-    '<div style="font-family:var(--serif);font-size:18px;font-style:italic;color:var(--gold);margin:4px 0">'+F.wealthGoal.name+'</div>'+
-    '<div style="font-family:var(--serif);font-size:32px;color:#fff;margin:4px 0">$'+totalWealth.toLocaleString()+'</div>'+
-    '<div style="font-size:10px;color:rgba(255,255,255,.3)">of $'+F.wealthGoal.target.toLocaleString()+' in '+F.wealthGoal.years+' years</div>'+
-    '<div class="prog-wrap" style="margin:10px 0"><div class="prog-fill prog-gold" style="width:'+pct+'%"></div></div>'+
-    '<div style="font-size:10px;color:rgba(255,255,255,.3)">'+pct+'% complete</div></div>';
-}
-function renderWealthTimeline(){
-  var c=document.getElementById('wealthTimeline');if(!c)return;
-  if(!F.wealthGoal){c.innerHTML='<div style="padding:0 18px"><p style="font-size:11px;color:rgba(255,255,255,.25)">Set your goal to see your wealth timeline.</p></div>';return}
-  var target=F.wealthGoal.target;
-  var milestones=[{name:'First $10,000',target:10000},{name:'$50,000',target:50000},{name:'$100,000',target:100000},{name:'Halfway: $'+Math.round(target/2).toLocaleString(),target:Math.round(target/2)},{name:F.wealthGoal.name,target:target}].filter(function(m){return m.target<=target});
-  var totalWealth=F.savings+F.invested+F.portfolio.stocks+F.portfolio.bonds+F.portfolio.realEstate+F.portfolio.cash+F.portfolio.other;
-  var html='';
-  milestones.forEach(function(m){
-    var pct=m.target>0?Math.min((totalWealth/m.target)*100,100):0;var done=pct>=100;
-    html+='<div class="tl-node"><div class="tl-dot'+(done?' done':pct>0?' active':'')+'"></div><div class="tl-name">'+(done?'&#10003; ':'')+m.name+'</div><div class="tl-sub">$'+m.target.toLocaleString()+'</div><div class="tl-bar"><div class="tl-fill" style="width:'+pct+'%"></div></div></div>';
-  });
-  c.innerHTML=html;
-}
-function renderWealthStats(){
-  var c=document.getElementById('wealthStats');if(!c)return;
-  var tp=F.portfolio.stocks+F.portfolio.bonds+F.portfolio.realEstate+F.portfolio.cash+F.portfolio.other;
-  var ta=F.assets.reduce(function(s,a){return s+a.value},0);
-  var nw=F.savings+tp+ta;var surplus=F.income-F.expenses;
-  c.innerHTML='<div class="stat-grid"><div class="stat-card wide"><div class="stat-val" style="color:var(--gold)">$'+nw.toLocaleString()+'</div><div class="stat-lbl">Net Worth</div></div>'+
-    '<div class="stat-card"><div class="stat-val" style="color:var(--sky)">$'+tp.toLocaleString()+'</div><div class="stat-lbl">Portfolio</div></div>'+
-    '<div class="stat-card"><div class="stat-val" style="color:var(--success)">$'+F.savings.toLocaleString()+'</div><div class="stat-lbl">Peace Fund</div></div></div>';
-}
-function renderPortfolioChart(){
-  var c=document.getElementById('portfolioChart');if(!c)return;
-  var items=[{label:'Stocks',val:F.portfolio.stocks,color:'#d4b366'},{label:'Bonds',val:F.portfolio.bonds,color:'#6b9fd4'},{label:'Real Estate',val:F.portfolio.realEstate,color:'#7bc67e'},{label:'Cash',val:F.portfolio.cash,color:'#e8a87c'},{label:'Other',val:F.portfolio.other,color:'#c490d1'}];
-  var total=items.reduce(function(s,i){return s+i.val},0);
-  if(!total){c.innerHTML='<div style="font-size:11px;color:rgba(255,255,255,.25);text-align:center;padding:8px 0">Enter your portfolio above to see allocation.</div>';return}
-  var html='<div style="display:flex;gap:3px;height:24px;border-radius:6px;overflow:hidden;margin-top:10px">';
-  items.forEach(function(item){if(item.val>0){html+='<div style="width:'+(item.val/total*100).toFixed(1)+'%;background:'+item.color+'"></div>';}});
-  html+='</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">';
-  items.forEach(function(item){if(item.val>0){html+='<div style="font-size:9px;color:rgba(255,255,255,.5)"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+item.color+';margin-right:3px;vertical-align:middle"></span>'+item.label+' '+(item.val/total*100).toFixed(0)+'%</div>';}});
-  html+='</div>';c.innerHTML=html;
-}
-
-/* ═══════════ TIER C: ASSETS & PROJECTIONS ═══════════ */
-function addAssetC(){
-  var n=document.getElementById('asNameC'),v=document.getElementById('asValueC'),t=document.getElementById('asTypeC');
-  if(!n||!n.value.trim())return;
-  F.assets.push({name:n.value.trim(),value:parseFloat(v?v.value:0)||0,type:t?t.value:'income'});
-  sv();n.value='';if(v)v.value='';if(t)t.value='income';
-  renderAssetsListC();renderNetWorthSummary();renderWealthStats();
-}
-function renderAssetsListC(){
-  var c=document.getElementById('assetsListC');if(!c)return;
-  if(!F.assets.length){c.innerHTML='';return}
-  var colors={income:'var(--success)',cost:'var(--danger)',neutral:'rgba(255,255,255,.4)'};
-  var labels={income:'Income-producing',cost:'Money-taking',neutral:'Neutral'};
-  var incomeAssets=F.assets.filter(function(a){return a.type==='income'});
-  var otherAssets=F.assets.filter(function(a){return a.type!=='income'});
-  var html='';
-  if(incomeAssets.length){
-    html+='<div style="padding:0 16px 4px"><div class="sec-lbl" style="color:var(--success)">INCOME-PRODUCING</div></div>';
-    incomeAssets.forEach(function(a){var i=F.assets.indexOf(a);html+='<div class="asset-row"><div><div class="ar-name">'+a.name+'</div><div class="ar-type" style="color:var(--success)">'+labels.income+'</div></div><div style="display:flex;align-items:center;gap:8px"><div class="ar-val">$'+a.value.toLocaleString()+'</div><button style="background:none;border:none;color:rgba(255,80,80,.4);font-size:10px;cursor:pointer" onclick="removeAsset('+i+');renderAssetsListC();renderNetWorthSummary()">&#10005;</button></div></div>';});
-  }
-  if(otherAssets.length){
-    html+='<div style="padding:8px 16px 4px"><div class="sec-lbl" style="color:rgba(255,255,255,.3)">OTHER ASSETS</div></div>';
-    otherAssets.forEach(function(a){var i=F.assets.indexOf(a);var col=colors[a.type]||colors.neutral;html+='<div class="asset-row"><div><div class="ar-name">'+a.name+'</div><div class="ar-type" style="color:'+col+'">'+(labels[a.type]||'')+'</div></div><div style="display:flex;align-items:center;gap:8px"><div class="ar-val">$'+a.value.toLocaleString()+'</div><button style="background:none;border:none;color:rgba(255,80,80,.4);font-size:10px;cursor:pointer" onclick="removeAsset('+i+');renderAssetsListC();renderNetWorthSummary()">&#10005;</button></div></div>';});
-  }
-  c.innerHTML=html;
-}
-function renderNetWorthSummary(){
-  var c=document.getElementById('netWorthSummary');if(!c)return;
-  var tp=F.portfolio.stocks+F.portfolio.bonds+F.portfolio.realEstate+F.portfolio.cash+F.portfolio.other;
-  var incomeAssets=F.assets.filter(function(a){return a.type==='income'}).reduce(function(s,a){return s+a.value},0);
-  var otherAssets=F.assets.filter(function(a){return a.type!=='income'}).reduce(function(s,a){return s+a.value},0);
-  var nw=F.savings+tp+incomeAssets+otherAssets;
-  if(!F.assets.length&&!tp){c.innerHTML='';return}
-  c.innerHTML='<div class="glass" style="text-align:center;margin-top:8px">'+
-    '<div class="sec-lbl">NET WORTH</div>'+
-    '<div style="font-family:var(--serif);font-size:28px;color:var(--gold);margin:4px 0">$'+nw.toLocaleString()+'</div>'+
-    (incomeAssets>0?'<div style="font-size:10px;color:var(--success)">$'+incomeAssets.toLocaleString()+' in income-producing assets</div>':'')+
-  '</div>';
-}
-function renderWealthProjection(){
-  var c=document.getElementById('wealthProjection');if(!c)return;
-  if(!F.wealthGoal){c.innerHTML='';return}
-  var tp=F.portfolio.stocks+F.portfolio.bonds+F.portfolio.realEstate+F.portfolio.cash+F.portfolio.other;
-  var totalWealth=F.savings+F.invested+tp;
-  var remaining=F.wealthGoal.target-totalWealth;
-  if(remaining<=0){c.innerHTML='';return}
-  var monthly=F.autoSave||Math.max(0,F.income-F.expenses);
-  function calcMonths(extra){var pay=monthly+extra;return pay>0?Math.ceil(remaining/pay):999;}
-  var baseMonths=calcMonths(0);
-  var sliderVal=F._wealthSlider||0;
-  var accMonths=calcMonths(sliderVal);
-  var saved=baseMonths-accMonths;
-  c.innerHTML='<div class="proj-box">'+
-    '<div class="proj-label">What if you invested more?</div>'+
-    '<div class="proj-row"><input type="range" class="proj-slider" min="0" max="3000" step="100" value="'+sliderVal+'" oninput="updateWealthSlider(this.value)"><div class="proj-val" id="wealthSliderVal">+$'+sliderVal+'/mo</div></div>'+
-    '<div class="proj-result">'+
-      '<div class="proj-stat"><div class="ps-num">'+(baseMonths<999?baseMonths+'mo':'&#8734;')+'</div><div class="ps-lbl">Current pace</div></div>'+
-      '<div class="proj-stat highlight"><div class="ps-num">'+(accMonths<999?accMonths+'mo':'&#8734;')+'</div><div class="ps-lbl">With extra investing</div></div>'+
-    '</div>'+
-    (saved>0?'<div class="proj-compare">'+saved+(saved===1?' month':' months')+' closer to your goal</div>':'')+
-  '</div>';
-}
-function updateWealthSlider(v){
-  F._wealthSlider=parseInt(v)||0;
-  renderWealthProjection();
-}
-
-/* ═══════════════════════════════════════ */
-/* AI PLAN GENERATION                       */
-/* ═══════════════════════════════════════ */
-function generatePlan(tier){
-  var planEl=document.getElementById('plan'+tier);if(!planEl)return;
-  planEl.innerHTML='<div class="plan-loading"><div class="pl-spinner"></div><div style="font-size:11px;color:rgba(255,255,255,.35)">Creating your personalized plan...</div></div>';
-  setTimeout(function(){
-    var text='';
-    var income=parseFloat(F.income)||0,expenses=parseFloat(F.expenses)||0,surplus=income-expenses;
-    if(tier==='A'){
-      var debts=(F.debts||[]).slice().sort(function(a,b){return(parseFloat(b.rate)||0)-(parseFloat(a.rate)||0)});
-      var totalDebt=debts.reduce(function(s,d){return s+(parseFloat(d.balance)||0)},0);
-      var totalMin=debts.reduce(function(s,d){return s+(parseFloat(d.minPay)||0)},0);
-      var extra=Math.max(0,surplus-totalMin);
-      var first=debts[0];
-      var months=totalDebt>0&&surplus>0?Math.ceil(totalDebt/surplus):0;
-      var lines=[];
-      lines.push('1. Pay all minimum payments first: $'+totalMin+'/month across '+debts.length+' debt'+(debts.length>1?'s':'')+'.');
-      if(first)lines.push('2. Attack "'+(first.name||'highest-rate debt')+'" first ('+first.rate+'% APR, $'+first.balance+' balance). This saves you the most in interest.');
-      lines.push('3. Direct your extra $'+extra.toFixed(0)+'/month toward that top debt while paying minimums on everything else.');
-      if(first){var fpay=(parseFloat(first.minPay)||0)+extra;var fmo=fpay>0?Math.ceil((parseFloat(first.balance)||0)/fpay):0;lines.push('4. At $'+fpay.toFixed(0)+'/month, "'+(first.name||'this debt')+'" will be cleared in roughly '+fmo+' months.');}
-      lines.push('5. Once cleared, roll that payment into the next debt. Each payoff accelerates the next one.');
-      lines.push('6. Consider one small sacrifice this month: one subscription, one dining-out evening. Even $30 redirected shortens your timeline.');
-      if(months>0)lines.push('7. Estimated total debt-free timeline: '+months+' months ('+Math.round(months/12*10)/10+' years). Every payment is progress.');
-      lines.push('8. You are not behind. Naming your debts is the bravest financial act. Keep going.');
-      text=lines.join('\n');
-    }else if(tier==='B'){
-      var savings=parseFloat(F.savings)||0,autoSave=parseFloat(F.autoSave)||0;
-      var target=expenses>0?expenses*6:10000;
-      var gap=Math.max(0,target-savings);
-      var rate=income>0?Math.round(autoSave/income*100):0;
-      var idealSave=Math.round(income*0.2);
-      var months2=autoSave>0?Math.ceil(gap/autoSave):0;
-      var lines2=[];
-      lines2.push('1. Your peace fund target is $'+target.toFixed(0)+' (6 months of expenses). You have $'+savings.toFixed(0)+', so $'+gap.toFixed(0)+' to go.');
-      lines2.push('2. Current savings rate: '+rate+'% of income ($'+autoSave+'/month). Aim for 20% ($'+idealSave+'/month) as your next milestone.');
-      if(autoSave<idealSave)lines2.push('3. Increase auto-save by $'+Math.min(50,idealSave-autoSave).toFixed(0)+' this month. Small jumps you barely feel add up fast.');
-      else lines2.push('3. Your savings rate is strong. Maintain it and watch compound growth work for you.');
-      if(months2>0)lines2.push('4. At your current rate, your peace fund will be full in '+months2+' months. Every deposit is a layer of calm.');
-      lines2.push('5. Keep your peace fund in a high-yield savings account. Your money should earn while it waits.');
-      lines2.push('6. Once your peace fund is full, redirect that auto-save toward investments. Your future self will thank you.');
-      lines2.push('7. Mindset shift: saving is not deprivation. It is choosing your future peace over a momentary want.');
-      text=lines2.join('\n');
-    }else{
-      var tp=0;if(F.portfolio)tp=(parseFloat(F.portfolio.stocks)||0)+(parseFloat(F.portfolio.bonds)||0)+(parseFloat(F.portfolio.realEstate)||0)+(parseFloat(F.portfolio.cash)||0)+(parseFloat(F.portfolio.other)||0);
-      var goal=F.wealthGoal||{};
-      var goalTarget=parseFloat(goal.target)||50000;
-      var goalYears=parseFloat(goal.years)||5;
-      var monthlyNeeded=goalTarget>tp?(goalTarget-tp)/(goalYears*12):0;
-      var lines3=[];
-      lines3.push('1. '+(goal.name?'Goal: "'+goal.name+'" ':'')+'Target: $'+goalTarget.toFixed(0)+' in '+goalYears+' years. Current portfolio: $'+tp.toFixed(0)+'.');
-      lines3.push('2. Monthly investment needed: $'+monthlyNeeded.toFixed(0)+'. Set up an automatic transfer on payday so investing happens before spending.');
-      lines3.push('3. Review your portfolio balance. A simple split: 70% index funds, 20% bonds, 10% alternatives. Complexity is rarely rewarded.');
-      lines3.push('4. If $'+monthlyNeeded.toFixed(0)+'/month feels too high, start with $'+Math.round(monthlyNeeded*0.5)+'. Consistency matters more than amount.');
-      lines3.push('5. At 7% average annual return, $'+monthlyNeeded.toFixed(0)+'/month becomes roughly $'+(Math.round(monthlyNeeded*goalYears*12*1.25)).toFixed(0)+' in '+goalYears+' years with compound growth.');
-      lines3.push('6. Revisit this plan every 90 days. Markets shift, life shifts. Your plan should breathe with you.');
-      lines3.push('7. Wealth is not a number. It is the freedom to choose how you spend your time. You are building that freedom right now.');
-      text=lines3.join('\n');
-    }
-    F['plan'+tier]=text;sv();renderSavedPlan('plan'+tier,text);
-  },800);
-}
-function renderSavedPlan(elId,text){
-  var el=document.getElementById(elId);if(!el)return;
-  var lines=text.split('\n').filter(function(l){return l.trim()});
-  var html='<div class="plan-card fade-up"><div class="pc-head">Your Personalized Plan</div>';
-  var stepNum=0;
-  lines.forEach(function(line){
-    line=line.trim();var match=line.match(/^(\d+)[\.\)]\s*(.*)/);
-    if(match){stepNum++;html+='<div class="pc-step"><div class="pc-num">'+stepNum+'</div><div class="pc-txt">'+match[2]+'</div></div>';}
-    else if(line&&stepNum>0){html+='<div style="font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;margin:0 0 8px 30px">'+line+'</div>';}
-    else if(line){html+='<div style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;margin-bottom:8px">'+line+'</div>';}
-  });
-  html+='</div>';el.innerHTML=html;
-}
-
 /* ═══════════════════════════════════════ */
 /* STATEMENT IMPORT (CSV / PDF)              */
 /* ═══════════════════════════════════════ */
@@ -1990,7 +1590,6 @@ function renderImportPreview(){
   var html='<div class="ip-summary"><div class="ip-stat"><div class="ips-val">'+importedExpenses.length+'</div><div class="ips-lbl">Transactions</div></div><div class="ip-stat"><div class="ips-val">$'+total.toLocaleString()+'</div><div class="ips-lbl">Total Spent</div></div></div>';
   html+='<div class="import-preview">';
   importedExpenses.slice(0,20).forEach(function(e){
-    var catObj=CATS.find(function(c){return c.id===e.cat})||CATS[CATS.length-1];
     html+='<div class="ip-row"><span class="ipr-desc">'+e.desc+'</span><span class="ipr-amt">$'+e.amt.toLocaleString()+'</span>'+(e.dt?'<span class="ipr-dt">'+e.dt+'</span>':'')+'</div>';
   });
   if(importedExpenses.length>20)html+='<div style="text-align:center;font-size:10px;color:rgba(255,255,255,.25);padding:6px">+'+(importedExpenses.length-20)+' more</div>';
@@ -1998,190 +1597,6 @@ function renderImportPreview(){
   el.innerHTML=html;
   document.getElementById('importActions').style.display='block';
 }
-
-function importToSwipe(){
-  swipeCards=importedExpenses.map(function(e,i){
-    var prev=lookupPrevCat(e.desc+'-'+e.amt);
-    return {desc:e.desc,amt:e.amt,cat:e.cat,prevType:prev||null,type:null,idx:i};
-  });
-  swipeIdx=0;
-  showView('v-swipe');
-  document.getElementById('swipeResults').style.display='none';
-  renderSwipeStack();
-}
-
-function importToDaily(){
-  var today=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-  importedExpenses.forEach(function(e){
-    F.daily.push({desc:e.desc,amt:e.amt,cat:e.cat,dt:e.dt||today});
-  });
-  sv();
-  setImportStatus('Added '+importedExpenses.length+' expenses to your daily tracker','is-ok');
-  setTimeout(function(){showTracker()},800);
-}
-
-/* ═══════════════════════════════════════ */
-/* SWIPE CARD GAME                           */
-/* ═══════════════════════════════════════ */
-var swipeCards=[];
-var swipeIdx=0;
-var swipeCategorized=JSON.parse(ls('fin_swipeCat')||'{}');
-
-function getMonthKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function getPrevMonthKey(){var d=new Date();d.setMonth(d.getMonth()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-function lookupPrevCat(key){
-  var mk=getMonthKey();var pmk=getPrevMonthKey();
-  if(swipeCategorized[mk]&&swipeCategorized[mk][key])return swipeCategorized[mk][key];
-  if(swipeCategorized[pmk]&&swipeCategorized[pmk][key])return swipeCategorized[pmk][key];
-  return null;
-}
-
-function startSwipeGame(){
-  var items=F.daily.slice();
-  if(!items.length){
-    items=[
-      {desc:'Coffee',amt:5,cat:'food'},
-      {desc:'Uber to work',amt:12,cat:'transport'},
-      {desc:'Netflix',amt:15,cat:'entertainment'},
-      {desc:'New shoes',amt:89,cat:'shopping'},
-      {desc:'Groceries',amt:65,cat:'food'},
-      {desc:'Rent',amt:1200,cat:'bills'},
-      {desc:'Gym membership',amt:45,cat:'health'},
-      {desc:'Designer bag',amt:340,cat:'shopping'},
-      {desc:'Phone bill',amt:55,cat:'bills'},
-      {desc:'Dinner out',amt:68,cat:'food'}
-    ];
-  }
-  swipeCards=items.map(function(e,i){
-    var prev=lookupPrevCat(e.desc+'-'+e.amt);
-    return {desc:e.desc,amt:e.amt,cat:e.cat,prevType:prev||null,type:null,idx:i};
-  });
-  swipeIdx=0;
-  showView('v-swipe');
-  document.getElementById('swipeResults').style.display='none';
-  renderSwipeStack();
-}
-
-function cancelSwipe(){showTracker()}
-
-function renderSwipeStack(){
-  var stack=document.getElementById('swipeStack');
-  var hints=stack.querySelectorAll('.swipe-hint');
-  var remaining=swipeCards.filter(function(c){return !c.type});
-  document.getElementById('swipeCounter').textContent=(swipeCards.length-remaining.length)+' / '+swipeCards.length;
-  document.getElementById('swipeProgressFill').style.width=((swipeCards.length-remaining.length)/swipeCards.length*100)+'%';
-
-  stack.querySelectorAll('.swipe-card').forEach(function(c){c.remove()});
-
-  if(!remaining.length){showSwipeResults();return}
-
-  var show=remaining.slice(0,3).reverse();
-  show.forEach(function(card,i){
-    var el=document.createElement('div');
-    el.className='swipe-card';
-    var depth=show.length-1-i;
-    el.style.transform='translateY('+depth*6+'px) scale('+(1-depth*0.03)+')';
-    el.style.opacity=depth===0?1:0.5;
-    el.style.zIndex=10-depth;
-
-    var catObj=CATS.find(function(c){return c.id===card.cat})||CATS[CATS.length-1];
-    var tagHtml=card.prevType?'<div class="sc-tag sc-tag-'+card.prevType+'">Last month: '+card.prevType.toUpperCase()+'</div>':'';
-    el.innerHTML='<div class="sc-cat">'+catObj.label+'</div><div class="sc-name">'+card.desc+'</div><div class="sc-amt">$'+card.amt.toLocaleString()+'</div>'+tagHtml;
-
-    if(depth===0){bindSwipeDrag(el,card)}
-    stack.appendChild(el);
-  });
-}
-
-function bindSwipeDrag(el,card){
-  var startX=0,startY=0,dx=0,dy=0,dragging=false;
-  var hintT=document.getElementById('hintTop');
-  var hintL=document.getElementById('hintLeft');
-  var hintR=document.getElementById('hintRight');
-  var sdFixed=document.getElementById('sd-fixed');
-  var sdHappy=document.getElementById('sd-happy');
-  var sdShowoff=document.getElementById('sd-showoff');
-
-  function onStart(ex,ey){startX=ex;startY=ey;dx=0;dy=0;dragging=true;el.classList.add('dragging')}
-  function onMove(ex,ey){
-    if(!dragging)return;
-    dx=ex-startX;dy=ey-startY;
-    var rot=dx*0.08;
-    el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+rot+'deg)';
-    var absDx=Math.abs(dx),absDy=Math.abs(dy);
-    var thresh=40;
-    hintT.style.opacity=dy<-thresh?Math.min(1,(-dy-thresh)/60):0;
-    hintL.style.opacity=dx<-thresh?Math.min(1,(-dx-thresh)/60):0;
-    hintR.style.opacity=dx>thresh?Math.min(1,(dx-thresh)/60):0;
-    sdFixed.classList.toggle('active',dy<-thresh);
-    sdHappy.classList.toggle('active',dx<-thresh);
-    sdShowoff.classList.toggle('active',dx>thresh);
-  }
-  function onEnd(){
-    if(!dragging)return;dragging=false;el.classList.remove('dragging');
-    hintT.style.opacity=0;hintL.style.opacity=0;hintR.style.opacity=0;
-    sdFixed.classList.remove('active');sdHappy.classList.remove('active');sdShowoff.classList.remove('active');
-    var thresh=60;
-    if(dy<-thresh&&Math.abs(dy)>Math.abs(dx)){categorizeCard(card,'fixed',el,0,-600)}
-    else if(dx<-thresh&&Math.abs(dx)>Math.abs(dy)){categorizeCard(card,'happy',el,-600,0)}
-    else if(dx>thresh&&Math.abs(dx)>Math.abs(dy)){categorizeCard(card,'showoff',el,600,0)}
-    else{el.style.transform='';el.style.transition='transform .25s ease'}
-  }
-
-  el.addEventListener('mousedown',function(e){e.preventDefault();onStart(e.clientX,e.clientY)});
-  document.addEventListener('mousemove',function(e){onMove(e.clientX,e.clientY)});
-  document.addEventListener('mouseup',function(){onEnd()});
-  el.addEventListener('touchstart',function(e){var t=e.touches[0];onStart(t.clientX,t.clientY)},{passive:true});
-  document.addEventListener('touchmove',function(e){if(!dragging)return;var t=e.touches[0];onMove(t.clientX,t.clientY)},{passive:false});
-  document.addEventListener('touchend',function(){onEnd()});
-}
-
-function categorizeCard(card,type,el,flyX,flyY){
-  card.type=type;
-  el.classList.add('fly');
-  el.style.transform='translate('+flyX+'px,'+flyY+'px) rotate('+(flyX*0.1)+'deg)';
-  el.style.opacity='0';
-  setTimeout(function(){renderSwipeStack()},350);
-}
-
-function showSwipeResults(){
-  document.getElementById('swipeResults').style.display='block';
-  var fixed=swipeCards.filter(function(c){return c.type==='fixed'});
-  var happy=swipeCards.filter(function(c){return c.type==='happy'});
-  var showoff=swipeCards.filter(function(c){return c.type==='showoff'});
-  var total=swipeCards.reduce(function(s,c){return s+c.amt},0);
-  var fAmt=fixed.reduce(function(s,c){return s+c.amt},0);
-  var hAmt=happy.reduce(function(s,c){return s+c.amt},0);
-  var sAmt=showoff.reduce(function(s,c){return s+c.amt},0);
-  var fPct=total?Math.round(fAmt/total*100):0;
-  var hPct=total?Math.round(hAmt/total*100):0;
-  var sPct=total?100-fPct-hPct:0;
-
-  document.getElementById('srBar').innerHTML='<div class="sr-bar"><div class="sr-seg-fixed" style="width:'+fPct+'%">'+fPct+'%</div><div class="sr-seg-happy" style="width:'+hPct+'%">'+hPct+'%</div><div class="sr-seg-showoff" style="width:'+sPct+'%">'+sPct+'%</div></div>';
-  document.getElementById('srLegend').innerHTML='<div class="sr-legend"><span class="sl-fixed">Fixed $'+fAmt.toLocaleString()+'</span><span class="sl-happy">Happy $'+hAmt.toLocaleString()+'</span><span class="sl-showoff">Show-off $'+sAmt.toLocaleString()+'</span></div>';
-
-  function renderList(items,cls){
-    return items.map(function(c){return '<div class="sr-item sr-item-'+cls+'"><span class="sri-name">'+c.desc+'</span><span class="sri-amt">$'+c.amt.toLocaleString()+'</span></div>'}).join('');
-  }
-  if(fixed.length)document.getElementById('srFixed').innerHTML='<div class="flbl" style="color:var(--sky);margin:8px 0 4px">Fixed</div>'+renderList(fixed,'fixed');
-  if(happy.length)document.getElementById('srHappy').innerHTML='<div class="flbl" style="color:var(--success);margin:8px 0 4px">Happy</div>'+renderList(happy,'happy');
-  if(showoff.length)document.getElementById('srShowoff').innerHTML='<div class="flbl" style="color:var(--danger);margin:8px 0 4px">Show-off</div>'+renderList(showoff,'showoff');
-
-  var insight='';
-  if(sPct>30)insight='<div class="edu-box" style="border-color:var(--danger)"><div class="eb-title" style="color:var(--danger)">Red flag: '+sPct+'% show-off spending</div><p>More than a quarter of your money is going to things that look good on Instagram but don\'t genuinely serve you. This month, try the 24-hour rule: wait a day before any show-off purchase. You will be surprised how many you no longer want.</p></div>';
-  else if(sPct>15)insight='<div class="edu-box"><div class="eb-title" style="color:var(--gold)">Watch zone: '+sPct+'% show-off spending</div><p>Some show-off spending is human and normal. But each of these dollars could be building your future instead. Pick one show-off item to skip this month and redirect it to your goal.</p></div>';
-  else insight='<div class="edu-box" style="border-color:var(--success)"><div class="eb-title" style="color:var(--success)">Beautiful: only '+sPct+'% show-off spending</div><p>You are spending with intention. Your money flows where your values are. Keep this awareness and your financial goals will feel effortless.</p></div>';
-  document.getElementById('srInsight').innerHTML=insight;
-}
-
-function finishSwipe(){
-  var mk=getMonthKey();
-  if(!swipeCategorized[mk])swipeCategorized[mk]={};
-  swipeCards.forEach(function(c){swipeCategorized[mk][c.desc+'-'+c.amt]=c.type});
-  ss('fin_swipeCat',JSON.stringify(swipeCategorized));
-  showTracker();
-}
-
 /* ═══════════════════════════════════════ */
 /* GLITTER OVERLAY                          */
 /* ═══════════════════════════════════════ */
@@ -2194,32 +1609,6 @@ function initGlitterOverlay(){
   }
   overlay.innerHTML=html;
 }
-
-/* ═══════════════════════════════════════ */
-/* INIT                                     */
-/* ═══════════════════════════════════════ */
-function closeFinance(){
-  try{parent.closeTool()}catch(e){window.history.back()}
-}
-
-function checkMonthlyReset(){
-  var mk=getMonthKey();
-  if(F.lastMonth&&F.lastMonth!==mk){
-    F.daily=[];
-    F.debtPayments={};
-    F.lastMonth=mk;
-    sv();
-  }else if(!F.lastMonth){
-    F.lastMonth=mk;sv();
-  }
-}
-
-document.addEventListener('DOMContentLoaded',function(){
-  initBg();
-  initGlitterOverlay();
-  checkMonthlyReset();
-  if(F.tier)showTracker();
-});
 </script>
 </body>
 </html>
