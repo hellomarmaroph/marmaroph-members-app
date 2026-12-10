@@ -953,7 +953,7 @@
   .hv-bird { position: absolute; width: 30px; height: 11px; opacity: .55; animation: hvFly 22s linear infinite; transition: opacity 2s; }
   .hv-hero.night .hv-bird { opacity: 0; }
   @keyframes hvFly { from { transform: translate(-12vw,0); } to { transform: translate(112vw,-7vh); } }
-  .hv-greet { position: absolute; left: 0; right: 0; top: calc(96px + env(safe-area-inset-top,0px)); text-align: center; padding: 0 26px; }
+  .hv-greet { position: absolute; left: 0; right: 0; top: calc(150px + env(safe-area-inset-top,0px)); text-align: center; padding: 0 26px; }
   .hv-hero.dusk, .hv-hero.night { --tx: #fdf8ef; --tx2: #efe6d6; --tl: #ecd3a0; }
   .hv-greet > * { transition: color 2.6s ease, text-shadow 2.6s ease; }
   .hv-hero:not(.dusk):not(.night) .hv-greet { text-shadow: 0 0 16px rgba(255,252,246,.95), 0 0 3px rgba(255,252,246,.9); }
@@ -1160,6 +1160,39 @@
   }
   @media (min-width: 769px) { .jp-tab-bar.hv-nav { display: none !important; } }
 
+  /* ══ Progress page ══ */
+  #sec-subscription { padding-top: 0 !important; }
+  .pg-hero { height: max(86svh, 660px); }
+  .pg-hero .pg-cover { top: 250px; height: calc(100% - 250px); object-position: center 12%;
+    -webkit-mask-image: linear-gradient(180deg,transparent 0,#000 110px,#000 62%,rgba(0,0,0,.4) 84%,transparent 98%); mask-image: linear-gradient(180deg,transparent 0,#000 110px,#000 62%,rgba(0,0,0,.4) 84%,transparent 98%); }
+  .pg-hero .hv-greet { top: calc(104px + env(safe-area-inset-top,0px)); }
+  .pg-hero .hv-veil { background: radial-gradient(ellipse 95% 26% at 50% 22%, rgba(255,252,246,.85) 0, rgba(255,252,246,0) 100%); }
+  .pg-stats-wrap { margin-top: -120px !important; z-index: 3; }
+  .pg-stats .hv-stat { background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.35)); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid rgba(255,255,255,.85); box-shadow: 0 18px 36px -22px rgba(4,65,71,.45), inset 0 1px 0 #fff; }
+  .pg-stats .hv-stat-num { background: linear-gradient(120deg,#044147,#b07a45); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .pg-pillars { display: flex; flex-direction: column; gap: 12px; }
+  .pg-pillar { position: relative; overflow: hidden; padding: 16px 16px 14px; border-radius: 22px; cursor: pointer;
+    background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--s) 45%, transparent), transparent 60%), linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.6));
+    border: 1px solid rgba(255,255,255,.9); box-shadow: 0 16px 34px -24px var(--c), inset 0 1px 0 #fff, 0 0 0 1px color-mix(in srgb, var(--c) 12%, transparent); transition: transform .3s; }
+  .pg-pillar:active { transform: scale(.99); }
+  .pg-p-head { display: flex; align-items: center; gap: 12px; }
+  .pg-p-orb { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--s) 40%, var(--c)); box-shadow: 0 6px 14px -6px var(--c); animation: hvPulse 4s ease-in-out infinite; }
+  .pg-p-t { flex: 1; } .pg-p-t b { display: block; font-family: var(--fh); font-style: italic; font-weight: 500; font-size: 22px; color: var(--ink); line-height: 1.1; }
+  .pg-p-t span { font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--c); font-weight: 600; }
+  .pg-lv { display: flex; gap: 4px; } .pg-lv i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); }
+  .pg-lv i.on { background: var(--g); border-color: transparent; box-shadow: 0 0 6px var(--s); }
+  .pg-bar { height: 6px; border-radius: 6px; background: rgba(4,65,71,.06); margin: 12px 0 10px; overflow: hidden; }
+  .pg-bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--g); transition: width 1.6s cubic-bezier(.2,.7,.2,1); }
+  .pg-moons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pg-moon { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; padding: 4px 10px 4px 5px; border-radius: 14px; color: var(--ink2); background: rgba(255,255,255,.7); border: 1px dashed color-mix(in srgb, var(--c) 35%, transparent); }
+  .pg-moon i { width: 12px; height: 12px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); }
+  .pg-moon.lit { color: var(--ink); border-style: solid; border-color: color-mix(in srgb, var(--c) 25%, transparent); }
+  .pg-moon.lit i { background: var(--g); border: none; opacity: var(--o); box-shadow: 0 0 6px var(--s); }
+  .pg-next { margin-top: 10px; font-size: 10.5px; color: var(--ink2); } .pg-next b { color: var(--c); font-weight: 600; }
+  .pg-badges { display: grid; grid-template-columns: repeat(auto-fill,minmax(92px,1fr)); gap: 10px; }
+  .pg-badges > div { background: linear-gradient(135deg,rgba(255,255,255,.9),rgba(251,248,243,.8)) !important; border-radius: 18px !important; padding: 14px 6px !important; box-shadow: 0 10px 22px -18px rgba(4,65,71,.5); }
+
 </style>
 </head>
 <body>
@@ -1284,6 +1317,7 @@
         </section>
 
         <!-- Wellness Universe -->
+        <div id="hvUniHome">
         <section class="hv-sec hv-universe">
           <div class="hv-sec-head center">
             <h2 class="hv-title" id="hvUniTitle">Every pillar orbits you</h2>
@@ -1301,6 +1335,7 @@
           <div class="hv-chips" id="hvChips"></div>
           <div class="hv-sheet" id="hvSheet" aria-live="polite"></div>
         </section>
+        </div>
 
         <!-- Mini quiz -->
         <section class="hv-sec hv-quiz" id="hvQuiz">
@@ -1871,22 +1906,46 @@
 
     <!-- ═══ PROGRESS (JP mode) ═══ -->
     <div class="section" id="sec-subscription">
-      <div class="content-area">
-        <div class="sec-title"><span style="font-size:16px;opacity:0.6">&#9733;</span> Your Progress</div>
-        <div class="sec-sub">See how you're growing across every wellness pillar.</div>
-
-        <!-- Pillar progress cards -->
-        <div id="progressPillars" style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px"></div>
-
-        <!-- Badges section -->
-        <div class="card">
-          <div class="card-t">Your Badges</div>
-          <div id="progressBadges" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"></div>
+      <div class="hv pg" id="pgV2">
+        <div class="hv-hero pg-hero" id="pgHero">
+          <div class="hv-par"><div class="hv-drift"><img class="hv-cover pg-cover" src="img/home-cover-peacock-full.jpg" alt="" loading="lazy"/>
+            <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
+          <div class="hv-stars" aria-hidden="true"></div>
+          <div class="hv-sun" aria-hidden="true"></div>
+          <svg class="hv-moon" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M2-8.5a8.5 8.5 0 1 0 6.5 13.6A7 7 0 1 1 2-8.5z" fill="#fff6dc"/></svg>
+          <div class="hv-veil"></div>
+          <canvas class="hv-dust" aria-hidden="true"></canvas>
+          <div class="hv-greet">
+            <div class="hv-greet-eyebrow hv-ln" style="animation-delay:.3s">Your journey</div>
+            <h1 class="hv-greet-title hv-ln" style="animation-delay:.5s">Your Progress</h1>
+            <p class="hv-greet-sub hv-ln" style="animation-delay:.8s">Gently, consistently, every pillar grows.</p>
+            <div class="hv-greet-meta hv-ln" style="animation-delay:1.1s" id="pgMeta">&nbsp;</div>
+          </div>
         </div>
 
-        <!-- Subscription link -->
-        <div style="margin-top:16px;text-align:center">
-          <button class="btn-ghost" onclick="openPortal()" style="font-size:11px;padding:8px 20px">Manage subscription on Stripe</button>
+        <section class="hv-sec pg-stats-wrap">
+          <div class="hv-stats pg-stats">
+            <div class="hv-stat"><div class="hv-stat-num" id="pgDays">0</div><div class="hv-stat-lbl">days practiced</div></div>
+            <div class="hv-stat"><div class="hv-stat-num" id="pgRituals">0</div><div class="hv-stat-lbl">rituals completed</div></div>
+            <div class="hv-stat"><div class="hv-stat-num" id="pgOrbits">0<small>/5</small></div><div class="hv-stat-lbl">orbits glowing</div></div>
+          </div>
+        </section>
+
+        <div id="pgUniSlot"></div>
+
+        <section class="hv-sec">
+          <div class="hv-sec-head"><h2 class="hv-title">Your Pillars</h2><p class="hv-lead">Each one fills moon by moon, ritual by ritual</p></div>
+          <div class="pg-pillars" id="pgPillars"></div>
+        </section>
+
+        <section class="hv-sec">
+          <div class="hv-sec-head"><h2 class="hv-title">Your Badges</h2><p class="hv-lead">Earned for every ritual you complete</p></div>
+          <div class="pg-badges" id="progressBadges"></div>
+        </section>
+        <div id="progressPillars" style="display:none"></div>
+
+        <div style="text-align:center;padding:0 22px 30px">
+          <button class="hv-ghost" onclick="openPortal()" style="flex:none;padding:11px 22px">Manage subscription on Stripe</button>
         </div>
       </div>
     </div>
@@ -3224,15 +3283,17 @@ function navigate(sec,el){
   document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
   document.getElementById('sec-'+sec).classList.add('active');
   var hdr=document.querySelector('.mobile-header');
-  if(hdr){if(sec==='home')hdr.classList.add('header-home');else hdr.classList.remove('header-home');}
-  var ma=document.getElementById('mainArea');if(ma)ma.classList.toggle('on-home',sec==='home');
+  var cov=(sec==='home'||sec==='subscription');
+  if(hdr){hdr.classList.toggle('header-home',cov); var hh=document.getElementById(sec==='home'?'hvHero':'pgHero'); hdr.classList.toggle('hv-dark', !!(cov&&hh&&hh.dataset.dark));}
+  var ma=document.getElementById('mainArea');if(ma)ma.classList.toggle('on-home',cov);
+  if(window.hvMountUniverse) hvMountUniverse(sec);
   document.querySelectorAll('.sb-item').forEach(function(i){i.classList.remove('active');});
   if(el)el.classList.add('active');
   document.getElementById('mainArea').scrollTop=0;
   var mm=document.getElementById('mobileMenu');if(mm)mm.classList.remove('open');
   if (sec === 'quiz') showQuizSection();
   if (sec === 'community') updateSisterCard();
-  if (sec === 'subscription') renderProgressTab();
+  if (sec === 'subscription') { renderProgressTab(); if(window.hvRenderProgress) hvRenderProgress(); }
   jpSyncTabBar(sec);
   setTimeout(sendHeight,100);
 }
@@ -4764,6 +4825,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
       return '<div class="hv-rc '+(st==='current'?'cur':st)+'" style="--rc:'+c+';--g:'+pgrad(r.p)+'" onclick="'+click+'"><span class="hv-rc-status">'+lab+'</span><div class="hv-rc-ic">'+iconFor(s)+'</div><div class="hv-rc-name">'+esc(r.name)+'</div><div class="hv-rc-pillar">'+(r.p==='protect'?'Protection':PBY[r.p].name)+'</div>'+(st==='current'?'<div class="hv-rc-bar"><i style="width:'+Math.max(3,S.pct*100)+'%"></i></div>':'')+'</div>';
     }).join('');
     renderChips(); if (V.focus) focusPillar(V.focus,true);
+    try{ renderProgressV2(); }catch(e){}
   }
 
   // ── Public hooks ──
@@ -4787,32 +4849,64 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
   window.hvBeginCurrent=function(){ if (S.current) { markPractice(S.current); goToRitual(); } else { var q=$('hvQuiz'); if(q) q.scrollIntoView({behavior:'smooth',block:'start'}); } };
   window.hvOpenSister=function(){ jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]')); var b=document.querySelector('.cm-tab-btn:last-child'); if(typeof cmTab==='function'&&b) cmTab('buddy',b); };
 
-  function hvHeroFx(){
-    var heroEl=$('hvHero'), st=$('hvStars');
+  function hvCoverFx(heroEl){
+    if(!heroEl) return;
+    var st=heroEl.querySelector('.hv-stars'), sec=heroEl.closest('.section');
     if (st) for (var k=0;k<46;k++){ var e=document.createElement('i'); e.style.left=(Math.random()*100)+'%'; e.style.top=(Math.random()*100)+'%'; var z=Math.random()<.2?3:2; e.style.width=e.style.height=z+'px'; e.style.animationDelay=(Math.random()*3)+'s'; st.appendChild(e); }
     // daylight, golden hour, sunset, dusk, starry night (sun: x%, y%, opacity)
     var SKY=[[0,'24%','20%',1],[1,'70%','24%',1],[2,'80%','48%',.85],[3,'80%','60%',0],[4,'80%','60%',0]];
-    function sky(i){ if(!heroEl) return; var c=SKY[i]; heroEl.querySelectorAll('.hv-tint').forEach(function(t,j){ t.classList.toggle('on', j===c[0]-1); });
+    function active(){ return !sec || sec.classList.contains('active'); }
+    function sky(i){ var c=SKY[i]; heroEl.querySelectorAll('.hv-tint').forEach(function(t,j){ t.classList.toggle('on', j===c[0]-1); });
       heroEl.style.setProperty('--sx',c[1]); heroEl.style.setProperty('--sy',c[2]); heroEl.style.setProperty('--so',c[3]);
-      heroEl.classList.toggle('dusk', i===3); heroEl.classList.toggle('night', i===4);
-      var mh=document.querySelector('.mobile-header'); if(mh) mh.classList.toggle('hv-dark', i>=3); }
+      heroEl.classList.toggle('dusk', i===3); heroEl.classList.toggle('night', i===4); heroEl.dataset.dark = i>=3 ? '1' : '';
+      if (active()){ var mh=document.querySelector('.mobile-header'); if(mh) mh.classList.toggle('hv-dark', i>=3); } }
     var hr=new Date().getHours(), si = hr<6?4 : hr<16?0 : hr<17?1 : hr<18?2 : hr<19?3 : 4;
-    if (reduce) sky(si); else { var i0=0; sky(0); setInterval(function(){ if(document.hidden) return; i0=(i0+1)%SKY.length; sky(i0); }, 4200); }
-    var c=$('hvDust'), hero=$('hvHero'), par=$('hvPar'), main=$('mainArea'); if(!c||!hero) return;
+    if (reduce) sky(si); else { var i0=0; sky(0); setInterval(function(){ if(document.hidden || !active()) return; i0=(i0+1)%SKY.length; sky(i0); }, 4200); }
+    var c=heroEl.querySelector('.hv-dust'), par=heroEl.querySelector('.hv-par'), main=$('mainArea'); if(!c) return;
     var x=c.getContext('2d'), w=0, h=0, d=Math.min(window.devicePixelRatio||1,2), P=[];
-    function size(){ w=hero.clientWidth; h=hero.clientHeight; c.width=w*d; c.height=h*d; x.setTransform(d,0,0,d,0,0); }
+    function size(){ w=heroEl.clientWidth; h=heroEl.clientHeight; c.width=w*d; c.height=h*d; x.setTransform(d,0,0,d,0,0); }
     size(); window.addEventListener('resize',size);
     for(var i=0;i<38;i++) P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+0.4,v:Math.random()*0.00025+0.00008,s:Math.random()*6.28,g:Math.random()<0.7});
-    function f(t){ requestAnimationFrame(f); if(document.hidden || (main && main.scrollTop>h)) return;
+    function f(t){ requestAnimationFrame(f); if(document.hidden || !active() || (main && main.scrollTop>h)) return;
+      if (!w) size();
       x.clearRect(0,0,w,h);
       for(var i=0;i<P.length;i++){ var p=P[i]; if(!reduce){ p.y-=p.v; p.x+=Math.sin(t/3000+p.s)*0.00012; } if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
         var a=(0.25+0.5*(0.5+0.5*Math.sin(t/900+p.s)))*Math.min(1,(1-p.y)*3)*Math.min(1,p.y*4);
         x.globalAlpha=a; x.fillStyle=p.g?'#d8b27a':'#ffffff'; x.shadowColor='#e8cf9c'; x.shadowBlur=6; x.beginPath(); x.arc(p.x*w,p.y*h,p.r,0,6.283); x.fill(); }
       x.shadowBlur=0; }
     requestAnimationFrame(f);
-    if (main && par && !reduce) main.addEventListener('scroll',function(){ var y=main.scrollTop; if(y>h) return;
+    if (main && par && !reduce) main.addEventListener('scroll',function(){ if(!active()) return; var y=main.scrollTop; if(y>h) return;
       par.style.setProperty('--py',(y*0.35)+'px'); par.style.setProperty('--ps',(1+y/h*0.08).toFixed(4)); },{passive:true});
   }
+  function hvHeroFx(){ hvCoverFx($('hvHero')); hvCoverFx($('pgHero')); }
+  // ── Progress page ──
+  function renderProgressV2(){
+    var root=$('pgV2'); if(!root) return;
+    var orbits=PILLARS.filter(function(p){return lit(p.key);}).length;
+    $('pgDays').textContent=S.day; $('pgRituals').textContent=S.completed.length; $('pgOrbits').innerHTML=orbits+'<small>/5</small>';
+    var rr=RBY[S.current];
+    $('pgMeta').innerHTML=S.current&&rr?'Day '+S.day+' of <b>'+esc(rr.name)+'</b>':orbits+' of 5 orbits glowing';
+    $('pgPillars').innerHTML=PILLARS.map(function(p){
+      var v=pillarFill(p.key), lv=pillarLevel(p.key), idx=LEVELS.indexOf(lv);
+      var next=PMOONS[p.key].filter(function(m){ return moonValue(p.key,m)===0; }).map(function(m){ return moonSource(p.key,m); }).filter(Boolean)[0];
+      var moons=PMOONS[p.key].map(function(m){ var mv=moonValue(p.key,m);
+        return '<span class="pg-moon'+(mv>0?' lit':'')+'" style="--o:'+(mv>0?0.35+0.65*mv:1)+'"><i></i>'+esc(m)+'</span>'; }).join('');
+      var lvls=LEVELS.slice(1).map(function(L,i){ return '<i class="'+(i<idx?'on':'')+'" title="'+L+'"></i>'; }).join('');
+      return '<div class="pg-pillar" style="--g:'+pgrad(p.key)+';--c:'+p.col+';--s:'+p.soft+'" onclick="hvFocus(\''+p.key+'\');document.getElementById(\'pgUniSlot\').scrollIntoView({behavior:\'smooth\'})">'
+        +'<div class="pg-p-head"><div class="pg-p-orb"></div><div class="pg-p-t"><b>'+p.name+'</b><span>'+lv+' · '+Math.round(v*100)+'% lit</span></div><div class="pg-lv">'+lvls+'</div></div>'
+        +'<div class="pg-bar"><i data-w="'+Math.round(v*100)+'"></i></div>'
+        +'<div class="pg-moons">'+moons+'</div>'
+        +(next?'<div class="pg-next">Next light: <b>'+esc(next)+'</b></div>':'')+'</div>';
+    }).join('');
+    setTimeout(function(){ root.querySelectorAll('.pg-bar i').forEach(function(b){ var w=+b.getAttribute('data-w'); b.style.width=(w?Math.max(3,w):0)+'%'; }); },150);
+  }
+  window.hvRenderProgress=renderProgressV2;
+  // the universe lives on Home and on Progress: move it to whichever is open
+  window.hvMountUniverse=function(sec){
+    var u=document.querySelector('.hv-universe'); if(!u) return;
+    var slot = sec==='subscription' ? $('pgUniSlot') : $('hvUniHome');
+    if (slot && u.parentNode!==slot){ slot.appendChild(u); setTimeout(function(){ window.dispatchEvent(new Event('resize')); },30); }
+  };
   function init(){
     // gold sparkles on the cover
     hvHeroFx();
