@@ -60,12 +60,13 @@
     position: fixed; inset: 0;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    background: #02272b; z-index: 9999;
+    background: radial-gradient(ellipse at 50% 40%, #ffffff 0, #fbf7f0 70%, #f4ede2 100%); z-index: 9999;
     transition: opacity 0.8s ease;
   }
   .loading.hide { opacity: 0; pointer-events: none; }
-  .loading-img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top; }
-  .loading-sub { position:absolute;bottom:60px;left:0;right:0;font-size:10px;font-weight:300;color:rgba(233,220,184,.7);letter-spacing:3px;text-align:center;text-transform:uppercase;font-family:var(--fb);z-index:2; }
+  .loading-logo { width: 120px; height: auto; animation: ldBreath 2.6s ease-in-out infinite; }
+  @keyframes ldBreath { 0%,100% { opacity: .65; transform: scale(.97); } 50% { opacity: 1; transform: scale(1); } }
+  .loading-sub { position:absolute;bottom:60px;left:0;right:0;font-size:10px;font-weight:300;color:#8a6c3e;letter-spacing:3px;text-align:center;text-transform:uppercase;font-family:var(--fb);z-index:2; }
 
   .app { display: none; height: 100%; position: relative; }
   .app.ready { display: flex; }
@@ -1198,7 +1199,7 @@
 <body>
 
 <div class="loading" id="loading">
-  <img class="loading-img" src="img/loading-screen.jpg" alt="Marmaroph">
+  <img class="loading-logo" src="logo-copper.png" alt="Marmaroph">
   <div class="loading-sub">preparing your sanctuary</div>
 </div>
 
