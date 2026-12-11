@@ -178,8 +178,18 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .reveal-tl .rtl-node .rtl-dot{transform:scale(.4);transition:transform .8s cubic-bezier(.3,1.6,.4,1) .15s,border-color .8s,box-shadow .8s}
 .reveal-tl .rtl-node.in .rtl-dot{transform:scale(1);border-color:var(--gold);box-shadow:0 0 14px rgba(212,179,102,.5)}
 .prep-steps{display:flex;flex-direction:column;gap:12px;padding:0 18px;margin-top:16px}
-.prep-step{display:flex;align-items:center;gap:16px;padding:18px 18px 18px 14px;border-radius:20px;cursor:pointer;background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(212,179,102,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .2s}
-.prep-step:active{transform:scale(.985)}
+.prep-step{display:block;padding:20px 16px 18px;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(212,179,102,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .2s}
+.prep-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.prep-head .prep-num{min-width:0;font-size:72px;margin-bottom:2px}
+.prep-head .prep-body{text-align:center}
+.prep-head .prep-desc{max-width:300px;margin:0 auto}
+.prep-inner{margin-top:14px;padding-left:2px}
+.prep-inner .quiz-wrap{margin:0;padding:0}
+.prep-inner .space-card{margin:0}
+.prep-inner .quiz-q{text-align:center}
+.prep-inner .quiz-opt{text-align:center}
+.prep-inner .space-card .sc-in{text-align:center;padding:16px!important}
+.prep-step + .prep-step{margin-top:4px}
 .prep-num{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.85;font-weight:400;min-width:58px;text-align:center;background:linear-gradient(160deg,#f6e2a8,#d4b366 55%,#9c7432);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(212,179,102,.35))}
 .prep-body{flex:1;min-width:0}
 .prep-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#fff;line-height:1.15;margin-bottom:4px}
@@ -201,6 +211,17 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .after-card{margin-top:12px}
 .tool-overlay iframe{min-height:0;height:100%}
 @media (prefers-reduced-motion:reduce){.reveal-tl .rtl-node,.reveal-tl::before{opacity:1!important;transform:none!important;transition:none!important}.marmi-sci img{animation:none}}
+
+.sisters-art{display:flex;justify-content:center;margin:-4px 0 10px}
+.sisters-art img{height:170px;width:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));animation:msFloat 7s ease-in-out infinite alternate}
+.example-chip{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#b4a0dc;border:1px dashed rgba(180,160,220,.45);border-radius:14px;padding:4px 12px;margin-bottom:8px}
+.remind-lbl{display:block;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:8px}
+.remind-time{display:block;margin:0 auto;width:170px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;background:rgba(255,255,255,.05);border:1.5px solid rgba(212,179,102,.35);border-radius:14px;padding:8px 10px;color-scheme:dark}
+.remind-state{font-size:12px;color:#7ee0a0;letter-spacing:.04em;margin-bottom:12px}
+.remind-state b{color:#fff;font-weight:600}
+.remind-links{display:flex;flex-direction:column;gap:8px}
+.link-btn{background:rgba(255,255,255,.04);border:1px solid rgba(212,179,102,.3);color:var(--gold);border-radius:12px;padding:11px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.remind-note{font-size:10.5px;color:rgba(255,255,255,.4);line-height:1.6;margin-top:10px}
 /* Ritual timeline */
 .rtl{position:relative;padding-left:32px;margin:14px 22px 0}
 .rtl::before{content:'';position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--gold),var(--sky),rgba(255,255,255,.08))}
@@ -432,24 +453,12 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title-sub">two steps to prepare your ritual</div>
 
   <div class="prep-steps">
-    <div class="prep-step" onclick="document.getElementById('quizWrap').scrollIntoView({behavior:'smooth',block:'start'})">
-      <div class="prep-num">1</div>
-      <div class="prep-body"><div class="prep-title">Financial Diagnosis</div><div class="prep-desc">Three honest questions place you on your level. Your ritual is built on your answers.</div><div class="prep-status" id="prepQuizStatus">Start here ↓</div></div>
-    </div>
-    <div class="prep-step" onclick="document.getElementById('spaceSec').scrollIntoView({behavior:'smooth',block:'start'})">
-      <div class="prep-num">2</div>
-      <div class="prep-body"><div class="prep-title">Space Analyser</div><div class="prep-desc">Upload a photo of your corner and see it redesigned with feng shui and healthy design.</div><div class="prep-status" id="prepSpaceStatus">After your diagnosis ↓</div></div>
-    </div>
-  </div>
-
-  <!-- Sun compass accent (between prep flow and quiz) -->
-  <div class="deco-art float1" style="margin-top:8px"><img src="img/deco-sun-gold.png" alt="" width="240" loading="lazy"></div>
-
-  <!-- ── STEP 1: Financial Diagnosis (Quiz) ── -->
-  <div class="sec-title" style="font-size:22px;margin-top:32px">Your Financial Diagnosis</div>
-  <div class="sec-title-sub">three questions to find your level</div>
-  <p class="body-copy" style="margin-bottom:14px;font-size:12px">Every woman starts from a different place. Answer honestly so we can place you in the right level of your abundance journey.</p>
-
+    <div class="prep-step" id="prepStep1">
+      <div class="prep-head">
+        <div class="prep-num">1</div>
+        <div class="prep-body"><div class="prep-title">Financial Diagnosis</div><div class="prep-desc">Three honest questions place you on your level. Your ritual is built on your answers.</div><div class="prep-status" id="prepQuizStatus">Answer below</div></div>
+      </div>
+      <div class="prep-inner">
   <div class="quiz-wrap" id="quizWrap">
     <div class="quiz-step on" id="qs1">
       <p class="quiz-q">1. Do you carry debt that takes money out of your pocket?</p>
@@ -487,13 +496,20 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <p class="body-copy" style="margin-bottom:16px;font-size:12px" id="qr-d"></p>
     </div>
   </div>
-
-  <!-- ── STEP 2: Space Analyser ── -->
-  <div id="spaceSec" style="scroll-margin-top:20px">
-    <div class="sec-title" style="font-size:22px;margin-top:32px">Your Space Analyser</div>
-    <div class="sec-title-sub">step two · your abundance corner</div>
-    <div class="space-card" id="spaceCard"></div>
+      </div>
+    </div>
+    <div class="prep-step" id="spaceSec">
+      <div class="prep-head">
+        <div class="prep-num">2</div>
+        <div class="prep-body"><div class="prep-title">Space Analyser</div><div class="prep-desc">Upload a photo of your corner and see it redesigned with feng shui and healthy design.</div><div class="prep-status" id="prepSpaceStatus">After your diagnosis</div></div>
+      </div>
+      <div class="orb" style="--s:170px;margin-top:18px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/space-analyser.jpg" alt="A calm abundance corner" loading="lazy"></div><div class="orb-shine"></div></div>
+      <div class="prep-inner"><div class="space-card" id="spaceCard"></div></div>
+    </div>
   </div>
+
+  <!-- Sun compass accent (between prep flow and quiz) -->
+  <div class="deco-art float1" style="margin-top:8px"><img src="img/deco-sun-gold.png" alt="" width="240" loading="lazy"></div>
 
   <!-- Tiger deco -->
   <div class="deco-art float2" style="margin:14px 0"><img src="img/deco-tiger.png" alt="" width="260" loading="lazy"></div>
@@ -511,20 +527,38 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
 
   <div class="glass rise" style="margin:12px 18px 0;padding:24px 20px;text-align:center;border:1.5px solid rgba(176,143,212,.2);background:linear-gradient(160deg,rgba(176,143,212,.05) 0%,rgba(44,62,80,.25) 100%);border-radius:20px">
-    <div style="font-size:40px;margin-bottom:8px">&#128176;</div>
+    <div class="sisters-art"><img src="img/ql/ritual-sisters.png" alt="Two ritual sisters"></div>
     <div class="rule-label" style="margin-bottom:8px"><span class="eyebrow">Your Ritual Sister</span></div>
+    <p class="body-copy" style="font-size:12px;line-height:1.7;color:rgba(255,255,255,.62);margin-bottom:14px">A ritual sister is a real woman on the same ritual as you. You check in with each other, share your progress, and meet when you're ready.</p>
+    <div class="example-chip">For example</div>
     <p style="font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.3;color:#fff;margin-bottom:4px">Cleo</p>
     <p class="body-copy" style="font-size:11.5px;line-height:1.6;color:rgba(176,143,212,.75);margin-bottom:10px;font-style:italic">The Abundance Sister</p>
     <p class="body-copy" style="font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.7);margin-bottom:16px">Cleo walks the path of quiet abundance with you. She teaches that true wealth begins in stillness, and that prosperity flows naturally when you trust the process.</p>
-    <button class="btn btn-primary" id="buddyToggleBtn" onclick="show('s-buddy-profile');renderBuddyProfileForm()" style="font-size:11px">&#10047; &nbsp;Message My Sister</button>
+    <p class="body-copy" style="font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.5);margin:-4px 0 14px">Cleo is only an example. Your own sister is matched to you when you tap below.</p>
+    <button class="btn btn-primary" id="buddyToggleBtn" onclick="show('s-buddy-profile');renderBuddyProfileForm()" style="font-size:11px">&#10047; &nbsp;Find my ritual sister</button>
     <p id="buddyActiveMsg" style="display:none;font-size:10.5px;color:rgba(176,143,212,.8);margin-top:8px">&#10003; You have an active sister. <span style="text-decoration:underline;cursor:pointer" onclick="show('s-buddy-hub');renderBuddyHub()">Open Sister Hub</span></p>
   </div>
 
     <!-- Daily reminders -->
     <div class="sec-title" style="font-size:18px;margin-top:20px">Daily reminders</div>
     <div class="sec-title-sub">stay on track with gentle nudges</div>
-    <div class="glass-card" style="padding:16px 18px">
-      <p style="font-size:11px;color:rgba(255,255,255,.5);text-align:center;line-height:1.7">Notifications are coming soon. We will remind you each day to sit with your finances — gently, without pressure.</p>
+    <div class="glass-card remind-card" style="padding:18px">
+      <p style="font-size:12px;color:rgba(255,255,255,.6);text-align:center;line-height:1.7;margin-bottom:14px">A gentle nudge each day to sit with your finances, at the hour that suits you.</p>
+      <div id="remindOff"><button class="btn btn-primary" style="width:100%" onclick="openReminder()">&#128276; &nbsp;Turn on daily reminders</button></div>
+      <div id="remindSet" style="display:none">
+        <label class="remind-lbl" for="remindTime">Remind me every day at</label>
+        <input type="time" id="remindTime" class="remind-time" value="20:00">
+        <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="saveReminder()">Save my reminder ✦</button>
+      </div>
+      <div id="remindOn" style="display:none;text-align:center">
+        <div class="remind-state">&#10003; Daily reminder at <b id="remindTimeTxt">8:00 PM</b></div>
+        <div class="remind-links">
+          <button class="link-btn" onclick="remindCalendar('google')">Add to Google Calendar</button>
+          <button class="link-btn" onclick="remindCalendar('ics')">Add to Apple / Outlook calendar</button>
+        </div>
+        <p class="remind-note">Adding it to your calendar makes sure the reminder reaches you even when the app is closed.</p>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-ghost" style="flex:1" onclick="openReminder()">Change time</button><button class="btn btn-ghost" style="flex:1" onclick="stopReminder()">Turn off</button></div>
+      </div>
     </div>
 
     <!-- Archive: Do not disturb -->
@@ -1480,22 +1514,67 @@ function renderSpaceCard(){
   var before=null,after=null,res=null;
   try{before=localStorage.getItem('qa_space_before');after=localStorage.getItem('qa_space_after_day');res=JSON.parse(localStorage.getItem('qa_sanctuary_results')||'null')}catch(e){}
   var done=!!(res&&res.analysis);
-  var st=document.getElementById('prepSpaceStatus');if(st){st.textContent=done?'✓ Space analysed':'After your diagnosis ↓';st.classList.toggle('done',done)}
-  var qs=document.getElementById('prepQuizStatus');if(qs){qs.textContent=S.path?'✓ Level '+S.path+' · '+(pD[S.path]?pD[S.path].n:''):'Start here ↓';qs.classList.toggle('done',!!S.path)}
+  var st=document.getElementById('prepSpaceStatus');if(st){st.textContent=done?'✓ Space analysed':(S.path?'Your next step':'After your diagnosis');st.classList.toggle('done',done)}
+  var qs=document.getElementById('prepQuizStatus');if(qs){qs.textContent=S.path?'✓ Level '+S.path+' · '+(pD[S.path]?pD[S.path].n:''):'Answer below';qs.classList.toggle('done',!!S.path)}
   if(done){
     var imgs=(before?'<div class="sc-tag"><img src="'+before+'" alt="Before"><span>Before</span></div>':'')+(after?'<div class="sc-tag"><img src="'+after+'" alt="Your vision"><span>Your vision</span></div>':'');
     el.innerHTML=(imgs?'<div class="sc-img"'+(before&&after?'':' style="grid-template-columns:1fr"')+'>'+imgs+'</div>':'')+
       '<div class="sc-in"><div class="sc-lbl">✓ Analysed'+(res.savedAt?' · '+new Date(res.savedAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+'</div><div class="sc-h">Your abundance corner</div><div class="sc-d">Your analysis is saved. Open it any time to see your feng shui map, your priorities and your shopping list.</div>'+
       '<button class="btn btn-primary" style="width:100%" onclick="openTool(\'space\',\'Abundance Corner Analyser\')">View my analysis ✦</button></div>';
   }else{
-    el.innerHTML='<div class="sc-in"><div class="sc-lbl">Step two</div><div class="sc-h">Diagnose your corner</div><div class="sc-d">Take one honest photo of the place where your money ritual will live. We read its feng shui and healthy-design energy and show you a redesigned version, day and night.</div>'+
+    el.innerHTML='<div class="sc-in" style="padding:4px 0 0"><div class="sc-d">Take one honest photo of the place where your money ritual will live. We read its feng shui and healthy-design energy and show you a redesigned version, day and night.</div>'+
       '<button class="btn btn-primary" style="width:100%" onclick="openTool(\'space\',\'Abundance Corner Analyser\')">Analyse my space ✦</button></div>';
   }
+}
+
+/* ── Daily reminders ── */
+var REMIND_KEY='qa_reminder';
+function remindPrefs(){try{return JSON.parse(localStorage.getItem(REMIND_KEY)||'null')||{}}catch(e){return {}}}
+function fmt12(t){var p=(t||'20:00').split(':'),h=+p[0],m=p[1]||'00';return ((h%12)||12)+':'+m+' '+(h<12?'AM':'PM')}
+function renderReminder(){
+  var p=remindPrefs(),off=document.getElementById('remindOff');if(!off)return;
+  off.style.display=p.enabled?'none':'block';
+  document.getElementById('remindSet').style.display='none';
+  document.getElementById('remindOn').style.display=p.enabled?'block':'none';
+  if(p.enabled)document.getElementById('remindTimeTxt').textContent=fmt12(p.time);
+}
+function openReminder(){
+  var p=remindPrefs();document.getElementById('remindTime').value=p.time||'20:00';
+  document.getElementById('remindOff').style.display='none';document.getElementById('remindOn').style.display='none';
+  document.getElementById('remindSet').style.display='block';
+}
+function saveReminder(){
+  var t=document.getElementById('remindTime').value||'20:00';
+  try{localStorage.setItem(REMIND_KEY,JSON.stringify({enabled:true,time:t}))}catch(e){}
+  renderReminder();
+  if(window.Notification&&Notification.permission==='default'){Notification.requestPermission().then(function(){scheduleReminder()})}
+  else scheduleReminder();
+}
+function stopReminder(){try{localStorage.setItem(REMIND_KEY,JSON.stringify({enabled:false,time:remindPrefs().time||'20:00'}))}catch(e){}if(window._qaRemind)clearTimeout(window._qaRemind);renderReminder()}
+function scheduleReminder(){
+  var p=remindPrefs();if(!p.enabled||!('serviceWorker' in navigator)||!window.Notification||Notification.permission!=='granted')return;
+  if(window._qaRemind)clearTimeout(window._qaRemind);
+  var t=(p.time||'20:00').split(':'),now=new Date(),target=new Date(now.getFullYear(),now.getMonth(),now.getDate(),+t[0],+(t[1]||0),0);
+  if(target<=now)target.setDate(target.getDate()+1);
+  window._qaRemind=setTimeout(function(){
+    var msgs=['Your quiet abundance ritual is waiting. Ten calm minutes with your money.','Sit in your abundance corner and sort today\'s spending.','Pay attention, not pressure. Your ritual is ready.'];
+    navigator.serviceWorker.ready.then(function(reg){reg.showNotification('Marmaroph Quiet Abundance',{body:msgs[Math.floor(Math.random()*msgs.length)],icon:'https://app.marmaroph.com/icon-192.png',badge:'https://app.marmaroph.com/icon-192.png',tag:'marmaroph-qa-daily'})});
+    scheduleReminder();
+  },target-now);
+}
+function remindCalendar(kind){
+  var p=remindPrefs(),t=(p.time||'20:00').split(':'),d=new Date();d.setHours(+t[0],+(t[1]||0),0,0);if(d<new Date())d.setDate(d.getDate()+1);
+  var pad=function(n){return ('0'+n).slice(-2)},stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+  var end=new Date(d.getTime()+15*60000),endStamp=end.getFullYear()+pad(end.getMonth()+1)+pad(end.getDate())+'T'+pad(end.getHours())+pad(end.getMinutes())+'00';
+  var title='Quiet Abundance ritual',desc='10-15 calm minutes with your money: https://app.marmaroph.com/marmaroph-ritual-quiet-abundance.html';
+  if(kind==='google'){window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(desc)+'&dates='+stamp+'/'+endStamp+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY'),'_blank');return}
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Marmaroph//Quiet Abundance//EN','BEGIN:VEVENT','UID:qa-daily-'+Date.now()+'@marmaroph.com','DTSTAMP:'+stamp,'DTSTART:'+stamp,'DTEND:'+endStamp,'RRULE:FREQ=DAILY','SUMMARY:'+title,'DESCRIPTION:'+desc,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Quiet Abundance reminder.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
 }
 function beginRitual(){
   if(!S.path){
     document.getElementById('beginLock').classList.add('on');
-    document.getElementById('quizWrap').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('prepStep1').scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
   goHome();
@@ -2178,7 +2257,7 @@ function refreshLedgerCards(){
       '<div><b>3</b><span>questions</span></div><div><b>4</b><span>levels</span></div><div><b>1</b><span>goal each</span></div>';
   });
 }
-document.addEventListener('DOMContentLoaded',function(){refreshLedgerCards();renderSpaceCard();refreshBeginLock();initMethodReveal()});
+document.addEventListener('DOMContentLoaded',function(){refreshLedgerCards();renderSpaceCard();refreshBeginLock();initMethodReveal();renderReminder();scheduleReminder()});
 (function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(function(){refreshLedgerCards();renderSpaceCard();if(document.getElementById('s-r1').classList.contains('active'))loadBeforePhoto()},450)}}})();
 window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
 </script>
