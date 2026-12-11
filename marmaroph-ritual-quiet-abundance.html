@@ -462,6 +462,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .med-item .mi-t{font-size:12.5px;font-weight:500;line-height:1.35}
 .med-item .mi-s{font-size:10px;color:rgba(255,255,255,.45);margin-top:3px}
 .med-item.now{border-color:var(--gold)}
+.rtree-space{height:min(56vh,470px)}
 </style>
 </head>
 <body>
@@ -473,6 +474,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <!-- WELCOME — Quiz + Analyzer + Unlock                 -->
 <!-- ═══════════════════════════════════════════════════ -->
 <section class="screen active" id="s-welcome">
+  <div class="rtree" aria-hidden="true"></div>
   <!-- 1. Nav button -->
   <div class="stage-head">
     <span class="back-link" onclick="window.location.href='index.html'" style="cursor:pointer">← My Sanctuary</span>
@@ -494,7 +496,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="sec-rule"><span class="sr-ico">✦ ✦ ✦</span></div>
   </div>
 
-  <div class="rscene" data-img="img/home-cover-garden.jpg" aria-hidden="true"></div>
+  <div class="rtree-space"></div>
 
   <div class="glass-card" style="margin-top:0">
     <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.65)">You avoid it the way you avoid the pile of mail on the counter. Not because you don't know, but because your relationship with money was never built on calm. Here, it will be.</p>
@@ -2498,6 +2500,6 @@ document.addEventListener('DOMContentLoaded',function(){refreshLedgerCards();ren
 (function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(function(){refreshLedgerCards();renderSpaceCard();if(document.getElementById('s-r1').classList.contains('active'))loadBeforePhoto()},450)}}})();
 window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
 </script>
-<script src="ritual-scene.js"></script>
+<script src="ritual-tree.js"></script>
 </body>
 </html>
