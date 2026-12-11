@@ -152,6 +152,16 @@ html,body{font-family:'Montserrat',sans-serif;font-weight:300;background:linear-
 .res-title em{color:var(--sky)}
 
 /* BEFORE / AFTER */
+.demo-ba{margin:0 0 1.4rem}
+.demo-eyebrow{font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold,#d4b366);text-align:center;margin-bottom:.7rem}
+.demo-frame{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;border:1px solid rgba(212,179,102,.35);box-shadow:0 14px 30px rgba(0,0,0,.35);touch-action:none;user-select:none;cursor:ew-resize}
+.demo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.demo-before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.demo-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#f4dba0;transform:translateX(-1px);box-shadow:0 0 12px rgba(244,219,160,.7)}
+.demo-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:rgba(11,16,38,.75);border:1.5px solid #f4dba0;color:#f4dba0;font-size:12px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.demo-tag{position:absolute;top:10px;font-size:8px;font-weight:700;letter-spacing:.18em;padding:4px 9px;border-radius:10px;background:rgba(11,16,38,.65);color:#fff}
+.demo-tag-b{left:10px}.demo-tag-a{right:10px;background:rgba(212,179,102,.9);color:#0b1026}
+.demo-cap{font-size:10.5px;color:rgba(255,255,255,.45);text-align:center;margin-top:.6rem;line-height:1.5}
 .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
 .ba-panel{border-radius:11px;overflow:hidden;position:relative;border:1px solid var(--card-bd);background:var(--card)}
 .ba-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
@@ -319,6 +329,18 @@ html,body{font-family:'Montserrat',sans-serif;font-weight:300;background:linear-
 
   <!-- ═══════ PANEL 1 — PHOTO UPLOAD ═══════ -->
   <div class="panel show" id="p1">
+
+    <div class="demo-ba" id="demoBA" style="display:none">
+      <div class="demo-eyebrow">See what the analyser does</div>
+      <div class="demo-frame" id="demoFrame">
+        <img class="demo-img" src="img/ql/analyser-after.jpg" alt="After: the redesigned abundance corner">
+        <div class="demo-before" id="demoBefore"><img class="demo-img" id="demoBeforeImg" src="img/ql/analyser-before.jpg" alt="Before: the same room, unstyled"></div>
+        <div class="demo-handle" id="demoHandle"><span>‹ ›</span></div>
+        <div class="demo-tag demo-tag-b">BEFORE</div>
+        <div class="demo-tag demo-tag-a">AFTER</div>
+      </div>
+      <div class="demo-cap">Drag to compare. Your own photo gets a day and a night vision like this.</div>
+    </div>
 
     <div class="tod-row">
       <div class="tod-btn sel" id="tod-day" onclick="selectTod('day')">
@@ -1232,6 +1254,23 @@ SE.initHomeMapUI();
     restoreVisions();
     showPanel(4);
   }
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('demoBA'),img=document.getElementById('demoBeforeImg');if(!wrap||!img)return;
+  // Only shown once the before image exists
+  img.onload=function(){wrap.style.display='block'};
+  if(img.complete&&img.naturalWidth)wrap.style.display='block';
+  var f=document.getElementById('demoFrame'),b=document.getElementById('demoBefore'),h=document.getElementById('demoHandle'),drag=false,auto=true;
+  function set(p){p=Math.max(0,Math.min(100,p));b.style.clipPath='inset(0 '+(100-p)+'% 0 0)';h.style.left=p+'%'}
+  function at(e){var r=f.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+  f.addEventListener('pointerdown',function(e){drag=true;auto=false;f.setPointerCapture(e.pointerId);at(e)});
+  f.addEventListener('pointermove',function(e){if(drag)at(e)});
+  f.addEventListener('pointerup',function(){drag=false});f.addEventListener('pointercancel',function(){drag=false});
+  // gentle hint: sweep once
+  var t0=null;function sweep(ts){if(!auto)return;if(!t0)t0=ts;var k=(ts-t0)/2600;if(k>1){set(50);return}set(50+28*Math.sin(k*Math.PI*2));requestAnimationFrame(sweep)}
+  setTimeout(function(){requestAnimationFrame(sweep)},900);
 })();
 </script>
 </body>
