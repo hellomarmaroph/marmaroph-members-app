@@ -41,7 +41,7 @@
     grow(bx,by,-Math.PI/2+(R()-.5)*.08,H*.108,Math.max(6,W*.022),0,1.2);
     T.full=Math.max.apply(null,T.segs.map(function(s){return s.t1}));
     T.bloom=Math.max.apply(null,T.leaves.map(function(l){return l.t}))+.6;
-    T.leaves.forEach(function(l){l.fall=R()<.12?T.bloom+1+R()*6:0;l.sway=(R()-.5)*60;l.spin=(R()-.5)*4});
+    T.leaves.forEach(function(l){l.fall=R()<.13?T.bloom+.5+R()*(CYCLE-T.bloom-4.5):0;l.sway=(R()-.5)*60;l.spin=(R()-.5)*4});
     for(var g=0;g<14;g++){var lf=T.leaves[Math.floor(R()*T.leaves.length)];T.glints.push({x:lf.x,y:lf.y,t:T.full+R()*(CYCLE-T.full-3),s:5+R()*7})}
     return T;
   }
@@ -116,16 +116,19 @@
       ctx.save();ctx.translate(tree.bx,tree.by);ctx.scale(1,.18);ctx.translate(-tree.bx,-tree.by);ctx.fillStyle=gg;ctx.beginPath();ctx.arc(tree.bx,tree.by,W*.45,0,6.283);ctx.fill();ctx.restore();
       if(t<2.6){var sp=Math.sin(Math.min(1,t/2.6)*Math.PI),sg=ctx.createRadialGradient(tree.bx,tree.by,0,tree.bx,tree.by,34);sg.addColorStop(0,'rgba(255,246,220,'+(.9*sp)+')');sg.addColorStop(1,'rgba(212,179,102,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(tree.bx,tree.by,34,0,6.283);ctx.fill()}
       tree.roots.forEach(function(r){var p=ease((t-r.t0)/1.6);if(p>0)root(r,p)});
+      var tt=el2,k=.028*Math.sin(tt*.85)+.012*Math.sin(tt*2.1+1);
+      ctx.save();ctx.transform(1,0,k,1,-k*tree.by,0);
       if(t>=tree.full){
         if(!cache){cache=document.createElement('canvas');cache.width=cv.width;cache.height=cv.height;var cc=cache.getContext('2d');cc.setTransform(dpr,0,0,dpr,0,0);var g2=mkGrad(cc);tree.segs.forEach(function(s){branch(cc,s,1,g2)})}
-        ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(cache,0,0);ctx.restore();
+        ctx.drawImage(cache,0,0,W,H);
       }else tree.segs.forEach(function(s){var p=ease((t-s.t0)/(s.t1-s.t0));if(p>0)branch(ctx,s,p,grad)});
       tree.leaves.forEach(function(l){
         var p=outBack((t-l.t)/.8);if(p<=0)return;
         if(l.fall&&t>l.fall){var f=(t-l.fall)/4.5;if(f>1)return;
           var x=l.x+Math.sin(f*7)*l.sway*.4+l.sway*f*.3,y=l.y+(tree.by-l.y)*f*f;leaf(x,y,l.a+f*l.spin*3,l.s,1-f*f,t,l.ph,l.coin);return}
-        leaf(l.x,l.y,l.a,l.s*Math.min(1,p),Math.min(1,p),t,l.ph,l.coin)});
+        leaf(l.x+Math.sin(tt*1.7+l.ph)*1.2,l.y+Math.cos(tt*1.3+l.ph)*.8,l.a+.28*Math.sin(tt*2.6+l.ph),l.s*Math.min(1,p),Math.min(1,p),t,l.ph,l.coin)});
       tree.glints.forEach(function(g){var q=(t-g.t)/1.4;if(q>0&&q<1)glint(g.x,g.y,g.s,Math.sin(q*Math.PI))});
+      ctx.restore();
       ctx.restore();
       raf=vis?requestAnimationFrame(frame):null;
     }
