@@ -166,6 +166,41 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .before-photo-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:14px;text-align:center}
 .before-photo-card img{width:100%;border-radius:10px;margin-bottom:8px}
 .before-photo-card .bp-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-soft)}
+
+/* ── Welcome page refresh ── */
+.marmi-sci{display:flex;justify-content:center;margin:-6px 0 6px}
+.marmi-sci img{height:190px;width:auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.45));animation:msFloat 6s ease-in-out infinite alternate}
+@keyframes msFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.reveal-tl::before{transform-origin:top;transform:scaleY(0);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.reveal-tl.in::before{transform:scaleY(1)}
+.reveal-tl .rtl-node{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal-tl .rtl-node.in{opacity:1;transform:none}
+.reveal-tl .rtl-node .rtl-dot{transform:scale(.4);transition:transform .8s cubic-bezier(.3,1.6,.4,1) .15s,border-color .8s,box-shadow .8s}
+.reveal-tl .rtl-node.in .rtl-dot{transform:scale(1);border-color:var(--gold);box-shadow:0 0 14px rgba(212,179,102,.5)}
+.prep-steps{display:flex;flex-direction:column;gap:12px;padding:0 18px;margin-top:16px}
+.prep-step{display:flex;align-items:center;gap:16px;padding:18px 18px 18px 14px;border-radius:20px;cursor:pointer;background:linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(212,179,102,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .2s}
+.prep-step:active{transform:scale(.985)}
+.prep-num{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.85;font-weight:400;min-width:58px;text-align:center;background:linear-gradient(160deg,#f6e2a8,#d4b366 55%,#9c7432);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(212,179,102,.35))}
+.prep-body{flex:1;min-width:0}
+.prep-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#fff;line-height:1.15;margin-bottom:4px}
+.prep-desc{font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.6}
+.prep-status{display:inline-block;margin-top:8px;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.prep-status.done{color:#7ee0a0}
+.space-card{margin:14px 18px 0;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(212,179,102,.25)}
+.space-card .sc-img{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.space-card .sc-img img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.space-card .sc-in{padding:16px}
+.space-card .sc-lbl{font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.space-card .sc-h{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#fff;margin-bottom:6px}
+.space-card .sc-d{font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.6;margin-bottom:12px}
+.space-card .sc-tag{position:relative}
+.space-card .sc-tag span{position:absolute;left:8px;bottom:8px;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(11,16,38,.6);padding:4px 8px;border-radius:10px}
+.begin-lock{display:none;font-size:11px;color:rgba(255,255,255,.55);text-align:center;margin:10px 26px 0;line-height:1.6}
+.begin-lock.on{display:block}
+#beginBtn.locked{opacity:.45;filter:grayscale(.4)}
+.after-card{margin-top:12px}
+.tool-overlay iframe{min-height:0;height:100%}
+@media (prefers-reduced-motion:reduce){.reveal-tl .rtl-node,.reveal-tl::before{opacity:1!important;transform:none!important;transition:none!important}.marmi-sci img{animation:none}}
 /* Ritual timeline */
 .rtl{position:relative;padding-left:32px;margin:14px 22px 0}
 .rtl::before{content:'';position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--gold),var(--sky),rgba(255,255,255,.08))}
@@ -205,6 +240,37 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .hub-card:active{transform:scale(.97)}
 .hub-card .hc-s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold);margin-bottom:7px}
 .hub-card .hc-title{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+
+/* Quiet Ledger animated entry card */
+.qlx{margin:0 0 6px;border-radius:24px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(212,179,102,.28);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .35s ease,box-shadow .35s ease}
+.qlx:active{transform:scale(.985)}
+.qlx-cover{height:210px;position:relative}
+.qlx-top{position:absolute;left:14px;right:14px;top:14px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start}
+.qlx-chip{font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f4dba0;padding:7px 11px;border-radius:20px;background:rgba(11,16,38,.45);border:1px solid rgba(212,179,102,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.qlx-pct{position:absolute;right:14px;bottom:12px;z-index:2;font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1;color:#fff;text-align:right;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.qlx-pct small{display:block;font-family:'Montserrat',sans-serif;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:3px}
+.qlx-body{padding:14px 16px 16px}
+.qlx-phrase{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(255,255,255,.75);text-align:center;line-height:1.45;margin-bottom:12px}
+.qlx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.qlx-stats>div{text-align:center;padding:9px 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.qlx-stats b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:17px;color:#fff}
+.qlx-stats span{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.hub-card.hub-ql{position:relative;overflow:hidden;padding:0;min-height:150px;border-color:rgba(212,179,102,.3)}
+.hub-ql .hql-art{position:absolute;inset:0;opacity:.95}
+.hub-ql .hql-in{position:relative;z-index:2;padding:17px 15px;height:100%;background:linear-gradient(180deg,rgba(11,16,38,.15),rgba(11,16,38,.0) 40%,rgba(11,16,38,.75))}
+
+/* round framed step images */
+.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:6px auto 14px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
+.orb::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:orbSpin 60s linear infinite}
+.orb::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #d4b366;box-shadow:0 0 0 5px rgba(212,179,102,.08),0 0 34px rgba(212,179,102,.28),inset 0 0 22px rgba(0,0,0,.35);pointer-events:none}
+.orb .orb-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0b1834}
+.orb img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);animation:orbZoom 18s ease-in-out infinite alternate;display:block}
+.orb .orb-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.22),transparent 45%);pointer-events:none}
+.orb .orb-star{position:absolute;top:-14px;left:50%;transform:translateX(-50%);color:#f4dba0;font-size:13px;text-shadow:0 0 10px rgba(244,219,160,.8);z-index:2}
+@keyframes orbSpin{to{transform:rotate(360deg)}}
+@keyframes orbFloat{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+@keyframes orbZoom{from{transform:scale(1.12)}to{transform:scale(1.24) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.orb,.orb::before,.orb img{animation:none!important}}
 .hub-card .hc-sub{font-size:10.5px;line-height:1.5;color:rgba(255,255,255,.55)}
 .hub-card.wide{grid-column:1/-1}
 .hub-card.locked{opacity:.55;cursor:default}
@@ -303,12 +369,13 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="deco-art float1"><img src="img/deco-mermaid-gold.png" alt="" width="240" loading="lazy"></div>
 
   <div class="glass-card" style="margin-top:0">
-    <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.65)">She avoids it the way she avoids the pile of mail on the counter. Not from ignorance, but from a relationship with money that was never built on calm.</p>
+    <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.65)">You avoid it the way you avoid the pile of mail on the counter. Not because you don't know, but because your relationship with money was never built on calm. Here, it will be.</p>
     <p class="body-copy" style="padding:0;margin-top:12px;font-size:12px;color:rgba(255,255,255,.45)">Not a budgeting system. A practice for meeting your resources with a dedicated space, a grounded nervous system, and questions that reveal what your spending is truly trying to do for you.</p>
   </div>
 
   <!-- Experts -->
   <div class="glass-card" style="margin-top:14px;padding:18px">
+    <div class="marmi-sci"><img src="img/ql/marmi-scientist.png" alt="Marmi, our resident scientist"></div>
     <div class="eyebrow" style="text-align:center;margin-bottom:10px">Grounded in research</div>
     <p style="font-size:12px;color:rgba(255,255,255,.55);text-align:center;line-height:1.7;margin-bottom:12px">Built on the work of practitioners who study the psychology and neuroscience of money —</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
@@ -324,7 +391,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title" style="font-size:22px;margin-top:28px">How the method unfolds</div>
   <div class="sec-title-sub">your journey · the five S's</div>
 
-  <div class="rtl">
+  <div class="rtl reveal-tl" id="methodTl">
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
       <div class="rtl-step">S1 · Space</div>
@@ -351,7 +418,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div class="rtl-step">S5 · Seed</div>
+      <div class="rtl-step">S5 · Share</div>
       <div class="rtl-title">Let Today Count</div>
       <div class="rtl-desc">Mark the day. Track your progress across four levels — from debt freedom to wealth in motion. The ritual lasts as long as your journey needs.</div>
     </div>
@@ -364,16 +431,14 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title" style="font-size:22px;margin-top:32px">Before you begin</div>
   <div class="sec-title-sub">two steps to prepare your ritual</div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px;margin-top:14px">
-    <div class="flow-card" onclick="document.getElementById('quizWrap').scrollIntoView({behavior:'smooth'})" style="cursor:pointer;text-align:center;padding:18px 12px">
-      <div class="flow-num" style="margin:0 auto 8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center">1</div>
-      <div class="flow-title" style="font-size:14px;margin-bottom:6px">Financial Diagnosis</div>
-      <div class="flow-desc" style="font-size:10.5px">Three questions to find your level</div>
+  <div class="prep-steps">
+    <div class="prep-step" onclick="document.getElementById('quizWrap').scrollIntoView({behavior:'smooth',block:'start'})">
+      <div class="prep-num">1</div>
+      <div class="prep-body"><div class="prep-title">Financial Diagnosis</div><div class="prep-desc">Three honest questions place you on your level. Your ritual is built on your answers.</div><div class="prep-status" id="prepQuizStatus">Start here ↓</div></div>
     </div>
-    <div class="flow-card" onclick="openTool('space','Abundance Corner Analyser')" style="cursor:pointer;text-align:center;padding:18px 12px">
-      <div class="flow-num" style="margin:0 auto 8px;width:32px;height:32px;display:flex;align-items:center;justify-content:center">2</div>
-      <div class="flow-title" style="font-size:14px;margin-bottom:6px">Space Analyser</div>
-      <div class="flow-desc" style="font-size:10.5px">Upload &amp; redesign your space</div>
+    <div class="prep-step" onclick="document.getElementById('spaceSec').scrollIntoView({behavior:'smooth',block:'start'})">
+      <div class="prep-num">2</div>
+      <div class="prep-body"><div class="prep-title">Space Analyser</div><div class="prep-desc">Upload a photo of your corner and see it redesigned with feng shui and healthy design.</div><div class="prep-status" id="prepSpaceStatus">After your diagnosis ↓</div></div>
     </div>
   </div>
 
@@ -412,7 +477,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="quiz-step" id="qs-r">
       <div class="quiz-result show">
         <div style="font-size:10px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:8px">YOUR LEVEL</div>
-        <div class="qr-letter" id="qr-l">B</div>
+        <div class="qr-letter" id="qr-l">2</div>
         <div class="qr-name" id="qr-n">Breathing Room</div>
       </div>
       <div class="glass-card" style="margin:10px 0">
@@ -421,6 +486,13 @@ body.mm-jp .mm-jp-hide{display:none !important}
       </div>
       <p class="body-copy" style="margin-bottom:16px;font-size:12px" id="qr-d"></p>
     </div>
+  </div>
+
+  <!-- ── STEP 2: Space Analyser ── -->
+  <div id="spaceSec" style="scroll-margin-top:20px">
+    <div class="sec-title" style="font-size:22px;margin-top:32px">Your Space Analyser</div>
+    <div class="sec-title-sub">step two · your abundance corner</div>
+    <div class="space-card" id="spaceCard"></div>
   </div>
 
   <!-- Tiger deco -->
@@ -478,7 +550,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
       </div>
     </div>
 
-    <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goHome()">Begin the Ritual ✦</button></div>
+    <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" id="beginBtn" onclick="beginRitual()">Begin the Ritual ✦</button></div>
+    <p class="begin-lock" id="beginLock">Complete your Financial Diagnosis first. Your ritual is built on your answers.</p>
 
   <footer>Marmaroph Home &amp; Living</footer>
 </section>
@@ -669,9 +742,10 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Sanctuary Tools</span></div>
   <p class="body-copy" style="font-size:10.5px;text-align:center;color:rgba(255,255,255,.5);margin-top:4px;margin-bottom:12px;font-style:italic">These tools support your ritual. Access them any time.</p>
   <div class="hub-grid rise">
-    <button class="hub-card" onclick="openTool('finance','My Finances')">
-      <div class="hc-s">&#9830;</div><div class="hc-title">Quiet Ledger</div>
-      <div class="hc-sub">Your financial diagnosis &amp; money tracker</div>
+    <button class="hub-card hub-ql" onclick="openTool('finance','My Finances')">
+      <div class="hql-art" data-qlc data-compact="1"></div>
+      <div class="hql-in"><div class="hc-s">&#9830;</div><div class="hc-title">Quiet Ledger</div>
+      <div class="hc-sub" data-ql="hub">Your level, your goal &amp; money tracker</div></div>
     </button>
     <button class="hub-card" onclick="openTool('space','Abundance Corner Analyser')">
       <div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div>
@@ -910,6 +984,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r1">
   <div class="stage-head"><span class="back-link" onclick="goHome()">← Home</span><span class="stage-count">1 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S1 · SPACE</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-space.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">Your Abundance Corner</div>
   <div class="sec-title-sub">a dedicated place for your finances</div>
   <p class="body-copy" style="margin-top:10px">A ritual without a space is just a habit that fades. Before you can change your relationship with money, you need a physical place where that relationship lives.</p>
@@ -927,9 +1002,11 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- Before photo from sanctuary analyzer -->
   <div class="before-photo-wrap" id="spaceBeforeWrap" style="display:none">
     <div class="before-photo-card">
-      <div class="bp-label" style="margin-bottom:8px">Your space before</div>
+      <div class="bp-label" style="margin-bottom:8px">Your sanctuary vision</div>
+      <img id="spaceAfterImg" src="" alt="Your redesigned corner" style="display:none">
+      <div class="bp-label" style="margin:10px 0 8px">Your space before</div>
       <img id="spaceBeforeImg" src="" alt="Before photo">
-      <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:4px">Captured with the Sanctuary Analyser</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:4px">Captured with the Sanctuary Analyser · <span style="color:var(--gold);cursor:pointer" onclick="openTool('space','Abundance Corner Analyser')">open your analysis</span></div>
     </div>
   </div>
 
@@ -943,6 +1020,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r2">
   <div class="stage-head"><span class="back-link" onclick="goStep(1)">← Space</span><span class="stage-count">2 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S2 · SYMBOLISM</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-symbolism.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">The Abundance Bowl</div>
   <div class="sec-title-sub">your physical anchor</div>
   <div class="bowl-circle"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m-7.07-3.93l1.41-1.41m9.9-9.9l1.41-1.41M2 12h2m16 0h2m-3.93 7.07l-1.41-1.41m-9.9-9.9L4.93 4.93"/></svg></div>
@@ -962,6 +1040,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r3">
   <div class="stage-head"><span class="back-link" onclick="goStep(2)">← Symbolism</span><span class="stage-count">3 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S3 · GROUNDING</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-grounding.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">Money Mindset Reset</div>
   <div class="sec-title-sub">breathe before you count</div>
   <!-- Sacred constellations accent -->
@@ -992,6 +1071,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r4">
   <div class="stage-head"><span class="back-link" onclick="goStep(3)">← Grounding</span><span class="stage-count">4 / 5</span></div>
   <div class="rule-label"><span class="eyebrow" id="s4Eyebrow">S4 · SENSE</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-sense.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title" id="s4Title">Financial Awareness</div>
   <div class="sec-title-sub" id="s4Sub">learn · shift · track</div>
   <!-- Jaguar sideways accent -->
@@ -1006,10 +1086,15 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <div class="sec-title" style="font-size:18px;margin-top:20px">Your Quiet Ledger</div>
   <div class="sec-title-sub">clarity, not anxiety</div>
-  <div class="glass-card" style="text-align:center">
-    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:8px"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-    <p style="font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:14px">Your finances are not something to fear. They are something to understand. Open your financial sanctuary and take calm, intentional control of your money.</p>
-    <button class="btn btn-primary" style="width:100%" onclick="openTool('finance','My Finances')">Open My Quiet Ledger</button>
+  <div class="qlx" onclick="openTool('finance','My Finances')" role="button" tabindex="0" aria-label="Open my Quiet Ledger">
+    <div class="qlx-cover" data-qlc>
+      <div class="qlx-top"><span class="qlx-chip" data-ql="chip">Find your level</span></div><div class="qlx-pct" data-ql="pct"></div>
+    </div>
+    <div class="qlx-body">
+      <div class="qlx-phrase" data-ql="phrase"></div>
+      <div class="qlx-stats" data-ql="stats"></div>
+      <button class="btn btn-primary qlx-btn" style="width:100%">Open My Quiet Ledger ✦</button>
+    </div>
   </div>
 
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(5)">Lesson done. Continue.</button></div>
@@ -1019,7 +1104,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <!-- STEP 5 — SEED -->
 <section class="screen" id="s-r5">
   <div class="stage-head"><span class="back-link" onclick="goStep(4)">← Sense</span><span class="stage-count">5 / 5</span></div>
-  <div class="rule-label"><span class="eyebrow">S5 · SEED</span></div>
+  <div class="rule-label"><span class="eyebrow">S5 · SHARE</span></div>
+  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-share.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
   <div class="sec-title">Let Today Count</div>
   <div class="sec-title-sub">mark your practice</div>
   <!-- Jaguar front accent -->
@@ -1228,7 +1314,7 @@ function qa(q,v,el){
   },350);
 }
 function showQuizResult(){
-  var p=qA[1]==='debt'?'1':(qA[3]==='full'?'3':'2');S.path=p;S.level=+p;sv();
+  var p=qA[1]==='debt'?'1':(qA[3]==='full'?'3':'2');S.path=p;S.level=+p;sv();setTimeout(function(){renderSpaceCard();refreshBeginLock()},50);
   var d=pD[p];
   document.getElementById('qs-r').classList.add('on');
   document.getElementById('qr-l').textContent=p;try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
@@ -1381,12 +1467,46 @@ function pickMonthDrop(){
 /* ── Before photo from analyzer ── */
 function loadBeforePhoto(){
   try{
-    var data=localStorage.getItem('qa_space_before');
-    if(data){
-      document.getElementById('spaceBeforeImg').src=data;
+    var data=localStorage.getItem('qa_space_before'),aft=localStorage.getItem('qa_space_after_day');
+    if(data||aft){
+      if(data)document.getElementById('spaceBeforeImg').src=data;
+      var a=document.getElementById('spaceAfterImg');if(aft){a.src=aft;a.style.display='block'}else a.style.display='none';
       document.getElementById('spaceBeforeWrap').style.display='block';
     }
   }catch(e){}
+}
+function renderSpaceCard(){
+  var el=document.getElementById('spaceCard');if(!el)return;
+  var before=null,after=null,res=null;
+  try{before=localStorage.getItem('qa_space_before');after=localStorage.getItem('qa_space_after_day');res=JSON.parse(localStorage.getItem('qa_sanctuary_results')||'null')}catch(e){}
+  var done=!!(res&&res.analysis);
+  var st=document.getElementById('prepSpaceStatus');if(st){st.textContent=done?'✓ Space analysed':'After your diagnosis ↓';st.classList.toggle('done',done)}
+  var qs=document.getElementById('prepQuizStatus');if(qs){qs.textContent=S.path?'✓ Level '+S.path+' · '+(pD[S.path]?pD[S.path].n:''):'Start here ↓';qs.classList.toggle('done',!!S.path)}
+  if(done){
+    var imgs=(before?'<div class="sc-tag"><img src="'+before+'" alt="Before"><span>Before</span></div>':'')+(after?'<div class="sc-tag"><img src="'+after+'" alt="Your vision"><span>Your vision</span></div>':'');
+    el.innerHTML=(imgs?'<div class="sc-img"'+(before&&after?'':' style="grid-template-columns:1fr"')+'>'+imgs+'</div>':'')+
+      '<div class="sc-in"><div class="sc-lbl">✓ Analysed'+(res.savedAt?' · '+new Date(res.savedAt).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'')+'</div><div class="sc-h">Your abundance corner</div><div class="sc-d">Your analysis is saved. Open it any time to see your feng shui map, your priorities and your shopping list.</div>'+
+      '<button class="btn btn-primary" style="width:100%" onclick="openTool(\'space\',\'Abundance Corner Analyser\')">View my analysis ✦</button></div>';
+  }else{
+    el.innerHTML='<div class="sc-in"><div class="sc-lbl">Step two</div><div class="sc-h">Diagnose your corner</div><div class="sc-d">Take one honest photo of the place where your money ritual will live. We read its feng shui and healthy-design energy and show you a redesigned version, day and night.</div>'+
+      '<button class="btn btn-primary" style="width:100%" onclick="openTool(\'space\',\'Abundance Corner Analyser\')">Analyse my space ✦</button></div>';
+  }
+}
+function beginRitual(){
+  if(!S.path){
+    document.getElementById('beginLock').classList.add('on');
+    document.getElementById('quizWrap').scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
+  goHome();
+}
+function refreshBeginLock(){var b=document.getElementById('beginBtn');if(b)b.classList.toggle('locked',!S.path);var l=document.getElementById('beginLock');if(l)l.classList.toggle('on',!S.path)}
+function initMethodReveal(){
+  var tl=document.getElementById('methodTl');if(!tl)return;
+  var nodes=tl.querySelectorAll('.rtl-node');
+  if(!('IntersectionObserver' in window)){tl.classList.add('in');nodes.forEach(function(n){n.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.35,rootMargin:'0px 0px -12% 0px'});
+  io.observe(tl);nodes.forEach(function(n){io.observe(n)});
 }
 function saveRD1(){var a=document.getElementById('rq1').value.trim(),b=document.getElementById('rq2').value.trim(),c=document.getElementById('rq3').value.trim();if(!a&&!b&&!c)return;S.rd1=[a,b,c];sv();renderHome()}
 
@@ -2043,5 +2163,24 @@ document.addEventListener('DOMContentLoaded',function(){
   <iframe id="toolFrame" title="Marmaroph tool" onload="var tl=document.getElementById('toolLoader');if(tl)tl.classList.add('hide')"></iframe>
 </div>
 
+<script src="ql-cover.js"></script>
+<script>
+function refreshLedgerCards(){
+  if(!window.QLCover)return;
+  var m=QLCover.summary(),cur=m.cur||'$',fmt=function(n){return cur+Math.round(n).toLocaleString('en-US')};
+  document.querySelectorAll('[data-qlc]').forEach(function(el){QLCover.render(el,{level:m.level,pct:m.pct,compact:true})});
+  document.querySelectorAll('[data-ql="chip"]').forEach(function(el){el.textContent=m.level?('Level '+m.level+' · '+m.name):'Find your level'});
+  document.querySelectorAll('[data-ql="pct"]').forEach(function(el){el.innerHTML=m.started&&m.level?Math.round(m.pct*100)+'%<small>of your goal</small>':''});
+  document.querySelectorAll('[data-ql="phrase"]').forEach(function(el){el.textContent='“'+QLCover.phrase()+'”'});
+  document.querySelectorAll('[data-ql="hub"]').forEach(function(el){el.textContent=m.level?('Level '+m.level+' · '+Math.round(m.pct*100)+'% of your goal'):'Your level, your goal & money tracker'});
+  document.querySelectorAll('[data-ql="stats"]').forEach(function(el){
+    el.innerHTML=m.started?'<div><b>'+fmt(m.live)+'</b><span>to live on</span></div><div><b>'+m.rate+'%</b><span>saved first</span></div><div><b>'+m.unsorted+'</b><span>to sort</span></div>':
+      '<div><b>3</b><span>questions</span></div><div><b>4</b><span>levels</span></div><div><b>1</b><span>goal each</span></div>';
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){refreshLedgerCards();renderSpaceCard();refreshBeginLock();initMethodReveal()});
+(function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(function(){refreshLedgerCards();renderSpaceCard();if(document.getElementById('s-r1').classList.contains('active'))loadBeforePhoto()},450)}}})();
+window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
+</script>
 </body>
 </html>

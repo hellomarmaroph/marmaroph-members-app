@@ -911,12 +911,15 @@ function renderResults(analysis,sec){
   var fs=FS[state.dir];
 
   // Before images
-  var beforeSrc='data:'+state.imgMime+';base64,'+state.imgB64;
-  document.getElementById('beforeImg').src=beforeSrc;
-  document.getElementById('beforeImg2').src=beforeSrc;
-
-  // Save before photo for the Space page in the ritual
-  try{localStorage.setItem('qa_space_before',beforeSrc)}catch(e){}
+  var beforeSrc=null;
+  if(state.imgB64){
+    beforeSrc='data:'+state.imgMime+';base64,'+state.imgB64;
+    // Save a compressed before photo for the ritual's Space step
+    shrinkImage(beforeSrc).then(function(small){try{localStorage.setItem('qa_space_before',small)}catch(e){}});
+  }else{
+    try{beforeSrc=localStorage.getItem('qa_space_before')}catch(e){}
+  }
+  if(beforeSrc){document.getElementById('beforeImg').src=beforeSrc;document.getElementById('beforeImg2').src=beforeSrc}
 
   // Score
   var sc=sec.score;
@@ -1111,6 +1114,7 @@ async function startAnalysis(){
         document.getElementById('afterGenDay').style.display='none';
         var ai=document.getElementById('afterImgDay');
         ai.src=dayImg;ai.classList.remove('hidden');
+        shrinkImage(dayImg).then(function(small){try{localStorage.setItem('qa_space_after_day',small)}catch(e){console.warn('Could not keep the day vision',e)}});
       }
     }catch(imgErr){
       console.error('Day image generation failed:',imgErr);
@@ -1127,6 +1131,7 @@ async function startAnalysis(){
         document.getElementById('afterGenNight').style.display='none';
         var ni=document.getElementById('afterImgNight');
         ni.src=nightImg;ni.classList.remove('hidden');
+        shrinkImage(nightImg).then(function(small){try{localStorage.setItem('qa_space_after_night',small)}catch(e){console.warn('Could not keep the night vision',e)}});
       }
     }catch(imgErr){
       console.error('Night image generation failed:',imgErr);
@@ -1160,7 +1165,31 @@ function loadResults(){
   }catch(e){ return null; }
 }
 function clearResults(){
-  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  try{ ['qa_space_after_day','qa_space_after_night'].forEach(function(k){localStorage.removeItem(k)}); localStorage.removeItem(SAVE_KEY); }catch(e){}
+}
+// Keep saved images small so they fit in the phone's storage (about 150-250 KB each)
+function shrinkImage(src,max,q){
+  max=max||1024;q=q||0.82;
+  return new Promise(function(res){
+    var im=new Image();
+    im.onload=function(){
+      try{
+        var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+        c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q));
+      }catch(e){res(src)}
+    };
+    im.onerror=function(){res(src)};im.src=src;
+  });
+}
+function restoreVisions(){
+  var pairs=[['qa_space_after_day','afterGenDay','afterImgDay'],['qa_space_after_night','afterGenNight','afterImgNight']];
+  pairs.forEach(function(p){
+    var v=null;try{v=localStorage.getItem(p[0])}catch(e){}
+    var g=document.getElementById(p[1]),im=document.getElementById(p[2]);
+    if(v){g.style.display='none';im.src=v;im.classList.remove('hidden')}
+    else{g.innerHTML='<div style="padding:1rem;text-align:center;font-size:10px;color:var(--tx3);line-height:1.6">This vision was not saved.<br>Analyse your space again to see it.</div>'}
+  });
 }
 
 // ── RESET ────────────────────────────────────────────────────────
@@ -1200,6 +1229,7 @@ SE.initHomeMapUI();
     var baSliderNight=document.getElementById('baSliderNight');
     if(baSliderDay) baSliderDay.style.display='none';
     if(baSliderNight) baSliderNight.style.display='none';
+    restoreVisions();
     showPanel(4);
   }
 })();
