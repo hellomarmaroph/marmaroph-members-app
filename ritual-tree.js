@@ -5,7 +5,7 @@
    transparent canvas from the top of the page, so it blends seamlessly.
    Usage: <div class="rtree" aria-hidden="true"></div> first in #s-welcome. */
 (function(){
-  var css='.rtree{position:absolute;left:0;right:0;top:0;height:min(100vh,900px);min-height:700px;z-index:-1;pointer-events:none}'+
+  var css='.rtree{position:absolute;left:0;right:0;top:0;height:calc(min(100vh,900px) + 40px);min-height:740px;z-index:-1;pointer-events:none}'+
     '.rtree canvas{position:absolute;inset:0;width:100%;height:100%}';
   var CYCLE=24;
   function rnd(seed){seed=Math.abs(Math.round(seed))%2147483646+1;return function(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}}
@@ -16,7 +16,7 @@
 
   function build(W,H,seed){
     var R=rnd(seed),T={segs:[],leaves:[],roots:[],glints:[]};
-    var bx=W/2,by=H*.935,half=Math.min(W*.4,200),maxD=7;
+    var bx=W/2,by=H*.935,half=Math.min(W*.44,210),maxD=7;
     T.bx=bx;T.by=by;
     for(var i=0;i<9;i++){var side=i%2?1:-1,a=side*(.15+R()*1.25),l=W*(.12+R()*.22);
       T.roots.push({x:bx+side*R()*6,y:by,cx:bx+side*l*.35,cy:by+6+R()*10,x2:bx+Math.sin(a)*l,y2:by+10+R()*22,w:1.4+R()*1.6,t0:.3+R()*.9})}
@@ -29,11 +29,11 @@
         for(var k=0;k<2;k++){var la=ang+(R()-.5)*2.2;T.leaves.push({x:x2+(R()-.5)*6,y:y2+(R()-.5)*6,a:la,s:4+R()*4.5,t:t0+dur+R()*1.1,coin:R()<.16,ph:R()*6.3})}
         return}
       if(d>=4&&R()<.6)for(var j=0;j<1;j++){var tt=.3+R()*.6;T.leaves.push({x:qp(x,cx,x2,tt),y:qp(y,cy,y2,tt),a:ang+(R()<.5?1:-1)*(.6+R()*.7),s:3.5+R()*3.5,t:t0+dur*tt+.8+R()*.8,coin:R()<.1,ph:R()*6.3})}
-      var n=d<2?2:(R()<.12?3:2);
+      var n=d<2?2:(R()<.08?3:2);
       for(var k2=0;k2<n;k2++){
-        var spread=n===3?(k2-1)*.5:(k2?1:-1)*(.24+R()*.26);
+        var spread=n===3?(k2-1)*.68:(k2?1:-1)*(.36+R()*.3);
         var na=ang+spread+(R()-.5)*.2,nl=len*(.72+R()*.1),nx=x2+Math.cos(na)*nl*2.2;
-        if(Math.abs(nx-bx)>half)na=-Math.PI/2+(na+Math.PI/2)*.35;if(Math.abs(x2-bx)>half*.8&&(x2-bx)*Math.cos(na)>0)na=-Math.PI/2+(na+Math.PI/2)*.2;
+        var edge=Math.abs(nx-bx)/half;if(edge>.7&&(nx-bx)*Math.cos(na)>0)na=-Math.PI/2+(na+Math.PI/2)*Math.max(.35,1-(edge-.7)*1.4);
         if(na>-.25)na=-.25;if(na<-Math.PI+.25)na=-Math.PI+.25;
         grow(x2,y2,na,nl,w2,d+1,t0+dur*.82);
       }
