@@ -914,18 +914,16 @@ function lightStep(n){
 
 // ── API CALLS ─────────────────────────────────────────────────────
 async function geminiVision(prompt,dual){
-  const parts=[
-    {inline_data:{mime_type:state.dayMime||state.imgMime,data:state.dayB64||state.imgB64}},
-  ];
+  // Two photos go in one request, so each is kept a little smaller
+  const side=dual&&state.nightB64?820:1024;
+  const day=await SE.shrinkB64(state.dayB64||state.imgB64,state.dayMime||state.imgMime,side);
+  const parts=[{inline_data:{mime_type:day.mime,data:day.b64}}];
   if(dual&&state.nightB64){
-    parts.push({inline_data:{mime_type:state.nightMime||'image/jpeg',data:state.nightB64}});
+    const night=await SE.shrinkB64(state.nightB64,state.nightMime||'image/jpeg',side);
+    parts.push({inline_data:{mime_type:night.mime,data:night.b64}});
   }
   parts.push({text:prompt});
-  const body={contents:[{parts}]};
-  const r=await fetch(SE.GEN_ENDPOINT+SE.VISION_MODEL+':generateContent?key='+SE.API_KEY,
-    {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const d=await r.json();
-  if(d.error) throw new Error(d.error.message);
+  const d=await SE.callGemini('vision',{contents:[{parts}]});
   return d.candidates[0].content.parts[0].text;
 }
 

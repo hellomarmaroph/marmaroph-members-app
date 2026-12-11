@@ -8,12 +8,40 @@ var SanctuaryEngine = (function(){
 'use strict';
 
 // ── API ─────────────────────────────────────────────────────────
-var _k = function(s){return atob(s);};
-var API_KEY = _k('QVEuQWI4Uk42TE1sRnlSb1VwRlJzb1M4UmtFS1dCZ3ktVkhUWlI4eExNdmkxbmVfR0hGZ2c=');
-var VISION_MODEL = 'gemini-3.8-flash';
-var IMAGE_MODEL_A = 'gemini-3.1-flash-image';
-var IMAGE_MODEL_B = 'gemini-3.1-flash-image';
-var GEN_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models/';
+// Gemini is called through the Marmaroph Wix backend, which keeps the API key
+// in the Wix Secrets Manager (GEMINI_API_KEY). No key lives in this file.
+// The backend chooses the models: vision = gemini-3.8-flash, image = gemini-3.1-flash-image.
+var GEMINI_PROXY = 'https://www.marmaroph.com/_functions/gemini';
+var MAX_SIDE = 1024;          // photos are resized before upload (Wix accepts up to 512 KB per request)
+
+function callGemini(task, body) {
+  return fetch(GEMINI_PROXY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({task:task, body:body})})
+    .then(function(r){
+      return r.json().catch(function(){ return {error:{message:'The analyser is busy right now (' + r.status + '). Please try again in a minute.'}}; });
+    })
+    .then(function(d){ if (d && d.error) throw new Error(d.error.message || 'Request failed'); return d; });
+}
+
+// Resize a base64 photo so the request stays small (about 100-200 KB)
+function shrinkB64(b64, mime, maxSide, quality) {
+  maxSide = maxSide || MAX_SIDE; quality = quality || 0.8;
+  return new Promise(function(resolve){
+    if (!b64) return resolve({b64:b64, mime:mime});
+    var im = new Image();
+    im.onload = function(){
+      try {
+        var k = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var out = c.toDataURL('image/jpeg', quality);
+        resolve({b64: out.split(',')[1], mime: 'image/jpeg'});
+      } catch(e) { resolve({b64:b64, mime:mime}); }
+    };
+    im.onerror = function(){ resolve({b64:b64, mime:mime}); };
+    im.src = 'data:' + (mime || 'image/jpeg') + ';base64,' + b64;
+  });
+}
 
 // ── FENG SHUI BASE DATA (shared across all rituals) ─────────────
 var FS_BASE = {
@@ -105,26 +133,19 @@ function buildFS(ritualConfig) {
 
 // ── API CALLS ───────────────────────────────────────────────────
 function geminiVision(imgB64, imgMime, prompt) {
-  var body = {contents:[{parts:[
-    {inline_data:{mime_type:imgMime, data:imgB64}},
-    {text:prompt}
-  ]}]};
-  return fetch(GEN_ENDPOINT + VISION_MODEL + ':generateContent?key=' + API_KEY,
-    {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      if (d.error) throw new Error(d.error.message);
-      return d.candidates[0].content.parts[0].text;
-    });
+  return shrinkB64(imgB64, imgMime).then(function(img){
+    var body = {contents:[{parts:[
+      {inline_data:{mime_type:img.mime, data:img.b64}},
+      {text:prompt}
+    ]}]};
+    return callGemini('vision', body);
+  }).then(function(d){ return d.candidates[0].content.parts[0].text; });
 }
 
 function generateImage(prompt) {
-  var body = {contents:[{parts:[{text:prompt}]}], generationConfig:{responseModalities:['IMAGE','TEXT']}};
-  return fetch(GEN_ENDPOINT + IMAGE_MODEL_A + ':generateContent?key=' + API_KEY,
-    {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
-    .then(function(r){ return r.json(); })
+  var body = {contents:[{parts:[{text:prompt}]}]};
+  return callGemini('image', body)
     .then(function(d){
-      if (d.error) throw new Error(d.error.message);
       var parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
       var imgP = parts.find(function(p){ return p.inlineData; });
       if (imgP) return 'data:' + imgP.inlineData.mimeType + ';base64,' + imgP.inlineData.data;
@@ -1130,9 +1151,8 @@ var RITUAL_CONFIGS = {
 
 // ── PUBLIC API ──────────────────────────────────────────────────
 return {
-  API_KEY: API_KEY,
-  VISION_MODEL: VISION_MODEL,
-  GEN_ENDPOINT: GEN_ENDPOINT,
+  callGemini: callGemini,
+  shrinkB64: shrinkB64,
 
   FS_BASE: FS_BASE,
   DIR_ELEMS: DIR_ELEMS,
