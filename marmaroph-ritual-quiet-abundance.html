@@ -190,6 +190,79 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .prep-inner .quiz-opt{text-align:center}
 .prep-inner .space-card .sc-in{text-align:center;padding:16px!important}
 .prep-step + .prep-step{margin-top:4px}
+/* Financial diagnosis — galaxy card */
+#prepStep1.galaxy{position:relative;overflow:hidden;background:#0a1030;border-color:rgba(212,179,102,.42);box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.gx-bg{position:absolute;inset:-6%;background:url(img/ql/quiz-galaxy.jpg) center/cover;animation:gxDrift 38s ease-in-out infinite alternate;z-index:0}
+.gx-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,32,.15) 0%,rgba(7,11,32,.5) 38%,rgba(7,11,32,.62) 100%);z-index:0}
+.gx-tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#f6e3ac;box-shadow:0 0 8px 2px rgba(246,227,172,.7);z-index:0;animation:gxTw 3.4s ease-in-out infinite}
+#prepStep1.galaxy>.prep-head,#prepStep1.galaxy>.prep-inner{position:relative;z-index:1}
+#prepStep1.galaxy .prep-desc{color:rgba(255,255,255,.78)}
+@keyframes gxDrift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-2.5%,2%)}}
+@keyframes gxTw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+.galaxy .quiz-opt{background:rgba(9,14,42,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(212,179,102,.25)}
+.galaxy .quiz-opt.sel{background:rgba(212,179,102,.18);border-color:var(--gold);box-shadow:0 0 18px rgba(212,179,102,.3)}
+.galaxy .quiz-q{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;line-height:1.3;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.galaxy .quiz-step.on{animation:qIn .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes qIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qprog{display:flex;justify-content:center;align-items:center;gap:0;margin:0 auto 16px;width:150px}
+.qprog i{font-style:normal;color:rgba(255,255,255,.25);font-size:15px;transition:color .4s,text-shadow .4s,transform .4s}
+.qprog i.on{color:var(--gold);text-shadow:0 0 10px rgba(212,179,102,.9);transform:scale(1.2)}
+.qprog b{flex:1;height:1px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.qprog b::after{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s}
+.qprog b.on::after{transform:scaleX(1)}
+.qprog.hide{display:none}
+/* result */
+.qr{text-align:center;padding:4px 0 2px}
+.qr-kicker{font-size:10px;letter-spacing:.3em;color:var(--gold-light);opacity:.85}
+.qr-map{width:100%;max-width:330px;display:block;margin:4px auto 0;overflow:visible}
+.qr-map .base{fill:none;stroke:rgba(246,227,172,.45);stroke-width:1.3;stroke-dasharray:2 5}
+.qr-map .prog{fill:none;stroke:url(#qrGold);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(212,179,102,.8));transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .2s}
+.qr-map .nd circle.c{fill:#0b1233;stroke:rgba(255,255,255,.35);stroke-width:1.2;transition:all .5s}
+.qr-map .nd text{fill:rgba(255,255,255,.45);font:600 8.5px Montserrat,sans-serif;letter-spacing:.08em;text-anchor:middle;transition:fill .5s}
+.qr-map .nd text.n{font:500 11px 'Cormorant Garamond',serif;fill:rgba(255,255,255,.55);dominant-baseline:central;letter-spacing:0}
+.qr-map .nd.lit circle.c{fill:#2a2410;stroke:var(--gold)}
+.qr-map .nd.lit text{fill:var(--gold-light)}
+.qr-map .nd.me circle.c{fill:var(--gold);stroke:#fff6d8;stroke-width:1.6}
+.qr-map .nd.me text.n{fill:#1a1430;font-weight:700}
+.qr-map .halo{fill:rgba(212,179,102,.35);opacity:0;transform-box:fill-box;transform-origin:center}
+.qr.play .qr-map .nd.me .halo{animation:qrHalo 2.2s ease-out 1.9s infinite}
+@keyframes qrHalo{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+.qr-big{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 4px;opacity:0;transform:translateY(10px);transition:all .8s ease 1.4s}
+.qr.play .qr-big{opacity:1;transform:none}
+.qr-big .qr-l{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;color:var(--gold);line-height:1;text-shadow:0 0 24px rgba(212,179,102,.55)}
+.qr-big .qr-n{font-family:'Cormorant Garamond',serif;font-size:25px;color:#fff;text-align:left;line-height:1.05}
+.qr-big .qr-n small{display:block;font:600 9px Montserrat,sans-serif;letter-spacing:.22em;color:var(--gold-soft);text-transform:uppercase;margin-bottom:4px}
+.qr-goal{margin:12px auto 0;max-width:320px;padding:14px 14px 12px;border-radius:18px;background:rgba(9,14,42,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(212,179,102,.25);opacity:0;transform:translateY(12px);transition:all .8s ease 1.8s}
+.qr.play .qr-goal{opacity:1;transform:none}
+.qr-gl{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px}
+.qr-viz{height:64px;display:flex;align-items:center;justify-content:center}
+.qr-gt{font-family:'Cormorant Garamond',serif;font-size:19px;color:#fff;margin-top:8px;line-height:1.2}
+/* L1 debt bar */
+.v-debt{width:100%}
+.v-debt .bar{height:14px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.v-debt .bar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:8px;background:linear-gradient(90deg,#c98458,#e0a77c);transition:width 2.4s cubic-bezier(.6,0,.3,1) 2.4s}
+.qr.play .v-debt .bar i{width:3%}
+.v-debt .lbl{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.55);margin-top:7px;letter-spacing:.06em}
+.v-debt .lbl b{color:var(--gold);font-weight:600}
+/* L2 months */
+.v-months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;width:100%}
+.v-months i{height:30px;border-radius:5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);transform:scaleY(.3);transform-origin:bottom;transition:all .45s ease}
+.qr.play .v-months i{transform:none;background:linear-gradient(180deg,#e8d5a3,#b8913f);border-color:transparent}
+.qr.play .v-months i.soft{background:linear-gradient(180deg,rgba(232,213,163,.45),rgba(184,145,63,.35))}
+.v-months-l{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.5);margin-top:6px;width:100%}
+/* L3 growth */
+.v-grow{width:100%;height:64px;overflow:visible}
+.v-grow .ln{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 2s ease 2.3s;filter:drop-shadow(0 0 4px rgba(212,179,102,.7))}
+.v-grow .ar{fill:url(#qrArea);opacity:0;transition:opacity 1s ease 3.2s}
+.v-grow .dt{fill:#fff6d8;opacity:0;transition:opacity .5s ease 4.1s}
+.qr.play .v-grow .ln{stroke-dashoffset:0}.qr.play .v-grow .ar,.qr.play .v-grow .dt{opacity:1}
+.qr-next{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:30px;border:1px solid rgba(212,179,102,.35);background:rgba(212,179,102,.08);font-size:11px;color:var(--gold-light);letter-spacing:.04em;opacity:0;transition:opacity .8s ease 2.4s}
+.qr.play .qr-next{opacity:1}
+.qr-m{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:rgba(255,255,255,.82);margin:14px auto 0;max-width:290px;line-height:1.35;opacity:0;transition:opacity 1s ease 2.8s}
+.qr.play .qr-m{opacity:1}
+.qr-m span{display:block;font:600 9px Montserrat,sans-serif;font-style:normal;letter-spacing:.24em;color:var(--sky);margin-top:6px}
+.qr-retake{margin-top:14px;background:none;border:none;color:rgba(255,255,255,.45);font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
+@media (prefers-reduced-motion:reduce){.gx-bg,.gx-tw{animation:none}.qr *{transition-duration:.01s!important;transition-delay:0s!important}}
 .prep-num{font-family:'Cormorant Garamond',serif;font-size:64px;line-height:.85;font-weight:400;min-width:58px;text-align:center;background:linear-gradient(160deg,#f6e2a8,#d4b366 55%,#9c7432);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(212,179,102,.35))}
 .prep-body{flex:1;min-width:0}
 .prep-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#fff;line-height:1.15;margin-bottom:4px}
@@ -453,13 +526,16 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title-sub">two steps to prepare your ritual</div>
 
   <div class="prep-steps">
-    <div class="prep-step" id="prepStep1">
+    <div class="prep-step galaxy" id="prepStep1">
+      <div class="gx-bg" aria-hidden="true"></div><div class="gx-veil" aria-hidden="true"></div>
+      <span class="gx-tw" style="left:14%;top:9%"></span><span class="gx-tw" style="left:82%;top:16%;animation-delay:1.1s"></span><span class="gx-tw" style="left:66%;top:41%;animation-delay:2.2s"></span><span class="gx-tw" style="left:22%;top:58%;animation-delay:.6s"></span><span class="gx-tw" style="left:88%;top:73%;animation-delay:1.7s"></span><span class="gx-tw" style="left:9%;top:88%;animation-delay:2.8s"></span>
       <div class="prep-head">
         <div class="prep-num">1</div>
         <div class="prep-body"><div class="prep-title">Financial Diagnosis</div><div class="prep-desc">Three honest questions place you on your level. Your ritual is built on your answers.</div><div class="prep-status" id="prepQuizStatus">Answer below</div></div>
       </div>
       <div class="prep-inner">
   <div class="quiz-wrap" id="quizWrap">
+    <div class="qprog" id="qProg"><i>✦</i><b></b><i>✦</i><b></b><i>✦</i></div>
     <div class="quiz-step on" id="qs1">
       <p class="quiz-q">1. Do you carry debt that takes money out of your pocket?</p>
       <div class="quiz-opts">
@@ -484,16 +560,21 @@ body.mm-jp .mm-jp-hide{display:none !important}
       </div>
     </div>
     <div class="quiz-step" id="qs-r">
-      <div class="quiz-result show">
-        <div style="font-size:10px;letter-spacing:.28em;color:var(--gold-soft);margin-bottom:8px">YOUR LEVEL</div>
-        <div class="qr-letter" id="qr-l">2</div>
-        <div class="qr-name" id="qr-n">Breathing Room</div>
+      <div class="qr" id="qrBox">
+        <div class="qr-kicker">YOUR PLACE ON THE PATH</div>
+        <svg class="qr-map" id="qrMap" viewBox="0 0 320 150" aria-hidden="true">
+          <defs><linearGradient id="qrGold" x1="0" x2="1"><stop offset="0" stop-color="#b8913f"/><stop offset="1" stop-color="#f3dfa6"/></linearGradient>
+          <linearGradient id="qrArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(212,179,102,.45)"/><stop offset="1" stop-color="rgba(212,179,102,0)"/></linearGradient></defs>
+          <path class="base" id="qrPath" d="M44,116 C80,122 88,80 122,78 C160,76 162,112 200,104 C240,96 238,46 282,32"/>
+          <path class="prog" id="qrProg" d="M44,116 C80,122 88,80 122,78 C160,76 162,112 200,104 C240,96 238,46 282,32"/>
+          <g id="qrNodes"></g>
+        </svg>
+        <div class="qr-big"><div class="qr-l" id="qr-l">2</div><div class="qr-n"><small>Level</small><span id="qr-n">Breathing Room</span></div></div>
+        <div class="qr-goal"><div class="qr-gl">Your one goal</div><div class="qr-viz" id="qr-viz"></div><div class="qr-gt" id="qr-g"></div></div>
+        <div class="qr-next" id="qr-x"></div>
+        <p class="qr-m" id="qr-m"></p>
+        <button class="qr-retake" type="button" onclick="retakeQuiz()">Retake the diagnosis</button>
       </div>
-      <div class="glass-card" style="margin:10px 0">
-        <div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);margin-bottom:6px">Marmi says</div>
-        <p style="font-size:13px;font-style:italic;color:rgba(255,255,255,.7);line-height:1.75" id="qr-m"></p>
-      </div>
-      <p class="body-copy" style="margin-bottom:16px;font-size:12px" id="qr-d"></p>
     </div>
   </div>
       </div>
@@ -508,11 +589,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
   </div>
 
-  <!-- Sun compass accent (between prep flow and quiz) -->
-  <div class="deco-art float1" style="margin-top:8px"><img src="img/deco-sun-gold.png" alt="" width="240" loading="lazy"></div>
-
   <!-- Tiger deco -->
-  <div class="deco-art float2" style="margin:14px 0"><img src="img/deco-tiger.png" alt="" width="260" loading="lazy"></div>
+  <div class="deco-art float2" style="margin:22px 0 14px"><img src="img/deco-tiger.png" alt="" width="260" loading="lazy"></div>
 
     <!-- Ritual sisters -->
     <div class="wa-card" style="margin-top:20px">
@@ -1332,32 +1410,71 @@ function renderRefs(){
 /* ── Quiz (welcome screen only) ── */
 var qA=[];
 var pD={
-  '1':{n:'Clear the Weight',m:'You are not behind. You are starting. Those are different things. This debt does not define your worth or your future.',d:'Your one goal is to kill the debt. No savings goals, no investments yet: every spare coin goes to the debt with the highest interest. When it is gone, you step into Level 2.'},
-  '2':{n:'Breathing Room',m:'Money has never been your enemy. It has been a language you were never taught. Today you begin to learn it.',d:'Your goal is a cushion of 6 or 12 months of your salary in term deposits, so payday stops being a rescue. When it is full, you step into Level 3.'},
-  '3':{n:'Quiet Saver',m:'Every woman who built wealth started with one decision to pay attention. You have built the foundation. Now you choose what it is for.',d:'Your cushion is built. You set your own goal, choose a long-term one, and make your first investment. That is the door to Level 4, Make It Grow.'}
+  '1':{n:'Clear the Weight',tag:'Debt-free',m:'You are not behind. You are starting.',g:'Debt down to zero',x:'Then Level 2 · Breathing Room',d:'Your one goal is to kill the debt.'},
+  '2':{n:'Breathing Room',tag:'Cushion',m:'Money is a language. Today you start learning it.',g:'6 to 12 months of salary saved',x:'Then Level 3 · Quiet Saver',d:'Your goal is a cushion of 6 or 12 months of salary.'},
+  '3':{n:'Quiet Saver',tag:'Saver',m:'You built the base. Now choose what it is for.',g:'Your own goal + your first investment',x:'Then Level 4 · Make It Grow',d:'You set your own goal and make your first investment.'}
 };
+var QR_TAGS=['Debt-free','Cushion','Saver','Grow'];
+function qProg(step){var p=document.getElementById('qProg');if(!p)return;var k=p.children;
+  for(var i=0;i<k.length;i++){var idx=Math.floor(i/2);k[i].classList.toggle('on',i%2===0?idx<step:idx<step-1)}
+  p.classList.toggle('hide',step>3)}
 function qa(q,v,el){
   qA[q]=v;
-  if(q===1&&v==='debt'){el.parentNode.querySelectorAll('.quiz-opt').forEach(function(o){o.classList.remove('sel')});el.classList.add('sel');setTimeout(function(){document.getElementById('qs1').classList.remove('on');showQuizResult()},350);return}
   el.parentNode.querySelectorAll('.quiz-opt').forEach(function(o){o.classList.remove('sel')});
   el.classList.add('sel');
+  var done=(q===1&&v==='debt')||q===3;
   setTimeout(function(){
     document.getElementById('qs'+q).classList.remove('on');
-    if(q<3){document.getElementById('qs'+(q+1)).classList.add('on')}
-    else{showQuizResult()}
+    if(done){showQuizResult()}else{document.getElementById('qs'+(q+1)).classList.add('on');qProg(q+1)}
   },350);
 }
 function showQuizResult(){
   var p=qA[1]==='debt'?'1':(qA[3]==='full'?'3':'2');S.path=p;S.level=+p;sv();setTimeout(function(){renderSpaceCard();refreshBeginLock()},50);
-  var d=pD[p];
-  document.getElementById('qs-r').classList.add('on');
-  document.getElementById('qr-l').textContent=p;try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
-  document.getElementById('qr-n').textContent=d.n;
-  document.getElementById('qr-m').textContent=d.m;
-  document.getElementById('qr-d').textContent=d.d;
-  var st=document.querySelector('.sec-title');
-  if(st){document.querySelector('.screen.active').scrollTo({top:st.offsetTop+400,behavior:'smooth'});}
+  try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
+  renderQuizResult(p);
+  var r=document.getElementById('qs-r');
+  if(r){var sc=document.querySelector('.screen.active');if(sc&&sc.contains(r)){var y=r.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-90;sc.scrollTo({top:y,behavior:'smooth'})}}
 }
+function qrViz(p){
+  if(p==='1')return '<div class="v-debt"><div class="bar"><i></i></div><div class="lbl"><span>Today</span><b>0 debt</b></div></div>';
+  if(p==='2'){var h='<div style="width:100%"><div class="v-months">';for(var i=0;i<12;i++)h+='<i class="'+(i>=6?'soft':'')+'" style="transition-delay:'+(2.3+i*.12).toFixed(2)+'s"></i>';
+    return h+'</div><div class="v-months-l"><span>1</span><span>6 months</span><span>12</span></div></div>'}
+  return '<svg class="v-grow" viewBox="0 0 260 64"><path class="ar" d="M4,58 C60,56 90,44 130,40 C175,35 205,22 252,6 L252,64 L4,64Z"/><path class="ln" d="M4,58 C60,56 90,44 130,40 C175,35 205,22 252,6"/><circle class="dt" cx="252" cy="6" r="4"/></svg>';
+}
+var qrIO=null;
+function renderQuizResult(p){
+  p=String(p);var d=pD[p];if(!d)return;
+  for(var i=1;i<=3;i++){var e=document.getElementById('qs'+i);if(e)e.classList.remove('on')}
+  qProg(4);
+  var box=document.getElementById('qrBox');box.classList.remove('play');
+  document.getElementById('qs-r').classList.add('on');
+  document.getElementById('qr-l').textContent=p;
+  document.getElementById('qr-n').textContent=d.n;
+  document.getElementById('qr-g').textContent=d.g;
+  document.getElementById('qr-x').innerHTML='<span>✦</span>'+d.x;
+  document.getElementById('qr-m').innerHTML='“'+d.m+'”<span>MARMI</span>';
+  document.getElementById('qr-viz').innerHTML=qrViz(p);
+  // path + nodes
+  var path=document.getElementById('qrPath'),prog=document.getElementById('qrProg'),g=document.getElementById('qrNodes');
+  var L=path.getTotalLength(),fr=[0,.34,.64,1],lv=+p,h='';
+  fr.forEach(function(f,i){var pt=path.getPointAtLength(L*f),n=i+1,cls='nd'+(n<lv?' lit':'')+(n===lv?' me':'');
+    h+='<g class="'+cls+'" data-n="'+n+'"><circle class="halo" cx="'+pt.x+'" cy="'+pt.y+'" r="11"/><circle class="c" cx="'+pt.x+'" cy="'+pt.y+'" r="'+(n===lv?11:8)+'"/>'+
+      '<text class="n" x="'+pt.x+'" y="'+pt.y+'">'+n+'</text><text x="'+pt.x+'" y="'+(pt.y+(n===lv?25:21))+'">'+QR_TAGS[i].toUpperCase()+'</text></g>'});
+  g.innerHTML=h;
+  prog.style.transition='none';prog.style.strokeDasharray=L;prog.style.strokeDashoffset=L;
+  prog.getBoundingClientRect();prog.style.transition='';
+  var play=function(){box.classList.add('play');prog.style.strokeDashoffset=L*(1-fr[lv-1])};
+  if(qrIO)qrIO.disconnect();
+  if(!('IntersectionObserver' in window)){play();return}
+  qrIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play();qrIO.disconnect()}})},{threshold:.3});
+  qrIO.observe(box);
+}
+function retakeQuiz(){
+  qA=[];document.getElementById('qs-r').classList.remove('on');
+  document.querySelectorAll('#quizWrap .quiz-opt.sel').forEach(function(o){o.classList.remove('sel')});
+  document.getElementById('qs1').classList.add('on');qProg(1);
+}
+if(S.path&&pD[String(S.path)]){setTimeout(function(){renderQuizResult(S.path)},0)}else{qProg(1)}
 
 /* ── Sanctuary Analyzer (now in abundance-corner-analyser.html tool) ── */
 
