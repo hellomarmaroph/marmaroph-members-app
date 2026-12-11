@@ -423,6 +423,17 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .practice-tool-card .ptc-sub{font-size:9.5px;color:rgba(255,255,255,.4);line-height:1.4}
 .practice-tool-card.ptc-wide{grid-column:1/-1}
 .practice-section-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px;font-weight:600}
+
+/* Shared ritual header (matches Quiet Abundance) */
+.rh{text-align:center;position:relative;z-index:5}
+.rh-logo{margin:6px 0 0}.rh-logo img{width:140px;opacity:.92;filter:drop-shadow(0 2px 12px rgba(0,0,0,.15))}
+.rh-block{padding:12px 0 0;position:relative}
+.rh-eyebrow{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--sky);text-align:center}
+.rh-pills{display:flex;justify-content:center;margin:6px 0}
+.rh-pill{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:3px 12px;border-radius:16px;font-weight:600}
+.rh-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;font-style:italic;font-weight:400;color:var(--gold);text-align:center;margin:12px 18px 5px;line-height:1.25;position:relative;z-index:2;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.rh-sub{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);text-align:center;margin-bottom:10px}
+.rh-rule{display:flex;align-items:center;justify-content:center;margin:16px 0;font-size:12px;color:var(--gold-soft);letter-spacing:4px}
 </style>
 </head>
 <body>
@@ -452,6 +463,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
 <!-- ═══════════ S-WELCOME ═══════════ -->
 <section class="screen" id="s-welcome">
+  <div class="rcov" data-theme="mornings" aria-hidden="true"></div>
   <!-- 1. Nav button -->
   <div class="stage-head" style="position:relative;z-index:10">
     <span class="back-link" onclick="window.location.href='index.html'" style="cursor:pointer">← My Sanctuary</span>
@@ -459,22 +471,22 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <img class="flower-deco" data-img="BOUG" style="width:130px;top:-18px;left:-32px;opacity:.9;z-index:2;animation-delay:-3s" alt="">
   <img class="flower-deco" data-img="ORCHID" style="width:120px;top:-10px;right:-26px;opacity:.85;z-index:2;animation-delay:-7s" alt="">
-  <img class="mascot-float" data-img="LUMI_T" style="width:80px;right:16px;top:260px;z-index:3" alt="Lumi">
+  <img class="mascot-float" data-img="LUMI_T" style="width:70px;right:14px;top:118px;z-index:3" alt="Lumi">
   <img class="jungle-deco" data-img="JAGUAR" style="width:110px;left:-16px;bottom:20px" alt="">
 
   <!-- 2. Logo -->
-  <div style="text-align:center;margin:6px 0 0;position:relative;z-index:5"><img src="logo-copper.png" alt="Marmaroph" style="width:140px;opacity:0.92;filter:drop-shadow(0 2px 12px rgba(0,0,0,0.15))"></div>
+  <div class="rh rh-logo"><img src="logo-copper.png" alt="Marmaroph"></div>
 
   <!-- ── LOBBY SECTION: title + orbital ring ── -->
   <div class="lobby-wrap" style="padding-bottom:0">
-    <div class="lobby-top">
-      <span class="lobby-eyebrow">The Home Sanctuary Club</span>
+    <div class="rh-block">
+      <div class="rh-eyebrow mm-jp-hide">The Home Sanctuary Club</div>
+      <div class="rh-eyebrow mm-jp-only">Sanctuary Club</div>
+      <div class="rh-pills"><span class="rh-pill mm-jp-hide" style="background:rgba(110,200,155,.12);color:#6ec89b;border:1px solid rgba(110,200,155,.22)">✦ Movement pillar</span><span class="rh-pill mm-jp-only mm-jp-inline" style="background:rgba(110,200,155,.12);color:#6ec89b;border:1px solid rgba(110,200,155,.22)">✦ Move + Purpose</span></div>
+      <div class="rh-title">Energised Mornings</div>
+      <div class="rh-sub">R I T U A L</div>
+      <div class="rh-rule">✦ ✦ ✦</div>
     </div>
-    <div style="display:flex;justify-content:center;margin-bottom:6px">
-      <span style="font-size:8px;letter-spacing:.2em;text-transform:uppercase;background:rgba(110,200,155,.12);color:#6ec89b;padding:3px 12px;border-radius:16px;border:1px solid rgba(110,200,155,.2);font-weight:600">🏋 Movement pillar</span>
-    </div>
-    <div class="lobby-title">Energized<br>Morning</div>
-    <div class="lobby-sub">R I T U A L</div>
 
     <div class="lobby-ring">
       <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
@@ -4686,5 +4698,6 @@ var VIZ=[
 ];
 </script>
 
+<script src="ritual-cover.js"></script>
 </body>
 </html>

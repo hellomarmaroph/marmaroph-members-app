@@ -750,13 +750,25 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .practice-tool-card.ptc-wide{grid-column:1/-1}
 .practice-section-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px;font-weight:600}
 
+
+/* Shared ritual header (matches Quiet Abundance) */
+.rh{text-align:center;position:relative;z-index:5}
+.rh-logo{margin:6px 0 0}.rh-logo img{width:140px;opacity:.92;filter:drop-shadow(0 2px 12px rgba(0,0,0,.15))}
+.rh-block{padding:12px 0 0;position:relative}
+.rh-eyebrow{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--sky);text-align:center}
+.rh-pills{display:flex;justify-content:center;margin:6px 0}
+.rh-pill{font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:3px 12px;border-radius:16px;font-weight:600}
+.rh-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;font-style:italic;font-weight:400;color:var(--gold);text-align:center;margin:12px 18px 5px;line-height:1.25;position:relative;z-index:2;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.rh-sub{font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.3);text-align:center;margin-bottom:10px}
+.rh-rule{display:flex;align-items:center;justify-content:center;margin:16px 0;font-size:12px;color:var(--gold-soft);letter-spacing:4px}
+.rh-top{height:47px}
 </style>
 </head>
 <body>
 <div id="splashLoader"><div class="sl-bg"></div><div class="sl-veil"></div><div class="sl-inner"><div class="splash-brand">Marmaroph</div><div class="splash-sub">Mindful Eating Ritual</div><div class="splash-ring"></div></div></div>
 <div class="app">
 
-  <a id="backToSanctuary" href="https://app.marmaroph.com" style="position:absolute;top:14px;right:14px;z-index:200;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:rgba(4,65,71,0.85);border:1px solid rgba(159,214,235,0.3);color:#9fd6eb;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:0.5px;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,0.3)">&#8592; My Sanctuary</a>
+  <a id="backToSanctuary" href="https://app.marmaroph.com" style="position:absolute;top:44px;left:18px;z-index:200;display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;background:rgba(255,255,255,0.06);border:1px solid rgba(233,220,184,0.25);color:rgba(233,220,184,.75);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:400;letter-spacing:0.5px;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,0.3)">&#8592; My Sanctuary</a>
 
   <button class="snd-toggle" onclick="toggleSound()" title="Toggle sounds">♪</button>
   <div class="sky" id="sky">
@@ -790,29 +802,22 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <!-- ============ WELCOME (first visit) ============ -->
   <section class="screen" id="s-welcome">
+  <div class="rcov" data-theme="eating" aria-hidden="true"></div>
     <img class="flower-deco" data-img="BOUG" style="width:120px;top:-20px;left:-34px" alt="">
     <img class="mascot-float" data-img="LUMI_T" style="width:80px;right:8px;top:60px" alt="Lumi">
-    <div class="rise">
-      <div style="text-align:center;margin:6px 0 0"><img src="logo-copper.png" alt="Marmaroph" style="width:140px;opacity:0.92;position:relative;z-index:5;filter:drop-shadow(0 2px 12px rgba(0,0,0,0.15))"></div>
-      <div class="rule-label mm-jp-hide" style="margin-top:2px"><span class="eyebrow">The Home Sanctuary Club</span></div>
-      <div class="rule-label mm-jp-only" style="margin-top:2px"><span class="eyebrow">Sanctuary Club</span></div>
-      <div class="floral-title">
-        <img class="flower-deco" data-img="ORCHID" style="width:95px;top:-10px;left:-20px;opacity:.8;animation-delay:-6s" alt="">
-        <img class="flower-deco" data-img="HYDRANGEA1" style="width:85px;top:20px;right:-25px;opacity:.75;animation-delay:-3s" alt="">
-        <img class="flower-deco" data-img="BOUG2" style="width:70px;bottom:0;right:0;opacity:.65;transform:scaleX(-1);animation-delay:-8s" alt="">
-        <div class="ft-main">Mindful<br>Eating</div>
-        <div class="ft-sub">R I T U A L</div>
-      </div>
+    <div class="rise rh">
+      <div class="rh-top"></div>
+      <div class="rh-logo"><img src="logo-copper.png" alt="Marmaroph"></div>
+      <div class="rh-block">
+      <div class="rh-eyebrow mm-jp-hide">The Home Sanctuary Club</div>
+      <div class="rh-eyebrow mm-jp-only">Sanctuary Club</div>
+      <div class="rh-pills"><span class="rh-pill mm-jp-hide" style="background:rgba(201,149,107,.12);color:#e0a77c;border:1px solid rgba(201,149,107,.28)">✦ Nourish pillar</span><span class="rh-pill mm-jp-only mm-jp-inline" style="background:rgba(201,149,107,.12);color:#e0a77c;border:1px solid rgba(201,149,107,.28)">✦ Nourish + Ground</span></div>
+      <div class="rh-title">Mindful Eating</div>
+      <div class="rh-sub">R I T U A L</div>
+      <div class="rh-rule">✦ ✦ ✦</div>
     </div>
-
-    <div class="pillar-row rise mm-jp-hide" style="margin-top:14px">
-      <span class="pillar-tag p-nourish"><span class="p-dot"></span>Nourish</span>
-      <span class="pillar-tag p-regulate"><span class="p-dot"></span>Regulate</span>
-      <span class="pillar-tag p-connect"><span class="p-dot"></span>Connect</span>
-    </div>
-    <div class="pillar-row rise mm-jp-only mm-jp-flex" style="margin-top:14px">
-      <span class="pillar-tag p-nourish"><span class="p-dot"></span>Nourish</span>
-      <span class="pillar-tag p-ground"><span class="p-dot"></span>Ground</span>
+      <img class="flower-deco" data-img="ORCHID" style="width:80px;top:150px;left:-22px;opacity:.8;animation-delay:-6s" alt="">
+      <img class="flower-deco" data-img="HYDRANGEA1" style="width:76px;top:165px;right:-24px;opacity:.75;animation-delay:-3s" alt="">
     </div>
 
     <div style="margin-top:16px">
@@ -5756,5 +5761,6 @@ if (_startParam === 's-tools' && _toolParam && MM_FLAGS.journeyPractice) {
   go((_startParam === 's-home') ? 's-home' : 's-welcome');
 }
 </script>
+<script src="ritual-cover.js"></script>
 </body>
 </html>
