@@ -33,7 +33,7 @@
       for(var k2=0;k2<n;k2++){
         var spread=n===3?(k2-1)*.5:(k2?1:-1)*(.24+R()*.26);
         var na=ang+spread+(R()-.5)*.2,nl=len*(.72+R()*.1),nx=x2+Math.cos(na)*nl*2.2;
-        if(Math.abs(nx-bx)>half)na=ang+(na-ang)*.25;
+        if(Math.abs(nx-bx)>half)na=-Math.PI/2+(na+Math.PI/2)*.35;if(Math.abs(x2-bx)>half*.8&&(x2-bx)*Math.cos(na)>0)na=-Math.PI/2+(na+Math.PI/2)*.2;
         if(na>-.25)na=-.25;if(na<-Math.PI+.25)na=-Math.PI+.25;
         grow(x2,y2,na,nl,w2,d+1,t0+dur*.82);
       }
@@ -98,6 +98,7 @@
       ctx.restore();
     }
     function frame(now){
+      if(!W||!H){if(cv.clientWidth)size();else{raf=null;return}}
       var el2=Math.max(0,(now-start)/1000),t=el2%CYCLE,loop=Math.floor(el2/CYCLE);
       if(loop!==frame.loop){frame.loop=loop;tree=build(W,H,7+loop*131);cache=null}
       ctx.clearRect(0,0,W,H);
@@ -129,6 +130,8 @@
       raf=vis?requestAnimationFrame(frame):null;
     }
     size();window.addEventListener('resize',size);
+    // the welcome page can be hidden when this runs: size again when it appears
+    if('ResizeObserver' in window)new ResizeObserver(function(){if(cv.clientWidth&&(cv.clientWidth!==W||cv.clientHeight!==H)){size();if(!raf)raf=requestAnimationFrame(frame)}}).observe(cv);
     raf=requestAnimationFrame(frame);
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}).observe(cv);
     el._rtSeek=function(sec){start=performance.now()-sec*1000};
