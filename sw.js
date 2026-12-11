@@ -1,4 +1,4 @@
-var CACHE = 'marmaroph-v173';
+var CACHE = 'marmaroph-v174';
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
@@ -42,16 +42,18 @@ self.addEventListener('fetch', function(e) {
   if (url.indexOf('googleapis.com') !== -1 || url.indexOf('marmaroph.com/_functions') !== -1) {
     return;
   }
+  // Our own files: always check the server for a newer copy (skip the 10-minute browser cache)
+  var own = e.request.method === 'GET' && url.indexOf(self.location.origin) === 0;
   if (e.request.mode === 'navigate') {
     e.respondWith(
-      fetch(e.request).catch(function() {
+      (own ? fetch(url, {cache: 'no-cache', credentials: 'same-origin'}) : fetch(e.request)).catch(function() {
         return caches.match(e.request);
       })
     );
     return;
   }
   e.respondWith(
-    fetch(e.request).then(function(res) {
+    (own ? fetch(e.request, {cache: 'no-cache'}) : fetch(e.request)).then(function(res) {
       if (res.ok) {
         var clone = res.clone();
         caches.open(CACHE).then(function(c) { c.put(e.request, clone); });
