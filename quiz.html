@@ -1799,24 +1799,14 @@
   }
 
   function sendToWixCRM(name, email, whatsapp, ritualLabel) {
-    var WIX_API_KEY = "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjViMzY0Zjk0LWIyZjYtNDA0Ni05MmJiLWVmZTIzMjcwM2EwMlwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjUxMzJmZjUyLTBhNjItNDE2Ny1hMTBhLTRlODk3Y2FiZmU1N1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIwMDIyOGU4Yi1iN2VlLTRmOGYtODI1Mi1hNDM3NGUyOWI4NDRcIn19IiwiaWF0IjoxNzczMzg3OTE2fQ.WVE6OYcugbx4bV33WVArDNBRV2WcVX-O5_lYG-6z99jLoyMiDNJg8sujDPTl8L1C_CoY1y7Wst1NL3-W8NG8uDxsrgUfxkaf28l_4t5Fs7CZQFCWZGo6l-bQfoSwDKoXswHqanfT2WdH-D_903AhxiA7WhJ6QpSttbSQO5_8i8MBD3NtuO9xHKFl0NvZp2yaQKJcc_iLLZnZBhpn33gKnjO0fzardHhSYOjS0_RLPIU5MaGFoYlx8wbUxih5Bh9rrydYWDaTwm1MaJyLoSTERwtW8MfvRlIsdqrovyx3DvzKTi0J3_JTJwEClSzE9rR5X9hLmMrpK_gpYoT9azVJNA";
-    var SITE_ID = "ae0d6059-3fb7-4441-a5f1-8426358c7c0d";
-    var parts = name.trim().split(' ');
-    var firstName = parts[0];
-    var lastName = parts.slice(1).join(' ') || '';
-    var info = {
-      name: { first: firstName, last: lastName },
-      extendedFields: { items: { 'custom.ritual': ritualLabel, 'custom.quiz-source': 'Wellness Diagnosis Quiz' } }
-    };
-    if (email) info.emails = { items: [{ email: email, tag: 'MAIN' }] };
-    if (whatsapp) info.phones = { items: [{ phone: whatsapp, tag: 'MAIN' }] };
+    // Saved as a Wix contact by the Marmaroph backend (no key in this page)
     try {
-      fetch('https://www.wixapis.com/contacts/v4/contacts', {
+      fetch('https://www.marmaroph.com/_functions/quizLead', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': WIX_API_KEY, 'wix-site-id': SITE_ID },
-        body: JSON.stringify({ info: info })
-      });
-    } catch (err) { console.error('Wix CRM error:', err); }
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email || '', whatsapp: whatsapp || '', ritual: ritualLabel || '' })
+      }).catch(function(err) { console.error('Contact save error:', err); });
+    } catch (err) { console.error('Contact save error:', err); }
   }
 
   /* ── PILLAR WELLNESS GRAPHIC ── */
@@ -1991,25 +1981,10 @@
       + '<div class="footer">Marmaroph, Home Wellness Rituals<br>This email was sent because you completed the Wellness Diagnosis Quiz.</div>'
       + '</div></body></html>';
 
-    var WIX_API_KEY = document.querySelector('[data-wix-key]') ? '' : "IST.eyJraWQiOiJQb3pIX2FDMiIsImFsZyI6IlJTMjU2In0.eyJkYXRhIjoie1wiaWRcIjpcIjViMzY0Zjk0LWIyZjYtNDA0Ni05MmJiLWVmZTIzMjcwM2EwMlwiLFwiaWRlbnRpdHlcIjp7XCJ0eXBlXCI6XCJhcHBsaWNhdGlvblwiLFwiaWRcIjpcIjUxMzJmZjUyLTBhNjItNDE2Ny1hMTBhLTRlODk3Y2FiZmU1N1wifSxcInRlbmFudFwiOntcInR5cGVcIjpcImFjY291bnRcIixcImlkXCI6XCIwMDIyOGU4Yi1iN2VlLTRmOGYtODI1Mi1hNDM3NGUyOWI4NDRcIn19IiwiaWF0IjoxNzczMzg3OTE2fQ.WVE6OYcugbx4bV33WVArDNBRV2WcVX-O5_lYG-6z99jLoyMiDNJg8sujDPTl8L1C_CoY1y7Wst1NL3-W8NG8uDxsrgUfxkaf28l_4t5Fs7CZQFCWZGo6l-bQfoSwDKoXswHqanfT2WdH-D_903AhxiA7WhJ6QpSttbSQO5_8i8MBD3NtuO9xHKFl0NvZp2yaQKJcc_iLLZnZBhpn33gKnjO0fzardHhSYOjS0_RLPIU5MaGFoYlx8wbUxih5Bh9rrydYWDaTwm1MaJyLoSTERwtW8MfvRlIsdqrovyx3DvzKTi0J3_JTJwEClSzE9rR5X9hLmMrpK_gpYoT9azVJNA";
-    var SITE_ID = "ae0d6059-3fb7-4441-a5f1-8426358c7c0d";
-
-    try {
-      fetch('https://www.wixapis.com/email-marketing/v1/email-campaigns/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': WIX_API_KEY, 'wix-site-id': SITE_ID },
-        body: JSON.stringify({
-          emailDistribution: {
-            senderDetails: { fromName: 'Marmaroph' },
-            recipients: { contactIds: [] },
-            emailContent: {
-              subject: d.subject,
-              body: { html: html }
-            }
-          }
-        })
-      }).catch(function(err) { console.log('Email API note:', err); });
-    } catch (err) { console.log('Email send note:', err); }
+    // The results email is not sent from the browser any more (it needed a Wix
+    // admin key in this page). The contact is saved by sendToWixCRM; a Wix
+    // triggered email can welcome her from the backend.
+    void html;
   }
 
   function reveal() {

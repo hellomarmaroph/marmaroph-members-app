@@ -1,5 +1,6 @@
 import { ok, forbidden, notFound, serverError, badRequest, response } from 'wix-http-functions';
 import { fetch } from 'wix-fetch';
+import { contacts } from 'wix-crm-backend';
 import wixData from 'wix-data';
 import { getSecret } from 'wix-secrets-backend';
 
@@ -126,5 +127,53 @@ export async function post_gemini(request) {
     return ok({ headers, body: data });
   } catch (err) {
     return serverError({ headers, body: { error: { message: 'The analyser could not finish. Please try again.' } } });
+  }
+}
+
+
+// ─────────────────────────────────────────────────────────────────
+// Quiz leads: the Wellness Diagnosis Quiz (app.marmaroph.com/quiz.html)
+// saves her as a Wix contact here, so no Wix API key is in the page.
+//   POST https://www.marmaroph.com/_functions/quizLead
+//   body: { name, email, whatsapp, ritual }
+// ─────────────────────────────────────────────────────────────────
+export function options_quizLead(request) {
+  return response({ status: 204, headers: geminiCors(request) });
+}
+
+export async function post_quizLead(request) {
+  const headers = geminiCors(request);
+  const origin = request.headers.origin || request.headers.Origin || '';
+  if (!GEMINI_ORIGINS.includes(origin)) {
+    return forbidden({ headers, body: { error: 'Not allowed' } });
+  }
+  let d;
+  try { d = await request.body.json(); } catch (e) { return badRequest({ headers, body: { error: 'Invalid request' } }); }
+
+  const clean = (v, n) => String(v || '').trim().slice(0, n);
+  const name = clean(d.name, 80), email = clean(d.email, 120), whatsapp = clean(d.whatsapp, 30), ritual = clean(d.ritual, 60);
+  if (!name || (!email.includes('@') && whatsapp.length < 7)) {
+    return badRequest({ headers, body: { error: 'Name and an email or WhatsApp number are required' } });
+  }
+
+  const parts = name.split(/\s+/);
+  const info = { name: { first: parts[0], last: parts.slice(1).join(' ') } };
+  if (email.includes('@')) info.emails = [{ tag: 'MAIN', email }];
+  if (whatsapp.length >= 7) info.phones = [{ tag: 'MAIN', phone: whatsapp }];
+  const withFields = Object.assign({}, info, {
+    extendedFields: { 'custom.ritual': ritual, 'custom.quiz-source': 'Wellness Diagnosis Quiz' }
+  });
+
+  try {
+    try {
+      await contacts.createContact(withFields, { allowDuplicates: false, suppressAuth: true });
+    } catch (e) {
+      // If the custom fields don't exist yet, save the contact without them
+      await contacts.createContact(info, { allowDuplicates: false, suppressAuth: true });
+    }
+    return ok({ headers, body: { saved: true } });
+  } catch (err) {
+    // allowDuplicates:false rejects a contact that already exists: that's fine
+    return ok({ headers, body: { saved: false } });
   }
 }
