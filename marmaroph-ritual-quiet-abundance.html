@@ -288,11 +288,18 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .sisters-art img{height:170px;width:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45));animation:msFloat 7s ease-in-out infinite alternate}
 .example-chip{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#b4a0dc;border:1px dashed rgba(180,160,220,.45);border-radius:14px;padding:4px 12px;margin-bottom:8px}
 .remind-lbl{display:block;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:8px}
-.remind-time{display:block;margin:0 auto;width:170px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;background:rgba(255,255,255,.05);border:1.5px solid rgba(212,179,102,.35);border-radius:14px;padding:8px 10px;color-scheme:dark}
+.remind-time{display:block;margin:0 auto;width:210px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:30px;color:#fff;background:rgba(255,255,255,.05);border:1.5px solid rgba(212,179,102,.35);border-radius:14px;padding:8px 10px;color-scheme:dark}
 .remind-state{font-size:12px;color:#7ee0a0;letter-spacing:.04em;margin-bottom:12px}
 .remind-state b{color:#fff;font-weight:600}
 .remind-links{display:flex;flex-direction:column;gap:8px}
 .link-btn{background:rgba(255,255,255,.04);border:1px solid rgba(212,179,102,.3);color:var(--gold);border-radius:12px;padding:11px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;cursor:pointer}
+.cal-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cal-opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;cursor:pointer;transition:.2s}
+.cal-opt .cal-ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(212,179,102,.12);color:var(--gold);font-size:14px;font-weight:700}
+.cal-opt.sel{border-color:var(--gold);background:rgba(212,179,102,.14);color:#fff;box-shadow:0 0 14px rgba(212,179,102,.25)}
+.cal-synced{display:none;align-items:center;justify-content:center;gap:8px;margin:-4px 0 12px;font-size:11.5px;color:var(--gold-light)}
+.cal-synced.on{display:flex}
+.cal-synced button{background:none;border:none;color:rgba(255,255,255,.45);font-size:10.5px;text-decoration:underline;cursor:pointer;font-family:inherit}
 .remind-note{font-size:10.5px;color:rgba(255,255,255,.4);line-height:1.6;margin-top:10px}
 /* Ritual timeline */
 .rtl{position:relative;padding-left:32px;margin:14px 22px 0}
@@ -437,6 +444,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <!-- WELCOME — Quiz + Analyzer + Unlock                 -->
 <!-- ═══════════════════════════════════════════════════ -->
 <section class="screen active" id="s-welcome">
+  <div class="rcov" data-theme="abundance" aria-hidden="true"></div>
   <!-- 1. Nav button -->
   <div class="stage-head">
     <span class="back-link" onclick="window.location.href='index.html'" style="cursor:pointer">← My Sanctuary</span>
@@ -458,8 +466,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="sec-rule"><span class="sr-ico">✦ ✦ ✦</span></div>
   </div>
 
-  <!-- Mermaid figure -->
-  <div class="deco-art float1"><img src="img/deco-mermaid-gold.png" alt="" width="240" loading="lazy"></div>
+  <div style="height:250px"></div>
 
   <div class="glass-card" style="margin-top:0">
     <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.65)">You avoid it the way you avoid the pile of mail on the counter. Not because you don't know, but because your relationship with money was never built on calm. Here, it will be.</p>
@@ -625,15 +632,24 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <div id="remindSet" style="display:none">
         <label class="remind-lbl" for="remindTime">Remind me every day at</label>
         <input type="time" id="remindTime" class="remind-time" value="20:00">
+        <label class="remind-lbl" style="margin-top:18px">Sync it with my calendar</label>
+        <div class="cal-pick" id="calPick">
+          <button type="button" class="cal-opt" data-cal="google" onclick="pickCal(this)"><span class="cal-ico">G</span>Google</button>
+          <button type="button" class="cal-opt" data-cal="apple" onclick="pickCal(this)"><span class="cal-ico">A</span>Apple</button>
+          <button type="button" class="cal-opt" data-cal="outlook" onclick="pickCal(this)"><span class="cal-ico">O</span>Outlook</button>
+          <button type="button" class="cal-opt" data-cal="none" onclick="pickCal(this)"><span class="cal-ico">&#128241;</span>App only</button>
+        </div>
+        <p class="remind-note" style="text-align:center;margin-top:8px">Your calendar repeats it every day at this hour and alerts you, even when the app is closed.</p>
         <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="saveReminder()">Save my reminder ✦</button>
       </div>
       <div id="remindOn" style="display:none;text-align:center">
         <div class="remind-state">&#10003; Daily reminder at <b id="remindTimeTxt">8:00 PM</b></div>
-        <div class="remind-links">
-          <button class="link-btn" onclick="remindCalendar('google')">Add to Google Calendar</button>
-          <button class="link-btn" onclick="remindCalendar('ics')">Add to Apple / Outlook calendar</button>
+        <div class="cal-synced" id="calSynced"></div>
+        <div class="remind-links" id="calLinks">
+          <button class="link-btn" onclick="syncCal('google')">Sync with Google Calendar</button>
+          <button class="link-btn" onclick="syncCal('apple')">Sync with Apple Calendar</button>
+          <button class="link-btn" onclick="syncCal('outlook')">Sync with Outlook</button>
         </div>
-        <p class="remind-note">Adding it to your calendar makes sure the reminder reaches you even when the app is closed.</p>
         <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-ghost" style="flex:1" onclick="openReminder()">Change time</button><button class="btn btn-ghost" style="flex:1" onclick="stopReminder()">Turn off</button></div>
       </div>
     </div>
@@ -1653,20 +1669,33 @@ function renderReminder(){
   document.getElementById('remindSet').style.display='none';
   document.getElementById('remindOn').style.display=p.enabled?'block':'none';
   if(p.enabled)document.getElementById('remindTimeTxt').textContent=fmt12(p.time);
+  var names={google:'Google Calendar',apple:'Apple Calendar',outlook:'Outlook'},cs=document.getElementById('calSynced'),cl=document.getElementById('calLinks');
+  if(cs){var ok=p.cal&&names[p.cal]&&p.calTime===p.time;
+    cs.classList.toggle('on',!!ok);cs.innerHTML=ok?'&#128197; Synced with '+names[p.cal]+' every day <button onclick="syncCal(\''+p.cal+'\')">Sync again</button>':'';
+    cl.style.display=ok?'none':'flex'}
+}
+var calChoice=null;
+function pickCal(el){calChoice=el.getAttribute('data-cal');document.querySelectorAll('#calPick .cal-opt').forEach(function(o){o.classList.toggle('sel',o===el)})}
+function syncCal(kind){
+  remindCalendar(kind==='google'?'google':'ics');
+  var p=remindPrefs();p.cal=kind;p.calTime=p.time;try{localStorage.setItem(REMIND_KEY,JSON.stringify(p))}catch(e){}
+  renderReminder();
 }
 function openReminder(){
   var p=remindPrefs();document.getElementById('remindTime').value=p.time||'20:00';
+  calChoice=p.cal||null;document.querySelectorAll('#calPick .cal-opt').forEach(function(o){o.classList.toggle('sel',o.getAttribute('data-cal')===calChoice)});
   document.getElementById('remindOff').style.display='none';document.getElementById('remindOn').style.display='none';
   document.getElementById('remindSet').style.display='block';
 }
 function saveReminder(){
   var t=document.getElementById('remindTime').value||'20:00';
-  try{localStorage.setItem(REMIND_KEY,JSON.stringify({enabled:true,time:t}))}catch(e){}
-  renderReminder();
+  var old=remindPrefs();
+  try{localStorage.setItem(REMIND_KEY,JSON.stringify({enabled:true,time:t,cal:old.cal,calTime:old.calTime}))}catch(e){}
+  if(calChoice&&calChoice!=='none')syncCal(calChoice);else{if(calChoice==='none'){var q=remindPrefs();delete q.cal;delete q.calTime;try{localStorage.setItem(REMIND_KEY,JSON.stringify(q))}catch(e){}}renderReminder()}
   if(window.Notification&&Notification.permission==='default'){Notification.requestPermission().then(function(){scheduleReminder()})}
   else scheduleReminder();
 }
-function stopReminder(){try{localStorage.setItem(REMIND_KEY,JSON.stringify({enabled:false,time:remindPrefs().time||'20:00'}))}catch(e){}if(window._qaRemind)clearTimeout(window._qaRemind);renderReminder()}
+function stopReminder(){try{localStorage.setItem(REMIND_KEY,JSON.stringify({enabled:false,time:remindPrefs().time||'20:00',cal:remindPrefs().cal}))}catch(e){}if(window._qaRemind)clearTimeout(window._qaRemind);renderReminder()}
 function scheduleReminder(){
   var p=remindPrefs();if(!p.enabled||!('serviceWorker' in navigator)||!window.Notification||Notification.permission!=='granted')return;
   if(window._qaRemind)clearTimeout(window._qaRemind);
@@ -1685,7 +1714,7 @@ function remindCalendar(kind){
   var title='Quiet Abundance ritual',desc='10-15 calm minutes with your money: https://app.marmaroph.com/marmaroph-ritual-quiet-abundance.html';
   if(kind==='google'){window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&details='+encodeURIComponent(desc)+'&dates='+stamp+'/'+endStamp+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY'),'_blank');return}
   var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Marmaroph//Quiet Abundance//EN','BEGIN:VEVENT','UID:qa-daily-'+Date.now()+'@marmaroph.com','DTSTAMP:'+stamp,'DTSTART:'+stamp,'DTEND:'+endStamp,'RRULE:FREQ=DAILY','SUMMARY:'+title,'DESCRIPTION:'+desc,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Quiet Abundance reminder.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Quiet Abundance daily ritual.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
 }
 function beginRitual(){
   if(!S.path){
@@ -2377,5 +2406,6 @@ document.addEventListener('DOMContentLoaded',function(){refreshLedgerCards();ren
 (function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(function(){refreshLedgerCards();renderSpaceCard();if(document.getElementById('s-r1').classList.contains('active'))loadBeforePhoto()},450)}}})();
 window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
 </script>
+<script src="ritual-cover.js"></script>
 </body>
 </html>

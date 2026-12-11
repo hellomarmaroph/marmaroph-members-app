@@ -311,6 +311,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <!-- WELCOME — Quiz + Analyzer + Unlock                 -->
 <!-- ═══════════════════════════════════════════════════ -->
 <section class="screen active" id="s-welcome">
+  <div class="rcov" data-theme="connection" aria-hidden="true"></div>
   <div class="stage-head">
     <span class="back-link" onclick="window.location.href='index.html'" style="cursor:pointer">← My Sanctuary</span>
   </div>
@@ -328,8 +329,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="sec-rule"><span class="sr-ico">✦ ✦ ✦</span></div>
   </div>
 
-  <!-- Two koi: the classic feng shui symbol of a couple -->
-  <div class="deco-pair float1"><img src="img/deco-koi-gold.png" alt="" width="150" loading="lazy"><img src="img/deco-koi-gold.png" alt="" width="150" loading="lazy" class="mirror"></div>
+  <div style="height:300px"></div>
 
   <div class="glass-card" style="margin-top:0">
     <p class="body-copy" style="padding:0;font-style:italic;color:rgba(255,255,255,.7)">You share a bed, a calendar and a Wi-Fi password. Somewhere between the grocery lists and the late shifts, you stopped sharing yourselves.</p>
@@ -2124,5 +2124,6 @@ document.addEventListener('DOMContentLoaded',function(){
   <iframe id="toolFrame" title="Marmaroph tool" onload="var tl=document.getElementById('toolLoader');if(tl)tl.classList.add('hide')"></iframe>
 </div>
 
+<script src="ritual-cover.js"></script>
 </body>
 </html>
