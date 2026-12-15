@@ -213,6 +213,103 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .pg-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}.pg-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#b8913f,#f3dfa6)}
 .pg-row .v{font:700 12px Montserrat,sans-serif;color:var(--gold-light)}
 .pg-empty{margin:8px 18px 0;padding:14px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);font-size:11.5px;color:rgba(255,255,255,.55);text-align:center;line-height:1.5}
+
+/* Living Abundance Bowl */
+.bowl-live{margin-top:14px}
+.bowl-live .bowl-fx{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1}
+.bowl-live .bowl-halo{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:bowlSpin 40s linear infinite;pointer-events:none}
+.bowl-live .bowl-halo:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(212,179,102,.18);box-shadow:0 0 40px rgba(212,179,102,.18)}
+.bowl-live.glow .orb-in{box-shadow:0 0 0 3px rgba(243,223,166,.7),0 0 70px rgba(243,223,166,.55)}
+.bowl-live .orb-in{transition:box-shadow .9s ease}
+@keyframes bowlSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bowl-live .bowl-halo{animation:none}}
+
+/* Space review */
+.sr-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 18px 0}
+.sr-imgs figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--glass-border);background:var(--glass);position:relative}
+.sr-imgs img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.sr-imgs figcaption{position:absolute;left:8px;bottom:8px;font:700 8px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(10,14,39,.6);padding:4px 8px;border-radius:10px}
+.sr-imgs.one{grid-template-columns:1fr}
+.sr-ans{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 18px 0}
+.sr-ans span{padding:7px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-border);font-size:11px;color:rgba(255,255,255,.75)}.sr-ans b{color:var(--gold-light);font-weight:600}
+.sr-count{text-align:center;font:700 10px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:8px 0}
+.sr-ch{margin:8px 18px 0;padding:14px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-border);transition:all .3s}
+.sr-ch.done{border-color:rgba(126,224,160,.5);background:rgba(126,224,160,.06)}.sr-ch.skip{opacity:.5}
+.sr-ch .h{display:flex;gap:10px;align-items:flex-start}.sr-ch .n{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font:700 11px Montserrat,sans-serif;background:rgba(212,179,102,.15);color:var(--gold)}
+.sr-ch.done .n{background:#7ee0a0;color:#0b1233}
+.sr-ch .l{font-family:'Cormorant Garamond',serif;font-size:17px;color:#fff;line-height:1.25}
+.sr-ch .f{font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.6;margin:6px 0 0 34px}
+.sr-ch .b{display:flex;gap:6px;margin:10px 0 0 34px}
+.sr-ch .b button{flex:1;padding:8px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);font:600 10px Montserrat,sans-serif;cursor:pointer}
+.sr-ch .b button.on{border-color:var(--gold);background:rgba(212,179,102,.18);color:#fff}
+.sr-keep{margin:14px 18px 0;padding:14px;border-radius:16px;border:1px dashed rgba(212,179,102,.35);font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.62)}.sr-keep p{margin:0 0 6px}
+
+/* Interactive lesson */
+.lx .lx-bar{height:3px;margin:4px 16px 0;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}.lx .lx-bar i{display:block;height:100%;background:linear-gradient(90deg,#b8913f,#f3dfa6);transition:width .45s ease}
+.lx .lx-stage{position:relative;min-height:170px;padding:14px 16px 4px}
+.lx .lx-step{display:none;animation:lxIn .45s ease}.lx .lx-step.on{display:block}
+@keyframes lxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lx .lx-n{font:700 8.5px Montserrat,sans-serif;letter-spacing:.2em;color:var(--gold-soft);margin-bottom:8px}
+.lx .lx-p{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.45;color:#fff;margin:0}
+.lx .lx-q{font:700 9px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.lx .lx-pins{display:flex;flex-direction:column;gap:7px}
+.lx .lx-pin{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:rgba(255,255,255,.75);font:400 11.5px/1.5 Montserrat,sans-serif;cursor:pointer;transition:all .25s}
+.lx .lx-pin.on{border-color:var(--gold);background:rgba(212,179,102,.14);color:#fff}
+.lx .lx-note{font-size:10.5px;color:var(--gold);text-align:center;margin-top:8px;min-height:14px}
+.lx .lx-flip{position:relative;height:150px;perspective:900px;cursor:pointer}
+.lx .lx-fr,.lx .lx-bk{position:absolute;inset:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.35;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.lx .lx-fr{background:rgba(229,154,110,.08);border:1px solid rgba(229,154,110,.3);color:rgba(255,255,255,.75)}
+.lx .lx-bk{background:linear-gradient(160deg,rgba(212,179,102,.2),rgba(9,14,42,.6));border:1px solid rgba(212,179,102,.5);color:#fff;transform:rotateY(180deg)}
+.lx .lx-flip.on .lx-fr{transform:rotateY(-180deg)}.lx .lx-flip.on .lx-bk{transform:rotateY(0)}
+.lx .lx-tap{font:600 9px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:10px}
+.lx .lx-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--gold-soft);text-align:center;margin-top:12px;line-height:1.5}
+.lx .lx-nav{display:flex;gap:10px;align-items:center;padding:10px 16px 16px}
+.lx .lx-prev{width:42px;height:42px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass);color:var(--gold);font-size:15px;cursor:pointer;flex-shrink:0}
+.lx .lx-next{flex:1}
+.lx.lx-done{border-color:rgba(212,179,102,.6);box-shadow:0 0 40px rgba(212,179,102,.18)}
+
+/* Daily check-in */
+.dci{margin-top:12px}.dci-q{font:700 9px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:12px 0 8px}.dci-q:first-child{margin-top:0}
+.dci-opts{display:flex;flex-wrap:wrap;gap:6px}.dci-opts button{flex:1 1 auto;padding:9px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(255,255,255,.72);font:500 10.5px Montserrat,sans-serif;cursor:pointer;transition:all .2s}
+.dci-opts button.on{border-color:var(--gold);background:rgba(212,179,102,.2);color:#fff}
+.dci .refl-ta{margin-top:12px}
+.pg-verdict{margin:10px 18px 0;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(212,179,102,.14),rgba(9,14,42,.5));border:1px solid rgba(212,179,102,.4)}
+.pg-verdict .vt{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff;line-height:1.25}
+.pg-verdict .vs{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.6;margin-top:6px}
+.pg-spark{display:block;width:calc(100% - 36px);height:110px;margin:12px 18px 0}
+.pg-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 18px 0}.pg-mini div{padding:10px 6px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-border);text-align:center}
+.pg-mini b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--gold-light)}.pg-mini span{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.pg-notes{margin:10px 18px 0}.pg-notes div{padding:10px 12px;border-left:2px solid rgba(212,179,102,.5);margin-bottom:8px;font-size:11.5px;color:rgba(255,255,255,.7);line-height:1.5}.pg-notes small{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:2px}
+
+/* Practise together */
+.tg-choice{display:flex;flex-direction:column;gap:12px;margin:16px 18px 0}
+.tg-opt{display:flex;gap:14px;align-items:center;padding:18px 16px;border-radius:20px;border:1px solid var(--glass-border);background:var(--glass);color:#fff;text-align:left;cursor:pointer;font-family:Montserrat,sans-serif}
+.tg-opt.sis{background:linear-gradient(160deg,rgba(176,143,212,.22),rgba(9,14,42,.55));border-color:rgba(176,143,212,.5)}
+.tg-opt .i{width:54px;height:54px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);overflow:hidden;color:var(--gold)}
+.tg-opt .i img{width:100%;height:100%;object-fit:cover}
+.tg-opt .t{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.2}.tg-opt .d{font-size:10.5px;color:rgba(255,255,255,.58);line-height:1.5;margin-top:3px}
+.tg-hour{margin:16px 18px 0;padding:12px 14px;border-radius:14px;border:1px dashed rgba(176,143,212,.4);font-size:11px;color:rgba(255,255,255,.65);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tg-hour b{color:#fff}.tg-hour input{background:rgba(255,255,255,.08);border:1px solid rgba(176,143,212,.3);border-radius:10px;color:#fff;padding:6px 8px;font:500 12px Montserrat,sans-serif}
+.tg-wait{text-align:center;margin:20px 18px 0}
+.tg-avs{display:flex;justify-content:center;align-items:center;gap:0;margin:10px 0 16px}
+.tg-av{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:32px;color:#fff;background:linear-gradient(135deg,rgba(176,143,212,.35),rgba(44,62,80,.6));border:2px solid rgba(243,223,166,.6);overflow:hidden;position:relative}
+.tg-av img{width:100%;height:100%;object-fit:cover}
+.tg-av+.tg-av{margin-left:-14px}
+.tg-av.pulse{animation:tgPulse 1.6s ease-out infinite}
+@keyframes tgPulse{0%{box-shadow:0 0 0 0 rgba(243,223,166,.55)}100%{box-shadow:0 0 0 26px rgba(243,223,166,0)}}
+.tg-wt{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;line-height:1.2}
+.tg-ws{font-size:11.5px;color:rgba(255,255,255,.6);line-height:1.6;margin:8px 0 14px}
+.tg-ring{font:700 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.tg-cd{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold-light);line-height:1;margin:6px 0}
+.tg-invite{position:fixed;inset:0;z-index:9000;background:rgba(5,8,25,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:24px}
+.tg-invite.on{display:flex;animation:lxIn .4s ease}
+.tg-inv-card{width:100%;max-width:360px;padding:24px 20px;border-radius:24px;background:linear-gradient(160deg,#1a2050,#0b1233);border:1px solid rgba(176,143,212,.5);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tg-inv-card .tg-av{margin:0 auto}
+.tg-inv-t{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff;margin-top:4px}
+.tg-inv-s{font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.6;margin:8px 0 16px}
+.tg-pill{position:fixed;left:50%;top:12px;transform:translateX(-50%) translateY(-80px);z-index:8000;padding:8px 14px;border-radius:20px;background:rgba(26,32,80,.92);border:1px solid rgba(176,143,212,.5);color:#fff;font:600 10.5px Montserrat,sans-serif;white-space:nowrap;transition:transform .5s ease;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.tg-pill.on{transform:translateX(-50%) translateY(0)}
+.tg-pill a{color:var(--gold-light);text-decoration:none;border-left:1px solid rgba(255,255,255,.2);padding-left:8px}
 /* Progress bar */
 .progress-wrap{margin:0 18px;position:relative;z-index:4}
 .progress-meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
@@ -889,11 +986,6 @@ body.mm-jp .mm-jp-hide{display:none !important}
           <div class="ptc-title">Corner Analyser</div>
           <div class="ptc-sub">Diagnose your abundance corner</div>
         </button>
-        <button class="practice-tool-card" onclick="openMedLibrary()">
-          <div class="ptc-ico">🎵</div>
-          <div class="ptc-title">Meditations</div>
-          <div class="ptc-sub">Your Quiet Abundance guided meditations</div>
-        </button>
         <button class="practice-tool-card" onclick="showRefs()">
           <div class="ptc-ico">📚</div>
           <div class="ptc-title">Science & References</div>
@@ -915,7 +1007,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <!-- Begin ritual button -->
   <div class="btn-row rise" style="margin-top:12px;padding-top:6px">
-    <button class="btn btn-primary" style="width:100%" onclick="goStep(1)">Begin today's ritual</button>
+    <button class="btn btn-primary" style="width:100%" onclick="startToday()">Begin today's ritual</button>
   </div>
 
   <!-- Buddy home card -->
@@ -933,40 +1025,6 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <button class="btn btn-primary" onclick="show('s-buddy-hub');renderBuddyHub()" style="font-size:10px;padding:9px 0">View Buddy</button>
       <button class="btn btn-ghost" onclick="show('s-buddy-hub');renderBuddyHub();setTimeout(function(){var c=document.getElementById('buddyChatInput');if(c)c.focus()},300)" style="font-size:10px;padding:9px 0">Send Message</button>
     </div>
-  </div>
-
-  <!-- Day 1 reflection -->
-  <div class="reflect-card rise" id="rd1Form" style="display:none">
-    <h4>Before you begin</h4>
-    <p>Answer three questions honestly. On day 30, you will see how far you have come.</p>
-    <div class="fgrp"><label class="flbl">How do you feel about money right now?</label><textarea class="refl-ta" id="rq1" rows="2" placeholder="Be honest with yourself..."></textarea></div>
-    <div class="fgrp"><label class="flbl">What would financial independence make possible?</label><textarea class="refl-ta" id="rq2" rows="2" placeholder="Name it clearly..."></textarea></div>
-    <div class="fgrp"><label class="flbl">What do you hope will shift in this journey?</label><textarea class="refl-ta" id="rq3" rows="2" placeholder="One thing..."></textarea></div>
-    <button class="btn btn-ghost" style="width:100%" onclick="saveRD1()">Save my reflection</button>
-  </div>
-  <div class="reflect-card rise" id="rd1View" style="display:none">
-    <h4>✦ Your Day 1 words</h4>
-    <p style="font-style:italic">Look how far you have come.</p>
-    <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.7" id="rd1Text"></div>
-  </div>
-
-  <!-- Day 30 before/after reveal -->
-  <div class="reflect-card rise" id="reflectDay30" style="display:none">
-    <h4>Look how far you have come</h4>
-    <p>30 days ago, you wrote these words. Read them now.</p>
-    <div style="margin-top:14px">
-      <div style="font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(180,160,220,.7);margin-bottom:8px">How you felt about money</div>
-      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Money"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text" id="rc30Money" placeholder="How do you feel now?" style="background:transparent;border:none;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:13px;width:100%;min-height:40px;resize:none"></textarea></div></div>
-    </div>
-    <div style="margin-top:12px">
-      <div style="font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(180,160,220,.7);margin-bottom:8px">What financial independence would make possible</div>
-      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Independence"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text" id="rc30Independence" placeholder="What has changed?" style="background:transparent;border:none;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:13px;width:100%;min-height:40px;resize:none"></textarea></div></div>
-    </div>
-    <div style="margin-top:12px">
-      <div style="font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(180,160,220,.7);margin-bottom:8px">What you hoped would shift</div>
-      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Hope"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text" id="rc30Hope" placeholder="Did it shift?" style="background:transparent;border:none;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:13px;width:100%;min-height:40px;resize:none"></textarea></div></div>
-    </div>
-    <button class="btn btn-primary" style="margin-top:14px" onclick="typeof saveDay30Reflection==='function'&&saveDay30Reflection()">Save my transformation</button>
   </div>
 
   <!-- Mid-cycle check-in banner -->
@@ -1013,15 +1071,11 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div>
       <div class="hc-sub">Diagnose &amp; transform your abundance corner</div>
     </button>
-    <button class="hub-card" onclick="openMedLibrary()">
-      <div class="hc-s">▶</div><div class="hc-title">Meditations</div>
-      <div class="hc-sub">Every guided meditation for your path</div>
-    </button>
     <button class="hub-card" onclick="openProgress()">
       <div class="hc-s">&#9678;</div><div class="hc-title">My Progress</div>
       <div class="hc-sub" id="hubProgSub">Your days, your streak &amp; your goals</div>
     </button>
-    <button class="hub-card wide" id="buddyHubBtn" onclick="goWelcome()">
+    <button class="hub-card" id="buddyHubBtn" onclick="goWelcome()">
       <div class="hc-s" id="buddyHubIcon">&#128274;</div><div class="hc-title">My Ritual Sister</div>
       <div class="hc-sub" id="buddyHubSub">Find a real woman walking this ritual with you</div>
     </button>
@@ -1154,6 +1208,11 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(176,143,212,.9);font-weight:700;display:block;margin-bottom:6px">A little about you</label>
       <textarea id="bpBio" placeholder="What brings you to this ritual? What are you hoping to shift?" style="width:100%;min-height:70px;background:rgba(255,255,255,.08);border:1px solid rgba(176,143,212,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:12px;font-family:'Montserrat',sans-serif;resize:vertical"></textarea>
     </div>
+    <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
+      <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(176,143,212,.9);font-weight:700;display:block;margin-bottom:6px">Our practice hour</label>
+      <input type="time" id="bpHour" value="19:00" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(176,143,212,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:14px;font-family:Montserrat,sans-serif">
+      <p style="font-size:10.5px;color:rgba(255,255,255,.5);line-height:1.5;margin-top:6px">We suggest 7:00 PM, the quiet after the day. Change it if you like: you and your sister both get the reminder at this time, each in your own time zone.</p>
+    </div>
     <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:16px">
       <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer" onclick="var c=document.getElementById('bpGuidelines');c.checked=!c.checked">
         <input type="checkbox" id="bpGuidelines" style="margin-top:3px;accent-color:rgba(176,143,212,.8);flex-shrink:0">
@@ -1266,7 +1325,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Sit in it for two minutes right now.</div></div></div>
   </div>
   <div style="padding:16px 18px 0">
-    <button class="btn btn-primary" style="width:100%;margin-bottom:10px" onclick="openTool('space','Abundance Corner Analyser')">✦ Diagnose your space</button>
+    <button class="btn btn-primary" style="width:100%;margin-bottom:10px" id="spaceBtn" onclick="spaceBtnGo()">✦ Diagnose your space</button>
   </div>
 
   <!-- Before photo from sanctuary analyzer -->
@@ -1290,11 +1349,9 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r2">
   <div class="stage-head"><span class="back-link" onclick="goStep(1)">← Space</span><span class="stage-count">2 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S2 · SYMBOLISM</span></div>
-  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-symbolism.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
+  <div class="orb bowl-live" style="--s:230px" id="bowlOrb"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-symbolism.jpg" alt="Your Abundance Bowl" loading="lazy"></div><canvas class="bowl-fx" id="bowlFx"></canvas><div class="orb-shine"></div><div class="bowl-halo"></div></div>
   <div class="sec-title">The Abundance Bowl</div>
   <div class="sec-title-sub">your physical anchor</div>
-  <div class="bowl-circle"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m-7.07-3.93l1.41-1.41m9.9-9.9l1.41-1.41M2 12h2m16 0h2m-3.93 7.07l-1.41-1.41m-9.9-9.9L4.93 4.93"/></svg></div>
-  <div style="font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);text-align:center;margin-bottom:8px">THE ABUNDANCE BOWL</div>
   <p class="body-copy" style="margin-top:6px">A beautiful bowl placed in your Abundance Corner. Each day, you place something in it that represents what you are grateful for financially.</p>
   <div class="glass-card" style="margin-top:14px">
     <div class="eyebrow" style="text-align:left;margin-bottom:8px">Today's offering</div>
@@ -1330,7 +1387,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title" style="font-size:18px;margin-top:20px">This week's meditation</div>
   <div class="sec-title-sub" id="qaMedSub">press play and arrive</div>
   <div class="glass-card" id="qaMedFrame"></div>
-  <button class="btn btn-ghost" style="width:calc(100% - 36px);margin:10px 18px 0" onclick="openMedLibrary()">All my meditations</button>
+  <button class="btn btn-ghost" style="width:calc(100% - 36px);margin:10px 18px 0" onclick="openMedLibrary()">All my level's meditations</button>
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">Grounded. Continue.</button></div>
   <footer>Marmaroph</footer>
 </section>
@@ -1348,9 +1405,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="deco-art float2" style="margin-top:4px"><img src="img/deco-leopard-run2.png" alt="" width="260" loading="lazy"></div>
 
   <div class="plan-s4" id="planSec">
-    <div class="sec-title" style="font-size:20px;margin-top:6px" id="planTitle">Your Plan</div>
+    <div class="sec-title" style="font-size:20px;margin-top:6px">The Abundance Plan</div>
     <div class="sec-title-sub" id="prepPlanStatus">your numbers, your date</div>
-    <p class="body-copy" style="font-size:11.5px;text-align:center;color:rgba(255,255,255,.6);margin:6px 18px 10px" id="planIntro"></p>
     <div class="qlx" onclick="openTool('finance','The Abundance Plan','#plan')" role="button" tabindex="0" aria-label="Open The Abundance Plan">
       <div class="qlx-cover" data-qlc>
         <div class="qlx-top"><span class="qlx-chip" data-ql="chip">Find your level</span></div><div class="qlx-pct" data-ql="pct"></div>
@@ -1366,9 +1422,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title" style="font-size:18px;margin-top:22px">Today's Lesson</div>
   <div id="todayLesson"></div>
 
-  <div class="sec-title" style="font-size:18px;margin-top:20px">Today's Mindset Shift</div>
-  <div class="sec-title-sub">old belief vs new truth</div>
-  <div id="todayMindset"></div>
+  <div id="todayMindset" style="display:none"></div>
 
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(5)">Lesson done. Continue.</button></div>
   <footer>Marmaroph</footer>
@@ -1383,7 +1437,16 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title-sub">mark your practice</div>
   <!-- Jaguar front accent -->
   <div class="deco-art float2" style="margin-top:4px"><img src="img/deco-leopard-walk2.png" alt="" width="240" loading="lazy"></div>
-  <p class="body-copy" style="margin-top:10px">One session, fully arrived at, is enough. Mark the day.</p>
+  <p class="body-copy" style="margin-top:10px">One session, fully arrived at, is enough. Before you mark the day, a short check-in.</p>
+  <div class="dci glass-card" id="dailyCheck">
+    <div class="dci-q">How do you feel about money today?</div>
+    <div class="dci-opts" data-f="mood"><button data-v="1">Anxious</button><button data-v="2">Uneasy</button><button data-v="3">Neutral</button><button data-v="4">Calm</button><button data-v="5">Abundant</button></div>
+    <div class="dci-q">Today I felt in control of my money</div>
+    <div class="dci-opts" data-f="ctrl"><button data-v="1">Not at all</button><button data-v="2">A little</button><button data-v="3">Mostly</button><button data-v="4">Fully</button></div>
+    <div class="dci-q">Today my spending came from</div>
+    <div class="dci-opts" data-f="src"><button data-v="need">Need</button><button data-v="joy">Joy</button><button data-v="show">Show-off</button><button data-v="none">I spent nothing</button></div>
+    <textarea class="refl-ta" id="dciNote" rows="2" placeholder="One line about today (optional)"></textarea>
+  </div>
   <div style="padding:14px 18px"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Mark today's practice complete</button></div>
   <p style="font-size:12px;color:var(--gold);text-align:center;display:none" id="markMsg"></p>
 
@@ -1426,6 +1489,40 @@ body.mm-jp .mm-jp-hide{display:none !important}
 </section>
 
 <!-- DONE -->
+<section class="screen" id="s-together">
+  <div class="pg-top"><button class="pg-back" onclick="tgCancel()" aria-label="Back">&#8592;</button><span class="eyebrow">Today's practice</span><span style="width:34px"></span></div>
+  <div id="tgBody"></div>
+  <footer>Marmaroph</footer>
+</section>
+
+<div class="tg-invite" id="tgInvite"><div class="tg-inv-card">
+  <div class="tg-avs"><div class="tg-av" id="tgInvAv">&#10047;</div></div>
+  <div class="tg-inv-t" id="tgInvT">Your sister is starting her ritual</div>
+  <p class="tg-inv-s">Practise together now? You start at the same moment, and you can add a video call.</p>
+  <button class="btn btn-primary" style="width:100%" onclick="tgAnswer(true)">&#10047; Join her</button>
+  <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="tgAnswer(false)">Not right now</button>
+</div></div>
+<div class="tg-pill" id="tgPill"></div>
+
+<section class="screen" id="s-space-review">
+  <div class="pg-top"><button class="pg-back" onclick="goStep(1)" aria-label="Back">&#8592;</button><span class="eyebrow">Your space analysis</span><span style="width:34px"></span></div>
+  <div class="sec-title" style="font-size:24px;font-style:italic;margin-top:4px">Your Abundance Corner</div>
+  <div class="sec-title-sub" id="srMeta">from your Space Analyser</div>
+  <div class="sr-imgs" id="srImgs"></div>
+  <div class="rule-label" style="margin-top:20px"><span class="eyebrow">Your answers</span></div>
+  <div class="sr-ans" id="srAns"></div>
+  <div class="rule-label" style="margin-top:20px"><span class="eyebrow">Your five changes</span></div>
+  <p class="body-copy" style="font-size:11.5px;text-align:center;color:rgba(255,255,255,.55);margin:4px 18px 4px">Mark what you have already changed in your corner, and what is not for you.</p>
+  <div class="sr-count" id="srCount"></div>
+  <div id="srChanges"></div>
+  <div id="srKeep"></div>
+  <div style="padding:18px 18px 0;display:flex;flex-direction:column;gap:10px">
+    <button class="btn btn-ghost" style="width:100%" onclick="openTool('space','Abundance Corner Analyser')">Open my full analysis</button>
+    <button class="btn btn-primary" style="width:100%" onclick="goStep(1)">Back to my space</button>
+  </div>
+  <footer>Marmaroph</footer>
+</section>
+
 <section class="screen" id="s-progress">
   <div class="pg-top"><button class="pg-back" onclick="goHome()" aria-label="Back">&#8592;</button><span class="eyebrow">My Progress</span><span style="width:34px"></span></div>
   <div class="sec-title" style="font-size:26px;font-style:italic;margin-top:4px">Look how far you&rsquo;ve come</div>
@@ -1439,6 +1536,42 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your ritual days</span></div>
   <div class="pg-cal" id="pgCal"></div>
   <div class="pg-legend"><span class="on">done</span><span class="today">today</span><span>still ahead</span></div>
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Is your ritual working?</span></div>
+  <div id="pgWorking"></div>
+  <!-- Day 1 reflection -->
+  <div class="reflect-card rise" id="rd1Form" style="display:none">
+    <h4>Before you begin</h4>
+    <p>Answer three questions honestly. On day 30, you will see how far you have come.</p>
+    <div class="fgrp"><label class="flbl">How do you feel about money right now?</label><textarea class="refl-ta" id="rq1" rows="2" placeholder="Be honest with yourself..."></textarea></div>
+    <div class="fgrp"><label class="flbl">What would financial independence make possible?</label><textarea class="refl-ta" id="rq2" rows="2" placeholder="Name it clearly..."></textarea></div>
+    <div class="fgrp"><label class="flbl">What do you hope will shift in this journey?</label><textarea class="refl-ta" id="rq3" rows="2" placeholder="One thing..."></textarea></div>
+    <button class="btn btn-ghost" style="width:100%" onclick="saveRD1()">Save my reflection</button>
+  </div>
+  <div class="reflect-card rise" id="rd1View" style="display:none">
+    <h4>✦ Your Day 1 words</h4>
+    <p style="font-style:italic">Look how far you have come.</p>
+    <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.7" id="rd1Text"></div>
+  </div>
+
+  <!-- Day 30 before/after reveal -->
+  <div class="reflect-card rise" id="reflectDay30" style="display:none">
+    <h4>Look how far you have come</h4>
+    <p>30 days ago, you wrote these words. Read them now.</p>
+    <div style="margin-top:14px">
+      <div style="font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(180,160,220,.7);margin-bottom:8px">How you felt about money</div>
+      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Money"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text" id="rc30Money" placeholder="How do you feel now?" style="background:transparent;border:none;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:13px;width:100%;min-height:40px;resize:none"></textarea></div></div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(180,160,220,.7);margin-bottom:8px">What financial independence would make possible</div>
+      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Independence"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text" id="rc30Independence" placeholder="What has changed?" style="background:transparent;border:none;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:13px;width:100%;min-height:40px;resize:none"></textarea></div></div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-family:Montserrat,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:rgba(180,160,220,.7);margin-bottom:8px">What you hoped would shift</div>
+      <div class="reflect-compare"><div class="rc-col rc-day1"><div class="rc-label">Day 1</div><p class="rc-text" id="rc1Hope"></p></div><div class="rc-col rc-day30"><div class="rc-label">Day 30</div><textarea class="rc-text" id="rc30Hope" placeholder="Did it shift?" style="background:transparent;border:none;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:13px;width:100%;min-height:40px;resize:none"></textarea></div></div>
+    </div>
+    <button class="btn btn-primary" style="margin-top:14px" onclick="typeof saveDay30Reflection==='function'&&saveDay30Reflection()">Save my transformation</button>
+  </div>
+
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your money journey</span></div>
   <div id="pgMoney"></div>
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">What you&rsquo;ve learned</span></div>
@@ -1522,7 +1655,7 @@ function sv(){
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(n===3){renderQAMed()}if(n===1){loadBeforePhoto()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){loadBeforePhoto();setSpaceBtn()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1727,7 +1860,7 @@ var QA_MEDS={
  'p3-w1':{t:'The Safety That Isn\u2019t',m:15,y:'xCN5kQta124'},'p3-w2':{t:'Wealthy and Still Good',m:15,y:'B2AID4ivUQs'},
  'p3-w3':{t:'The Woman You Invest For',m:15,y:'WtAZ3jdYJFY'},'p3-w4':{t:'Quiet Wealth',m:16,y:'rppDsN3WMXg'}
 };
-var QA_PATH_NAMES={'1':'Path 1 · Unwinding the Loop','2':'Path 2 · Making Room','3':'Path 3 · From Saved to Free'};
+var QA_PATH_NAMES={'1':'Level 1 · Clear the Weight','2':'Level 2 · Breathing Room','3':'Level 3 · Dream & Build','4':'Level 4 · Make It Grow'};
 function qaPath(){var p=String(S.path||'2');return QA_PATH_NAMES[p]?p:(+p>3?'3':'2')}
 function qaWeek(){return Math.min(4,Math.floor(daysDone()/7)+1)}
 function qaEmbed(code){var v=QA_MEDS[code];if(!v)return '';
@@ -1743,10 +1876,10 @@ function playMed(code){var pl=document.getElementById('medPlayer');pl.innerHTML=
 function medRow(code,label,now){var v=QA_MEDS[code];var th=v.y?'<img src="https://i.ytimg.com/vi/'+v.y+'/mqdefault.jpg" alt="" loading="lazy">':'<div style="width:96px;height:54px;border-radius:8px;background:rgba(255,255,255,.06);flex-shrink:0"></div>';
   return '<button class="med-item'+(now?' now':'')+'" onclick="playMed(\''+code+'\')">'+th+'<div><div class="mi-t">'+v.t+'</div><div class="mi-s">'+label+' · '+v.m+' min'+(now?' · this week':'')+'</div></div></button>'}
 function renderMedLibrary(){var p=qaPath(),w=qaWeek(),h='';
-  h+='<div class="med-group">'+QA_PATH_NAMES[p]+'</div>';
+  h+='<div class="med-group">'+(QA_PATH_NAMES[String(S.path)]||QA_PATH_NAMES[p])+' · your meditations</div>';
   for(var i=1;i<=4;i++)h+=medRow('p'+p+'-w'+i,'Week '+i,i===w);
   if(p==='1'){h+='<div class="med-group">The Debt-Free Journey · for the moments that come</div>';for(var k=1;k<=8;k++){var c='p1-x'+k;h+=medRow(c,QA_MEDS[c].n,false)}}
-  ['1','2','3'].forEach(function(o){if(o===p)return;h+='<div class="med-group">'+QA_PATH_NAMES[o]+'</div>';for(var i=1;i<=4;i++)h+=medRow('p'+o+'-w'+i,'Week '+i,false)});
+  h+='<p style="font-size:10.5px;color:rgba(255,255,255,.45);text-align:center;margin:14px 18px 0;line-height:1.6">When you reach your next level, its meditations open here.</p>';
   document.getElementById('medList').innerHTML=h}
 
 /* ── My Progress page ── */
@@ -1770,6 +1903,7 @@ function renderProgress(){
   for(var i=start;i<end;i++)h+='<i class="'+(S.days[i]?'on':(i===cur?'today':''))+'">'+(i+1)+'</i>';
   if(tot>30)h+='<div class="pg-more">Days '+(start+1)+' to '+end+' of your '+tot+'-day plan · window '+(Math.floor(start/30)+1)+' of '+Math.ceil(tot/30)+'</div>';
   document.getElementById('pgCal').innerHTML=h;
+  renderWorking();try{renderHome()}catch(e){}
   /* money journey from The Abundance Plan */
   var Q2={};try{Q2=JSON.parse(localStorage.getItem('ql_v2')||'{}')||{}}catch(e){}
   var cur$=Q2.cur||'$',m=function(n){return cur$+Math.round(+n||0).toLocaleString('en-US')},rows='';
@@ -1782,8 +1916,9 @@ function renderProgress(){
   document.getElementById('pgMoney').innerHTML=rows||'<div class="pg-empty">Your debt, cushion and goals show here once you fill in The Abundance Plan.</div>';
   /* learning */
   var lessons=0,beliefs=0;try{(LS[S.path]||[]).forEach(function(x){if(dn>=x.u){lessons++;if(x.bf)beliefs++}})}catch(e){}
-  var sp=localStorage.getItem('qa_space_before')?1:0;
+  var sp=localStorage.getItem('qa_space_before')?1:0;var pins=[];try{pins=JSON.parse(localStorage.getItem('qa_pins')||'[]')}catch(e){}
   document.getElementById('pgLearn').innerHTML=S.path?('<div class="pg-row"><div class="t"><div class="n">'+lessons+' lessons unlocked</div><div class="s">'+(beliefs?beliefs+' of them break an old money belief · ':'')+'a new one opens as your days grow</div></div><div class="v">&#10022;</div></div>'+
+    (pins.length?'<div class="pg-notes">'+pins.slice(-3).reverse().map(function(p){return '<div><small>'+srEsc(p.l)+'</small>'+srEsc(p.t)+'</div>'}).join('')+'</div>':'')+
     '<div class="pg-row"><div class="t"><div class="n">Abundance corner</div><div class="s">'+(sp?'Analysed. Keep it clear and bright.':'Not analysed yet. Open the Space Analyser.')+'</div></div><div class="v">'+(sp?'&#10003;':'&#9675;')+'</div></div>'):'<div class="pg-empty">Begin your ritual and your lessons appear here.</div>';
 }
 function getStreak(){var s=0;for(var i=S.days.length-1;i>=0;i--){if(S.days[i])s++;else if(s>0)break}return s}
@@ -2121,8 +2256,188 @@ function buildCal(id){
   }
 }
 
-function toggleCk(el){el.classList.toggle('checked');var dot=el.querySelector('.ck-dot');if(dot)dot.style.color=el.classList.contains('checked')?'#0a0e27':'transparent'}
-function saveBowl(){var t=document.getElementById('bowlOffering').value.trim();if(!t)return;S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block'}
+/* soft bell when something is checked or completed */
+var _ac=null;
+function chime(big){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();
+  var t=_ac.currentTime,notes=big?[659.25,830.61,987.77,1318.5]:[880,1318.5];
+  notes.forEach(function(f,i){var o=_ac.createOscillator(),g=_ac.createGain(),o2=_ac.createOscillator(),g2=_ac.createGain();
+    o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.76;
+    var st=t+i*(big?.11:.07);g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.16,st+.012);g.gain.exponentialRampToValueAtTime(.0001,st+1.6);
+    g2.gain.setValueAtTime(0,st);g2.gain.linearRampToValueAtTime(.035,st+.008);g2.gain.exponentialRampToValueAtTime(.0001,st+.6);
+    o.connect(g).connect(_ac.destination);o2.connect(g2).connect(_ac.destination);o.start(st);o2.start(st);o.stop(st+1.7);o2.stop(st+.7)});
+  if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
+
+/* Living bowl: gold light rising from the bowl; an offering falls in as a star */
+var _bowl={p:[],drop:null,run:false};
+function bowlFx(){var c=document.getElementById('bowlFx');if(!c||_bowl.run)return;_bowl.run=true;
+  var dpr=Math.min(3,window.devicePixelRatio||1),W=0,H=0,x=c.getContext('2d');
+  function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}size();
+  function fr(){var scr=document.getElementById('s-r2');if(!scr||!scr.classList.contains('active')){_bowl.run=false;return}
+    if(!W)size();x.clearRect(0,0,W,H);
+    if(Math.random()<.35)_bowl.p.push({x:W*(.32+Math.random()*.36),y:H*.62,vy:-(.25+Math.random()*.55),vx:(Math.random()-.5)*.25,r:.6+Math.random()*1.6,a:0,l:0,L:120+Math.random()*120});
+    x.globalCompositeOperation='lighter';
+    _bowl.p=_bowl.p.filter(function(q){q.l++;q.x+=q.vx+Math.sin(q.l/18)*.15;q.y+=q.vy;var k=q.l/q.L;q.a=k<.2?k/.2:1-(k-.2)/.8;
+      var g=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.r*4);g.addColorStop(0,'rgba(255,236,180,'+(.9*q.a)+')');g.addColorStop(1,'rgba(212,179,102,0)');
+      x.fillStyle=g;x.beginPath();x.arc(q.x,q.y,q.r*4,0,7);x.fill();return q.l<q.L});
+    var d=_bowl.drop;if(d){d.t++;var k=Math.min(1,d.t/50),e=k*k;var yy=-10+(H*.6+10)*e;
+      var g2=x.createRadialGradient(W/2,yy,0,W/2,yy,18);g2.addColorStop(0,'rgba(255,248,220,1)');g2.addColorStop(.3,'rgba(243,223,166,.8)');g2.addColorStop(1,'rgba(212,179,102,0)');
+      x.fillStyle=g2;x.beginPath();x.arc(W/2,yy,18,0,7);x.fill();
+      if(k>=1){for(var i=0;i<40;i++)_bowl.p.push({x:W/2,y:H*.6,vy:-(Math.random()*2.2),vx:(Math.random()-.5)*2.4,r:.8+Math.random()*1.8,a:1,l:0,L:60+Math.random()*60});_bowl.drop=null;
+        var o=document.getElementById('bowlOrb');if(o){o.classList.add('glow');setTimeout(function(){o.classList.remove('glow')},1600)}chime(true)}}
+    x.globalCompositeOperation='source-over';requestAnimationFrame(fr)}
+  requestAnimationFrame(fr)}
+function bowlDrop(){_bowl.drop={t:0};bowlFx()}
+
+/* ── Space review: the analysis from the Space Analyser, kept, with a checklist of her changes ── */
+function spaceRes(){try{return JSON.parse(localStorage.getItem('qa_sanctuary_results')||'null')}catch(e){return null}}
+function setSpaceBtn(){var b=document.getElementById('spaceBtn');if(!b)return;b.textContent=spaceRes()?'✦ Review my analysis':'✦ Diagnose your space'}
+function spaceBtnGo(){if(spaceRes()){show('s-space-review');renderSpaceReview()}else openTool('space','Abundance Corner Analyser')}
+function srParse(text){var items=[],rx=/^\s*(\d+)[\.\)]\s*([\s\S]*?)(?=\n\s*\d+[\.\)]|\n\n\n|$)/gm,m;
+  while((m=rx.exec(text||''))!==null){var c=m[2].trim().replace(/\*\*/g,''),fx=c.match(/FIX[:\s]+([^\n]+)/i),first=c.split('\n')[0].replace(/(MISTAKE|FIX|WHY)[:\s].*/i,'').trim();
+    items.push({label:first||('Change '+m[1]),fix:fx?fx[1].trim():c.replace(first,'').trim()})}
+  if(!items.length)String(text||'').split(/\n\n+/).forEach(function(p,i){var c=p.replace(/^\d+[\.\)]\s*/,'').replace(/\*\*/g,'').trim();if(c)items.push({label:'Change '+(i+1),fix:c})});
+  return items.slice(0,5)}
+function srEsc(t){return String(t||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}).replace(/\*/g,'')}
+function srChecks(){try{return JSON.parse(localStorage.getItem('qa_space_checks')||'{}')}catch(e){return{}}}
+function srMark(i,v){var c=srChecks();c[i]=c[i]===v?'':v;try{localStorage.setItem('qa_space_checks',JSON.stringify(c))}catch(e){}if(c[i]==='done')chime();renderSpaceReview()}
+function renderSpaceReview(){var r=spaceRes();if(!r)return;
+  var dirs={N:'North',NE:'North-East',E:'East',SE:'South-East',S:'South',SW:'South-West',W:'West',NW:'North-West'};
+  document.getElementById('srMeta').textContent='analysed '+(r.savedAt?new Date(r.savedAt).toLocaleDateString(undefined,{day:'numeric',month:'long'}):'');
+  var bef=localStorage.getItem('qa_space_before'),aft=localStorage.getItem('qa_space_after_day'),im='';
+  if(bef)im+='<figure><img src="'+bef+'" alt="Your space before"><figcaption>Before</figcaption></figure>';
+  if(aft)im+='<figure><img src="'+aft+'" alt="Your sanctuary vision"><figcaption>Your vision</figcaption></figure>';
+  var ie=document.getElementById('srImgs');ie.innerHTML=im;ie.className='sr-imgs'+((bef&&aft)?'':' one');ie.style.display=im?'':'none';
+  var sec=r.sec||{};
+  document.getElementById('srAns').innerHTML='<span>Direction <b>'+(dirs[r.dir]||r.dir||'—')+'</b></span><span>Space <b>'+srEsc(r.spaceType||'abundance corner')+'</b></span>'+(sec.elemBalance&&sec.elemBalance.dominant?'<span>Main element <b>'+srEsc(sec.elemBalance.dominant)+'</b></span>':'');
+  var ch=srParse(sec.priority||''),ck=srChecks(),done=0,h='';
+  ch.forEach(function(c,i){var st=ck[i]||'';if(st==='done')done++;
+    h+='<div class="sr-ch '+st+'"><div class="h"><div class="n">'+(st==='done'?'✓':i+1)+'</div><div class="l">'+srEsc(c.label)+'</div></div>'+(c.fix?'<div class="f">'+srEsc(c.fix)+'</div>':'')+
+      '<div class="b"><button class="'+(st==='done'?'on':'')+'" onclick="srMark('+i+',\'done\')">✓ I did it</button><button class="'+(st==='skip'?'on':'')+'" onclick="srMark('+i+',\'skip\')">Not for me</button></div></div>'});
+  document.getElementById('srChanges').innerHTML=h||'<div class="pg-empty">Open your full analysis to see your changes.</div>';
+  document.getElementById('srCount').textContent=ch.length?done+' of '+ch.length+' changes made':'';
+  document.getElementById('srKeep').innerHTML=sec.keep?'<div class="sr-keep"><div class="eyebrow" style="text-align:left;margin-bottom:6px">Already aligned · keep it</div>'+srEsc(sec.keep).split('\n').filter(Boolean).slice(0,4).map(function(t){return '<p>'+t.replace(/^[-•]\s*/,'')+'</p>'}).join('')+'</div>':''}
+
+/* ── Daily check-in, and the analysis of whether the ritual is working ── */
+function reflList(){try{return JSON.parse(localStorage.getItem('qa_refl')||'[]')}catch(e){return[]}}
+var _dci={};
+function initDailyCheck(){document.querySelectorAll('#dailyCheck .dci-opts').forEach(function(g){var f=g.getAttribute('data-f');
+  g.querySelectorAll('button').forEach(function(b){b.onclick=function(){_dci[f]=b.getAttribute('data-v');g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});chime()}})})}
+function saveDailyCheck(ix){var note=(document.getElementById('dciNote')||{}).value||'';if(!_dci.mood&&!_dci.ctrl&&!_dci.src&&!note)return;
+  var L=reflList().filter(function(r){return r.day!==ix});L.push({day:ix,date:new Date().toISOString().slice(0,10),mood:+_dci.mood||0,ctrl:+_dci.ctrl||0,src:_dci.src||'',note:note.slice(0,280)});
+  try{localStorage.setItem('qa_refl',JSON.stringify(L))}catch(e){}_dci={}}
+function avg(a){a=a.filter(function(x){return x>0});return a.length?a.reduce(function(s,x){return s+x},0)/a.length:0}
+function renderWorking(){var el=document.getElementById('pgWorking');if(!el)return;var L=reflList().sort(function(a,b){return a.day-b.day});
+  if(L.length<2){el.innerHTML='<div class="pg-empty">'+(L.length?'One check-in so far. After a few more days you will see here whether your ritual is working.':'Each day, before you mark your practice, answer the short check-in. Here you will see if your ritual is working.')+'</div>';return}
+  var n=Math.max(1,Math.min(5,Math.floor(L.length/2))),first=L.slice(0,n),last=L.slice(-n);
+  var m0=avg(first.map(function(r){return r.mood})),m1=avg(last.map(function(r){return r.mood})),c0=avg(first.map(function(r){return r.ctrl})),c1=avg(last.map(function(r){return r.ctrl}));
+  var show=L.filter(function(r){return r.src==='show'}).length,showRecent=last.filter(function(r){return r.src==='show'}).length,showEarly=first.filter(function(r){return r.src==='show'}).length;
+  var calm=L.filter(function(r){return r.mood>=4}).length,dm=m1-m0,dc=c1-c0,score=dm+dc*1.2,t,sub;
+  var moodW=['','anxious','uneasy','neutral','calm','abundant'];
+  if(score>=.6){t='Yes. Your ritual is working.';sub='You started feeling '+moodW[Math.round(m0)]+' about money and lately you feel '+moodW[Math.round(m1)]+'.'+(dc>0?' You also feel more in control than when you began.':'')}
+  else if(score>-.4){t='You are holding steady.';sub='Your feelings about money are stable'+(c1>=3?' and you feel mostly in control.':'.')+' Steady is how quiet abundance grows. Keep showing up.'}
+  else{t='These days feel heavier.';sub='That is part of the journey, not a sign it is failing. Revisit your Abundance Plan, play this week’s meditation, and write to your Ritual Sister.'}
+  if(showEarly>showRecent&&showEarly)sub+=' Your show-off spending is falling.';
+  el.innerHTML='<div class="pg-verdict"><div class="vt">'+t+'</div><div class="vs">'+sub+'</div></div><canvas class="pg-spark" id="pgSpark"></canvas>'+
+    '<div class="pg-mini"><div><b>'+calm+'</b><span>calm days</span></div><div><b>'+(c1?Math.round(c1/4*100):0)+'%</b><span>in control lately</span></div><div><b>'+show+'</b><span>show-off days</span></div></div>'+
+    '<div class="pg-notes">'+L.filter(function(r){return r.note}).slice(-3).reverse().map(function(r){return '<div><small>Day '+(r.day+1)+'</small>'+srEsc(r.note)+'</div>'}).join('')+'</div>';
+  var c=document.getElementById('pgSpark'),dpr=Math.min(3,window.devicePixelRatio||1),W=c.getBoundingClientRect().width,H=110;c.width=W*dpr;c.height=H*dpr;var x=c.getContext('2d');x.scale(dpr,dpr);
+  function line(key,max,col,fill){var pts=L.map(function(r,i){return[14+(W-28)*(L.length>1?i/(L.length-1):.5),H-16-(H-32)*((r[key]||0)-1)/(max-1)]}).filter(function(p,i){return L[i][key]>0});if(!pts.length)return;
+    x.beginPath();pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.strokeStyle=col;x.lineWidth=2;x.lineJoin='round';x.stroke();
+    pts.forEach(function(p){x.beginPath();x.arc(p[0],p[1],3.5,0,7);x.fillStyle=col;x.fill();x.lineWidth=2;x.strokeStyle='#0b1233';x.stroke()})}
+  x.strokeStyle='rgba(255,255,255,.07)';x.lineWidth=1;[0,.5,1].forEach(function(f){x.beginPath();x.moveTo(0,16+(H-32)*f);x.lineTo(W,16+(H-32)*f);x.stroke()});
+  line('mood',5,'#f3dfa6');line('ctrl',4,'#9fd6eb');
+  x.font='600 9px Montserrat,sans-serif';x.fillStyle='#f3dfa6';x.fillText('● how you feel',2,10);x.fillStyle='#9fd6eb';x.fillText('● in control',100,10)}
+
+/* ══ Practise together with your Ritual Sister ══
+   Uses the sister messages: an invite, a join or "not now", her steps.
+   Two calls of 60 seconds; with no answer she practises alone today. */
+var PUSH_KEY='';/* VAPID public key: set it once the Wix push code is live, so invites reach a closed app */
+var TG={pair:null,buddy:{},mode:'alone',call:null,tries:0,wait:null,poll:null,bg:null,inv:null,answered:{},seenStep:0};
+var TG_P='\u27E1P:';
+function tgIs(m){return m&&typeof m.text==='string'&&m.text.indexOf(TG_P)===0}
+function tgData(m){try{return JSON.parse(m.text.slice(TG_P.length))}catch(e){return null}}
+function tgName(){return (TG.buddy&&TG.buddy.displayName)||'your sister'}
+function tgAv(b,me){var p=me?(S.buddyProfile||{}):(b||{});return p.photo?'<img src="'+p.photo+'" alt="">':'<span>'+String(p.displayName||'\u273F').charAt(0).toUpperCase()+'</span>'}
+function tgPair(cb){var mid=getMemberId();if(!mid||!S.buddyActive)return cb(null);if(TG.pair)return cb(TG.pair);
+  fetch(BUDDY_API+'/buddyPair?memberId='+mid+'&ritualId='+BUDDY_RITUAL).then(function(r){return r.json()}).then(function(d){TG.pair=d&&d.pair||null;TG.buddy=d&&d.buddyProfile||{};cb(TG.pair)}).catch(function(){cb(null)})}
+function tgSend(o){if(!TG.pair)return Promise.resolve();o.at=o.at||Date.now();
+  return fetch(BUDDY_API+'/buddyMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pairId:TG.pair._id,memberId:getMemberId(),type:'practice',text:TG_P+JSON.stringify(o)})}).catch(function(){})}
+function tgMsgs(cb){if(!TG.pair)return cb([]);fetch(BUDDY_API+'/buddyMessages?pairId='+TG.pair._id+'&memberId='+getMemberId()+'&limit=20').then(function(r){return r.json()}).then(function(d){
+  cb((d&&d.messages||[]).filter(tgIs).map(function(m){var o=tgData(m)||{};o.mine=m.fromMember===getMemberId();return o}).sort(function(a,b){return a.at-b.at}))}).catch(function(){cb([])})}
+function tgPing(body){if(!PUSH_KEY||!TG.pair)return;fetch(BUDDY_API+'/practicePing',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pairId:TG.pair._id,memberId:getMemberId(),body:body})}).catch(function(){})}
+
+/* the choice */
+function startToday(){show('s-together');tgChoice()}
+function tgChoice(){var b=document.getElementById('tgBody');TG.mode='alone';
+  b.innerHTML='<div class="sec-title" style="font-size:26px;font-style:italic;margin-top:4px">How will you practise today?</div><div class="sec-title-sub">together or alone, both are sacred</div><div class="tg-choice" id="tgOpts"><div class="pg-empty">Looking for your sister&hellip;</div></div>';
+  tgPair(function(p){var o=document.getElementById('tgOpts');if(!o)return;var h='';
+    if(p)h+='<button class="tg-opt sis" onclick="tgInviteStart()"><div class="i">'+tgAv(TG.buddy)+'</div><div><div class="t">With '+tgName()+'</div><div class="d">We let her know. You begin at the same moment, and you can add a video call.</div></div></button>';
+    else h+='<button class="tg-opt sis" onclick="'+(S.buddyActive?'show(\'s-buddy-hub\');renderBuddyHub()':'show(\'s-buddy-profile\');renderBuddyProfileForm()')+'"><div class="i">\u273F</div><div><div class="t">With my Ritual Sister</div><div class="d">'+(S.buddyActive?'You are in the matching pool. Your sister appears here once you are paired.':'Find a real woman walking this ritual with you.')+'</div></div></button>';
+    h+='<button class="tg-opt" onclick="tgAlone()"><div class="i">\u2726</div><div><div class="t">Alone, in my quiet</div><div class="d">Just you and your corner today.</div></div></button>';
+    o.innerHTML=h;
+    if(p){var hh=tgHour();o.insertAdjacentHTML('afterend','<div class="tg-hour"><span>Your shared hour<br><b>'+fmt12(hh?tgLocal(hh):'19:00')+'</b> your time</span><input type="time" value="'+(hh?tgLocal(hh):'19:00')+'" onchange="tgSetHour(this.value)"></div>')}})}
+function tgAlone(){TG.mode='alone';tgStop();goStep(1)}
+function tgCancel(){if(TG.inv&&TG.mode==='calling')tgSend({k:'cancel',ref:TG.inv});tgStop();TG.mode='alone';goHome()}
+function tgStop(){clearInterval(TG.wait);clearInterval(TG.poll);TG.wait=TG.poll=null}
+
+/* calling her: two tries, then alone */
+function tgInviteStart(){TG.tries=0;tgCall()}
+function tgCall(){TG.tries++;TG.mode='calling';TG.inv='i'+Date.now();var me=(S.buddyProfile||{}).displayName||'Your sister';
+  tgSend({k:'invite',id:TG.inv,try:TG.tries,name:me});tgPing(me+' is starting her Quiet Abundance ritual. Practise together?');
+  var left=60,b=document.getElementById('tgBody');
+  function draw(){b.innerHTML='<div class="tg-wait"><div class="tg-avs"><div class="tg-av">'+tgAv(null,true)+'</div><div class="tg-av pulse">'+tgAv(TG.buddy)+'</div></div>'+
+    '<div class="tg-ring">Calling '+tgName()+' \u00B7 try '+TG.tries+' of 2</div><div class="tg-wt">Waiting for her to join</div><div class="tg-ws">She gets a note in her app'+(PUSH_KEY?' and on her phone':'')+'. If she does not answer in '+left+' seconds'+(TG.tries<2?', we try once more.':', you begin alone and she sees you were here.')+'</div>'+
+    '<button class="btn btn-ghost" style="width:100%" onclick="tgSend({k:\'cancel\',ref:TG.inv});tgAlone()">Begin alone now</button></div>'}
+  draw();tgStop();
+  TG.wait=setInterval(function(){left--;if(left<=0){tgStop();if(TG.tries<2){b.innerHTML='<div class="tg-wait"><div class="tg-wt">She has not answered yet</div><div class="tg-ws">Trying again&hellip;</div></div>';setTimeout(tgCall,1600)}else tgNoAnswer();return}
+    var r=b.querySelector('.tg-ws');if(r)r.innerHTML='She gets a note in her app'+(PUSH_KEY?' and on her phone':'')+'. If she does not answer in '+left+' seconds'+(TG.tries<2?', we try once more.':', you begin alone and she sees you were here.')},1000);
+  TG.poll=setInterval(function(){tgMsgs(function(L){L.forEach(function(o){if(o.mine||o.ref!==TG.inv)return;
+    if(o.k==='join'){tgStop();tgTogether(o.start||Date.now()+12000)}else if(o.k==='decline'){tgStop();tgNoAnswer(true)}})})},4000)}
+function tgNoAnswer(declined){TG.mode='alone';tgSend({k:'solo'});var b=document.getElementById('tgBody');
+  b.innerHTML='<div class="tg-wait"><div class="tg-avs"><div class="tg-av">'+tgAv(null,true)+'</div></div><div class="tg-wt">'+(declined?tgName()+' can\u2019t join right now':tgName()+' is not free right now')+'</div><div class="tg-ws">Your practice begins alone. She will see you showed up today, and that matters.</div><div class="tg-ring">Starting&hellip;</div></div>';
+  setTimeout(function(){if(document.getElementById('s-together').classList.contains('active'))goStep(1)},3200)}
+
+/* together: same start moment, optional video call, her steps in a small pill */
+function tgRoom(){var d=new Date();return 'https://meet.jit.si/Marmaroph-QuietAbundance-'+String(TG.pair&&TG.pair._id||'sisters').replace(/[^A-Za-z0-9]/g,'').slice(0,16)+'-'+d.getFullYear()+(d.getMonth()+1)+d.getDate()}
+function tgTogether(start){TG.mode='together';TG.call=null;chime(true);var b=document.getElementById('tgBody');
+  b.innerHTML='<div class="tg-wait"><div class="tg-avs"><div class="tg-av">'+tgAv(null,true)+'</div><div class="tg-av">'+tgAv(TG.buddy)+'</div></div><div class="tg-ring">'+tgName()+' is here \u2726</div><div class="tg-wt">You begin together in</div><div class="tg-cd" id="tgCd">10</div>'+
+    '<div class="tg-ws">Breathe. In a moment you both open Space at the same time.</div><button class="btn btn-ghost" style="width:100%" onclick="tgVideo()">&#127909; Add a video call</button></div>';
+  tgStop();TG.wait=setInterval(function(){var s2=Math.ceil((start-Date.now())/1000),c=document.getElementById('tgCd');if(c)c.textContent=Math.max(0,s2);if(s2<=0){tgStop();goStep(1);tgFollow()}},250)}
+function tgVideo(){var u=tgRoom();TG.call=u;tgSend({k:'call',url:u});window.open(u,'_blank','noopener')}
+var STEP_N=['','Space','Symbolism','Grounding','Sense','Share'];
+function tgFollow(){clearInterval(TG.bg2);TG.bg2=setInterval(function(){if(TG.mode!=='together'){clearInterval(TG.bg2);return}
+  tgMsgs(function(L){var st=L.filter(function(o){return !o.mine&&(o.k==='step'||o.k==='done'||o.k==='call')}).pop();if(!st)return;
+    var pill=document.getElementById('tgPill');var call=L.filter(function(o){return !o.mine&&o.k==='call'}).pop();
+    pill.innerHTML='<span>'+tgName()+(st.k==='done'?' marked her day \u2726':st.k==='step'?' \u00B7 S'+st.n+' '+STEP_N[st.n]:' started a video call')+'</span>'+((call&&!TG.call)?'<a href="'+call.url+'" target="_blank" rel="noopener">Join call</a>':'');pill.classList.add('on')})},8000)}
+
+/* answering an invite (she gets it while her app is open, or from the phone notification) */
+function tgListen(){if(!S.buddyActive||!getMemberId())return;tgPair(function(p){if(!p)return;tgCheck();clearInterval(TG.bg);TG.bg=setInterval(tgCheck,20000)})}
+function tgCheck(){if(TG.mode==='calling'||TG.mode==='together')return;tgMsgs(function(L){var now=Date.now();
+  var inv=L.filter(function(o){return !o.mine&&o.k==='invite'&&now-o.at<95000}).pop();if(!inv||TG.answered[inv.id])return;
+  var closed=L.some(function(o){return !o.mine&&o.k==='cancel'&&o.ref===inv.id});if(closed)return;
+  TG.inv=inv.id;document.getElementById('tgInvAv').innerHTML=tgAv(TG.buddy);document.getElementById('tgInvT').textContent=(inv.name||tgName())+' is starting her ritual';
+  document.getElementById('tgInvite').classList.add('on');chime(true);
+  if(document.hidden&&'serviceWorker' in navigator&&window.Notification&&Notification.permission==='granted')navigator.serviceWorker.ready.then(function(r){r.showNotification('Your Ritual Sister is starting',{body:(inv.name||tgName())+' is starting Quiet Abundance. Practise together?',icon:'https://app.marmaroph.com/icon-192.png',tag:'qa-invite',data:{url:location.pathname+'?join=1'}})})})
+  /* shared hour from her side */
+  ;tgMsgs(function(L){var h=L.filter(function(o){return o.k==='hour'}).pop();if(!h||h.mine)return;var mine=tgHour();if(mine&&mine.at>=h.at)return;
+    try{localStorage.setItem('qa_practice_hour',JSON.stringify(h))}catch(e){}tgApplyHour();showToast(tgName()+' set your shared practice hour: '+fmt12(tgLocal(h))+' your time')})}
+function tgAnswer(yes){document.getElementById('tgInvite').classList.remove('on');var id=TG.inv;TG.answered[id]=1;
+  if(!yes){tgSend({k:'decline',ref:id});return}
+  var start=Date.now()+12000;tgSend({k:'join',ref:id,start:start});show('s-together');tgTogether(start)}
+
+/* the shared hour: saved with her time-zone offset, shown in each sister's own time */
+function tgHour(){try{return JSON.parse(localStorage.getItem('qa_practice_hour')||'null')}catch(e){return null}}
+function tgLocal(h){var p=String(h.h||'19:00').split(':'),min=+p[0]*60+(+p[1]||0)+(+h.off||0)-new Date().getTimezoneOffset();min=((min%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')}
+function tgApplyHour(){var h=tgHour();if(!h)return;var t=tgLocal(h),q=remindPrefs();q.enabled=true;q.time=t;try{localStorage.setItem(REMIND_KEY,JSON.stringify(q))}catch(e){}try{renderReminder();scheduleReminder()}catch(e){}}
+function tgSetHour(v,quiet){var h={k:'hour',h:v,off:new Date().getTimezoneOffset(),at:Date.now()};/* off: her getTimezoneOffset, so UTC = hour + off */
+  try{localStorage.setItem('qa_practice_hour',JSON.stringify(h))}catch(e){}tgApplyHour();tgPair(function(p){if(p)tgSend(h)});if(!quiet)showToast('Shared hour set: '+fmt12(v)+'. Your sister gets it in her own time.')}
+
+/* push: subscribe this phone so invites arrive even when the app is closed */
+function tgPushSub(){if(!PUSH_KEY||!('serviceWorker' in navigator)||!window.Notification||Notification.permission!=='granted'||!getMemberId())return;
+  navigator.serviceWorker.ready.then(function(reg){if(!reg.pushManager)return;var k=atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(k.length);for(var i=0;i<k.length;i++)a[i]=k.charCodeAt(i);
+    return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:a}).then(function(sub){return fetch(BUDDY_API+'/pushSubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:getMemberId(),subscription:sub})})})}).catch(function(){})}
+function toggleCk(el){el.classList.toggle('checked');if(el.classList.contains('checked'))chime();var dot=el.querySelector('.ck-dot');if(dot)dot.style.color=el.classList.contains('checked')?'#0a0e27':'transparent'}
+function saveBowl(){if((document.getElementById('bowlOffering')||{}).value)bowlDrop();var t=document.getElementById('bowlOffering').value.trim();if(!t)return;S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block'}
 
 /* ── Breathing ── */
 var bOn=false;
@@ -2282,13 +2597,37 @@ function renderLesson(){
   for(var i=lsList.length-1;i>=0;i--){if(dn>=lsList[i].u){l=lsList[i];idx=i;last=i;break}}
   if(lessonPick!=null&&lessonPick<=last&&lsList[lessonPick]){idx=lessonPick;l=lsList[idx]}
   if(!l){c.innerHTML='<div class="glass-card"><p style="font-size:12px;color:rgba(255,255,255,.5)">Complete the quiz to unlock your first lesson.</p></div>';return}
-  c.innerHTML='<div class="lesson-card"><div class="lc-cat'+(l.bf?' lc-belief':'')+'">'+(l.bf?'BELIEF TO BREAK \u00B7 ':'')+'LESSON '+(idx+1)+' OF '+lsList.length+'</div><div class="lc-title">'+l.t+'</div><div class="lc-body">'+l.b+'</div><div class="lc-quote">"'+l.i+'"</div></div>';
-  if(l.w&&window.QLW){c.querySelector('.lesson-card').insertAdjacentHTML('beforeend',QLW.html(l.w,l.wo));QLW.init(c)}
+  c.innerHTML=lessonStory(l,idx,lsList.length);lessonGo(c,0);
   var dots='<div class="ls-dots">';for(var q=0;q<lsList.length;q++){var un=q<=last;dots+='<button type="button" class="ls-dot'+(q===idx?' on':'')+(un?'':' lock')+(lsList[q].w?' tool':'')+'" '+(un?'onclick="lessonPick='+q+';renderLesson()"':'disabled')+' aria-label="Lesson '+(q+1)+'"></button>'}
   c.insertAdjacentHTML('beforeend',dots+'</div><div class="ls-dots-l">Tap a light to revisit a lesson \u00B7 \u2726 = interactive \u00B7 education, not financial advice</div>');
   document.getElementById('todayAff').textContent='"'+(AFFS[p]||AFFS['2'])+'"';
 }
 
+
+/* ── Interactive lesson: the lesson opens card by card, she pins her takeaway,
+   tries the tool, then flips today's mindset shift ── */
+function lsSplit(b){var t=String(b).replace(/<[^>]+>/g,'').match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g)||[b];var out=[],cur='';
+  t.forEach(function(x){x=x.trim();if(!x)return;if((cur+' '+x).length<150&&cur)cur+=' '+x;else{if(cur)out.push(cur);cur=x}});if(cur)out.push(cur);return out.slice(0,6)}
+function lessonStory(l,idx,n){var parts=lsSplit(l.b),m=MINDSETS[daysDone()%MINDSETS.length],h='';
+  var steps=[];
+  parts.forEach(function(t,i){steps.push('<div class="lx-step" data-k="read"><div class="lx-n">'+(i+1)+' / '+parts.length+'</div><p class="lx-p">'+t+'</p></div>')});
+  steps.push('<div class="lx-step" data-k="pin"><div class="lx-q">Which line do you want to keep?</div><div class="lx-pins">'+parts.map(function(t,i){return '<button type="button" class="lx-pin" data-i="'+i+'">'+t+'</button>'}).join('')+'</div><div class="lx-note" id="lxPinNote"></div></div>');
+  if(l.w&&window.QLW)steps.push('<div class="lx-step" data-k="tool"><div class="lx-q">Try it with your numbers</div><div class="lx-tool">'+QLW.html(l.w,l.wo)+'</div></div>');
+  steps.push('<div class="lx-step" data-k="flip"><div class="lx-q">Today&rsquo;s mindset shift · '+m.cat+'</div><div class="lx-flip" onclick="this.classList.add(\'on\');chime()"><div class="lx-fr"><div class="mp-label">Old belief</div>'+m.old+'<div class="lx-tap">Tap to turn it</div></div><div class="lx-bk"><div class="mp-label">New truth</div>'+m.nw+'</div></div><div class="lx-quote">“'+l.i+'”</div></div>');
+  h='<div class="lesson-card lx"><div class="lc-cat'+(l.bf?' lc-belief':'')+'">'+(l.bf?'BELIEF TO BREAK · ':'')+'LESSON '+(idx+1)+' OF '+n+'</div><div class="lc-title">'+l.t+'</div>'+
+    '<div class="lx-bar"><i></i></div><div class="lx-stage">'+steps.join('')+'</div>'+
+    '<div class="lx-nav"><button type="button" class="lx-prev">&#8592;</button><button type="button" class="btn btn-primary lx-next">Next</button></div></div>';
+  return h}
+function lessonGo(c,k){var card=c.querySelector('.lx');if(!card)return;var st=card.querySelectorAll('.lx-step'),N=st.length;k=Math.max(0,Math.min(N-1,k));card._k=k;
+  st.forEach(function(e,i){e.classList.toggle('on',i===k)});card.querySelector('.lx-bar i').style.width=((k+1)/N*100)+'%';
+  var pv=card.querySelector('.lx-prev'),nx=card.querySelector('.lx-next');pv.style.visibility=k?'visible':'hidden';
+  nx.textContent=k===N-1?'✦ I learned this':'Next';
+  pv.onclick=function(){lessonGo(c,k-1)};
+  nx.onclick=function(){if(k===N-1){chime(true);card.classList.add('lx-done');nx.textContent='✓ Lesson complete';var ld=JSON.parse(localStorage.getItem('qa_ldone')||'{}');ld[S.path+':'+card.querySelector('.lc-title').textContent]=Date.now();try{localStorage.setItem('qa_ldone',JSON.stringify(ld))}catch(e){}return}lessonGo(c,k+1)};
+  if(st[k].getAttribute('data-k')==='tool'&&window.QLW&&!st[k]._init){st[k]._init=1;QLW.init(st[k])}
+  card.querySelectorAll('.lx-pin').forEach(function(b){b.onclick=function(){card.querySelectorAll('.lx-pin').forEach(function(x){x.classList.toggle('on',x===b)});chime();
+    var pins=JSON.parse(localStorage.getItem('qa_pins')||'[]');pins.push({t:b.textContent,l:card.querySelector('.lc-title').textContent,d:Date.now()});try{localStorage.setItem('qa_pins',JSON.stringify(pins.slice(-60)))}catch(e){}
+    var nt=card.querySelector('#lxPinNote');if(nt)nt.textContent='✦ Kept. You will find it in My Progress.'}})}
 /* ONE mindset pair per day (rotating) */
 function renderTodayMindset(){
   var c=document.getElementById('todayMindset');if(!c)return;
@@ -2307,7 +2646,7 @@ function saveExpRefl(){var ans=document.getElementById('expAns').value.trim();if
 function renderExpList(){var c=document.getElementById('expList');if(!c)return;c.innerHTML=S.exp.slice().reverse().slice(0,5).map(function(e){return '<div class="expense-row"><div><div class="expense-name">'+e.d+'</div></div><div style="text-align:right"><div class="expense-amt">$'+e.a.toLocaleString()+'</div><div class="expense-date">'+e.dt+'</div></div></div>'}).join('')}
 
 /* ── Mark day ── */
-function markDay(){var dn=daysDone(),ix=Math.min(dn,TOTAL()-1);if(S.days[ix])return;S.days[ix]=true;sv();buildCal('calSeed');var btn=document.getElementById('markBtn');btn.textContent='✓ Day '+(ix+1)+' is yours';btn.style.opacity='.65';document.getElementById('markMsg').style.display='block';document.getElementById('markMsg').textContent='✦ Day '+(ix+1)+' marked.'}
+function markDay(){chime(true);if(TG.mode==='together')tgSend({k:'done'});var dn=daysDone(),ix=Math.min(dn,TOTAL()-1);if(S.days[ix])return;saveDailyCheck(ix);S.days[ix]=true;sv();buildCal('calSeed');var btn=document.getElementById('markBtn');btn.textContent='✓ Day '+(ix+1)+' is yours';btn.style.opacity='.65';document.getElementById('markMsg').style.display='block';document.getElementById('markMsg').textContent='✦ Day '+(ix+1)+' marked.'}
 function doRSVP(){S.rsvp=true;sv();var b=document.getElementById('rsvpBtn');b.textContent='✓ RSVP Confirmed';b.style.opacity='.65';b.onclick=null}
 var timerInt=null;
 function startTimer(){var t=document.getElementById('cdNum');if(!t)return;if(timerInt)clearInterval(timerInt);function tick(){var now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,0,20,0,0),diff=Math.max(0,end-now),d=Math.floor(diff/86400000);t.textContent=d}tick();timerInt=setInterval(tick,60000)}
@@ -2403,7 +2742,7 @@ function closeTool(){
   ov.classList.remove('open');
   var fr=document.getElementById('toolFrame');
   setTimeout(function(){fr.src='about:blank'},400);
-  try{renderPlanBox()}catch(e){}
+  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}
 }
 
 /* ── Listen for level-up from finance tracker iframe ── */
@@ -2543,6 +2882,7 @@ function renderBuddyProfileForm(){
     if(p.callPref){_buddyCallPref=p.callPref;setBuddyCallPref(p.callPref);}
     if(p.guidelinesAccepted)document.getElementById('bpGuidelines').checked=true;
   }
+  var hh=tgHour();var bh=document.getElementById('bpHour');if(bh)bh.value=hh?tgLocal(hh):'19:00';
 }
 function setBuddyCallPref(v){
   _buddyCallPref=v;
@@ -2578,6 +2918,7 @@ function saveBuddyProfile(){
   if(!guidelines){if(errEl){errEl.textContent='Please accept the community guidelines.';errEl.style.display='block';}return;}
   var profile={displayName:name,city:city,country:country,timezone:tz,interestTags:tags,lifeStage:lifeStage,callPref:_buddyCallPref,bio:bio,photo:S.buddyPhotoData||'',guidelinesAccepted:true};
   S.buddyProfile=profile;S.buddyActive=true;sv();
+  var bh=document.getElementById('bpHour');if(bh&&bh.value)tgSetHour(bh.value,true);
   var btn2=document.getElementById('bpSubmitBtn');if(btn2){btn2.textContent='Saving...';btn2.disabled=true;}
   var mid=getMemberId();
   if(mid){
@@ -2644,7 +2985,7 @@ function loadBuddyMessages(){
   fetch(BUDDY_API+'/buddyMessages?pairId='+_buddyPair._id+'&memberId='+mid+'&limit=20').then(function(r){return r.json()}).then(function(d){
     var c=document.getElementById('buddyChatMessages');if(!c)return;
     if(!d.messages||d.messages.length===0){c.innerHTML='<p style="text-align:center;font-size:11px;color:rgba(255,255,255,.3);padding:20px 0">Start the conversation! Say hello to your buddy.</p>';return;}
-    var html='';d.messages.reverse().forEach(function(m){
+    var html='';d.messages.reverse().filter(function(m){return !tgIs(m)}).forEach(function(m){
       var mine=m.fromMember===mid;var align=mine?'flex-end':'flex-start';
       var bg=mine?'rgba(176,143,212,.15)':'rgba(44,62,80,.3)';var border=mine?'rgba(176,143,212,.2)':'rgba(255,255,255,.08)';
       if(m.type==='feeling'){html+='<div style="text-align:center;padding:6px 0"><span style="font-size:10px;color:rgba(176,143,212,.5)">'+(mine?'You':(_buddyProfile&&_buddyProfile.displayName||'Buddy'))+' felt '+m.text+'</span></div>';}
@@ -2769,7 +3110,7 @@ function refreshLedgerCards(){
       '<div><b>3</b><span>questions</span></div><div><b>4</b><span>levels</span></div><div><b>1</b><span>goal each</span></div>';
   });
 }
-document.addEventListener('DOMContentLoaded',function(){renderPlanBox();refreshLedgerCards();renderSpaceCard();refreshBeginLock();initMethodReveal();renderReminder();scheduleReminder()});
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){tgListen();tgPushSub();if(/[?&]join=1/.test(location.search))setTimeout(tgCheck,1500)},800);renderPlanBox();refreshLedgerCards();renderSpaceCard();refreshBeginLock();initMethodReveal();renderReminder();scheduleReminder()});
 (function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(function(){renderPlanBox();refreshLedgerCards();renderSpaceCard();if(document.getElementById('s-r1').classList.contains('active'))loadBeforePhoto()},450)}}})();
 window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
 </script>

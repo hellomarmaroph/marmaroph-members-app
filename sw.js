@@ -1,4 +1,4 @@
-var CACHE = 'marmaroph-v193';
+var CACHE = 'marmaroph-v194';
 
 self.addEventListener('install', function(e) {
   e.waitUntil(
@@ -21,8 +21,33 @@ self.addEventListener('activate', function(e) {
   );
 });
 
+// A Ritual Sister invite pushed from the server while the app is closed
+self.addEventListener('push', function(e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Your Ritual Sister is starting', {
+    body: d.body || 'Practise together now?',
+    icon: 'https://app.marmaroph.com/icon-192.png',
+    tag: d.tag || 'qa-invite',
+    renotify: true,
+    data: { url: d.url || './marmaroph-ritual-quiet-abundance.html?join=1' }
+  }));
+});
+
 self.addEventListener('notificationclick', function(e) {
   e.notification.close();
+  var target = e.notification.data && e.notification.data.url;
+  if (target) {
+    e.waitUntil(clients.matchAll({type: 'window'}).then(function(list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].url.indexOf('quiet-abundance') !== -1 && 'navigate' in list[i]) {
+          return list[i].navigate(target).then(function(c) { return c && c.focus(); });
+        }
+      }
+      return clients.openWindow(target);
+    }));
+    return;
+  }
   e.waitUntil(
     clients.matchAll({type: 'window'}).then(function(list) {
       for (var i = 0; i < list.length; i++) {
