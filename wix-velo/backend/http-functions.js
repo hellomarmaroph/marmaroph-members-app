@@ -175,3 +175,16 @@ export async function post_memberProgress(request) {
 export function options_memberProgress(request) {
   return ok({ headers: { "Access-Control-Allow-Origin": "https://app.marmaroph.com", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" }, body: {} });
 }
+
+// ── Ritual Sister invite code + stats, from Stripe ──
+// GET /_functions/sisterCode?email=...
+import { sisterStats } from 'backend/sisters';
+export async function get_sisterCode(request) {
+  try {
+    const email = String(request.query.email || '').toLowerCase();
+    if (!email) return notFound({ headers: APP_ORIGIN, body: { error: 'email required' } });
+    return ok({ headers: APP_ORIGIN, body: await sisterStats(email) });
+  } catch (err) {
+    return serverError({ headers: APP_ORIGIN, body: { error: err.message } });
+  }
+}

@@ -1493,6 +1493,7 @@
 
 </style>
 <script src="quiz-bank.js"></script>
+<script src="sister-code.js"></script>
 </head>
 <body>
 
@@ -3239,7 +3240,7 @@ function mmInstallApp(){
     + '<button class="sis-btn" onclick="this.closest(\'.wi-steps\').remove()">Got it</button></div>';
   document.body.appendChild(o);
 }
-function mmReferralCode(){ var mid = memberData.memberId || ''; return mid ? 'MARMA-' + mid.substring(0,6).toUpperCase() : ''; }
+function mmReferralCode(){ return mmSisterCode(memberData.loginEmail || ''); }
 function mmReferralLink(code){ return 'https://app.marmaroph.com/quiz.html?ref=' + encodeURIComponent(code); }
 function mmShowWelcomeIn(slug){
   if (document.getElementById('welcomeIn')) return;
@@ -3642,7 +3643,6 @@ function loadDashboard() {
       try { localStorage.setItem('marmaroph_dashboard', JSON.stringify(d)); } catch(e) {}
       applyDashboard(d);
       autoOpenRitualIfNeeded(d);
-      if (justPaid) setTimeout(function(){ mmShowWelcomeIn(paidRitual || (d.progress && d.progress.currentRitual)); }, 700);
     });
   }).catch(function(err){
     console.error('Dashboard load error:', err);
@@ -4808,20 +4808,16 @@ function openPortal(){var btn=document.getElementById('portalBtn');btn.textConte
 function submitPost(){var input=document.getElementById('cmPostInput');var text=input.value.trim();if(!text)return;fetch(API+'/communityPost',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,memberName:(memberData.firstName||'')+' '+(memberData.lastName||'').charAt(0)+'.',text:text,ritual:'',dayNumber:0})}).then(function(){input.value='';}).catch(function(err){console.error(err);});}
 
 function initReferral() {
-  var mid = memberData.memberId || '';
-  if (!mid) return;
   var code = mmReferralCode();
+  if (!code) return;
   ['referralCode','referralCode2'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = code; });
-  fetch(API+'/referralStats?memberId='+mid).then(function(r){return r.json();}).then(function(d){
-    if (d && (d.invited || d.joined || d.monthsEarned)) {
-      ['','2'].forEach(function(sx){
-        var stats = document.getElementById('referralStats'+sx);
-        if (stats) stats.style.display = 'flex';
-        var s = document.getElementById('refSent'+sx); if(s) s.textContent = d.invited || 0;
-        var j = document.getElementById('refJoined'+sx); if(j) j.textContent = d.joined || 0;
-        var e = document.getElementById('refEarned'+sx); if(e) e.textContent = d.monthsEarned || 0;
-      });
-    }
+  fetch(API + '/sisterCode?email=' + encodeURIComponent(memberData.loginEmail)).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
+    if (!d || d.code === undefined) return;
+    ['','2'].forEach(function(sx){
+      var j = document.getElementById('refJoined'+sx); if (j) j.textContent = d.joined || 0;
+      var e = document.getElementById('refEarned'+sx); if (e) e.textContent = d.monthsEarned || 0;
+      var s2 = document.getElementById('refSent'+sx); if (s2) s2.textContent = Math.max(d.joined || 0, +(localStorage.getItem('mm_invites_sent') || 0));
+    });
   }).catch(function(){});
 }
 
@@ -4844,6 +4840,7 @@ function copyReferralCode2() {
 function shareReferral(method) {
   var code = mmReferralCode() || (document.getElementById('referralCode2') || {}).value || '';
   var link = mmReferralLink(code);
+  try { localStorage.setItem('mm_invites_sent', String(+(localStorage.getItem('mm_invites_sent') || 0) + 1)); } catch(e) {}
   var msg = 'Join me in The Sanctuary Club by Marmaroph, a monthly home ritual for women. Use my code ' + code + ': your first month is free, I get one too, and we become Ritual Sisters. ' + link;
   if (method === 'whatsapp') {
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
