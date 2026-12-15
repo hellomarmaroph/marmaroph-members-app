@@ -651,6 +651,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
         <div class="quiz-opt" onclick="qa(4,'worship',this)"><div class="quiz-opt-h">It's never enough</div><div class="quiz-opt-d">If I had more, everything would be fine.</div></div>
         <div class="quiz-opt" onclick="qa(4,'status',this)"><div class="quiz-opt-h">Fine, as long as it looks good</div><div class="quiz-opt-d">I care what my life looks like to others.</div></div>
         <div class="quiz-opt" onclick="qa(4,'vigil',this)"><div class="quiz-opt-h">In control, but tense</div><div class="quiz-opt-d">I watch every coin and struggle to enjoy it.</div></div>
+        <div class="quiz-opt" onclick="qa(4,'grow',this)"><div class="quiz-opt-h">Fine, I feel good</div><div class="quiz-opt-d">I have savings and I want to start making them grow.</div></div>
       </div>
     </div>
     <div class="quiz-step" id="qs5">
@@ -661,6 +662,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
         <div class="quiz-opt" onclick="qa(5,'worship',this)"><div class="quiz-opt-h">Treat myself, I deserve it</div><div class="quiz-opt-d">A little joy now, I'll sort it later.</div></div>
         <div class="quiz-opt" onclick="qa(5,'status',this)"><div class="quiz-opt-h">Upgrade something</div><div class="quiz-opt-d">The bag, the dinner, the trip people will see.</div></div>
         <div class="quiz-opt" onclick="qa(5,'vigil',this)"><div class="quiz-opt-h">Hide it away</div><div class="quiz-opt-d">Save it all, just in case.</div></div>
+        <div class="quiz-opt" onclick="qa(5,'grow',this)"><div class="quiz-opt-h">I save 10% or more</div><div class="quiz-opt-d">I put it aside first, and the rest I enjoy.</div></div>
       </div>
     </div>
     <div class="quiz-step" id="qs6">
@@ -1572,7 +1574,8 @@ var MP={
   avoid:{n:'The Avoider',ic:'\uD83D\uDE48',d:'Money feels heavy, so you look away and hope it sorts itself out.'},
   worship:{n:'The Dreamer',ic:'\uD83C\uDF19',d:'You believe more money would fix everything, so it never feels like enough.'},
   status:{n:'The Performer',ic:'\uD83D\uDC8E',d:'Money is how you show you are doing well. What people see matters.'},
-  vigil:{n:'The Guardian',ic:'\uD83D\uDEE1',d:'You save and watch every coin, and find it hard to enjoy any of it.'}
+  vigil:{n:'The Guardian',ic:'\uD83D\uDEE1',d:'You save and watch every coin, and find it hard to enjoy any of it.'},
+  grow:{n:'The Builder',ic:'\uD83C\uDF31',d:'You feel calm about money and you have a base. Now you are ready to make it grow.'}
 };
 var MO={
   silent:{ic:'\uD83E\uDD10',t:'A home where money was silent or caused fights. You learned that looking at money is dangerous.'},
@@ -1582,11 +1585,11 @@ var MO={
   open:{ic:'\uD83C\uDF3F',t:'A home that spoke about money calmly. Your pattern came later: from friends, work or a hard season.'}
 };
 function calcPattern(){
-  var sc={avoid:0,worship:0,status:0,vigil:0};
+  var sc={avoid:0,worship:0,status:0,vigil:0,grow:0};
   if(sc[qA[4]]!==undefined)sc[qA[4]]+=2;if(sc[qA[5]]!==undefined)sc[qA[5]]+=2;
   var o={silent:'avoid',scarce:'vigil',shown:'status',tight:'vigil',open:null}[qA[6]];if(o)sc[o]+=1;
   if(qA[1]==='debt'){sc.avoid+=.5;sc.worship+=.5}
-  var top='avoid';Object.keys(sc).forEach(function(k){if(sc[k]>sc[top])top=k});
+  var top=sc[qA[4]]!==undefined?qA[4]:'avoid';Object.keys(sc).forEach(function(k){if(sc[k]>sc[top])top=k});
   var tot=0;Object.keys(sc).forEach(function(k){tot+=sc[k]});
   var pct={};Object.keys(sc).forEach(function(k){pct[k]=tot?Math.round(sc[k]/tot*100):0});
   return {key:top,pct:pct,origin:qA[6]||'open'};
@@ -1595,8 +1598,8 @@ function renderPattern(){
   var box=document.getElementById('qpBox');if(!box)return;
   var m=S.money;
   if(!m||!MP[m.key]){box.innerHTML='<div class="qp-k">Your relationship with money</div><div class="qp-d" style="margin-bottom:12px">Three more questions reveal your money pattern and where it comes from.</div><button type="button" class="qp-cta" onclick="startPattern()">Discover my money pattern \u2726</button>';return}
-  var P=MP[m.key],O=MO[m.origin]||MO.open,names={avoid:'Avoider',worship:'Dreamer',status:'Performer',vigil:'Guardian'};
-  var bars=['avoid','worship','status','vigil'].map(function(k){return '<div class="qp-bar'+(k===m.key?' me':'')+'"><span>'+names[k]+'</span><div class="tr"><i style="--w:'+Math.max(4,m.pct[k]||0)+'%"></i></div></div>'}).join('');
+  var P=MP[m.key],O=MO[m.origin]||MO.open;if(m.key==='grow'&&m.origin==='open')O={ic:O.ic,t:'A home that spoke about money calmly. You carried that calm with you, and now it becomes growth.'};var names={avoid:'Avoider',worship:'Dreamer',status:'Performer',vigil:'Guardian',grow:'Builder'};
+  var bars=['avoid','worship','status','vigil','grow'].map(function(k){return '<div class="qp-bar'+(k===m.key?' me':'')+'"><span>'+names[k]+'</span><div class="tr"><i style="--w:'+Math.max(4,m.pct[k]||0)+'%"></i></div></div>'}).join('');
   box.innerHTML='<div class="qp-k">Your relationship with money today</div>'+
     '<div class="qp-head"><div class="qp-ico">'+P.ic+'</div><div><div class="qp-n">'+P.n+'</div><div class="qp-d">'+P.d+'</div></div></div>'+
     '<div class="qp-bars">'+bars+'</div>'+
