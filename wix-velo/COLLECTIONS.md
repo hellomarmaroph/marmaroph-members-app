@@ -172,3 +172,20 @@ Go to: Wix Editor → CMS → Add Collection for each.
 |-------|-----|------|-------|
 | Contact | contact | Text | e.g. Instagram handle |
 | Share Contact | shareContact | Boolean | Default false. Only shown in circles when true |
+
+## MemberProgress (existing collection, used by memberDashboard)
+
+Added field `email` (TEXT, lowercase subscription email) so `memberProgress` can find a member by email
+when her Wix member ID is not known. Completed rituals live in `completedRituals` (ARRAY).
+
+## Referrals (existing collection)
+
+`backend/sisters.js` writes one row per friend who joins with a Sister code:
+kind = "sister_invite", code, referrerEmail, friendEmail, friendSubscriptionId, status ("joined" or "rewarded").
+
+## Stripe (set up 15 Dec 2026)
+
+- Coupon `SISTERINVITE`: 100% off the first invoice, for the friend.
+- Coupon `SISTERREWARD`: 100% off one invoice, added to the inviter's subscription.
+- One promotion code per member, `MARMA-XXXXXX` = sister-code.js formula on her subscription email,
+  metadata owner_email / owner_customer. New members get theirs from the webhook (onCheckoutCompleted).

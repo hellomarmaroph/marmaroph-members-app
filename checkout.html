@@ -1184,6 +1184,11 @@ var appliedPromo = null; // { code, type, discountPercent, description }
 var currentStep = 0;
 
 var urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('success') === 'true') {
+  var _goApp = 'https://app.marmaroph.com/?checkout=success' + (urlParams.get('email') ? '&email=' + encodeURIComponent(urlParams.get('email')) : '') + (urlParams.get('ritual') ? '&ritual=' + encodeURIComponent(urlParams.get('ritual')) : '');
+  try { window.top.location.href = _goApp; } catch(e) { window.location.href = _goApp; }
+}
+try { var _ref = urlParams.get('ref'); if (_ref) localStorage.setItem('mm_ref', _ref.toUpperCase()); } catch(e) {}
 var ritualSlug = urlParams.get('ritual') || 'mindful-eating';
 var ritualConfig = null;
 
@@ -1465,7 +1470,7 @@ function updatePriceDisplay() {
   var discount = getSubscriptionDiscount();
   var subDisplay = discount > 0 ? '$0.00' : '$' + SUBSCRIPTION_PRICE.toFixed(2);
   var breakdown = 'Subscription: ' + subDisplay + '/month';
-  if (appliedPromo && appliedPromo.type === 'first_month_free') {
+  if (appliedPromo && (appliedPromo.type === 'first_month_free' || appliedPromo.type === 'referral')) {
     breakdown = 'Subscription: $0.00 first month (then $' + SUBSCRIPTION_PRICE.toFixed(2) + '/month)';
   } else if (appliedPromo && appliedPromo.type === 'two_weeks_free') {
     breakdown = 'Subscription: FREE for 2 weeks (then $' + SUBSCRIPTION_PRICE.toFixed(2) + '/month)';
@@ -1490,6 +1495,10 @@ function applyPromoCode() {
   }
 
   var promo = PROMO_CODES[code];
+  // A Sister's invite code (MARMA-XXXXXX): first month free, and the sister who invited her earns a month too
+  if (!promo && /^MARMA-[A-Z0-9]{6}$/.test(code)) {
+    promo = { type: 'referral', discountPercent: 100, description: 'Invited by a Sister: your first month is free' };
+  }
   if (promo && promo.alias) {
     code = promo.alias;
     promo = PROMO_CODES[code];
@@ -1911,6 +1920,8 @@ function populateSummary() {
     note = 'Founding member: subscription is free forever.';
   } else if (appliedPromo && appliedPromo.type === 'first_month_free') {
     note = 'Founding Sister: first month free. Then $29/month, locked for life. Cancel anytime.';
+  } else if (appliedPromo && appliedPromo.type === 'referral') {
+    note = 'Invited by a Sister: first month free. Then $29/month. Cancel anytime.';
   } else if (appliedPromo && appliedPromo.type === 'two_weeks_free') {
     note = 'Free 2-week trial. Subscription starts at $29/month after 14 days.';
   } else {
@@ -2060,7 +2071,8 @@ window.addEventListener('load', function() {
     if (waField && !waField.value) waField.value = urlWa;
   }
   // Auto-apply promo code from URL parameter
-  var urlPromo = urlParams.get('promo') || urlParams.get('code') || '';
+  var urlPromo = urlParams.get('promo') || urlParams.get('code') || urlParams.get('ref') || '';
+  if (!urlPromo) { try { urlPromo = localStorage.getItem('mm_ref') || ''; } catch(e) {} }
   if (urlPromo) {
     var promoInput = document.getElementById('promoInput');
     if (promoInput) {

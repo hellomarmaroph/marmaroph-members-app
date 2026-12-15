@@ -1414,7 +1414,86 @@
   .sis-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
   .sis-tags span { padding: 5px 12px; border-radius: 20px; font-size: 10px; border: 1px solid rgba(243,212,142,.3); color: rgba(253,248,239,.8); }
 
+  /* Welcome after payment */
+  .wi { position: fixed; inset: 0; z-index: 9500; background: radial-gradient(120% 80% at 50% 0%, #0a4a50 0%, #03292d 55%, #021c1f 100%); overflow-y: auto; opacity: 0; transition: opacity .5s; }
+  .wi.on { opacity: 1; }
+  .wi-in { max-width: 440px; margin: 0 auto; padding: calc(env(safe-area-inset-top,0px) + 46px) 22px 60px; text-align: center; color: #fdf8ef; }
+  .wi h2 { font-family: var(--fh); font-weight: 400; font-size: 34px; margin: 8px 0 18px; }
+  .wi h2 em { background: linear-gradient(120deg,#f3d48e,#e0a98a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .wi-card { text-align: left; margin-top: 12px; padding: 18px; border-radius: 22px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(224,185,138,.22); }
+  .wi-card .sis-btn { margin-top: 12px; width: 100%; }
+  .wi-unlock { display: flex; gap: 14px; align-items: center; border-color: rgba(243,212,142,.5); box-shadow: 0 0 40px rgba(243,212,142,.12); }
+  .wi-ic { width: 58px; height: 58px; flex-shrink: 0; border-radius: 50%; overflow: hidden; border: 1px solid rgba(243,212,142,.5); }
+  .wi-unlock small { display: block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #a6e8c2; }
+  .wi-unlock b { display: block; font-family: var(--fh); font-style: italic; font-weight: 400; font-size: 24px; color: #f3d48e; }
+  .wi-unlock span, .wi-row span { font-size: 11.5px; line-height: 1.6; color: rgba(233,226,210,.7); }
+  .wi-row { display: flex; gap: 12px; align-items: flex-start; }
+  .wi-row i { font-style: italic; font-family: var(--fh); width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(243,212,142,.45); color: #f3d48e; }
+  .wi-row b { display: block; font-weight: 500; font-size: 13.5px; margin-bottom: 2px; }
+  .wi-card .inv-code { margin-top: 12px; }
+  .wi-go { margin-top: 22px; width: 100%; padding: 15px 22px; }
+  .wi-later { margin-top: 12px; background: none; border: 0; color: rgba(233,226,210,.6); font-family: var(--fb); font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer; }
+  .wi-steps { position: fixed; inset: 0; z-index: 9600; background: rgba(1,20,22,.7); backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; }
+  .wi-steps-card { width: 100%; max-width: 480px; padding: 26px 22px calc(env(safe-area-inset-bottom,0px) + 28px); border-radius: 28px 28px 0 0; background: linear-gradient(180deg,#06393e,#03292d); border-top: 1px solid rgba(243,212,142,.35); color: #fdf8ef; }
+  .wi-steps-card h4 { font-family: var(--fh); font-style: italic; font-weight: 400; font-size: 26px; margin: 4px 0 14px; }
+  .wi-step { display: flex; gap: 12px; align-items: center; margin: 10px 0; font-size: 13px; color: rgba(253,248,239,.85); }
+  .wi-step i { font-style: italic; font-family: var(--fh); width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(243,212,142,.45); color: #f3d48e; }
+  .wi-step b { color: #f3d48e; font-weight: 500; }
+  .wi-note { font-size: 11px; color: rgba(233,226,210,.55); }
+  .wi-steps-card .sis-btn { width: 100%; margin-top: 16px; }
+
+  /* ===== Next-ritual quiz: ivory, flowers, gold ===== */
+  #sec-quiz.qz { background: radial-gradient(120% 70% at 50% 0%, #fffdf8 0%, #f7f1e6 55%, #efe6d6 100%) !important; z-index: 5; }
+  .qz-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .qz-aura { position: absolute; left: 50%; top: 22%; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(243,212,142,.32), rgba(246,188,205,.14) 45%, transparent 70%); filter: blur(10px); animation: qzAura 12s ease-in-out infinite; }
+  @keyframes qzAura { 0%,100% { transform: scale(1) translateY(0); opacity: .9; } 50% { transform: scale(1.12) translateY(20px); opacity: .6; } }
+  .qz-fl { position: absolute; opacity: .78; filter: drop-shadow(0 10px 18px rgba(120,60,80,.12)); transform-origin: top center; animation: qzSway 10s ease-in-out infinite; }
+  .qz-fl1 { width: 150px; left: -46px; top: -24px; }
+  .qz-fl2 { width: 190px; right: -60px; bottom: 90px; transform-origin: bottom center; animation-duration: 12s; animation-delay: -5s; }
+  .qz-fl3 { width: 120px; left: -50px; bottom: 300px; transform: scaleX(-1) rotate(160deg); opacity: .45; animation-delay: -3s; }
+  @keyframes qzSway { 0%,100% { rotate: -2deg; } 50% { rotate: 3deg; } }
+  .qz-pt { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 60% 40% 60% 40%; background: radial-gradient(circle at 30% 30%, #fbd3de, #e89ab0); opacity: 0; animation: qzFall 16s linear infinite; }
+  @keyframes qzFall { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 8% { opacity: .75; } 100% { opacity: 0; transform: translate(60px, 110vh) rotate(420deg); } }
+  .qz-in { position: relative; z-index: 2; padding-bottom: 130px !important; max-width: 560px; margin: 0 auto; }
+  .qz-top { display: flex; justify-content: space-between; align-items: center; padding-top: 6px; }
+  .qz-back { background: rgba(255,255,255,.55); border: 1px solid rgba(176,122,69,.22); border-radius: 30px; padding: 8px 16px; font-family: var(--fb); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: #6d5a3f; backdrop-filter: blur(8px); cursor: pointer; }
+  .qz-kick { font-family: var(--fh); font-style: italic; font-size: 16px; color: #b07a45; }
+  .qz-eyebrow { display: flex; align-items: center; gap: 12px; margin: 26px 0 10px; font-family: var(--fb); font-size: 9.5px; letter-spacing: 2.4px; text-transform: uppercase; color: #5e8f97; }
+  .qz-eyebrow i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(176,122,69,.35), transparent); }
+  .qz-eyebrow span:last-child { color: #b07a45; }
+  .qz-prog { height: 2px; border-radius: 2px; background: rgba(176,122,69,.14); overflow: hidden; }
+  .qz-prog b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #e0a98a, #c9965f, #f3d48e); transition: width .6s cubic-bezier(.2,.8,.2,1); box-shadow: 0 0 10px rgba(243,212,142,.8); }
+  .qz-stage { margin-top: 22px; }
+  .qz-q { font-family: var(--fh); font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.22; text-align: center; color: #0c3338; margin: 0 0 10px; }
+  .qz-hint { text-align: center; font-size: 12px; line-height: 1.6; color: rgba(12,51,56,.55); margin: 0 auto 22px; max-width: 340px; }
+  .qz-stage.in .qz-q, .qz-stage.in .qz-hint { animation: qzRise .6s cubic-bezier(.2,.8,.2,1) both; }
+  .qz-stage.in .qz-hint { animation-delay: .08s; }
+  @keyframes qzRise { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  .qz-opts { display: flex; flex-direction: column; gap: 10px; }
+  #sec-quiz .qz-opt { display: flex !important; gap: 14px; align-items: flex-start; text-align: left; padding: 16px 18px !important; border-radius: 22px !important; background: linear-gradient(160deg, rgba(255,255,255,.88), rgba(255,255,255,.62)) !important; border: 1px solid rgba(255,255,255,.95) !important; box-shadow: 0 10px 26px rgba(120,80,50,.08), inset 0 0 0 1px rgba(176,122,69,.08) !important; backdrop-filter: blur(12px); transition: transform .3s, box-shadow .3s, background .3s !important; }
+  .qz-stage.in .qz-opt { animation: qzRise .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.14s + var(--d)); }
+  #sec-quiz .qz-opt:active { transform: scale(.985); }
+  #sec-quiz .qz-opt em { font-family: var(--fh); font-style: italic; font-size: 15px; color: #b07a45; width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(176,122,69,.35); display: flex; align-items: center; justify-content: center; margin-top: 1px; transition: all .3s; }
+  #sec-quiz .qz-opt b { display: block; font-weight: 500; font-size: 13.5px; line-height: 1.45; color: #0c3338; }
+  #sec-quiz .qz-opt small { display: block; font-size: 11.5px; line-height: 1.5; color: rgba(12,51,56,.55); margin-top: 3px; }
+  #sec-quiz .qz-opt.selected { background: linear-gradient(135deg, rgba(243,212,142,.38), rgba(255,255,255,.85)) !important; box-shadow: 0 12px 30px rgba(201,150,95,.25), inset 0 0 0 1px rgba(201,150,95,.55) !important; }
+  #sec-quiz .qz-opt.selected em { background: linear-gradient(135deg,#f3d48e,#c9965f); color: #fff; border-color: transparent; }
+  .qz-msg { text-align: center; font-family: var(--fh); font-style: italic; font-size: 14px; color: #b07a45; margin-top: 18px; }
+  .qz-res { text-align: center; padding-top: 26px; }
+  .qz-res.in { animation: qzRise .7s cubic-bezier(.2,.8,.2,1) both; }
+  .qz-res .sis-k { color: #b07a45; }
+  .qz-res-t { font-family: var(--fh); font-weight: 400; font-size: 36px; line-height: 1.15; color: #0c3338; margin: 8px 0 10px; }
+  .qz-res-t em { background: linear-gradient(120deg,#b07a45,#e0a98a,#c9965f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .qz-res-p { display: inline-block; padding: 6px 16px; border-radius: 20px; background: rgba(255,255,255,.7); border: 1px solid rgba(176,122,69,.25); font-family: var(--fb); font-size: 9.5px; letter-spacing: 1.6px; text-transform: uppercase; color: #6d5a3f; }
+  .qz-uni { margin: 16px -14px 6px; border-radius: 28px; overflow: hidden; }
+  .qz-res-d { font-size: 12.5px; line-height: 1.75; color: rgba(12,51,56,.65); max-width: 380px; margin: 14px auto 4px; }
+  .qz-res-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 20px; }
+  .qz-cta { width: 100%; max-width: 330px; border: 0; border-radius: 30px; padding: 15px 22px; background: linear-gradient(120deg,#044147,#0a6b72); color: #fdf8ef; font-family: var(--fb); font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; box-shadow: 0 12px 30px rgba(4,65,71,.25); cursor: pointer; }
+  .qz-ghost { background: none; border: 0; font-family: var(--fb); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(12,51,56,.5); cursor: pointer; padding: 8px; }
+
 </style>
+<script src="quiz-bank.js"></script>
+<script src="sister-code.js"></script>
 </head>
 <body>
 
@@ -2069,52 +2148,50 @@
     </div>
 
     <!-- ═══ QUIZ ═══ -->
-    <div class="section" id="sec-quiz" style="background:linear-gradient(180deg,#faf8f4 0%,#f3efe7 100%);z-index:5">
-      <div class="content-area" style="position:relative;overflow:hidden;padding-bottom:120px">
-        <!-- Decorative flowers (bougainvillea top-left, hydrangea bottom-right) -->
-        <img src="img/boug.png" style="position:absolute;width:120px;left:-36px;top:-18px;opacity:0.55;pointer-events:none;animation:sway 9s ease-in-out infinite;transform-origin:top center;z-index:1" alt="">
-        <img src="img/hydrangea.png" style="position:absolute;width:140px;right:-36px;bottom:80px;opacity:0.55;pointer-events:none;animation:sway 9s ease-in-out infinite;animation-delay:-5s;transform:scaleX(-1);transform-origin:top center;z-index:1" alt="">
-
-        <!-- Header -->
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <button class="btn-ghost" onclick="navigate('rituals')" style="padding:8px 16px;font-size:11px;border-color:rgba(4,65,71,0.15);color:rgba(4,65,71,0.55)">&#8592; Sanctuary</button>
-          <span style="font-family:var(--fh);font-size:13px;font-weight:500;color:var(--gold)">Next ritual</span>
+    <div class="section qz" id="sec-quiz">
+      <div class="qz-bg" aria-hidden="true">
+        <div class="qz-aura"></div>
+        <img class="qz-fl qz-fl1" src="img/boug.png" alt="">
+        <img class="qz-fl qz-fl2" src="img/hydrangea.png" alt="">
+        <img class="qz-fl qz-fl3" src="img/boug.png" alt="">
+        <i class="qz-pt" style="left:12%;animation-delay:0s"></i><i class="qz-pt" style="left:38%;animation-delay:-4s"></i><i class="qz-pt" style="left:64%;animation-delay:-8s"></i><i class="qz-pt" style="left:84%;animation-delay:-2s"></i><i class="qz-pt" style="left:26%;animation-delay:-11s"></i><i class="qz-pt" style="left:74%;animation-delay:-6s"></i>
+      </div>
+      <div class="content-area qz-in">
+        <div class="qz-top">
+          <button class="qz-back" onclick="qzBack()">&#8592; <span id="qzBackLbl">Sanctuary</span></button>
+          <span class="qz-kick">Your next ritual</span>
         </div>
 
-        <!-- Rule label -->
-        <div style="display:flex;align-items:center;gap:14px;justify-content:center;margin:16px 0 6px">
-          <div style="flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(4,65,71,0.2))"></div>
-          <span style="font-family:'Montserrat',sans-serif;font-size:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.25em;color:#5e9aae">The quiz · step zero</span>
-          <div style="flex:1;height:1px;background:linear-gradient(90deg,rgba(4,65,71,0.2),transparent)"></div>
-        </div>
-
-        <!-- Quiz body -->
         <div id="quizBody">
-          <div class="quiz-q" id="quizText" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.4;text-align:center;margin:16px 0 22px;color:var(--teal);position:relative;z-index:4"></div>
-          <div class="quiz-opts" id="quizOptions" style="display:flex;flex-direction:column;gap:10px;position:relative;z-index:4"></div>
-          <div class="quiz-progress" id="quizProg" style="font-size:10px;font-weight:700;letter-spacing:0.25em;color:#b89b4e;text-align:center;margin-top:14px;position:relative;z-index:4"></div>
+          <div class="qz-eyebrow"><span id="qzNum">01 / 15</span><i></i><span id="qzTag">Morning</span></div>
+          <div class="qz-prog"><b id="qzBar"></b></div>
+          <div class="qz-stage" id="qzStage">
+            <h2 class="qz-q" id="quizText"></h2>
+            <p class="qz-hint" id="quizHint"></p>
+            <div class="qz-opts" id="quizOptions"></div>
+          </div>
+          <div class="qz-msg" id="quizProg"></div>
         </div>
 
-        <!-- Quiz result -->
-        <div id="quizResult" style="display:none;text-align:center;padding-top:20px">
-          <div style="font-size:48px;margin-bottom:12px" id="quizResultIcon"></div>
-          <h2 style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--teal);margin-bottom:6px">Your next ritual is<br><em id="quizResultName" style="color:var(--gold);font-style:normal">—</em></h2>
-          <p style="font-size:12px;color:rgba(12,51,56,0.6);font-weight:300;max-width:420px;margin:14px auto 8px;line-height:1.7" id="quizResultDesc"></p>
-          <div style="text-align:center;margin:14px 0"><span style="display:inline-block;background:rgba(4,65,71,0.06);border:1px solid rgba(4,65,71,0.12);border-radius:20px;padding:4px 14px;font-size:10px;font-weight:500;letter-spacing:0.1em;color:#5e9aae;text-transform:uppercase" id="quizResultPillar">Pillar</span></div>
-          <div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:20px">
-            <button class="btn-teal" id="quizStartBtn" onclick="quizStartNow()" style="padding:14px 32px;font-size:12px;width:100%;max-width:320px">Start This Ritual &#8594;</button>
-            <button class="btn-ghost" id="quizRetakeBtn" onclick="initQuiz()" style="padding:10px 24px;font-size:11px;width:100%;max-width:320px;border-color:rgba(4,65,71,0.15);color:rgba(4,65,71,0.55)">Take the Quiz Again</button>
+        <div id="quizResult" class="qz-res" style="display:none">
+          <div class="sis-k" id="quizResultKick">Your universe is calling for</div>
+          <h2 class="qz-res-t"><span id="quizResultIcon" style="display:none"></span><em id="quizResultName">&#8212;</em></h2>
+          <div class="qz-res-p" id="quizResultPillar">Pillar</div>
+          <div id="quizUniSlot" class="qz-uni"></div>
+          <p class="qz-res-d" id="quizResultDesc"></p>
+          <div class="qz-res-btns">
+            <button class="qz-cta" id="quizStartBtn" onclick="quizStartNow()">Begin this ritual &#8594;</button>
+            <button class="qz-ghost" id="quizRetakeBtn" onclick="initQuiz()">Take the quiz again</button>
           </div>
         </div>
 
-        <!-- Already completed state -->
-        <div id="quizAlready" style="display:none;text-align:center;padding-top:20px">
-          <div style="font-size:48px;margin-bottom:12px" id="quizAlreadyIcon"></div>
-          <h2 style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:28px;color:var(--teal);margin-bottom:6px" id="quizAlreadyTitle">Your next ritual</h2>
-          <p style="font-size:12px;color:rgba(12,51,56,0.6);font-weight:300;max-width:420px;margin:14px auto 8px;line-height:1.7" id="quizAlreadyDesc"></p>
-          <div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:20px">
-            <button class="btn-teal" id="quizAlreadyStart" onclick="quizStartSaved()" style="padding:14px 32px;font-size:12px;width:100%;max-width:320px">Start This Ritual &#8594;</button>
-            <button class="btn-ghost" onclick="initQuiz()" style="padding:10px 24px;font-size:11px;width:100%;max-width:320px;border-color:rgba(4,65,71,0.15);color:rgba(4,65,71,0.55)">Retake the Quiz</button>
+        <div id="quizAlready" class="qz-res" style="display:none">
+          <div class="sis-k">Your next ritual</div>
+          <h2 class="qz-res-t"><span id="quizAlreadyIcon" style="display:none"></span><em id="quizAlreadyTitle">&#8212;</em></h2>
+          <p class="qz-res-d" id="quizAlreadyDesc"></p>
+          <div class="qz-res-btns">
+            <button class="qz-cta" id="quizAlreadyStart" onclick="quizStartSaved()">Begin this ritual &#8594;</button>
+            <button class="qz-ghost" onclick="initQuiz()">Retake the quiz</button>
           </div>
         </div>
       </div>
@@ -3147,6 +3224,45 @@ function doInstall() {
   }
 }
 
+
+/* ===== After payment: ritual unlocked, install the app, your sister code ===== */
+function mmIsInstalled(){ return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+function mmInstallApp(){
+  if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt.userChoice.then(function(c){ deferredInstallPrompt = null; if (c && c.outcome === 'accepted') { var b = document.getElementById('wiInstall'); if (b) b.innerHTML = 'Installed &#10003;'; } }); return; }
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var steps = ios
+    ? ['Tap the Share button <b>&#11014;</b> at the bottom of Safari', 'Scroll and tap <b>Add to Home Screen</b>', 'Tap <b>Add</b>. Marmaroph opens like an app from your home screen']
+    : ['Open the browser menu <b>&#8942;</b> at the top right', 'Tap <b>Install app</b> or <b>Add to Home screen</b>', 'Tap <b>Install</b>. Marmaroph opens like an app from your home screen'];
+  var o = document.createElement('div'); o.className = 'wi-steps'; o.onclick = function(e){ if (e.target === o) o.remove(); };
+  o.innerHTML = '<div class="wi-steps-card"><div class="sis-k">Install Marmaroph</div><h4>On your ' + (ios ? 'iPhone' : 'phone') + '</h4>'
+    + steps.map(function(t, i){ return '<div class="wi-step"><i>' + (i+1) + '</i><span>' + t + '</span></div>'; }).join('')
+    + (ios ? '<p class="wi-note">Open this page in Safari to install it on iPhone.</p>' : '')
+    + '<button class="sis-btn" onclick="this.closest(\'.wi-steps\').remove()">Got it</button></div>';
+  document.body.appendChild(o);
+}
+function mmReferralCode(){ return mmSisterCode(memberData.loginEmail || ''); }
+function mmReferralLink(code){ return 'https://app.marmaroph.com/quiz.html?ref=' + encodeURIComponent(code); }
+function mmShowWelcomeIn(slug){
+  if (document.getElementById('welcomeIn')) return;
+  var r = slug && RITUALS[slug], code = mmReferralCode(), installed = mmIsInstalled();
+  var o = document.createElement('div'); o.id = 'welcomeIn'; o.className = 'wi';
+  o.innerHTML = '<div class="wi-in">'
+    + '<div class="sis-k">Welcome to The Sanctuary Club</div>'
+    + '<h2>You are <em>in</em>, ' + sisEsc(memberData.nickname || memberData.firstName || 'sister') + '</h2>'
+    + (r ? '<div class="wi-card wi-unlock"><div class="wi-ic">' + r.icon + '</div><div><small>Unlocked</small><b>' + sisEsc(r.name) + '</b><span>Your ritual is ready. Day 1 begins when you open it.</span></div></div>' : '')
+    + '<div class="wi-card"><div class="wi-row"><i>1</i><div><b>Install the app</b><span>' + (installed ? 'You are already in the app.' : 'Keep Marmaroph on your home screen, iPhone or Android.') + '</span></div></div>'
+    + (installed ? '' : '<button class="sis-btn" id="wiInstall" onclick="mmInstallApp()">Install Marmaroph</button>') + '</div>'
+    + (code ? '<div class="wi-card"><div class="wi-row"><i>2</i><div><b>Give a month, get a month</b><span>Share your code. When a friend joins with it, you both get a month free and become Ritual Sisters.</span></div></div>'
+      + '<div class="inv-code"><input readonly value="' + code + '"/><button onclick="mmCopyCode()">Copy</button></div>'
+      + '<button class="sis-btn cv-ghost" style="margin-top:10px" onclick="shareReferral(\'whatsapp\')">Share on WhatsApp</button></div>' : '')
+    + (r ? '<button class="sis-btn wi-go" onclick="document.getElementById(\'welcomeIn\').remove();selectRitual(\'' + slug + '\')">Begin ' + sisEsc(r.name) + ' &#8594;</button>' : '')
+    + '<button class="wi-later" onclick="document.getElementById(\'welcomeIn\').remove()">Go to my Sanctuary</button>'
+    + '</div>';
+  document.body.appendChild(o);
+  requestAnimationFrame(function(){ o.classList.add('on'); });
+}
+function mmCopyCode(){ var c = mmReferralCode(); if (!c) return; (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function(){ showToast('Code copied'); }).catch(function(){ showToast(c); }); }
+
 function showIOSSteps() {
   dismissInstall();
   var overlay = document.createElement('div');
@@ -3399,57 +3515,66 @@ var RITUAL_LS_KEYS = {
 };
 var RITUAL_ORDER = ['mindful-eating','energised-mornings','sanctuary-protection','im-enough','sacred-connection','kindred-bonds','quiet-abundance','bloom-in-gratitude','new-beginnings','nurtured-mother','healing-heart'];
 
+/* Which rituals this device has practised. Only the open rituals, in the order members walk them. */
+var MM_BUILT_ORDER = ['mindful-eating','energised-mornings','quiet-abundance','sacred-connection'];
+function mmReadRitualLocal(slug){
+  try {
+    if (slug === 'mindful-eating' || slug === 'energised-mornings') {
+      var st = JSON.parse(localStorage.getItem(RITUAL_LS_KEYS[slug]) || 'null');
+      if (!st || !st.days || !st.days.length) return null;
+      var sd = st.startDate ? new Date(st.startDate) : null;
+      if (st.ritualYear && st.ritualMonth !== null && st.ritualMonth !== undefined) sd = new Date(st.ritualYear, st.ritualMonth, 1);
+      return { days: st.days.length, start: sd };
+    }
+    var pre = slug === 'quiet-abundance' ? 'qa_' : 'sc_';
+    var days = JSON.parse(localStorage.getItem(pre + 'd') || '[]').filter(Boolean).length;
+    if (!days) return null;
+    var sm = localStorage.getItem(pre + 'sm') || '', sd2 = null;
+    if (/^\d{4}-\d{1,2}/.test(sm)) { var pp = sm.split('-'); sd2 = new Date(+pp[0], +pp[1] - 1, 1); }
+    return { days: days, start: sd2 };
+  } catch(e) { return null; }
+}
 function buildLocalProgress() {
-  var completed = [];
-  var current = null;
-  var currentDay = 0;
-  // First pass: find which rituals have ANY localStorage data
-  var hasData = {};
-  for (var i = 0; i < RITUAL_ORDER.length; i++) {
-    var slug = RITUAL_ORDER[i];
-    var lsKey = RITUAL_LS_KEYS[slug];
-    if (!lsKey) continue;
-    try {
-      var raw = localStorage.getItem(lsKey);
-      if (raw) { var st = JSON.parse(raw); if (st.days && st.days.length) hasData[slug] = st; }
-    } catch(e) {}
-  }
-  // If a later ritual has data, all earlier rituals with LS keys must be completed
-  var latestWithData = -1;
-  for (var i = 0; i < RITUAL_ORDER.length; i++) {
-    if (hasData[RITUAL_ORDER[i]]) latestWithData = i;
-  }
-  for (var i = 0; i < RITUAL_ORDER.length; i++) {
-    var slug = RITUAL_ORDER[i];
-    var lsKey = RITUAL_LS_KEYS[slug];
-    if (!lsKey) continue;
-    var st = hasData[slug];
-    if (!st) {
-      // No data but an earlier ritual than the latest → infer completed
-      if (i < latestWithData) completed.push(slug);
-      continue;
-    }
-    var sd = st.startDate ? new Date(st.startDate) : null;
-    if (st.ritualYear && st.ritualMonth !== null && st.ritualMonth !== undefined) sd = new Date(st.ritualYear, st.ritualMonth, 1);
-    var now = new Date(); now.setHours(0,0,0,0);
+  var completed = [], current = null, currentDay = 0, data = {}, latest = -1;
+  MM_BUILT_ORDER.forEach(function(slug, i){ var d = mmReadRitualLocal(slug); if (d) { data[slug] = d; latest = i; } });
+  if (latest < 0) return null;
+  var now = new Date(); now.setHours(0,0,0,0);
+  MM_BUILT_ORDER.forEach(function(slug, i){
+    var d = data[slug];
+    if (!d) { if (i < latest && slug !== 'sacred-connection') completed.push(slug); return; }
     var dayNum = 1;
-    if (sd) { sd.setHours(0,0,0,0); dayNum = Math.min(30, Math.max(1, Math.round((now - sd) / 86400000) + 1)); }
-    if (i < latestWithData || dayNum >= 30 || st.days.length >= 25) {
-      completed.push(slug);
-    } else {
-      current = slug;
-      currentDay = dayNum;
-    }
+    if (d.start) { d.start.setHours(0,0,0,0); dayNum = Math.min(30, Math.max(1, Math.round((now - d.start) / 86400000) + 1)); }
+    if (i < latest || dayNum >= 30 || d.days >= 25) completed.push(slug);
+    else { current = slug; currentDay = Math.max(dayNum, d.days); }
+  });
+  if (!current) {
+    for (var j = 0; j < MM_BUILT_ORDER.length; j++) if (completed.indexOf(MM_BUILT_ORDER[j]) === -1 && MM_BUILT_ORDER[j] !== 'sacred-connection') { current = MM_BUILT_ORDER[j]; break; }
   }
-  if (!current && completed.length > 0) {
-    // Only advance to rituals that have built pages
-    var builtOrder = Object.keys(RITUAL_LS_KEYS);
-    for (var j = 0; j < builtOrder.length; j++) {
-      if (completed.indexOf(builtOrder[j]) === -1) { current = builtOrder[j]; break; }
-    }
-  }
-  if (!current && completed.length === 0) return null;
   return { subscriptionActive: true, currentRitual: current || completed[completed.length - 1], completedRituals: completed, currentDay: currentDay, cycleStartDate: null };
+}
+
+/* Keep the member's rituals on her account (by subscription email), so every device and the installed app agree */
+function mmSyncProgress(d){
+  var email = (memberData.loginEmail || (d.profile && d.profile.email) || '').toLowerCase();
+  if (!memberData.memberId && !email) return Promise.resolve(d);
+  var q = '?memberId=' + encodeURIComponent(memberData.memberId || '') + '&email=' + encodeURIComponent(email);
+  return fetch(API + '/memberProgress' + q).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }).then(function(srv){
+    var p = d.progress || null, sp = srv && srv.progress;
+    if (sp && (sp.completedRituals || sp.currentRitual)) {
+      if (!p) p = d.progress = { subscriptionActive: !!sp.subscriptionActive, completedRituals: [], currentRitual: '', currentDay: 0 };
+      var merged = (p.completedRituals || []).slice();
+      (sp.completedRituals || []).forEach(function(s){ if (merged.indexOf(s) === -1) merged.push(s); });
+      p.completedRituals = merged;
+      if ((!p.currentRitual || merged.indexOf(p.currentRitual) !== -1) && sp.currentRitual && merged.indexOf(sp.currentRitual) === -1) { p.currentRitual = sp.currentRitual; p.currentDay = Math.max(p.currentDay || 0, sp.currentDay || 0); }
+      if (p.currentRitual && merged.indexOf(p.currentRitual) !== -1) { p.currentRitual = ''; p.currentDay = 0; }
+    }
+    if (p) {
+      var changed = !sp || JSON.stringify((sp.completedRituals || []).slice().sort()) !== JSON.stringify((p.completedRituals || []).slice().sort()) || sp.currentRitual !== p.currentRitual;
+      if (changed) fetch(API + '/memberProgress', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ memberId: memberData.memberId || '', email: email, completedRituals: p.completedRituals || [], currentRitual: p.currentRitual || '', currentDay: p.currentDay || 0 }) }).catch(function(){});
+    }
+    return d;
+  });
 }
 
 var _dashRetries = 0;
@@ -3508,10 +3633,18 @@ function loadDashboard() {
       }
     }
     _dashRetries = 0;
+    var justPaid = memberData.checkoutSuccess, paidRitual = memberData.checkoutRitual;
     memberData.checkoutSuccess = '';
-    try { localStorage.setItem('marmaroph_dashboard', JSON.stringify(d)); } catch(e) {}
-    applyDashboard(d);
-    autoOpenRitualIfNeeded(d);
+    mmSyncProgress(d).then(function(d){
+      if (justPaid && paidRitual && RITUALS[paidRitual]) {
+        if (!d.progress) d.progress = { subscriptionActive: true, completedRituals: [], currentRitual: '', currentDay: 0 };
+        d.progress.subscriptionActive = true;
+        if (!d.progress.currentRitual || (d.progress.completedRituals || []).indexOf(d.progress.currentRitual) !== -1) d.progress.currentRitual = paidRitual;
+      }
+      try { localStorage.setItem('marmaroph_dashboard', JSON.stringify(d)); } catch(e) {}
+      applyDashboard(d);
+      autoOpenRitualIfNeeded(d);
+    });
   }).catch(function(err){
     console.error('Dashboard load error:', err);
     showToast('API connection issue — using cached data');
@@ -4415,6 +4548,7 @@ function showPostCheckoutWelcome(email, ritual) {
     + '<p style="font-family:Cormorant Garamond,serif;font-size:28px;color:#fff;margin-bottom:12px;font-weight:400;line-height:1.3">Welcome to Marmaroph!</p>'
     + '<p style="font-family:Montserrat,sans-serif;font-size:13px;color:rgba(159,214,235,0.6);margin-bottom:32px;font-weight:300;line-height:1.6">Your subscription is active. ' + (isGoogleEmail ? 'Sign in with Google to access your ritual.' : 'Create your account to access your ritual.') + '</p>'
     + signInHint
+    + (mmIsInstalled() ? '' : '<div style="margin-top:14px"><button onclick="mmInstallApp()" style="display:inline-block;padding:12px 30px;background:transparent;color:#f3d48e;border:1px solid rgba(243,212,142,.55);border-radius:30px;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer">Install the Marmaroph app</button></div>')
     + emailNote
     + '</div>';
   document.body.appendChild(overlay);
@@ -4543,8 +4677,7 @@ function showQuizSection() {
     document.getElementById('quizBody').style.display = 'none';
     document.getElementById('quizResult').style.display = 'none';
     document.getElementById('quizAlready').style.display = 'block';
-    document.getElementById('quizAlreadyIcon').textContent = QUIZ_ICONS[saved.slug] || '✨';
-    document.getElementById('quizAlreadyTitle').innerHTML = 'Your next ritual is<br><em style="color:var(--gold);font-style:normal">' + (r ? r.name : saved.slug) + '</em>';
+    document.getElementById('quizAlreadyTitle').textContent = r ? r.name : saved.slug;
     document.getElementById('quizAlreadyDesc').textContent = r ? r.desc : '';
     quizState.resultSlug = saved.slug;
   } else {
@@ -4553,115 +4686,132 @@ function showQuizSection() {
   }
 }
 
+/* The in-app quiz is the lead quiz, minus the rituals she has completed or is walking now */
+function qzExcluded(){
+  var st = window.MM_SIS_STATE || {};
+  var ex = (memberData.completedRituals || []).concat(st.completed || []);
+  var cur = st.current || memberData.currentRitual; if (cur) ex.push(cur);
+  return ex;
+}
 function initQuiz() {
-  var completed = (memberData.completedRituals || []);
-  var current = memberData.currentRitual || '';
-  var exclude = completed.slice();
-  if (current) exclude.push(current);
-
-  var questions = [];
-  var slugs = Object.keys(QUIZ_QUESTIONS);
-  quizState.scores = {};
-  slugs.forEach(function(slug) {
-    if (exclude.indexOf(slug) !== -1) return;
-    quizState.scores[slug] = 0;
-    QUIZ_QUESTIONS[slug].forEach(function(q) {
-      questions.push({ ritual: slug, q: q.q, opts: q.opts, scores: q.scores });
-    });
+  var ex = qzExcluded(), types = window.MM_QUIZ_TYPES || {}, bank = window.MM_QUIZ_BANK || [];
+  var open = Object.keys(types).filter(function(k){ return ex.indexOf(types[k]) === -1; });
+  quizState.open = open; quizState.current = 0; quizState.answers = []; quizState.scores = {};
+  quizState.questions = bank.map(function(q){
+    return { tag: q.tag, q: q.q, hint: q.hint, opts: q.opts.filter(function(o){ return o.k === 'N' || open.indexOf(o.k) !== -1; }) };
   });
-
-  for (var i = questions.length - 1; i > 0; i--) {
-    var j = Math.floor(Math.random() * (i + 1));
-    var tmp = questions[i]; questions[i] = questions[j]; questions[j] = tmp;
-  }
-
-  quizState.questions = questions;
-  quizState.current = 0;
-  quizState.answers = [];
   document.getElementById('quizResult').style.display = 'none';
   document.getElementById('quizAlready').style.display = 'none';
+  document.getElementById('qzBackLbl').textContent = 'Sanctuary';
+  if (open.length <= 1) { qzShowResult(open.length ? types[open[0]] : null, true); return; }
   document.getElementById('quizBody').style.display = 'block';
-
-  if (questions.length === 0) {
-    document.getElementById('quizBody').style.display = 'none';
-    document.getElementById('quizResult').style.display = 'block';
-    document.getElementById('quizResultIcon').textContent = '✨';
-    document.getElementById('quizResultName').textContent = 'All rituals explored!';
-    document.getElementById('quizResultDesc').textContent = 'You have completed or started every available ritual. Check back soon for new additions.';
-    document.getElementById('quizStartBtn').style.display = 'none';
-    document.getElementById('quizRetakeBtn').style.display = 'none';
-    if (document.getElementById('quizResultPillar')) document.getElementById('quizResultPillar').style.display = 'none';
-    return;
-  }
-
   renderQuizQuestion();
 }
-
+var QZ_MSGS = { 0:'Be honest, there are no wrong answers.', 3:'Lovely. Your universe is starting to appear.', 5:'A third of the way there.', 7:'Halfway. Your pillars are taking shape.', 10:'Only five more to go.', 12:'Almost there. Your ritual is nearly ready.', 14:'Last one. Your ritual is waiting for you.' };
 function renderQuizQuestion() {
-  var q = quizState.questions[quizState.current];
+  var i = quizState.current, q = quizState.questions[i], n = quizState.questions.length;
+  var stage = document.getElementById('qzStage');
+  stage.classList.remove('in'); void stage.offsetWidth;
+  document.getElementById('qzNum').textContent = ('0' + (i + 1)).slice(-2) + ' / ' + n;
+  document.getElementById('qzTag').textContent = q.tag;
+  document.getElementById('qzBar').style.width = Math.round(((i + 1) / n) * 100) + '%';
   document.getElementById('quizText').textContent = q.q;
-  var html = '';
-  q.opts.forEach(function(opt, idx) {
-    html += '<button class="quiz-option" onclick="quizSelect(this,' + idx + ')">' + opt + '</button>';
-  });
-  document.getElementById('quizOptions').innerHTML = html;
-  document.getElementById('quizProg').textContent = (quizState.current + 1) + ' of ' + quizState.questions.length;
+  document.getElementById('quizHint').textContent = q.hint || '';
+  var marks = ['i','ii','iii','iv'];
+  document.getElementById('quizOptions').innerHTML = q.opts.map(function(o, idx){
+    var on = quizState.answers[i] === idx ? ' selected' : '';
+    return '<button class="quiz-option qz-opt' + on + '" style="--d:' + (idx * 70) + 'ms" onclick="quizSelect(this,' + idx + ')"><em>' + marks[idx] + '</em><span><b>' + sisEsc(o.t) + '</b><small>' + sisEsc(o.s) + '</small></span></button>';
+  }).join('');
+  var m = ''; for (var k = i; k >= 0; k--) if (QZ_MSGS[k]) { m = QZ_MSGS[k]; break; }
+  document.getElementById('quizProg').textContent = m;
+  document.getElementById('qzBackLbl').textContent = i ? 'Back' : 'Sanctuary';
+  stage.classList.add('in');
 }
-
+function qzBack(){
+  if (document.getElementById('quizBody').style.display !== 'none' && quizState.current > 0) { quizState.current--; renderQuizQuestion(); return; }
+  navigate('rituals');
+}
 function quizSelect(btn, idx) {
   document.querySelectorAll('#quizOptions .quiz-option').forEach(function(b){ b.classList.remove('selected'); });
   btn.classList.add('selected');
   quizState.answers[quizState.current] = idx;
-  setTimeout(function() {
+  clearTimeout(quizState._t);
+  quizState._t = setTimeout(function() {
     quizState.current++;
-    if (quizState.current < quizState.questions.length) {
-      renderQuizQuestion();
-    } else {
-      calculateQuizResult();
-    }
-  }, 350);
+    if (quizState.current < quizState.questions.length) renderQuizQuestion();
+    else calculateQuizResult();
+  }, 520);
 }
-
 function calculateQuizResult() {
-  Object.keys(quizState.scores).forEach(function(k){ quizState.scores[k] = 0; });
-  quizState.questions.forEach(function(q, i) {
-    var answer = quizState.answers[i];
-    if (answer !== undefined) {
-      quizState.scores[q.ritual] += q.scores[answer];
-    }
-  });
-
-  var best = null; var bestScore = -1;
-  Object.keys(quizState.scores).forEach(function(slug) {
-    if (quizState.scores[slug] > bestScore) { bestScore = quizState.scores[slug]; best = slug; }
-  });
-
-  var r = RITUALS[best];
+  var sc = { A: 0, M: 0, Q: 0, N: 0 };
+  quizState.questions.forEach(function(q, i){ var a = quizState.answers[i]; if (a !== undefined && q.opts[a]) sc[q.opts[a].k]++; });
+  var bonus = Math.floor(sc.N / 3), types = window.MM_QUIZ_TYPES;
+  // Same rule as the lead quiz, among the rituals still open to her (ties go to the earlier ritual)
+  var order = ['A','M','Q'].filter(function(k){ return quizState.open.indexOf(k) !== -1; });
+  var best = order[0], bestScore = -1;
+  order.forEach(function(k){ var v = sc[k] + bonus; if (v > bestScore) { bestScore = v; best = k; } });
+  quizState.scores = sc;
+  qzShowResult(types[best], false);
+}
+function qzShowResult(slug, direct) {
   document.getElementById('quizBody').style.display = 'none';
-  document.getElementById('quizResult').style.display = 'block';
-  document.getElementById('quizResultIcon').textContent = QUIZ_ICONS[best] || '✨';
-  document.getElementById('quizResultName').textContent = r ? r.name : best;
-  document.getElementById('quizResultDesc').textContent = r ? r.desc : '';
-  if (document.getElementById('quizResultPillar')) {
-    document.getElementById('quizResultPillar').textContent = 'Pillar · ' + (QUIZ_PILLARS[best] || '');
-    document.getElementById('quizResultPillar').style.display = '';
-  }
-  document.getElementById('quizStartBtn').style.display = '';
-  document.getElementById('quizRetakeBtn').style.display = '';
-  quizState.resultSlug = best;
-  saveQuizResult(best);
+  var box = document.getElementById('quizResult'); box.style.display = 'block';
+  box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
+  var r = slug ? RITUALS[slug] : null;
+  document.getElementById('quizResultKick').textContent = !slug ? 'Your universe so far' : direct ? 'One open ritual is waiting for you' : 'Your universe is calling for';
+  document.getElementById('quizResultName').textContent = r ? r.name : 'Every open ritual, walked';
+  document.getElementById('quizResultDesc').textContent = r ? r.desc : 'You have walked every ritual that is open today. Your planets keep glowing while you practise, and the next rituals are on their way.';
+  var pl = document.getElementById('quizResultPillar');
+  pl.textContent = r ? 'Lights your ' + (QUIZ_PILLARS[slug] || '') + ' orbit' : 'Completed rituals glow in their pillar colours';
+  document.getElementById('quizStartBtn').style.display = r ? '' : 'none';
+  document.getElementById('quizRetakeBtn').style.display = (r && !direct) ? '' : 'none';
+  document.getElementById('qzBackLbl').textContent = 'Sanctuary';
+  quizState.resultSlug = slug;
+  if (slug) saveQuizResult(slug);
+  // The solar system: completed rituals lit in their pillar colours, the new one pointed out
+  var slot = document.getElementById('quizUniSlot'), u = document.querySelector('.hv-universe');
+  if (slot && u) { slot.appendChild(u); setTimeout(function(){ window.dispatchEvent(new Event('resize')); if (slug && window.hvOpenPlanet) hvOpenPlanet(slug); }, 80); }
   setTimeout(sendHeight, 100);
 }
 
+/* Next ritual from the in-app quiz: unlocks right away when the subscription is active, never otherwise */
 function quizStartNow() {
   var slug = quizState.resultSlug;
   if (!slug) return;
-  selectRitual(slug);
+  qzUnlockNext(slug);
+}
+function qzUnlockNext(slug) {
+  var btn = document.getElementById('quizStartBtn') || document.getElementById('quizAlreadyStart');
+  if (!memberData.subscriptionActive) { qzInactive(slug); return; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Unlocking...'; }
+  fetch(API + '/memberProgress', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ memberId: memberData.memberId || '', email: (memberData.loginEmail || '').toLowerCase(), startRitual: slug }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d && d.ok) {
+        var prev = memberData.currentRitual;
+        memberData.completedRituals = memberData.completedRituals || [];
+        if (prev && prev !== slug && memberData.completedRituals.indexOf(prev) === -1) memberData.completedRituals.push(prev);
+        memberData.currentRitual = slug; memberData.currentDay = 1;
+        try { localStorage.removeItem('mm_quiz_result'); } catch(e) {}
+        showToast((RITUALS[slug] ? RITUALS[slug].name : 'Your ritual') + ' is unlocked');
+        selectRitual(slug);
+      } else if (d && d.reason === 'inactive') { memberData.subscriptionActive = false; qzInactive(slug); }
+      else { showToast('We could not unlock it right now. Please try again.'); }
+    })
+    .catch(function(){ showToast('No connection. Please try again.'); })
+    .then(function(){ if (btn) { btn.disabled = false; btn.innerHTML = 'Begin this ritual &#8594;'; } });
+}
+function qzInactive(slug) {
+  var r = RITUALS[slug];
+  document.getElementById('quizResultDesc').textContent = 'Your subscription is not active, so new rituals can\'t unlock yet. Rejoin The Sanctuary Club and ' + (r ? r.name : 'this ritual') + ' unlocks the moment your payment goes through.';
+  var b = document.getElementById('quizStartBtn');
+  if (b) { b.innerHTML = 'Rejoin the club &#8594;'; b.onclick = function(){ window.open((r && r.wixUrl) || 'https://www.marmaroph.com', '_blank'); }; }
 }
 
 function quizStartSaved() {
   var saved = getQuizSavedResult();
-  if (saved) selectRitual(saved.slug);
+  if (saved) qzUnlockNext(saved.slug);
 }
 
 function uploadAvatar(input){
@@ -4688,20 +4838,16 @@ function openPortal(){var btn=document.getElementById('portalBtn');btn.textConte
 function submitPost(){var input=document.getElementById('cmPostInput');var text=input.value.trim();if(!text)return;fetch(API+'/communityPost',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,memberName:(memberData.firstName||'')+' '+(memberData.lastName||'').charAt(0)+'.',text:text,ritual:'',dayNumber:0})}).then(function(){input.value='';}).catch(function(err){console.error(err);});}
 
 function initReferral() {
-  var mid = memberData.memberId || '';
-  if (!mid) return;
-  var code = 'MARMA-' + mid.substring(0,6).toUpperCase();
+  var code = mmReferralCode();
+  if (!code) return;
   ['referralCode','referralCode2'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = code; });
-  fetch(API+'/referralStats?memberId='+mid).then(function(r){return r.json();}).then(function(d){
-    if (d && (d.invited || d.joined || d.monthsEarned)) {
-      ['','2'].forEach(function(sx){
-        var stats = document.getElementById('referralStats'+sx);
-        if (stats) stats.style.display = 'flex';
-        var s = document.getElementById('refSent'+sx); if(s) s.textContent = d.invited || 0;
-        var j = document.getElementById('refJoined'+sx); if(j) j.textContent = d.joined || 0;
-        var e = document.getElementById('refEarned'+sx); if(e) e.textContent = d.monthsEarned || 0;
-      });
-    }
+  fetch(API + '/sisterCode?email=' + encodeURIComponent(memberData.loginEmail) + '&memberId=' + encodeURIComponent(memberData.memberId || '')).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
+    if (!d || d.code === undefined) return;
+    ['','2'].forEach(function(sx){
+      var j = document.getElementById('refJoined'+sx); if (j) j.textContent = d.joined || 0;
+      var e = document.getElementById('refEarned'+sx); if (e) e.textContent = d.monthsEarned || 0;
+      var s2 = document.getElementById('refSent'+sx); if (s2) s2.textContent = Math.max(d.joined || 0, +(localStorage.getItem('mm_invites_sent') || 0));
+    });
   }).catch(function(){});
 }
 
@@ -4722,9 +4868,10 @@ function copyReferralCode2() {
 }
 
 function shareReferral(method) {
-  var code = (document.getElementById('referralCode') || {}).value || '';
-  var link = 'https://www.marmaroph.com/join?ref=' + encodeURIComponent(code);
-  var msg = 'Join me on Marmaroph — a monthly ritual for becoming your best self. Use my code ' + code + ' and we both get our first month free + get matched as ritual buddies! ' + link;
+  var code = mmReferralCode() || (document.getElementById('referralCode2') || {}).value || '';
+  var link = mmReferralLink(code);
+  try { localStorage.setItem('mm_invites_sent', String(+(localStorage.getItem('mm_invites_sent') || 0) + 1)); } catch(e) {}
+  var msg = 'Join me in The Sanctuary Club by Marmaroph, a monthly home ritual for women. Use my code ' + code + ': your first month is free, I get one too, and we become Ritual Sisters. ' + link;
   if (method === 'whatsapp') {
     window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
   } else if (method === 'email') {
@@ -5410,6 +5557,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
   }
   window.hvRenderProgress=renderProgressV2;
   // the universe lives on Home and on Progress: move it to whichever is open
+  window.hvOpenPlanet=function(slug){ if (RBY[slug]) openSheet({type:'planet',slug:slug}); };
   window.hvMountUniverse=function(sec){
     var u=document.querySelector('.hv-universe'); if(!u) return;
     var slot = sec==='subscription' ? $('pgUniSlot') : $('hvUniHome');
