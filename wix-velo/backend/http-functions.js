@@ -46,3 +46,36 @@ export async function get_memberBadges(request) {
     return serverError({ body: { error: err.message } });
   }
 }
+
+// Sisters page → Circles: the women in a ritual's circle, read-only.
+// Returns only what each woman chose to share on her Ritual Sister profile
+// (name, photo, city, country, and an optional contact such as Instagram).
+// GET /_functions/circleMembers?ritualId=quiet-abundance&memberId=...
+export async function get_circleMembers(request) {
+  const headers = { "Access-Control-Allow-Origin": "https://app.marmaroph.com", "Content-Type": "application/json" };
+  try {
+    const ritualId = request.query["ritualId"];
+    const memberId = request.query["memberId"];
+    if (!ritualId || !memberId) return notFound({ headers, body: { error: "ritualId and memberId required" } });
+
+    // Only members of this ritual may see its circle
+    const mine = await wixData.query("BuddyRequests").eq("memberId", memberId).eq("ritualId", ritualId).find({ suppressAuth: true });
+    if (!mine.items.length) return ok({ headers, body: { members: [] } });
+
+    const reqs = await wixData.query("BuddyRequests").eq("ritualId", ritualId).ne("status", "cancelled").limit(200).find({ suppressAuth: true });
+    const ids = [...new Set(reqs.items.map(r => r.memberId).filter(id => id && id !== memberId))];
+    if (!ids.length) return ok({ headers, body: { members: [] } });
+
+    const profiles = await wixData.query("BuddyProfiles").hasSome("memberId", ids).eq("active", true).limit(200).find({ suppressAuth: true });
+    const members = profiles.items.map(p => ({
+      displayName: p.displayName || "Sister",
+      photo: p.photo || "",
+      city: p.city || "",
+      country: p.country || "",
+      contact: p.shareContact ? (p.contact || "") : ""
+    }));
+    return ok({ headers, body: { ritualId, members } });
+  } catch (err) {
+    return serverError({ headers, body: { error: err.message } });
+  }
+}
