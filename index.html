@@ -3607,7 +3607,8 @@ function mmReadRitualLocal(slug){
     if (!days) return null;
     var sm = localStorage.getItem(pre + 'sm') || '', sd2 = null;
     if (/^\d{4}-\d{1,2}/.test(sm)) { var pp = sm.split('-'); sd2 = new Date(+pp[0], +pp[1] - 1, 1); }
-    return { days: days, start: sd2 };
+    var total = slug === 'quiet-abundance' ? (+localStorage.getItem('qa_total') || 30) : 30;
+    return { days: days, start: sd2, total: total };
   } catch(e) { return null; }
 }
 function buildLocalProgress() {
@@ -3618,9 +3619,9 @@ function buildLocalProgress() {
   MM_BUILT_ORDER.forEach(function(slug, i){
     var d = data[slug];
     if (!d) { if (i < latest && slug !== 'sacred-connection') completed.push(slug); return; }
-    var dayNum = 1;
-    if (d.start) { d.start.setHours(0,0,0,0); dayNum = Math.min(30, Math.max(1, Math.round((now - d.start) / 86400000) + 1)); }
-    if (i < latest || dayNum >= 30 || d.days >= 25) completed.push(slug);
+    var dayNum = 1, tot = d.total || 30;
+    if (d.start) { d.start.setHours(0,0,0,0); dayNum = Math.min(tot, Math.max(1, Math.round((now - d.start) / 86400000) + 1)); }
+    if (i < latest || dayNum >= tot || d.days >= tot - 5) completed.push(slug);
     else { current = slug; currentDay = Math.max(dayNum, d.days); }
   });
   if (!current) {

@@ -111,6 +111,14 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .ls-dot.on{background:var(--gold);box-shadow:0 0 10px rgba(212,179,102,.8)}
 .ls-dot.lock{background:transparent;border-color:rgba(255,255,255,.15);cursor:default}
 .ls-dots-l{text-align:center;font-size:9px;color:rgba(255,255,255,.35);letter-spacing:.05em;margin:0 18px 10px}
+.plan-home{margin:14px 18px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(212,179,102,.14),rgba(9,14,42,.5));border:1px solid rgba(212,179,102,.35);text-align:center}
+.plan-home .ph-k{font:700 8.5px Montserrat,sans-serif;letter-spacing:.22em;color:var(--gold-soft)}
+.plan-home .ph-t{font-family:'Cormorant Garamond',serif;font-size:21px;color:#f3dfa6;margin-top:4px}
+.plan-home .ph-s{font-size:10.5px;color:rgba(255,255,255,.55);margin-top:2px}
+.plan-home .ph-check{margin-top:10px;padding:10px;border-radius:12px;background:rgba(126,224,160,.08);border:1px solid rgba(126,224,160,.3);font-size:11px;color:rgba(255,255,255,.8);line-height:1.5}
+.plan-home .ph-check b{color:#7ee0a0;display:block;margin-bottom:2px}
+.plan-home .ph-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.plan-home .ph-btns button{padding:9px 4px;border-radius:12px;border:1px solid rgba(212,179,102,.35);background:rgba(212,179,102,.07);color:#f3dfa6;font:600 10px Montserrat,sans-serif;cursor:pointer}
 .lesson-card{margin:10px 18px;background:rgba(255,255,255,.04);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden}
 .lc-cat{font-size:8px;letter-spacing:.35em;text-transform:uppercase;padding:10px 16px;background:rgba(255,255,255,.03);color:var(--gold)}
 .lc-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;padding:14px 16px 8px;line-height:1.2;color:#fff;font-style:italic}
@@ -491,6 +499,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .rtree-space{height:max(330px,calc(min(100vh,900px) * .95 - 370px))}
 </style>
 <script src="ql-lessons.js"></script>
+<script src="ql-plan.js"></script>
 </head>
 <body>
 
@@ -686,9 +695,16 @@ body.mm-jp .mm-jp-hide{display:none !important}
   </div>
       </div>
     </div>
-    <div class="prep-step" id="spaceSec">
+    <div class="prep-step" id="planSec">
       <div class="prep-head">
         <div class="prep-num">2</div>
+        <div class="prep-body"><div class="prep-title">Build Your Plan</div><div class="prep-desc">Your numbers turn your level into a plan with a date: debt-free, cushion full, dream reached. Your ritual lasts as long as your plan.</div><div class="prep-status" id="prepPlanStatus">After your diagnosis</div></div>
+      </div>
+      <div class="prep-inner"><div id="planBox"></div></div>
+    </div>
+    <div class="prep-step" id="spaceSec">
+      <div class="prep-head">
+        <div class="prep-num">3</div>
         <div class="prep-body"><div class="prep-title">Space Analyser</div><div class="prep-desc">Upload a photo of your corner and see it redesigned with feng shui and healthy design.</div><div class="prep-status" id="prepSpaceStatus">After your diagnosis</div></div>
       </div>
       <div class="orb" style="--s:170px;margin-top:18px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/space-analyser.jpg" alt="A calm abundance corner" loading="lazy"></div><div class="orb-shine"></div></div>
@@ -768,7 +784,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
     <!-- Month picker (dropdown style) -->
     <div class="sec-title" style="font-size:18px;margin-top:28px">When do you want to start?</div>
-    <div class="sec-title-sub">choose your 30-day window</div>
+    <div class="sec-title-sub">your plan starts here</div>
     <div class="month-pick">
       <div class="glass-card">
         <div class="month-pick-grid">
@@ -779,7 +795,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
 
     <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" id="beginBtn" onclick="beginRitual()">Begin the Ritual ✦</button></div>
-    <p class="begin-lock" id="beginLock">Complete your Financial Diagnosis first. Your ritual is built on your answers.</p>
+    <p class="begin-lock" id="beginLock">Complete your Financial Diagnosis and build your plan first. Your ritual is built on your answers.</p>
 
   <footer>Marmaroph Home &amp; Living</footer>
 </section>
@@ -808,7 +824,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 
   <!-- Progress bar + day strip + pillar tag -->
   <div class="progress-wrap rise">
-    <div class="progress-meta"><span>Your 30 days</span><b id="pctLabel">0%</b></div>
+    <div class="progress-meta"><span id="progMetaLbl">Your 30 days</span><b id="pctLabel">0%</b></div>
     <div class="progress-track"><div class="progress-fill" id="homeFill"></div></div>
     <div class="day-strip">
       <div class="dn" id="dayNum">1<span>/30</span></div>
@@ -819,6 +835,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <span class="mm-jp-only mm-jp-inline" style="font-size:8px;letter-spacing:.2em;text-transform:uppercase;background:rgba(201,162,78,.1);color:#c9a24e;padding:3px 12px;border-radius:16px;border:1px solid rgba(201,162,78,.2);font-weight:600">✦ Prosper + Ground</span>
     </div>
   </div>
+
+  <div id="planHome"></div>
 
   <!-- Journey | Practice tab bar (JP flag) -->
   <div class="jp-tab-bar mm-jp-only mm-jp-flex" id="jpTabBar">
@@ -992,7 +1010,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div style="padding:0 18px;margin-top:12px">
     <button class="hub-card wide" id="quizCard" onclick="typeof tryQuiz==='function'?tryQuiz():alert('Complete day 20 to unlock your next ritual.')" style="width:100%;margin:0;display:flex;flex-direction:column;align-items:center;padding:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;cursor:pointer;text-align:center">
       <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--gold)">✦ &nbsp;Find your next ritual</div>
-      <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:4px">Unlocks at the end of your 30 days</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:4px" id="nextUnlockTxt">Unlocks at the end of your plan</div>
     </button>
   </div>
 
@@ -1430,12 +1448,15 @@ var S={
   startMonth:ls('qa_sm')||'',
   buddyActive:ls('qa_buddy')==='1',
   buddyProfile:JSON.parse(ls('qa_bp')||'null'),
-  buddyPhotoData:ls('qa_bph')||''
+  buddyPhotoData:ls('qa_bph')||'',
+  plan:JSON.parse(ls('qa_plan')||'null')
 };
+function TOTAL(){return (S.plan&&S.plan.totalDays)||30}
 if(!S.days.length)S.days=new Array(30).fill(false);
+while(S.days.length<TOTAL())S.days.push(false);
 if({A:1,B:1,C:1}[S.path]){S.path={A:'1',B:'2',C:'3'}[S.path];S.level=+S.path}
 function sv(){
-  ss('qa_p',S.path);ss('qa_lvl',S.level);ss('qa_d',JSON.stringify(S.days));
+  ss('qa_p',S.path);ss('qa_lvl',S.level);ss('qa_d',JSON.stringify(S.days));ss('qa_plan',JSON.stringify(S.plan||null));ss('qa_total',TOTAL());
   ss('qa_me',S.mE);ss('qa_ms',S.mS);ss('qa_ex',JSON.stringify(S.exp));
   ss('qa_rv',S.rsvp?'1':'0');ss('qa_rd1',JSON.stringify(S.rd1));
   ss('qa_bowl',JSON.stringify(S.bowl));ss('qa_inc',S.income);
@@ -1591,6 +1612,7 @@ function showQuizResult(){
   try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
   renderQuizResult(p);
   blfLevel=null;renderBeliefs(p);
+  renderPlanBox();
   var r=document.getElementById('qs-r');
   if(r){var sc=document.querySelector('.screen.active');if(sc&&sc.contains(r)){var y=r.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-90;sc.scrollTo({top:y,behavior:'smooth'})}}
 }
@@ -1680,8 +1702,10 @@ function renderMedLibrary(){var p=qaPath(),w=qaWeek(),h='';
 function getStreak(){var s=0;for(var i=S.days.length-1;i>=0;i--){if(S.days[i])s++;else if(s>0)break}return s}
 function renderHome(){
   var dn=daysDone();
-  var pct=Math.round((dn/30)*100);
-  document.getElementById('homeChip').textContent='LEVEL '+S.path+' · DAY '+(dn+1)+' OF 30';
+  var pct=Math.round((dn/TOTAL())*100);
+  document.getElementById('homeChip').textContent='LEVEL '+S.path+' · DAY '+(dn+1)+' OF '+TOTAL();
+  var pm=document.getElementById('progMetaLbl');if(pm)pm.textContent=S.plan?'Your '+S.plan.months+'-month plan':'Your 30 days';
+  renderPlanHome();
 
   // Progress bar
   var pctEl=document.getElementById('pctLabel');if(pctEl)pctEl.textContent=pct+'%';
@@ -1864,14 +1888,34 @@ function remindCalendar(kind){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Quiet Abundance daily ritual.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
 }
 function beginRitual(){
-  if(!S.path){
+  if(!S.path||!S.plan){
     document.getElementById('beginLock').classList.add('on');
-    document.getElementById('prepStep1').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById(S.path?'planSec':'prepStep1').scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
   goHome();
 }
-function refreshBeginLock(){var b=document.getElementById('beginBtn');if(b)b.classList.toggle('locked',!S.path);var l=document.getElementById('beginLock');if(l)l.classList.toggle('on',!S.path)}
+function refreshBeginLock(){var ok=S.path&&S.plan;var b=document.getElementById('beginBtn');if(b)b.classList.toggle('locked',!ok);var l=document.getElementById('beginLock');if(l)l.classList.toggle('on',!ok)}
+function renderPlanBox(){var el=document.getElementById('planBox');if(!el||!window.QLPlan)return;
+  if(S.plan&&String(S.plan.level)!==String(S.path)&&!el._editing){el._editing=true}
+  QLPlan.render(el,+S.path||0,S.plan,function(p){S.plan=p;while(S.days.length<TOTAL())S.days.push(false);sv();refreshBeginLock();renderPlanStatus();try{renderHome()}catch(e){}});
+  renderPlanStatus()}
+function renderPlanStatus(){var st=document.getElementById('prepPlanStatus');if(!st)return;
+  if(S.plan){st.textContent='✓ '+S.plan.months+'-month plan · until '+S.plan.end;st.classList.add('done')}else{st.textContent=S.path?'Fill in your numbers':'After your diagnosis';st.classList.remove('done')}
+  var nu=document.getElementById('nextUnlockTxt');if(nu)nu.textContent=S.plan?'Unlocks when your plan ends · '+S.plan.end:'Unlocks at the end of your plan'}
+function renderPlanHome(){var el=document.getElementById('planHome');if(!el)return;
+  if(!S.plan){el.innerHTML=S.path?'<div class="plan-home"><div class="ph-k">YOUR PLAN</div><div class="ph-t">How long is your journey?</div><div class="ph-s">Add your numbers and your ritual lasts as long as your plan: until you are debt-free, your cushion is full or your dream is reached.</div><div class="ph-btns" style="grid-template-columns:1fr"><button type="button" onclick="goWelcomePlan()">Build my plan \u2726</button></div></div>':'';return}
+  var dn=daysDone(),T=TOTAL(),mo=Math.floor(dn/30)+1,check=dn>0&&dn%30===0;
+  el.innerHTML='<div class="plan-home"><div class="ph-k">YOUR PLAN · MONTH '+mo+' OF '+S.plan.months+'</div><div class="ph-t">'+S.plan.head+' · '+S.plan.end+'</div><div class="ph-s">'+S.plan.detail+'</div>'+
+    (check?'<div class="ph-check"><b>Monthly check-in ✦</b> Sync your wallet or scan this month\'s statement, update your balances, and see your new date.</div>':'')+
+    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'Quiet Ledger\',\'#wallet\')">Sync wallet</button><button type="button" onclick="openTool(\'finance\',\'Quiet Ledger\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
+function recalcPlan(){if(!S.plan||!window.QLPlan)return;var rem=QLPlan.remaining(+S.path);
+  if(rem===null){goWelcomePlan();return}
+  var dn=daysDone(),months=Math.max(1,Math.min(60,Math.ceil(dn/30)+rem));
+  S.plan.months=months;S.plan.totalDays=Math.max(dn+1,months*30);var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+rem);S.plan.end=d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  while(S.days.length<TOTAL())S.days.push(false);sv();renderHome();renderPlanStatus();
+  alert(rem===0?'Your goal is reached. Beautiful work.':'Your plan is updated: '+S.plan.head+' by '+S.plan.end+'.')}
+function goWelcomePlan(){try{show('s-welcome')}catch(e){}var b=document.getElementById('planBox');if(b){b._editing=true;renderPlanBox();setTimeout(function(){document.getElementById('planSec').scrollIntoView({behavior:'smooth',block:'start'})},300)}}
 function initMethodReveal(){
   var tl=document.getElementById('methodTl');if(!tl)return;
   var nodes=tl.querySelectorAll('.rtl-node');
@@ -1903,9 +1947,11 @@ function drawSunCal(){
     ctx.fillStyle=grd;ctx.fillRect(0,0,size,size);
     ctx.beginPath();ctx.arc(cx,cy,155,0,Math.PI*2);ctx.strokeStyle='rgba(212,179,102,.08)';ctx.lineWidth=.5;ctx.stroke();
 
+    var base=Math.floor(Math.min(dn,TOTAL()-1)/30)*30;
     for(var i=0;i<30;i++){
       var angle=(i/30)*Math.PI*2-Math.PI/2;
-      var done=S.days[i],isCurrent=i===dn;
+      if(base+i>=TOTAL())continue;
+      var done=S.days[base+i],isCurrent=base+i===dn;
       var innerR=50,outerR=done?140:115;
       if(isCurrent){var pulse=Math.sin(ts*3)*.5+.5;outerR=115+pulse*25}
       var x1=cx+Math.cos(angle)*innerR,y1=cy+Math.sin(angle)*innerR;
@@ -1930,7 +1976,7 @@ function drawSunCal(){
         ctx.font="500 10px 'Montserrat',sans-serif";
         ctx.textAlign='center';ctx.textBaseline='middle';
         ctx.fillStyle=done?'rgba(212,179,102,.8)':isCurrent?'rgba(212,179,102,.7)':'rgba(255,255,255,.25)';
-        ctx.fillText(i+1,lx,ly);
+        ctx.fillText(base+i+1,lx,ly);
         ctx.restore();
       }
     }
@@ -1944,7 +1990,7 @@ function drawSunCal(){
     ctx.fillText(dn+1,cx,cy-4);
     ctx.font="600 8px 'Montserrat',sans-serif";
     ctx.fillStyle='rgba(255,255,255,.35)';
-    ctx.fillText('OF 30',cx,cy+16);
+    ctx.fillText('OF '+TOTAL(),cx,cy+16);
     for(var p=0;p<10;p++){
       var pa=ts*.4+p*.628,pr=50+Math.sin(ts*1.8+p)*8;
       var px=cx+Math.cos(pa)*pr,py=cy+Math.sin(pa)*pr;
@@ -2159,7 +2205,7 @@ function saveExpRefl(){var ans=document.getElementById('expAns').value.trim();if
 function renderExpList(){var c=document.getElementById('expList');if(!c)return;c.innerHTML=S.exp.slice().reverse().slice(0,5).map(function(e){return '<div class="expense-row"><div><div class="expense-name">'+e.d+'</div></div><div style="text-align:right"><div class="expense-amt">$'+e.a.toLocaleString()+'</div><div class="expense-date">'+e.dt+'</div></div></div>'}).join('')}
 
 /* ── Mark day ── */
-function markDay(){var dn=daysDone(),ix=Math.min(dn,29);if(S.days[ix])return;S.days[ix]=true;sv();buildCal('calSeed');var btn=document.getElementById('markBtn');btn.textContent='✓ Day '+(ix+1)+' is yours';btn.style.opacity='.65';document.getElementById('markMsg').style.display='block';document.getElementById('markMsg').textContent='✦ Day '+(ix+1)+' marked.'}
+function markDay(){var dn=daysDone(),ix=Math.min(dn,TOTAL()-1);if(S.days[ix])return;S.days[ix]=true;sv();buildCal('calSeed');var btn=document.getElementById('markBtn');btn.textContent='✓ Day '+(ix+1)+' is yours';btn.style.opacity='.65';document.getElementById('markMsg').style.display='block';document.getElementById('markMsg').textContent='✦ Day '+(ix+1)+' marked.'}
 function doRSVP(){S.rsvp=true;sv();var b=document.getElementById('rsvpBtn');b.textContent='✓ RSVP Confirmed';b.style.opacity='.65';b.onclick=null}
 var timerInt=null;
 function startTimer(){var t=document.getElementById('cdNum');if(!t)return;if(timerInt)clearInterval(timerInt);function tick(){var now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,0,20,0,0),diff=Math.max(0,end-now),d=Math.floor(diff/86400000);t.textContent=d}tick();timerInt=setInterval(tick,60000)}
@@ -2247,7 +2293,7 @@ function openTool(name,title){
   document.getElementById('toTitle').textContent=title||'Tool';
   var ldr=document.getElementById('toolLoader');ldr.classList.remove('hide');
   var fr=document.getElementById('toolFrame');
-  fr.src=TOOL_URLS[name]||'';
+  fr.src=(TOOL_URLS[name]||'')+(arguments[2]||'');
   ov.classList.add('open');
 }
 function closeTool(){
@@ -2274,7 +2320,7 @@ function drawDinnerRing(){
   ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
   ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=6;ctx.stroke();
   // Progress arc
-  var dn=daysDone(),pct=dn/30;
+  var dn=daysDone(),pct=dn/TOTAL();
   if(pct>0){
     ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*pct);
     var g=ctx.createLinearGradient(cx-r,cy,cx+r,cy);
@@ -2282,11 +2328,12 @@ function drawDinnerRing(){
     ctx.strokeStyle=g;ctx.lineWidth=6;ctx.lineCap='round';ctx.stroke();
   }
   // Decorative dots around ring
+  var wb=Math.floor(Math.min(dn,TOTAL()-1)/30)*30;
   for(var i=0;i<30;i++){
     var a=-Math.PI/2+Math.PI*2*i/30;
     var dx=cx+Math.cos(a)*(r+14),dy=cy+Math.sin(a)*(r+14);
-    ctx.beginPath();ctx.arc(dx,dy,i<dn?2:1,0,Math.PI*2);
-    ctx.fillStyle=i<dn?'rgba(212,179,102,.6)':'rgba(255,255,255,.12)';ctx.fill();
+    ctx.beginPath();ctx.arc(dx,dy,wb+i<dn?2:1,0,Math.PI*2);
+    ctx.fillStyle=wb+i<dn?'rgba(212,179,102,.6)':'rgba(255,255,255,.12)';ctx.fill();
   }
   // Outer glow ring
   ctx.beginPath();ctx.arc(cx,cy,r+24,0,Math.PI*2);
@@ -2618,14 +2665,14 @@ function refreshLedgerCards(){
       '<div><b>3</b><span>questions</span></div><div><b>4</b><span>levels</span></div><div><b>1</b><span>goal each</span></div>';
   });
 }
-document.addEventListener('DOMContentLoaded',function(){refreshLedgerCards();renderSpaceCard();refreshBeginLock();initMethodReveal();renderReminder();scheduleReminder()});
-(function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(function(){refreshLedgerCards();renderSpaceCard();if(document.getElementById('s-r1').classList.contains('active'))loadBeforePhoto()},450)}}})();
+document.addEventListener('DOMContentLoaded',function(){renderPlanBox();refreshLedgerCards();renderSpaceCard();refreshBeginLock();initMethodReveal();renderReminder();scheduleReminder()});
+(function(){var _c=window.closeTool;if(typeof _c==='function'){window.closeTool=function(){_c.apply(this,arguments);setTimeout(function(){renderPlanBox();refreshLedgerCards();renderSpaceCard();if(document.getElementById('s-r1').classList.contains('active'))loadBeforePhoto()},450)}}})();
 window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
 </script>
 <script src="ritual-tree.js"></script>
 <script>
 function openSistersCircle(){
-  var ev='';try{var d=new Date(Date.now()+Math.max(0,30-daysDone())*86400000);ev=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}catch(e){}
+  var ev='';try{var d=new Date(Date.now()+Math.max(0,TOTAL()-daysDone())*86400000);ev=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}catch(e){}
   var u='https://app.marmaroph.com/?go=circle&ritual=quiet-abundance'+(ev?'&ev='+ev:'');
   try{window.top.location.href=u}catch(e){window.location.href=u}
 }

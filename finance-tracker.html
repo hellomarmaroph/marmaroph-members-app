@@ -1280,6 +1280,8 @@ document.addEventListener('DOMContentLoaded',function(){
   var ritualLvl=+ls('qa_lvl')||0;
   if(!Q.level&&ritualLvl>=1&&ritualLvl<=3){Q.level=ritualLvl;sv()}
   if(!Q.level)startDiag();else if(!Q.baseIncome)openSetup();else goHome();
+  if(Q.level&&location.hash==='#import')showView('v-import');
+  else if(Q.level&&Q.baseIncome&&location.hash==='#wallet')setTimeout(function(){var w=document.getElementById('walletBox');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},400);
 });
 
 /* ═══════════════════════════════════════ */
