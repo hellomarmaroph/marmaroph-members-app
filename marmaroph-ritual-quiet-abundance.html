@@ -1317,9 +1317,9 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="deco-art float2" style="margin-top:4px"><img src="img/deco-leopard-run2.png" alt="" width="260" loading="lazy"></div>
 
   <div class="plan-s4" id="planSec">
-    <div class="sec-title" style="font-size:20px;margin-top:6px">Your Plan</div>
+    <div class="sec-title" style="font-size:20px;margin-top:6px" id="planTitle">Your Plan</div>
     <div class="sec-title-sub" id="prepPlanStatus">your numbers, your date</div>
-    <p class="body-copy" style="font-size:11.5px;text-align:center;color:rgba(255,255,255,.55);margin:6px 18px 10px">Your numbers turn your level into a plan with a date: debt-free, cushion full, dream reached. Your ritual lasts as long as your plan.</p>
+    <p class="body-copy" style="font-size:11.5px;text-align:center;color:rgba(255,255,255,.6);margin:6px 18px 10px" id="planIntro"></p>
     <div class="glass-card" style="margin:0 18px"><div id="planBox"></div></div>
   </div>
 
@@ -1900,7 +1900,15 @@ function renderPlanBox(){var el=document.getElementById('planBox');if(!el||!wind
   if(S.plan&&String(S.plan.level)!==String(S.path)&&!el._editing){el._editing=true}
   QLPlan.render(el,+S.path||0,S.plan,function(p){S.plan=p;while(S.days.length<TOTAL())S.days.push(false);sv();refreshBeginLock();renderPlanStatus();try{renderHome()}catch(e){}});
   renderPlanStatus()}
-function renderPlanStatus(){var st=document.getElementById('prepPlanStatus');if(!st)return;
+var PLAN_COPY={
+  '1':{t:'Your Debt-Free Plan',i:'Built only from your debts, your income and your spending. Add each debt as it really is, choose your strategy, and see the exact month you will be free. Your ritual lasts until that day.'},
+  '2':{t:'Your Cushion Plan',i:'Built from your salary and what you can save. See the month your 6 months of breathing room are complete. Your ritual lasts until your cushion is full.'},
+  '3':{t:'Your Dream Plan',i:'Your dream, your price, your years. See what it takes each month to reach it within 5 years, and how to afford it. Your ritual lasts until your dream date.'},
+  '4':{t:'Your Freedom Plan',i:'Your spending sets your freedom number. See how long your investing takes you there, and practise it for a year.'}
+};
+function renderPlanStatus(){var pc=PLAN_COPY[String(S.path)];var pt=document.getElementById('planTitle'),pi=document.getElementById('planIntro');
+  if(pt)pt.textContent=pc?pc.t:'Your Plan';if(pi)pi.textContent=pc?pc.i:'Take your Financial Diagnosis first: your plan is built on your level and your numbers.';
+  var st=document.getElementById('prepPlanStatus');if(!st)return;
   st.textContent=S.plan?S.plan.months+'-month plan · until '+S.plan.end:'your numbers, your date';
   var nu=document.getElementById('nextUnlockTxt');if(nu)nu.textContent=S.plan?'Unlocks when your plan ends · '+S.plan.end:'Unlocks at the end of your plan'}
 function renderPlanHome(){var el=document.getElementById('planHome');if(!el)return;
