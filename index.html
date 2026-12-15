@@ -1206,7 +1206,7 @@
     transform: translateX(-104%); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
   .mobile-menu.open .mm-panel { transform: none; }
   .mm-art { position: relative; height: 170px; overflow: hidden; }
-  .mm-art-img { position: absolute; inset: -6% -8%; background: url(img/cover-profile.jpg) center 62%/cover; animation: hvDrift 22s ease-in-out infinite alternate;
+  .mm-art-img { position: absolute; inset: -6% -8%; background: url(img/cover-profile.jpg) center 78%/cover; animation: hvDrift 22s ease-in-out infinite alternate;
     -webkit-mask-image: linear-gradient(180deg,#000 40%,transparent 100%); mask-image: linear-gradient(180deg,#000 40%,transparent 100%); }
   .mm-x { position: absolute; top: calc(14px + env(safe-area-inset-top,0px)); right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 22px; line-height: 1; color: #044147; cursor: pointer; }
   .mm-me { position: relative; display: flex; align-items: center; gap: 14px; padding: 0 24px 8px; margin-top: -46px; }
@@ -1260,6 +1260,13 @@
   .cm-refer .referral-code-box button { background: linear-gradient(120deg,#044147,#0a6b72) !important; color: #fff !important; border: 0 !important; border-radius: 20px !important; padding: 8px 16px !important; }
   .cm-refer .referral-share-btn { background: rgba(255,255,255,.9) !important; border: 1px solid rgba(4,65,71,.12) !important; color: #044147 !important; border-radius: 20px !important; }
   .cm-refer .referral-stat-num { color: #0c3338 !important; }
+
+  .mp-dark { --tx: #fdf8ef !important; --tx2: #e9e2d2 !important; --tl: #e7cf9e !important; background: linear-gradient(180deg,#06262b 0,#06262b 60%,#e9efee 90%,#fff 100%); }
+  .mp-dark .hv-veil { display: none; }
+  .mp-dark .hv-greet { text-shadow: 0 1px 14px rgba(0,0,0,.45) !important; }
+  .mp-dark .hv-stars { opacity: .55; }
+  #sec-payments .mp-hero { height: max(80svh, 660px); } #sec-payments .mp-cover { object-position: center 40%; }
+  #sec-guide .mp-cover { object-position: center 45%; }
 
 </style>
 </head>
@@ -2126,7 +2133,7 @@
 
     <!-- ═══ HOW TO USE ═══ -->
     <div class="section lt" id="sec-guide">
-      <div class="hv-hero mp-hero">
+      <div class="hv-hero mp-hero mp-dark">
         <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/cover-guide.jpg" alt="" loading="lazy"/>
           <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
         <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
