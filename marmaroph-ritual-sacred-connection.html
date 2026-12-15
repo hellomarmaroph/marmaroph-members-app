@@ -1049,6 +1049,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   </div>
   <p style="font-size:13px;color:rgba(255,255,255,.62);line-height:1.7;margin:12px 18px;text-align:center">Bring your partner to dinner with other couples who did the ritual this month. One long table, a few Pillow Game cards to break the ice, and new friends who know what you've been building.</p>
   <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" id="rsvpBtn" onclick="doRSVP()">RSVP for the two of us</button></div>
+  <div class="sis-circle-link" style="padding:0 18px;margin:14px 0 4px;position:relative;z-index:6;text-align:center"><button class="btn btn-ghost" style="width:100%;border:1px solid rgba(243,212,142,.45);color:#f3d48e;letter-spacing:.06em" onclick="openSistersCircle()">&#10022; Event details &amp; your Sisters Circle &#8594;</button><p style="font-size:10.5px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.6">Meet the women walking this ritual with you, share with them, and see who you will meet at the event.</p></div>
 
   <div class="sec-title" style="font-size:18px;margin-top:16px">Your ritual month</div>
   <div class="month-cal"><div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="mc-body" id="calSeed"></div></div>
@@ -2103,6 +2104,7 @@ document.addEventListener('DOMContentLoaded',function(){
   /* JP: handle startScreen + tool params */
   var sp=new URLSearchParams(window.location.search);
   var ss=sp.get('startScreen');
+  if(ss==='s-buddy-hub'){setTimeout(function(){if(S.buddyActive){show('s-buddy-hub');renderBuddyHub();}else{show('s-buddy-profile');renderBuddyProfileForm();}},400);}
   if(ss==='s-tools'&&document.body.classList.contains('mm-jp')){
     show('s-home');switchJPTab('practice');
     var tn=sp.get('tool');
@@ -2126,5 +2128,12 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 
 <script src="ritual-cover.js"></script>
+<script>
+function openSistersCircle(){
+  var ev='';try{var d=new Date(Date.now()+Math.max(0,30-daysDone())*86400000);ev=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}catch(e){}
+  var u='https://app.marmaroph.com/?go=circle&ritual=sacred-connection'+(ev?'&ev='+ev:'');
+  try{window.top.location.href=u}catch(e){window.location.href=u}
+}
+</script>
 </body>
 </html>
