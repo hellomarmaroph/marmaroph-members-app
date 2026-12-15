@@ -649,8 +649,8 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
    QUIET LEDGER v2 — four levels
    1 Clear the Weight (debt)      goal: zero bad debt
    2 Breathing Room (paycheck)    goal: 6 or 12 months of salary in term deposits
-   3 Quiet Saver (short-term)     goal: her own goal + a long-term goal, first investment
-   4 Make It Grow (wealth)        reached, never assigned
+   3 Dream & Build (5 years)      goal: a dream within 5 years + a diversified first portfolio
+   4 Make It Grow (long term)     retirement and freedom; reached, never assigned
    ═══════════════════════════════════════════════════════ */
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
@@ -658,9 +658,9 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 
 var LEVELS={
   1:{name:'Clear the Weight',short:'Debt',eye:'LEVEL 1 · CLEAR THE WEIGHT',goal:'Kill the debt',sub:'Every bad debt to zero. Nothing else competes with this goal.'},
-  2:{name:'Breathing Room',short:'Paycheck',eye:'LEVEL 2 · BREATHING ROOM',goal:'Your cushion in term deposits',sub:'6 or 12 months of your salary, saved in term deposits, so payday stops being a rescue.'},
-  3:{name:'Quiet Saver',short:'Savings',eye:'LEVEL 3 · QUIET SAVER',goal:'Your goal, your terms',sub:'Your cushion is built. Name your own goal, set a long-term one, and make your first investment.'},
-  4:{name:'Make It Grow',short:'Wealth',eye:'LEVEL 4 · MAKE IT GROW',goal:'Wealth in motion',sub:'Your money works while you rest. Keep investing toward your long-term goal.'}
+  2:{name:'Breathing Room',short:'Cushion',eye:'LEVEL 2 · BREATHING ROOM',goal:'6 months of salary, safe',sub:'Your cushion lives in cash and fixed income: a high-yield savings account, a money market account and term deposits. Low risk, steady interest, always there.'},
+  3:{name:'Dream & Build',short:'Dreams',eye:'LEVEL 3 · DREAM & BUILD',goal:'Your 5-year dream',sub:'A home, a trip, a studio: name it and date it within 5 years. Build it with a diversified mix of bonds, ETFs and stocks, and start enjoying what you built.'},
+  4:{name:'Make It Grow',short:'Freedom',eye:'LEVEL 4 · MAKE IT GROW',goal:'Freedom for life',sub:'Retirement and lasting wealth. Your freedom number is about 25 times what you spend in a year. Time and compound interest do the work.'}
 };
 var TYPES={need:{l:'Need',c:'#2fa69a',t:'t-need',d:'d-need'},happy:{l:'Makes me happy',c:'#c98458',t:'t-happy',d:'d-happy'},show:{l:'Show-off',c:'#b07ad6',t:'t-show',d:'d-show'}};
 var TYPE_ORDER=['need','happy','show'];
@@ -811,7 +811,7 @@ function openSetup(){
     '<div class="fgrp"><label class="flbl">Already saved (optional)</label><input class="finp" type="number" inputmode="decimal" id="suSaved" placeholder="Savings or term deposits you have today"></div>';
   if(Q.level>=3)f='<div class="fgrp"><label class="flbl">Your cushion: months of salary already saved</label><div class="seg" id="suMonths"><div onclick="pickSeg(this,6)">6 months</div><div onclick="pickSeg(this,12)">1 year</div></div></div>'+
     '<div class="fgrp"><label class="flbl">Total saved today</label><input class="finp" type="number" inputmode="decimal" id="suSaved" placeholder="Savings and term deposits"></div>'+
-    '<div class="fgrp"><label class="flbl">Your goal (you choose it)</label><input class="finp" type="text" id="suGoalName" placeholder="e.g. Home deposit, a sabbatical, my studio"></div>'+
+    '<div class="fgrp"><label class="flbl">Your 5-year dream (you choose it)</label><input class="finp" type="text" id="suGoalName" placeholder="e.g. Home deposit, a big trip, my studio"></div>'+
     '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="suGoalAmt" placeholder="Amount"><input class="finp" type="month" id="suGoalBy"></div>';
   document.getElementById('setupLevelFields').innerHTML=f;
   var seg=document.getElementById('suMonths');if(seg)seg.children[Q.cushionMonths===12?1:0].classList.add('sel');
@@ -887,8 +887,8 @@ function renderGoal(){
   }else if(Q.level===2){
     var t=cushionTarget(),s=cushionSaved(),m=avgMonthly('saved')||Math.max(0,incomeFor(monthKey())-split(monthKey()).total);
     var left=Math.max(0,t-s),mo2=m>0?Math.ceil(left/m):Infinity;
-    h+=ring(t?s/t:0,'#2fa69a','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(s)+'</b> of '+money(t)+' · '+Q.cushionMonths+' months of salary in term deposits'+(left>0&&mo2!==Infinity?'<br>at this pace, full around <b style="color:var(--gold)">'+addMonths(mo2)+'</b>':'')+'</div>';
-    h+='<div class="goal-next">Fill it and you step into Level 3 · Quiet Saver</div>';
+    h+=ring(t?s/t:0,'#2fa69a','#d4b366')+'<div class="goal-sub"><b style="color:#fff">'+money(s)+'</b> of '+money(t)+' · '+Q.cushionMonths+' months of salary, safe in cash and fixed income'+(left>0&&mo2!==Infinity?'<br>at this pace, full around <b style="color:var(--gold)">'+addMonths(mo2)+'</b>':'')+'</div>';
+    h+='<div class="goal-next">Fill it and you step into Level 3 · Dream & Build</div>';
   }else if(Q.level===3){
     if(!Q.goal||!Q.goal.target){h+='<div class="goal-sub">Name your goal below. It is yours to choose.</div>'}
     else{var gs=goalSaved();h+='<div class="goal-title" style="font-size:16px;color:var(--gold)">'+esc(Q.goal.name)+'</div>'+ring(gs/Q.goal.target,'#c98458','#7ee0a0')+'<div class="goal-sub"><b style="color:#fff">'+money(gs)+'</b> of '+money(Q.goal.target)+(Q.goal.by?' · by '+monthName(Q.goal.by):'')+'<br>'+(Q.investments.length?'First investment made ✓':'Next step: make your first long-term investment')+'</div>'}
@@ -1020,8 +1020,8 @@ function renderLevelTools(){
   }
   if(Q.level>=3){
     h+='<div class="heading">'+(Q.level===3?'Your goal':'Your goals')+'</div><div class="subtext">set by you, in your words</div><div class="glass">'+
-      (Q.level===3?'<div class="fgrp"><label class="flbl">Short-term goal</label><input class="finp" type="text" id="gName" value="'+esc(Q.goal?Q.goal.name:'')+'" placeholder="Home deposit, sabbatical, my studio..."></div><div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="gAmt" value="'+(Q.goal?Q.goal.target||'':'')+'" placeholder="Amount"><input class="finp" type="month" id="gBy" value="'+(Q.goal?Q.goal.by:'')+'"></div>':'')+
-      '<div class="fgrp"><label class="flbl">Long-term goal</label><input class="finp" type="text" id="lgName" value="'+esc(Q.longGoal?Q.longGoal.name:'')+'" placeholder="Retire at 55, a rental home, freedom fund..."></div>'+
+      (Q.level===3?'<div class="fgrp"><label class="flbl">Your 5-year dream</label><input class="finp" type="text" id="gName" value="'+esc(Q.goal?Q.goal.name:'')+'" placeholder="Home deposit, a big trip, my studio..."></div><div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="gAmt" value="'+(Q.goal?Q.goal.target||'':'')+'" placeholder="Amount"><input class="finp" type="month" id="gBy" value="'+(Q.goal?Q.goal.by:'')+'"></div>':'')+
+      '<div class="fgrp"><label class="flbl">Long-term goal (retirement)</label><input class="finp" type="text" id="lgName" value="'+esc(Q.longGoal?Q.longGoal.name:'')+'" placeholder="Retire at 55, a rental home, freedom fund..."></div>'+
       '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="lgAmt" value="'+(Q.longGoal?Q.longGoal.target||'':'')+'" placeholder="Amount"><input class="finp" type="number" id="lgYears" value="'+(Q.longGoal?Q.longGoal.years||'':'')+'" placeholder="In years"></div>'+
       '<button class="btn btn-ghost" style="width:100%" onclick="saveGoals()">Save my goals</button></div>';
     h+='<div class="heading">Your investments</div><div class="subtext">'+(Q.level===3?'beyond the cushion: your first steps into growth':'money that works while you rest')+'</div>';
@@ -1073,7 +1073,7 @@ function checkLevelUp(){
   if(Q.level===3&&Q.goal&&Q.goal.target>0&&goalSaved()>=Q.goal.target&&Q.investments.length)next=4;
   if(!next)return;
   var prev=Q.level;Q.level=next;Q.history.push({level:next,date:todayISO(),how:'goal'});sv();syncRitual(next,prev);
-  var msg={2:['Debt is gone.','The weight is off. Now you build Breathing Room: '+'6 or 12 months of salary in term deposits.'],3:['Your cushion is full.','You are a Quiet Saver now. Name your own goal and choose a long-term one.'],4:['You did it.','Level 4 · Make It Grow. Your money now works while you rest.']}[next];
+  var msg={2:['Debt is gone.','The weight is off. Now you build Breathing Room: 6 months of salary, safe in cash and fixed income.'],3:['Your cushion is full.','Level 3 · Dream & Build. Name a dream within 5 years and build it with a diversified mix.'],4:['You did it.','Level 4 · Make It Grow. Your money now works while you rest.']}[next];
   document.getElementById('levelUpBox').innerHTML='<div class="lvlup-banner"><div class="lvl-title">✦ '+msg[0]+'</div><div class="lvl-sub">'+msg[1]+'</div>'+(next===2?'<div class="seg" style="margin:0"><div onclick="Q.cushionMonths=6;sv();this.parentNode.parentNode.remove();renderHome()">6 months</div><div onclick="Q.cushionMonths=12;sv();this.parentNode.parentNode.remove();renderHome()">1 year</div></div>':'')+'</div>';
 }
 function syncRitual(level,prev){
@@ -1248,6 +1248,7 @@ function recos(mk){
   }
   if(Q.level===4){
     out.push({h:'Automate and stay calm',b:'Invest the same amount every month, whatever the market does. Review once a quarter, not every day.'});
+    var spm=split(monthKey()).total||split(prevMonthKey()).total;if(spm>0)out.push({h:'Your freedom number: '+money(spm*12*25),b:'About 25 times what you spend in a year. A guide from research on past markets, not a guarantee.'});
     if(Q.longGoal&&Q.longGoal.target&&Q.longGoal.years){var pm=pmtFor(Q.longGoal.target-investedTotal(),0.05,Q.longGoal.years);out.push({h:'For '+esc(Q.longGoal.name),b:'About '+money(pm)+' a month for '+Q.longGoal.years+' years at a 5% average return reaches it.'})}
   }
   return out;
@@ -1279,6 +1280,8 @@ document.addEventListener('DOMContentLoaded',function(){
   var ritualLvl=+ls('qa_lvl')||0;
   if(!Q.level&&ritualLvl>=1&&ritualLvl<=3){Q.level=ritualLvl;sv()}
   if(!Q.level)startDiag();else if(!Q.baseIncome)openSetup();else goHome();
+  if(Q.level&&location.hash==='#import')showView('v-import');
+  else if(Q.level&&Q.baseIncome&&location.hash==='#wallet')setTimeout(function(){var w=document.getElementById('walletBox');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},400);
 });
 
 /* ═══════════════════════════════════════ */

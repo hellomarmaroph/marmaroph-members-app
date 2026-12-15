@@ -1,7 +1,7 @@
 /* Quiet Ledger animated cover — shared by finance-tracker.html (inside) and the Quiet Abundance ritual (outside card).
    QLCover.render(el, {level, pct, compact})  ·  QLCover.summary()  reads the ledger saved on this phone. */
 (function(){
-  var LV={1:'Clear the Weight',2:'Breathing Room',3:'Quiet Saver',4:'Make It Grow'};
+  var LV={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};
   var SHORT={1:'Debt',2:'Paycheck',3:'Savings',4:'Wealth'};
   var injected=false;
   function css(){
