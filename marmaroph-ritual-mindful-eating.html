@@ -2011,6 +2011,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
         <div id="timelineText" style="font-size:10px;color:rgba(255,255,255,.55);margin-top:8px;font-weight:500;max-width:180px"></div>
       </div>
     </div>
+  <div class="sis-circle-link" style="padding:0 18px;margin:14px 0 4px;position:relative;z-index:6;text-align:center"><button class="btn btn-ghost" style="width:100%;border:1px solid rgba(243,212,142,.45);color:#f3d48e;letter-spacing:.06em" onclick="openSistersCircle()">&#10022; Event details &amp; your Sisters Circle &#8594;</button><p style="font-size:10.5px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.6">Meet the women walking this ritual with you, share with them, and see who you will meet at the event.</p></div>
 
     <div class="rule-label rise" style="margin-top:20px;position:relative;z-index:6"><span class="eyebrow">Your sanctuary tools</span></div>
     <div class="seed-tools rise" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 16px;position:relative;z-index:6">
@@ -5763,5 +5764,12 @@ if (_startParam === 's-tools' && _toolParam && MM_FLAGS.journeyPractice) {
 }
 </script>
 <script src="ritual-cover.js"></script>
+<script>
+function openSistersCircle(){
+  var ev='';try{var d=getEventDate();ev=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}catch(e){}
+  var u='https://app.marmaroph.com/?go=circle&ritual=mindful-eating'+(ev?'&ev='+ev:'');
+  try{window.top.location.href=u}catch(e){window.location.href=u}
+}
+</script>
 </body>
 </html>

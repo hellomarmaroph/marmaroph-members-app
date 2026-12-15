@@ -1578,6 +1578,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
     <p style="font-size:12px;color:rgba(255,255,255,.5);margin-top:16px;line-height:1.7">The last Saturday of every month — every member of this ritual, beginning her morning at the same time.</p>
   </div>
+  <div class="sis-circle-link" style="padding:0 18px;margin:14px 0 4px;position:relative;z-index:6;text-align:center"><button class="btn btn-ghost" style="width:100%;border:1px solid rgba(243,212,142,.45);color:#f3d48e;letter-spacing:.06em" onclick="openSistersCircle()">&#10022; Event details &amp; your Sisters Circle &#8594;</button><p style="font-size:10.5px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.6">Meet the women walking this ritual with you, share with them, and see who you will meet at the event.</p></div>
   <div class="rule-label" style="margin-top:16px"><span class="eyebrow">What The Gathering is</span></div>
   <div class="glass-card rise">
     <p style="font-size:13px;line-height:1.9;color:rgba(255,255,255,.8)">It is not a meeting. It is not a class. It is not an event you have to go anywhere for.<br><br>The Gathering is a shared morning — women in their own homes, in their own spaces, running the same ritual sequence at the same hour. No agenda. No performance. Just the quiet power of many women beginning their day with intention, at the same moment, across the same morning.</p>
@@ -4699,5 +4700,12 @@ var VIZ=[
 </script>
 
 <script src="ritual-cover.js"></script>
+<script>
+function openSistersCircle(){
+  var ev='';try{var d=getEventDate();ev=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}catch(e){}
+  var u='https://app.marmaroph.com/?go=circle&ritual=energised-mornings'+(ev?'&ev='+ev:'');
+  try{window.top.location.href=u}catch(e){window.location.href=u}
+}
+</script>
 </body>
 </html>
