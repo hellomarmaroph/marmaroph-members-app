@@ -1,7 +1,7 @@
 /* Marmaroph · Quiet Abundance living cover: the Tree of Abundance.
    The painted golden tree (img/ql/tree-of-abundance.jpg) blends into the page
    from the top. Each part is a level: 1 roots · 2 trunk · 3 branches · 4 canopy.
-   The parts up to the member's level shine; the ones ahead rest in shadow.
+   The light grows through all four parts in a loop; her own part is marked YOU ARE HERE.
    Alive: the light breathes, the canopy twinkles, gold drops fall, light rises
    from the roots, the ground glitters.
    Usage: <div class="rtree" data-level="2" aria-hidden="true"></div> first in #s-welcome.
@@ -60,7 +60,10 @@
       lbs.forEach(function(d,i){var L=LABELS[i];d.style.top=(G.y+G.h*L.y-14)+'px';if(L.side==='l'){d.style.left=pad+'px';d.style.right='auto'}else{d.style.right=pad+'px';d.style.left='auto'}})}
     function px(fx){return G.x+G.w*fx}function py(fy){return G.y+G.h*fy}
     function glow(x,y,r,a){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,246,220,'+a+')');g.addColorStop(.3,'rgba(255,214,140,'+(a*.45)+')');g.addColorStop(1,'rgba(255,200,110,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill()}
-    function target(t){if(level>=1)return THR[level];var k=Math.floor((t*.25)%5);return THR[Math.min(4,k)]}
+    /* the light grows through every stage in a loop: roots, trunk, branches, canopy, rest, again.
+       Her own stage pauses a little longer, and its label always says YOU ARE HERE. */
+    function target(t){var steps=[],k;for(k=1;k<=4;k++)steps.push({lv:k,d:(level===k?4.2:2.6)});steps.push({lv:4,d:3});
+      var tot=steps.reduce(function(s,x){return s+x.d},0),m=t%tot;for(k=0;k<steps.length;k++){if(m<steps[k].d)return THR[steps[k].lv];m-=steps[k].d}return THR[4]}
     function frame(now){
       if(!G){size();if(!G){raf=null;return}}
       var t=Math.max(0,(now-start)/1000);
@@ -93,7 +96,7 @@
     if('ResizeObserver' in window)new ResizeObserver(function(){if(cv.clientWidth&&(cv.clientWidth!==W||cv.clientHeight!==H)){size();if(!raf)raf=requestAnimationFrame(frame)}}).observe(cv);
     if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(frame)}).observe(cv);
     el._rtSeek=function(sec){start=performance.now()-sec*1000};
-    el._rtLevel=function(n){n=+n||0;if(n!==level){level=n;start=performance.now();thr=1}};
+    el._rtLevel=function(n){n=+n||0;if(n!==level){level=n}};
   }
   window.rtreeSetLevel=function(n){document.querySelectorAll('.rtree').forEach(function(el){el.setAttribute('data-level',n||0);if(el._rtLevel)el._rtLevel(n)})};
   function init(){
