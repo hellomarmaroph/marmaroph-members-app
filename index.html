@@ -3566,6 +3566,7 @@ function mmSyncProgress(d){
       (sp.completedRituals || []).forEach(function(s){ if (merged.indexOf(s) === -1) merged.push(s); });
       p.completedRituals = merged;
       if ((!p.currentRitual || merged.indexOf(p.currentRitual) !== -1) && sp.currentRitual && merged.indexOf(sp.currentRitual) === -1) { p.currentRitual = sp.currentRitual; p.currentDay = Math.max(p.currentDay || 0, sp.currentDay || 0); }
+      if (p.currentRitual && merged.indexOf(p.currentRitual) !== -1) { p.currentRitual = ''; p.currentDay = 0; }
     }
     if (p) {
       var changed = !sp || JSON.stringify((sp.completedRituals || []).slice().sort()) !== JSON.stringify((p.completedRituals || []).slice().sort()) || sp.currentRitual !== p.currentRitual;

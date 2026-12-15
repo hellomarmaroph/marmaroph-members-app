@@ -162,7 +162,9 @@ export async function post_memberProgress(request) {
     if (row) {
       // Never lose a completed ritual: merge, don't overwrite
       const merged = Array.from(new Set([...(row.completedRituals || []), ...clean]));
-      await wixData.update("MemberProgress", { ...row, memberId: row.memberId || memberId, email: row.email || email, completedRituals: merged, currentRitual: current || row.currentRitual, currentDay: Number(b.currentDay) || row.currentDay || 0 }, { suppressAuth: true });
+      let cur = current || row.currentRitual || "";
+      if (merged.includes(cur)) cur = "";
+      await wixData.update("MemberProgress", { ...row, memberId: row.memberId || memberId, email: row.email || email, completedRituals: merged, currentRitual: cur, currentDay: cur ? (Number(b.currentDay) || row.currentDay || 0) : 0 }, { suppressAuth: true });
     } else {
       await wixData.insert("MemberProgress", { memberId, email, completedRituals: clean, currentRitual: current, currentDay: Number(b.currentDay) || 0 }, { suppressAuth: true });
     }

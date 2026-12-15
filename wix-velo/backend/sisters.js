@@ -70,9 +70,12 @@ export async function onCheckoutCompleted(session) {
     const subs = await stripe('GET', '/subscriptions', { customer: owner, status: 'active', limit: 1 });
     const sub = subs.data && subs.data[0];
     if (sub) await stripe('POST', `/subscriptions/${sub.id}`, { discounts: [{ coupon: 'SISTERREWARD' }] });
-    await wixData.insert('SisterReferrals', {
-      code: used, inviterEmail: promo.metadata.owner_email || '', inviterCustomer: owner,
-      friendEmail: email, friendCustomer: session.customer || '', rewarded: !!sub
+    const now = new Date();
+    await wixData.insert('Referrals', {
+      kind: 'sister_invite', code: used, referrerEmail: promo.metadata.owner_email || '',
+      friendEmail: email, friendSubscriptionId: session.subscription || '',
+      status: sub ? 'rewarded' : 'joined', note: sub ? 'SISTERREWARD applied to ' + sub.id : 'inviter has no active subscription',
+      createdAt: now, joinedAt: now, rewardedAt: sub ? now : null
     }, { suppressAuth: true });
   } catch (e) { console.error('sister reward', e); }
 }
@@ -80,10 +83,10 @@ export async function onCheckoutCompleted(session) {
 // Numbers for the app's "Invite a Sister" card
 export async function sisterStats(email) {
   const { code, promo } = await ensureSisterCode(email, '');
-  const rows = await wixData.query('SisterReferrals').eq('inviterEmail', String(email).toLowerCase()).limit(500).find({ suppressAuth: true });
+  const rows = await wixData.query('Referrals').eq('referrerEmail', String(email).toLowerCase()).limit(500).find({ suppressAuth: true });
   return {
     code,
-    joined: promo ? promo.times_redeemed || 0 : 0,
-    monthsEarned: rows.items.filter(r => r.rewarded).length
+    joined: Math.max(promo ? promo.times_redeemed || 0 : 0, rows.items.length),
+    monthsEarned: rows.items.filter(r => r.status === 'rewarded').length
   };
 }
