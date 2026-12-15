@@ -1491,6 +1491,54 @@
   .qz-cta { width: 100%; max-width: 330px; border: 0; border-radius: 30px; padding: 15px 22px; background: linear-gradient(120deg,#044147,#0a6b72); color: #fdf8ef; font-family: var(--fb); font-size: 11px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; box-shadow: 0 12px 30px rgba(4,65,71,.25); cursor: pointer; }
   .qz-ghost { background: none; border: 0; font-family: var(--fb); font-size: 10.5px; letter-spacing: 1.4px; text-transform: uppercase; color: rgba(12,51,56,.5); cursor: pointer; padding: 8px; }
 
+  /* Invite a Sister: captivating */
+  .inv-head h3 { font-size: 32px !important; }
+  .inv-orbit { margin: 6px -6px 0; }
+  .inv-orbit svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .inv-thread { stroke-dasharray: 260; stroke-dashoffset: 260; animation: invDraw 3.2s ease-out .3s forwards; }
+  .inv-thread.b { animation-delay: .9s; }
+  @keyframes invDraw { to { stroke-dashoffset: 0; } }
+  .inv-moon { transform-box: fill-box; transform-origin: center; animation: invFloat 6s ease-in-out infinite; }
+  .inv-moon.b { animation-delay: -3s; }
+  @keyframes invFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  .inv-heart { transform-box: fill-box; transform-origin: center; animation: invBeat 2.4s ease-in-out infinite; }
+  @keyframes invBeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.18); } 30% { transform: scale(1); } 45% { transform: scale(1.1); } }
+  .inv-pulse { transform-box: fill-box; transform-origin: center; animation: invGlowP 2.4s ease-in-out infinite; }
+  @keyframes invGlowP { 0%,100% { opacity: .5; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.25); } }
+  .inv-ticket { position: relative; overflow: hidden; margin: 4px 0 18px; padding: 22px 20px 16px; border-radius: 22px; text-align: center;
+    background: linear-gradient(150deg, #fbf3e2 0%, #f3e2c0 55%, #e8cf9e 100%); color: #3b2a14;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.6), inset 0 0 0 6px rgba(201,150,95,.18);
+    transform: perspective(900px) rotateX(6deg); animation: invTicketIn 1s cubic-bezier(.2,.8,.2,1) both, invTilt 7s ease-in-out 1s infinite; }
+  .inv-ticket::before, .inv-ticket::after { content: ''; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #04343a; }
+  .inv-ticket::before { left: -11px; } .inv-ticket::after { right: -11px; }
+  @keyframes invTicketIn { from { opacity: 0; transform: perspective(900px) rotateX(35deg) translateY(30px); } }
+  @keyframes invTilt { 0%,100% { transform: perspective(900px) rotateX(6deg) rotateY(-2deg); } 50% { transform: perspective(900px) rotateX(3deg) rotateY(2deg); } }
+  .inv-ticket-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%); background-size: 250% 100%; animation: invSheen 5s ease-in-out infinite; mix-blend-mode: soft-light; }
+  @keyframes invSheen { 0% { background-position: 140% 0; } 55%,100% { background-position: -40% 0; } }
+  .inv-ticket-k { font-family: var(--fb); font-size: 9px; letter-spacing: 2.4px; text-transform: uppercase; color: #9a6b3a; }
+  .inv-ticket-t { font-family: var(--fh); font-size: 25px; line-height: 1.2; margin: 6px 0 4px; color: #2f2210; }
+  .inv-ticket-t em { color: #9a6b3a; }
+  .inv-ticket-rule { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; color: #c9965f; font-size: 12px; }
+  .inv-ticket-rule i { flex: 1; height: 0; border-top: 1px dashed rgba(154,107,58,.45); }
+  .inv-ticket-code { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 16px; border-radius: 30px; background: rgba(255,255,255,.7); border: 1px solid rgba(154,107,58,.35); }
+  .inv-ticket-code input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; outline: none; font-family: var(--fb); font-size: 17px; font-weight: 600; letter-spacing: 3px; color: #2f2210 !important; }
+  .inv-ticket-code button { border: 0; border-radius: 24px; padding: 10px 18px; background: linear-gradient(120deg,#044147,#0a6b72); color: #fdf8ef; font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; cursor: pointer; }
+  .inv-ticket-foot { margin-top: 10px; font-family: var(--fh); font-style: italic; font-size: 13px; color: #8a6a44; }
+  .inv-send { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; border: 0; border-radius: 34px; padding: 17px 22px;
+    background: linear-gradient(120deg,#f3d48e,#e0a98a,#c9965f); background-size: 200% 100%; color: #03292d; font-family: var(--fb); font-size: 11.5px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; cursor: pointer;
+    box-shadow: 0 14px 34px rgba(201,150,95,.35); animation: invBtn 4s ease-in-out infinite; }
+  .inv-send span { font-size: 17px; }
+  @keyframes invBtn { 0%,100% { background-position: 0 0; box-shadow: 0 14px 34px rgba(201,150,95,.3); } 50% { background-position: 100% 0; box-shadow: 0 14px 44px rgba(243,212,142,.5); } }
+  .inv .inv-share { gap: 26px; margin: 16px 0 4px; }
+  .inv .inv-share i { width: 42px; height: 42px; font-size: 16px; }
+  .inv-circle { margin: 24px 0 4px; padding: 20px 16px 16px; border-radius: 24px; background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(224,185,138,.2); }
+  .inv-moons { display: flex; justify-content: center; gap: 12px; margin: 14px 0 12px; }
+  .inv-moons span { width: 40px; height: 40px; border-radius: 50%; border: 1px dashed rgba(243,212,142,.4); display: flex; align-items: center; justify-content: center; font-family: var(--fh); font-style: italic; color: rgba(243,212,142,.45); font-size: 15px; }
+  .inv-moons span.on { border: 0; background: radial-gradient(circle at 35% 35%, #fff6dc, #f3d48e 45%, #c9965f); color: #3b2a14; box-shadow: 0 0 18px rgba(243,212,142,.6); }
+  .inv-moons span.next { animation: invNext 2.2s ease-in-out infinite; }
+  @keyframes invNext { 0%,100% { border-color: rgba(243,212,142,.35); } 50% { border-color: rgba(243,212,142,.95); box-shadow: 0 0 14px rgba(243,212,142,.35); } }
+  .inv-circle p { font-size: 12px; line-height: 1.6; color: rgba(233,226,210,.7); margin: 0; }
+
 </style>
 <script src="quiz-bank.js"></script>
 <script src="sister-code.js"></script>
@@ -2114,33 +2162,61 @@
         <div class="cm-refer inv" id="cmRefer">
           <div class="inv-head">
             <div class="sis-k">Invite a Sister</div>
-            <h3>Give a month, <em>get a month</em></h3>
-            <p>When a friend joins with your code, you <b>both</b> get your next month free, and you can walk your rituals together as Ritual Sisters.</p>
+            <h3>Every ritual is easier <em>with a sister</em></h3>
+            <p>Send a friend her first month <b>on you</b>. When she joins, your next month is free too, and you walk your rituals side by side.</p>
           </div>
-          <div class="inv-perks">
-            <div><span>&#10022;</span><b>You</b><small>1 month free</small></div>
-            <div><span>&#9825;</span><b>Her</b><small>1 month free</small></div>
-            <div><span>&#8734;</span><b>Together</b><small>Ritual Sisters</small></div>
+
+          <div class="inv-orbit" aria-hidden="true">
+            <svg viewBox="0 0 320 170">
+              <defs>
+                <linearGradient id="invGold" x1="0" x2="1"><stop offset="0" stop-color="#f3d48e"/><stop offset="1" stop-color="#c9965f"/></linearGradient>
+                <radialGradient id="invGlow"><stop offset="0" stop-color="rgba(243,212,142,.55)"/><stop offset="1" stop-color="rgba(243,212,142,0)"/></radialGradient>
+              </defs>
+              <ellipse cx="160" cy="85" rx="132" ry="52" fill="none" stroke="rgba(243,212,142,.18)" stroke-dasharray="2 6"/>
+              <path class="inv-thread" d="M78 85 C 120 30, 200 30, 242 85" fill="none" stroke="url(#invGold)" stroke-width="1.4"/>
+              <path class="inv-thread b" d="M78 85 C 120 140, 200 140, 242 85" fill="none" stroke="url(#invGold)" stroke-width="1" opacity=".6"/>
+              <circle class="inv-spark" r="2.6" fill="#fff6dc"><animateMotion dur="4.5s" repeatCount="indefinite" path="M78 85 C 120 30, 200 30, 242 85"/></circle>
+              <circle class="inv-spark" r="2" fill="#fff6dc"><animateMotion dur="5.5s" begin="-2s" repeatCount="indefinite" path="M242 85 C 200 140, 120 140, 78 85"/></circle>
+              <circle cx="160" cy="85" r="26" fill="url(#invGlow)" class="inv-pulse"/>
+              <path d="M160 74 c-4-7-15-5-15 4 c0 8 15 16 15 16 s15-8 15-16 c0-9-11-11-15-4z" fill="url(#invGold)" class="inv-heart"/>
+              <g class="inv-moon a"><circle cx="78" cy="85" r="24" fill="rgba(243,212,142,.12)" stroke="url(#invGold)"/><text x="78" y="91" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="17" fill="#f3d48e">You</text></g>
+              <g class="inv-moon b"><circle cx="242" cy="85" r="24" fill="rgba(246,188,205,.1)" stroke="url(#invGold)" stroke-dasharray="3 3"/><text x="242" y="91" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="17" fill="#f6bccd">Her</text></g>
+            </svg>
           </div>
-          <div class="inv-code">
-            <input type="text" id="referralCode2" readonly value="" placeholder="Loading your code..."/>
-            <button onclick="copyReferralCode2()">Copy</button>
+
+          <div class="inv-ticket" id="invTicket">
+            <div class="inv-ticket-sheen"></div>
+            <div class="inv-ticket-k">An invitation from <span id="invFrom">your sister</span></div>
+            <div class="inv-ticket-t">One month of <em>The Sanctuary Club</em>, on me</div>
+            <div class="inv-ticket-rule"><i></i><span>&#10022;</span><i></i></div>
+            <div class="inv-ticket-code"><input type="text" id="referralCode2" readonly value="" placeholder="Loading..." aria-label="Your Sister code"/><button onclick="copyReferralCode2()">Copy</button></div>
+            <div class="inv-ticket-foot">Her code · first month free · no limit</div>
           </div>
+
+          <button class="inv-send" onclick="shareReferral('whatsapp')"><span>&#128172;</span> Send her the invitation</button>
           <div class="inv-share">
-            <button onclick="shareReferral('whatsapp')"><i>&#128172;</i>WhatsApp</button>
             <button onclick="shareReferral('email')"><i>&#9993;</i>Email</button>
-            <button onclick="shareReferral('copy')"><i>&#128279;</i>Link</button>
+            <button onclick="shareReferral('copy')"><i>&#128279;</i>Copy link</button>
+            <button onclick="invNativeShare()"><i>&#10148;</i>More</button>
           </div>
+
+          <div class="inv-circle">
+            <div class="sis-k">Your circle of sisters</div>
+            <div class="inv-moons" id="invMoons"></div>
+            <p id="invCircleMsg">Your first invitation is waiting. Each sister who joins lights a moon, and earns you a free month.</p>
+          </div>
+
           <div class="inv-stats" id="referralStats2">
             <div><b id="refSent2">0</b><small>Invited</small></div>
             <div><b id="refJoined2">0</b><small>Joined</small></div>
             <div><b id="refEarned2">0</b><small>Months earned</small></div>
           </div>
+
           <div class="inv-steps">
-            <div><i>1</i><span>Share your code or link</span></div>
-            <div><i>2</i><span>She subscribes with your code</span></div>
-            <div><i>3</i><span>Your next month is free, and hers</span></div>
-            <div><i>4</i><span>You are matched as Ritual Sisters</span></div>
+            <div><i>1</i><span>Send her your invitation</span></div>
+            <div><i>2</i><span>She joins with your code, her first month free</span></div>
+            <div><i>3</i><span>Your next month is free once her first month ends</span></div>
+            <div><i>4</i><span>You become Ritual Sisters</span></div>
           </div>
           <div class="sis-global-note">No limit. Every sister who joins earns you another month.</div>
         </div>
@@ -4837,14 +4913,32 @@ function openPortal(){var btn=document.getElementById('portalBtn');btn.textConte
 
 function submitPost(){var input=document.getElementById('cmPostInput');var text=input.value.trim();if(!text)return;fetch(API+'/communityPost',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,memberName:(memberData.firstName||'')+' '+(memberData.lastName||'').charAt(0)+'.',text:text,ritual:'',dayNumber:0})}).then(function(){input.value='';}).catch(function(err){console.error(err);});}
 
+
+function invRenderCircle(joined){
+  var el = document.getElementById('invMoons'); if (!el) return;
+  joined = joined || 0; var n = Math.max(5, joined + 1), h = '';
+  for (var i = 0; i < n; i++) h += '<span class="' + (i < joined ? 'on' : (i === joined ? 'next' : '')) + '">' + (i < joined ? '&#9790;' : (i + 1)) + '</span>';
+  el.innerHTML = h;
+  var msg = document.getElementById('invCircleMsg');
+  if (msg) msg.textContent = joined ? (joined === 1 ? 'One sister has joined you. Your next moon is waiting.' : joined + ' sisters have joined you. Keep your circle growing.') : 'Your first invitation is waiting. Each sister who joins lights a moon, and earns you a free month.';
+  var from = document.getElementById('invFrom'); if (from) from.textContent = (memberData && (memberData.nickname || memberData.firstName)) || 'your sister';
+}
+function invNativeShare(){
+  var code = mmReferralCode(); if (!code) return;
+  var link = mmReferralLink(code);
+  if (navigator.share) navigator.share({ title: 'One month of The Sanctuary Club, on me', text: 'Use my code ' + code + ' and your first month is free.', url: link }).catch(function(){});
+  else shareReferral('copy');
+}
 function initReferral() {
   var code = mmReferralCode();
   if (!code) return;
   ['referralCode','referralCode2'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = code; });
+  invRenderCircle(0);
   fetch(API + '/sisterCode?email=' + encodeURIComponent(memberData.loginEmail) + '&memberId=' + encodeURIComponent(memberData.memberId || '')).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
     if (!d || d.code === undefined) return;
     ['','2'].forEach(function(sx){
       var j = document.getElementById('refJoined'+sx); if (j) j.textContent = d.joined || 0;
+      if (sx === '2') invRenderCircle(d.joined || 0);
       var e = document.getElementById('refEarned'+sx); if (e) e.textContent = d.monthsEarned || 0;
       var s2 = document.getElementById('refSent'+sx); if (s2) s2.textContent = Math.max(d.joined || 0, +(localStorage.getItem('mm_invites_sent') || 0));
     });
