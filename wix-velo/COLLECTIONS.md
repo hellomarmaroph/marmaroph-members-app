@@ -150,3 +150,25 @@ Go to: Wix Editor → CMS → Add Collection for each.
 | Cycle ID | cycleId | Text | |
 | Earned At | earnedAt | Date | |
 | Seen | seen | Boolean | Default false |
+
+
+---
+
+## CirclePosts (Sisters page → Circle wall)
+
+**Permissions:** Admin-write, read via backend code only
+
+| Field | Key | Type | Notes |
+|-------|-----|------|-------|
+| Ritual ID | ritualId | Text | e.g. "quiet-abundance" |
+| Member ID | memberId | Text | Author |
+| Display Name | displayName | Text | Shown on the post |
+| Text | text | Text | Max 500 chars |
+| Hidden | hidden | Boolean | Default false. Set true to remove a post |
+
+## BuddyProfiles: two new fields for circle contacts
+
+| Field | Key | Type | Notes |
+|-------|-----|------|-------|
+| Contact | contact | Text | e.g. Instagram handle |
+| Share Contact | shareContact | Boolean | Default false. Only shown in circles when true |

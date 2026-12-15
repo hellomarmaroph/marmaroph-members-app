@@ -1292,6 +1292,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   </div>
   <p style="font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;margin:12px 18px;text-align:center">A small gathering of women who have spent 30 days in conscious relationship with their resources.</p>
   <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" id="rsvpBtn" onclick="doRSVP()">RSVP for the Dinner</button></div>
+  <div class="sis-circle-link" style="padding:0 18px;margin:14px 0 4px;position:relative;z-index:6;text-align:center"><button class="btn btn-ghost" style="width:100%;border:1px solid rgba(243,212,142,.45);color:#f3d48e;letter-spacing:.06em" onclick="openSistersCircle()">&#10022; Event details &amp; your Sisters Circle &#8594;</button><p style="font-size:10.5px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.6">Meet the women walking this ritual with you, share with them, and see who you will meet at the event.</p></div>
 
   <div class="sec-title" style="font-size:18px;margin-top:16px">Your ritual month</div>
   <div class="month-cal"><div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="mc-body" id="calSeed"></div></div>
@@ -2502,5 +2503,12 @@ document.addEventListener('DOMContentLoaded',function(){refreshLedgerCards();ren
 window.addEventListener('message',function(e){if(e.data&&e.data.type==='levelUp')setTimeout(refreshLedgerCards,200)});
 </script>
 <script src="ritual-tree.js"></script>
+<script>
+function openSistersCircle(){
+  var ev='';try{var d=new Date(Date.now()+Math.max(0,30-daysDone())*86400000);ev=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}catch(e){}
+  var u='https://app.marmaroph.com/?go=circle&ritual=quiet-abundance'+(ev?'&ev='+ev:'');
+  try{window.top.location.href=u}catch(e){window.location.href=u}
+}
+</script>
 </body>
 </html>
