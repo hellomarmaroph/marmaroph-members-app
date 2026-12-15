@@ -2,7 +2,7 @@
    Turns the member's level and numbers into a plan with an end date, and the
    ritual lasts as long as the plan: Level 1 debt-free date, Level 2 cushion
    date, Level 3 dream date (5 years at most), Level 4 a year of practice
-   toward her freedom number. Saves the numbers to Quiet Ledger (ql_v2), so
+   toward her freedom number. Saves the numbers to The Abundance Plan (ql_v2), so
    wallet sync and bank statements keep tracking them.
    QLPlan.render(el, level, plan, onSave) · QLPlan.sim(...) · QLPlan.recalc(level) */
 (function(){
@@ -102,7 +102,7 @@
     var L=st.level,h='<div class="qp-f">';
     h+='<div class="pf-k">Your month</div><div class="pf-row"><div><label class="pf-lb">Currency</label><select class="pf-in" data-k="cur">'+CURS.map(function(c){return '<option'+(c===st.cur?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>'+field('income','Take-home income / month',st.income,'e.g. 12000')+'</div>';
     h+='<div style="margin-top:8px">'+field('spend','What you spend / month (everything)',st.spend,'e.g. 8000')+'</div>';
-    h+='<div class="pf-hint">'+(st.fromLedger?'Filled from your Quiet Ledger. ':'Not sure? Let your real spending fill it in: ')+'every purchase you sync from your wallet or scan from a statement keeps your plan up to date.</div>';
+    h+='<div class="pf-hint">'+(st.fromLedger?'Filled from your real spending. ':'Not sure? Let your real spending fill it in: ')+'every purchase you sync from your wallet or scan from a statement keeps your plan up to date.</div>';
     h+='<div class="pf-btns"><button type="button" class="pf-b" data-act="import">Scan a bank statement</button><button type="button" class="pf-b" data-act="wallet">Sync my wallet</button></div>';
     if(L===1){
       h+='<div class="pf-k">Your debts</div>';
@@ -171,7 +171,7 @@
     var q=ql(),c=st.cur,sp=num(st.spend),out=[];
     var show=ledgerCat(q,'show'),happy=ledgerCat(q,'happy');
     function after(o){var d2=ds.map(function(d){return{name:d.name,balance:d.balance,rate:o.rate&&d===o.rateDebt?o.rate:d.rate,minPay:d.minPay}});return simDebts(d2,pay+(o.add||0),st.method,(st.lump||0)+(o.lump||0))}
-    if(show>0)out.push({id:'show',ic:'\uD83D\uDC8E',t:'Cut your show-off spending',s:fmt(show,c)+' a month from your Quiet Ledger',add:show,cut:show});
+    if(show>0)out.push({id:'show',ic:'\uD83D\uDC8E',t:'Cut your show-off spending',s:fmt(show,c)+' a month from your real spending',add:show,cut:show});
     else if(sp>0)out.push({id:'trim',ic:'\u2702\uFE0F',t:'Trim 10% of your spending',s:fmt(sp*.1,c)+' a month: one subscription, fewer deliveries',add:Math.round(sp*.1),cut:Math.round(sp*.1)});
     if(happy>0)out.push({id:'happy',ic:'\u2615',t:'Keep half of your joy spending',s:fmt(happy/2,c)+' a month to debt, the other half still yours',add:Math.round(happy/2),cut:Math.round(happy/2)});
     var hi=ds.slice().sort(function(a,b){return b.rate-a.rate})[0];
@@ -210,12 +210,12 @@
     var sl=el.querySelector('[data-r]');if(sl)sl.oninput=function(){var k=sl.dataset.r;st[k]=+sl.value;upd()};
     el.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){var a=b.dataset.act;
       if(a==='add'){st.debts.push({name:'',balance:'',rate:'',minPay:''});draw(el,onSave)}
-      else if(a==='import'||a==='wallet'){save(el,null,true);el._keep=true;el._editing=true;if(window.openTool)openTool('finance','Quiet Ledger',a==='import'?'#import':'#wallet')}
+      else if(a==='import'||a==='wallet'){save(el,null,true);el._keep=true;el._editing=true;if(window.openTool)openTool('finance','The Abundance Plan',a==='import'?'#import':'#wallet')}
       else if(a==='save'){var r=el._r||compute();if(!r.ok){var res=el.querySelector('[data-o=res]');res.scrollIntoView({behavior:'smooth',block:'center'});res.animate&&res.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}
         var p=save(el,r,false);el._editing=false;if(onSave)onSave(p);summary(el,p,st.level,onSave)}}});
     upd();
   }
-  /* write the numbers into Quiet Ledger; return the plan */
+  /* write the numbers into The Abundance Plan; return the plan */
   function save(el,r,draftOnly){
     var q=ql()||blank();q.cur=st.cur;if(num(st.income))q.baseIncome=num(st.income);if(!q.level)q.level=st.level;
     if(st.level===1){var ds=st.debts.filter(function(d){return num(d.balance)>0});if(ds.length){var old=q.debts||[];
@@ -223,6 +223,8 @@
     if(st.level===2){q.cushionMonths=num(st.months)||6;if(num(st.saved)&&!(q.deposits||[]).length)q.deposits=[{name:'Savings today',amount:num(st.saved),rate:0,maturity:''}]}
     if(st.level===3&&num(st.dreamCost))q.goal={name:st.dream||'My dream',target:num(st.dreamCost),by:ym(st.years*12)};
     if(st.level===4){var yr=num(st.spend)*12;if(yr)q.longGoal={name:'Freedom number',target:yr*25,years:r&&r.free&&r.free!==Infinity?Math.ceil(r.free/12):25};if(num(st.invested)&&!(q.investments||[]).length)q.investments=[{name:'Invested today',amount:num(st.invested),kind:'etf'}]}
+    if(num(st.spend))q.planSpend=num(st.spend);
+    if(st.level===3&&num(st.dreamCost)){q.goals=q.goals||[];var gd=q.goals.find(function(g){return g.fromPlan});var gv={id:gd?gd.id:'p'+Date.now(),fromPlan:true,term:'medium',name:st.dream||'My dream',target:num(st.dreamCost),years:Math.max(1,Math.min(5,num(st.years)||3)),saved:gd?gd.saved||0:0};if(gd)Object.assign(gd,gv);else q.goals.push(gv)}
     try{localStorage.setItem('ql_v2',JSON.stringify(q))}catch(e){}
     if(draftOnly)return null;
     var head=st.level===1?'Debt-free':st.level===2?'Cushion full':st.level===3?(st.dream||'Your dream'):'A year toward freedom';
@@ -236,7 +238,7 @@
       '<div class="pf-btns"><button type="button" class="pf-b" data-act="import">Scan a bank statement</button><button type="button" class="pf-b" data-act="wallet">Sync my wallet</button></div>'+
       '<button type="button" class="pf-edit" data-act="edit">Edit my plan</button></div>';
     el.querySelector('[data-act=edit]').onclick=function(){el._editing=true;render(el,level,p,onSave)};
-    el.querySelectorAll('[data-act=import],[data-act=wallet]').forEach(function(b){b.onclick=function(){if(window.openTool)openTool('finance','Quiet Ledger',b.dataset.act==='import'?'#import':'#wallet')}});
+    el.querySelectorAll('[data-act=import],[data-act=wallet]').forEach(function(b){b.onclick=function(){if(window.openTool)openTool('finance','The Abundance Plan',b.dataset.act==='import'?'#import':'#wallet')}});
   }
   /* monthly check-in: recompute the remaining months from the ledger's latest numbers */
   function remaining(level){var q=ql();if(!q)return null;

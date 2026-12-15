@@ -186,6 +186,33 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .shooting-star{position:fixed;width:2px;height:2px;background:#fff;border-radius:50%;pointer-events:none;z-index:1;opacity:0}
 /* Finance tool now in finance-tracker.html */
 footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.12);text-align:center;padding:18px 0;margin-top:10px}
+
+/* My Progress page */
+.pg-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px}
+.pg-back{width:34px;height:34px;border-radius:50%;border:1px solid var(--glass-border);background:var(--glass);color:var(--gold);font-size:16px;cursor:pointer}
+.pg-ring-wrap{position:relative;width:220px;height:220px;margin:14px auto 6px}
+.pg-ring-wrap canvas{width:220px;height:220px}
+.pg-ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pg-ring-in b{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:400;color:#fff;line-height:1}
+.pg-ring-in span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-top:4px}
+.pg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 18px 0}
+.pg-stats div{padding:12px 6px;border-radius:14px;background:var(--glass);border:1px solid var(--glass-border);text-align:center}
+.pg-stats b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--gold-light)}
+.pg-stats span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.pg-cal{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:10px 18px 0}
+.pg-cal i{aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:8.5px;font-style:normal;color:rgba(255,255,255,.4)}
+.pg-cal i.on{background:radial-gradient(circle at 35% 30%,#f3dfa6,#b8913f);border-color:transparent;color:#0b1233;font-weight:700;box-shadow:0 0 10px rgba(212,179,102,.35)}
+.pg-cal i.today{border:1.5px solid var(--gold);color:#fff}
+.pg-cal .pg-more{grid-column:1/-1;font-size:10.5px;color:rgba(255,255,255,.5);text-align:center;padding-top:4px}
+.pg-legend{display:flex;justify-content:center;gap:14px;font-size:9.5px;color:rgba(255,255,255,.5);margin-top:10px}
+.pg-legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.25);margin-right:5px;vertical-align:-1px}
+.pg-legend .on:before{background:#d4b366;border-color:#d4b366}.pg-legend .today:before{border-color:var(--gold)}
+.pg-row{display:flex;align-items:center;gap:12px;margin:8px 18px 0;padding:13px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-border)}
+.pg-row .t{flex:1;min-width:0}.pg-row .n{font-family:'Cormorant Garamond',serif;font-size:18px;color:#fff}
+.pg-row .s{font-size:10.5px;color:rgba(255,255,255,.55);margin-top:2px}
+.pg-bar{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}.pg-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#b8913f,#f3dfa6)}
+.pg-row .v{font:700 12px Montserrat,sans-serif;color:var(--gold-light)}
+.pg-empty{margin:8px 18px 0;padding:14px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);font-size:11.5px;color:rgba(255,255,255,.55);text-align:center;line-height:1.5}
 /* Progress bar */
 .progress-wrap{margin:0 18px;position:relative;z-index:4}
 .progress-meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
@@ -404,7 +431,7 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .hub-card .hc-s{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold);margin-bottom:7px}
 .hub-card .hc-title{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
 
-/* Quiet Ledger animated entry card */
+/* The Abundance Plan animated entry card */
 .qlx{margin:0 0 6px;border-radius:24px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(212,179,102,.28);box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .35s ease,box-shadow .35s ease}
 .qlx:active{transform:scale(.985)}
 .qlx-cover{height:210px;position:relative}
@@ -852,7 +879,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
       </div>
       <div class="practice-section-title">Abundance tools</div>
       <div class="practice-tool-grid">
-        <button class="practice-tool-card" onclick="openTool('finance','My Finances')">
+        <button class="practice-tool-card" onclick="openTool('finance','The Abundance Plan')">
           <div class="ptc-ico">💰</div>
           <div class="ptc-title">Finance Tracker</div>
           <div class="ptc-sub">Your financial diagnosis & money tracker</div>
@@ -889,12 +916,6 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- Begin ritual button -->
   <div class="btn-row rise" style="margin-top:12px;padding-top:6px">
     <button class="btn btn-primary" style="width:100%" onclick="goStep(1)">Begin today's ritual</button>
-  </div>
-
-  <!-- My Progress + My Ritual Sister buttons row -->
-  <div class="rise" style="display:flex;flex-direction:row;gap:10px;padding:6px 18px 0;position:relative;z-index:4">
-    <button class="btn btn-ghost" onclick="goStep(1)" style="flex:1;border:1.5px solid rgba(180,160,220,.35);background:linear-gradient(160deg,rgba(180,160,220,.2) 0%,rgba(44,62,80,.45) 100%);border-radius:16px;padding:14px 10px;font-size:10px;font-weight:700;color:#fff;backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(180,160,220,.15)">&#9678; &nbsp;Check Progress</button>
-    <button class="btn btn-ghost" id="buddyHubBtn" onclick="goWelcome()" style="flex:1;border:1.5px solid rgba(180,160,220,.15);background:linear-gradient(160deg,rgba(180,160,220,.08) 0%,rgba(44,62,80,.25) 100%);border-radius:16px;padding:14px 10px;font-size:10px;font-weight:700;color:rgba(255,255,255,.35);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2)">&#128274; &nbsp;My Ritual Sister</button>
   </div>
 
   <!-- Buddy home card -->
@@ -983,10 +1004,10 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Sanctuary Tools</span></div>
   <p class="body-copy" style="font-size:10.5px;text-align:center;color:rgba(255,255,255,.5);margin-top:4px;margin-bottom:12px;font-style:italic">These tools support your ritual. Access them any time.</p>
   <div class="hub-grid rise">
-    <button class="hub-card hub-ql" onclick="openTool('finance','My Finances')">
+    <button class="hub-card hub-ql" onclick="openTool('finance','The Abundance Plan')">
       <div class="hql-art" data-qlc data-compact="1"></div>
-      <div class="hql-in"><div class="hc-s">&#9830;</div><div class="hc-title">Quiet Ledger</div>
-      <div class="hc-sub" data-ql="hub">Your level, your goal &amp; money tracker</div></div>
+      <div class="hql-in"><div class="hc-s">&#9830;</div><div class="hc-title">The Abundance Plan</div>
+      <div class="hc-sub" data-ql="hub">Your goals, your plan &amp; your spending</div></div>
     </button>
     <button class="hub-card" onclick="openTool('space','Abundance Corner Analyser')">
       <div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div>
@@ -995,6 +1016,14 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <button class="hub-card" onclick="openMedLibrary()">
       <div class="hc-s">▶</div><div class="hc-title">Meditations</div>
       <div class="hc-sub">Every guided meditation for your path</div>
+    </button>
+    <button class="hub-card" onclick="openProgress()">
+      <div class="hc-s">&#9678;</div><div class="hc-title">My Progress</div>
+      <div class="hc-sub" id="hubProgSub">Your days, your streak &amp; your goals</div>
+    </button>
+    <button class="hub-card wide" id="buddyHubBtn" onclick="goWelcome()">
+      <div class="hc-s" id="buddyHubIcon">&#128274;</div><div class="hc-title">My Ritual Sister</div>
+      <div class="hc-sub" id="buddyHubSub">Find a real woman walking this ritual with you</div>
     </button>
   </div>
 
@@ -1322,7 +1351,16 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="sec-title" style="font-size:20px;margin-top:6px" id="planTitle">Your Plan</div>
     <div class="sec-title-sub" id="prepPlanStatus">your numbers, your date</div>
     <p class="body-copy" style="font-size:11.5px;text-align:center;color:rgba(255,255,255,.6);margin:6px 18px 10px" id="planIntro"></p>
-    <div class="glass-card" style="margin:0 18px"><div id="planBox"></div></div>
+    <div class="qlx" onclick="openTool('finance','The Abundance Plan','#plan')" role="button" tabindex="0" aria-label="Open The Abundance Plan">
+      <div class="qlx-cover" data-qlc>
+        <div class="qlx-top"><span class="qlx-chip" data-ql="chip">Find your level</span></div><div class="qlx-pct" data-ql="pct"></div>
+      </div>
+      <div class="qlx-body">
+        <div id="planBox"></div>
+        <div class="qlx-stats" data-ql="stats"></div>
+        <button class="btn btn-primary qlx-btn" style="width:100%">Open The Abundance Plan ✦</button>
+      </div>
+    </div>
   </div>
 
   <div class="sec-title" style="font-size:18px;margin-top:22px">Today's Lesson</div>
@@ -1331,19 +1369,6 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="sec-title" style="font-size:18px;margin-top:20px">Today's Mindset Shift</div>
   <div class="sec-title-sub">old belief vs new truth</div>
   <div id="todayMindset"></div>
-
-  <div class="sec-title" style="font-size:18px;margin-top:20px">Your Quiet Ledger</div>
-  <div class="sec-title-sub">clarity, not anxiety</div>
-  <div class="qlx" onclick="openTool('finance','My Finances')" role="button" tabindex="0" aria-label="Open my Quiet Ledger">
-    <div class="qlx-cover" data-qlc>
-      <div class="qlx-top"><span class="qlx-chip" data-ql="chip">Find your level</span></div><div class="qlx-pct" data-ql="pct"></div>
-    </div>
-    <div class="qlx-body">
-      <div class="qlx-phrase" data-ql="phrase"></div>
-      <div class="qlx-stats" data-ql="stats"></div>
-      <button class="btn btn-primary qlx-btn" style="width:100%">Open My Quiet Ledger ✦</button>
-    </div>
-  </div>
 
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(5)">Lesson done. Continue.</button></div>
   <footer>Marmaroph</footer>
@@ -1401,6 +1426,27 @@ body.mm-jp .mm-jp-hide{display:none !important}
 </section>
 
 <!-- DONE -->
+<section class="screen" id="s-progress">
+  <div class="pg-top"><button class="pg-back" onclick="goHome()" aria-label="Back">&#8592;</button><span class="eyebrow">My Progress</span><span style="width:34px"></span></div>
+  <div class="sec-title" style="font-size:26px;font-style:italic;margin-top:4px">Look how far you&rsquo;ve come</div>
+  <div class="sec-title-sub" id="pgLevel">Quiet Abundance</div>
+  <div class="pg-ring-wrap"><canvas id="pgRing" width="220" height="220"></canvas><div class="pg-ring-in"><b id="pgDays">0</b><span id="pgOf">of 30 days</span></div></div>
+  <div class="pg-stats">
+    <div><b id="pgStreak">0</b><span>day streak</span></div>
+    <div><b id="pgBest">0</b><span>best streak</span></div>
+    <div><b id="pgLeft">30</b><span>days to go</span></div>
+  </div>
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your ritual days</span></div>
+  <div class="pg-cal" id="pgCal"></div>
+  <div class="pg-legend"><span class="on">done</span><span class="today">today</span><span>still ahead</span></div>
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your money journey</span></div>
+  <div id="pgMoney"></div>
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow">What you&rsquo;ve learned</span></div>
+  <div id="pgLearn"></div>
+  <div style="padding:18px 18px 0;display:flex;gap:10px"><button class="btn btn-ghost" style="flex:1" onclick="openTool('finance','The Abundance Plan','#plan')">Open my plan</button><button class="btn btn-primary" style="flex:1" onclick="goHome()">Back to my ritual</button></div>
+  <footer>Marmaroph</footer>
+</section>
+
 <section class="screen" id="s-done">
   <div class="done-hero"><div class="done-star">✦</div><div class="done-title" id="doneTitle">Day 1 is yours</div><div class="done-day" id="doneDay">DAY 1 OF 30</div></div>
   <div class="done-quote" id="doneQuote">"You did not just look at your money. You returned home."</div>
@@ -1702,6 +1748,44 @@ function renderMedLibrary(){var p=qaPath(),w=qaWeek(),h='';
   if(p==='1'){h+='<div class="med-group">The Debt-Free Journey · for the moments that come</div>';for(var k=1;k<=8;k++){var c='p1-x'+k;h+=medRow(c,QA_MEDS[c].n,false)}}
   ['1','2','3'].forEach(function(o){if(o===p)return;h+='<div class="med-group">'+QA_PATH_NAMES[o]+'</div>';for(var i=1;i<=4;i++)h+=medRow('p'+o+'-w'+i,'Week '+i,false)});
   document.getElementById('medList').innerHTML=h}
+
+/* ── My Progress page ── */
+function openProgress(){syncPlanFromSpace();show('s-progress');renderProgress()}
+function bestStreak(){var b=0,c=0;S.days.forEach(function(d){c=d?c+1:0;if(c>b)b=c});return b}
+function renderProgress(){
+  var tot=TOTAL(),dn=daysDone(),lvl={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};
+  document.getElementById('pgDays').textContent=dn;document.getElementById('pgOf').textContent='of '+tot+' days';
+  document.getElementById('pgStreak').textContent=getStreak();document.getElementById('pgBest').textContent=bestStreak();document.getElementById('pgLeft').textContent=Math.max(0,tot-dn);
+  document.getElementById('pgLevel').textContent=S.path?('Level '+S.path+' · '+(lvl[S.path]||'')+(S.plan?' · until '+S.plan.end:'')):'Take your Financial Diagnosis to find your level';
+  /* ring */
+  var c=document.getElementById('pgRing'),dpr=Math.min(3,window.devicePixelRatio||1);c.width=220*dpr;c.height=220*dpr;var x=c.getContext('2d');x.scale(dpr,dpr);
+  var p=tot?dn/tot:0,t0=performance.now();
+  (function fr(now){var k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3);x.clearRect(0,0,220,220);
+    x.lineWidth=12;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(110,110,94,0,Math.PI*2);x.stroke();
+    var g=x.createLinearGradient(0,0,220,220);g.addColorStop(0,'#f3dfa6');g.addColorStop(1,'#b8913f');x.strokeStyle=g;x.shadowColor='rgba(212,179,102,.6)';x.shadowBlur=14;
+    if(p>0){x.beginPath();x.arc(110,110,94,-Math.PI/2,-Math.PI/2+Math.PI*2*p*e);x.stroke()}x.shadowBlur=0;
+    if(k<1&&document.getElementById('s-progress').classList.contains('active'))requestAnimationFrame(fr)})(t0);
+  /* calendar: current window of 30 days, with a note for longer plans */
+  var lastOn=S.days.lastIndexOf(true),cur=Math.min(lastOn+1,tot-1),start=Math.floor(cur/30)*30,end=Math.min(tot,start+30),h='';
+  for(var i=start;i<end;i++)h+='<i class="'+(S.days[i]?'on':(i===cur?'today':''))+'">'+(i+1)+'</i>';
+  if(tot>30)h+='<div class="pg-more">Days '+(start+1)+' to '+end+' of your '+tot+'-day plan · window '+(Math.floor(start/30)+1)+' of '+Math.ceil(tot/30)+'</div>';
+  document.getElementById('pgCal').innerHTML=h;
+  /* money journey from The Abundance Plan */
+  var Q2={};try{Q2=JSON.parse(localStorage.getItem('ql_v2')||'{}')||{}}catch(e){}
+  var cur$=Q2.cur||'$',m=function(n){return cur$+Math.round(+n||0).toLocaleString('en-US')},rows='';
+  function row(n,s2,pct){pct=Math.max(0,Math.min(1,pct||0));return '<div class="pg-row"><div class="t"><div class="n">'+n+'</div><div class="s">'+s2+'</div><div class="pg-bar"><i style="width:'+(pct*100).toFixed(1)+'%"></i></div></div><div class="v">'+Math.round(pct*100)+'%</div></div>'}
+  var debts=Q2.debts||[],left=debts.reduce(function(a,d){return a+Math.max(0,+d.balance||0)},0),orig=debts.reduce(function(a,d){return a+Math.max(+d.original||0,+d.balance||0)},0);
+  if(orig>0)rows+=row('Debt-free',m(orig-left)+' paid · '+m(left)+' left',1-left/orig);
+  var ct=(+Q2.baseIncome||0)*(+Q2.cushionMonths||6),cs=(Q2.deposits||[]).reduce(function(a,d){return a+(+d.amount||0)},0);
+  if(ct>0)rows+=row('Your cushion',m(cs)+' of '+m(ct)+' · '+(Q2.cushionMonths||6)+' months of salary',cs/ct);
+  (Q2.goals||[]).forEach(function(g){rows+=row(String(g.name).replace(/</g,'&lt;'),m(g.saved||0)+' of '+m(g.target)+' · '+(g.term==='long'?'long term':'medium term'),g.target?(+g.saved||0)/g.target:0)});
+  document.getElementById('pgMoney').innerHTML=rows||'<div class="pg-empty">Your debt, cushion and goals show here once you fill in The Abundance Plan.</div>';
+  /* learning */
+  var lessons=0,beliefs=0;try{(LS[S.path]||[]).forEach(function(x){if(dn>=x.u){lessons++;if(x.bf)beliefs++}})}catch(e){}
+  var sp=localStorage.getItem('qa_space_before')?1:0;
+  document.getElementById('pgLearn').innerHTML=S.path?('<div class="pg-row"><div class="t"><div class="n">'+lessons+' lessons unlocked</div><div class="s">'+(beliefs?beliefs+' of them break an old money belief · ':'')+'a new one opens as your days grow</div></div><div class="v">&#10022;</div></div>'+
+    '<div class="pg-row"><div class="t"><div class="n">Abundance corner</div><div class="s">'+(sp?'Analysed. Keep it clear and bright.':'Not analysed yet. Open the Space Analyser.')+'</div></div><div class="v">'+(sp?'&#10003;':'&#9675;')+'</div></div>'):'<div class="pg-empty">Begin your ritual and your lessons appear here.</div>';
+}
 function getStreak(){var s=0;for(var i=S.days.length-1;i>=0;i--){if(S.days[i])s++;else if(s>0)break}return s}
 function renderHome(){
   var dn=daysDone();
@@ -1899,10 +1983,16 @@ function beginRitual(){
   goHome();
 }
 function refreshBeginLock(){var ok=!!S.path;var b=document.getElementById('beginBtn');if(b)b.classList.toggle('locked',!ok);var l=document.getElementById('beginLock');if(l)l.classList.toggle('on',!ok)}
-function renderPlanBox(){var el=document.getElementById('planBox');if(!el||!window.QLPlan)return;
-  if(S.plan&&String(S.plan.level)!==String(S.path)&&!el._editing){el._editing=true}
-  QLPlan.render(el,+S.path||0,S.plan,function(p){S.plan=p;while(S.days.length<TOTAL())S.days.push(false);sv();refreshBeginLock();renderPlanStatus();try{renderHome()}catch(e){}});
-  renderPlanStatus()}
+/* the plan now lives in The Abundance Plan (goals + suggested plan + spending in one space); here we show its summary */
+function syncPlanFromSpace(){var p=null;try{p=JSON.parse(localStorage.getItem('qa_plan')||'null')}catch(e){}
+  if(p&&JSON.stringify(p)!==JSON.stringify(S.plan)){S.plan=p;while(S.days.length<TOTAL())S.days.push(false);sv();try{refreshBeginLock()}catch(e){}try{renderHome()}catch(e){}}}
+function renderPlanBox(){syncPlanFromSpace();var el=document.getElementById('planBox');if(!el)return;
+  var G=[];try{G=(JSON.parse(localStorage.getItem('ql_v2')||'{}').goals)||[]}catch(e){}
+  var h='';
+  if(S.plan)h+='<div class="qlx-phrase">'+(S.plan.headline||('Your plan ends '+S.plan.end))+'</div><div style="font-size:11px;color:rgba(255,255,255,.6);text-align:center;margin:4px 0 8px">'+S.plan.months+' months · your ritual lasts until '+S.plan.end+'</div>';
+  else h+='<div class="qlx-phrase">Your goals, your real spending and your suggested plan, in one place.</div><div style="font-size:11px;color:rgba(255,255,255,.6);text-align:center;margin:4px 0 8px">Build your plan there: it sets your date and how long your ritual lasts.</div>';
+  if(G.length)h+='<div style="font-size:10.5px;color:rgba(255,255,255,.55);text-align:center;margin-bottom:8px">Your goals: '+G.map(function(g){return String(g.name).replace(/</g,'&lt;')}).join(' · ')+'</div>';
+  el.innerHTML=h;renderPlanStatus()}
 var PLAN_COPY={
   '1':{t:'Your Debt-Free Plan',i:'Built only from your debts, your income and your spending. Add each debt as it really is, choose your strategy, and see the exact month you will be free. Your ritual lasts until that day.'},
   '2':{t:'Your Cushion Plan',i:'Built from your salary and what you can save. See the month your 6 months of breathing room are complete. Your ritual lasts until your cushion is full.'},
@@ -1920,7 +2010,7 @@ function renderPlanHome(){var el=document.getElementById('planHome');if(!el)retu
   el.innerHTML='<div class="plan-home"><div class="ph-k">YOUR PLAN · MONTH '+mo+' OF '+S.plan.months+'</div><div class="ph-t">'+S.plan.head+' · '+S.plan.end+'</div><div class="ph-s">'+S.plan.detail+'</div>'+
     ((window.QLPlan&&QLPlan.homeTip(S.path,S.plan))?'<div class="ph-check" style="background:rgba(212,179,102,.08);border-color:rgba(212,179,102,.35)">'+QLPlan.homeTip(S.path,S.plan)+'</div>':'')+
     (check?'<div class="ph-check"><b>Monthly check-in ✦</b> Sync your wallet or scan this month\'s statement, update your balances, and see your new date.</div>':'')+
-    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'Quiet Ledger\',\'#wallet\')">Sync wallet</button><button type="button" onclick="openTool(\'finance\',\'Quiet Ledger\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
+    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#wallet\')">Sync wallet</button><button type="button" onclick="openTool(\'finance\',\'Quiet Ledger\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
 function recalcPlan(){if(!S.plan||!window.QLPlan)return;var rem=QLPlan.remaining(+S.path);
   if(rem===null){goWelcomePlan();return}
   var dn=daysDone(),months=Math.max(1,Math.min(60,Math.ceil(dn/30)+rem));
@@ -2076,7 +2166,7 @@ var LS={
     {t:'Term Deposits, Made Simple',b:'A term deposit locks your money for a set time at a fixed rate. The lock is the point: money you cannot reach on impulse stays saved. Play with the calculator to see what your cushion earns while it rests.',i:'Fixed rate, fixed time, no surprises.',u:6,w:'deposit'},
     {t:'The Deposit Ladder',b:'Split part of your cushion into deposits that mature at 3, 6 and 12 months, and keep one month of salary in instant savings. Something matures often, so the money is reachable without breaking a deposit early.',i:'A ladder gives you both: a better rate and access.',u:9},
     {t:'Pay Yourself First',b:'Set an automatic transfer for the day after payday, at least 10% of your income. You do not save what is left. You live on what remains after saving.',i:'Automatic saving beats willpower every single month.',u:14},
-    {t:'Need, Joy or Show-off',b:'Sort every expense in your Quiet Ledger. Needs keep your life running, joy is what truly makes you happy, and show-off is what you would not buy if no one could see it. Show-off money is the fastest way to fill your cushion.',i:'If you could not post it, would you still buy it?',u:21},
+    {t:'Need, Joy or Show-off',b:'Sort every expense in your Abundance Plan. Needs keep your life running, joy is what truly makes you happy, and show-off is what you would not buy if no one could see it. Show-off money is the fastest way to fill your cushion.',i:'If you could not post it, would you still buy it?',u:21},
     {t:'When Your Cushion Is Full',b:'With 6 months of salary safe, you stop reacting and start choosing. You step into Level 3, Dream & Build, where you name a dream within 5 years and start investing.',i:'Stability is the most luxurious thing you will ever own.',u:25}
   ],
   '3':[
@@ -2313,10 +2403,12 @@ function closeTool(){
   ov.classList.remove('open');
   var fr=document.getElementById('toolFrame');
   setTimeout(function(){fr.src='about:blank'},400);
+  try{renderPlanBox()}catch(e){}
 }
 
 /* ── Listen for level-up from finance tracker iframe ── */
 window.addEventListener('message',function(e){
+  if(e.data&&e.data.type==='planSaved'){try{renderPlanBox()}catch(x){}}
   if(e.data&&e.data.type==='levelUp'&&e.data.level){
     var newLvl=String(e.data.level);
     if(newLvl!==S.path){S.level=parseInt(newLvl);S.path=newLvl;sv();renderHome();}
@@ -2403,13 +2495,13 @@ function updateBuddyUI(){
     if(btn){btn.textContent='✖  Deactivate Buddy';btn.classList.add('btn-ghost');btn.classList.remove('btn-primary');}
     if(msg)msg.style.display='block';
     if(card)card.style.display='block';
-    if(hubBtn){hubBtn.innerHTML='&#10047; &nbsp;My Ritual Sister';hubBtn.onclick=function(){show('s-buddy-hub');renderBuddyHub()};hubBtn.style.cssText='flex:1;border:1.5px solid rgba(180,160,220,.35);background:linear-gradient(160deg,rgba(180,160,220,.2) 0%,rgba(44,62,80,.45) 100%);border-radius:16px;padding:14px 10px;font-size:10px;font-weight:700;color:#fff;backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(180,160,220,.15)';}
+    if(hubBtn){hubBtn.onclick=function(){show('s-buddy-hub');renderBuddyHub()};var hi=document.getElementById('buddyHubIcon'),hs=document.getElementById('buddyHubSub');if(hi)hi.innerHTML='&#10047;';if(hs)hs.textContent='Your sister, your check-ins, your circle';}
     loadBuddyHomeCard();
   } else {
     if(btn){btn.innerHTML='&#10047; &nbsp;Find My Ritual Sister';btn.classList.remove('btn-ghost');btn.classList.add('btn-primary');}
     if(msg)msg.style.display='none';
     if(card)card.style.display='none';
-    if(hubBtn){hubBtn.innerHTML='&#128274; &nbsp;My Ritual Sister';hubBtn.onclick=function(){show('s-buddy-profile');renderBuddyProfileForm()};hubBtn.style.cssText='flex:1;border:1.5px solid rgba(180,160,220,.15);background:linear-gradient(160deg,rgba(180,160,220,.08) 0%,rgba(44,62,80,.25) 100%);border-radius:16px;padding:14px 10px;font-size:10px;font-weight:700;color:rgba(255,255,255,.35);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2)';}
+    if(hubBtn){hubBtn.onclick=function(){goWelcome()};var hi=document.getElementById('buddyHubIcon'),hs=document.getElementById('buddyHubSub');if(hi)hi.innerHTML='&#128274;';if(hs)hs.textContent='Find a real woman walking this ritual with you';}
   }
 }
 function loadBuddyHomeCard(){
