@@ -1268,43 +1268,51 @@
   #sec-payments .mp-hero { height: max(80svh, 660px); } #sec-payments .mp-cover { object-position: center 40%; }
   #sec-guide .mp-cover { object-position: center 45%; }
 
-  /* ══ Ritual Sisters page ══ */
-  .sis-hero .mp-cover { top: 230px; height: calc(100% - 230px); object-position: center 12%;
-    -webkit-mask-image: linear-gradient(180deg,transparent 0,#000 100px,#000 60%,rgba(0,0,0,.4) 82%,transparent 98%); mask-image: linear-gradient(180deg,transparent 0,#000 100px,#000 60%,rgba(0,0,0,.4) 82%,transparent 98%); }
-  .sis-hero { height: max(74svh, 600px); background: linear-gradient(180deg,#f3ead9 0,#f4ecde 50%,#fbf8f2 85%,#fff 100%); }
-  .sis .cm-tabs { position: relative; display: flex; gap: 0; padding: 4px; margin: 0 auto 18px; max-width: 360px; border-radius: 30px; background: rgba(255,255,255,.8);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 14px 30px -20px rgba(4,65,71,.5); }
-  .sis .cm-tab-btn { position: relative; z-index: 1; flex: 1; padding: 10px 0; border-radius: 26px; background: transparent !important; color: #4b6366 !important; font-size: 11px; letter-spacing: .6px; font-weight: 500; transition: color .4s; }
-  .sis .cm-tab-btn.active { color: #fff !important; }
-  .cm-glide { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px)/3); border-radius: 26px; background: linear-gradient(120deg,#c4577a,#b07a45); box-shadow: 0 8px 18px -8px rgba(196,87,122,.7); transition: transform .5s cubic-bezier(.6,.05,.3,1); }
+  /* ══ Ritual Sisters page: dark emerald ══ */
+  .main:has(#sec-community.active), #sec-community { background: linear-gradient(180deg,#03292d 0,#043338 40%,#052f33 100%) !important; }
+  body:has(#sec-community.active) .mobile-header.header-home .menu-btn { color: #fdf8ef !important; }
+  body:has(#sec-community.active) .mobile-header.header-home.scrolled { background: rgba(3,41,45,.86) !important; box-shadow: 0 1px 0 rgba(224,185,138,.15) !important; }
+  body:has(#sec-community.active) .mobile-header.header-home .mobile-av { background: rgba(255,255,255,.08); color: #f1d3ac; border-color: rgba(224,185,138,.4); }
+  .sis-hero { height: max(74svh, 600px); background: #03292d !important; }
+  .sis-hero .mp-cover { object-position: center 70%;
+    -webkit-mask-image: linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.45) 82%,transparent 98%); mask-image: linear-gradient(180deg,#000 0,#000 62%,rgba(0,0,0,.45) 82%,transparent 98%); }
+  .sis-hero .hv-tint { display: none; }
+  .sis-hero .hv-stars { opacity: .8 !important; }
+  .sis .cm-tabs { position: relative; display: flex; gap: 0; padding: 4px; margin: 0 auto 18px; max-width: 360px; border-radius: 30px; background: rgba(255,255,255,.07);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(224,185,138,.25); box-shadow: 0 14px 30px -18px rgba(0,0,0,.6); }
+  .sis .cm-tab-btn { position: relative; z-index: 1; flex: 1; padding: 10px 0; border-radius: 26px; background: transparent !important; color: rgba(233,226,210,.65) !important; font-size: 11px; letter-spacing: .6px; font-weight: 500; transition: color .4s; }
+  .sis .cm-tab-btn.active { color: #03292d !important; }
+  .cm-glide { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px)/3); border-radius: 26px; background: linear-gradient(120deg,#f3d48e,#c9965f); box-shadow: 0 8px 18px -8px rgba(201,150,95,.7); transition: transform .5s cubic-bezier(.6,.05,.3,1); }
   .cm-tabs[data-on=circles] .cm-glide { transform: translateX(100%); } .cm-tabs[data-on=celebrations] .cm-glide { transform: translateX(200%); }
   .sis .cm-panel.active { animation: hvRise .6s cubic-bezier(.2,.7,.2,1) both; }
-  .sis .buddy-card { text-align: center; padding: 26px 22px 22px; border-radius: 26px; border: 1px solid rgba(255,255,255,.95) !important; position: relative; overflow: hidden;
-    background: radial-gradient(120% 90% at 0% 0%, rgba(246,188,205,.45), transparent 60%), radial-gradient(120% 90% at 100% 100%, rgba(243,212,142,.45), transparent 60%), linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.65)) !important;
-    box-shadow: 0 22px 44px -26px rgba(196,87,122,.55), inset 0 1px 0 #fff; }
-  .sis-av { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; background: #fff;
-    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(196,87,122,.4), 0 14px 28px -10px rgba(196,87,122,.55); animation: hvPulse 4s ease-in-out infinite; }
-  .sis .buddy-card h4 { font-family: var(--fh); font-style: italic; font-weight: 500; font-size: 26px; color: #0c3338 !important; margin: 6px 0 6px; }
-  .sis .buddy-card p { color: #4b6366 !important; font-size: 12.5px; line-height: 1.65; }
-  .sis #sisterInfo { background: rgba(255,255,255,.75) !important; border: 1px solid rgba(255,255,255,.95) !important; border-radius: 18px !important; }
-  .sis #sisterName { font-style: italic; background: linear-gradient(120deg,#c4577a,#b07a45); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 26px !important; }
-  .sis #sisterRole { color: #8a6c3e !important; font-style: normal !important; font-size: 9.5px !important; letter-spacing: 2px; text-transform: uppercase; }
-  .sis #sisterBio { color: #4b6366 !important; }
-  .sis .buddy-card .btn-sky { background: linear-gradient(120deg,#044147,#0a6b72); color: #fff; border-radius: 24px; padding: 12px 22px; letter-spacing: 1.4px; text-transform: uppercase; font-size: 10.5px; }
+  .sis .card, .sis .buddy-card, .sis .circle-card, .sis .cele-post { background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important; border: 1px solid rgba(224,185,138,.2) !important;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 20px 40px -26px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08) !important; border-radius: 24px !important; }
+  .sis .card-t, .sis .buddy-card h4, .sis .circle-name, .sis .cele-name { color: #fdf8ef !important; font-family: var(--fh); font-style: italic; }
+  .sis .card div, .sis .buddy-card p, .sis .circle-preview, .sis .cele-text { color: rgba(233,226,210,.78) !important; }
+  .sis .circle-meta, .sis .circle-count, .sis .cele-time, .sis #sisterRole { color: #e0b98a !important; }
+  .sis .buddy-card { text-align: center; padding: 26px 22px 22px; position: relative; overflow: hidden;
+    background: radial-gradient(120% 90% at 0% 0%, rgba(243,212,142,.18), transparent 60%), radial-gradient(120% 90% at 100% 100%, rgba(159,214,235,.12), transparent 60%), linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important; }
+  .sis .buddy-card h4 { font-weight: 500; font-size: 26px; margin: 6px 0 6px; }
+  .sis-av { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; background: rgba(255,255,255,.08);
+    box-shadow: 0 0 0 3px rgba(3,41,45,1), 0 0 0 5px rgba(224,185,138,.6), 0 14px 28px -10px rgba(0,0,0,.6); animation: hvPulse 4s ease-in-out infinite; }
+  .sis #sisterInfo { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(224,185,138,.18) !important; border-radius: 18px !important; }
+  .sis #sisterName { font-style: italic; background: linear-gradient(120deg,#f3d48e,#e0a98a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 26px !important; }
+  .sis #sisterRole { font-style: normal !important; font-size: 9.5px !important; letter-spacing: 2px; text-transform: uppercase; }
+  .sis .buddy-card .btn-sky, .sis #cm-celebrations .btn-sky { background: linear-gradient(120deg,#f3d48e,#c9965f); color: #03292d; border-radius: 24px; padding: 12px 22px; letter-spacing: 1.4px; text-transform: uppercase; font-size: 10.5px; font-weight: 600; }
+  .sis #cm-celebrations .btn-sky { padding: 7px 14px; }
   .sis .card a[href*="wa.me"] { border-radius: 30px !important; }
-  .sis .circle-card { position: relative; overflow: hidden; border-radius: 22px; padding-left: 20px; background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.65)) !important;
-    border: 1px solid rgba(255,255,255,.95) !important; box-shadow: 0 16px 34px -24px rgba(4,65,71,.5) !important; }
+  .sis .circle-card { position: relative; overflow: hidden; padding-left: 20px; }
   .sis .circle-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: linear-gradient(180deg,#a8dcef,#2f86a8); }
   .sis .circle-card:nth-child(2)::before { background: linear-gradient(180deg,#a6e8c2,#2a8f62); } .sis .circle-card:nth-child(3)::before { background: linear-gradient(180deg,#c9adf2,#7b5bc4); }
-  .sis .circle-name { color: #0c3338 !important; font-family: var(--fh); font-style: italic; font-size: 19px; }
-  .sis .circle-meta, .sis .circle-count { color: #8a6c3e !important; } .sis .circle-preview { color: #4b6366 !important; }
-  .sis .circle-icon { background: linear-gradient(135deg,#fff,#f6efe3) !important; border-radius: 14px; }
-  .sis .cele-post { background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.65)) !important; border: 1px solid rgba(255,255,255,.95) !important; border-radius: 20px; box-shadow: 0 14px 30px -24px rgba(4,65,71,.5); }
-  .sis .cele-name { color: #0c3338 !important; font-family: var(--fh); font-style: italic; font-size: 16px; } .sis .cele-time { color: #8a6c3e !important; } .sis .cele-text { color: #2f4a4c !important; }
-  .sis #cm-celebrations > div:first-child { background: rgba(255,255,255,.85) !important; border: 1px solid rgba(255,255,255,.95); border-radius: 30px !important; box-shadow: 0 12px 26px -20px rgba(4,65,71,.5); }
-  .sis #cm-celebrations > div:first-child input { color: #0c3338 !important; }
-  .sis #cm-celebrations .btn-sky { background: linear-gradient(120deg,#c4577a,#b07a45); color: #fff; border-radius: 20px; }
-  .sis .cm-refer { border-top: 1px solid rgba(176,122,69,.18); }
+  .sis .circle-name { font-size: 19px; }
+  .sis .circle-icon { background: rgba(255,255,255,.08) !important; border-radius: 14px; }
+  .sis .cele-name { font-size: 16px; }
+  .sis #cm-celebrations > div:first-child { background: rgba(255,255,255,.07) !important; border: 1px solid rgba(224,185,138,.22); border-radius: 30px !important; }
+  .sis #cm-celebrations > div:first-child input { color: #fdf8ef !important; }
+  .sis .btn-ghost { color: #f1d3ac !important; border-color: rgba(224,185,138,.35) !important; }
+  .sis .cm-refer { border-top: 1px solid rgba(224,185,138,.18); }
+  .sis-hero .hv-sun { display: none; }
+  .sis .cele-av, .sis #cmPostAv, .sis .circle-av { background: linear-gradient(135deg,#f3d48e,#c9965f) !important; color: #03292d !important; border-color: #03292d !important; font-weight: 600; }
 
 </style>
 </head>
@@ -1866,8 +1874,8 @@
 
     <!-- ═══ COMMUNITY ═══ -->
     <div class="section lt sis" id="sec-community">
-      <div class="hv-hero mp-hero sis-hero">
-        <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/home-cover-peacock-full.jpg" alt="" loading="lazy" id="sisCover"/>
+      <div class="hv-hero mp-hero mp-dark sis-hero">
+        <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/cover-sisters.jpg" alt="" loading="lazy" id="sisCover"/>
           <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
         <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
         <svg class="hv-moon" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M2-8.5a8.5 8.5 0 1 0 6.5 13.6A7 7 0 1 1 2-8.5z" fill="#fff6dc"/></svg>
