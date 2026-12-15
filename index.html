@@ -1268,6 +1268,44 @@
   #sec-payments .mp-hero { height: max(80svh, 660px); } #sec-payments .mp-cover { object-position: center 40%; }
   #sec-guide .mp-cover { object-position: center 45%; }
 
+  /* ══ Ritual Sisters page ══ */
+  .sis-hero .mp-cover { top: 230px; height: calc(100% - 230px); object-position: center 12%;
+    -webkit-mask-image: linear-gradient(180deg,transparent 0,#000 100px,#000 60%,rgba(0,0,0,.4) 82%,transparent 98%); mask-image: linear-gradient(180deg,transparent 0,#000 100px,#000 60%,rgba(0,0,0,.4) 82%,transparent 98%); }
+  .sis-hero { height: max(74svh, 600px); background: linear-gradient(180deg,#f3ead9 0,#f4ecde 50%,#fbf8f2 85%,#fff 100%); }
+  .sis .cm-tabs { position: relative; display: flex; gap: 0; padding: 4px; margin: 0 auto 18px; max-width: 360px; border-radius: 30px; background: rgba(255,255,255,.8);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 14px 30px -20px rgba(4,65,71,.5); }
+  .sis .cm-tab-btn { position: relative; z-index: 1; flex: 1; padding: 10px 0; border-radius: 26px; background: transparent !important; color: #4b6366 !important; font-size: 11px; letter-spacing: .6px; font-weight: 500; transition: color .4s; }
+  .sis .cm-tab-btn.active { color: #fff !important; }
+  .cm-glide { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px)/3); border-radius: 26px; background: linear-gradient(120deg,#c4577a,#b07a45); box-shadow: 0 8px 18px -8px rgba(196,87,122,.7); transition: transform .5s cubic-bezier(.6,.05,.3,1); }
+  .cm-tabs[data-on=circles] .cm-glide { transform: translateX(100%); } .cm-tabs[data-on=celebrations] .cm-glide { transform: translateX(200%); }
+  .sis .cm-panel.active { animation: hvRise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .sis .buddy-card { text-align: center; padding: 26px 22px 22px; border-radius: 26px; border: 1px solid rgba(255,255,255,.95) !important; position: relative; overflow: hidden;
+    background: radial-gradient(120% 90% at 0% 0%, rgba(246,188,205,.45), transparent 60%), radial-gradient(120% 90% at 100% 100%, rgba(243,212,142,.45), transparent 60%), linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.65)) !important;
+    box-shadow: 0 22px 44px -26px rgba(196,87,122,.55), inset 0 1px 0 #fff; }
+  .sis-av { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; background: #fff;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(196,87,122,.4), 0 14px 28px -10px rgba(196,87,122,.55); animation: hvPulse 4s ease-in-out infinite; }
+  .sis .buddy-card h4 { font-family: var(--fh); font-style: italic; font-weight: 500; font-size: 26px; color: #0c3338 !important; margin: 6px 0 6px; }
+  .sis .buddy-card p { color: #4b6366 !important; font-size: 12.5px; line-height: 1.65; }
+  .sis #sisterInfo { background: rgba(255,255,255,.75) !important; border: 1px solid rgba(255,255,255,.95) !important; border-radius: 18px !important; }
+  .sis #sisterName { font-style: italic; background: linear-gradient(120deg,#c4577a,#b07a45); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 26px !important; }
+  .sis #sisterRole { color: #8a6c3e !important; font-style: normal !important; font-size: 9.5px !important; letter-spacing: 2px; text-transform: uppercase; }
+  .sis #sisterBio { color: #4b6366 !important; }
+  .sis .buddy-card .btn-sky { background: linear-gradient(120deg,#044147,#0a6b72); color: #fff; border-radius: 24px; padding: 12px 22px; letter-spacing: 1.4px; text-transform: uppercase; font-size: 10.5px; }
+  .sis .card a[href*="wa.me"] { border-radius: 30px !important; }
+  .sis .circle-card { position: relative; overflow: hidden; border-radius: 22px; padding-left: 20px; background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.65)) !important;
+    border: 1px solid rgba(255,255,255,.95) !important; box-shadow: 0 16px 34px -24px rgba(4,65,71,.5) !important; }
+  .sis .circle-card::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 4px; border-radius: 0 4px 4px 0; background: linear-gradient(180deg,#a8dcef,#2f86a8); }
+  .sis .circle-card:nth-child(2)::before { background: linear-gradient(180deg,#a6e8c2,#2a8f62); } .sis .circle-card:nth-child(3)::before { background: linear-gradient(180deg,#c9adf2,#7b5bc4); }
+  .sis .circle-name { color: #0c3338 !important; font-family: var(--fh); font-style: italic; font-size: 19px; }
+  .sis .circle-meta, .sis .circle-count { color: #8a6c3e !important; } .sis .circle-preview { color: #4b6366 !important; }
+  .sis .circle-icon { background: linear-gradient(135deg,#fff,#f6efe3) !important; border-radius: 14px; }
+  .sis .cele-post { background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,255,255,.65)) !important; border: 1px solid rgba(255,255,255,.95) !important; border-radius: 20px; box-shadow: 0 14px 30px -24px rgba(4,65,71,.5); }
+  .sis .cele-name { color: #0c3338 !important; font-family: var(--fh); font-style: italic; font-size: 16px; } .sis .cele-time { color: #8a6c3e !important; } .sis .cele-text { color: #2f4a4c !important; }
+  .sis #cm-celebrations > div:first-child { background: rgba(255,255,255,.85) !important; border: 1px solid rgba(255,255,255,.95); border-radius: 30px !important; box-shadow: 0 12px 26px -20px rgba(4,65,71,.5); }
+  .sis #cm-celebrations > div:first-child input { color: #0c3338 !important; }
+  .sis #cm-celebrations .btn-sky { background: linear-gradient(120deg,#c4577a,#b07a45); color: #fff; border-radius: 20px; }
+  .sis .cm-refer { border-top: 1px solid rgba(176,122,69,.18); }
+
 </style>
 </head>
 <body>
@@ -1530,7 +1568,7 @@
         <div class="reveal-up" style="max-width:540px;margin:0 auto 28px;padding:0 20px;position:relative;z-index:5">
           <a href="https://wa.me/17865998908" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;padding:16px 22px;background:linear-gradient(135deg,rgba(37,211,102,0.06),rgba(37,211,102,0.12));border:1px solid rgba(37,211,102,0.15);border-radius:18px;text-decoration:none;transition:all 0.4s;position:relative;overflow:hidden" onmouseover="this.style.borderColor='rgba(37,211,102,0.35)';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(37,211,102,0.15)';this.style.transform='none'">
             <div style="font-size:24px;width:44px;height:44px;border-radius:14px;background:rgba(37,211,102,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(37,211,102,0.15)">&#128242;</div>
-            <div style="flex:1"><div style="font-family:var(--fh);font-size:15px;font-weight:500;color:#ffffff">Home Sanctuary Club</div><div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.5);margin-top:3px">Join your sisters on WhatsApp</div></div>
+            <div style="flex:1"><div style="font-family:var(--fh);font-size:15px;font-weight:500;color:#ffffff">The Sanctuary Club</div><div style="font-family:var(--fb);font-size:11px;font-weight:300;color:rgba(255,255,255,0.5);margin-top:3px">Join your sisters on WhatsApp</div></div>
             <div style="color:rgba(37,211,102,0.8);font-size:12px;font-weight:500;letter-spacing:0.5px">JOIN &#8594;</div>
           </a>
         </div>
@@ -1827,16 +1865,25 @@
     </div>
 
     <!-- ═══ COMMUNITY ═══ -->
-    <div class="section" id="sec-community">
+    <div class="section lt sis" id="sec-community">
+      <div class="hv-hero mp-hero sis-hero">
+        <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/home-cover-peacock-full.jpg" alt="" loading="lazy" id="sisCover"/>
+          <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
+        <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
+        <svg class="hv-moon" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M2-8.5a8.5 8.5 0 1 0 6.5 13.6A7 7 0 1 1 2-8.5z" fill="#fff6dc"/></svg>
+        <div class="hv-veil"></div><canvas class="hv-dust" aria-hidden="true"></canvas>
+        <div class="hv-greet"><div class="hv-greet-eyebrow">Never alone</div><h1 class="hv-greet-title">Ritual Sisters</h1><p class="hv-greet-sub">Practice together, grow together.</p></div>
+      </div>
       <div class="content-area">
         <div class="sec-title"><span style="font-size:16px;opacity:0.6">&#9825;</span> Community</div>
         <div class="sec-sub">Your sacred circle. Connect, support, and grow together.</div>
         <div class="cm-tabs">
-          <button class="cm-tab-btn active" onclick="cmTab('circles',this)">Ritual Circles</button>
-          <button class="cm-tab-btn" onclick="cmTab('celebrations',this)">Celebrations</button>
-          <button class="cm-tab-btn" onclick="cmTab('buddy',this)">Ritual Sister</button>
+          <button class="cm-tab-btn active" data-tab="buddy" onclick="cmTab('buddy',this)">My Sister</button>
+          <button class="cm-tab-btn" data-tab="circles" onclick="cmTab('circles',this)">Circles</button>
+          <button class="cm-tab-btn" data-tab="celebrations" onclick="cmTab('celebrations',this)">Celebrations</button>
+          <span class="cm-glide"></span>
         </div>
-        <div class="cm-panel active" id="cm-circles">
+        <div class="cm-panel" id="cm-circles">
           <div class="circle-card"><div class="circle-top"><div class="circle-icon" style="overflow:hidden"><img src="https://static.wixstatic.com/media/00228e_fdf59fda0ab44152a770580efc2b6584~mv2.png" alt="Mindful Eating" style="width:100%;height:100%;object-fit:cover;border-radius:12px"/></div><div><div class="circle-name">Mindful Eating Circle</div><div class="circle-meta">34 women &#183; 8 online now &#183; Your circle</div></div></div><div class="circle-preview">Day 18 discussions happening now. Today's prompt: "What does nourishment mean beyond food?"</div><div class="circle-footer"><div class="circle-avatars"><div class="circle-av">SA</div><div class="circle-av">LR</div><div class="circle-av">IM</div><span class="circle-count">+31</span></div><button class="btn-sky" style="font-size:10px;padding:6px 14px" onclick="showToast('Circles open soon! You will be notified when your circle is live.')">Enter circle &#8594;</button></div></div>
           <div class="circle-card"><div class="circle-top"><div class="circle-icon">&#9728;</div><div><div class="circle-name">Morning Energy Circle</div><div class="circle-meta">22 women &#183; 3 online &#183; Next ritual</div></div></div><div class="circle-preview">Members sharing their morning routines and sunrise journaling moments.</div><div class="circle-footer"><div class="circle-avatars"><div class="circle-av">EM</div><div class="circle-av">AK</div><div class="circle-av">NV</div><span class="circle-count">+19</span></div><button class="btn-ghost" style="font-size:10px;padding:6px 14px" onclick="showToast('This circle opens when you start the Energised Mornings ritual.')">Preview</button></div></div>
           <div class="circle-card"><div class="circle-top"><div class="circle-icon">&#128150;</div><div><div class="circle-name">Self-Worth Sisters</div><div class="circle-meta">18 women &#183; Daily affirmations</div></div></div><div class="circle-preview">A safe space to practice the "I'm Enough" ritual together. Weekly voice notes and journaling prompts.</div><div class="circle-footer"><div class="circle-avatars"><div class="circle-av">RK</div><div class="circle-av">JP</div><div class="circle-av">ML</div><span class="circle-count">+15</span></div><button class="btn-ghost" style="font-size:10px;padding:6px 14px" onclick="showToast('This circle opens when you start the I\'m Enough ritual.')">Preview</button></div></div>
@@ -1851,9 +1898,9 @@
           <div class="cele-post"><div class="cele-av" style="background:rgba(176,143,212,0.15);color:#6b4d8a">LR</div><div class="cele-content"><div><span class="cele-name">Luna R.</span> <span class="cele-time">&#183; Day 8 &#183; 5h ago</span></div><div class="cele-text">Day 8 check-in: I never realized how fast I ate before this ritual. Today I actually tasted my lunch for the first time in months. &#127807;</div><div class="cele-actions"><span>&#9825; 24</span><span>&#128172; 7</span><span>&#127881; Celebrate</span><span>&#128588; Support</span></div></div></div>
           <div class="cele-post"><div class="cele-av" style="background:rgba(212,132,154,0.15);color:#a0445e">IM</div><div class="cele-content"><div><span class="cele-name">Isabella M.</span> <span class="cele-time">&#183; Sacred Connection with Partner &#183; Day 22 &#183; 1d ago</span></div><div class="cele-text">The journaling prompt today really opened something in me. Writing letters to my younger self &#8212; powerful and healing. Has anyone else tried this?</div><div class="cele-actions"><span>&#9825; 31</span><span>&#128172; 11</span><span>&#127881; Celebrate</span><span>&#128588; Support</span></div></div></div>
         </div>
-        <div class="cm-panel" id="cm-buddy">
+        <div class="cm-panel active" id="cm-buddy">
           <div class="buddy-card" id="sisterCard">
-            <div style="font-size:36px;margin-bottom:8px" id="sisterEmoji">&#128588;</div>
+            <div class="sis-av"><span id="sisterEmoji">&#128588;</span></div>
             <h4 id="sisterTitle">Your Ritual Sister</h4>
             <p id="sisterDesc">Your ritual sister for this month is assigned based on your active ritual. Start a ritual to meet your sister!</p>
             <div id="sisterInfo" style="display:none;margin-top:12px;padding:16px;background:linear-gradient(135deg,rgba(159,214,235,0.08),rgba(187,217,215,0.04));border-radius:14px;border:1px solid rgba(159,214,235,0.12)">
@@ -1865,7 +1912,7 @@
           </div>
           <div class="card" style="margin-top:16px;text-align:center;padding:24px">
             <div style="font-size:28px;margin-bottom:8px">&#128172;</div>
-            <div class="card-t" style="margin-bottom:6px">Home Sanctuary Club</div>
+            <div class="card-t" style="margin-bottom:6px">The Sanctuary Club</div>
             <div style="font-size:12px;color:var(--muted);font-weight:300;line-height:1.6;margin-bottom:16px">Join our WhatsApp group to connect with your ritual sisters, share your journey, and be part of the Sanctuary Club community.</div>
             <a href="https://wa.me/17865998908" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:#25D366;color:#fff;border-radius:12px;font-family:var(--fb);font-size:13px;font-weight:500;text-decoration:none;box-shadow:0 4px 12px rgba(37,211,102,0.3);transition:all 0.2s" onmouseover="this.style.background='#1ebe5a'" onmouseout="this.style.background='#25D366'">&#128242; Join WhatsApp Group</a>
           </div>
@@ -3400,7 +3447,7 @@ function navigate(sec,el){
   document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
   document.getElementById('sec-'+sec).classList.add('active');
   var hdr=document.querySelector('.mobile-header');
-  var cov=(sec==='home'||sec==='subscription'||['profile','addresses','payments','guide'].indexOf(sec)>-1);
+  var cov=(sec==='home'||sec==='subscription'||['profile','addresses','payments','guide','community'].indexOf(sec)>-1);
   if(hdr){hdr.classList.toggle('header-home',cov); var hh=sec==='home'?document.getElementById('hvHero'):sec==='subscription'?document.getElementById('pgHero'):document.querySelector('#sec-'+sec+' .mp-hero'); hdr.classList.toggle('hv-dark', !!(cov&&hh&&hh.dataset.dark));}
   var ma=document.getElementById('mainArea');if(ma)ma.classList.toggle('on-home',cov);
   if(window.hvMountUniverse) hvMountUniverse(sec);
@@ -3433,7 +3480,7 @@ function jpSyncTabBar(sec) {
   }
 }
 
-function cmTab(tab,btn){document.querySelectorAll('.cm-panel').forEach(function(p){p.classList.remove('active');});document.getElementById('cm-'+tab).classList.add('active');document.querySelectorAll('.cm-tab-btn').forEach(function(b){b.classList.remove('active');});if(btn)btn.classList.add('active');}
+function cmTab(tab,btn){document.querySelectorAll('.cm-panel').forEach(function(p){p.classList.remove('active');});document.getElementById('cm-'+tab).classList.add('active');document.querySelectorAll('.cm-tab-btn').forEach(function(b){b.classList.remove('active');});if(!btn||!btn.getAttribute||btn.getAttribute('data-tab')!==tab)btn=document.querySelector('.cm-tab-btn[data-tab='+tab+']');if(btn)btn.classList.add('active');var t=document.querySelector('.cm-tabs');if(t)t.setAttribute('data-on',tab);}
 function autoOpenRitualIfNeeded(d) {
   // Dashboard always shows first — user taps BEGIN/CONTINUE to open the ritual
   return;
