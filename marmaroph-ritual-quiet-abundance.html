@@ -695,16 +695,9 @@ body.mm-jp .mm-jp-hide{display:none !important}
   </div>
       </div>
     </div>
-    <div class="prep-step" id="planSec">
-      <div class="prep-head">
-        <div class="prep-num">2</div>
-        <div class="prep-body"><div class="prep-title">Build Your Plan</div><div class="prep-desc">Your numbers turn your level into a plan with a date: debt-free, cushion full, dream reached. Your ritual lasts as long as your plan.</div><div class="prep-status" id="prepPlanStatus">After your diagnosis</div></div>
-      </div>
-      <div class="prep-inner"><div id="planBox"></div></div>
-    </div>
     <div class="prep-step" id="spaceSec">
       <div class="prep-head">
-        <div class="prep-num">3</div>
+        <div class="prep-num">2</div>
         <div class="prep-body"><div class="prep-title">Space Analyser</div><div class="prep-desc">Upload a photo of your corner and see it redesigned with feng shui and healthy design.</div><div class="prep-status" id="prepSpaceStatus">After your diagnosis</div></div>
       </div>
       <div class="orb" style="--s:170px;margin-top:18px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/space-analyser.jpg" alt="A calm abundance corner" loading="lazy"></div><div class="orb-shine"></div></div>
@@ -795,7 +788,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
 
     <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" id="beginBtn" onclick="beginRitual()">Begin the Ritual ✦</button></div>
-    <p class="begin-lock" id="beginLock">Complete your Financial Diagnosis and build your plan first. Your ritual is built on your answers.</p>
+    <p class="begin-lock" id="beginLock">Complete your Financial Diagnosis first. Your ritual is built on your answers.</p>
 
   <footer>Marmaroph Home &amp; Living</footer>
 </section>
@@ -1323,7 +1316,14 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- Jaguar sideways accent -->
   <div class="deco-art float2" style="margin-top:4px"><img src="img/deco-leopard-run2.png" alt="" width="260" loading="lazy"></div>
 
-  <div class="sec-title" style="font-size:18px;margin-top:6px">Today's Lesson</div>
+  <div class="plan-s4" id="planSec">
+    <div class="sec-title" style="font-size:20px;margin-top:6px" id="planTitle">Your Plan</div>
+    <div class="sec-title-sub" id="prepPlanStatus">your numbers, your date</div>
+    <p class="body-copy" style="font-size:11.5px;text-align:center;color:rgba(255,255,255,.6);margin:6px 18px 10px" id="planIntro"></p>
+    <div class="glass-card" style="margin:0 18px"><div id="planBox"></div></div>
+  </div>
+
+  <div class="sec-title" style="font-size:18px;margin-top:22px">Today's Lesson</div>
   <div id="todayLesson"></div>
 
   <div class="sec-title" style="font-size:18px;margin-top:20px">Today's Mindset Shift</div>
@@ -1474,7 +1474,7 @@ function sv(){
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(n===3){renderQAMed()}if(n===1){loadBeforePhoto()}if(n===4){renderLesson();renderTodayMindset()}if(n===5){buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(n===3){renderQAMed()}if(n===1){loadBeforePhoto()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1888,20 +1888,28 @@ function remindCalendar(kind){
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Quiet Abundance daily ritual.ics';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);
 }
 function beginRitual(){
-  if(!S.path||!S.plan){
+  if(!S.path){
     document.getElementById('beginLock').classList.add('on');
-    document.getElementById(S.path?'planSec':'prepStep1').scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('prepStep1').scrollIntoView({behavior:'smooth',block:'start'});
     return;
   }
   goHome();
 }
-function refreshBeginLock(){var ok=S.path&&S.plan;var b=document.getElementById('beginBtn');if(b)b.classList.toggle('locked',!ok);var l=document.getElementById('beginLock');if(l)l.classList.toggle('on',!ok)}
+function refreshBeginLock(){var ok=!!S.path;var b=document.getElementById('beginBtn');if(b)b.classList.toggle('locked',!ok);var l=document.getElementById('beginLock');if(l)l.classList.toggle('on',!ok)}
 function renderPlanBox(){var el=document.getElementById('planBox');if(!el||!window.QLPlan)return;
   if(S.plan&&String(S.plan.level)!==String(S.path)&&!el._editing){el._editing=true}
   QLPlan.render(el,+S.path||0,S.plan,function(p){S.plan=p;while(S.days.length<TOTAL())S.days.push(false);sv();refreshBeginLock();renderPlanStatus();try{renderHome()}catch(e){}});
   renderPlanStatus()}
-function renderPlanStatus(){var st=document.getElementById('prepPlanStatus');if(!st)return;
-  if(S.plan){st.textContent='✓ '+S.plan.months+'-month plan · until '+S.plan.end;st.classList.add('done')}else{st.textContent=S.path?'Fill in your numbers':'After your diagnosis';st.classList.remove('done')}
+var PLAN_COPY={
+  '1':{t:'Your Debt-Free Plan',i:'Built only from your debts, your income and your spending. Add each debt as it really is, choose your strategy, and see the exact month you will be free. Your ritual lasts until that day.'},
+  '2':{t:'Your Cushion Plan',i:'Built from your salary and what you can save. See the month your 6 months of breathing room are complete. Your ritual lasts until your cushion is full.'},
+  '3':{t:'Your Dream Plan',i:'Your dream, your price, your years. See what it takes each month to reach it within 5 years, and how to afford it. Your ritual lasts until your dream date.'},
+  '4':{t:'Your Freedom Plan',i:'Your spending sets your freedom number. See how long your investing takes you there, and practise it for a year.'}
+};
+function renderPlanStatus(){var pc=PLAN_COPY[String(S.path)];var pt=document.getElementById('planTitle'),pi=document.getElementById('planIntro');
+  if(pt)pt.textContent=pc?pc.t:'Your Plan';if(pi)pi.textContent=pc?pc.i:'Take your Financial Diagnosis first: your plan is built on your level and your numbers.';
+  var st=document.getElementById('prepPlanStatus');if(!st)return;
+  st.textContent=S.plan?S.plan.months+'-month plan · until '+S.plan.end:'your numbers, your date';
   var nu=document.getElementById('nextUnlockTxt');if(nu)nu.textContent=S.plan?'Unlocks when your plan ends · '+S.plan.end:'Unlocks at the end of your plan'}
 function renderPlanHome(){var el=document.getElementById('planHome');if(!el)return;
   if(!S.plan){el.innerHTML=S.path?'<div class="plan-home"><div class="ph-k">YOUR PLAN</div><div class="ph-t">How long is your journey?</div><div class="ph-s">Add your numbers and your ritual lasts as long as your plan: until you are debt-free, your cushion is full or your dream is reached.</div><div class="ph-btns" style="grid-template-columns:1fr"><button type="button" onclick="goWelcomePlan()">Build my plan \u2726</button></div></div>':'';return}
@@ -1916,7 +1924,7 @@ function recalcPlan(){if(!S.plan||!window.QLPlan)return;var rem=QLPlan.remaining
   S.plan.months=months;S.plan.totalDays=Math.max(dn+1,months*30);var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+rem);S.plan.end=d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
   while(S.days.length<TOTAL())S.days.push(false);sv();renderHome();renderPlanStatus();
   alert(rem===0?'Your goal is reached. Beautiful work.':'Your plan is updated: '+S.plan.head+' by '+S.plan.end+'.')}
-function goWelcomePlan(){try{show('s-welcome')}catch(e){}var b=document.getElementById('planBox');if(b){b._editing=true;renderPlanBox();setTimeout(function(){document.getElementById('planSec').scrollIntoView({behavior:'smooth',block:'start'})},300)}}
+function goWelcomePlan(){try{goStep(4)}catch(e){}var b=document.getElementById('planBox');if(b){if(S.plan)b._editing=true;renderPlanBox();setTimeout(function(){document.getElementById('planSec').scrollIntoView({behavior:'smooth',block:'start'})},300)}}
 function initMethodReveal(){
   var tl=document.getElementById('methodTl');if(!tl)return;
   var nodes=tl.querySelectorAll('.rtl-node');
