@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Quiet Abundance — My Quiet Ledger</title>
+<title>Quiet Abundance — The Abundance Plan</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap');
@@ -285,7 +285,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
 
-/* ═══ Quiet Ledger v2 — four levels ═══ */
+/* ═══ The Abundance Plan (was Quiet Ledger) v2 — four levels ═══ */
 :root{--need:#2fa69a;--happy:#c98458;--show:#b07ad6;--gold-soft:rgba(212,179,102,.45)}
 .hide{display:none!important}
 .lv-path{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 16px 14px;position:relative}
@@ -472,7 +472,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div style="padding:40px 18px 0;text-align:center">
     <div class="ql-hero" data-img="img/ql/ledger-check.jpg"></div>
     <div class="sec-lbl">QUIET ABUNDANCE</div>
-    <div class="sec-title" style="font-size:28px;font-style:italic">Your Quiet Ledger</div>
+    <div class="sec-title" style="font-size:28px;font-style:italic">Your Abundance Plan</div>
     <div class="sec-sub">Three honest questions place you on your level. Each level has one goal, and that goal is the next level.</div>
   </div>
   <div class="glass" id="dqBox"></div>
@@ -506,7 +506,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div class="ql-cover" id="qlCover">
     <div class="qc-text">
       <div class="qc-eye">QUIET ABUNDANCE</div>
-      <div class="qc-title">Your Quiet Ledger</div>
+      <div class="qc-title">Your Abundance Plan</div>
       <div class="qc-greet" id="qcGreet"></div>
     </div>
     <div class="qc-foot">
@@ -517,7 +517,13 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div class="qc-phrase" id="qcPhrase"></div>
   <div class="lv-path hide" id="lvPath"></div>
   <div id="levelUpBox"></div>
-  <div id="goalCard"></div>
+  <div class="heading">Your goals</div>
+  <div class="subtext">the must first, then your dreams</div>
+  <div class="gl-sec" id="goalsBox"></div>
+  <div class="heading">Your suggested plan</div>
+  <div class="subtext">your goals, your real numbers</div>
+  <div class="gl-sec" id="suggestBox"></div>
+  <div id="goalCard" class="hide"></div>
   <div id="reviewBanner"></div>
 
   <div class="heading">This month</div>
@@ -546,6 +552,10 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 
   <div id="levelTools"></div>
 
+  <div class="heading">Build my plan</div>
+  <div class="subtext">your numbers set your date, and how long your ritual lasts</div>
+  <div class="pl-wrap glass" id="planHere"></div>
+
   <div class="heading">Connect your wallet</div>
   <div class="subtext">every Apple Pay or Google Wallet tap, logged for you</div>
   <div class="glass" id="walletBox"></div>
@@ -555,7 +565,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
     <button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button>
     <button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button>
   </div>
-  <div class="disc">The Quiet Ledger is education and self-reflection, not financial advice. Everything stays on your phone.</div>
+  <div class="disc">The Abundance Plan is education and self-reflection, not financial advice. Everything stays on your phone.</div>
   <footer>Marmaroph Home &amp; Living</footer>
 </div>
 
@@ -666,7 +676,7 @@ var TYPES={need:{l:'Need',c:'#2fa69a',t:'t-need',d:'d-need'},happy:{l:'Makes me 
 var TYPE_ORDER=['need','happy','show'];
 
 function blankState(){return{v:2,level:0,cur:'$',baseIncome:0,income:{},tx:[],debts:[],paid:{},cushionMonths:6,deposits:[],saved:{},
-  goal:null,longGoal:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0,saveRate:10,autoSaved:{},autoStart:''}}
+  goal:null,longGoal:null,goals:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0,saveRate:10,autoSaved:{},autoStart:''}}
 var Q=(function(){try{var s=JSON.parse(ls('ql_v2')||'null');if(s&&s.v===2)return Object.assign(blankState(),s)}catch(e){}return null})();
 function sv(){ss('ql_v2',JSON.stringify(Q))}
 
@@ -1135,13 +1145,13 @@ function renderWallet(){
     '<li>Open <b>Shortcuts</b> › <b>Automation</b> › <b>＋</b> and choose <b>Wallet</b> (called Transaction on older iPhones). Select your cards and turn on <b>Run Immediately</b>.</li>'+
     '<li>Tap <b>New Blank Automation</b> and add <b>Format Date</b> with the custom format <span class="code">yyyy-MM-dd</span> (Current Date).</li>'+
     '<li>Add <b>Text</b> and type: <span class="code">Formatted Date | Merchant | Amount</span>, picking Merchant and Amount from <b>Shortcut Input</b>.</li>'+
-    '<li>Add <b>Append to Text File</b>, file name <span class="code">Quiet Ledger</span>, saved in iCloud Drive › Shortcuts.</li>'+
-    '<li>Every Apple Pay tap now lands in that file. At your evening ritual tap <b>Sync wallet</b>, pick <b>Quiet Ledger.txt</b> and sort.</li></ol>';
+    '<li>Add <b>Append to Text File</b>, file name <span class="code">Abundance Plan</span>, saved in iCloud Drive › Shortcuts.</li>'+
+    '<li>Every Apple Pay tap now lands in that file. At your evening ritual tap <b>Sync wallet</b>, pick <b>Abundance Plan.txt</b> and sort.</li></ol>';
   else h+='<ol class="wl-steps">'+
     '<li>Google Wallet doesn\'t share purchases with other apps, so we read its payment notification. Install <b>MacroDroid</b> (free).</li>'+
     '<li>New macro › Trigger <b>Notification Received</b> › app <b>Google Wallet</b>.</li>'+
-    '<li>Action <b>Write to File</b> › file <span class="code">Quiet Ledger.txt</span> in Downloads, <b>append</b>, text: <span class="code">[year]-[month_digit]-[dayofmonth] | [notification]</span>.</li>'+
-    '<li>At your evening ritual tap <b>Sync wallet</b>, pick <b>Quiet Ledger.txt</b> and sort.</li></ol>';
+    '<li>Action <b>Write to File</b> › file <span class="code">Abundance Plan.txt</span> in Downloads, <b>append</b>, text: <span class="code">[year]-[month_digit]-[dayofmonth] | [notification]</span>.</li>'+
+    '<li>At your evening ritual tap <b>Sync wallet</b>, pick <b>Abundance Plan.txt</b> and sort.</li></ol>';
   h+='<div class="subtext" style="margin:2px 0 0">Syncing again is safe: purchases already in your ledger are skipped. Not using a wallet? Import a bank statement or add expenses by hand.</div>';
   document.getElementById('walletBox').innerHTML=h;
 }
@@ -1686,6 +1696,129 @@ function initGlitterOverlay(){
   }
   overlay.innerHTML=html;
 }
+</script>
+<script src="ql-plan.js"></script>
+<script>
+/* ═══ The Abundance Plan · goals + suggested plan + plan builder ═══
+   Goals: NOW (debt-free on Level 1, then the cushion of 6 or 12 months of salary),
+   MEDIUM 1–5 years and LONG 5+ years unlock once the cushion is full; she writes them.
+   The suggested plan splits her real free money (income − spending) across them. */
+(function(){
+  var css=''+
+  '.gl-sec{margin:6px 18px 0}'+
+  '.gl-k{display:flex;align-items:center;gap:8px;font:700 8.5px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:16px 0 8px}'+
+  '.gl-k span{font-weight:400;letter-spacing:.06em;text-transform:none;color:rgba(255,255,255,.4);font-size:10px}'+
+  '.gl-c{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:13px 14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);margin-bottom:8px}'+
+  '.gl-c.must{background:linear-gradient(160deg,rgba(212,179,102,.16),rgba(9,14,42,.5));border-color:rgba(212,179,102,.45)}'+
+  '.gl-c.next{opacity:.7}'+
+  '.gl-ring{width:46px;height:46px}'+
+  '.gl-n{font-family:"Cormorant Garamond",serif;font-size:19px;color:#fff;line-height:1.15}'+
+  '.gl-s{font-size:10.5px;color:rgba(255,255,255,.55);margin-top:2px;line-height:1.45}.gl-s b{color:var(--gold-light,#f3dfa6);font-weight:600}'+
+  '.gl-tag{font:700 7.5px Montserrat,sans-serif;letter-spacing:.18em;padding:4px 8px;border-radius:10px;background:rgba(212,179,102,.15);color:var(--gold);white-space:nowrap}'+
+  '.gl-tag.ok{background:rgba(126,224,160,.14);color:#7ee0a0}.gl-tag.slow{background:rgba(229,154,110,.14);color:#e59a6e}'+
+  '.gl-x{background:none;border:none;color:rgba(255,255,255,.35);font-size:15px;cursor:pointer;padding:0 0 0 6px}'+
+  '.gl-lock{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);color:rgba(255,255,255,.5);font-size:11.5px;line-height:1.5;margin-bottom:8px}'+
+  '.gl-lock .lk{font-size:20px}'+
+  '.gl-add{width:100%;padding:11px;border-radius:14px;border:1px dashed rgba(212,179,102,.45);background:none;color:var(--gold);font:600 11px Montserrat,sans-serif;cursor:pointer;margin-bottom:6px}'+
+  '.gl-form{padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(212,179,102,.3);margin-bottom:8px}'+
+  '.gl-form .finp{margin-bottom:8px}.gl-form .rw{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
+  '.gl-form label{display:block;font-size:10px;color:rgba(255,255,255,.55);margin:0 0 4px 2px}'+
+  '.gl-ideas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.gl-ideas button{padding:6px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(255,255,255,.75);font:500 10px Montserrat,sans-serif;cursor:pointer}'+
+  '.sp-box{padding:16px 14px;border-radius:18px;background:linear-gradient(160deg,rgba(150,110,220,.12),rgba(9,14,42,.55));border:1px solid rgba(180,160,220,.3)}'+
+  '.sp-in{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.6);margin-bottom:10px}.sp-in b{color:#fff;font-size:13px;display:block}'+
+  '.sp-bar{display:flex;height:30px;border-radius:12px;overflow:hidden;margin:4px 0 8px}.sp-bar i{display:flex;align-items:center;justify-content:center;font:700 9px Montserrat,sans-serif;font-style:normal;color:#0b1233;min-width:0;overflow:hidden;white-space:nowrap;transition:flex-basis .7s ease}'+
+  '.sp-lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:9.5px;color:rgba(255,255,255,.6);margin-bottom:12px}.sp-lg span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--c)}'+
+  '.sp-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;color:#fff}.sp-row small{display:block;font-size:10px;color:rgba(255,255,255,.5)}.sp-row .am{text-align:right;color:var(--gold-light,#f3dfa6);font-weight:600}'+
+  '.sp-note{font-size:10.5px;color:rgba(255,255,255,.55);line-height:1.5;margin-top:10px}'+
+  '.pl-wrap{margin:0 18px}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  var MED_IDEAS=['A trip','Home deposit','A car','My studio','A sabbatical'],LONG_IDEAS=['My own home','Retirement','Freedom number','Children’s education'];
+  function pmt(target,r,m){var i=r/12;return m<=0?target:(i?target*i/(Math.pow(1+i,m)-1):target/m)}
+  function monthsTo(have,target,monthly,r){if(have>=target)return 0;if(monthly<=0)return Infinity;var b=have,m=0;while(b<target&&m<1200){b=b*(1+r/12)+monthly;m++}return m}
+  function when(m){if(m===Infinity)return 'not yet';var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return MONTHS[d.getMonth()].slice(0,3)+' '+d.getFullYear()}
+  function ring(p,col){p=Math.max(0,Math.min(1,p||0));var r=19,c=2*Math.PI*r;return '<svg class="gl-ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/><circle cx="23" cy="23" r="'+r+'" fill="none" stroke="'+(col||'#d4b366')+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+(c*p).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 23 23)"/><text x="23" y="27" text-anchor="middle" font-size="11" fill="#fff" font-family="Montserrat">'+Math.round(p*100)+'%</text></svg>'}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function spendNow(){var a=split(prevMonthKey()).total,b=split(monthKey()).total;return a||b||(+Q.planSpend||0)}
+  function goals(){if(!Q.goals){Q.goals=[];if(Q.goal&&Q.goal.target)Q.goals.push({id:'g'+Date.now(),term:'medium',name:Q.goal.name,target:+Q.goal.target,years:3,saved:0});
+      if(Q.longGoal&&Q.longGoal.target)Q.goals.push({id:'l'+Date.now(),term:'long',name:Q.longGoal.name,target:+Q.longGoal.target,years:+Q.longGoal.years||20,saved:0});sv()}return Q.goals}
+  function cushionFull(){return Q.level>=3||(cushionTarget()>0&&cushionSaved()>=cushionTarget())}
+  var openForm=null;
+
+  window.renderGoals=function(){
+    var el=document.getElementById('goalsBox');if(!el||!Q)return;var G=goals(),h='',debt=totalDebt(),orig=Q.debts.reduce(function(s,d){return s+Math.max(+d.original||0,+d.balance||0)},0);
+    var cs=cushionSaved(),ct=cushionTarget(),full=cushionFull();
+    h+='<div class="gl-k">Now <span>· the must</span></div>';
+    if(debt>0)h+='<div class="gl-c must">'+ring(orig?1-debt/orig:0)+'<div><div class="gl-n">Debt-free</div><div class="gl-s"><b>'+money(debt)+'</b> left of '+money(orig)+'</div></div><div class="gl-tag">LEVEL 1</div></div>';
+    h+='<div class="gl-c '+(debt>0?'next':'must')+'">'+ring(ct?cs/ct:0,'#7ee0a0')+'<div><div class="gl-n">Your cushion</div><div class="gl-s">'+(Q.cushionMonths||6)+' months of salary: <b>'+money(cs)+'</b> of '+money(ct)+(debt>0?'<br>starts with your 10% while you clear your debt':'')+'</div></div><div class="gl-tag'+(full?' ok':'')+'">'+(full?'FULL ✓':'SHORT TERM')+'</div></div>';
+    ['medium','long'].forEach(function(term){
+      var lab=term==='medium'?'Medium term <span>· 1 to 5 years</span>':'Long term <span>· 5 years and more</span>';
+      h+='<div class="gl-k">'+lab+'</div>';
+      if(!full){h+='<div class="gl-lock"><div class="lk">🔒</div><div>Unlocks when your cushion of '+(Q.cushionMonths||6)+' months of salary is full. Safety first, then your dreams.</div></div>';return}
+      G.filter(function(g){return g.term===term}).forEach(function(g){var p=g.target?(+g.saved||0)/g.target:0;
+        h+='<div class="gl-c">'+ring(p,term==='medium'?'#9fd6eb':'#b07ad6')+'<div><div class="gl-n">'+esc(g.name)+'</div><div class="gl-s"><b>'+money(g.target)+'</b> in '+g.years+' years · '+money(g.saved||0)+' saved</div></div><button class="gl-x" onclick="delGoal(\''+g.id+'\')" aria-label="Remove">×</button></div>'});
+      if(openForm===term){var ideas=(term==='medium'?MED_IDEAS:LONG_IDEAS).map(function(x){return '<button type="button" onclick="document.getElementById(\'gfName\').value=this.textContent">'+x+'</button>'}).join('');
+        h+='<div class="gl-form"><div class="gl-ideas">'+ideas+'</div><label>Your goal</label><input class="finp" id="gfName" placeholder="Write your goal"><div class="rw"><div><label>It costs</label><input class="finp" id="gfAmt" type="number" inputmode="decimal" placeholder="30000"></div><div><label>Saved so far</label><input class="finp" id="gfSaved" type="number" inputmode="decimal" placeholder="0"></div></div>'+
+          '<label>In how many years</label><input class="finp" id="gfYears" type="number" inputmode="numeric" value="'+(term==='medium'?3:15)+'" min="'+(term==='medium'?1:5)+'" max="'+(term==='medium'?5:40)+'">'+
+          '<div class="row-btns" style="margin:0"><button class="btn btn-ghost" onclick="closeGoalForm()">Cancel</button><button class="btn btn-primary" onclick="saveGoal(\''+term+'\')">Add goal</button></div></div>'}
+      else h+='<button class="gl-add" onclick="openGoalForm(\''+term+'\')">+ Add a '+(term==='medium'?'medium-term':'long-term')+' goal</button>';
+    });
+    el.innerHTML=h;renderSuggest();
+  };
+  window.openGoalForm=function(t){openForm=t;renderGoals();var n=document.getElementById('gfName');if(n)n.focus()};
+  window.closeGoalForm=function(){openForm=null;renderGoals()};
+  window.saveGoal=function(term){var n=document.getElementById('gfName').value.trim(),a=+document.getElementById('gfAmt').value||0,sv2=+document.getElementById('gfSaved').value||0,y=+document.getElementById('gfYears').value||0;
+    if(!n||!a){document.getElementById(n?'gfAmt':'gfName').focus();return}
+    y=term==='medium'?Math.max(1,Math.min(5,y||3)):Math.max(5,Math.min(40,y||15));
+    goals().push({id:'g'+Date.now(),term:term,name:n,target:a,years:y,saved:sv2,created:new Date().toISOString()});
+    var m=goals().filter(function(g){return g.term==='medium'})[0];if(m)Q.goal={name:m.name,target:m.target,by:''};
+    sv();openForm=null;renderGoals()};
+  window.delGoal=function(id){Q.goals=goals().filter(function(g){return g.id!==id});sv();renderGoals()};
+
+  /* the suggested plan: her real free money split across her goals */
+  function renderSuggest(){
+    var el=document.getElementById('suggestBox');if(!el)return;
+    var inc=+Q.baseIncome||0,spend=spendNow(),free=Math.max(0,inc-spend),first=Math.round(inc*(Q.saveRate||10)/100);
+    if(!inc){el.innerHTML='<div class="sp-box"><div class="sp-note" style="margin:0">Add your income and spending in Build my plan below, and your suggested plan appears here.</div></div>';return}
+    var rows=[],seg={debt:0,cushion:0,medium:0,long:0},debt=totalDebt(),note='';
+    if(debt>0){var mins=Q.debts.reduce(function(s,d){return s+(d.balance>0?+d.minPay||0:0)},0),toDebt=Math.max(mins,free-first);
+      var s=window.QLPlan?QLPlan.sim(Q.debts.filter(function(d){return d.balance>0}),toDebt,'avalanche'):{months:0,ok:true};
+      seg.debt=toDebt;seg.cushion=Math.min(first,Math.max(0,free-toDebt));
+      rows.push({n:'Debt-free',s:'all your debts, highest interest first',a:toDebt,d:s.ok?when(s.months):'raise the amount'});
+      rows.push({n:'Your cushion',s:'your 10% paid to you first',a:seg.cushion,d:'starts now'});
+      note='Every month you are debt-free sooner. When the debt is gone, this money fills your cushion.';
+    }else if(!cushionFull()){seg.cushion=free;var cm=monthsTo(cushionSaved(),cushionTarget(),free,.035);
+      rows.push({n:'Your cushion',s:(Q.cushionMonths||6)+' months of salary in savings and term deposits',a:free,d:when(cm)});
+      note='When your cushion is full, your medium and long-term goals unlock and your money starts to grow.';
+    }else{var G=goals(),need=G.map(function(g){var r=g.term==='medium'?.05:.07;return{g:g,r:r,n:pmt(Math.max(0,g.target-(+g.saved||0)),r,g.years*12)}}),tot=need.reduce(function(s,x){return s+x.n},0);
+      if(!G.length){el.innerHTML='<div class="sp-box"><div class="sp-in"><div>Free each month<b>'+money(free)+'</b></div><div style="text-align:right">Your cushion<b style="color:#7ee0a0">Full ✓</b></div></div><div class="sp-note" style="margin:0">Write your medium and long-term goals above, and your money is shared between them here.</div></div>';return}
+      var k=tot>free&&tot>0?free/tot:1;
+      need.forEach(function(x){var a=x.n*k,m=monthsTo(+x.g.saved||0,x.g.target,a,x.r);seg[x.g.term]+=a;rows.push({n:x.g.name,s:(x.g.term==='medium'?'medium term':'long term')+' · '+(x.g.term==='medium'?'balanced mix':'growth mix'),a:a,d:when(m),ok:k>=1})});
+      note=k<1?'Your goals need '+money(tot)+' a month and you have '+money(free)+' free. Stretch a date, lower a cost, or ask "how can I afford it?" and cut show-off spending.':'You still have '+money(free-tot)+' a month to enjoy, guilt-free.';
+    }
+    var enjoy=Math.max(0,free-seg.debt-seg.cushion-seg.medium-seg.long),T=Math.max(1,inc);
+    var bar=[['debt','#e59a6e','Debt'],['cushion','#7ee0a0','Cushion'],['medium','#9fd6eb','Medium'],['long','#b07ad6','Long'],['enjoy','#d4b366','Enjoy'],['spend','rgba(255,255,255,.18)','Spending']];
+    var vals={debt:seg.debt,cushion:seg.cushion,medium:seg.medium,long:seg.long,enjoy:enjoy,spend:Math.min(spend,inc)};
+    el.innerHTML='<div class="sp-box"><div class="sp-in"><div>Income<b>'+money(inc)+'</b></div><div style="text-align:center">Spending<b>'+money(spend)+'</b></div><div style="text-align:right">Free<b style="color:#7ee0a0">'+money(free)+'</b></div></div>'+
+      '<div class="sp-bar">'+bar.map(function(b){var v=vals[b[0]],p=v/T*100;return p>0?'<i style="flex-basis:'+p.toFixed(1)+'%;background:'+b[1]+'">'+(p>11?Math.round(p)+'%':'')+'</i>':''}).join('')+'</div>'+
+      '<div class="sp-lg">'+bar.filter(function(b){return vals[b[0]]>0}).map(function(b){return '<span style="--c:'+b[1]+'">'+b[2]+'</span>'}).join('')+'</div>'+
+      rows.map(function(r){return '<div class="sp-row"><div>'+esc(r.n)+'<small>'+esc(r.s)+'</small></div><div class="am">'+money(r.a)+'/mo<small style="text-align:right">'+(r.ok===false?'at this pace ':'')+r.d+'</small></div></div>'}).join('')+
+      '<div class="sp-note">'+note+' Based on your income, your real spending'+(split(prevMonthKey()).total?' last month':'')+' and your '+(Q.saveRate||10)+'% paid to you first. Education, not financial advice.</div></div>';
+  }
+  window.renderSuggest=renderSuggest;
+
+  /* Build my plan lives here now; it sets how long her ritual lasts */
+  window.openTool=function(n,t,hash){if(hash==='#import')showView('v-import');else{var w=document.getElementById('walletBox');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})}};
+  window.renderPlanHere=function(){var el=document.getElementById('planHere');if(!el||!window.QLPlan||!Q)return;
+    var plan=null;try{plan=JSON.parse(localStorage.getItem('qa_plan')||'null')}catch(e){}
+    if(plan&&plan.level!==Q.level)el._editing=true;
+    QLPlan.render(el,Q.level,plan,function(p){try{localStorage.setItem('qa_plan',JSON.stringify(p));localStorage.setItem('qa_total',p.totalDays)}catch(e){}
+      var fresh=null;try{fresh=JSON.parse(localStorage.getItem('ql_v2'))}catch(e){}if(fresh){var keep=Q.goals;Object.assign(Q,fresh);if(keep&&!fresh.goals)Q.goals=keep}
+      try{parent.postMessage({type:'planSaved',plan:p},'*')}catch(e){}renderHome()})};
+  var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);renderGoals();renderPlanHere()};
+  if(location.hash==='#plan')setTimeout(function(){var p=document.getElementById('planHere');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},500);
+  if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderHome();
+})();
 </script>
 </body>
 </html>
