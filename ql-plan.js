@@ -32,6 +32,12 @@
   '.pf-len{margin-top:12px;padding:10px;border-radius:12px;background:rgba(126,224,160,.07);border:1px solid rgba(126,224,160,.25);font-size:11.5px;color:rgba(255,255,255,.82);line-height:1.5}'+
   '.pf-len b{color:#7ee0a0}'+
   '.pf-save{width:100%;margin-top:14px}'+
+  '.pf-sc{margin-top:14px;text-align:left}.pf-sc .pf-k{margin-top:0}'+
+  '.sc-i{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:11px 12px;border-radius:14px;background:rgba(126,224,160,.06);border:1px solid rgba(126,224,160,.22);margin-bottom:7px}'+
+  '.sc-i .ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(126,224,160,.12)}'+
+  '.sc-i .tx{font-size:11.5px;color:#fff;line-height:1.4}.sc-i .tx small{display:block;font-size:10px;color:rgba(255,255,255,.55)}.sc-i .tx b{color:#7ee0a0}'+
+  '.sc-i button{padding:7px 11px;border-radius:14px;border:1px solid rgba(126,224,160,.5);background:rgba(126,224,160,.12);color:#c9f5d9;font:600 10px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}'+
+  '.sc-i.on{background:rgba(212,179,102,.1);border-color:rgba(212,179,102,.45)}.sc-i.on button{border-color:rgba(255,255,255,.25);background:none;color:rgba(255,255,255,.6)}'+
   '.pf-sum{text-align:center}.pf-sum .big{font-family:"Cormorant Garamond",serif;font-size:30px;color:#f3dfa6;line-height:1.1;margin:4px 0}'+
   '.pf-sum .sub{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.6}'+
   '.pf-edit{margin-top:10px;background:none;border:none;color:rgba(255,255,255,.5);font-size:11px;text-decoration:underline;cursor:pointer;font-family:inherit}';
@@ -47,9 +53,12 @@
   function ledgerSpend(q){if(!q||!q.tx||!q.tx.length)return 0;var by={};q.tx.forEach(function(t){var k=(t.date||'').slice(0,7);if(k)by[k]=(by[k]||0)+(+t.amt||0)});
     var ks=Object.keys(by).sort();if(!ks.length)return 0;var now=new Date(),cur=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');var k=ks.filter(function(x){return x<cur}).pop()||ks.pop();return Math.round(by[k])}
 
+  function ledgerCat(q,type){if(!q||!q.tx||!q.tx.length)return 0;var by={};q.tx.forEach(function(t){if(t.type!==type)return;var k=(t.date||'').slice(0,7);if(k)by[k]=(by[k]||0)+(+t.amt||0)});
+    var ks=Object.keys(by).sort();if(!ks.length)return 0;var now=new Date(),cur=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');var k=ks.filter(function(x){return x<cur}).pop()||ks.pop();return Math.round(by[k])}
   /* months to clear debts paying `monthly` in total; avalanche or snowball */
-  function simDebts(debts,monthly,method){
+  function simDebts(debts,monthly,method,lump){
     var ds=debts.filter(function(d){return d.balance>0}).map(function(d){return{n:d.name,b:+d.balance,r:(+d.rate||0)/1200,m:+d.minPay||0,done:0}});
+    if(lump>0){var lo=ds.slice().sort(function(a,b){return b.r-a.r});for(var li=0;li<lo.length&&lump>0;li++){var pl=Math.min(lo[li].b,lump);lo[li].b-=pl;lump-=pl}}
     var tot=[],interest=0,m=0,start=ds.reduce(function(s,d){return s+d.b},0);tot.push(start);
     if(!ds.length)return{months:0,interest:0,order:[],tot:tot,ok:true};
     while(m<600){
@@ -85,7 +94,7 @@
     st={level:level,cur:q.cur||'$',income:q.baseIncome||'',spend:ledgerSpend(q)||'',fromLedger:!!ledgerSpend(q),
       debts:(q.debts&&q.debts.length?q.debts.filter(function(d){return d.balance>0}).map(function(d){return{name:d.name,balance:d.balance,rate:d.rate,minPay:d.minPay}}):[{name:'',balance:'',rate:'',minPay:''}]),
       method:(plan&&plan.method)||'avalanche',toDebt:0,saved:(q.deposits||[]).reduce(function(s,d){return s+(+d.amount||0)},0)||'',months:q.cushionMonths||6,toSave:0,
-      dream:(q.goal&&q.goal.name)||'',dreamCost:(q.goal&&q.goal.target)||'',years:5,dreamSaved:'',invested:(q.investments||[]).reduce(function(s,i){return s+(+i.amount||0)},0)||'',toInvest:0};
+      applied:{},lump:0,dream:(q.goal&&q.goal.name)||'',dreamCost:(q.goal&&q.goal.target)||'',years:5,dreamSaved:'',invested:(q.investments||[]).reduce(function(s,i){return s+(+i.amount||0)},0)||'',toInvest:0};
     draw(el,onSave);
   }
   function field(id,label,val,ph,type){return '<div><label class="pf-lb" for="pf_'+id+'">'+label+'</label><input class="pf-in" id="pf_'+id+'" data-k="'+id+'" type="'+(type||'number')+'" inputmode="'+(type==='text'?'text':'decimal')+'" value="'+esc(val)+'" placeholder="'+esc(ph||'')+'"></div>'}
@@ -128,7 +137,8 @@
       var ds=st.debts.filter(function(d){return num(d.balance)>0}).map(function(d){return{name:d.name||'Debt',balance:num(d.balance),rate:num(d.rate),minPay:num(d.minPay)}});
       var mins=ds.reduce(function(s,d){return s+d.minPay},0);r.mins=mins;
       if(!st.toDebt)st.toDebt=Math.max(mins,Math.round(avail()));
-      var sim=simDebts(ds,Math.max(st.toDebt,mins),st.method);r.sim=sim;r.ds=ds;
+      var pay=Math.max(st.toDebt,mins),sim=simDebts(ds,pay,st.method,st.lump);r.sim=sim;r.ds=ds;
+      if(ds.length&&sim.ok)r.sc=shortcuts(ds,pay,sim);
       r.months=sim.ok?sim.months:0;r.ok=ds.length&&sim.ok;
       r.html=!ds.length?'<div class="sub">Add your debts with their balance, interest and minimum payment to see your debt-free date.</div>':
         sim.ok?'<div class="k">DEBT-FREE</div><div class="big">'+addMonths(sim.months)+'</div><div class="sub">in '+sim.months+' months · '+fmt(sim.interest,c)+' total interest</div>'+chart(sim.tot)+
@@ -156,14 +166,43 @@
     if(r.ok)r.html+='<div class="pf-len">Your ritual lasts <b>'+(months===1?'1 month':months+' months')+'</b> ('+r.days+' days), until '+addMonths(months)+'.'+(st.level===1&&r.months>60?' Your full plan is longer: we start with 5 years and update it as you go.':'')+(st.level===4?' A year of practice, then you renew.':'')+'</div>';
     return r;
   }
-  function wire(el,onSave){
+  /* shortcuts: each one re-runs the plan to show the months it saves */
+  function shortcuts(ds,pay,base){
+    var q=ql(),c=st.cur,sp=num(st.spend),out=[];
+    var show=ledgerCat(q,'show'),happy=ledgerCat(q,'happy');
+    function after(o){var d2=ds.map(function(d){return{name:d.name,balance:d.balance,rate:o.rate&&d===o.rateDebt?o.rate:d.rate,minPay:d.minPay}});return simDebts(d2,pay+(o.add||0),st.method,(st.lump||0)+(o.lump||0))}
+    if(show>0)out.push({id:'show',ic:'\uD83D\uDC8E',t:'Cut your show-off spending',s:fmt(show,c)+' a month from your Quiet Ledger',add:show,cut:show});
+    else if(sp>0)out.push({id:'trim',ic:'\u2702\uFE0F',t:'Trim 10% of your spending',s:fmt(sp*.1,c)+' a month: one subscription, fewer deliveries',add:Math.round(sp*.1),cut:Math.round(sp*.1)});
+    if(happy>0)out.push({id:'happy',ic:'\u2615',t:'Keep half of your joy spending',s:fmt(happy/2,c)+' a month to debt, the other half still yours',add:Math.round(happy/2),cut:Math.round(happy/2)});
+    var hi=ds.slice().sort(function(a,b){return b.rate-a.rate})[0];
+    var ar=st.applied.rate;
+    if(ar)out.push({id:'rate',ic:'\u260E\uFE0F',t:'Ask '+((ar.debt&&ar.debt.name)||'your card')+' for a lower rate',s:'From '+ar.prevRate+'% to '+ar.rate+'%: one phone call, many people who ask get it'});
+    else if(hi&&hi.rate>8)out.push({id:'rate',ic:'\u260E\uFE0F',t:'Ask '+(hi.name||'your card')+' for a lower rate',s:'From '+hi.rate+'% to '+Math.max(0,hi.rate-6)+'%: one phone call, many people who ask get it',rate:Math.max(0,hi.rate-6),rateDebt:hi});
+    var inc=num(st.income);if(inc>0)out.push({id:'lump',ic:'\uD83C\uDF81',t:'Put one bonus or sale toward it',s:'A one-time '+fmt(inc*.5,c)+' (half a month of income: a bonus, selling something)',lump:Math.round(inc*.5)});
+    var h='';
+    out.forEach(function(o){var on=!!st.applied[o.id];
+      var s2=on?null:after(o),saved=on?st.applied[o.id].saved:(s2&&s2.ok?base.months-s2.months:0),iSaved=on?st.applied[o.id].iSaved:(s2&&s2.ok?base.interest-s2.interest:0);
+      if(!on&&saved<1&&iSaved<50)return;
+      h+='<div class="sc-i'+(on?' on':'')+'"><div class="ic">'+o.ic+'</div><div class="tx">'+o.t+'<small>'+o.s+'</small><small>'+(saved>=1?'<b>'+saved+' month'+(saved>1?'s':'')+' sooner</b> · ':'')+fmt(iSaved,c)+' less interest</small></div><button type="button" data-sc="'+o.id+'">'+(on?'Undo':'Apply')+'</button></div>';
+      o.saved=saved;o.iSaved=iSaved});
+    shortcuts.last=out;
+    return h?'<div class="pf-sc"><div class="pf-k">Shortcuts to debt-free</div>'+h+'</div>':'';
+  }
+  function wireSc(el){el.querySelectorAll('[data-sc]').forEach(function(b){b.onclick=function(){var id=b.dataset.sc,o=(shortcuts.last||[]).find(function(x){return x.id===id});
+    if(st.applied[id]){var a=st.applied[id];if(a.add){st.toDebt-=a.add;st.spend=num(st.spend)+(a.cut||0)}if(a.lump)st.lump-=a.lump;if(a.rate!=null&&a.debt){a.debt.rate=a.prevRate}delete st.applied[id]}
+    else if(o){var rec={saved:o.saved,iSaved:o.iSaved};if(o.add){st.toDebt=Math.max(st.toDebt,0)+o.add;st.spend=Math.max(0,num(st.spend)-(o.cut||0));rec.add=o.add;rec.cut=o.cut}
+      if(o.lump){st.lump=(st.lump||0)+o.lump;rec.lump=o.lump}
+      if(o.rate!=null){var d=st.debts.find(function(x){return (x.name||'Debt')===(o.rateDebt.name||'Debt')&&num(x.balance)===o.rateDebt.balance});if(d){rec.prevRate=d.rate;d.rate=o.rate;rec.rate=o.rate;rec.debt=d}}
+      st.applied[id]=rec}
+    draw(el,el._onSave)}})}
+  function wire(el,onSave){el._onSave=onSave;
     function upd(){var r=compute();
       var sl=el.querySelector('[data-r]');
       if(sl){var k=sl.dataset.r;
         if(k==='toDebt'){var mins=r.mins||0,mx=Math.max(mins+100,Math.round(num(st.income)-num(st.spend)),Math.round(st.toDebt));sl.min=mins;sl.max=mx;sl.step=Math.max(10,Math.round(mx/100/10)*10);sl.value=st.toDebt;el.querySelector('[data-o=toDebt]').textContent=fmt(st.toDebt,st.cur)}
         else if(k==='toSave'||k==='toInvest'){var mx2=Math.max(100,Math.round(num(st.income)));sl.min=0;sl.max=mx2;sl.step=Math.max(10,Math.round(mx2/100/10)*10);sl.value=st[k];el.querySelector('[data-o='+k+']').textContent=fmt(st[k],st.cur)}
         else if(k==='years'){sl.value=st.years;el.querySelector('[data-o=years]').textContent=st.years+(st.years===1?' year':' years')}}
-      el.querySelector('[data-o=res]').innerHTML=r.html;el._r=r}
+      el.querySelector('[data-o=res]').innerHTML=r.html+(r.sc||'');el._r=r;wireSc(el)}
     el.querySelectorAll('[data-k]').forEach(function(i){i.oninput=i.onchange=function(){st[i.dataset.k]=i.tagName==='SELECT'?(isNaN(+i.value)?i.value:+i.value):i.value;if(i.dataset.k==='income'||i.dataset.k==='spend'){st.toDebt=0;st.toSave=0;st.toInvest=0}upd()}});
     el.querySelectorAll('[data-d]').forEach(function(i){i.oninput=function(){st.debts[+i.dataset.d][i.dataset.f]=i.value;if(i.dataset.f==='minPay'||i.dataset.f==='balance')st.toDebt=0;upd()}});
     el.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=function(){st.debts.splice(+b.dataset.rm,1);draw(el,onSave)}});
@@ -187,7 +226,7 @@
     try{localStorage.setItem('ql_v2',JSON.stringify(q))}catch(e){}
     if(draftOnly)return null;
     var head=st.level===1?'Debt-free':st.level===2?'Cushion full':st.level===3?(st.dream||'Your dream'):'A year toward freedom';
-    return{level:st.level,method:st.method,totalDays:r.days,months:r.totalMonths,planMonths:r.months,end:addMonths(r.totalMonths),head:head,
+    return{level:st.level,method:st.method,applied:Object.keys(st.applied||{}),lump:st.lump||0,totalDays:r.days,months:r.totalMonths,planMonths:r.months,end:addMonths(r.totalMonths),head:head,
       detail:st.level===1?(r.sim.order.length+' debts · '+fmt(r.sim.interest,st.cur)+' interest · '+st.method):st.level===2?fmt(num(st.income)*num(st.months),st.cur)+' saved':st.level===3?fmt(r.need,st.cur)+' a month':'Freedom number '+fmt(num(st.spend)*300,st.cur),
       created:new Date().toISOString()};
   }
@@ -205,5 +244,11 @@
       var spend=ledgerSpend(q),inc=q.baseIncome||0,pay=Math.max(mins,inc*.9-spend);var s=simDebts(ds,pay,'avalanche');return s.ok?s.months:null}
     if(level===2){var t=(q.baseIncome||0)*(q.cushionMonths||6),h=(q.deposits||[]).reduce(function(s,d){return s+(+d.amount||0)},0);return h>=t?0:null}
     return null}
-  window.QLPlan={render:render,sim:simDebts,remaining:remaining};
+  /* one-line shortcut for the home card, from the ledger's real show-off spending */
+  function homeTip(level,plan){if(+level!==1)return '';var q=ql();if(!q)return '';var ds=(q.debts||[]).filter(function(d){return d.balance>0});if(!ds.length)return '';
+    var show=ledgerCat(q,'show');if(!show)return '';
+    if(plan&&plan.applied&&plan.applied.indexOf('show')>-1)return 'Your plan counts on cutting your show-off spending. Last month it was <b>'+fmt(show,q.cur||'$')+'</b>: keep it close to zero to stay on your date.';var mins=ds.reduce(function(s,d){return s+(+d.minPay||0)},0),pay=Math.max(mins,(q.baseIncome||0)*.9-ledgerSpend(q));
+    var a=simDebts(ds,pay,'avalanche'),b=simDebts(ds,pay+show,'avalanche');if(!a.ok||!b.ok||a.months-b.months<1)return '';
+    return 'Shortcut: your show-off spending was '+fmt(show,q.cur||'$')+' last month. Sending it to your debt makes you debt-free <b>'+(a.months-b.months)+' month'+(a.months-b.months>1?'s':'')+' sooner</b>.'}
+  window.QLPlan={render:render,sim:simDebts,remaining:remaining,homeTip:homeTip};
 })();
