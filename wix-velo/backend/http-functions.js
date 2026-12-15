@@ -119,3 +119,59 @@ export async function post_circlePost(request) {
 export function options_circlePost(request) {
   return ok({ headers: { "Access-Control-Allow-Origin": "https://app.marmaroph.com", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" }, body: {} });
 }
+
+// ── Member progress on the account (subscription email), so every device and the installed app agree ──
+// GET  /_functions/memberProgress?memberId=...&email=...
+// POST /_functions/memberProgress { memberId, email, completedRituals, currentRitual, currentDay }
+const APP_ORIGIN = { "Access-Control-Allow-Origin": "https://app.marmaroph.com", "Content-Type": "application/json" };
+const OPEN_RITUALS = ["mindful-eating", "energised-mornings", "quiet-abundance", "sacred-connection", "sanctuary-protection", "im-enough", "kindred-bonds", "bloom-in-gratitude", "new-beginnings", "nurtured-mother", "healing-heart"];
+
+async function findProgress(memberId, email) {
+  if (memberId) {
+    const byId = await wixData.query("MemberProgress").eq("memberId", memberId).limit(1).find({ suppressAuth: true });
+    if (byId.items.length) return byId.items[0];
+  }
+  if (email) {
+    const byEmail = await wixData.query("MemberProgress").eq("email", email.toLowerCase()).limit(1).find({ suppressAuth: true });
+    if (byEmail.items.length) return byEmail.items[0];
+  }
+  return null;
+}
+
+export async function get_memberProgress(request) {
+  try {
+    const { memberId, email } = request.query;
+    if (!memberId && !email) return notFound({ headers: APP_ORIGIN, body: { error: "memberId or email required" } });
+    const row = await findProgress(memberId, email);
+    if (!row) return ok({ headers: APP_ORIGIN, body: { progress: null } });
+    return ok({ headers: APP_ORIGIN, body: { progress: { completedRituals: row.completedRituals || [], currentRitual: row.currentRitual || "", currentDay: row.currentDay || 0 } } });
+  } catch (err) {
+    return serverError({ headers: APP_ORIGIN, body: { error: err.message } });
+  }
+}
+
+export async function post_memberProgress(request) {
+  try {
+    const b = await request.body.json();
+    const memberId = String(b.memberId || "");
+    const email = String(b.email || "").toLowerCase();
+    if (!memberId && !email) return notFound({ headers: APP_ORIGIN, body: { error: "memberId or email required" } });
+    const clean = (b.completedRituals || []).filter(s => OPEN_RITUALS.includes(s));
+    const current = OPEN_RITUALS.includes(b.currentRitual) ? b.currentRitual : "";
+    const row = await findProgress(memberId, email);
+    if (row) {
+      // Never lose a completed ritual: merge, don't overwrite
+      const merged = Array.from(new Set([...(row.completedRituals || []), ...clean]));
+      await wixData.update("MemberProgress", { ...row, memberId: row.memberId || memberId, email: row.email || email, completedRituals: merged, currentRitual: current || row.currentRitual, currentDay: Number(b.currentDay) || row.currentDay || 0 }, { suppressAuth: true });
+    } else {
+      await wixData.insert("MemberProgress", { memberId, email, completedRituals: clean, currentRitual: current, currentDay: Number(b.currentDay) || 0 }, { suppressAuth: true });
+    }
+    return ok({ headers: APP_ORIGIN, body: { ok: true } });
+  } catch (err) {
+    return serverError({ headers: APP_ORIGIN, body: { error: err.message } });
+  }
+}
+
+export function options_memberProgress(request) {
+  return ok({ headers: { "Access-Control-Allow-Origin": "https://app.marmaroph.com", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" }, body: {} });
+}

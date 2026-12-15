@@ -71,7 +71,7 @@ export async function post_createCheckoutSession(request) {
       customer_email: email,
       line_items: lineItems,
       subscription_data: subscriptionData,
-      success_url: `https://app.marmaroph.com/checkout.html?success=true&memberId=${memberId}`,
+      success_url: `https://app.marmaroph.com/?checkout=success&email=${encodeURIComponent(email || '')}&ritual=${encodeURIComponent(ritual || '')}`,
       cancel_url: `https://app.marmaroph.com/checkout.html?memberId=${memberId}`,
       metadata: { memberId, ritual, shipName, birthDate, clientCountry, whatsappNumber },
       // Always save a card, even when the first invoice is $0 (free month / trial),
@@ -83,6 +83,14 @@ export async function post_createCheckoutSession(request) {
       // Founding Sister (code FOUNDINGSISTER): 100% off the first invoice only,
       // max 100 redemptions, set on the Stripe coupon itself.
       sessionParams.discounts = [{ coupon: promoCode }];
+
+    } else if (promoType === 'referral') {
+      // Invited by a Sister (code MARMA-XXXXXX = first 6 characters of the inviter's member ID):
+      // 30 days free for the new member. The Stripe webhook should find the inviter by that
+      // member ID prefix and give her one free month (e.g. a 100% one-invoice coupon on her subscription).
+      sessionParams.subscription_data.trial_period_days = 30;
+      sessionParams.metadata.referralCode = promoCode;
+      sessionParams.subscription_data.metadata = Object.assign({}, sessionParams.subscription_data.metadata || {}, { referralCode: promoCode });
 
     } else if (promoType === 'two_weeks_free') {
       // ══════════════════════════════════════════════════

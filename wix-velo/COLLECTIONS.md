@@ -172,3 +172,18 @@ Go to: Wix Editor → CMS → Add Collection for each.
 |-------|-----|------|-------|
 | Contact | contact | Text | e.g. Instagram handle |
 | Share Contact | shareContact | Boolean | Default false. Only shown in circles when true |
+
+## MemberProgress (rituals on the account, all devices)
+
+**Permissions:** Admin-write, read via backend code only
+
+| Field | Key | Type | Notes |
+|-------|-----|------|-------|
+| Member ID | memberId | Text | Wix member ID |
+| Email | email | Text | Subscription email, lowercase |
+| Completed Rituals | completedRituals | Tags | Ritual slugs, e.g. "mindful-eating" |
+| Current Ritual | currentRitual | Text | Ritual slug |
+| Current Day | currentDay | Number | |
+
+To seed an existing member (e.g. someone who already finished three rituals), add a row with her
+subscription email and completedRituals = mindful-eating, energised-mornings, quiet-abundance.
