@@ -235,11 +235,11 @@ export async function get_circleMembers(request) {
   try {
     const { ritualId, memberId } = request.query;
     if (!ritualId || !memberId || !(await inRitual(memberId, ritualId))) return corsOk({ members: [] });
-    const all = await wixData.query('MemberProgress').limit(1000).find({ suppressAuth: true });
+    const all = await wixData.query('MemberProgress').limit(100).find({ suppressAuth: true });
     const ids = all.items.filter(r => r.memberId !== memberId && (r.currentRitual === ritualId || (r.completedRituals || []).includes(ritualId))).map(r => r.memberId).filter(Boolean);
     if (!ids.length) return corsOk({ members: [] });
-    const profiles = await wixData.query('BuddyProfiles').hasSome('memberId', ids).limit(1000).find({ suppressAuth: true });
-    const pub = await wixData.query('Members/PublicData').hasSome('_id', ids).limit(1000).find({ suppressAuth: true });
+    const profiles = await wixData.query('BuddyProfiles').hasSome('memberId', ids).limit(100).find({ suppressAuth: true });
+    const pub = await wixData.query('Members/PublicData').hasSome('_id', ids).limit(100).find({ suppressAuth: true });
     const P = {}; profiles.items.forEach(p => { P[p.memberId] = p; });
     const U = {}; pub.items.forEach(m => { U[m._id] = m; });
     const members = ids.map(id => {
