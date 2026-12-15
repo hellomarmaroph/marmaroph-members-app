@@ -1194,6 +1194,73 @@
   .pg-badges { display: grid; grid-template-columns: repeat(auto-fill,minmax(92px,1fr)); gap: 10px; }
   .pg-badges > div { background: linear-gradient(135deg,rgba(255,255,255,.9),rgba(251,248,243,.8)) !important; border-radius: 18px !important; padding: 14px 6px !important; box-shadow: 0 10px 22px -18px rgba(4,65,71,.5); }
 
+  /* ══ Side menu: ivory drawer ══ */
+  @media (max-width: 768px) {
+    .mobile-menu { display: block !important; position: fixed !important; inset: 0 !important; top: 0 !important; z-index: 500 !important; max-height: none !important; overflow: visible !important; background: none !important; border: 0 !important; pointer-events: none; }
+    .mobile-menu.open { pointer-events: auto; }
+  }
+  .mm-backdrop { position: absolute; inset: 0; background: rgba(3,36,40,.38); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; transition: opacity .45s ease; }
+  .mobile-menu.open .mm-backdrop { opacity: 1; }
+  .mm-panel { position: absolute; top: 0; bottom: 0; left: 0; width: min(86vw, 370px); overflow-y: auto; padding: 0 0 calc(30px + env(safe-area-inset-bottom,0px));
+    background: linear-gradient(180deg, #f6efe3 0, #fbf8f2 34%, #ffffff 100%); box-shadow: 24px 0 60px -20px rgba(3,36,40,.45);
+    transform: translateX(-104%); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .mobile-menu.open .mm-panel { transform: none; }
+  .mm-art { position: relative; height: 170px; overflow: hidden; }
+  .mm-art-img { position: absolute; inset: -6% -8%; background: url(img/cover-profile.jpg) center 62%/cover; animation: hvDrift 22s ease-in-out infinite alternate;
+    -webkit-mask-image: linear-gradient(180deg,#000 40%,transparent 100%); mask-image: linear-gradient(180deg,#000 40%,transparent 100%); }
+  .mm-x { position: absolute; top: calc(14px + env(safe-area-inset-top,0px)); right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 22px; line-height: 1; color: #044147; cursor: pointer; }
+  .mm-me { position: relative; display: flex; align-items: center; gap: 14px; padding: 0 24px 8px; margin-top: -46px; }
+  .mm-av { width: 62px; height: 62px; flex-shrink: 0; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#f3d48e,#b07a45); color: #fff; font-family: var(--fb); font-size: 15px; letter-spacing: 1px; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px rgba(176,122,69,.45), 0 12px 24px -10px rgba(4,65,71,.5); }
+  .mm-av img { width: 100%; height: 100%; object-fit: cover; }
+  .mm-name { font-family: var(--fh); font-style: italic; font-size: 26px; line-height: 1.1; color: #0c3338; margin-top: 18px; }
+  .mm-role { font-family: var(--fb); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #8a6c3e; margin-top: 4px; }
+  .mm-label { font-family: var(--fb); font-size: 9px; letter-spacing: 2.6px; text-transform: uppercase; color: #8a6c3e; padding: 22px 26px 8px; }
+  .mm-panel .mm-row { display: flex; align-items: center; gap: 14px; margin: 0 14px; padding: 12px 12px; border-radius: 16px; border-left: 0 !important; color: #0c3338; background: transparent; font-weight: 400; letter-spacing: 0; transition: background .3s; }
+  .mm-panel .mm-row:active, .mm-panel .mm-row.active { background: linear-gradient(135deg, rgba(243,212,142,.25), rgba(159,214,235,.2)); }
+  .mm-ic { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(246,239,227,.8)); border: 1px solid rgba(176,122,69,.22); box-shadow: 0 6px 14px -10px rgba(4,65,71,.5); }
+  .mm-ic svg { width: 19px; height: 19px; fill: none; stroke: #9a6b3c; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mm-txt { flex: 1; min-width: 0; } .mm-txt b { display: block; font-family: var(--fh); font-style: italic; font-weight: 500; font-size: 19px; color: #0c3338; line-height: 1.15; }
+  .mm-txt small { display: block; font-family: var(--fb); font-size: 10.5px; font-weight: 300; color: #5b6e6f; margin-top: 2px; }
+  .mm-chev { color: #b4935f; font-size: 20px; }
+  .mm-panel .mm-logout { margin: 26px 26px 0; width: auto; color: #044147; border: 1px solid rgba(4,65,71,.18); background: transparent; border-radius: 30px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+  .mm-foot { text-align: center; font-family: var(--fh); font-style: italic; font-size: 13px; color: #8a7d70; margin-top: 18px; }
+  .mobile-menu.open .mm-me, .mobile-menu.open .mm-label, .mobile-menu.open .mm-row, .mobile-menu.open .mm-logout { animation: mmIn .6s cubic-bezier(.2,.8,.2,1) both; }
+  .mobile-menu.open .mm-row:nth-of-type(1){animation-delay:.12s} .mobile-menu.open .mm-row:nth-of-type(2){animation-delay:.16s} .mobile-menu.open .mm-row:nth-of-type(3){animation-delay:.2s}
+  .mobile-menu.open .mm-row:nth-of-type(4){animation-delay:.24s} .mobile-menu.open .mm-row:nth-of-type(5){animation-delay:.3s} .mobile-menu.open .mm-row:nth-of-type(6){animation-delay:.36s} .mobile-menu.open .mm-row:nth-of-type(7){animation-delay:.4s}
+  @keyframes mmIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+  body.mm-lock { overflow: hidden; }
+
+  /* ══ Menu pages: animated cover + ivory page ══ */
+  .main:has(.section.lt.active) { background: #ffffff; }
+  .section.lt { padding-top: 0 !important; background: #fff; }
+  .mp-hero { height: max(62svh, 500px); }
+  .mp-hero .mp-cover { object-position: center 70%; }
+  .mp-hero .hv-greet { top: calc(112px + env(safe-area-inset-top,0px)); }
+  .mp-hero .hv-greet-eyebrow, .mp-hero .hv-greet-title, .mp-hero .hv-greet-sub { animation: hvLine 1.3s cubic-bezier(.2,.7,.2,1) both; }
+  .mp-hero .hv-greet-title { animation-delay: .15s; } .mp-hero .hv-greet-sub { animation-delay: .35s; }
+  .section.lt > .content-area { margin-top: -70px; z-index: 3; }
+  .section.lt .content-area > .sec-title, .section.lt .content-area > .sec-sub { display: none; }
+  .section.lt .card { background: linear-gradient(135deg, rgba(255,255,255,.86), rgba(255,255,255,.62)); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid rgba(255,255,255,.95); border-radius: 22px; box-shadow: 0 18px 38px -26px rgba(4,65,71,.5), inset 0 1px 0 #fff; }
+  .section.lt .card-t { color: #0c3338; font-family: var(--fh); font-style: italic; font-size: 21px; font-weight: 500; }
+  .section.lt, .section.lt .form-label { color: #2f4a4c; }
+  .section.lt input, .section.lt textarea, .section.lt select { background: rgba(255,255,255,.85); border-color: rgba(4,65,71,.14); color: #0c3338; }
+  .section.lt input::placeholder, .section.lt textarea::placeholder { color: rgba(4,65,71,.4); }
+  .section.lt .btn-ghost { border-color: rgba(4,65,71,.2); color: #044147; }
+  .cm-refer { margin-top: 30px; padding-top: 26px; border-top: 1px solid rgba(159,214,235,.14); }
+  .cm-refer .referral-card, .cm-refer .card { background: linear-gradient(160deg, rgba(251,247,240,.97), rgba(255,255,255,.92)) !important; border: 1px solid rgba(255,255,255,.95) !important; border-radius: 24px !important;
+    box-shadow: 0 22px 46px -26px rgba(0,0,0,.55), 0 0 0 1px rgba(224,185,138,.18) !important; color: #2f4a4c; }
+  .cm-refer .card-t, .cm-refer .referral-title { color: #0c3338 !important; font-family: var(--fh); font-style: italic; font-size: 22px; }
+  .cm-refer .referral-desc, .cm-refer .referral-perk-desc, .cm-refer .referral-stat-label { color: #5b6e6f !important; }
+  .cm-refer .referral-perk { background: linear-gradient(135deg, rgba(243,212,142,.22), rgba(159,214,235,.18)) !important; border: 1px solid rgba(255,255,255,.9) !important; border-radius: 18px !important; }
+  .cm-refer .referral-perk-label { color: #0c3338 !important; font-style: italic; font-size: 15px; }
+  .cm-refer .referral-code-box { background: #fff !important; border-color: rgba(176,122,69,.25) !important; border-radius: 30px !important; }
+  .cm-refer .referral-code-box input { background: transparent !important; border: 0 !important; color: #0c3338 !important; letter-spacing: 2px; font-weight: 500; }
+  .cm-refer .referral-code-box button { background: linear-gradient(120deg,#044147,#0a6b72) !important; color: #fff !important; border: 0 !important; border-radius: 20px !important; padding: 8px 16px !important; }
+  .cm-refer .referral-share-btn { background: rgba(255,255,255,.9) !important; border: 1px solid rgba(4,65,71,.12) !important; color: #044147 !important; border-radius: 20px !important; }
+  .cm-refer .referral-stat-num { color: #0c3338 !important; }
+
 </style>
 </head>
 <body>
@@ -1211,14 +1278,24 @@
     <div class="mobile-title"><img src="logo-copper.png" alt="Marmaroph" style="height:52px;vertical-align:middle;opacity:0.95"></div>
     <div class="mobile-av" id="mobileAv" onclick="document.getElementById('avatarInput').click()"><span id="mobileAvInit">MA</span></div>
     <div class="mobile-menu" id="mobileMenu">
-      <div class="sb-item" onclick="navigate('profile',this)"><span class="sb-icon">&#9675;</span> Profile</div>
-      <div class="sb-item" onclick="navigate('addresses',this)"><span class="sb-icon">&#9906;</span> Addresses</div>
-      <div class="sb-item" onclick="navigate('payments',this)"><span class="sb-icon">&#9645;</span> Payments</div>
-      <div class="sb-item" onclick="navigate('subscription',this)"><span class="sb-icon">&#9733;</span> Subscription</div>
-      <div class="sb-item" onclick="navigate('referral',this)"><span class="sb-icon">&#127873;</span> Refer a Friend <span class="sb-badge">new</span></div>
-      <div class="sb-item" onclick="navigate('guide',this)"><span class="sb-icon">&#128218;</span> How to Use</div>
-      <div class="sb-item" onclick="promptDownloadApp()"><span class="sb-icon">&#11015;</span> Download App</div>
-      <div class="sb-logout" onclick="doLogout()">&#8594; Log out</div>
+     <div class="mm-backdrop" onclick="mmClose()"></div>
+     <aside class="mm-panel" role="dialog" aria-label="Menu">
+      <div class="mm-art"><div class="mm-art-img"></div></div>
+      <button class="mm-x" onclick="mmClose()" aria-label="Close menu">&times;</button>
+      <div class="mm-me"><div class="mm-av" id="mmAv">MA</div><div><div class="mm-name" id="mmName">Welcome</div><div class="mm-role" id="mmRole">Marma sister</div></div></div>
+      <div class="mm-label">Your account</div>
+      <div class="sb-item mm-row" onclick="navigate('profile',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.8 3.7-5.7 7.2-5.7s6.3 1.9 7.2 5.7"/></svg></span><span class="mm-txt"><b>Profile</b><small>Your details &amp; reminders</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-item mm-row" onclick="navigate('addresses',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10.2 19.5v-5h3.6v5"/></svg></span><span class="mm-txt"><b>Addresses</b><small>Where your anchor objects arrive</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-item mm-row" onclick="navigate('payments',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/><path d="M7 14.5h3"/></svg></span><span class="mm-txt"><b>Payments</b><small>Orders &amp; payment history</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-item mm-row" onclick="navigate('subscription',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></span><span class="mm-txt"><b>Subscription</b><small>Your progress &amp; plan</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="mm-label">Sisterhood</div>
+      <div class="sb-item mm-row" onclick="navigate('referral',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.1c0 5.1-7 9.4-7 9.4z"/></svg></span><span class="mm-txt"><b>Invite a Sister</b><small>Give a month, get a month</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="mm-label">Help</div>
+      <div class="sb-item mm-row" onclick="navigate('guide',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8-.9 5.5-.6 8 1v13c-2.5-1.6-5.2-1.9-8-1z"/><path d="M20 5.5c-2.8-.9-5.5-.6-8 1v13c2.5-1.6 5.2-1.9 8-1z"/></svg></span><span class="mm-txt"><b>How to Use</b><small>Your guide to the sanctuary</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-item mm-row" onclick="promptDownloadApp();mmClose()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="mm-txt"><b>Download App</b><small>Add Marmaroph to your phone</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-logout mm-logout" onclick="doLogout()">Log out</div>
+      <div class="mm-foot">&#10022; Marmaroph &middot; The Sanctuary Club &#10022;</div>
+     </aside>
     </div>
   </div>
 
@@ -1264,7 +1341,7 @@
       <div class="sb-item" onclick="navigate('addresses',this)"><span class="sb-icon">&#9906;</span> Addresses</div>
       <div class="sb-item" onclick="navigate('payments',this)"><span class="sb-icon">&#9645;</span> Payments</div>
       <div class="sb-item" onclick="navigate('subscription',this)"><span class="sb-icon">&#9733;</span> Subscription</div>
-      <div class="sb-item" onclick="navigate('referral',this)"><span class="sb-icon">&#127873;</span> Refer a Friend <span class="sb-badge">new</span></div>
+      <div class="sb-item" onclick="navigate('referral',this)"><span class="sb-icon">&#127873;</span> Invite a Sister</div>
       <div class="sb-item" onclick="navigate('guide',this)"><span class="sb-icon">&#128218;</span> How to Use</div>
       <div class="sb-item" onclick="promptDownloadApp()"><span class="sb-icon">&#11015;</span> Download App</div>
       <div class="sb-logout" onclick="doLogout()" style="margin-top:12px">&#8594; Log out</div>
@@ -1787,6 +1864,75 @@
           </div>
           <div class="card" style="margin-top:16px"><div class="card-t">How Ritual Sisters Work</div><div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:rgba(159,214,235,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:var(--em);flex-shrink:0;border:1px solid rgba(159,214,235,0.15)">1</div><div><div style="font-size:13px;font-weight:500;color:var(--em2)">We match you</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Based on your current ritual, goals, and timezone</div></div></div><div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:rgba(159,214,235,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:var(--em);flex-shrink:0;border:1px solid rgba(159,214,235,0.15)">2</div><div><div style="font-size:13px;font-weight:500;color:var(--em2)">Daily encouragement</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Share reflections, send encouragement, grow together</div></div></div><div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:rgba(159,214,235,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:var(--em);flex-shrink:0;border:1px solid rgba(159,214,235,0.15)">3</div><div><div style="font-size:13px;font-weight:500;color:var(--em2)">Meet in person</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Connect at community events and ritual gatherings</div></div></div></div></div>
         </div>
+        <div class="cm-refer" id="cmRefer">
+        <div class="sec-title"><span style="font-size:16px;opacity:0.6">&#127873;</span> Invite a Sister</div>
+        <div class="sec-sub">Share the journey. Earn free months together.</div>
+
+        <div class="referral-card" style="margin-bottom:16px">
+          <div style="font-size:36px;margin-bottom:10px">&#127873;</div>
+          <div class="referral-title">Give a Month, Get a Month</div>
+          <div class="referral-desc">Invite a friend to join Marmaroph. When they subscribe, you <strong>both</strong> get your next month free — and you can become Ritual Sisters.</div>
+          <div class="referral-perks">
+            <div class="referral-perk">
+              <div class="referral-perk-icon">&#127775;</div>
+              <div class="referral-perk-label">You get</div>
+              <div class="referral-perk-desc">1 month free on your subscription</div>
+            </div>
+            <div class="referral-perk">
+              <div class="referral-perk-icon">&#128150;</div>
+              <div class="referral-perk-label">They get</div>
+              <div class="referral-perk-desc">1 month free to start their journey</div>
+            </div>
+            <div class="referral-perk">
+              <div class="referral-perk-icon">&#129309;</div>
+              <div class="referral-perk-label">Together</div>
+              <div class="referral-perk-desc">Get matched as Ritual Sisters</div>
+            </div>
+          </div>
+          <div class="referral-code-box">
+            <input type="text" id="referralCode2" readonly value="" placeholder="Loading your code..."/>
+            <button onclick="copyReferralCode2()">Copy</button>
+          </div>
+          <div class="referral-share-btns">
+            <button class="referral-share-btn" onclick="shareReferral('whatsapp')">&#128172; WhatsApp</button>
+            <button class="referral-share-btn" onclick="shareReferral('email')">&#9993; Email</button>
+            <button class="referral-share-btn" onclick="shareReferral('copy')">&#128279; Copy Link</button>
+          </div>
+          <div style="margin-top:14px"><span class="buddy-match-tag">&#129309; Ritual Sister matching included</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-t">How It Works</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(110,200,155,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#1a7a42;flex-shrink:0;border:1px solid rgba(110,200,155,0.15)">1</div>
+              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">Share your referral code</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Send your unique code or link to a friend via WhatsApp, email, or any way you like</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(110,200,155,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#1a7a42;flex-shrink:0;border:1px solid rgba(110,200,155,0.15)">2</div>
+              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">They subscribe using your code</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Your friend enters your code at checkout and starts their first ritual</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(110,200,155,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#1a7a42;flex-shrink:0;border:1px solid rgba(110,200,155,0.15)">3</div>
+              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">You both get a free month</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Your next month is credited automatically. Their first month is free too</div></div>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div style="width:28px;height:28px;border-radius:50%;background:rgba(176,143,212,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#7c5da6;flex-shrink:0;border:1px solid rgba(176,143,212,0.15)">&#129309;</div>
+              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">Become Ritual Sisters</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Get matched to do the same ritual together — hold each other accountable and celebrate wins</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="card-t">Your Referrals</div>
+          <div class="referral-stats" id="referralStats2" style="display:flex;justify-content:space-around;padding:8px 0">
+            <div class="referral-stat"><div class="referral-stat-num" id="refSent2">0</div><div class="referral-stat-label">Invited</div></div>
+            <div class="referral-stat"><div class="referral-stat-num" id="refJoined2">0</div><div class="referral-stat-label">Joined</div></div>
+            <div class="referral-stat"><div class="referral-stat-num" id="refEarned2">0</div><div class="referral-stat-label">Months Earned</div></div>
+          </div>
+          <div style="text-align:center;font-size:11px;color:var(--muted);font-weight:300;font-style:italic;margin-top:8px">No limit on referrals — the more friends join, the more free months you earn!</div>
+        </div>
+        </div>
       </div>
     </div>
 
@@ -1843,7 +1989,15 @@
     </div>
 
     <!-- ═══ PROFILE ═══ -->
-    <div class="section" id="sec-profile">
+    <div class="section lt" id="sec-profile">
+      <div class="hv-hero mp-hero">
+        <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/cover-profile.jpg" alt="" loading="lazy"/>
+          <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
+        <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
+        <svg class="hv-moon" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M2-8.5a8.5 8.5 0 1 0 6.5 13.6A7 7 0 1 1 2-8.5z" fill="#fff6dc"/></svg>
+        <div class="hv-veil"></div><canvas class="hv-dust" aria-hidden="true"></canvas>
+        <div class="hv-greet"><div class="hv-greet-eyebrow">Your sanctuary</div><h1 class="hv-greet-title">Profile</h1><p class="hv-greet-sub">Everything that makes this space yours.</p></div>
+      </div>
       <div class="content-area">
         <div class="sec-title">Profile</div><div class="sec-sub">Manage your personal information.</div>
         <div class="card"><div class="card-t">Personal Details</div><div class="grid-2"><div class="form-group"><div class="form-label">First name</div><input class="form-input" id="profileFirst" value=""></div><div class="form-group"><div class="form-label">Last name</div><input class="form-input" id="profileLast" value=""></div></div><div class="form-group"><div class="form-label">Email</div><input class="form-input readonly" id="profileEmail" readonly></div><div class="form-group"><div class="form-label">Phone</div><input class="form-input" id="profilePhone" value="" placeholder="(555) 123-4567"></div><button class="btn-sky" onclick="saveProfile()" id="profileSaveBtn">Save changes</button><span id="profileMsg" style="font-size:11px;color:#1a7a42;margin-left:12px;display:none">Saved!</span></div>
@@ -1878,7 +2032,15 @@
     </div>
 
     <!-- ═══ ADDRESSES ═══ -->
-    <div class="section" id="sec-addresses">
+    <div class="section lt" id="sec-addresses">
+      <div class="hv-hero mp-hero">
+        <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/cover-addresses.jpg" alt="" loading="lazy"/>
+          <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
+        <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
+        <svg class="hv-moon" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M2-8.5a8.5 8.5 0 1 0 6.5 13.6A7 7 0 1 1 2-8.5z" fill="#fff6dc"/></svg>
+        <div class="hv-veil"></div><canvas class="hv-dust" aria-hidden="true"></canvas>
+        <div class="hv-greet"><div class="hv-greet-eyebrow">Home</div><h1 class="hv-greet-title">Addresses</h1><p class="hv-greet-sub">Where your anchor objects find you.</p></div>
+      </div>
       <div class="content-area">
         <div class="sec-title">Addresses</div><div class="sec-sub">Manage your shipping address for anchor objects.</div>
         <div class="card"><div class="card-t">Shipping Address</div><div style="font-size:11px;color:var(--muted);font-weight:300;font-style:italic;margin-bottom:14px">Shipping within the United States only.</div><div class="form-group"><div class="form-label">Full name</div><input class="form-input" id="addrName" value=""></div><div class="form-group"><div class="form-label">Street address</div><input class="form-input" id="addrStreet" value=""></div><div class="grid-3"><div class="form-group"><div class="form-label">City</div><input class="form-input" id="addrCity" value=""></div><div class="form-group"><div class="form-label">State</div><input class="form-input" id="addrState" value=""></div><div class="form-group"><div class="form-label">ZIP</div><input class="form-input" id="addrZip" value=""></div></div><button class="btn-sky" onclick="saveAddress()" id="addrSaveBtn">Save address</button><span id="addrMsg" style="font-size:11px;color:#1a7a42;margin-left:12px;display:none">Saved!</span></div>
@@ -1886,7 +2048,15 @@
     </div>
 
     <!-- ═══ PAYMENTS ═══ -->
-    <div class="section" id="sec-payments">
+    <div class="section lt" id="sec-payments">
+      <div class="hv-hero mp-hero">
+        <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/cover-payments.jpg" alt="" loading="lazy"/>
+          <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
+        <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
+        <svg class="hv-moon" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M2-8.5a8.5 8.5 0 1 0 6.5 13.6A7 7 0 1 1 2-8.5z" fill="#fff6dc"/></svg>
+        <div class="hv-veil"></div><canvas class="hv-dust" aria-hidden="true"></canvas>
+        <div class="hv-greet"><div class="hv-greet-eyebrow">Quiet abundance</div><h1 class="hv-greet-title">Payments</h1><p class="hv-greet-sub">Your orders and payment history.</p></div>
+      </div>
       <div class="content-area">
         <div class="sec-title">Payments</div><div class="sec-sub">View your order and payment history.</div>
         <div class="card"><div class="card-t">Order History</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;font-family:var(--fb)"><thead><tr style="border-bottom:1px solid rgba(4,65,71,0.06)"><th style="text-align:left;font-size:10px;font-weight:500;color:var(--muted);padding:8px 10px;letter-spacing:0.5px">Date</th><th style="text-align:left;font-size:10px;font-weight:500;color:var(--muted);padding:8px 10px;letter-spacing:0.5px">Ritual</th><th style="text-align:left;font-size:10px;font-weight:500;color:var(--muted);padding:8px 10px;letter-spacing:0.5px">Amount</th><th style="text-align:left;font-size:10px;font-weight:500;color:var(--muted);padding:8px 10px;letter-spacing:0.5px">Status</th></tr></thead><tbody id="ordersTbody"><tr><td colspan="4" style="padding:20px;text-align:center;color:var(--muted);font-weight:300;font-size:12px">Loading orders...</td></tr></tbody></table></div></div>
@@ -1952,80 +2122,18 @@
     </div>
 
     <!-- ═══ REFERRAL PROGRAM ═══ -->
-    <div class="section" id="sec-referral">
-      <div class="content-area">
-        <div class="sec-title"><span style="font-size:16px;opacity:0.6">&#127873;</span> Refer a Friend</div>
-        <div class="sec-sub">Share the journey. Earn free months together.</div>
-
-        <div class="referral-card" style="margin-bottom:16px">
-          <div style="font-size:36px;margin-bottom:10px">&#127873;</div>
-          <div class="referral-title">Give a Month, Get a Month</div>
-          <div class="referral-desc">Invite a friend to join Marmaroph. When they subscribe, you <strong>both</strong> get your next month free — and you can become ritual sisters.</div>
-          <div class="referral-perks">
-            <div class="referral-perk">
-              <div class="referral-perk-icon">&#127775;</div>
-              <div class="referral-perk-label">You get</div>
-              <div class="referral-perk-desc">1 month free on your subscription</div>
-            </div>
-            <div class="referral-perk">
-              <div class="referral-perk-icon">&#128150;</div>
-              <div class="referral-perk-label">They get</div>
-              <div class="referral-perk-desc">1 month free to start their journey</div>
-            </div>
-            <div class="referral-perk">
-              <div class="referral-perk-icon">&#129309;</div>
-              <div class="referral-perk-label">Together</div>
-              <div class="referral-perk-desc">Get matched as ritual buddies</div>
-            </div>
-          </div>
-          <div class="referral-code-box">
-            <input type="text" id="referralCode2" readonly value="" placeholder="Loading your code..."/>
-            <button onclick="copyReferralCode2()">Copy</button>
-          </div>
-          <div class="referral-share-btns">
-            <button class="referral-share-btn" onclick="shareReferral('whatsapp')">&#128172; WhatsApp</button>
-            <button class="referral-share-btn" onclick="shareReferral('email')">&#9993; Email</button>
-            <button class="referral-share-btn" onclick="shareReferral('copy')">&#128279; Copy Link</button>
-          </div>
-          <div style="margin-top:14px"><span class="buddy-match-tag">&#129309; Ritual buddy matching included</span></div>
-        </div>
-
-        <div class="card">
-          <div class="card-t">How It Works</div>
-          <div style="display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;gap:12px;align-items:flex-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:rgba(110,200,155,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#1a7a42;flex-shrink:0;border:1px solid rgba(110,200,155,0.15)">1</div>
-              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">Share your referral code</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Send your unique code or link to a friend via WhatsApp, email, or any way you like</div></div>
-            </div>
-            <div style="display:flex;gap:12px;align-items:flex-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:rgba(110,200,155,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#1a7a42;flex-shrink:0;border:1px solid rgba(110,200,155,0.15)">2</div>
-              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">They subscribe using your code</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Your friend enters your code at checkout and starts their first ritual</div></div>
-            </div>
-            <div style="display:flex;gap:12px;align-items:flex-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:rgba(110,200,155,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#1a7a42;flex-shrink:0;border:1px solid rgba(110,200,155,0.15)">3</div>
-              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">You both get a free month</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Your next month is credited automatically. Their first month is free too</div></div>
-            </div>
-            <div style="display:flex;gap:12px;align-items:flex-start">
-              <div style="width:28px;height:28px;border-radius:50%;background:rgba(176,143,212,0.1);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:600;color:#7c5da6;flex-shrink:0;border:1px solid rgba(176,143,212,0.15)">&#129309;</div>
-              <div><div style="font-size:13px;font-weight:500;color:var(--em2)">Become ritual buddies</div><div style="font-size:11px;color:var(--muted);font-weight:300;margin-top:2px">Get matched to do the same ritual together — hold each other accountable and celebrate wins</div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:14px">
-          <div class="card-t">Your Referrals</div>
-          <div class="referral-stats" id="referralStats2" style="display:flex;justify-content:space-around;padding:8px 0">
-            <div class="referral-stat"><div class="referral-stat-num" id="refSent2">0</div><div class="referral-stat-label">Invited</div></div>
-            <div class="referral-stat"><div class="referral-stat-num" id="refJoined2">0</div><div class="referral-stat-label">Joined</div></div>
-            <div class="referral-stat"><div class="referral-stat-num" id="refEarned2">0</div><div class="referral-stat-label">Months Earned</div></div>
-          </div>
-          <div style="text-align:center;font-size:11px;color:var(--muted);font-weight:300;font-style:italic;margin-top:8px">No limit on referrals — the more friends join, the more free months you earn!</div>
-        </div>
-      </div>
-    </div>
+    <div class="section" id="sec-referral"></div>
 
     <!-- ═══ HOW TO USE ═══ -->
-    <div class="section" id="sec-guide">
+    <div class="section lt" id="sec-guide">
+      <div class="hv-hero mp-hero">
+        <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/cover-guide.jpg" alt="" loading="lazy"/>
+          <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
+        <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
+        <svg class="hv-moon" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M2-8.5a8.5 8.5 0 1 0 6.5 13.6A7 7 0 1 1 2-8.5z" fill="#fff6dc"/></svg>
+        <div class="hv-veil"></div><canvas class="hv-dust" aria-hidden="true"></canvas>
+        <div class="hv-greet"><div class="hv-greet-eyebrow">Your guide</div><h1 class="hv-greet-title">How to Use</h1><p class="hv-greet-sub">A gentle walk through your sanctuary.</p></div>
+      </div>
       <div class="content-area">
         <div class="sec-title"><span style="font-size:16px;opacity:0.6">&#128218;</span> How to Use the App</div>
         <div class="sec-sub">Your step-by-step guide to your Marmaroph sanctuary.</div>
@@ -3281,19 +3389,20 @@ function formatRitualName(slug){if(!slug)return'';return slug.replace(/-/g,' ').
 
 function navigate(sec,el){
   closeRitualEmbed();
+  var goRefer=false; if(sec==='referral'){ sec='community'; goRefer=true; }
   document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active');});
   document.getElementById('sec-'+sec).classList.add('active');
   var hdr=document.querySelector('.mobile-header');
-  var cov=(sec==='home'||sec==='subscription');
-  if(hdr){hdr.classList.toggle('header-home',cov); var hh=document.getElementById(sec==='home'?'hvHero':'pgHero'); hdr.classList.toggle('hv-dark', !!(cov&&hh&&hh.dataset.dark));}
+  var cov=(sec==='home'||sec==='subscription'||['profile','addresses','payments','guide'].indexOf(sec)>-1);
+  if(hdr){hdr.classList.toggle('header-home',cov); var hh=sec==='home'?document.getElementById('hvHero'):sec==='subscription'?document.getElementById('pgHero'):document.querySelector('#sec-'+sec+' .mp-hero'); hdr.classList.toggle('hv-dark', !!(cov&&hh&&hh.dataset.dark));}
   var ma=document.getElementById('mainArea');if(ma)ma.classList.toggle('on-home',cov);
   if(window.hvMountUniverse) hvMountUniverse(sec);
   document.querySelectorAll('.sb-item').forEach(function(i){i.classList.remove('active');});
   if(el)el.classList.add('active');
   document.getElementById('mainArea').scrollTop=0;
-  var mm=document.getElementById('mobileMenu');if(mm)mm.classList.remove('open');
+  if(typeof mmClose==='function') mmClose();
   if (sec === 'quiz') showQuizSection();
-  if (sec === 'community') updateSisterCard();
+  if (sec === 'community') { updateSisterCard(); if (goRefer) setTimeout(function(){ var r=document.getElementById('cmRefer'); if(r) r.scrollIntoView({behavior:'smooth',block:'start'}); },350); }
   if (sec === 'subscription') { renderProgressTab(); if(window.hvRenderProgress) hvRenderProgress(); }
   jpSyncTabBar(sec);
   setTimeout(sendHeight,100);
@@ -4236,7 +4345,14 @@ function shareReferral(method) {
   }
 }
 
-document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('mobileMenu').classList.toggle('open');});
+document.getElementById('menuBtn').addEventListener('click',function(){ var m=document.getElementById('mobileMenu'); if(m.classList.contains('open')) mmClose(); else mmOpen(); });
+function mmOpen(){ var m=document.getElementById('mobileMenu'); if(!m) return; if(m.parentNode!==document.body) document.body.appendChild(m);
+  try{ var av=document.getElementById('mobileAv'), t=document.getElementById('mmAv'); if(av&&t) t.innerHTML=av.innerHTML;
+    var nm=(typeof memberData!=='undefined')?((memberData.firstName||'')+' '+(memberData.lastName||'')).trim():''; document.getElementById('mmName').textContent=nm||'Welcome';
+    var r=(typeof memberData!=='undefined'&&memberData.currentRitual&&typeof RITUALS!=='undefined'&&RITUALS[memberData.currentRitual])?RITUALS[memberData.currentRitual].name.replace(/Energised/,'Energized'):'';
+    document.getElementById('mmRole').textContent = r ? 'Marma sister · '+r : 'Marma sister'; }catch(e){}
+  requestAnimationFrame(function(){ m.classList.add('open'); document.body.classList.add('mm-lock'); }); }
+function mmClose(){ var m=document.getElementById('mobileMenu'); if(m) m.classList.remove('open'); document.body.classList.remove('mm-lock'); }
 
 // Sidebar cosmos
 (function(){
@@ -4879,7 +4995,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     if (main && par && !reduce) main.addEventListener('scroll',function(){ if(!active()) return; var y=main.scrollTop; if(y>h) return;
       par.style.setProperty('--py',(y*0.35)+'px'); par.style.setProperty('--ps',(1+y/h*0.08).toFixed(4)); },{passive:true});
   }
-  function hvHeroFx(){ hvCoverFx($('hvHero')); hvCoverFx($('pgHero')); }
+  function hvHeroFx(){ hvCoverFx($('hvHero')); hvCoverFx($('pgHero')); document.querySelectorAll('.mp-hero').forEach(hvCoverFx); }
   // ── Progress page ──
   function renderProgressV2(){
     var root=$('pgV2'); if(!root) return;
