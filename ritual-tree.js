@@ -11,7 +11,7 @@
   /* where things are in the picture, as fractions of its height / width */
   var P={canopyTop:.275,split:.47,ground:.678,rootsEnd:.88,dripTop:.5,dripBottom:.63,canopyCx:.5,canopyCy:.42,canopyRx:.42,canopyRy:.15};
   var THR=[1,.665,.47,.345,0]; // bright below this line for level 0..4
-  var css='.rtree{position:absolute;left:0;right:0;top:0;height:calc(min(100vh,900px) + 40px);min-height:740px;z-index:-1;pointer-events:none}'+
+  var css='.rtree{position:absolute;left:0;right:0;top:0;height:calc(min(100vh,900px) + 110px);min-height:810px;z-index:-1;pointer-events:none}'+
     '.rtree canvas{position:absolute;inset:0;width:100%;height:100%}'+
     '.rt-lb{position:absolute;display:flex;align-items:center;gap:7px;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease;white-space:nowrap}'+
     '.rt-lb.on{opacity:1;transform:none}.rt-lb.r{flex-direction:row-reverse;text-align:right}'+
@@ -41,8 +41,13 @@
     function size(){
       var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||!ready)return;W=w;H=h;
       cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-      var iw=Math.min(W*1.06,560),ih=iw*img.height/img.width,ix=(W-iw)/2,iy=H*.47-ih*P.canopyTop;
-      if(iy+ih*P.rootsEnd>H-8)iy=H-8-ih*P.rootsEnd;
+      var iw=Math.min(W*1.06,560),ih=iw*img.height/img.width,ix=(W-iw)/2;
+      // the crown starts just under the title's ✦ ✦ ✦ (the space holder that follows it), on every screen size
+      var sp=host.querySelector('.rtree-space'),anchor=sp?(sp.getBoundingClientRect().top-host.getBoundingClientRect().top+host.scrollTop):H*.45;
+      var iy=anchor+14-ih*P.canopyTop,need=Math.ceil(iy+ih*(P.rootsEnd+.04));
+      if(Math.abs(need-h)>2){el.style.height=need+'px'}
+      if(sp)sp.style.height=Math.max(200,Math.ceil(iy+ih*P.rootsEnd+26-anchor))+'px';
+      if(Math.abs(need-h)>2){h=need;H=h;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
       G={x:ix,y:iy,w:iw,h:ih};
       var c=document.createElement('canvas');c.width=Math.round(iw*dpr);c.height=Math.round(ih*dpr);var x=c.getContext('2d');x.scale(dpr,dpr);
       x.drawImage(img,0,0,iw,ih);x.globalCompositeOperation='destination-in';
