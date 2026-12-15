@@ -5746,6 +5746,7 @@ function switchJPTab(tab) {
 
 var params = new URLSearchParams(window.location.search);
 var _startParam = params.get('startScreen');
+if (_startParam === 's-buddy-hub') { setTimeout(function(){ if (state.buddyActive) { go('s-buddy-hub'); renderBuddyHub(); } else { go('s-buddy-profile'); renderBuddyProfileForm(); } }, 400); }
 var _toolParam = params.get('tool');
 checkBeginGate();
 updateBuddyUI();

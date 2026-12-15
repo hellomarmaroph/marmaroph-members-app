@@ -2103,6 +2103,7 @@ document.addEventListener('DOMContentLoaded',function(){
   /* JP: handle startScreen + tool params */
   var sp=new URLSearchParams(window.location.search);
   var ss=sp.get('startScreen');
+  if(ss==='s-buddy-hub'){setTimeout(function(){if(S.buddyActive){show('s-buddy-hub');renderBuddyHub();}else{show('s-buddy-profile');renderBuddyProfileForm();}},400);}
   if(ss==='s-tools'&&document.body.classList.contains('mm-jp')){
     show('s-home');switchJPTab('practice');
     var tn=sp.get('tool');

@@ -1269,7 +1269,8 @@
   #sec-guide .mp-cover { object-position: center 45%; }
 
   /* ══ Ritual Sisters page: dark emerald ══ */
-  .main:has(#sec-community.active), #sec-community { background: linear-gradient(180deg,#03292d 0,#043338 40%,#052f33 100%) !important; }
+  .main:has(#sec-community.active) { background: linear-gradient(180deg,#03292d 0,#043338 40%,#052f33 100%) !important; }
+  #sec-community { background: transparent !important; }
   body:has(#sec-community.active) .mobile-header.header-home .menu-btn { color: #fdf8ef !important; }
   body:has(#sec-community.active) .mobile-header.header-home.scrolled { background: rgba(3,41,45,.86) !important; box-shadow: 0 1px 0 rgba(224,185,138,.15) !important; }
   body:has(#sec-community.active) .mobile-header.header-home .mobile-av { background: rgba(255,255,255,.08); color: #f1d3ac; border-color: rgba(224,185,138,.4); }
@@ -1313,6 +1314,38 @@
   .sis .cm-refer { border-top: 1px solid rgba(224,185,138,.18); }
   .sis-hero .hv-sun { display: none; }
   .sis .cele-av, .sis #cmPostAv, .sis .circle-av { background: linear-gradient(135deg,#f3d48e,#c9965f) !important; color: #03292d !important; border-color: #03292d !important; font-weight: 600; }
+
+  .sis-shoot { position: absolute; width: 120px; height: 1.5px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,246,220,0), rgba(255,246,220,.95)); transform: rotate(-24deg); opacity: 0; z-index: 2; animation: sisShoot 13s linear infinite; pointer-events: none; }
+  @keyframes sisShoot { 0% { opacity: 0; translate: 0 0; } 1.5% { opacity: 1; } 7% { opacity: 0; translate: -240px 110px; } 100% { opacity: 0; translate: -240px 110px; } }
+  .sis-sheen { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(243,212,142,.16) 50%, transparent 65%); background-size: 260% 100%; animation: sisSheen 9s ease-in-out infinite; mix-blend-mode: screen; }
+  @keyframes sisSheen { 0% { background-position: 130% 0; } 60%,100% { background-position: -40% 0; } }
+  .sis-hero .hv-drift { animation: hvDrift 26s ease-in-out infinite alternate, sisBreath 9s ease-in-out infinite; }
+  @keyframes sisBreath { 0%,100% { scale: 1; } 50% { scale: 1.025; } }
+  .sis-av { overflow: hidden; } .sis-av img { width: 100%; height: 100%; object-fit: cover; }
+  .sis .sis-av span { font-family: var(--fh); font-style: italic; font-size: 40px; color: #f3d48e; line-height: 1; }
+  .sis-note input::placeholder { color: rgba(233,226,210,.55); }
+  .sis-k { font-family: var(--fb); font-size: 9px; letter-spacing: 2.4px; text-transform: uppercase; color: #e0b98a; margin-top: 4px; }
+  .sis-loc { font-size: 11px; color: rgba(233,226,210,.6); margin: -2px 0 8px; }
+  .sis-feel { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin: 4px 0 14px; }
+  .sis-feel button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 8px; border-radius: 16px; border: 1px solid rgba(224,185,138,.2); background: rgba(255,255,255,.05); font-size: 20px; cursor: pointer; transition: all .3s; }
+  .sis-feel button span { font-family: var(--fb); font-size: 8.5px; letter-spacing: .4px; color: rgba(233,226,210,.75); }
+  .sis-feel button.on { background: linear-gradient(135deg, rgba(243,212,142,.3), rgba(201,150,95,.2)); border-color: rgba(243,212,142,.7); transform: translateY(-2px); }
+  .sis-note { display: flex; gap: 8px; padding: 5px; border-radius: 30px; background: rgba(255,255,255,.07); border: 1px solid rgba(224,185,138,.22); }
+  .sis-note input { flex: 1; border: 0 !important; background: transparent !important; color: #fdf8ef !important; padding: 8px 12px; font-size: 12px; outline: none; }
+  .sis-note button { border: 0; border-radius: 22px; padding: 8px 16px; background: linear-gradient(120deg,#f3d48e,#c9965f); color: #03292d; font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; }
+  .sis-msgs { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; max-height: 260px; overflow-y: auto; }
+  .sis-msg { max-width: 82%; padding: 9px 13px; border-radius: 16px; font-size: 12px; line-height: 1.5; color: #fdf8ef; background: rgba(255,255,255,.07); border: 1px solid rgba(224,185,138,.15); }
+  .sis-msg.me { align-self: flex-end; background: rgba(243,212,142,.16); border-color: rgba(243,212,142,.3); }
+  .sis-msg small { display: block; font-size: 9px; color: rgba(233,226,210,.5); margin-top: 3px; }
+  .sis-sync { text-align: center; font-family: var(--fh); font-style: italic; font-size: 12.5px; color: rgba(233,226,210,.55); margin-top: 12px; }
+  .sis-btn { display: inline-block; margin-top: 14px; border: 0; border-radius: 24px; padding: 12px 22px; background: linear-gradient(120deg,#f3d48e,#c9965f); color: #03292d; font-family: var(--fb); font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer; }
+  .sis-circle-state { display: inline-block; font-size: 8.5px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 600; padding: 3px 9px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
+  .sis-circle-state.live { background: rgba(110,200,155,.18); color: #a6e8c2; } .sis-circle-state.read { background: rgba(255,255,255,.08); color: rgba(233,226,210,.7); }
+  .sis .circle-card.readonly { opacity: .82; }
+  .sis-circles-note { text-align: center; font-family: var(--fh); font-style: italic; font-size: 13px; color: rgba(233,226,210,.55); margin: 6px 0 4px; }
+  .sis-ro { margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(0,0,0,.15); border: 1px dashed rgba(224,185,138,.25); display: none; }
+  .sis-ro.open { display: block; }
+  .sis-ro b { color: #fdf8ef; font-weight: 500; } .sis-ro div { font-size: 11.5px; color: rgba(233,226,210,.75); margin: 4px 0; }
 
 </style>
 </head>
@@ -1875,6 +1908,7 @@
     <!-- ═══ COMMUNITY ═══ -->
     <div class="section lt sis" id="sec-community">
       <div class="hv-hero mp-hero mp-dark sis-hero">
+        <i class="sis-shoot" style="top:9%;left:62%;animation-delay:1.5s"></i><i class="sis-shoot" style="top:17%;left:22%;animation-delay:6s"></i><i class="sis-shoot" style="top:5%;left:84%;animation-delay:10.5s"></i><i class="sis-sheen"></i>
         <div class="hv-par"><div class="hv-drift"><img class="hv-cover mp-cover" src="img/cover-sisters.jpg" alt="" loading="lazy" id="sisCover"/>
           <div class="hv-tint t1"></div><div class="hv-tint t2"></div><div class="hv-tint t3"></div><div class="hv-tint t4"></div></div></div>
         <div class="hv-stars" aria-hidden="true"></div><div class="hv-sun" aria-hidden="true"></div>
@@ -1892,9 +1926,7 @@
           <span class="cm-glide"></span>
         </div>
         <div class="cm-panel" id="cm-circles">
-          <div class="circle-card"><div class="circle-top"><div class="circle-icon" style="overflow:hidden"><img src="https://static.wixstatic.com/media/00228e_fdf59fda0ab44152a770580efc2b6584~mv2.png" alt="Mindful Eating" style="width:100%;height:100%;object-fit:cover;border-radius:12px"/></div><div><div class="circle-name">Mindful Eating Circle</div><div class="circle-meta">34 women &#183; 8 online now &#183; Your circle</div></div></div><div class="circle-preview">Day 18 discussions happening now. Today's prompt: "What does nourishment mean beyond food?"</div><div class="circle-footer"><div class="circle-avatars"><div class="circle-av">SA</div><div class="circle-av">LR</div><div class="circle-av">IM</div><span class="circle-count">+31</span></div><button class="btn-sky" style="font-size:10px;padding:6px 14px" onclick="showToast('Circles open soon! You will be notified when your circle is live.')">Enter circle &#8594;</button></div></div>
-          <div class="circle-card"><div class="circle-top"><div class="circle-icon">&#9728;</div><div><div class="circle-name">Morning Energy Circle</div><div class="circle-meta">22 women &#183; 3 online &#183; Next ritual</div></div></div><div class="circle-preview">Members sharing their morning routines and sunrise journaling moments.</div><div class="circle-footer"><div class="circle-avatars"><div class="circle-av">EM</div><div class="circle-av">AK</div><div class="circle-av">NV</div><span class="circle-count">+19</span></div><button class="btn-ghost" style="font-size:10px;padding:6px 14px" onclick="showToast('This circle opens when you start the Energised Mornings ritual.')">Preview</button></div></div>
-          <div class="circle-card"><div class="circle-top"><div class="circle-icon">&#128150;</div><div><div class="circle-name">Self-Worth Sisters</div><div class="circle-meta">18 women &#183; Daily affirmations</div></div></div><div class="circle-preview">A safe space to practice the "I'm Enough" ritual together. Weekly voice notes and journaling prompts.</div><div class="circle-footer"><div class="circle-avatars"><div class="circle-av">RK</div><div class="circle-av">JP</div><div class="circle-av">ML</div><span class="circle-count">+15</span></div><button class="btn-ghost" style="font-size:10px;padding:6px 14px" onclick="showToast('This circle opens when you start the I\'m Enough ritual.')">Preview</button></div></div>
+          <div id="sisCircles"></div>
         </div>
         <div class="cm-panel" id="cm-celebrations">
           <div style="padding:14px;background:linear-gradient(135deg,rgba(159,214,235,0.06),rgba(187,217,215,0.04));border-radius:12px;margin-bottom:14px;display:flex;gap:10px;align-items:center">
@@ -1908,15 +1940,21 @@
         </div>
         <div class="cm-panel active" id="cm-buddy">
           <div class="buddy-card" id="sisterCard">
-            <div class="sis-av"><span id="sisterEmoji">&#128588;</span></div>
-            <h4 id="sisterTitle">Your Ritual Sister</h4>
-            <p id="sisterDesc">Your ritual sister for this month is assigned based on your active ritual. Start a ritual to meet your sister!</p>
-            <div id="sisterInfo" style="display:none;margin-top:12px;padding:16px;background:linear-gradient(135deg,rgba(159,214,235,0.08),rgba(187,217,215,0.04));border-radius:14px;border:1px solid rgba(159,214,235,0.12)">
-              <div style="font-family:var(--fh);font-size:20px;font-weight:500;color:var(--em2);margin-bottom:4px" id="sisterName"></div>
-              <div style="font-size:11px;color:var(--sky);font-weight:400;font-style:italic;margin-bottom:8px" id="sisterRole"></div>
-              <div style="font-size:12px;color:var(--muted);font-weight:300;line-height:1.6" id="sisterBio"></div>
+            <div class="sis-av" id="sisAvatar"><span>&#10022;</span></div>
+            <div class="sis-k" id="sisKicker">Your Ritual Sister</div>
+            <h4 id="sisName">Finding your sister</h4>
+            <div class="sis-loc" id="sisLoc"></div>
+            <p id="sisBio">Your Ritual Sister is a real woman on the same ritual as you. You check in with each other every day.</p>
+            <div id="sisAction"></div>
+          </div>
+          <div class="card sis-check" id="sisCheck" style="display:none">
+            <div class="card-t">Today's check-in</div>
+            <div class="sis-feel" id="sisFeel">
+              <button data-f="radiant">&#9728;&#65039;<span>Radiant</span></button><button data-f="calm">&#128524;<span>Calm</span></button><button data-f="strong">&#128170;<span>Strong</span></button><button data-f="tired">&#128564;<span>Tired</span></button><button data-f="struggling">&#128148;<span>Struggling</span></button>
             </div>
-            <button class="btn-sky" style="margin-top:14px" onclick="showToast('Sister messaging launches soon! You will be notified when it is ready.')">Message my sister &#8594;</button>
+            <div class="sis-note"><input id="sisNoteInput" placeholder="Write her a note..." maxlength="280"/><button onclick="sisSendNote()">Send</button></div>
+            <div class="sis-msgs" id="sisMsgs"></div>
+            <div class="sis-sync">&#10022; Synced with your ritual and your dashboard</div>
           </div>
           <div class="card" style="margin-top:16px;text-align:center;padding:24px">
             <div style="font-size:28px;margin-bottom:8px">&#128172;</div>
@@ -3552,38 +3590,188 @@ var RITUALS = {
 };
 var selectedRitualSlug = '';
 
+/* ===== Ritual Sister: one source for dashboard, Sisters page and ritual pages ===== */
+var SIS_API = 'https://www.marmaroph.com/_functions';
+var _sis = { slug: '', pair: null, buddy: null, poll: null, at: 0 };
+function sisEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function sisCurrentSlug(){
+  var st = window.MM_SIS_STATE;
+  if (st && st.current && RITUALS[st.current]) return st.current;
+  if (memberData && memberData.currentRitual && RITUALS[memberData.currentRitual]) return memberData.currentRitual;
+  var k = (typeof mmRitualStatus !== 'undefined' && mmRitualStatus) ? mmRitualStatus.activeRitual : null;
+  for (var sl in RITUAL_SLUG_TO_KEY) if (RITUAL_SLUG_TO_KEY[sl] === k) return sl;
+  return '';
+}
+function sisCompleted(){ var st = window.MM_SIS_STATE; return ((st && st.completed) || []).filter(function(s){ return RITUALS[s]; }); }
+function sisToday(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function sisLocal(){ try { return JSON.parse(localStorage.getItem('mm_sis_checkin')||'{}'); } catch(e){ return {}; } }
+function sisSetLocal(o){ try { localStorage.setItem('mm_sis_checkin', JSON.stringify(o)); } catch(e){} }
+function sisCheckedToday(){ var l=sisLocal(); return l.date===sisToday() && l.slug===_sis.slug; }
+function sisRitualUrl(slug){
+  var u = 'https://app.marmaroph.com/' + RITUALS[slug].html + '?startScreen=s-buddy-hub';
+  if (memberData.memberId) u += '&memberId=' + encodeURIComponent(memberData.memberId);
+  return u;
+}
+function sisOpenInRitual(){
+  var slug = sisCurrentSlug(); if (!slug) { navigate('rituals'); return; }
+  var url = sisRitualUrl(slug);
+  postToParent({ type: 'navigate', url: url });
+  setTimeout(function(){ window.open(url, '_top'); }, 300);
+}
+function sisAvatarHtml(b, persona){
+  if (b && b.photo) return '<img src="'+sisEsc(b.photo)+'" alt="">';
+  if (b && b.displayName) return '<span>'+sisEsc(b.displayName.charAt(0).toUpperCase())+'</span>';
+  if (persona) return '<span>'+persona.emoji+'</span>';
+  return '<span>&#10022;</span>';
+}
+function sisPaint(){
+  var slug = _sis.slug, r = slug ? RITUALS[slug] : null, persona = r && r.sister, b = _sis.buddy;
+  var name = b ? (b.displayName || 'Your sister') : (persona ? persona.name : 'Finding your sister');
+  var where = b ? [b.city, b.country].filter(Boolean).join(' · ') : (persona ? persona.role : '');
+  var bio = b ? (b.bio || ('She is walking ' + r.name + ' with you right now.'))
+          : (r ? ((persona ? persona.bio + ' ' : '') + 'Activate your Ritual Sister inside ' + r.name + ' and we will pair you with a real woman on the same ritual.')
+               : 'Start a ritual and you will meet the woman walking it with you.');
+  var $ = function(id){ return document.getElementById(id); };
+  if ($('sisAvatar')) {
+    $('sisAvatar').innerHTML = sisAvatarHtml(b, persona);
+    $('sisKicker').textContent = r ? 'Your Ritual Sister · ' + r.name : 'Your Ritual Sister';
+    $('sisName').textContent = name;
+    $('sisLoc').textContent = where;
+    $('sisBio').textContent = bio;
+    $('sisAction').innerHTML = !r ? '<button class="sis-btn" onclick="navigate(\'rituals\')">Choose your ritual</button>'
+      : (b ? '<button class="sis-btn" onclick="sisOpenInRitual()">Open inside my ritual</button>'
+           : '<button class="sis-btn" onclick="sisOpenInRitual()">Find my Ritual Sister</button>');
+    $('sisCheck').style.display = b ? '' : 'none';
+    var l = sisLocal();
+    document.querySelectorAll('#sisFeel button').forEach(function(btn){
+      btn.classList.toggle('on', l.date === sisToday() && l.slug === slug && l.feeling === btn.getAttribute('data-f'));
+    });
+  }
+  // Dashboard card shows the very same sister
+  if ($('hvSisName') && r) {
+    $('hvSisAv').innerHTML = sisAvatarHtml(b, persona);
+    $('hvSisName').textContent = name;
+    $('hvSisRole').textContent = b ? ('Your Ritual Sister · ' + r.name) : (persona ? persona.role : '');
+    var btns = document.querySelectorAll('button.hv-ghost[onclick="hvOpenSister()"]');
+    btns.forEach(function(bt){ bt.innerHTML = sisCheckedToday() ? 'Checked in today &#10003; · Open your chat &#8594;' : (b ? 'Send her today\'s check-in &#8594;' : 'Find my Ritual Sister &#8594;'); });
+  }
+}
+function sisLoad(){
+  var slug = sisCurrentSlug();
+  var changed = slug !== _sis.slug;
+  if (changed) { _sis.slug = slug; _sis.pair = null; _sis.buddy = null; _sis.at = 0; }
+  sisPaint();
+  var mid = memberData.memberId;
+  if (!mid || !slug) return;
+  if (!changed && Date.now() - _sis.at < 30000) return;
+  _sis.at = Date.now();
+  fetch(SIS_API + '/buddyPair?memberId=' + encodeURIComponent(mid) + '&ritualId=' + slug)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (sisCurrentSlug() !== slug) return;
+      if (d && d.pair) { _sis.pair = d.pair; _sis.buddy = d.buddyProfile || {}; }
+      else { _sis.pair = null; _sis.buddy = null; }
+      sisPaint(); sisLoadMsgs();
+    }).catch(function(){});
+}
+function sisLoadMsgs(){
+  if (!_sis.pair) return;
+  var mid = memberData.memberId;
+  fetch(SIS_API + '/buddyMessages?pairId=' + _sis.pair._id + '&memberId=' + encodeURIComponent(mid) + '&limit=20')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var c = document.getElementById('sisMsgs'); if (!c) return;
+      var msgs = (d && d.messages) || [];
+      if (!msgs.length) { c.innerHTML = '<div class="sis-sync" style="margin:6px 0">Say hello. She sees it in her ritual too.</div>'; return; }
+      var her = (_sis.buddy && _sis.buddy.displayName) || 'Your sister', html = '', today = sisToday(), mine = null;
+      msgs.slice().reverse().forEach(function(m){
+        var me = m.fromMember === mid, when = m._createdDate ? new Date(m._createdDate) : null;
+        if (m.type === 'feeling') {
+          html += '<div class="sis-sync" style="margin:2px 0">' + (me ? 'You' : sisEsc(her)) + ' felt ' + sisEsc(m.text) + '</div>';
+          if (me && when && (when.getFullYear()+'-'+(when.getMonth()+1)+'-'+when.getDate()) === today) mine = m.text;
+        } else {
+          html += '<div class="sis-msg' + (me ? ' me' : '') + '">' + sisEsc(m.text) + (when ? '<small>' + when.toLocaleDateString(undefined,{month:'short',day:'numeric'}) + '</small>' : '') + '</div>';
+        }
+      });
+      c.innerHTML = html; c.scrollTop = c.scrollHeight;
+      // A check-in made inside the ritual counts here too
+      if (mine) { sisSetLocal({ date: today, slug: _sis.slug, feeling: mine }); sisPaint(); }
+    }).catch(function(){});
+}
+function sisPost(type, text){
+  if (!_sis.pair) { showToast('Your Ritual Sister is on her way. We pair sisters at the start of each cycle.'); return Promise.resolve(); }
+  return fetch(SIS_API + '/buddyMessage', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ pairId: _sis.pair._id, memberId: memberData.memberId, type: type, text: text }) })
+    .then(function(){ sisLoadMsgs(); }).catch(function(){ showToast('Saved. It will send when you are back online.'); });
+}
+function sisFeel(f){
+  sisSetLocal({ date: sisToday(), slug: _sis.slug, feeling: f });
+  sisPaint(); sisPost('feeling', f);
+}
+function sisSendNote(){
+  var i = document.getElementById('sisNoteInput'); var t = (i.value || '').trim(); if (!t) return;
+  i.value = ''; sisPost('note', t);
+}
+document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('#sisFeel button'); if (b) sisFeel(b.getAttribute('data-f')); });
+
+/* Circles: only the current ritual's circle is open; past ones are read-only */
+var _sisCircleCache = {};
+function sisRenderCircles(){
+  var box = document.getElementById('sisCircles'); if (!box) return;
+  var cur = sisCurrentSlug(), done = sisCompleted().filter(function(s){ return s !== cur; });
+  if (!cur && !done.length) {
+    box.innerHTML = '<div class="sis-circles-note">Your circle opens the day you begin a ritual.</div>'
+      + '<div style="text-align:center"><button class="sis-btn" onclick="navigate(\'rituals\')">Choose your ritual</button></div>';
+    return;
+  }
+  var html = '<div class="sis-circles-note">Your current circle is open. Past circles stay readable.</div>';
+  var card = function(slug, live){
+    var r = RITUALS[slug];
+    return '<div class="circle-card' + (live ? '' : ' readonly') + '"><div class="circle-top"><div class="circle-icon" style="overflow:hidden">' + r.icon + '</div><div>'
+      + '<div class="circle-name">' + sisEsc(r.name) + ' Circle<span class="sis-circle-state ' + (live ? 'live">Open now' : 'read">Read only') + '</span></div>'
+      + '<div class="circle-meta">' + (live ? 'Your circle this cycle' : 'Completed · you can read and see the sisters') + '</div></div></div>'
+      + '<div class="circle-preview">' + sisEsc(live ? 'Share, ask and cheer with the women walking ' + r.name + ' right now.' : 'The women who walked ' + r.name + ' with you. Posting is closed for this circle.') + '</div>'
+      + '<div class="circle-footer"><div class="circle-avatars" id="sisAv-' + slug + '"></div>'
+      + (live ? '<button class="btn-sky" style="font-size:10px;padding:6px 14px" onclick="sisEnterCircle(\'' + slug + '\')">Enter circle &#8594;</button>'
+              : '<button class="btn-ghost" style="font-size:10px;padding:6px 14px" onclick="sisToggleRead(\'' + slug + '\')">See sisters</button>')
+      + '</div><div class="sis-ro' + (live ? '' : '') + '" id="sisRo-' + slug + '"></div></div>';
+  };
+  if (cur) html += card(cur, true);
+  done.forEach(function(s){ html += card(s, false); });
+  box.innerHTML = html;
+  (cur ? [cur] : []).concat(done).forEach(sisLoadCircle);
+}
+function sisLoadCircle(slug){
+  var paint = function(list){
+    var av = document.getElementById('sisAv-' + slug), ro = document.getElementById('sisRo-' + slug);
+    if (av) av.innerHTML = list.slice(0,3).map(function(w){ return '<div class="circle-av">' + (w.photo ? '<img src="' + sisEsc(w.photo) + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%">' : sisEsc((w.displayName||'?').charAt(0))) + '</div>'; }).join('')
+      + (list.length > 3 ? '<span class="circle-count">+' + (list.length - 3) + '</span>' : (list.length ? '' : '<span class="circle-count">Sisters joining</span>'));
+    if (ro) ro.innerHTML = list.length ? list.map(function(w){
+        return '<div><b>' + sisEsc(w.displayName || 'Sister') + '</b>' + ([w.city, w.country].filter(Boolean).length ? ' · ' + sisEsc([w.city, w.country].filter(Boolean).join(', ')) : '')
+          + (w.contact ? ' · ' + sisEsc(w.contact) : '') + '</div>';
+      }).join('') : '<div>As sisters share their details, they appear here.</div>';
+  };
+  if (_sisCircleCache[slug]) { paint(_sisCircleCache[slug]); return; }
+  paint([]);
+  if (!memberData.memberId) return;
+  fetch(SIS_API + '/circleMembers?ritualId=' + slug + '&memberId=' + encodeURIComponent(memberData.memberId))
+    .then(function(r){ return r.ok ? r.json() : { members: [] }; })
+    .then(function(d){ _sisCircleCache[slug] = (d && d.members) || []; paint(_sisCircleCache[slug]); })
+    .catch(function(){});
+}
+function sisToggleRead(slug){ var ro = document.getElementById('sisRo-' + slug); if (ro) ro.classList.toggle('open'); }
+function sisEnterCircle(slug){
+  if (slug !== sisCurrentSlug()) { showToast('This circle is read only now.'); return; }
+  var ro = document.getElementById('sisRo-' + slug); if (ro) ro.classList.toggle('open');
+}
+
 function updateSisterCard() {
-  var status = null;
-  try { status = JSON.parse(localStorage.getItem('mm_ritual_status')); } catch(e){}
-  var activeSlug = '';
-  if (status) {
-    for (var slug in status) {
-      if (status[slug] && (status[slug].status === 'active' || status[slug].status === 'practice')) {
-        activeSlug = slug; break;
-      }
-    }
-  }
-  if (!activeSlug && displayRitualSlug) activeSlug = displayRitualSlug;
-  var r = activeSlug ? RITUALS[activeSlug] : null;
-  var sisterInfo = document.getElementById('sisterInfo');
-  var sisterDesc = document.getElementById('sisterDesc');
-  var sisterEmoji = document.getElementById('sisterEmoji');
-  var sisterTitle = document.getElementById('sisterTitle');
-  if (!sisterInfo) return;
-  if (r && r.sister) {
-    sisterEmoji.innerHTML = r.sister.emoji;
-    sisterTitle.textContent = 'Your Ritual Sister for This Month';
-    sisterDesc.textContent = 'Based on your active ritual — ' + r.name;
-    document.getElementById('sisterName').textContent = r.sister.name;
-    document.getElementById('sisterRole').textContent = r.sister.role;
-    document.getElementById('sisterBio').textContent = r.sister.bio;
-    sisterInfo.style.display = 'block';
-  } else {
-    sisterEmoji.innerHTML = '&#128588;';
-    sisterTitle.textContent = 'Your Ritual Sister';
-    sisterDesc.textContent = 'Your ritual sister for this month is assigned based on your active ritual. Start a ritual to meet your sister!';
-    sisterInfo.style.display = 'none';
-  }
+  sisLoad(); sisRenderCircles();
+  if (_sis.poll) clearInterval(_sis.poll);
+  _sis.poll = setInterval(function(){
+    var sec = document.getElementById('sec-community');
+    if (sec && sec.classList.contains('active')) sisLoadMsgs(); else { clearInterval(_sis.poll); _sis.poll = null; }
+  }, 20000);
 }
 var displayRitualSlug = '';
 
@@ -4983,6 +5171,8 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     // sister
     var sis=R&&R.sister;
     if (sis){ $('hvSisAv').innerHTML='<span>'+sis.emoji+'</span>'; $('hvSisName').textContent=sis.name; $('hvSisRole').textContent=sis.role; }
+    window.MM_SIS_STATE={current:S.current,completed:S.completed.slice(),day:S.day};
+    try{ if(typeof sisLoad==='function') sisLoad(); }catch(e){}
     // progress
     var orbits=PILLARS.filter(function(p){return lit(p.key);}).length;
     $('hvStatDays').textContent=S.day; $('hvStatRituals').textContent=S.completed.length; $('hvStatOrbits').innerHTML=orbits+'<small>/5</small>'; $('hvBalanceNum').textContent=orbits;
