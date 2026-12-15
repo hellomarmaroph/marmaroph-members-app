@@ -4774,15 +4774,44 @@ function qzShowResult(slug, direct) {
   setTimeout(sendHeight, 100);
 }
 
+/* Next ritual from the in-app quiz: unlocks right away when the subscription is active, never otherwise */
 function quizStartNow() {
   var slug = quizState.resultSlug;
   if (!slug) return;
-  selectRitual(slug);
+  qzUnlockNext(slug);
+}
+function qzUnlockNext(slug) {
+  var btn = document.getElementById('quizStartBtn') || document.getElementById('quizAlreadyStart');
+  if (!memberData.subscriptionActive) { qzInactive(slug); return; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Unlocking...'; }
+  fetch(API + '/memberProgress', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ memberId: memberData.memberId || '', email: (memberData.loginEmail || '').toLowerCase(), startRitual: slug }) })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d && d.ok) {
+        var prev = memberData.currentRitual;
+        memberData.completedRituals = memberData.completedRituals || [];
+        if (prev && prev !== slug && memberData.completedRituals.indexOf(prev) === -1) memberData.completedRituals.push(prev);
+        memberData.currentRitual = slug; memberData.currentDay = 1;
+        try { localStorage.removeItem('mm_quiz_result'); } catch(e) {}
+        showToast((RITUALS[slug] ? RITUALS[slug].name : 'Your ritual') + ' is unlocked');
+        selectRitual(slug);
+      } else if (d && d.reason === 'inactive') { memberData.subscriptionActive = false; qzInactive(slug); }
+      else { showToast('We could not unlock it right now. Please try again.'); }
+    })
+    .catch(function(){ showToast('No connection. Please try again.'); })
+    .then(function(){ if (btn) { btn.disabled = false; btn.innerHTML = 'Begin this ritual &#8594;'; } });
+}
+function qzInactive(slug) {
+  var r = RITUALS[slug];
+  document.getElementById('quizResultDesc').textContent = 'Your subscription is not active, so new rituals can\'t unlock yet. Rejoin The Sanctuary Club and ' + (r ? r.name : 'this ritual') + ' unlocks the moment your payment goes through.';
+  var b = document.getElementById('quizStartBtn');
+  if (b) { b.innerHTML = 'Rejoin the club &#8594;'; b.onclick = function(){ window.open((r && r.wixUrl) || 'https://www.marmaroph.com', '_blank'); }; }
 }
 
 function quizStartSaved() {
   var saved = getQuizSavedResult();
-  if (saved) selectRitual(saved.slug);
+  if (saved) qzUnlockNext(saved.slug);
 }
 
 function uploadAvatar(input){

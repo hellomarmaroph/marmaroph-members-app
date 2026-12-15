@@ -79,8 +79,8 @@
     <a class="btn ghost" id="waBtn" target="_blank" rel="noopener">Share on WhatsApp</a>
   </div>
 
-  <a class="btn open" id="openBtn" href="./">Open my Sanctuary &#8594;</a>
-  <p class="muted" style="margin-top:14px" id="emailNote"></p>
+  <p class="lead" style="margin-top:26px" id="emailNote"></p>
+  <a class="btn open" id="openBtn" href="./">Sign in and open my Sanctuary &#8594;</a>
 </div>
 
 <div class="sheet" id="sheet" onclick="if(event.target===this)this.classList.remove('on')"><div>
@@ -100,7 +100,12 @@ try { localStorage.setItem('marmaroph_checkout_pending', JSON.stringify({ email:
 
 if (NAMES[ritual]) { document.getElementById('ritualName').textContent = NAMES[ritual]; document.getElementById('unlockCard').style.display = ''; }
 document.getElementById('openBtn').href = 'https://www.marmaroph.com/members-area?checkout=success' + (ritual ? '&ritual=' + encodeURIComponent(ritual) : '');
-if (email) document.getElementById('emailNote').innerHTML = 'Sign in with <b style="color:#f3d48e;font-weight:500">' + email.replace(/[<>&"]/g, '') + '</b> so your rituals follow you.';
+if (email) {
+  var safe = email.replace(/[<>&"]/g, ''), google = /@(gmail|googlemail)\.com$/i.test(email);
+  document.getElementById('emailNote').innerHTML = google
+    ? 'Sign in with the <b style="color:#f3d48e;font-weight:500">Continue with Google</b> button using <b style="color:#f3d48e;font-weight:500">' + safe + '</b>. Your ritual unlocks as soon as you are in.'
+    : 'Create your account with <b style="color:#f3d48e;font-weight:500">' + safe + '</b>, the email you paid with. Your ritual unlocks as soon as your account is created.';
+}
 
 var code = mmSisterCode(email);
 if (code) {

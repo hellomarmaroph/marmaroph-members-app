@@ -278,3 +278,46 @@ export function post_circlePost(request) {
     } catch (e) { return corsError({ error: e.message }, 500); }
   });
 }
+
+// ═══ Also deployed 15 Dec 2026: checkout email = sign-in email, subscription status from Stripe, next ritual unlock ═══
+// Live changes: webhook insert skips _owner when memberId is an email and stores email; customer.subscription.updated/deleted
+// call syncSubscriptionStatus(); get_memberDashboard renamed memberDashboardBase and wrapped; post_memberProgress accepts startRitual.
+
+// ─── Checkout email = sign-in email (added Dec 2026) ───
+// Someone who pays before having an account is saved under her checkout email. The first time she signs in
+// (Google, or a new account with that same email) her ritual and subscription are claimed by her member ID.
+async function claimProgressByEmail(memberId) {
+  if (!memberId) return;
+  const mine = await wixData.query('MemberProgress').eq('memberId', memberId).limit(1).find({ suppressAuth: true });
+  const pm = await wixData.query('Members/PrivateMembersData').eq('_id', memberId).limit(1).find({ suppressAuth: true });
+  const loginEmail = String((pm.items[0] && pm.items[0].loginEmail) || '').toLowerCase();
+  if (mine.items[0]) {
+    if (loginEmail && !mine.items[0].email) { mine.items[0].email = loginEmail; await wixData.update('MemberProgress', mine.items[0], { suppressAuth: true }); }
+    return;
+  }
+  if (!loginEmail) return;
+  let row = (await wixData.query('MemberProgress').eq('email', loginEmail).limit(1).find({ suppressAuth: true })).items[0];
+  if (!row) row = (await wixData.query('MemberProgress').eq('memberId', loginEmail).limit(1).find({ suppressAuth: true })).items[0];
+  if (!row) return;
+  row.memberId = memberId;
+  row.email = loginEmail;
+  await wixData.update('MemberProgress', row, { suppressAuth: true });
+  try {
+    const codes = await wixData.query('Referrals').eq('kind', 'code').eq('referrerEmail', loginEmail).find({ suppressAuth: true });
+    for (const c of codes.items) if (!c.referrerId) { c.referrerId = memberId; await wixData.update('Referrals', c, { suppressAuth: true }); }
+  } catch (e) { }
+}
+export async function get_memberDashboard(request) {
+  try { await claimProgressByEmail(request.query && request.query.memberId); } catch (e) { console.error('[claim]', e.message); }
+  return memberDashboardBase(request);
+}
+
+// Subscription status follows Stripe: active or trialing unlocks rituals; unpaid, past due or canceled does not
+async function syncSubscriptionStatus(sub) {
+  if (!sub || !sub.id) return;
+  let row = (await wixData.query('MemberProgress').eq('stripeSubscriptionId', sub.id).limit(1).find({ suppressAuth: true })).items[0];
+  if (!row && sub.metadata && sub.metadata.memberId) row = await findProgressRow(sub.metadata.memberId, sub.metadata.memberId.indexOf('@') > -1 ? sub.metadata.memberId : '');
+  if (!row) return;
+  const active = ['active', 'trialing'].includes(sub.status);
+  if (row.subscriptionActive !== active) { row.subscriptionActive = active; await wixData.update('MemberProgress', row, { suppressAuth: true }); }
+}
