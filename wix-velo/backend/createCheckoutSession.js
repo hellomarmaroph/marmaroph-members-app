@@ -71,7 +71,7 @@ export async function post_createCheckoutSession(request) {
       customer_email: email,
       line_items: lineItems,
       subscription_data: subscriptionData,
-      success_url: `https://app.marmaroph.com/welcome.html?email=${encodeURIComponent(email || '')}&ritual=${encodeURIComponent(ritual || '')}`,
+      success_url: `https://app.marmaroph.com/checkout.html?success=true&memberId=${memberId}`,
       cancel_url: `https://app.marmaroph.com/checkout.html?memberId=${memberId}`,
       metadata: { memberId, ritual, shipName, birthDate, clientCountry, whatsappNumber },
       // Always save a card, even when the first invoice is $0 (free month / trial),
@@ -83,17 +83,6 @@ export async function post_createCheckoutSession(request) {
       // Founding Sister (code FOUNDINGSISTER): 100% off the first invoice only,
       // max 100 redemptions, set on the Stripe coupon itself.
       sessionParams.discounts = [{ coupon: promoCode }];
-
-    } else if (promoType === 'referral') {
-      // Invited by a Sister: the code is a Stripe promotion code (SISTERINVITE coupon, first month free).
-      // The webhook reads metadata.referralCode and gives the inviter a free month (backend/sisters.js).
-      const pc = await fetch('https://api.stripe.com/v1/promotion_codes?limit=1&code=' + encodeURIComponent(promoCode), {
-        headers: { 'Authorization': `Bearer ${stripeSecretKey}` }
-      }).then(r => r.json());
-      const promo = pc.data && pc.data[0];
-      if (!promo || !promo.active) return serverError({ body: { error: 'This Sister code is not valid.' } });
-      sessionParams.discounts = [{ promotion_code: promo.id }];
-      sessionParams.metadata.referralCode = promoCode;
 
     } else if (promoType === 'two_weeks_free') {
       // ══════════════════════════════════════════════════

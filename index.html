@@ -4812,7 +4812,7 @@ function initReferral() {
   var code = mmReferralCode();
   if (!code) return;
   ['referralCode','referralCode2'].forEach(function(id){ var el = document.getElementById(id); if (el) el.value = code; });
-  fetch(API + '/sisterCode?email=' + encodeURIComponent(memberData.loginEmail)).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
+  fetch(API + '/sisterCode?email=' + encodeURIComponent(memberData.loginEmail) + '&memberId=' + encodeURIComponent(memberData.memberId || '')).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
     if (!d || d.code === undefined) return;
     ['','2'].forEach(function(sx){
       var j = document.getElementById('refJoined'+sx); if (j) j.textContent = d.joined || 0;

@@ -99,7 +99,7 @@ var NAMES = { 'mindful-eating':'Mindful Eating', 'energised-mornings':'Energized
 try { localStorage.setItem('marmaroph_checkout_pending', JSON.stringify({ email: email, ritual: ritual, ts: Date.now() })); } catch(e) {}
 
 if (NAMES[ritual]) { document.getElementById('ritualName').textContent = NAMES[ritual]; document.getElementById('unlockCard').style.display = ''; }
-document.getElementById('openBtn').href = './?checkout=success' + (email ? '&email=' + encodeURIComponent(email) : '') + (ritual ? '&ritual=' + encodeURIComponent(ritual) : '');
+document.getElementById('openBtn').href = 'https://www.marmaroph.com/members-area?checkout=success' + (ritual ? '&ritual=' + encodeURIComponent(ritual) : '');
 if (email) document.getElementById('emailNote').innerHTML = 'Sign in with <b style="color:#f3d48e;font-weight:500">' + email.replace(/[<>&"]/g, '') + '</b> so your rituals follow you.';
 
 var code = mmSisterCode(email);
@@ -110,7 +110,7 @@ if (code) {
   var msg = 'Join me in The Sanctuary Club by Marmaroph, a monthly home ritual for women. Use my code ' + code + ': your first month is free, I get one too, and we become Ritual Sisters. ' + link;
   document.getElementById('waBtn').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
   // Make sure the code exists in Stripe right away (the webhook also creates it)
-  fetch('https://www.marmaroph.com/_functions/sisterCode?email=' + encodeURIComponent(email)).catch(function(){});
+  fetch('https://www.marmaroph.com/_functions/sisterCode?email=' + encodeURIComponent(email)).then(function(r){ return r.json(); }).then(function(d){ if (d && d.code && d.code !== code) document.getElementById('code').textContent = d.code; }).catch(function(){});
 }
 function toast(t){ var el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); }, 1800); }
 function copyCode(){ (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function(){ toast('Code copied'); }).catch(function(){ toast(code); }); }
