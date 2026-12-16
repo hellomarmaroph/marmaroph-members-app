@@ -834,14 +834,13 @@
   }
 </style>
 <style>
-  .term-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
+  .term-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}
   .term-pick .tp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;border-radius:12px;border:1px solid rgba(4,65,71,.15);background:rgba(255,255,255,.6);cursor:pointer;font-family:'Montserrat',sans-serif;color:#044147;transition:all .2s}
   .term-pick .tp span{font-size:10.5px;font-weight:600;letter-spacing:.04em}
   .term-pick .tp b{font-size:15px;font-weight:700}
   .term-pick .tp small{font-size:9.5px;font-weight:600;color:#b87333;min-height:12px}
   .term-pick .tp.on{border-color:#b87333;background:linear-gradient(135deg,rgba(201,154,92,.16),rgba(255,255,255,.85));box-shadow:0 6px 16px -8px rgba(184,115,51,.6)}
   .term-note{font-family:'Montserrat',sans-serif;font-size:11px;color:rgba(4,65,71,.55);margin:0 0 10px}
-  @media (max-width:420px){.term-pick{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1197,7 +1196,7 @@ var currentStep = 0;
 
 var urlParams = new URLSearchParams(window.location.search);
 /* Membership length: Monthly, 3 months, 6 months or 1 year (billed upfront, renews automatically) */
-var TERMS = { '1m': [29, 'Monthly', 'month', ''], '3m': [79, '3 months', '3 months', 'Save $8'], '6m': [149, '6 months', '6 months', 'Save $25'], '12m': [279, '1 year', 'year', 'Save $69'] };
+var TERMS = { '1m': [29, 'Monthly', 'month', ''], '6m': [149, '6 months', '6 months', 'Save $25'], '12m': [279, '1 year', 'year', 'Save $69'] };
 var term = String(urlParams.get('term') || '1m').toLowerCase(); if (!TERMS[term]) term = '1m';
 function termPrice() { return TERMS[term][0]; }
 function termPer() { return term === '1m' ? '/month' : (term === '12m' ? '/year' : ' every ' + TERMS[term][2]); }
