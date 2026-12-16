@@ -458,6 +458,26 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .link{background:none;border:none;color:var(--sky);font-size:11px;cursor:pointer;font-family:var(--sans);text-decoration:underline;text-underline-offset:3px}
 
 </style>
+<style>.in-frame .close-btn{display:none!important}
+.ns{position:relative;margin:18px 14px 6px;padding:24px 18px 22px;border-radius:28px;text-align:center;overflow:hidden;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(243,223,166,.20),rgba(212,179,102,.06) 45%,rgba(9,14,42,.75) 80%),linear-gradient(180deg,#141b48,#0b1233);
+  border:1px solid rgba(243,223,166,.55);box-shadow:0 0 0 1px rgba(243,223,166,.08) inset,0 18px 60px rgba(212,179,102,.18)}
+.ns canvas.ns-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ns>*{position:relative}
+.ns-k{display:inline-flex;align-items:center;gap:8px;font:700 10px Montserrat,sans-serif;letter-spacing:.32em;color:#f3dfa6;text-transform:uppercase}
+.ns-k i{font-style:normal;font-size:15px;letter-spacing:0;display:inline-block;animation:nsTw 2.6s ease-in-out infinite;text-shadow:0 0 14px rgba(243,223,166,.9)}
+@keyframes nsTw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.8)}}
+.ns-ring{width:210px;height:210px;margin:14px auto 2px;display:block}
+.ns-t{font-family:'Cormorant Garamond',serif;font-size:40px;line-height:1.05;color:#fff;margin-top:2px}
+.ns-a{font-size:13px;color:rgba(255,255,255,.7);margin-top:8px}.ns-a b{color:#f3dfa6;font-weight:600;font-size:16px}
+.ns-when{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:20px;background:rgba(243,223,166,.14);border:1px solid rgba(243,223,166,.4);font:600 12px Montserrat,sans-serif;color:#fff}
+.ns-when small{display:block;font-size:9.5px;font-weight:500;color:rgba(255,255,255,.55);margin-top:2px;letter-spacing:.04em}
+.ns-why{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(243,223,166,.85);margin-top:14px;line-height:1.4}
+.ns-next{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:10px;letter-spacing:.04em}
+.gl-star{background:none;border:none;color:rgba(255,255,255,.25);font-size:17px;cursor:pointer;padding:0 2px}.gl-star.on{color:#f3dfa6;text-shadow:0 0 10px rgba(243,223,166,.8)}
+.gl-c{grid-template-columns:46px 1fr auto auto!important}
+@media (prefers-reduced-motion:reduce){.ns-k i{animation:none}}
+</style>
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
@@ -465,6 +485,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 <button class="close-btn" onclick="closeFinance()" aria-label="Close">
   <svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
 </button>
+<script>if(window.self!==window.top)document.documentElement.classList.add("in-frame")</script>
 <div class="main" id="mainScroll">
 
 <!-- ═══════════ DIAGNOSIS (levels 1–3) ═══════════ -->
@@ -514,10 +535,11 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
       <div class="qc-pct"><span id="qcPct">0</span><small>% of your goal</small></div>
     </div>
   </div>
+  <div class="ns" id="northStar"></div>
   <div class="qc-phrase" id="qcPhrase"></div>
   <div class="lv-path hide" id="lvPath"></div>
   <div id="levelUpBox"></div>
-  <div class="heading">Your goals</div>
+  <div class="heading">The path to your star</div>
   <div class="subtext">the must first, then your dreams</div>
   <div class="gl-sec" id="goalsBox"></div>
   <div class="heading">Your suggested plan</div>
@@ -534,7 +556,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div id="sortCta"></div>
   <div class="row-btns">
     <button class="btn btn-ghost" onclick="openAdd()">＋ Add expense</button>
-    <button class="btn btn-ghost" style="border-color:rgba(212,179,102,.35);color:var(--gold)" onclick="document.getElementById('walletFile').click()">⟳ Sync wallet</button>
+    <button class="btn btn-ghost" style="border-color:rgba(212,179,102,.35);color:var(--gold)" onclick="document.getElementById('walletBox').scrollIntoView({behavior:'smooth',block:'start'})">⚡ Track automatically</button>
   </div>
   <input type="file" id="walletFile" accept=".txt,.csv,text/plain,text/csv" class="hide" onchange="handleWalletFile(this)">
   <div class="glass hide" id="addBox">
@@ -556,8 +578,8 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div class="subtext">your numbers set your date, and how long your ritual lasts</div>
   <div class="pl-wrap glass" id="planHere"></div>
 
-  <div class="heading">Connect your wallet</div>
-  <div class="subtext">every Apple Pay or Google Wallet tap, logged for you</div>
+  <div class="heading">Catch every purchase</div>
+  <div class="subtext">the moment you pay, one tap: need, joy or show-off</div>
   <div class="glass" id="walletBox"></div>
   <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
 
@@ -1742,7 +1764,8 @@ function initGlitterOverlay(){
   function spendNow(){var a=split(prevMonthKey()).total,b=split(monthKey()).total;return a||b||(+Q.planSpend||0)}
   function goals(){if(!Q.goals){Q.goals=[];if(Q.goal&&Q.goal.target)Q.goals.push({id:'g'+Date.now(),term:'medium',name:Q.goal.name,target:+Q.goal.target,years:3,saved:0});
       if(Q.longGoal&&Q.longGoal.target)Q.goals.push({id:'l'+Date.now(),term:'long',name:Q.longGoal.name,target:+Q.longGoal.target,years:+Q.longGoal.years||20,saved:0});sv()}return Q.goals}
-  function cushionFull(){return Q.level>=3||(cushionTarget()>0&&cushionSaved()>=cushionTarget())}
+  function cushionFull(){return cushionTarget()>0?cushionSaved()>=cushionTarget():Q.level>=3}
+  window.cushionFull=cushionFull;
   var openForm=null;
 
   window.renderGoals=function(){
@@ -1756,14 +1779,14 @@ function initGlitterOverlay(){
       h+='<div class="gl-k">'+lab+'</div>';
       if(!full){h+='<div class="gl-lock"><div class="lk">🔒</div><div>Unlocks when your cushion of '+(Q.cushionMonths||6)+' months of salary is full. Safety first, then your dreams.</div></div>';return}
       G.filter(function(g){return g.term===term}).forEach(function(g){var p=g.target?(+g.saved||0)/g.target:0;
-        h+='<div class="gl-c">'+ring(p,term==='medium'?'#9fd6eb':'#b07ad6')+'<div><div class="gl-n">'+esc(g.name)+'</div><div class="gl-s"><b>'+money(g.target)+'</b> in '+g.years+' years · '+money(g.saved||0)+' saved</div></div><button class="gl-x" onclick="delGoal(\''+g.id+'\')" aria-label="Remove">×</button></div>'});
+        h+='<div class="gl-c">'+ring(p,term==='medium'?'#9fd6eb':'#b07ad6')+'<div><div class="gl-n">'+esc(g.name)+'</div><div class="gl-s"><b>'+money(g.target)+'</b> in '+g.years+' years · '+money(g.saved||0)+' saved</div></div><button class="gl-star'+(Q.northStar===g.id?' on':'')+'" onclick="setStar(\''+g.id+'\')" aria-label="Make this my north star">★</button><button class="gl-x" onclick="delGoal(\''+g.id+'\')" aria-label="Remove">×</button></div>'});
       if(openForm===term){var ideas=(term==='medium'?MED_IDEAS:LONG_IDEAS).map(function(x){return '<button type="button" onclick="document.getElementById(\'gfName\').value=this.textContent">'+x+'</button>'}).join('');
         h+='<div class="gl-form"><div class="gl-ideas">'+ideas+'</div><label>Your goal</label><input class="finp" id="gfName" placeholder="Write your goal"><div class="rw"><div><label>It costs</label><input class="finp" id="gfAmt" type="number" inputmode="decimal" placeholder="30000"></div><div><label>Saved so far</label><input class="finp" id="gfSaved" type="number" inputmode="decimal" placeholder="0"></div></div>'+
           '<label>In how many years</label><input class="finp" id="gfYears" type="number" inputmode="numeric" value="'+(term==='medium'?3:15)+'" min="'+(term==='medium'?1:5)+'" max="'+(term==='medium'?5:40)+'">'+
           '<div class="row-btns" style="margin:0"><button class="btn btn-ghost" onclick="closeGoalForm()">Cancel</button><button class="btn btn-primary" onclick="saveGoal(\''+term+'\')">Add goal</button></div></div>'}
       else h+='<button class="gl-add" onclick="openGoalForm(\''+term+'\')">+ Add a '+(term==='medium'?'medium-term':'long-term')+' goal</button>';
     });
-    el.innerHTML=h;renderSuggest();
+    el.innerHTML=h;renderSuggest();renderNorthStar();
   };
   window.openGoalForm=function(t){openForm=t;renderGoals();var n=document.getElementById('gfName');if(n)n.focus()};
   window.closeGoalForm=function(){openForm=null;renderGoals()};
@@ -1784,18 +1807,19 @@ function initGlitterOverlay(){
     if(debt>0){var mins=Q.debts.reduce(function(s,d){return s+(d.balance>0?+d.minPay||0:0)},0),toDebt=Math.max(mins,free-first);
       var s=window.QLPlan?QLPlan.sim(Q.debts.filter(function(d){return d.balance>0}),toDebt,'avalanche'):{months:0,ok:true};
       seg.debt=toDebt;seg.cushion=Math.min(first,Math.max(0,free-toDebt));
-      rows.push({n:'Debt-free',s:'all your debts, highest interest first',a:toDebt,d:s.ok?when(s.months):'raise the amount'});
-      rows.push({n:'Your cushion',s:'your 10% paid to you first',a:seg.cushion,d:'starts now'});
+      rows.push({key:'debt',m:s.ok?s.months:Infinity,n:'Debt-free',s:'all your debts, highest interest first',a:toDebt,d:s.ok?when(s.months):'raise the amount'});
+      rows.push({key:'cushion',n:'Your cushion',s:'your 10% paid to you first',a:seg.cushion,d:'starts now'});
       note='Every month you are debt-free sooner. When the debt is gone, this money fills your cushion.';
     }else if(!cushionFull()){seg.cushion=free;var cm=monthsTo(cushionSaved(),cushionTarget(),free,.035);
-      rows.push({n:'Your cushion',s:(Q.cushionMonths||6)+' months of salary in savings and term deposits',a:free,d:when(cm)});
+      rows.push({key:'cushion',m:cm,n:'Your cushion',s:(Q.cushionMonths||6)+' months of salary in savings and term deposits',a:free,d:when(cm)});
       note='When your cushion is full, your medium and long-term goals unlock and your money starts to grow.';
     }else{var G=goals(),need=G.map(function(g){var r=g.term==='medium'?.05:.07;return{g:g,r:r,n:pmt(Math.max(0,g.target-(+g.saved||0)),r,g.years*12)}}),tot=need.reduce(function(s,x){return s+x.n},0);
       if(!G.length){el.innerHTML='<div class="sp-box"><div class="sp-in"><div>Free each month<b>'+money(free)+'</b></div><div style="text-align:right">Your cushion<b style="color:#7ee0a0">Full ✓</b></div></div><div class="sp-note" style="margin:0">Write your medium and long-term goals above, and your money is shared between them here.</div></div>';return}
       var k=tot>free&&tot>0?free/tot:1;
-      need.forEach(function(x){var a=x.n*k,m=monthsTo(+x.g.saved||0,x.g.target,a,x.r);seg[x.g.term]+=a;rows.push({n:x.g.name,s:(x.g.term==='medium'?'medium term':'long term')+' · '+(x.g.term==='medium'?'balanced mix':'growth mix'),a:a,d:when(m),ok:k>=1})});
+      need.forEach(function(x){var a=x.n*k,m=monthsTo(+x.g.saved||0,x.g.target,a,x.r);seg[x.g.term]+=a;rows.push({key:x.g.id,m:m,n:x.g.name,s:(x.g.term==='medium'?'medium term':'long term')+' · '+(x.g.term==='medium'?'balanced mix':'growth mix'),a:a,d:when(m),ok:k>=1})});
       note=k<1?'Your goals need '+money(tot)+' a month and you have '+money(free)+' free. Stretch a date, lower a cost, or ask "how can I afford it?" and cut show-off spending.':'You still have '+money(free-tot)+' a month to enjoy, guilt-free.';
     }
+    window._sp={};rows.forEach(function(r){window._sp[r.key]=r});
     var enjoy=Math.max(0,free-seg.debt-seg.cushion-seg.medium-seg.long),T=Math.max(1,inc);
     var bar=[['debt','#e59a6e','Debt'],['cushion','#7ee0a0','Cushion'],['medium','#9fd6eb','Medium'],['long','#b07ad6','Long'],['enjoy','#d4b366','Enjoy'],['spend','rgba(255,255,255,.18)','Spending']];
     var vals={debt:seg.debt,cushion:seg.cushion,medium:seg.medium,long:seg.long,enjoy:enjoy,spend:Math.min(spend,inc)};
@@ -1818,6 +1842,142 @@ function initGlitterOverlay(){
   var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);renderGoals();renderPlanHere()};
   if(location.hash==='#plan')setTimeout(function(){var p=document.getElementById('planHere');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},500);
   if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderHome();
+})();
+</script>
+<script>
+/* ═══ North Star: the one goal everything points to, big, at the top ═══
+   Debt-free while there is debt; then the cushion; then the goal she stars (or her first dream). */
+(function(){
+  var WHY={debt:'Every payment is a weight you put down.',cushion:'Safety first. Then everything is possible.',medium:'A dream with a number and a date becomes a plan.',long:'The woman you are building is worth waiting for.'};
+  window.setStar=function(id){Q.northStar=Q.northStar===id?null:id;sv();renderGoals()};
+  function pick(){var debt=totalDebt(),orig=Q.debts.reduce(function(s,d){return s+Math.max(+d.original||0,+d.balance||0)},0);
+    var G=Q.goals||[],star=G.filter(function(g){return g.id===Q.northStar})[0];
+    if(debt>0)return{key:'debt',kind:'debt',name:'Debt-free',have:orig-debt,target:orig,label:'<b>'+money(orig-debt)+'</b> paid · '+money(debt)+' to go'};
+    if(cushionTarget()>0&&!cushionFull())return{key:'cushion',kind:'cushion',name:'Your cushion',have:cushionSaved(),target:cushionTarget(),label:'<b>'+money(cushionSaved())+'</b> of '+money(cushionTarget())+' · '+(Q.cushionMonths||6)+' months of salary'};
+    var g=star||G.filter(function(x){return x.term==='medium'})[0]||G[0];
+    if(g)return{key:g.id,kind:g.term,name:g.name,have:+g.saved||0,target:+g.target||0,label:'<b>'+money(g.saved||0)+'</b> of '+money(g.target)+' · in '+g.years+' years'};
+    return null}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var anim=null;
+  window.renderNorthStar=function(){var el=document.getElementById('northStar');if(!el||!Q)return;var n=pick();
+    if(!n){el.innerHTML='<canvas class="ns-sky"></canvas><div class="ns-k"><i>✦</i> Your north star</div><div class="ns-t" style="font-size:30px;margin-top:16px">What are you building toward?</div><div class="ns-why">Write your first dream below. It becomes the star everything here points to.</div>';sky(el);return}
+    var p=n.target?Math.max(0,Math.min(1,n.have/n.target)):0,sp=(window._sp||{})[n.key];
+    var when=sp?(sp.d==='not yet'||sp.d==='raise the amount'?'<div class="ns-when">Not reachable at this pace<small>raise your monthly amount below</small></div>':'<div class="ns-when">✦ '+(sp.d==='starts now'?'Starting now':'Reached by '+sp.d)+'<small>'+money(sp.a)+' a month toward it</small></div>'):'';
+    var nxt=n.kind==='debt'?'Next star: your cushion':n.kind==='cushion'?'Next: your medium and long-term dreams unlock':'Tap ★ on any goal below to make it your north star';
+    el.innerHTML='<canvas class="ns-sky"></canvas><div class="ns-k"><i>✦</i> Your north star</div><canvas class="ns-ring" id="nsRing" width="210" height="210"></canvas><div class="ns-t">'+esc(n.name)+'</div><div class="ns-a">'+n.label+'</div>'+when+'<div class="ns-why">“'+WHY[n.kind]+'”</div><div class="ns-next">'+nxt+'</div>';
+    sky(el);ring(p)};
+  function ring(p){var c=document.getElementById('nsRing');if(!c)return;var d=Math.min(3,window.devicePixelRatio||1);c.width=210*d;c.height=210*d;var x=c.getContext('2d');x.scale(d,d);var t0=performance.now();
+    (function fr(now){var k=Math.min(1,(now-t0)/1400),e=1-Math.pow(1-k,3),a=-Math.PI/2+Math.PI*2*p*e;x.clearRect(0,0,210,210);
+      x.lineWidth=12;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(105,105,88,0,7);x.stroke();
+      var g=x.createLinearGradient(20,20,190,190);g.addColorStop(0,'#fff4d6');g.addColorStop(.5,'#f3dfa6');g.addColorStop(1,'#b8913f');
+      if(p>0){x.save();x.shadowColor='rgba(243,223,166,.8)';x.shadowBlur=18;x.strokeStyle=g;x.beginPath();x.arc(105,105,88,-Math.PI/2,a);x.stroke();x.restore()}
+      /* the star travelling on the ring */
+      var sx=105+88*Math.cos(a),sy=105+88*Math.sin(a),r=9+Math.sin(now/300)*1.5;var sg=x.createRadialGradient(sx,sy,0,sx,sy,r*2.4);sg.addColorStop(0,'rgba(255,250,230,1)');sg.addColorStop(.35,'rgba(243,223,166,.7)');sg.addColorStop(1,'rgba(243,223,166,0)');x.fillStyle=sg;x.beginPath();x.arc(sx,sy,r*2.4,0,7);x.fill();
+      x.fillStyle='#fff';x.beginPath();for(var i=0;i<8;i++){var rr=i%2?2.2:6.5,aa=i*Math.PI/4-Math.PI/2;x.lineTo(sx+rr*Math.cos(aa),sy+rr*Math.sin(aa))}x.closePath();x.fill();
+      x.fillStyle='#fff';x.font='400 52px "Cormorant Garamond",serif';x.textAlign='center';x.textBaseline='middle';x.fillText(Math.round(p*100*e)+'%',105,98);
+      x.font='600 8.5px Montserrat,sans-serif';x.fillStyle='rgba(243,223,166,.8)';x.fillText('OF THE WAY',105,132);
+      if(document.getElementById('nsRing')===c)requestAnimationFrame(fr)})(t0)}
+  function sky(el){var c=el.querySelector('.ns-sky');if(!c)return;var r=el.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;var x=c.getContext('2d');x.scale(d,d);
+    var st=[];for(var i=0;i<46;i++)st.push({x:Math.random()*r.width,y:Math.random()*r.height,s:Math.random()*1.3+.3,p:Math.random()*6});
+    if(anim)cancelAnimationFrame(anim);(function fr(t){x.clearRect(0,0,r.width,r.height);st.forEach(function(q){var a=.25+.6*Math.abs(Math.sin(t/1400+q.p));x.fillStyle='rgba(255,244,214,'+a+')';x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill()});
+      if(el.isConnected&&!document.hidden)anim=requestAnimationFrame(fr);else anim=null})(0)}
+})();
+</script>
+<script>
+/* ═══ Catch every purchase as it happens ═══
+   A purchase can arrive three ways, all opening the same one-tap sheet:
+   1. an iPhone Shortcuts automation (Wallet tap or bank SMS) opens ?add=AMOUNT&m=MERCHANT or ?sms=TEXT
+   2. on Android, sharing a bank SMS to the app (share target ?text=), or MacroDroid opening ?sms=TEXT
+   3. pasting the bank SMS, or the quick-add button */
+(function(){
+  var APP='https://app.marmaroph.com/finance-tracker.html';
+  var css='.cs-bg{position:fixed;inset:0;z-index:300;background:rgba(4,7,22,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}.cs-bg.on{display:flex}'+
+  '.cs{width:100%;max-width:480px;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:linear-gradient(180deg,#18205a,#0b1233);border:1px solid rgba(243,223,166,.4);border-bottom:none;text-align:center;animation:csUp .35s cubic-bezier(.2,.8,.2,1)}'+
+  '@keyframes csUp{from{transform:translateY(100%)}to{transform:none}}'+
+  '.cs-k{font:700 9.5px Montserrat,sans-serif;letter-spacing:.28em;color:#f3dfa6;text-transform:uppercase}'+
+  '.cs-amt{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:10px 0 2px}.cs-amt span{font-family:"Cormorant Garamond",serif;font-size:28px;color:rgba(255,255,255,.6)}'+
+  '.cs-amt input{width:200px;background:none;border:none;border-bottom:1px solid rgba(243,223,166,.35);color:#fff;font:400 54px "Cormorant Garamond",serif;text-align:center;outline:none;padding:0}'+
+  '.cs-m{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:500 13px Montserrat,sans-serif;text-align:center;outline:none}'+
+  '.cs-q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#fff;margin:14px 0 10px}'+
+  '.cs-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cs-btns button{padding:14px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:600 12px Montserrat,sans-serif;cursor:pointer}'+
+  '.cs-btns button i{display:block;font-style:normal;font-size:20px;margin-bottom:4px}.cs-btns .n{border-color:rgba(159,214,235,.5)}.cs-btns .j{border-color:rgba(243,223,166,.55)}.cs-btns .s{border-color:rgba(229,154,110,.5)}'+
+  '.cs-later{margin-top:12px;background:none;border:none;color:rgba(255,255,255,.5);font:500 11px Montserrat,sans-serif;cursor:pointer}'+
+  '.cs-fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:120;width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(135deg,#f3dfa6,#b8913f);color:#0b1233;font-size:30px;line-height:58px;box-shadow:0 10px 30px rgba(212,179,102,.45);cursor:pointer}'+
+  '.ct-ways{display:flex;flex-direction:column;gap:10px}.ct-way{padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}.ct-way.best{border-color:rgba(243,223,166,.5);background:rgba(212,179,102,.07)}'+
+  '.ct-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.ct-t{font-family:"Cormorant Garamond",serif;font-size:19px;color:#fff}.ct-tag{font:700 7.5px Montserrat,sans-serif;letter-spacing:.16em;padding:4px 8px;border-radius:10px;background:rgba(212,179,102,.18);color:#f3dfa6;white-space:nowrap}'+
+  '.ct-s{font-size:11px;color:rgba(255,255,255,.6);line-height:1.55;margin-top:4px}.ct-way ol{margin:10px 0 0;padding-left:18px;font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.78)}.ct-way ol b{color:#fff}'+
+  '.ct-copy{display:flex;gap:6px;margin-top:8px;align-items:center}.ct-copy code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.3);color:#f3dfa6}'+
+  '.ct-copy button,.ct-try{padding:8px 12px;border-radius:10px;border:1px solid rgba(243,223,166,.4);background:none;color:#f3dfa6;font:600 10.5px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}'+
+  '.ct-paste{width:100%;box-sizing:border-box;min-height:70px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:400 12px Montserrat,sans-serif}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  /* read an amount and a merchant from a bank SMS, a wallet notification or "AED 45.00" */
+  var CUR={'AED':'AED','DH':'AED','DHS':'AED','USD':'$','US$':'$','$':'$','EUR':'€','€':'€','GBP':'£','£':'£','COP':'COP','AUD':'A$','SAR':'SAR','QAR':'QAR','INR':'₹','₹':'₹'};
+  window.parseSpend=function(t){t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return null;
+    if(/(credited|received|refund|deposit|salary)/i.test(t)&&!/(purchase|spent|debited|paid|payment of|transaction)/i.test(t))return {income:true};
+    var m=t.match(/(AED|DHS?|USD|US\$|EUR|GBP|COP|AUD|SAR|QAR|INR|[$€£₹])\s?([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i)||t.match(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s?(AED|DHS?|USD|EUR|GBP|COP|AUD|SAR|QAR|INR)/i);
+    var amt=null,cur='';if(m){var a=/[0-9]/.test(m[1])?m[1]:m[2];cur=/[0-9]/.test(m[1])?m[2]:m[1];amt=parseFloat(a.replace(/,/g,''))}
+    else{var n=t.match(/([0-9][0-9,]*\.[0-9]{2})/);if(n)amt=parseFloat(n[1].replace(/,/g,''))}
+    var mer='',mm=t.match(/\b(?:at|@|to|from merchant|merchant:?)\s+([A-Za-z0-9&'’.\- ]{2,40}?)(?=\s+(?:on|using|with|via|card|ref|for|avl|available|bal)\b|[.,;:]|$)/i);if(mm)mer=mm[1].trim();
+    if(!mer&&!m){var parts=t.split(/\s*\|\s*|\s*,\s*/);if(parts.length>1)mer=parts.filter(function(x){return !/[0-9]/.test(x)})[0]||''}
+    if(!(amt>0))return null;return {amt:amt,cur:CUR[(cur||'').toUpperCase()]||cur,desc:mer||'Purchase'}};
+
+  var pend=null;
+  function sheet(){var d=document.getElementById('csBg');if(d)return d;d=document.createElement('div');d.className='cs-bg';d.id='csBg';
+    d.innerHTML='<div class="cs" role="dialog" aria-label="Just spent"><div class="cs-k" id="csK">✦ Just spent</div><div class="cs-amt"><span id="csCur"></span><input id="csAmt" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>'+
+      '<input class="cs-m" id="csMer" placeholder="Where? (Carrefour, Talabat…)"><div class="cs-q">Where did this come from?</div>'+
+      '<div class="cs-btns"><button class="n" onclick="csSave(\'need\')"><i>◆</i>Need</button><button class="j" onclick="csSave(\'happy\')"><i>✦</i>Joy</button><button class="s" onclick="csSave(\'show\')"><i>◇</i>Show-off</button></div>'+
+      '<button class="cs-later" onclick="csSave(null)">Save it, I’ll sort later</button><br><button class="cs-later" style="margin-top:2px" onclick="csClose()">Cancel</button></div>';
+    d.addEventListener('click',function(e){if(e.target===d)csClose()});document.body.appendChild(d);return d}
+  window.catchSpend=function(p,src){var d=sheet();pend={src:src||'manual'};document.getElementById('csCur').textContent=Q.cur||'';
+    document.getElementById('csAmt').value=p&&p.amt?p.amt:'';document.getElementById('csMer').value=p&&p.desc&&p.desc!=='Purchase'?p.desc:'';
+    document.getElementById('csK').textContent=p&&p.amt?'✦ Just spent · caught for you':'✦ Add what you spent';d.classList.add('on');if(!(p&&p.amt))setTimeout(function(){document.getElementById('csAmt').focus()},250)};
+  window.csClose=function(){var d=document.getElementById('csBg');if(d)d.classList.remove('on')};
+  window.csSave=function(type){var a=parseFloat(document.getElementById('csAmt').value),m=document.getElementById('csMer').value.trim()||'Purchase';
+    if(!(a>0)){document.getElementById('csAmt').focus();return}
+    var now=Date.now(),dup=(Q.tx||[]).some(function(t){return t.amt===a&&t.desc===m&&t.caughtAt&&now-t.caughtAt<180000});
+    if(!dup){Q.tx.push({id:uid(),date:todayISO(),desc:m,amt:a,src:pend&&pend.src||'manual',type:type,sortedAt:type?now:undefined,caughtAt:now});sv()}
+    csClose();try{renderHome()}catch(e){}
+    toast(type?({need:'A need. Noted with love.',happy:'Joy counts. Enjoy it.',show:'Seen. Next time, ask: who is it for?'})[type]:'Saved. Sort it at your evening ritual.')};
+
+  /* arrivals from automations or the share sheet */
+  function fromUrl(){var q=new URLSearchParams(location.search),p=null,src='';
+    if(q.get('add')){p=parseSpend(q.get('add'))||{amt:parseFloat(q.get('add'))};if(q.get('m'))p.desc=q.get('m');src='wallet'}
+    else if(q.get('sms')||q.get('text')||q.get('title')){p=parseSpend([q.get('sms'),q.get('title'),q.get('text')].filter(Boolean).join(' '));src='sms';if(p&&p.income){toast('That looks like money coming in, not a purchase.');p=null}}
+    if(q.get('add')||q.get('sms')||q.get('text')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+    if(p&&p.amt>0){var go=function(){if(typeof Q!=='undefined'&&Q&&Q.tx)catchSpend(p,src);else setTimeout(go,300)};setTimeout(go,600)}
+    else if(src)setTimeout(function(){catchSpend(null,src)},600)}
+
+  /* the "track as it happens" guide, in place of the old file sync */
+  function copyBtn(t){return '<div class="ct-copy"><code>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</code><button onclick="navigator.clipboard&&navigator.clipboard.writeText(this.previousSibling.textContent);toast(\'Copied\')">Copy</button></div>'}
+  var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),tab=IOS?'ios':'android';
+  window.renderWallet=function(){var b=document.getElementById('walletBox');if(!b)return;var h='<div class="wl-tabs"><div class="chip'+(tab==='ios'?' sel':'')+'" onclick="ctTab(\'ios\')">iPhone</div><div class="chip'+(tab==='android'?' sel':'')+'" onclick="ctTab(\'android\')">Android</div><div class="chip'+(tab==='paste'?' sel':'')+'" onclick="ctTab(\'paste\')">Paste a message</div></div><div class="ct-ways">';
+    if(tab==='ios'){
+      h+='<div class="ct-way best"><div class="ct-h"><div class="ct-t">Every Apple Pay tap</div><div class="ct-tag">AUTOMATIC</div></div><div class="ct-s">The moment you pay, the app opens and asks: need, joy or show-off? One tap and it’s done.</div><ol>'+
+        '<li>Open <b>Shortcuts</b> › <b>Automation</b> › <b>＋</b> › <b>Wallet</b>. Pick your cards, choose <b>Run Immediately</b>, then <b>New Blank Automation</b>.</li>'+
+        '<li>Add the action <b>URL Encode</b> and set it to <b>Merchant</b> (from Shortcut Input).</li>'+
+        '<li>Add <b>Open URLs</b>, paste this, and replace AMOUNT with <b>Amount</b> and MERCHANT with <b>URL Encoded Text</b>:</li></ol>'+copyBtn(APP+'?add=AMOUNT&m=MERCHANT')+'</div>'+
+        '<div class="ct-way"><div class="ct-h"><div class="ct-t">Every bank SMS</div><div class="ct-tag">ANY CARD</div></div><div class="ct-s">For cards outside Apple Pay: your bank’s purchase SMS opens the same one-tap question.</div><ol>'+
+        '<li><b>Shortcuts</b> › <b>Automation</b> › <b>＋</b> › <b>Message</b>. Sender: your bank. Message contains: <b>purchase</b> (or the word your bank uses). <b>Run Immediately</b>.</li>'+
+        '<li>Add <b>URL Encode</b> on <b>Shortcut Input</b>, then <b>Open URLs</b> with this, replacing TEXT with <b>URL Encoded Text</b>:</li></ol>'+copyBtn(APP+'?sms=TEXT')+'</div>'}
+    else if(tab==='android'){
+      h+='<div class="ct-way best"><div class="ct-h"><div class="ct-t">Share the bank SMS</div><div class="ct-tag">2 TAPS</div></div><div class="ct-s">Add the Marmaroph app to your home screen once. Then long-press any purchase SMS › <b>Share</b> › <b>Marmaroph</b>. The amount and shop are read for you.</div></div>'+
+        '<div class="ct-way"><div class="ct-h"><div class="ct-t">Fully automatic</div><div class="ct-tag">AUTOMATIC</div></div><div class="ct-s">With the free app <b>MacroDroid</b>, every bank SMS or Google Wallet payment opens the one-tap question.</div><ol>'+
+        '<li>New macro › Trigger <b>SMS Received</b> (from your bank) or <b>Notification Received</b> (Google Wallet).</li>'+
+        '<li>Action <b>Open Website / HTTP GET</b> › open in browser, with this link, and tick <b>URL encode</b> for the magic text <b>[sms_message]</b> or <b>[notification]</b>:</li></ol>'+copyBtn(APP+'?sms=[sms_message]')+'</div>'}
+    else{h+='<div class="ct-way best"><div class="ct-t">Paste your bank’s message</div><div class="ct-s">Copy the purchase SMS or notification and paste it here. We read the amount and the shop.</div><textarea class="ct-paste" id="ctPaste" placeholder="Purchase of AED 45.00 at CARREFOUR on your card ending 1234"></textarea><div style="margin-top:8px;text-align:right"><button class="ct-try" onclick="ctPasteGo()">Read it ✦</button></div></div>'}
+    h+='</div><div class="ct-s" style="margin-top:12px">Try it now: <button class="ct-try" onclick="catchSpend(parseSpend(\'Purchase of '+(Q.cur||'AED ')+'45.00 at Carrefour\'),\'test\')">Test a purchase</button></div>'+
+      '<div class="ct-s" style="margin-top:10px">Have a saved file from the old wallet sync? <a href="#" style="color:#f3dfa6" onclick="document.getElementById(\'walletFile\').click();return false">Import it</a>.</div>';
+    b.innerHTML=h};
+  window.ctTab=function(t){tab=t;renderWallet()};
+  window.ctPasteGo=function(){var p=parseSpend(document.getElementById('ctPaste').value);if(!p||p.income){toast(p&&p.income?'That looks like money coming in.':'I couldn’t find an amount. Check the message.');return}catchSpend(p,'sms');document.getElementById('ctPaste').value=''};
+
+  /* quick-add button + buttons on the home view */
+  var fab=document.createElement('button');fab.className='cs-fab';fab.setAttribute('aria-label','Add what you just spent');fab.textContent='+';fab.onclick=function(){catchSpend(null,'manual')};
+  function fabShow(){var h=document.getElementById('v-home');fab.style.display=h&&h.classList.contains('active')?'block':'none'}
+  document.body.appendChild(fab);setInterval(fabShow,700);fabShow();
+  window.openAdd=function(){catchSpend(null,'manual')};
+  fromUrl();
 })();
 </script>
 </body>

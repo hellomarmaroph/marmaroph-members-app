@@ -955,7 +955,6 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
   </div>
 
-  <div id="planHome"></div>
 
   <!-- Journey | Practice tab bar (JP flag) -->
   <div class="jp-tab-bar mm-jp-only mm-jp-flex" id="jpTabBar">
@@ -1533,6 +1532,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div><b id="pgBest">0</b><span>best streak</span></div>
     <div><b id="pgLeft">30</b><span>days to go</span></div>
   </div>
+  <div id="planHome" class="pg-plan" style="margin-top:8px"></div>
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your ritual days</span></div>
   <div class="pg-cal" id="pgCal"></div>
   <div class="pg-legend"><span class="on">done</span><span class="today">today</span><span>still ahead</span></div>
@@ -1903,7 +1903,7 @@ function renderProgress(){
   for(var i=start;i<end;i++)h+='<i class="'+(S.days[i]?'on':(i===cur?'today':''))+'">'+(i+1)+'</i>';
   if(tot>30)h+='<div class="pg-more">Days '+(start+1)+' to '+end+' of your '+tot+'-day plan · window '+(Math.floor(start/30)+1)+' of '+Math.ceil(tot/30)+'</div>';
   document.getElementById('pgCal').innerHTML=h;
-  renderWorking();try{renderHome()}catch(e){}
+  renderWorking();try{renderHome()}catch(e){}try{renderPlanHome()}catch(e){}
   /* money journey from The Abundance Plan */
   var Q2={};try{Q2=JSON.parse(localStorage.getItem('ql_v2')||'{}')||{}}catch(e){}
   var cur$=Q2.cur||'$',m=function(n){return cur$+Math.round(+n||0).toLocaleString('en-US')},rows='';
@@ -2140,12 +2140,12 @@ function renderPlanStatus(){var pc=PLAN_COPY[String(S.path)];var pt=document.get
   st.textContent=S.plan?S.plan.months+'-month plan · until '+S.plan.end:'your numbers, your date';
   var nu=document.getElementById('nextUnlockTxt');if(nu)nu.textContent=S.plan?'Unlocks when your plan ends · '+S.plan.end:'Unlocks at the end of your plan'}
 function renderPlanHome(){var el=document.getElementById('planHome');if(!el)return;
-  if(!S.plan){el.innerHTML=S.path?'<div class="plan-home"><div class="ph-k">YOUR PLAN</div><div class="ph-t">How long is your journey?</div><div class="ph-s">Add your numbers and your ritual lasts as long as your plan: until you are debt-free, your cushion is full or your dream is reached.</div><div class="ph-btns" style="grid-template-columns:1fr"><button type="button" onclick="goWelcomePlan()">Build my plan \u2726</button></div></div>':'';return}
+  if(!S.plan){el.innerHTML=S.path?'<div class="plan-home"><div class="ph-k">YOUR PLAN</div><div class="ph-t">How long is your journey?</div><div class="ph-s">Add your numbers and your ritual lasts as long as your plan: until you are debt-free, your cushion is full or your dream is reached.</div><div class="ph-btns" style="grid-template-columns:1fr"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#plan\')">Build my plan \u2726</button></div></div>':'';return}
   var dn=daysDone(),T=TOTAL(),mo=Math.floor(dn/30)+1,check=dn>0&&dn%30===0;
   el.innerHTML='<div class="plan-home"><div class="ph-k">YOUR PLAN · MONTH '+mo+' OF '+S.plan.months+'</div><div class="ph-t">'+S.plan.head+' · '+S.plan.end+'</div><div class="ph-s">'+S.plan.detail+'</div>'+
     ((window.QLPlan&&QLPlan.homeTip(S.path,S.plan))?'<div class="ph-check" style="background:rgba(212,179,102,.08);border-color:rgba(212,179,102,.35)">'+QLPlan.homeTip(S.path,S.plan)+'</div>':'')+
     (check?'<div class="ph-check"><b>Monthly check-in ✦</b> Sync your wallet or scan this month\'s statement, update your balances, and see your new date.</div>':'')+
-    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#wallet\')">Sync wallet</button><button type="button" onclick="openTool(\'finance\',\'Quiet Ledger\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
+    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#wallet\')">Track spending</button><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
 function recalcPlan(){if(!S.plan||!window.QLPlan)return;var rem=QLPlan.remaining(+S.path);
   if(rem===null){goWelcomePlan();return}
   var dn=daysDone(),months=Math.max(1,Math.min(60,Math.ceil(dn/30)+rem));
@@ -2742,7 +2742,7 @@ function closeTool(){
   ov.classList.remove('open');
   var fr=document.getElementById('toolFrame');
   setTimeout(function(){fr.src='about:blank'},400);
-  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}
+  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
 }
 
 /* ── Listen for level-up from finance tracker iframe ── */
