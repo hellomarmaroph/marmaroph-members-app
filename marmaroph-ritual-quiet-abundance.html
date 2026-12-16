@@ -2145,7 +2145,7 @@ function renderPlanHome(){var el=document.getElementById('planHome');if(!el)retu
   el.innerHTML='<div class="plan-home"><div class="ph-k">YOUR PLAN · MONTH '+mo+' OF '+S.plan.months+'</div><div class="ph-t">'+S.plan.head+' · '+S.plan.end+'</div><div class="ph-s">'+S.plan.detail+'</div>'+
     ((window.QLPlan&&QLPlan.homeTip(S.path,S.plan))?'<div class="ph-check" style="background:rgba(212,179,102,.08);border-color:rgba(212,179,102,.35)">'+QLPlan.homeTip(S.path,S.plan)+'</div>':'')+
     (check?'<div class="ph-check"><b>Monthly check-in ✦</b> Sync your wallet or scan this month\'s statement, update your balances, and see your new date.</div>':'')+
-    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#wallet\')">Sync wallet</button><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
+    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#wallet\')">Track spending</button><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
 function recalcPlan(){if(!S.plan||!window.QLPlan)return;var rem=QLPlan.remaining(+S.path);
   if(rem===null){goWelcomePlan();return}
   var dn=daysDone(),months=Math.max(1,Math.min(60,Math.ceil(dn/30)+rem));

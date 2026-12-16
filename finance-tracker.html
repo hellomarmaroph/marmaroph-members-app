@@ -556,7 +556,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div id="sortCta"></div>
   <div class="row-btns">
     <button class="btn btn-ghost" onclick="openAdd()">＋ Add expense</button>
-    <button class="btn btn-ghost" style="border-color:rgba(212,179,102,.35);color:var(--gold)" onclick="document.getElementById('walletFile').click()">⟳ Sync wallet</button>
+    <button class="btn btn-ghost" style="border-color:rgba(212,179,102,.35);color:var(--gold)" onclick="document.getElementById('walletBox').scrollIntoView({behavior:'smooth',block:'start'})">⚡ Track automatically</button>
   </div>
   <input type="file" id="walletFile" accept=".txt,.csv,text/plain,text/csv" class="hide" onchange="handleWalletFile(this)">
   <div class="glass hide" id="addBox">
@@ -578,8 +578,8 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div class="subtext">your numbers set your date, and how long your ritual lasts</div>
   <div class="pl-wrap glass" id="planHere"></div>
 
-  <div class="heading">Connect your wallet</div>
-  <div class="subtext">every Apple Pay or Google Wallet tap, logged for you</div>
+  <div class="heading">Catch every purchase</div>
+  <div class="subtext">the moment you pay, one tap: need, joy or show-off</div>
   <div class="glass" id="walletBox"></div>
   <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
 
@@ -1881,6 +1881,103 @@ function initGlitterOverlay(){
     var st=[];for(var i=0;i<46;i++)st.push({x:Math.random()*r.width,y:Math.random()*r.height,s:Math.random()*1.3+.3,p:Math.random()*6});
     if(anim)cancelAnimationFrame(anim);(function fr(t){x.clearRect(0,0,r.width,r.height);st.forEach(function(q){var a=.25+.6*Math.abs(Math.sin(t/1400+q.p));x.fillStyle='rgba(255,244,214,'+a+')';x.beginPath();x.arc(q.x,q.y,q.s,0,7);x.fill()});
       if(el.isConnected&&!document.hidden)anim=requestAnimationFrame(fr);else anim=null})(0)}
+})();
+</script>
+<script>
+/* ═══ Catch every purchase as it happens ═══
+   A purchase can arrive three ways, all opening the same one-tap sheet:
+   1. an iPhone Shortcuts automation (Wallet tap or bank SMS) opens ?add=AMOUNT&m=MERCHANT or ?sms=TEXT
+   2. on Android, sharing a bank SMS to the app (share target ?text=), or MacroDroid opening ?sms=TEXT
+   3. pasting the bank SMS, or the quick-add button */
+(function(){
+  var APP='https://app.marmaroph.com/finance-tracker.html';
+  var css='.cs-bg{position:fixed;inset:0;z-index:300;background:rgba(4,7,22,.72);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center}.cs-bg.on{display:flex}'+
+  '.cs{width:100%;max-width:480px;padding:22px 18px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:linear-gradient(180deg,#18205a,#0b1233);border:1px solid rgba(243,223,166,.4);border-bottom:none;text-align:center;animation:csUp .35s cubic-bezier(.2,.8,.2,1)}'+
+  '@keyframes csUp{from{transform:translateY(100%)}to{transform:none}}'+
+  '.cs-k{font:700 9.5px Montserrat,sans-serif;letter-spacing:.28em;color:#f3dfa6;text-transform:uppercase}'+
+  '.cs-amt{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:10px 0 2px}.cs-amt span{font-family:"Cormorant Garamond",serif;font-size:28px;color:rgba(255,255,255,.6)}'+
+  '.cs-amt input{width:200px;background:none;border:none;border-bottom:1px solid rgba(243,223,166,.35);color:#fff;font:400 54px "Cormorant Garamond",serif;text-align:center;outline:none;padding:0}'+
+  '.cs-m{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:500 13px Montserrat,sans-serif;text-align:center;outline:none}'+
+  '.cs-q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#fff;margin:14px 0 10px}'+
+  '.cs-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cs-btns button{padding:14px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:600 12px Montserrat,sans-serif;cursor:pointer}'+
+  '.cs-btns button i{display:block;font-style:normal;font-size:20px;margin-bottom:4px}.cs-btns .n{border-color:rgba(159,214,235,.5)}.cs-btns .j{border-color:rgba(243,223,166,.55)}.cs-btns .s{border-color:rgba(229,154,110,.5)}'+
+  '.cs-later{margin-top:12px;background:none;border:none;color:rgba(255,255,255,.5);font:500 11px Montserrat,sans-serif;cursor:pointer}'+
+  '.cs-fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:120;width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(135deg,#f3dfa6,#b8913f);color:#0b1233;font-size:30px;line-height:58px;box-shadow:0 10px 30px rgba(212,179,102,.45);cursor:pointer}'+
+  '.ct-ways{display:flex;flex-direction:column;gap:10px}.ct-way{padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}.ct-way.best{border-color:rgba(243,223,166,.5);background:rgba(212,179,102,.07)}'+
+  '.ct-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.ct-t{font-family:"Cormorant Garamond",serif;font-size:19px;color:#fff}.ct-tag{font:700 7.5px Montserrat,sans-serif;letter-spacing:.16em;padding:4px 8px;border-radius:10px;background:rgba(212,179,102,.18);color:#f3dfa6;white-space:nowrap}'+
+  '.ct-s{font-size:11px;color:rgba(255,255,255,.6);line-height:1.55;margin-top:4px}.ct-way ol{margin:10px 0 0;padding-left:18px;font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.78)}.ct-way ol b{color:#fff}'+
+  '.ct-copy{display:flex;gap:6px;margin-top:8px;align-items:center}.ct-copy code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.3);color:#f3dfa6}'+
+  '.ct-copy button,.ct-try{padding:8px 12px;border-radius:10px;border:1px solid rgba(243,223,166,.4);background:none;color:#f3dfa6;font:600 10.5px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}'+
+  '.ct-paste{width:100%;box-sizing:border-box;min-height:70px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:400 12px Montserrat,sans-serif}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  /* read an amount and a merchant from a bank SMS, a wallet notification or "AED 45.00" */
+  var CUR={'AED':'AED','DH':'AED','DHS':'AED','USD':'$','US$':'$','$':'$','EUR':'€','€':'€','GBP':'£','£':'£','COP':'COP','AUD':'A$','SAR':'SAR','QAR':'QAR','INR':'₹','₹':'₹'};
+  window.parseSpend=function(t){t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return null;
+    if(/(credited|received|refund|deposit|salary)/i.test(t)&&!/(purchase|spent|debited|paid|payment of|transaction)/i.test(t))return {income:true};
+    var m=t.match(/(AED|DHS?|USD|US\$|EUR|GBP|COP|AUD|SAR|QAR|INR|[$€£₹])\s?([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i)||t.match(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s?(AED|DHS?|USD|EUR|GBP|COP|AUD|SAR|QAR|INR)/i);
+    var amt=null,cur='';if(m){var a=/[0-9]/.test(m[1])?m[1]:m[2];cur=/[0-9]/.test(m[1])?m[2]:m[1];amt=parseFloat(a.replace(/,/g,''))}
+    else{var n=t.match(/([0-9][0-9,]*\.[0-9]{2})/);if(n)amt=parseFloat(n[1].replace(/,/g,''))}
+    var mer='',mm=t.match(/\b(?:at|@|to|from merchant|merchant:?)\s+([A-Za-z0-9&'’.\- ]{2,40}?)(?=\s+(?:on|using|with|via|card|ref|for|avl|available|bal)\b|[.,;:]|$)/i);if(mm)mer=mm[1].trim();
+    if(!mer&&!m){var parts=t.split(/\s*\|\s*|\s*,\s*/);if(parts.length>1)mer=parts.filter(function(x){return !/[0-9]/.test(x)})[0]||''}
+    if(!(amt>0))return null;return {amt:amt,cur:CUR[(cur||'').toUpperCase()]||cur,desc:mer||'Purchase'}};
+
+  var pend=null;
+  function sheet(){var d=document.getElementById('csBg');if(d)return d;d=document.createElement('div');d.className='cs-bg';d.id='csBg';
+    d.innerHTML='<div class="cs" role="dialog" aria-label="Just spent"><div class="cs-k" id="csK">✦ Just spent</div><div class="cs-amt"><span id="csCur"></span><input id="csAmt" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>'+
+      '<input class="cs-m" id="csMer" placeholder="Where? (Carrefour, Talabat…)"><div class="cs-q">Where did this come from?</div>'+
+      '<div class="cs-btns"><button class="n" onclick="csSave(\'need\')"><i>◆</i>Need</button><button class="j" onclick="csSave(\'happy\')"><i>✦</i>Joy</button><button class="s" onclick="csSave(\'show\')"><i>◇</i>Show-off</button></div>'+
+      '<button class="cs-later" onclick="csSave(null)">Save it, I’ll sort later</button><br><button class="cs-later" style="margin-top:2px" onclick="csClose()">Cancel</button></div>';
+    d.addEventListener('click',function(e){if(e.target===d)csClose()});document.body.appendChild(d);return d}
+  window.catchSpend=function(p,src){var d=sheet();pend={src:src||'manual'};document.getElementById('csCur').textContent=Q.cur||'';
+    document.getElementById('csAmt').value=p&&p.amt?p.amt:'';document.getElementById('csMer').value=p&&p.desc&&p.desc!=='Purchase'?p.desc:'';
+    document.getElementById('csK').textContent=p&&p.amt?'✦ Just spent · caught for you':'✦ Add what you spent';d.classList.add('on');if(!(p&&p.amt))setTimeout(function(){document.getElementById('csAmt').focus()},250)};
+  window.csClose=function(){var d=document.getElementById('csBg');if(d)d.classList.remove('on')};
+  window.csSave=function(type){var a=parseFloat(document.getElementById('csAmt').value),m=document.getElementById('csMer').value.trim()||'Purchase';
+    if(!(a>0)){document.getElementById('csAmt').focus();return}
+    var now=Date.now(),dup=(Q.tx||[]).some(function(t){return t.amt===a&&t.desc===m&&t.caughtAt&&now-t.caughtAt<180000});
+    if(!dup){Q.tx.push({id:uid(),date:todayISO(),desc:m,amt:a,src:pend&&pend.src||'manual',type:type,sortedAt:type?now:undefined,caughtAt:now});sv()}
+    csClose();try{renderHome()}catch(e){}
+    toast(type?({need:'A need. Noted with love.',happy:'Joy counts. Enjoy it.',show:'Seen. Next time, ask: who is it for?'})[type]:'Saved. Sort it at your evening ritual.')};
+
+  /* arrivals from automations or the share sheet */
+  function fromUrl(){var q=new URLSearchParams(location.search),p=null,src='';
+    if(q.get('add')){p=parseSpend(q.get('add'))||{amt:parseFloat(q.get('add'))};if(q.get('m'))p.desc=q.get('m');src='wallet'}
+    else if(q.get('sms')||q.get('text')||q.get('title')){p=parseSpend([q.get('sms'),q.get('title'),q.get('text')].filter(Boolean).join(' '));src='sms';if(p&&p.income){toast('That looks like money coming in, not a purchase.');p=null}}
+    if(q.get('add')||q.get('sms')||q.get('text')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+    if(p&&p.amt>0){var go=function(){if(typeof Q!=='undefined'&&Q&&Q.tx)catchSpend(p,src);else setTimeout(go,300)};setTimeout(go,600)}
+    else if(src)setTimeout(function(){catchSpend(null,src)},600)}
+
+  /* the "track as it happens" guide, in place of the old file sync */
+  function copyBtn(t){return '<div class="ct-copy"><code>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</code><button onclick="navigator.clipboard&&navigator.clipboard.writeText(this.previousSibling.textContent);toast(\'Copied\')">Copy</button></div>'}
+  var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),tab=IOS?'ios':'android';
+  window.renderWallet=function(){var b=document.getElementById('walletBox');if(!b)return;var h='<div class="wl-tabs"><div class="chip'+(tab==='ios'?' sel':'')+'" onclick="ctTab(\'ios\')">iPhone</div><div class="chip'+(tab==='android'?' sel':'')+'" onclick="ctTab(\'android\')">Android</div><div class="chip'+(tab==='paste'?' sel':'')+'" onclick="ctTab(\'paste\')">Paste a message</div></div><div class="ct-ways">';
+    if(tab==='ios'){
+      h+='<div class="ct-way best"><div class="ct-h"><div class="ct-t">Every Apple Pay tap</div><div class="ct-tag">AUTOMATIC</div></div><div class="ct-s">The moment you pay, the app opens and asks: need, joy or show-off? One tap and it’s done.</div><ol>'+
+        '<li>Open <b>Shortcuts</b> › <b>Automation</b> › <b>＋</b> › <b>Wallet</b>. Pick your cards, choose <b>Run Immediately</b>, then <b>New Blank Automation</b>.</li>'+
+        '<li>Add the action <b>URL Encode</b> and set it to <b>Merchant</b> (from Shortcut Input).</li>'+
+        '<li>Add <b>Open URLs</b>, paste this, and replace AMOUNT with <b>Amount</b> and MERCHANT with <b>URL Encoded Text</b>:</li></ol>'+copyBtn(APP+'?add=AMOUNT&m=MERCHANT')+'</div>'+
+        '<div class="ct-way"><div class="ct-h"><div class="ct-t">Every bank SMS</div><div class="ct-tag">ANY CARD</div></div><div class="ct-s">For cards outside Apple Pay: your bank’s purchase SMS opens the same one-tap question.</div><ol>'+
+        '<li><b>Shortcuts</b> › <b>Automation</b> › <b>＋</b> › <b>Message</b>. Sender: your bank. Message contains: <b>purchase</b> (or the word your bank uses). <b>Run Immediately</b>.</li>'+
+        '<li>Add <b>URL Encode</b> on <b>Shortcut Input</b>, then <b>Open URLs</b> with this, replacing TEXT with <b>URL Encoded Text</b>:</li></ol>'+copyBtn(APP+'?sms=TEXT')+'</div>'}
+    else if(tab==='android'){
+      h+='<div class="ct-way best"><div class="ct-h"><div class="ct-t">Share the bank SMS</div><div class="ct-tag">2 TAPS</div></div><div class="ct-s">Add the Marmaroph app to your home screen once. Then long-press any purchase SMS › <b>Share</b> › <b>Marmaroph</b>. The amount and shop are read for you.</div></div>'+
+        '<div class="ct-way"><div class="ct-h"><div class="ct-t">Fully automatic</div><div class="ct-tag">AUTOMATIC</div></div><div class="ct-s">With the free app <b>MacroDroid</b>, every bank SMS or Google Wallet payment opens the one-tap question.</div><ol>'+
+        '<li>New macro › Trigger <b>SMS Received</b> (from your bank) or <b>Notification Received</b> (Google Wallet).</li>'+
+        '<li>Action <b>Open Website / HTTP GET</b> › open in browser, with this link, and tick <b>URL encode</b> for the magic text <b>[sms_message]</b> or <b>[notification]</b>:</li></ol>'+copyBtn(APP+'?sms=[sms_message]')+'</div>'}
+    else{h+='<div class="ct-way best"><div class="ct-t">Paste your bank’s message</div><div class="ct-s">Copy the purchase SMS or notification and paste it here. We read the amount and the shop.</div><textarea class="ct-paste" id="ctPaste" placeholder="Purchase of AED 45.00 at CARREFOUR on your card ending 1234"></textarea><div style="margin-top:8px;text-align:right"><button class="ct-try" onclick="ctPasteGo()">Read it ✦</button></div></div>'}
+    h+='</div><div class="ct-s" style="margin-top:12px">Try it now: <button class="ct-try" onclick="catchSpend(parseSpend(\'Purchase of '+(Q.cur||'AED ')+'45.00 at Carrefour\'),\'test\')">Test a purchase</button></div>'+
+      '<div class="ct-s" style="margin-top:10px">Have a saved file from the old wallet sync? <a href="#" style="color:#f3dfa6" onclick="document.getElementById(\'walletFile\').click();return false">Import it</a>.</div>';
+    b.innerHTML=h};
+  window.ctTab=function(t){tab=t;renderWallet()};
+  window.ctPasteGo=function(){var p=parseSpend(document.getElementById('ctPaste').value);if(!p||p.income){toast(p&&p.income?'That looks like money coming in.':'I couldn’t find an amount. Check the message.');return}catchSpend(p,'sms');document.getElementById('ctPaste').value=''};
+
+  /* quick-add button + buttons on the home view */
+  var fab=document.createElement('button');fab.className='cs-fab';fab.setAttribute('aria-label','Add what you just spent');fab.textContent='+';fab.onclick=function(){catchSpend(null,'manual')};
+  function fabShow(){var h=document.getElementById('v-home');fab.style.display=h&&h.classList.contains('active')?'block':'none'}
+  document.body.appendChild(fab);setInterval(fabShow,700);fabShow();
+  window.openAdd=function(){catchSpend(null,'manual')};
+  fromUrl();
 })();
 </script>
 </body>
