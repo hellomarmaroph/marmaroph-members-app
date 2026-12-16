@@ -59,6 +59,12 @@
     if (!k) return null;
     if (T[k] != null) return T[k];
     for (var i = 0; i < RE.length; i++) { if (RE[i][0].test(k)) return k.replace(RE[i][0], RE[i][1]).replace(/⟦([^⟧]*)⟧/g, function (_, x) { return T[x] != null ? T[x] : x; }); }
+    // Dynamic slots: the dictionary holds the sentence with empty inline tags where names or numbers go
+    var vals = [], sk = k.replace(/<([a-z]+)>([^<]*)<\/\1>/g, function (_, t, v) { vals.push(v); return '<' + t + '></' + t + '>'; });
+    if (sk !== k && T[sk] != null) {
+      var j = 0;
+      return T[sk].replace(/<([a-z]+)><\/\1>/g, function (_, t) { var v = vals[j++] || '', tv = T[v.trim()]; return '<' + t + '>' + (tv != null ? tv : v) + '</' + t + '>'; });
+    }
     return null;
   }
   // Rebuild an element's content from a translated canonical string, reusing its own inline elements (with their attributes) in order
