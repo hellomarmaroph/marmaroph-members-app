@@ -1,4 +1,4 @@
-var CACHE = 'marmaroph-v200';
+var CACHE = 'marmaroph-v201';
 
 self.addEventListener('install', function(e) {
   e.waitUntil(

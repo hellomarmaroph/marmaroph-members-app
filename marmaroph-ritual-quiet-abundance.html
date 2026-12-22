@@ -215,7 +215,7 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .pg-empty{margin:8px 18px 0;padding:14px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);font-size:11.5px;color:rgba(255,255,255,.55);text-align:center;line-height:1.5}
 
 /* Living Abundance Bowl */
-.bowl-live{margin-top:14px}
+.bowl-live{margin-top:30px!important;margin-bottom:68px!important}
 .bowl-live .bowl-fx{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1}
 .bowl-live .bowl-halo{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:bowlSpin 40s linear infinite;pointer-events:none}
 .bowl-live .bowl-halo:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(212,179,102,.18);box-shadow:0 0 40px rgba(212,179,102,.18)}
@@ -342,16 +342,16 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .sp-scene .flame{transform-origin:204px 100px;animation:spFlame 1.4s ease-in-out infinite}
 @keyframes spFlame{0%,100%{transform:scale(1,1)}50%{transform:scale(.85,1.12)}}
 .sp-scene .l4{opacity:0;transition:opacity 1.6s ease}.sp-scene[data-lv="4"] .l4{opacity:1}
-.sp-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sp-step{position:relative;text-align:left;padding:12px 11px 11px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;font-family:Montserrat,sans-serif;cursor:pointer;transition:all .35s;overflow:hidden}
-.sp-step b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:17px;margin:6px 0 3px}
-.sp-step small{display:block;font-size:10px;line-height:1.5;color:rgba(255,255,255,.55)}
-.sp-ic{font-size:18px;color:var(--gold);display:inline-block;transition:transform .5s}
-.sp-n{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.2);font:700 10px/20px Montserrat,sans-serif;text-align:center;color:rgba(255,255,255,.5);transition:all .35s}
-.sp-step.on{border-color:rgba(243,223,166,.6);background:linear-gradient(160deg,rgba(212,179,102,.2),rgba(9,14,42,.3));box-shadow:0 6px 24px rgba(212,179,102,.15)}
-.sp-step.on .sp-n{background:#d4b366;border-color:#d4b366;color:#0b1233}.sp-step.on .sp-n{font-size:0}.sp-step.on .sp-n:after{content:"✓";font-size:11px}
-.sp-step.on .sp-ic{transform:rotate(360deg) scale(1.15)}
-.sp-step.pop{animation:spPop .5s ease}@keyframes spPop{40%{transform:scale(.95)}}
+.sp-steps{display:flex;flex-direction:column;gap:0;margin-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.sp-step{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:15px 4px;border:none;border-bottom:1px solid rgba(255,255,255,.07);background:none;color:#fff;font-family:Montserrat,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-box{position:relative;flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(212,179,102,.55);margin-top:1px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.sp-box svg{position:absolute;inset:3px;fill:none;stroke:#0b1233;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s ease .1s}
+.sp-txt b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;line-height:1.2;transition:color .3s}
+.sp-txt small{display:block;font-size:11px;line-height:1.55;color:rgba(255,255,255,.55);margin-top:3px}
+.sp-step.on .sp-box{background:linear-gradient(135deg,#f3dfa6,#b8913f);border-color:transparent;box-shadow:0 0 18px rgba(212,179,102,.5)}
+.sp-step.on .sp-box svg{stroke-dashoffset:0}
+.sp-step.on .sp-txt b{color:#f3dfa6}.sp-step.on .sp-txt small{color:rgba(255,255,255,.42)}
+.sp-step.pop .sp-box{animation:spPop .5s ease}@keyframes spPop{40%{transform:scale(1.25)}}
 .sp-sit{display:none;margin:16px 18px 0;padding:20px 16px;border-radius:24px;background:linear-gradient(170deg,rgba(212,179,102,.12),rgba(9,14,42,.5));border:1px solid rgba(243,223,166,.4);text-align:center}
 .sp-sit.on{display:block;animation:lxIn .5s ease}
 .sp-sit-c{position:relative;width:200px;height:200px;margin:0 auto}.sp-sit-c svg{position:absolute;inset:0}
@@ -612,7 +612,7 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .hub-ql .hql-in{position:relative;z-index:2;padding:17px 15px;height:100%;background:linear-gradient(180deg,rgba(11,16,38,.15),rgba(11,16,38,.0) 40%,rgba(11,16,38,.75))}
 
 /* round framed step images */
-.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:14px auto 34px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
+.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:26px auto 58px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
 .orb::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:orbSpin 60s linear infinite}
 .orb::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #d4b366;box-shadow:0 0 0 5px rgba(212,179,102,.08),0 0 34px rgba(212,179,102,.28),inset 0 0 22px rgba(0,0,0,.35);pointer-events:none}
 .orb .orb-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0b1834}
@@ -1393,45 +1393,12 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- the corner comes to life as she sets it up -->
   <div class="sp-build">
     <div class="sp-build-h"><div><div class="sp-k">Build your corner</div><div class="sp-t" id="spBuildT">0 of 4 · let's begin</div></div><svg class="sp-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle id="spRingArc" cx="22" cy="22" r="18" fill="none" stroke="url(#spg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 113.1" transform="rotate(-90 22 22)"/><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs><text id="spRingTx" x="22" y="26" text-anchor="middle" font-size="11" fill="#fff" font-family="Montserrat">0</text></svg></div>
-    <div class="sp-scene" id="spScene" data-lv="0">
-      <svg viewBox="0 0 320 190" aria-hidden="true">
-        <defs><radialGradient id="spGlow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="rgba(243,223,166,.55)"/><stop offset="1" stop-color="rgba(243,223,166,0)"/></radialGradient></defs>
-        <ellipse class="l4" cx="160" cy="118" rx="150" ry="70" fill="url(#spGlow)"/>
-        <!-- 1 · the spot: room corner and desk drawn in gold line -->
-        <g class="l1 draw" fill="none" stroke="#d4b366" stroke-width="1.4" stroke-linecap="round">
-          <path d="M40 18 L160 50 L280 18"/><path d="M160 50 L160 176"/>
-          <path d="M70 118 L160 98 L250 118 L160 140 Z"/><path d="M84 121 L84 170 M236 121 L236 170 M160 140 L160 176"/>
-          <path d="M110 70 L110 34 L140 42 L140 78" opacity=".7"/>
-        </g>
-        <!-- 2 · clutter that leaves -->
-        <g class="clutter" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2">
-          <rect class="c1" x="96" y="104" width="22" height="14" rx="1" transform="rotate(-12 107 111)"/>
-          <rect class="c2" x="186" y="100" width="18" height="24" rx="1" transform="rotate(15 195 112)"/>
-          <path class="c3" d="M140 112 q10 -10 22 0 q-6 8 -22 0z"/>
-          <rect class="c4" x="212" y="112" width="16" height="10" rx="1" transform="rotate(-6 220 117)"/>
-        </g>
-        <!-- 3 · intentional elements: plant, bowl, candle -->
-        <g class="l3" fill="none" stroke="#f3dfa6" stroke-width="1.4" stroke-linecap="round">
-          <path d="M108 112 l6 -2 l2 10 l-10 2 z"/><path d="M111 110 c-6 -16 -14 -20 -18 -22 M112 110 c2 -18 8 -24 12 -26 M111 110 c-12 -6 -18 -4 -22 0"/>
-          <path d="M148 112 q12 12 24 0" /><path d="M148 112 h24"/><circle cx="156" cy="109" r="1.6" fill="#f3dfa6"/><circle cx="163" cy="108" r="1.6" fill="#f3dfa6"/>
-          <path d="M200 116 v-14 h8 v14"/><path class="flame" d="M204 100 c-3 -4 -1 -8 0 -10 c1 2 4 6 0 10z" fill="#ffe3a1" stroke="none"/>
-        </g>
-      </svg>
-      <canvas class="sp-scene-fx" id="spSceneFx"></canvas>
-    </div>
     <div class="sp-steps" id="spSteps">
-      <button class="sp-step" data-i="0" onclick="spCheck(0)"><span class="sp-ic">◎</span><span class="sp-n">1</span><b>Choose a spot</b><small>Desk, shelf or a table corner. Ideally the far-left corner from your door, your wealth corner.</small></button>
-      <button class="sp-step" data-i="1" onclick="spCheck(1)"><span class="sp-ic">✧</span><span class="sp-n">2</span><b>Clear it</b><small>Remove everything that doesn't belong. Bills, receipts, clutter: out.</small></button>
-      <button class="sp-step" data-i="2" onclick="spCheck(2)"><span class="sp-ic">❦</span><span class="sp-n">3</span><b>Add one intention</b><small>A candle, a plant or your Abundance Bowl. Just one, chosen on purpose.</small></button>
-      <button class="sp-step" data-i="3" onclick="spSit()"><span class="sp-ic">◡</span><span class="sp-n">4</span><b>Sit for two minutes</b><small>Arrive in it. Tap to start a guided two minutes of breath.</small></button>
+      <button class="sp-step" data-i="0" onclick="spCheck(0)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Choose a spot</b><small>A desk, shelf or table corner. Ideally the far-left corner from your door: your wealth corner.</small></span></button>
+      <button class="sp-step" data-i="1" onclick="spCheck(1)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Clear it</b><small>Remove everything that doesn’t belong. Bills, receipts, clutter: out.</small></span></button>
+      <button class="sp-step" data-i="2" onclick="spCheck(2)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Add one intention</b><small>A candle, a plant or your Abundance Bowl. Just one, chosen on purpose.</small></span></button>
+      <button class="sp-step" data-i="3" onclick="spCheck(3)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Sit in it for two minutes</b><small>Phone down. Just arrive in your corner.</small></span></button>
     </div>
-  </div>
-
-  <!-- two quiet minutes in her corner -->
-  <div class="sp-sit" id="spSit">
-    <div class="sp-sit-c"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle id="spSitArc" cx="100" cy="100" r="88" fill="none" stroke="#d4b366" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 553" transform="rotate(-90 100 100)"/></svg>
-      <div class="sp-breath" id="spBreath"></div><div class="sp-sit-in"><b id="spSitT">2:00</b><span id="spSitW">breathe in</span></div></div>
-    <button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="spSitEnd(false)">Finish early</button>
   </div>
 
   <!-- her analysis -->
@@ -2569,13 +2536,12 @@ function spMotes(){var c=document.getElementById('spMotes');if(!c||_spM.run)retu
 function spKey(){return 'qa_spck_'+new Date().toISOString().slice(0,10)}
 function spState(){try{return JSON.parse(localStorage.getItem(spKey())||'[0,0,0,0]')}catch(e){return[0,0,0,0]}}
 function spRender(anim){var st=spState(),n=st.filter(Boolean).length,lv=0;for(var i=0;i<4;i++){if(st[i])lv=i+1;else break}
-  var sc=document.getElementById('spScene');if(!sc)return;sc.setAttribute('data-lv',lv);
+  if(!document.getElementById('spSteps'))return;
   document.querySelectorAll('#spSteps .sp-step').forEach(function(b,i){b.classList.toggle('on',!!st[i])});
   var arc=document.getElementById('spRingArc');if(arc)arc.setAttribute('stroke-dasharray',(113.1*n/4).toFixed(1)+' 113.1');document.getElementById('spRingTx').textContent=n;
   document.getElementById('spBuildT').textContent=['0 of 4 · let\u2019s begin','1 of 4 · your spot is chosen','2 of 4 · cleared and calm','3 of 4 · it holds your intention','Your corner is alive ✦'][n];
   document.getElementById('spGo').classList.toggle('ready',n===4);
-  if(anim&&lv===1){sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go')}
-  if(anim&&n===4)spBurst()}
+}
 function spCheck(i){var st=spState();st[i]=st[i]?0:1;try{localStorage.setItem(spKey(),JSON.stringify(st))}catch(e){}
   var b=document.querySelector('#spSteps .sp-step[data-i="'+i+'"]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
   if(st[i])chime(st.filter(Boolean).length===4);spRender(!!st[i])}
