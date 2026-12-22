@@ -90,7 +90,16 @@ function renderCats(){var el=document.getElementById('catBreak');if(!el)return;v
       var bar=['need','happy','show','auto','none'].filter(function(ty){return x.ty[ty]}).map(function(ty){return '<i style="width:'+(x.ty[ty]/x.amt*w)+'%;background:'+COL[ty]+'"></i>'}).join('');
       var top=x.items.slice().sort(function(a,b){return b.amt-a.amt}).slice(0,5).map(function(t){return '<div><span>'+E(t.desc)+'</span><span>'+money(t.amt)+'</span></div>'}).join('');
       return '<div class="cb-row" onclick="this.classList.toggle(\'open\')"><div class="i">'+s[1]+'</div><div class="n">'+s[2]+'<small>'+x.n+' purchase'+(x.n>1?'s':'')+'</small></div><div class="a">'+money(x.amt)+'<small>'+Math.round(x.amt/tot*100)+'%</small></div><div class="cb-bar">'+bar+'</div><div class="cb-list">'+top+'</div></div>'}).join('')}
-var _home=window.renderHome;window.renderHome=function(){_home.apply(this,arguments);try{renderCats()}catch(e){console.error(e)}};
+/* inside "Where it went so far": each feeling opens into its categories */
+var TN={need:['Need','◆'],happy:['Joy','✦'],show:['Show-off','◇'],auto:['Autopilot','○'],none:['Not sorted yet','·']};
+function renderInside(){var el=document.getElementById('monthShare');if(!el)return;var old=document.getElementById('subInside');if(old)old.remove();var list=txFor(monthKey());if(!list.length)return;
+  var by={};list.forEach(function(t){var ty=t.type||'none',k=subOf(t);by[ty]=by[ty]||{tot:0,s:{}};by[ty].tot+=t.amt;by[ty].s[k]=(by[ty].s[k]||0)+t.amt});
+  var h='<div id="subInside" style="margin-top:14px"><div class="flbl" style="margin:0 0 8px">Inside each one</div>';
+  ['need','happy','show','auto','none'].forEach(function(ty){var g=by[ty];if(!g)return;var ks=Object.keys(g.s).sort(function(a,b){return g.s[b]-g.s[a]});
+    h+='<div style="padding:10px 12px;border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.035);border-left:3px solid '+COL[ty]+'"><div style="display:flex;justify-content:space-between;font-size:12.5px;color:#fff;font-weight:600"><span>'+TN[ty][1]+' '+TN[ty][0]+'</span><span style="color:#f3dfa6">'+money(g.tot)+'</span></div>'+
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+ks.map(function(k){return '<span style="padding:5px 9px;border-radius:12px;background:rgba(255,255,255,.06);font-size:10.5px;color:rgba(255,255,255,.85)">'+BY[k][1]+' '+BY[k][2]+' · <b style="color:#fff">'+money(g.s[k])+'</b></span>'}).join('')+'</div></div>'});
+  el.insertAdjacentHTML('beforeend',h+'</div>')}
+var _home=window.renderHome;window.renderHome=function(){_home.apply(this,arguments);try{renderCats();renderInside()}catch(e){console.error(e)}};
 
 /* statements: imported purchases get their category too */
 var _imp=window.importToSort;window.importToSort=function(){var n=Q.tx.length;_imp.apply(this,arguments);for(var i=n;i<Q.tx.length;i++){var t=Q.tx[i];if(!t.sub)t.sub=guess(t.desc);if(NEED_SUBS[t.sub])t.type='need'}sv();try{renderHome()}catch(e){}};
