@@ -1513,7 +1513,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="dci-q">Today I felt in control of my money</div>
     <div class="dci-opts" data-f="ctrl"><button data-v="1">Not at all</button><button data-v="2">A little</button><button data-v="3">Mostly</button><button data-v="4">Fully</button></div>
     <div class="dci-q">Today my spending came from</div>
-    <div class="dci-opts" data-f="src"><button data-v="need">Need</button><button data-v="joy">Joy</button><button data-v="show">Show-off</button><button data-v="none">I spent nothing</button></div>
+    <div class="dci-opts" data-f="src"><button data-v="need">Need</button><button data-v="joy">Joy</button><button data-v="show">Show-off</button><button data-v="auto">Autopilot</button><button data-v="none">I spent nothing</button></div>
     <textarea class="refl-ta" id="dciNote" rows="2" placeholder="One line about today (optional)"></textarea>
     <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="openTool('finance','The Abundance Plan','#add')">＋ Add what I spent today</button>
   </div>
@@ -2410,8 +2410,9 @@ function renderWorking(){var el=document.getElementById('pgWorking');if(!el)retu
   else if(score>-.4){t='You are holding steady.';sub='Your feelings about money are stable'+(c1>=3?' and you feel mostly in control.':'.')+' Steady is how quiet abundance grows. Keep showing up.'}
   else{t='These days feel heavier.';sub='That is part of the journey, not a sign it is failing. Revisit your Abundance Plan, play this week’s meditation, and write to your Ritual Sister.'}
   if(showEarly>showRecent&&showEarly)sub+=' Your show-off spending is falling.';
+  var autoE=first.filter(function(r){return r.src==='auto'}).length,autoR=last.filter(function(r){return r.src==='auto'}).length;if(autoE>autoR&&autoE)sub+=' Fewer days on autopilot: you are spending on purpose.';
   el.innerHTML='<div class="pg-verdict"><div class="vt">'+t+'</div><div class="vs">'+sub+'</div></div><canvas class="pg-spark" id="pgSpark"></canvas>'+
-    '<div class="pg-mini"><div><b>'+calm+'</b><span>calm days</span></div><div><b>'+(c1?Math.round(c1/4*100):0)+'%</b><span>in control lately</span></div><div><b>'+show+'</b><span>show-off days</span></div></div>'+
+    '<div class="pg-mini"><div><b>'+calm+'</b><span>calm days</span></div><div><b>'+(c1?Math.round(c1/4*100):0)+'%</b><span>in control lately</span></div><div><b>'+(show+L.filter(function(r){return r.src==='auto'}).length)+'</b><span>show-off or autopilot days</span></div></div>'+
     '<div class="pg-notes">'+L.filter(function(r){return r.note}).slice(-3).reverse().map(function(r){return '<div><small>Day '+(r.day+1)+'</small>'+srEsc(r.note)+'</div>'}).join('')+'</div>';
   var c=document.getElementById('pgSpark'),dpr=Math.min(3,window.devicePixelRatio||1),W=c.getBoundingClientRect().width,H=110;c.width=W*dpr;c.height=H*dpr;var x=c.getContext('2d');x.scale(dpr,dpr);
   function line(key,max,col,fill){var pts=L.map(function(r,i){return[14+(W-28)*(L.length>1?i/(L.length-1):.5),H-16-(H-32)*((r[key]||0)-1)/(max-1)]}).filter(function(p,i){return L[i][key]>0});if(!pts.length)return;
