@@ -50,10 +50,12 @@ function drawPick(){var opts=srcOptions(cur.type);if(cur.pm&&!opts.some(function
 
 /* ── reading several files, one after the other ── */
 window.handleImportFile=function(input){var fs=[].slice.call(input.files||[]);input.value='';if(!fs.length)return;
-  fs.forEach(function(f){queue.push({file:f,type:cur.type,pm:cur.pm})});next()};
+  fs.forEach(function(f){var seen=(Q.stmts||[]).filter(function(x){return x.name===f.name&&x.size===f.size})[0];
+    if(seen){batch.push({name:f.name,type:cur.type,pm:cur.pm,rows:[],err:'already imported on '+seen.on+' ('+seen.n+' purchases)',size:f.size});drawList();return}
+    queue.push({file:f,type:cur.type,pm:cur.pm})});next()};
 function next(){if(busy||!queue.length){if(!busy)window._stCard=false;return}busy=queue.shift();window._stCard=busy.type==='credit';importedExpenses=[];processImportFile(busy.file)}
 var _status=window.setImportStatus;window.setImportStatus=function(msg,cls){_status(msg,cls);if(busy&&cls==='is-err'){batch.push({name:busy.file.name,type:busy.type,pm:busy.pm,rows:[],err:msg});busy=null;drawList();next()}};
-window.renderImportPreview=function(){if(busy){batch.push({name:busy.file.name,type:busy.type,pm:busy.pm,rows:(importedExpenses||[]).slice()});busy=null}
+window.renderImportPreview=function(){if(busy){batch.push({name:busy.file.name,size:busy.file.size,type:busy.type,pm:busy.pm,rows:(importedExpenses||[]).slice()});busy=null}
   _status('','');drawList();next()};
 
 /* what to leave out so nothing counts twice */
@@ -65,9 +67,11 @@ function classify(st){var keep=[],skip=[];st.rows.forEach(function(r){var d=Stri
   else keep.push(r)});return {keep:keep,skip:skip}}
 
 /* dates: day/month first unless it can only be month/day, or she uses US dollars */
-function sDate(s){s=String(s||'').trim();var m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
-  m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){var a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;var us=/^(US\$|\$)/.test(Q.cur||'');var d,mo;
-    if(a>12){d=a;mo=b}else if(b>12){d=b;mo=a}else if(us){mo=a;d=b}else{d=a;mo=b}return y+'-'+pad(mo)+'-'+pad(d)}
+/* day/month or month/day: decided from the statement itself (a 13+ in either place settles it); day/month when it can't tell */
+function fmtOf(st){if(st.fmt)return st.fmt;var dm=0,md=0;st.rows.forEach(function(r){var m=String(r.dt||'').match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-]\d{2,4}/);if(m){if(+m[1]>12)dm++;if(+m[2]>12)md++}});st.fmt=md>dm?'md':'dm';return st.fmt}
+function sDate(s,fmt){s=String(s||'').trim();var m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
+  m=s.match(/(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/);if(m){var a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;var d,mo;
+    if(a>12){d=a;mo=b}else if(b>12){d=b;mo=a}else if(fmt==='md'){mo=a;d=b}else{d=a;mo=b}return y+'-'+pad(mo)+'-'+pad(d)}
   return walletDate(s)}
 
 function stName(st){if(!st.pm)return st.type==='credit'?'Credit card':'My bank account';var m=M().filter(function(x){return x.id===st.pm})[0];return m?m.name:'Card'}
@@ -75,16 +79,16 @@ function drawList(){var all=[],skipN=0,skipAmt=0,reasons={};
   var h='';if(batch.length)h+='<div class="st-k">Your statements</div><div class="st-list">'+batch.map(function(st,i){var c=classify(st),tot=c.keep.reduce(function(s,r){return s+r.amt},0);
     c.keep.forEach(function(r){all.push({r:r,st:st})});c.skip.forEach(function(x){skipN++;skipAmt+=x.r.amt;reasons[x.why]=1});
     var opts=srcOptions(st.type);
-    return '<div class="st-it"><div class="ic">'+IC[st.type]+'</div><div class="n">'+E(st.name)+'<small>'+(st.err?'⚠️ couldn\u2019t read this file':c.keep.length+' purchases'+(c.skip.length?' · '+c.skip.length+' left out':''))+'</small>'+
+    return '<div class="st-it"><div class="ic">'+IC[st.type]+'</div><div class="n">'+E(st.name)+'<small>'+(st.err?(/already imported/.test(st.err)?'✓ '+st.err+' · nothing to add':'⚠️ couldn\u2019t read this file'):c.keep.length+' purchases'+(c.skip.length?' · '+c.skip.length+' left out':''))+'</small>'+
       '<select data-i="'+i+'">'+(st.type==='bank'?'<option value="">🏦 My bank account</option>':'')+opts.map(function(o){return '<option value="'+o.id+'"'+(o.id===st.pm?' selected':'')+'>'+(st.type==='credit'?'💳 ':'🏧 ')+E(o.name)+'</option>'}).join('')+(st.type==='credit'&&!opts.length?'<option value="">💳 Credit card</option>':'')+'</select></div>'+
       '<div class="r">'+money(tot)+'<button data-x="'+i+'" aria-label="Remove">✕</button></div></div>'}).join('')+'</div>';
   if(all.length){var tot=all.reduce(function(s,x){return s+x.r.amt},0),cards=batch.filter(function(b){return b.type==='credit'}).length;
     h+='<div class="st-sum"><div><b>'+batch.length+'</b><small>statements</small></div><div><b>'+all.length+'</b><small>purchases</small></div><div><b>'+money(tot)+'</b><small>total</small></div></div>';
     if(skipN)h+='<div class="st-skip">✦ '+skipN+' line'+(skipN>1?'s':'')+' left out ('+money(skipAmt)+'): '+Object.keys(reasons).join(', ')+'. That way nothing is counted twice.</div>';
-    h+='<div class="st-k">Preview</div>'+all.slice(0,25).map(function(x){return '<div class="st-row"><span>'+E(x.r.desc)+'</span><b>'+money(x.r.amt)+'</b><small>'+sDate(x.r.dt)+' · '+IC[x.st.type]+' '+E(stName(x.st))+'</small></div>'}).join('')+
+    h+='<div class="st-k">Preview</div>'+all.slice(0,25).map(function(x){return '<div class="st-row"><span>'+E(x.r.desc)+'</span><b>'+money(x.r.amt)+'</b><small>'+sDate(x.r.dt,fmtOf(x.st))+' · '+IC[x.st.type]+' '+E(stName(x.st))+'</small></div>'}).join('')+
       (all.length>25?'<div class="subtext" style="text-align:center;font-size:10px;margin-top:6px">+'+(all.length-25)+' more</div>':'');
     if(cards&&!batch.some(function(b){return b.type==='bank'}))h+='<div class="subtext" style="font-size:10.5px;margin-top:10px">Tip: add your bank statement too, for debit card and cash spending.</div>'}
-  else if(batch.length)h+='<div class="st-skip">No purchases found yet. Try the CSV version of the statement if the PDF can\u2019t be read.</div>';
+  else if(batch.length)h+=batch.every(function(b){return /already imported/.test(b.err||'')})?'<div class="st-skip">✓ Already in your plan. Nothing new to add: only add a statement when a new month arrives.</div>':'<div class="st-skip">No purchases found yet. Try the CSV version of the statement if the PDF can\u2019t be read.</div>';
   list.innerHTML=h;document.getElementById('importPreview').innerHTML='';
   document.getElementById('importActions').style.display=all.length?'block':'none';
   var btn=document.querySelector('#importActions .btn');if(btn)btn.textContent='Add '+all.length+' purchases to my sort ✦';
@@ -93,11 +97,13 @@ function drawList(){var all=[],skipN=0,skipAmt=0,reasons={};
 
 /* ── adding them: tied to the card, and not duplicating purchases already caught ── */
 window.importToSort=function(){var n=0,dup=0,have={},seen={};Q.tx.forEach(function(t){var k=t.date+'|'+String(t.desc).toLowerCase()+'|'+t.amt;have[k]=(have[k]||0)+1});
-  batch.forEach(function(st){classify(st).keep.forEach(function(r){var d=sDate(r.dt),k=d+'|'+String(r.desc).toLowerCase()+'|'+r.amt;seen[k]=(seen[k]||0)+1;if(seen[k]<=(have[k]||0))return;/* same ride twice in a day is two rides */
+  batch.forEach(function(st){var fm=fmtOf(st);classify(st).keep.forEach(function(r){var d=sDate(r.dt,fm),k=d+'|'+String(r.desc).toLowerCase()+'|'+r.amt;seen[k]=(seen[k]||0)+1;if(seen[k]<=(have[k]||0))return;/* same ride twice in a day is two rides */
     var near=Q.tx.some(function(t){return Math.abs(t.amt-r.amt)<.01&&t.src!=='bank'&&t.src!=='card'&&Math.abs(new Date(t.date)-new Date(d))<=3*864e5});if(near){dup++;return}
     var m=st.pm?M().filter(function(x){return x.id===st.pm})[0]:null;
     Q.tx.push({id:uid(),date:d,desc:r.desc,amt:r.amt,src:st.type==='credit'?'card':'bank',type:null,pm:m?m.id:undefined,method:'card',stmt:st.name,fx:r.fx||undefined});n++})});
-  sv();batch=[];queue=[];drawList();toast(n+' purchases added'+(dup?' · '+dup+' already caught':'')+' ✦');goHome();if(n)setTimeout(startSort,500)};
+  var on=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});Q.stmts=Q.stmts||[];
+  batch.forEach(function(st){if(st.err||!st.rows.length)return;var k=classify(st).keep,ds=k.map(function(r){return sDate(r.dt,fmtOf(st))}).sort();Q.stmts.push({name:st.name,size:st.size,pm:st.pm,type:st.type,on:on,n:k.length,from:ds[0],to:ds[ds.length-1]})});
+  Q.stmts=Q.stmts.slice(-60);sv();batch=[];queue=[];drawList();goHome();setTimeout(function(){if(window.apJump)apJump('spend','freeBar');else if(window.apTab)apTab('spend');toast(n+' purchases added'+(dup?' · '+dup+' already caught':'')+' ✦ Your plan and month are updated')},200)};
 
 /* from the card form: open with this card's statements already loading */
 window.stImportFiles=function(fs,type,pm){showView('v-import');cur.type=type;cur.pm=pm;drawPick();fs.forEach(function(f){queue.push({file:f,type:type,pm:pm})});next();

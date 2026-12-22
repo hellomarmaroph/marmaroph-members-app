@@ -50,6 +50,9 @@
   function ym(m){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   /* spending the ledger already knows: last full month, else this month */
+  /* inside The Abundance Plan: move to the right tab; from the ritual: open the plan at that tab */
+  function goAct(a){if(window.apTab&&document.getElementById('v-home')&&typeof showView==='function'){if(a==='import')showView('v-import');else{showView('v-home');if(window.apJump)apJump('spend','freeBar');else apTab('spend')}return}
+    if(window.openTool)openTool('finance','The Abundance Plan',a==='import'?'#import':'#wallet')}
   function ledgerSpend(q){if(!q||!q.tx||!q.tx.length)return 0;var by={};q.tx.forEach(function(t){var k=(t.date||'').slice(0,7);if(k)by[k]=(by[k]||0)+(+t.amt||0)});
     var ks=Object.keys(by).sort();if(!ks.length)return 0;var now=new Date(),cur=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');var k=ks.filter(function(x){return x<cur}).pop()||ks.pop();return Math.round(by[k])}
 
@@ -210,7 +213,7 @@
     var sl=el.querySelector('[data-r]');if(sl)sl.oninput=function(){var k=sl.dataset.r;st[k]=+sl.value;upd()};
     el.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){var a=b.dataset.act;
       if(a==='add'){st.debts.push({name:'',balance:'',rate:'',minPay:''});draw(el,onSave)}
-      else if(a==='import'||a==='wallet'){save(el,null,true);el._keep=true;el._editing=true;if(window.openTool)openTool('finance','The Abundance Plan',a==='import'?'#import':'#wallet')}
+      else if(a==='import'||a==='wallet'){save(el,null,true);el._keep=true;el._editing=true;goAct(a)}
       else if(a==='save'){var r=el._r||compute();if(!r.ok){var res=el.querySelector('[data-o=res]');res.scrollIntoView({behavior:'smooth',block:'center'});res.animate&&res.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});return}
         var p=save(el,r,false);el._editing=false;if(onSave)onSave(p);summary(el,p,st.level,onSave)}}});
     upd();
@@ -238,7 +241,7 @@
       '<div class="pf-btns"><button type="button" class="pf-b" data-act="import">Scan a bank statement</button><button type="button" class="pf-b" data-act="wallet">Track my spending</button></div>'+
       '<button type="button" class="pf-edit" data-act="edit">Edit my plan</button></div>';
     el.querySelector('[data-act=edit]').onclick=function(){el._editing=true;render(el,level,p,onSave)};
-    el.querySelectorAll('[data-act=import],[data-act=wallet]').forEach(function(b){b.onclick=function(){if(window.openTool)openTool('finance','The Abundance Plan',b.dataset.act==='import'?'#import':'#wallet')}});
+    el.querySelectorAll('[data-act=import],[data-act=wallet]').forEach(function(b){b.onclick=function(){goAct(b.dataset.act)}});
   }
   /* monthly check-in: recompute the remaining months from the ledger's latest numbers */
   function remaining(level){var q=ql();if(!q)return null;
