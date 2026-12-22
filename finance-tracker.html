@@ -2025,10 +2025,11 @@ function initGlitterOverlay(){
     toast(type?({need:'A need. Noted with love.',happy:'Joy counts. Enjoy it.',show:'Seen. Next time, ask: who is it for?',auto:'Caught. Awareness is the first cut.'})[type]:'Saved. Sort it at your evening ritual.')};
 
   /* arrivals from automations or the share sheet */
-  function fromUrl(){window._qsRaw=location.search;var q=new URLSearchParams(location.search),p=null,src='';
+  /* private by design: links use #sms=… so the purchase text never leaves the phone (the part after # is not sent to any server). Old ?sms= links still work. */
+  function fromUrl(){var hs=/^#(sms|text|add|title)=/.test(location.hash)?location.hash.slice(1):'';window._qsRaw=hs?'?'+hs:location.search;var q=new URLSearchParams(window._qsRaw),p=null,src='';
     if(q.get('add')){p=parseSpend(q.get('add'))||{amt:parseFloat(q.get('add'))};if(q.get('m'))p.desc=q.get('m');src='wallet'}
     else if(q.get('sms')||q.get('text')||q.get('title')){p=parseSpend([q.get('sms'),q.get('title'),q.get('text')].filter(Boolean).join(' '));src='sms';if(p&&p.income){toast('That looks like money coming in, not a purchase.');p=null}}
-    if(q.get('add')||q.get('sms')||q.get('text')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
+    if(q.get('add')||q.get('sms')||q.get('text')||q.get('title')){try{history.replaceState(null,'',location.pathname+(hs?'':location.hash))}catch(e){}}
     if(p&&p.amt>0){var go=function(){if(typeof Q!=='undefined'&&Q&&Q.tx)catchSpend(p,src);else setTimeout(go,300)};setTimeout(go,600)}
     else if(src)setTimeout(function(){catchSpend(null,src)},600)}
 
@@ -2072,6 +2073,8 @@ function initGlitterOverlay(){
   document.body.appendChild(fab);setInterval(fabShow,700);fabShow();
   window.openAdd=function(){catchSpend(null,'manual')};
   fromUrl();
+  /* if the app is already open, a new #sms= link only changes the hash: catch that too */
+  window.addEventListener('hashchange',function(){if(/^#(sms|text|add|title)=/.test(location.hash))fromUrl()});
   if(location.hash==='#add')setTimeout(function(){var go=function(){if(typeof Q!=='undefined'&&Q&&Q.tx)catchSpend(null,'manual');else setTimeout(go,300)};go()},700);
 })();
 </script>
@@ -2203,6 +2206,7 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   '.cx-copy{display:flex;gap:8px;align-items:center;margin-top:8px}.cx-copy code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:9px 10px;border-radius:10px;background:rgba(0,0,0,.3);color:#f3dfa6}'+
   '.cx-copy button{padding:9px 14px;border-radius:10px;border:none;font:700 11px Montserrat,sans-serif;color:#21160a;background:linear-gradient(135deg,#f6e3ad,#d4ae5e 55%,#a37a2e);cursor:pointer}'+
   '.cx-note{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(246,227,173,.35);font-size:11.5px;color:rgba(255,255,255,.7);line-height:1.6}'+
+  '.cx-adv{margin-top:16px}.cx-adv summary{cursor:pointer;list-style:none;font:600 11.5px Montserrat,sans-serif;color:#f3dfa6;padding:6px 0}.cx-adv summary::-webkit-details-marker{display:none}.cx-adv summary:before{content:"＋ "}.cx-adv[open] summary:before{content:"－ "}'+
   '.cx-foot{display:flex;flex-direction:column;gap:10px;margin-top:20px}'+
   '.cx-card{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;margin-bottom:10px;border:1px solid transparent;background:linear-gradient(165deg,#1a2257,#0f1540) padding-box,linear-gradient(150deg,rgba(246,227,173,.5),rgba(212,174,94,.2)) border-box}'+
   '.cx-card .ic{font-size:22px}.cx-card .t{flex:1}.cx-card b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:18px;color:#fff}.cx-card small{font-size:10.5px;color:rgba(255,255,255,.55)}'+
@@ -2219,7 +2223,7 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
         'Search and add <em>Text</em>. In it, tap <em>Amount</em>, type a space and the word <em>at</em>, then tap <em>Merchant</em>.',
         'Search and add <em>URL Encode</em>. It uses your Text by itself.',
         'Search and add <em>Open URLs</em>. Paste the link below, then at its end tap <em>URL Encoded Text</em>. Tap <em>Done</em>.'],
-      link:APP+'?sms='},
+      link:APP+'#sms='},
     sms:{ic:'💬',name:'Bank text message (SMS)',sample:'Purchase of AED 45.00 at CARREFOUR on your card ending 1234',
       ios:['Open <b>Shortcuts</b> › <em>Automation</em> › <em>+</em> › <em>Message</em>.',
         'Tap <em>Sender</em> and choose your bank. Choose <em>Run Immediately</em> › <em>Next</em> › <em>Create New Shortcut</em>.',
@@ -2228,7 +2232,7 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
       android:['Add the Marmaroph app to your home screen (Chrome menu › <em>Add to home screen</em>).',
         'When your bank texts you about a purchase, <b>press and hold the message</b> › <em>Share</em> › <em>Marmaroph</em>.',
         'That\u2019s it: the amount and the shop are read for you. <em>Want it fully automatic?</em> Use the <em>App notification</em> option with your Messages app.'],
-      link:APP+'?sms='},
+      link:APP+'#sms='},
     email:{ic:'✉︎',name:'Bank email',sample:'Your card was used for AED 120.00 at Zara Dubai Mall',
       ios:['In your bank app, turn on <em>email alerts for card purchases</em>.',
         'Open <b>Shortcuts</b> › <em>Automation</em> › <em>+</em> › <em>Email</em>. Tap <em>Sender</em> and add your bank\u2019s email. Choose <em>Run Immediately</em> › <em>Next</em> › <em>Create New Shortcut</em>.',
@@ -2236,16 +2240,21 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
         'Add <em>Open URLs</em>, paste the link below, then at its end tap <em>URL Encoded Text</em>. Tap <em>Done</em>.'],
       android:['In your bank app, turn on <em>email alerts for card purchases</em>.',
         'Then follow the <em>App notification</em> steps and choose your <b>Gmail</b> (or email) app as the app to listen to.'],
-      link:APP+'?sms='},
+      link:APP+'#sms='},
     notif:{ic:'🔔',name:'Bank app notification',sample:'You spent AED 68.00 at Talabat',
       ios:null,
       android:['Install the free app <b>MacroDroid</b> from the Play Store and open it.',
         'Tap <em>Add Macro</em> › <em>Triggers +</em> › <em>Notification</em> › <em>Notification Received</em> › choose your <b>bank app</b> (or Google Wallet, Samsung Wallet, Messages, Gmail). Allow notification access when asked.',
-        'Tap <em>Actions +</em> › <em>Applications</em> › <em>Open Website / HTTP GET</em> › <em>Open in browser</em>. Paste the link below, tap <em>…</em> to add <em>[notification]</em> at its end, and tick <em>URL encode</em>.',
+        'Tap <em>Actions +</em> › <em>Applications</em> › <em>Open Website / HTTP GET</em>. Paste the link below and add <em>{not_title} {notification}</em> at its end (or tap <em>…</em> and pick them). Tick <em>URL encode</em>.',
+        'In your phone\u2019s <em>Settings › Apps › MacroDroid › Battery</em>, choose <em>Unrestricted</em> so it keeps working in the background.',
         'Name it "Marmaroph" and save. Every purchase notification now opens your one-tap sort.'],
-      link:APP+'?sms='},
+      link:APP+'#sms='},
     gwallet:{ic:'💳',name:'Google Wallet / Samsung Wallet',on:'android',sample:'Google Pay: AED 32.50 at Starbucks',
       steps:null,alias:'notif'},
+    remind:{ic:'✦',name:'No setup: just remind me',sample:null,
+      steps:['Right after you pay, tap the gold <em>+</em>: amount, shop, and one swipe. About 5 seconds.',
+        'Forgot? Every evening, <em>Today\u2019s Sort</em> in your ritual asks what you spent today.',
+        'Once a month, upload your bank statement (PDF or CSV) and anything you missed is caught.'],link:null},
     cash:{ic:'💵',name:'Cash',sample:null,
       steps:['No setup. When you pay in cash, tap the gold <em>+</em> and choose <em>Cash</em>.',
         'Taking cash out of an ATM is not spending yet: we note it, and you log each cash purchase as you make it.'],link:null}
@@ -2262,13 +2271,14 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   function cxDraw(){var d=bg(),h='<div class="cx">';
     if(S.step===0){h+=top(0)+'<div class="cx-k">Connect my spending · 1 of 3</div><div class="cx-t">Which phone do you use?</div><div class="cx-s">We\u2019ll show you only the steps for yours.</div><div class="cx-opts">'+
       opt('ios','📱','iPhone','Apple','cxPhone(\'ios\')')+opt('android','🤖','Android','Samsung, Pixel, others','cxPhone(\'android\')')+'</div>'}
-    else if(S.step===1){var isI=S.phone==='ios';h+=top(1)+'<div class="cx-k">Connect my spending · 2 of 3</div><div class="cx-t">How do you usually pay, or hear about a purchase?</div><div class="cx-s">Pick the one you use most. You can add more later.</div><div class="cx-opts">'+
-      (isI?opt('','💳','Apple Pay','Paying with your iPhone or Apple Watch','cxRoute(\'applewallet\')'):opt('','💳','Google or Samsung Wallet','Paying with your phone','cxRoute(\'gwallet\')'))+
-      opt('','🔔','Bank app notification','A pop-up from your bank app','cxRoute(\'notif\')')+
-      opt('','💬','Text message (SMS)','Your bank texts you','cxRoute(\'sms\')')+
-      opt('','✉︎','Email','Your bank emails you','cxRoute(\'email\')')+
-      opt('','💵','Cash','Paying with notes and coins','cxRoute(\'cash\')')+
-      opt('','?','I\u2019m not sure','We\u2019ll suggest the easiest','cxRoute(\''+(isI?'applewallet':'notif')+'\')')+'</div>'+
+    else if(S.step===1){var isI=S.phone==='ios';h+=top(1)+'<div class="cx-k">Connect my spending · 2 of 3</div><div class="cx-t">'+(isI?'The easiest way on iPhone':'The easiest way on Android')+'</div><div class="cx-s">'+(isI?'Apple Pay can open Marmaroph by itself, using Apple\u2019s own Shortcuts app. Nothing extra to install.':'No setup needed. A 5-second tap when you pay, a gentle check in your evening ritual, and your statement once a month.')+'</div><div class="cx-opts one">'+
+      (isI?opt('','💳','Apple Pay, automatic','Recommended · about 2 minutes, once','cxRoute(\'applewallet\')')+opt('','✦','No setup: just remind me','Tap + when you pay · evening check · monthly statement','cxRoute(\'remind\')')
+          :opt('','✦','No setup: just remind me','Recommended · tap + when you pay · evening check','cxRoute(\'remind\')'))+
+      opt('','💵','I pay in cash','Log it in 5 seconds','cxRoute(\'cash\')')+'</div>'+
+      '<details class="cx-adv"><summary>Advanced: automatic from texts, emails'+(isI?'':', wallets or bank notifications')+'</summary><div class="cx-opts" style="margin-top:12px">'+
+      (isI?'':opt('','💳','Google or Samsung Wallet','Uses the MacroDroid app','cxRoute(\'gwallet\')')+opt('','🔔','Bank app notification','Uses the MacroDroid app','cxRoute(\'notif\')'))+
+      opt('','💬','Bank text (SMS)',isI?'Shortcuts automation':'Share the text to Marmaroph','cxRoute(\'sms\')')+
+      opt('','✉︎','Bank email',isI?'Shortcuts automation':'Uses the MacroDroid app','cxRoute(\'email\')')+'</div></details>'+
       '<button class="cs-later" style="margin-top:14px" onclick="S_back()">← Back</button>'}
     else{var R=ROUTES[S.route],isI=S.phone==='ios',steps=R.steps||(isI?R.ios:R.android),title=R.name;
       h+=top(2)+'<div class="cx-k">Connect my spending · 3 of 3 · '+(isI?'iPhone':'Android')+'</div><div class="cx-t">'+title+'</div>';
@@ -2276,24 +2286,25 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
         opt('','💳','Add your card to Apple Wallet','Then every Apple Pay purchase is caught by itself','cxRoute(\'applewallet\')')+
         opt('','💬','Turn on text alerts in your bank app','Then follow the SMS steps','cxRoute(\'sms\')')+
         opt('','✉︎','Turn on email alerts in your bank app','Then follow the email steps','cxRoute(\'email\')')+'</div>'}
-      else{h+='<div class="cx-s">'+(S.route==='cash'?'Simple and quick.':'About two minutes, once. After that it works by itself.')+'</div><div class="cx-steps">'+
+      else{h+='<div class="cx-s">'+(S.route==='cash'||S.route==='remind'?'Simple and quick.':'About two minutes, once. After that it works by itself.')+'</div><div class="cx-steps">'+
         steps.map(function(t,i){return '<div class="cx-st"><span class="n">'+(i+1)+'</span><div class="t">'+t+'</div></div>'}).join('')+'</div>';
-        if(R.link)h+='<div class="cx-copy"><code>'+R.link+'</code><button onclick="cxCopy(\''+R.link+'\',this)">Copy link</button></div>';
+        if(R.link)h+='<div class="cx-copy"><code>'+R.link+'</code><button onclick="cxCopy(\''+R.link+'\',this)">Copy link</button></div>'+
+          '<div class="cx-note">🔒 <b>Private.</b> Only the amount and the shop are read. They stay on your phone: nothing is sent to Marmaroph or anyone else, and no card numbers are ever saved.'+(S.route==='notif'&&!isI?' MacroDroid can see your notifications, so only install it if you\u2019re comfortable with that.':'')+'</div>';
         h+='<div class="cx-foot">'+(R.sample?'<button class="btn btn-ghost" onclick="cxTest()">Test it with a pretend purchase</button>':'')+
-          '<button class="btn btn-primary" onclick="cxDone()">'+(S.route==='cash'?'Got it ✦':'I\u2019ve set it up ✦')+'</button></div>'}
+          '<button class="btn btn-primary" onclick="cxDone()">'+(S.route==='cash'||S.route==='remind'?'Got it ✦':'I\u2019ve set it up ✦')+'</button></div>'}
       h+='<button class="cs-later" style="margin-top:14px" onclick="S_back()">← Choose another way</button>'}
     d.innerHTML=h+'</div>';d.scrollTop=0}
   window.S_back=function(){S.step=Math.max(0,S.step-1);cxDraw()};
   window.cxCopy=function(t,b){try{navigator.clipboard.writeText(t);b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy link'},1600)}catch(e){prompt('Copy this link',t)}};
   window.cxTest=function(){var R=ROUTES[S.route];cxClose();catchSpend(parseSpend(R.sample),'test')};
-  window.cxDone=function(){Q.connections=Q.connections||[];var key=S.phone+':'+S.route;if(Q.connections.indexOf(key)<0)Q.connections.push(key);sv();cxClose();renderWallet();toast(S.route==='cash'?'Cash: tap + and choose Cash':'Connected ✦ Your next purchase lands in Today\u2019s Sort')};
+  window.cxDone=function(){Q.connections=Q.connections||[];var key=S.phone+':'+S.route;if(Q.connections.indexOf(key)<0)Q.connections.push(key);sv();cxClose();renderWallet();toast(S.route==='cash'?'Cash: tap + and choose Cash':S.route==='remind'?'Lovely. Tap + when you pay ✦':'Connected ✦ Your next purchase lands in Today\u2019s Sort')};
   window.cxRemove=function(k){Q.connections=(Q.connections||[]).filter(function(x){return x!==k});sv();renderWallet()};
 
   /* the Spending tab: connected ways first, then the guide */
   window.renderWallet=function(){var b=document.getElementById('walletBox');if(!b||!Q)return;var C=Q.connections||[],h='';
     C.forEach(function(k){var p=k.split(':'),R=ROUTES[p[1]]||{};h+='<div class="cx-card"><span class="ic">'+(p[1]==='notif'?'🔔':R.ic||'✦')+'</span><div class="t"><b>'+(p[1]==='notif'&&p[0]==='android'?'Notifications & wallets':R.name)+'</b><small>'+(p[0]==='ios'?'iPhone':'Android')+'</small></div><span class="cx-on">ON</span><button class="in-x" onclick="cxRemove(\''+k+'\')" aria-label="Remove">×</button></div>'});
     h+='<button class="btn btn-primary" style="width:100%" onclick="cxOpen()">'+(C.length?'＋ Connect another way':'✦ Connect my spending')+'</button>'+
-      '<div class="ct-s" style="margin-top:10px;text-align:center">Apple or Google Wallet, bank texts, emails or notifications. Three questions, about two minutes.</div>'+
+      '<div class="ct-s" style="margin-top:10px;text-align:center">Three quick questions. Most members need no setup at all. 🔒 Your purchases stay on your phone.</div>'+
       '<div class="cx-opts" style="margin-top:14px"><button class="cx-o" onclick="catchSpend(null,\'manual\',\'cash\')"><span class="ic">💵</span><b>Paid with cash</b><small>Log it in 5 seconds</small></button>'+
       '<button class="cx-o" onclick="showView(\'v-import\')"><span class="ic">📄</span><b>Monthly statement</b><small>Upload a PDF or CSV</small></button></div>';
     b.innerHTML=h};
