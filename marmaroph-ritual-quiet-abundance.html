@@ -1469,7 +1469,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <div style="text-align:center"><div style="font-size:20px;font-weight:300;color:var(--sky)" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)" id="bLabel">TAP TO START</div></div>
     </div>
     <p style="font-size:11px;color:rgba(255,255,255,.35);margin-top:8px">3 cycles · vagus nerve activation</p>
-    <p style="font-size:11px;color:var(--gold-light);margin-top:6px">🔊 Turn your sound on, tap the circle and close your eyes. The voice guides you.</p>
+    <p style="font-size:11px;color:var(--gold-light);margin-top:6px">🔊 Turn your sound on, tap the circle and close your eyes. The sound guides you: it rises as you breathe in, rests while you hold, and sinks as you breathe out.</p>
   </div>
   <div class="sec-title" style="font-size:18px;margin-top:20px">Today's affirmation</div>
   <div class="glass-card">
@@ -2643,40 +2643,46 @@ function saveBowl(){if((document.getElementById('bowlOffering')||{}).value)bowlD
 
 /* ── Breathing ── */
 var bOn=false;
-/* breathing guide for closed eyes: a calm voice says each phase, a bell marks it,
-   and a breath-like swell rises on the in-breath and falls on the out-breath.
-   Pitched for phone speakers (they cannot play deep bass). */
-var _bs={nodes:null,voice:null};
-function bsVoice(){if(_bs.voice!==null)return _bs.voice;var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[],pick=null;
-  ['Samantha','Karen','Moira','Tessa','Serena','Google UK English Female','Google US English','Microsoft Aria','Microsoft Jenny'].some(function(n){pick=v.filter(function(x){return x.name.indexOf(n)===0})[0];return !!pick});
-  if(!pick)pick=v.filter(function(x){return /^en/i.test(x.lang)&&/female|woman/i.test(x.name)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null;
-  if(v.length)_bs.voice=pick;return pick}
-if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){_bs.voice=null;bsVoice()};
-function bsSay(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);var v=bsVoice();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-GB';u.rate=.78;u.pitch=1;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
+/* breathing guide for closed eyes: no voice, only a warm low sound.
+   It grows and brightens as she breathes in, rests while she holds,
+   and sinks slowly as she breathes out. A soft singing bowl opens and closes it.
+   Tones sit low but keep gentle harmonics so phone speakers can still play them. */
+var _bs={nodes:null};
+function bsSay(){}/* the spoken guide is retired: the sound itself guides */
+function bsReverb(ac){var len=ac.sampleRate*3.2,ir=ac.createBuffer(2,len,ac.sampleRate);for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}var cv=ac.createConvolver();cv.buffer=ir;return cv}
+function bsBowl(ac,dest,f,vol){var t=ac.currentTime;[[1,1],[2.01,.35],[2.76,.22],[5.4,.06]].forEach(function(p){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*p[0];
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*p[1],t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+7);o.connect(g).connect(dest);o.start(t);o.stop(t+7.2)})}
+function bsBuild(ac){var out=ac.createGain();out.gain.value=2.1;var rv=bsReverb(ac),wet=ac.createGain(),dry=ac.createGain();wet.gain.value=.55;dry.gain.value=.6;
+  out.connect(dry).connect(ac.destination);out.connect(rv).connect(wet).connect(ac.destination);
+  var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;lp.Q.value=.4;var pg=ac.createGain();pg.gain.value=0;lp.connect(pg).connect(out);
+  /* a soft open chord: A2 · E3 · A3 · C#4, each voice slightly detuned so it breathes */
+  var oscs=[];[[110,'sine',.55],[110.6,'triangle',.18],[164.8,'sine',.32],[220,'sine',.28],[219.3,'triangle',.08],[277.2,'sine',.10]].forEach(function(v){var o=ac.createOscillator(),g=ac.createGain();o.type=v[1];o.frequency.value=v[0];g.gain.value=v[2];o.connect(g).connect(lp);o.start();oscs.push(o)});
+  /* a slow sway, like water */
+  var lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.18;lg.gain.value=.015;lfo.connect(lg).connect(pg.gain);lfo.start();
+  /* a very quiet breath of air underneath */
+  var len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0),b0=0;for(var i=0;i<len;i++){b0=.995*b0+(Math.random()*2-1)*.05;d[i]=b0}
+  var ns=ac.createBufferSource();ns.buffer=buf;ns.loop=true;var nf=ac.createBiquadFilter();nf.type='lowpass';nf.frequency.value=380;var ng=ac.createGain();ng.gain.value=0;ns.connect(nf).connect(ng).connect(out);ns.start();
+  return {out:out,lp:lp,pg:pg,ng:ng,oscs:oscs,lfo:lfo,ns:ns}}
 function breathSound(phase,secs){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();var ac=_ac,t=ac.currentTime;
-  if(!_bs.nodes){var len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0),b0=0,b1=0,b2=0;
-      for(var i=0;i<len;i++){var w=Math.random()*2-1;b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0526;d[i]=(b0+b1+b2+w*.1848)*.18}
-    var src=ac.createBufferSource();src.buffer=buf;src.loop=true;var bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=600;bp.Q.value=.7;var g=ac.createGain();g.gain.value=0;
-    var pad=ac.createOscillator(),pad2=ac.createOscillator(),pg=ac.createGain();pad.type='triangle';pad2.type='sine';pad.frequency.value=330;pad2.frequency.value=495;pg.gain.value=0;
-    pad.connect(pg);pad2.connect(pg);pg.connect(ac.destination);src.connect(bp).connect(g).connect(ac.destination);src.start();pad.start();pad2.start();_bs.nodes={g:g,bp:bp,pad:pad,pad2:pad2,pg:pg}}
-  var n=_bs.nodes;[n.g.gain,n.bp.frequency,n.pg.gain,n.pad.frequency,n.pad2.frequency].forEach(function(p){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t)});
-  if(phase==='in'){n.g.gain.linearRampToValueAtTime(.16,t+secs);n.bp.frequency.exponentialRampToValueAtTime(1100,t+secs);n.pg.gain.linearRampToValueAtTime(.06,t+secs*.6);n.pad.frequency.linearRampToValueAtTime(440,t+secs);n.pad2.frequency.linearRampToValueAtTime(660,t+secs)}
-  else if(phase==='hold'){n.g.gain.linearRampToValueAtTime(.03,t+1);n.pg.gain.linearRampToValueAtTime(.045,t+1)}
-  else if(phase==='out'){n.g.gain.linearRampToValueAtTime(.13,t+.5);n.g.gain.linearRampToValueAtTime(.0001,t+secs);n.bp.frequency.exponentialRampToValueAtTime(350,t+secs);n.pg.gain.linearRampToValueAtTime(.0001,t+secs);n.pad.frequency.linearRampToValueAtTime(330,t+secs);n.pad2.frequency.linearRampToValueAtTime(495,t+secs)}
-  else{n.g.gain.linearRampToValueAtTime(0,t+.4);n.pg.gain.linearRampToValueAtTime(0,t+.4)}
-  if(phase!=='stop'){var f=phase==='in'?880:phase==='hold'?659.25:587.33;[1,2.76].forEach(function(m,k){var o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=f*m;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(k?.03:.13,t+.01);og.gain.exponentialRampToValueAtTime(.0001,t+(k?.8:2.6));o.connect(og).connect(ac.destination);o.start(t);o.stop(t+2.7)})}
-  if(navigator.vibrate&&phase!=='stop')navigator.vibrate(phase==='in'?[40]:phase==='hold'?[20,80,20]:[60]);
+  if(!_bs.nodes)_bs.nodes=bsBuild(ac);var n=_bs.nodes;
+  [n.pg.gain,n.lp.frequency,n.ng.gain].forEach(function(p){if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(t);else{p.cancelScheduledValues(t);p.setValueAtTime(Math.max(p.value,.0001),t)}});
+  if(phase==='begin'){bsBowl(ac,n.out,196,.09);n.pg.gain.linearRampToValueAtTime(.05,t+3);n.lp.frequency.linearRampToValueAtTime(380,t+3)}
+  else if(phase==='in'){n.pg.gain.linearRampToValueAtTime(.16,t+secs*.85);n.lp.frequency.linearRampToValueAtTime(950,t+secs);n.ng.gain.linearRampToValueAtTime(.05,t+secs)}
+  else if(phase==='hold'){n.pg.gain.linearRampToValueAtTime(.12,t+2);n.lp.frequency.exponentialRampToValueAtTime(700,t+secs);n.ng.gain.linearRampToValueAtTime(.012,t+1.5)}
+  else if(phase==='out'){n.pg.gain.linearRampToValueAtTime(.05,t+secs);n.lp.frequency.linearRampToValueAtTime(380,t+secs);n.ng.gain.linearRampToValueAtTime(.035,t+1.5);n.ng.gain.linearRampToValueAtTime(.0001,t+secs)}
+  else if(phase==='end'){bsBowl(ac,n.out,174.6,.09);n.pg.gain.linearRampToValueAtTime(.0001,t+6);n.ng.gain.linearRampToValueAtTime(.0001,t+2)}
+  else{n.pg.gain.linearRampToValueAtTime(.0001,t+1.2);n.ng.gain.linearRampToValueAtTime(.0001,t+.8)}
 }catch(e){}}
 /* tap once to start, tap again to stop; it also stops when she leaves the step */
 var _bt=[];function bLater(f,ms){var id=setTimeout(f,ms);_bt.push(id);return id}function bEvery(f,ms){var id=setInterval(f,ms);_bt.push(id);return id}
 function startBreath(){if(bOn){stopBreath(true);return}bOn=true;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();_ac.resume()}catch(e){}
-  var l=document.getElementById('bLabel');if(l)l.textContent='TAP TO STOP';bsSay('Close your eyes. Follow my voice.');bLater(function(){runCycle(0)},3200)}
+  var l=document.getElementById('bLabel');if(l)l.textContent='TAP TO STOP';breathSound('begin');bLater(function(){runCycle(0)},4200)}
 function stopBreath(byTap){var was=bOn;bOn=false;_bt.forEach(function(id){clearTimeout(id);clearInterval(id)});_bt=[];
   try{breathSound('stop')}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
   var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
   if(ring){ring.style.transition='transform .6s ease';ring.style.transform='scale(1)'}if(cnt)cnt.textContent='4';if(lbl)lbl.textContent=was&&byTap?'PAUSED · TAP TO START':'TAP TO START'}
 function runCycle(r){if(!bOn)return;
-  if(r>=3){breathSound('stop');bsSay('Slowly open your eyes. You are here.');bLater(function(){chime(true)},1600);document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
+  if(r>=3){breathSound('end');document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
   var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
   ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;breathSound('in',4);bsSay(r===0?'Breathe in through your nose':'Breathe in');
   var t1=bEvery(function(){i--;cnt.textContent=i>0?i:''},1000);
