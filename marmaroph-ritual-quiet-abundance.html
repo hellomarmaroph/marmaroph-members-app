@@ -375,6 +375,27 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .sp-go{transition:box-shadow .6s,transform .3s}.sp-go.ready{box-shadow:0 0 0 1px rgba(243,223,166,.7),0 0 34px rgba(243,223,166,.45);animation:spPulse 2.4s ease-in-out infinite}
 @keyframes spPulse{50%{transform:scale(1.02)}}
 @media (prefers-reduced-motion:reduce){.sp-compass .rot,.sp-breath,.sp-cta:after,.sp-go.ready,.sp-scene .flame{animation:none}}
+/* Today's sort inside the ritual */
+.ds-wrap{margin:8px 14px 0}
+.ds-count{text-align:center;font:700 9px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ds-stage{position:relative;height:250px;margin:0 6px;touch-action:none}
+.ds-h{position:absolute;font:700 9px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.25;transition:opacity .2s;pointer-events:none}
+.ds-h.up{top:2px;left:50%;transform:translateX(-50%);color:#d2aef0}.ds-h.down{bottom:2px;left:50%;transform:translateX(-50%);color:#b3c8ee}
+.ds-h.left{left:0;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;margin-left:8px;color:#7fd8cb}
+.ds-h.right{right:0;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;margin-right:8px;color:#e6ad85}
+.ds-card{position:absolute;left:34px;right:34px;top:26px;bottom:26px;border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  background:linear-gradient(165deg,#1d265e,#10164a) padding-box,linear-gradient(150deg,rgba(246,227,173,.7),rgba(163,122,46,.25) 45%,rgba(246,227,173,.55)) border-box;border:1px solid transparent;box-shadow:0 22px 40px -18px rgba(0,0,0,.8),0 0 30px -10px rgba(212,174,94,.35)}
+.ds-card.back{transform:translateY(8px) scale(.95);opacity:.45;cursor:default;box-shadow:none}
+.ds-date{font:700 9px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.ds-name{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;margin-top:6px;line-height:1.15}
+.ds-amt{font-family:'Cormorant Garamond',serif;font-size:34px;color:#f3dfa6;margin-top:4px}
+.ds-q{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:10px;line-height:1.5}
+.ds-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ds-btns button{padding:9px 2px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:rgba(255,255,255,.03);color:#fff;font:600 10px Montserrat,sans-serif;cursor:pointer}
+.ds-btns button span{display:block;font-size:15px;color:var(--c);margin-bottom:2px}
+.ds-done,.ds-empty{padding:18px 16px;border-radius:20px;text-align:center;border:1px solid rgba(246,227,173,.25);background:rgba(255,255,255,.03)}
+.ds-dt{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff}.ds-ds{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:6px;line-height:1.7}
+.ds-empty{font-size:11.5px;color:rgba(255,255,255,.6)}
 /* Progress bar */
 .progress-wrap{margin:0 18px;position:relative;z-index:4}
 .progress-meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
@@ -1489,6 +1510,10 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
   </div>
 
+  <div class="sec-title" style="font-size:18px;margin-top:26px">Today's Sort</div>
+  <div class="sec-title-sub">swipe ← need · → joy · ↑ show-off · ↓ autopilot</div>
+  <div class="ds-wrap" id="dsBox"></div>
+
   <div class="sec-title" style="font-size:18px;margin-top:22px">Today's Lesson</div>
   <div id="todayLesson"></div>
 
@@ -1727,7 +1752,7 @@ function sv(){
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===4){_ds.done=[];renderDailySort()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -2579,6 +2604,43 @@ function spAnalysis(){var el=document.getElementById('spAn');if(!el)return;var r
     var t0=performance.now();(function sw(n){var k=(n-t0)/1800;if(k>1)return;var p=.5+.28*Math.sin(k*Math.PI*2);aftI.style.clipPath='inset(0 0 0 '+(p*100)+'%)';bar.style.left=(p*100)+'%';requestAnimationFrame(sw)})(t0)}}
 function spOpen(){spCompassDraw();spRender(false);spAnalysis();setTimeout(spMotes,80);var tip=document.getElementById('spDirTip');if(tip)tip.textContent='Tap the compass to find your money corner ✦'}
 
+/* ═══ Today's sort, inside the ritual: swipe each expense left, right, up or down ═══
+   Reads and writes the same saved data as The Abundance Plan. */
+var DS_T={need:{l:'Need',c:'#2fa69a',dir:'←'},happy:{l:'Joy',c:'#c98458',dir:'→'},show:{l:'Show-off',c:'#b07ad6',dir:'↑'},auto:{l:'Autopilot',c:'#6f8fc4',dir:'↓'}};
+function dsQ(){try{return JSON.parse(localStorage.getItem('ql_v2')||'null')}catch(e){return null}}
+function dsSave(Q){try{localStorage.setItem('ql_v2',JSON.stringify(Q))}catch(e){}}
+function dsMoney(Q,n){return (Q&&Q.cur||'')+(+n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}
+var _ds={done:[]};
+function renderDailySort(){var el=document.getElementById('dsBox');if(!el)return;var Q=dsQ();
+  var deck=Q&&Q.tx?Q.tx.filter(function(t){return !t.type}):[];
+  if(!Q||!Q.tx){el.innerHTML='<div class="ds-empty">Open The Abundance Plan once and your spending will be sorted here every day.</div>';return}
+  if(!deck.length){var today=new Date().toISOString().slice(0,10),sorted=Q.tx.filter(function(t){return t.type&&t.date===today});
+    el.innerHTML='<div class="ds-done"><div class="ds-dt">'+(_ds.done.length?'All sorted ✦':'Nothing waiting to sort')+'</div><div class="ds-ds">'+(_ds.done.length?dsSummary(Q,_ds.done):sorted.length?dsSummary(Q,sorted):'Spent something today? Add it and sort it right here.')+'</div>'+
+      '<button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#add\')">＋ Add what I spent today</button></div>';return}
+  var t=deck[0];
+  el.innerHTML='<div class="ds-count">'+deck.length+' to sort</div><div class="ds-stage"><div class="ds-h up">↑ Show-off</div><div class="ds-h left">← Need</div><div class="ds-h right">Joy →</div><div class="ds-h down">↓ Autopilot</div>'+
+    (deck[1]?'<div class="ds-card back"></div>':'')+
+    '<div class="ds-card" id="dsCard"><div class="ds-date">'+new Date(t.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+'</div><div class="ds-name">'+String(t.desc||'Purchase').replace(/</g,'&lt;')+'</div><div class="ds-amt">'+dsMoney(Q,t.amt)+'</div><div class="ds-q">Need it, love it, show it, or didn\u2019t really decide?</div></div></div>'+
+    '<div class="ds-btns">'+['need','show','auto','happy'].map(function(k){return '<button onclick="dsPick(\''+k+'\')" style="--c:'+DS_T[k].c+'"><span>'+DS_T[k].dir+'</span>'+DS_T[k].l+'</button>'}).join('')+'</div>';
+  dsDrag(document.getElementById('dsCard'))}
+function dsSummary(Q,list){var r={need:0,happy:0,show:0,auto:0};list.forEach(function(t){if(r[t.type]!=null)r[t.type]+=t.amt});
+  return Object.keys(r).filter(function(k){return r[k]>0}).map(function(k){return '<span style="color:'+DS_T[k].c+'">●</span> '+DS_T[k].l+' '+dsMoney(Q,r[k])}).join(' · ')}
+function dsPick(type,fromDrag){var Q=dsQ();if(!Q)return;var t=Q.tx.filter(function(x){return !x.type})[0];if(!t)return;
+  var c=document.getElementById('dsCard'),v={need:[-600,0],happy:[600,0],show:[0,-600],auto:[0,600]}[type];
+  if(c&&!fromDrag){c.style.transition='transform .35s ease,opacity .35s';c.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+(v[0]*.04)+'deg)';c.style.opacity=0}
+  t.type=type;t.sortedAt=Date.now();dsSave(Q);_ds.done.push({type:type,amt:t.amt});
+  if(type==='need'||type==='happy')chime();else if(navigator.vibrate)navigator.vibrate(15);
+  setTimeout(renderDailySort,fromDrag?250:330)}
+function dsDrag(el){if(!el)return;var sx=0,sy=0,dx=0,dy=0,on=false,st=el.parentNode,H={left:st.querySelector('.ds-h.left'),right:st.querySelector('.ds-h.right'),up:st.querySelector('.ds-h.up'),down:st.querySelector('.ds-h.down')};
+  function hint(){var ax=Math.abs(dx),ay=Math.abs(dy);H.left.style.opacity=dx<-30&&ax>ay?1:.25;H.right.style.opacity=dx>30&&ax>ay?1:.25;H.up.style.opacity=dy<-30&&ay>ax?1:.25;H.down.style.opacity=dy>30&&ay>ax?1:.25}
+  el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;dx=dy=0;on=true;el.style.transition='none'});
+  el.addEventListener('pointermove',function(e){if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+dx*.06+'deg)';hint()});
+  function end(){if(!on)return;on=false;var ax=Math.abs(dx),ay=Math.abs(dy),type=null;
+    if(ax>ay&&ax>70)type=dx<0?'need':'happy';else if(ay>ax&&ay>70)type=dy<0?'show':'auto';
+    if(type){var v={need:[-600,0],happy:[600,0],show:[0,-600],auto:[0,600]}[type];el.style.transition='transform .3s ease,opacity .3s';el.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+(v[0]*.04)+'deg)';el.style.opacity=0;dsPick(type,true)}
+    else{el.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';el.style.transform='';Object.keys(H).forEach(function(k){H[k].style.opacity=.25})}}
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+
 function toggleCk(el){el.classList.toggle('checked');if(el.classList.contains('checked'))chime();var dot=el.querySelector('.ck-dot');if(dot)dot.style.color=el.classList.contains('checked')?'#0a0e27':'transparent'}
 function saveBowl(){if((document.getElementById('bowlOffering')||{}).value)bowlDrop();var t=document.getElementById('bowlOffering').value.trim();if(!t)return;S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block'}
 
@@ -2973,7 +3035,7 @@ function closeTool(){
   ov.classList.remove('open');
   var fr=document.getElementById('toolFrame');
   setTimeout(function(){fr.src='about:blank'},400);
-  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-r1').classList.contains('active'))spAnalysis()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
+  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-r4').classList.contains('active'))renderDailySort()}catch(e){}try{if(document.getElementById('s-r1').classList.contains('active'))spAnalysis()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
 }
 
 /* ── Listen for level-up from finance tracker iframe ── */
