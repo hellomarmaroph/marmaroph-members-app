@@ -91,7 +91,7 @@
     if(plan&&plan.level===level&&!el._editing){summary(el,plan,level,onSave);return}
     if(el._keep&&st&&st.level===level){var q0=ql();var sp=ledgerSpend(q0);if(sp){st.spend=sp;st.fromLedger=true;st.toDebt=0;st.toSave=0;st.toInvest=0}if(q0&&q0.debts&&q0.debts.length&&st.level===1)st.debts=q0.debts.filter(function(d){return d.balance>0}).map(function(d){return{name:d.name,balance:d.balance,rate:d.rate,minPay:d.minPay}});draw(el,onSave);return}
     var q=ql()||{};
-    st={level:level,cur:q.cur||'$',income:q.baseIncome||'',spend:ledgerSpend(q)||'',fromLedger:!!ledgerSpend(q),
+    st={level:level,cur:q.cur||'$',income:q.baseIncome||'',fromSources:!!(q.incomes&&q.incomes.length),spend:ledgerSpend(q)||'',fromLedger:!!ledgerSpend(q),
       debts:(q.debts&&q.debts.length?q.debts.filter(function(d){return d.balance>0}).map(function(d){return{name:d.name,balance:d.balance,rate:d.rate,minPay:d.minPay}}):[{name:'',balance:'',rate:'',minPay:''}]),
       method:(plan&&plan.method)||'avalanche',toDebt:0,saved:(q.deposits||[]).reduce(function(s,d){return s+(+d.amount||0)},0)||'',months:q.cushionMonths||6,toSave:0,
       applied:{},lump:0,dream:(q.goal&&q.goal.name)||'',dreamCost:(q.goal&&q.goal.target)||'',years:5,dreamSaved:'',invested:(q.investments||[]).reduce(function(s,i){return s+(+i.amount||0)},0)||'',toInvest:0};
@@ -100,10 +100,10 @@
   function field(id,label,val,ph,type){return '<div><label class="pf-lb" for="pf_'+id+'">'+label+'</label><input class="pf-in" id="pf_'+id+'" data-k="'+id+'" type="'+(type||'number')+'" inputmode="'+(type==='text'?'text':'decimal')+'" value="'+esc(val)+'" placeholder="'+esc(ph||'')+'"></div>'}
   function draw(el,onSave){
     var L=st.level,h='<div class="qp-f">';
-    h+='<div class="pf-k">Your month</div><div class="pf-row"><div><label class="pf-lb">Currency</label><select class="pf-in" data-k="cur">'+CURS.map(function(c){return '<option'+(c===st.cur?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>'+field('income','Take-home income / month',st.income,'e.g. 12000')+'</div>';
+    h+='<div class="pf-k">Your month</div><div class="pf-row"><div><label class="pf-lb">Currency</label><select class="pf-in" data-k="cur">'+CURS.map(function(c){return '<option'+(c===st.cur?' selected':'')+'>'+c+'</option>'}).join('')+'</select></div>'+(st.fromSources?'<div><label class="pf-lb">Income / month</label><div class="pf-in" style="display:flex;align-items:center;opacity:.9">'+fmt(num(st.income),st.cur)+'</div><div class="pf-hint" style="margin-top:4px">From your income sources above</div></div>':field('income','Take-home income / month',st.income,'e.g. 12000'))+'</div>';
     h+='<div style="margin-top:8px">'+field('spend','What you spend / month (everything)',st.spend,'e.g. 8000')+'</div>';
     h+='<div class="pf-hint">'+(st.fromLedger?'Filled from your real spending. ':'Not sure? Let your real spending fill it in: ')+'every purchase you sync from your wallet or scan from a statement keeps your plan up to date.</div>';
-    h+='<div class="pf-btns"><button type="button" class="pf-b" data-act="import">Scan a bank statement</button><button type="button" class="pf-b" data-act="wallet">Sync my wallet</button></div>';
+    h+='<div class="pf-btns"><button type="button" class="pf-b" data-act="import">Scan a bank statement</button><button type="button" class="pf-b" data-act="wallet">Track my spending</button></div>';
     if(L===1){
       h+='<div class="pf-k">Your debts</div>';
       st.debts.forEach(function(d,i){h+='<div class="pf-debt">'+(st.debts.length>1?'<button type="button" class="x" data-rm="'+i+'" aria-label="Remove">×</button>':'')+
@@ -235,7 +235,7 @@
   function summary(el,p,level,onSave){
     el.innerHTML='<div class="pf-sum"><div class="pf-res" style="margin-top:0"><div class="k">'+esc(p.head).toUpperCase()+'</div><div class="big">'+esc(p.end)+'</div><div class="sub">'+esc(p.detail)+'</div>'+
       '<div class="pf-len">Your ritual: <b>'+p.months+' months</b> ('+p.totalDays+' days), every day, until '+esc(p.end)+'.</div></div>'+
-      '<div class="pf-btns"><button type="button" class="pf-b" data-act="import">Scan a bank statement</button><button type="button" class="pf-b" data-act="wallet">Sync my wallet</button></div>'+
+      '<div class="pf-btns"><button type="button" class="pf-b" data-act="import">Scan a bank statement</button><button type="button" class="pf-b" data-act="wallet">Track my spending</button></div>'+
       '<button type="button" class="pf-edit" data-act="edit">Edit my plan</button></div>';
     el.querySelector('[data-act=edit]').onclick=function(){el._editing=true;render(el,level,p,onSave)};
     el.querySelectorAll('[data-act=import],[data-act=wallet]').forEach(function(b){b.onclick=function(){if(window.openTool)openTool('finance','The Abundance Plan',b.dataset.act==='import'?'#import':'#wallet')}});
