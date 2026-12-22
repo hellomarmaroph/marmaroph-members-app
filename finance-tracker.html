@@ -479,6 +479,29 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .gl-c{grid-template-columns:46px 1fr auto auto!important}
 @media (prefers-reduced-motion:reduce){.ns-k i{animation:none}}
 </style>
+<style>
+/* ═══ Clear structure: tabs + level roadmap ═══ */
+.ap-tabs{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);margin:10px 12px 4px;padding:5px;border-radius:18px;background:rgba(11,18,51,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(243,223,166,.22);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ap-tabs button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:none;background:none;color:rgba(255,255,255,.55);font:600 10px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;transition:color .3s}
+.ap-tabs button i{font-style:normal;font-size:14px;color:rgba(243,223,166,.55);transition:color .3s,transform .3s}
+.ap-tabs button.on{color:#0b1233}.ap-tabs button.on i{color:#0b1233;transform:scale(1.15)}
+.ap-ink{position:absolute;top:5px;bottom:5px;left:5px;border-radius:13px;background:linear-gradient(135deg,#f3dfa6,#c9a24f);box-shadow:0 4px 16px rgba(212,179,102,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s}
+.ap-p{display:none;animation:apIn .45s ease}.ap-p.on{display:block}
+@keyframes apIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ap-h{margin:22px 18px 10px}.ap-n{font-family:var(--serif);font-size:22px;color:#fff}.ap-s{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;line-height:1.5}
+.ap-road{margin:0 14px;display:flex;flex-direction:column;gap:0;position:relative}
+.ap-st{position:relative;display:flex;gap:14px;align-items:flex-start;padding:12px 14px 14px 12px;border-radius:18px;margin-bottom:8px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);cursor:pointer;text-align:left;color:#fff;width:100%;font-family:Montserrat,sans-serif}
+.ap-st.next{border-color:rgba(243,223,166,.55);background:linear-gradient(160deg,rgba(212,179,102,.16),rgba(9,14,42,.4));box-shadow:0 8px 26px rgba(212,179,102,.12)}
+.ap-st .k{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px Montserrat,sans-serif;border:1.5px solid rgba(243,223,166,.45);color:#f3dfa6}
+.ap-st.done .k{background:linear-gradient(135deg,#f3dfa6,#b8913f);border-color:transparent;color:#0b1233}
+.ap-st.next .k{animation:apPulse 2.2s ease-in-out infinite}@keyframes apPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,223,166,.5)}50%{box-shadow:0 0 0 8px rgba(243,223,166,0)}}
+.ap-st .t{flex:1;min-width:0}.ap-st b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.2}
+.ap-st small{display:block;font-size:11px;line-height:1.5;color:rgba(255,255,255,.58);margin-top:3px}
+.ap-st .go{align-self:center;font:700 8.5px Montserrat,sans-serif;letter-spacing:.16em;color:#f3dfa6;white-space:nowrap}
+.ap-st.done .go{color:#7ee0a0}
+.ap-st:not(:last-child):after{content:"";position:absolute;left:27px;top:46px;height:20px;width:1px;background:rgba(243,223,166,.25)}
+@media (prefers-reduced-motion:reduce){.ap-p,.ap-st.next .k{animation:none}}
+</style>
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
@@ -536,29 +559,51 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
       <div class="qc-pct"><span id="qcPct">0</span><small>% of your goal</small></div>
     </div>
   </div>
-  <div class="ns" id="northStar"></div>
   <div class="qc-phrase" id="qcPhrase"></div>
-  <div class="lv-path hide" id="lvPath"></div>
-  <div id="levelUpBox"></div>
-  <div class="heading">The path to your star</div>
-  <div class="subtext">the must first, then your dreams</div>
-  <div class="gl-sec" id="goalsBox"></div>
-  <div class="heading">Your suggested plan</div>
-  <div class="subtext">your goals, your real numbers</div>
-  <div class="gl-sec" id="suggestBox"></div>
-  <div id="goalCard" class="hide"></div>
-  <div id="reviewBanner"></div>
-
-  <div class="heading">This month</div>
-  <div class="subtext" id="monthLabel"></div>
-  <div id="monthGrid"></div>
-  <div class="glass" style="padding:14px 16px" id="monthShare"></div>
-
-  <div id="sortCta"></div>
-  <div class="row-btns">
-    <button class="btn btn-ghost" onclick="openAdd()">＋ Add expense</button>
-    <button class="btn btn-ghost" style="border-color:rgba(212,179,102,.35);color:var(--gold)" onclick="document.getElementById('walletBox').scrollIntoView({behavior:'smooth',block:'start'})">⚡ Track automatically</button>
+  <!-- tabs: one clear place for each thing -->
+  <div class="ap-tabs" id="apTabs" role="tablist">
+    <button role="tab" data-t="goal" onclick="apTab('goal')"><i>✦</i>Goal</button>
+    <button role="tab" data-t="plan" onclick="apTab('plan')"><i>◈</i>Plan</button>
+    <button role="tab" data-t="month" onclick="apTab('month')"><i>☾</i>Month</button>
+    <button role="tab" data-t="spend" onclick="apTab('spend')"><i>＋</i>Spending</button>
+    <span class="ap-ink" id="apInk"></span>
   </div>
+
+  <!-- 1 · MY GOAL -->
+  <section class="ap-p" data-p="goal">
+    <div class="ns" id="northStar"></div>
+    <div class="ap-h"><div class="ap-n">Your 3 steps</div><div class="ap-s" id="apStepsSub"></div></div>
+    <div class="ap-road" id="apRoad"></div>
+    <div class="lv-path hide" id="lvPath"></div>
+    <div id="levelUpBox"></div>
+    <div class="ap-h"><div class="ap-n">The path to your star</div><div class="ap-s">the must first, then your dreams</div></div>
+    <div class="gl-sec" id="goalsBox"></div>
+  </section>
+
+  <!-- 2 · MY PLAN -->
+  <section class="ap-p" data-p="plan">
+    <div class="ap-h"><div class="ap-n">Where your money goes</div><div class="ap-s">your suggested plan, from your real numbers</div></div>
+    <div class="gl-sec" id="suggestBox"></div>
+    <div id="levelTools"></div>
+    <div class="ap-h"><div class="ap-n">Your numbers</div><div class="ap-s">income, spending and your level’s details · they set your dates and how long your ritual lasts</div></div>
+    <div class="pl-wrap glass" id="planHere"></div>
+  </section>
+
+  <!-- 3 · THIS MONTH -->
+  <section class="ap-p" data-p="month">
+    <div id="goalCard" class="hide"></div>
+    <div id="reviewBanner"></div>
+    <div class="ap-h"><div class="ap-n">This month</div><div class="ap-s" id="monthLabel"></div></div>
+    <div id="monthGrid"></div>
+    <div class="glass" style="padding:14px 16px" id="monthShare"></div>
+    <div id="sortCta"></div>
+    <div class="row-btns" style="margin-top:12px"><button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button></div>
+  </section>
+
+  <!-- 4 · SPENDING -->
+  <section class="ap-p" data-p="spend">
+    <div class="ap-h"><div class="ap-n">Track your spending</div><div class="ap-s">the easy way: one tap, or one upload a month</div></div>
+    <div class="glass" id="walletBox"></div>
   <input type="file" id="walletFile" accept=".txt,.csv,text/plain,text/csv" class="hide" onchange="handleWalletFile(this)">
   <div class="glass hide" id="addBox">
     <div class="mini-form" style="margin-bottom:8px">
@@ -569,25 +614,12 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
     <button class="btn btn-primary" style="width:100%" onclick="addManual()">Add to today's sort</button>
   </div>
 
-  <div class="heading">Daily list</div>
-  <div class="subtext">tap a label to change it</div>
-  <div id="txList"></div>
+    <div class="ap-h"><div class="ap-n">Daily list</div><div class="ap-s">tap a label to change it</div></div>
+    <div id="txList"></div>
+    <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
+  </section>
 
-  <div id="levelTools"></div>
-
-  <div class="heading">Build my plan</div>
-  <div class="subtext">your numbers set your date, and how long your ritual lasts</div>
-  <div class="pl-wrap glass" id="planHere"></div>
-
-  <div class="heading">Track your spending</div>
-  <div class="subtext">the easy way: one tap, or one upload a month</div>
-  <div class="glass" id="walletBox"></div>
-  <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
-
-  <div class="row-btns" style="margin-top:6px">
-    <button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button>
-    <button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button>
-  </div>
+  <div class="row-btns" style="margin-top:18px"><button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button></div>
   <div class="disc">The Abundance Plan is education and self-reflection, not financial advice. Everything stays on your phone.</div>
   <footer>Marmaroph Home &amp; Living</footer>
 </div>
@@ -1042,7 +1074,7 @@ function renderLevelTools(){
       '<div class="fgrp"><input class="finp" type="number" inputmode="decimal" id="dMin" placeholder="Minimum payment per month"></div>'+
       '<button class="btn btn-ghost" style="width:100%" onclick="addDebt()">Add debt</button></div>';
   }
-  if(Q.level===2||Q.level===3){
+  if(Q.level===2){
     h+='<div class="heading">'+(Q.level===2?'Your term deposits':'Your cushion')+'</div><div class="subtext">'+(Q.level===2?'low return, steady, locked away from impulse':'keep it whole: it is what makes the next risk safe')+'</div>';
     Q.deposits.forEach(function(d,i){h+='<div class="dep-row"><div><div class="dn">'+esc(d.name)+'</div><div class="dm">'+(d.rate?d.rate+'% · ':'')+(d.maturity?'matures '+monthName(d.maturity):'savings')+'</div></div><div style="display:flex;align-items:center"><div class="dv">'+money(d.amount)+'</div><button class="x-btn" onclick="removeDeposit('+i+')">✕</button></div></div>'});
     h+='<div class="glass"><div class="fgrp"><label class="flbl">Add a deposit or savings</label><input class="finp" type="text" id="tdName" placeholder="e.g. Term deposit · Emirates NBD"></div>'+
@@ -1052,12 +1084,7 @@ function renderLevelTools(){
       (Q.level===2?'<div class="subtext" style="margin:10px 0 0">Saved this month: <b style="color:var(--gold)">'+money(Q.saved[monthKey()]||0)+'</b> · <button class="link" onclick="logSaved()">log a transfer</button></div>':'')+'</div>';
   }
   if(Q.level>=3){
-    h+='<div class="heading">'+(Q.level===3?'Your goal':'Your goals')+'</div><div class="subtext">set by you, in your words</div><div class="glass">'+
-      (Q.level===3?'<div class="fgrp"><label class="flbl">Your 5-year dream</label><input class="finp" type="text" id="gName" value="'+esc(Q.goal?Q.goal.name:'')+'" placeholder="Home deposit, a big trip, my studio..."></div><div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="gAmt" value="'+(Q.goal?Q.goal.target||'':'')+'" placeholder="Amount"><input class="finp" type="month" id="gBy" value="'+(Q.goal?Q.goal.by:'')+'"></div>':'')+
-      '<div class="fgrp"><label class="flbl">Long-term goal (retirement)</label><input class="finp" type="text" id="lgName" value="'+esc(Q.longGoal?Q.longGoal.name:'')+'" placeholder="Retire at 55, a rental home, freedom fund..."></div>'+
-      '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="lgAmt" value="'+(Q.longGoal?Q.longGoal.target||'':'')+'" placeholder="Amount"><input class="finp" type="number" id="lgYears" value="'+(Q.longGoal?Q.longGoal.years||'':'')+'" placeholder="In years"></div>'+
-      '<button class="btn btn-ghost" style="width:100%" onclick="saveGoals()">Save my goals</button></div>';
-    h+='<div class="heading">Your investments</div><div class="subtext">'+(Q.level===3?'beyond the cushion: your first steps into growth':'money that works while you rest')+'</div>';
+    h+='<div class="heading">Your investments</div><div class="subtext">'+(Q.level===3?'your equity: log each monthly investment here':'money that works while you rest: log each one here')+'</div>';
     Q.investments.forEach(function(v,i){h+='<div class="dep-row"><div><div class="dn">'+esc(v.name)+'</div><div class="dm">'+esc(v.kind||'')+'</div></div><div style="display:flex;align-items:center"><div class="dv">'+money(v.amount)+'</div><button class="x-btn" onclick="removeInv('+i+')">✕</button></div></div>'});
     h+='<div class="glass"><div class="mini-form" style="grid-template-columns:1fr 120px;margin-bottom:8px"><input class="finp" type="text" id="ivName" placeholder="e.g. Global index fund"><input class="finp" type="number" inputmode="decimal" id="ivAmt" placeholder="Amount"></div>'+
       '<select class="finp" id="ivKind" style="margin-bottom:10px"><option>Index fund / ETF</option><option>Retirement account</option><option>Bonds</option><option>Property</option><option>Business</option><option>Other</option></select>'+
@@ -1314,7 +1341,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!Q.level&&ritualLvl>=1&&ritualLvl<=3){Q.level=ritualLvl;sv()}
   if(!Q.level)startDiag();else if(!Q.baseIncome)openSetup();else goHome();
   if(Q.level&&location.hash==='#import')showView('v-import');
-  else if(Q.level&&Q.baseIncome&&location.hash==='#wallet')setTimeout(function(){var w=document.getElementById('walletBox');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},400);
+  else if(Q.level&&location.hash==='#wallet')setTimeout(function(){if(window.apJump)apJump('spend','walletBox')},500);
 });
 
 /* ═══════════════════════════════════════ */
@@ -1849,7 +1876,7 @@ function initGlitterOverlay(){
       var fresh=null;try{fresh=JSON.parse(localStorage.getItem('ql_v2'))}catch(e){}if(fresh){var keep=Q.goals;Object.assign(Q,fresh);if(keep&&!fresh.goals)Q.goals=keep}
       try{parent.postMessage({type:'planSaved',plan:p},'*')}catch(e){}renderHome()})};
   var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);renderGoals();renderPlanHere()};
-  if(location.hash==='#plan')setTimeout(function(){var p=document.getElementById('planHere');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},500);
+  if(location.hash==='#plan')setTimeout(function(){if(window.apJump)apJump('plan','planHere')},600);
   if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderHome();
 })();
 </script>
@@ -2009,6 +2036,49 @@ function initGlitterOverlay(){
   window.openAdd=function(){catchSpend(null,'manual')};
   fromUrl();
   if(location.hash==='#add')setTimeout(function(){var go=function(){if(typeof Q!=='undefined'&&Q&&Q.tx)catchSpend(null,'manual');else setTimeout(go,300)};go()},700);
+})();
+</script>
+<script>
+/* ═══ Tabs and the level roadmap ═══ */
+(function(){
+  var ROAD={
+    1:{sub:'Level 1 · Clear the Weight. One weight at a time.',steps:[
+      ['List every debt','Card, loan, buy-now-pay-later: balance, rate and minimum.','plan','planHere',function(){return Q.debts.length>0}],
+      ['Choose your payoff order','Highest interest first, or smallest first for quick wins. Your plan gives you a date.','plan','suggestBox',function(){return !!lsJSON('qa_plan')}],
+      ['Pay, then mark it','Each month, pay your plan amount and update the balances. Watch the star fill.','plan','levelTools',function(){return Q.debts.some(function(d){return (+d.original||0)>(+d.balance||0)})}]]},
+    2:{sub:'Level 2 · Breathing Room. Build the cushion that holds you.',steps:[
+      ['Choose your cushion size','6 months of salary, or 12 for peace of mind.','plan','planHere',function(){return !!Q.baseIncome}],
+      ['Pick a safe home for it','A high-yield savings account or term deposit, apart from daily money.','plan','levelTools',function(){return (Q.deposits||[]).length>0}],
+      ['Pay yourself first, monthly','Move your amount on payday and log it. The ring fills with you.','plan','levelTools',function(){return (Q.deposits||[]).length>1}]]},
+    3:{sub:'Level 3 · Dream & Build. Something you want, and wealth beside it.',steps:[
+      ['Write your dream','A home, a trip, a studio: its cost and in how many years.','goal','goalsBox',function(){return (Q.goals||[]).some(function(g){return g.term==='medium'})}],
+      ['Split your free money','Part to your dream, part to building equity. Your plan suggests the split.','plan','suggestBox',function(){return !!lsJSON('qa_plan')}],
+      ['Invest every month','A wide, low-fee index fund, same day every month. Log it here.','plan','levelTools',function(){return (Q.investments||[]).length>0}]]},
+    4:{sub:'Level 4 · Make It Grow. Toward the day work is a choice.',steps:[
+      ['Know your freedom number','25 times what you spend in a year.','plan','planHere',function(){return !!(Q.planSpend||Q.baseIncome)}],
+      ['Set your mix','Shares for growth, bonds and cash for calm, chosen for your years.','plan','levelTools',function(){return (Q.investments||[]).length>0}],
+      ['Invest and rebalance','Invest monthly, rebalance once or twice a year.','plan','levelTools',function(){return (Q.investments||[]).length>1}]]}
+  };
+  function lsJSON(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  window.renderRoad=function(){var el=document.getElementById('apRoad');if(!el||!Q)return;var R=ROAD[Q.level]||ROAD[1],nextSet=false,h='';
+    document.getElementById('apStepsSub').textContent=R.sub;
+    R.steps.forEach(function(st,i){var done=false;try{done=st[4]()}catch(e){}var cls=done?'done':(!nextSet?(nextSet=true,'next'):'');
+      h+='<button class="ap-st '+cls+'" onclick="apJump(\''+st[2]+'\',\''+st[3]+'\')"><span class="k">'+(done?'✓':i+1)+'</span><span class="t"><b>'+st[0]+'</b><small>'+st[1]+'</small></span><span class="go">'+(done?'DONE':cls==='next'?'START ›':'›')+'</span></button>'});
+    el.innerHTML=h};
+  window.apTab=function(t,noScroll){document.querySelectorAll('.ap-p').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===t)});
+    var bs=document.querySelectorAll('#apTabs button'),ix=0;bs.forEach(function(b,i){var on=b.getAttribute('data-t')===t;b.classList.toggle('on',on);if(on)ix=i});
+    var ink=document.getElementById('apInk');if(ink&&bs[0]){var w=bs[0].getBoundingClientRect().width;ink.style.width=w+'px';ink.style.transform='translateX('+(ix*w)+'px)'}
+    try{sessionStorage.setItem('ap_tab',t)}catch(e){}
+    if(!noScroll){var tb=document.getElementById('apTabs');if(tb&&tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'})}
+    if(t==='goal'&&window.renderNorthStar)setTimeout(renderNorthStar,30)};
+  window.apJump=function(t,id){apTab(t,true);setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)};
+  var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);try{renderRoad()}catch(e){}
+    if(!document.querySelector('.ap-p.on')){var h=location.hash,t=h==='#plan'?'plan':(h==='#add'||h==='#wallet'||h==='#import')?'spend':(function(){try{return sessionStorage.getItem('ap_tab')}catch(e){return null}})()||'goal';apTab(t,true)}};
+  window.addEventListener('resize',function(){var on=document.querySelector('#apTabs button.on');if(on)apTab(on.getAttribute('data-t'),true)});
+  /* the + button and statement links land on the spending tab */
+  var _cs=window.catchSpend;if(_cs)window.catchSpend=function(){return _cs.apply(this,arguments)};
+  var _sv=window.showView;
+  if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderHome();
 })();
 </script>
 </body>
