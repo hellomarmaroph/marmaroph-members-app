@@ -21,6 +21,8 @@ var SUBS=[
  ['other','✦','Other',/$^/]
 ];
 var BY={};SUBS.forEach(function(s){BY[s[0]]=s});
+/* groceries and bills & housing (rent included) are always needs; everything else she sorts freely */
+var NEED_SUBS={groceries:1,bills:1};window.QL_NEED_SUBS=NEED_SUBS;
 window.QL_SUBS=SUBS;
 function guess(desc){desc=String(desc||'');for(var i=0;i<SUBS.length-1;i++)if(SUBS[i][3].test(desc))return SUBS[i][0];return 'other'}
 window.subGuess=guess;
@@ -44,13 +46,18 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 
 /* 1 · in the quick-add sheet: category chips, guessed from the shop name */
 var chosen=null,touched=false;
-function paintSheet(){var row=document.getElementById('csSub');if(!row)return;row.innerHTML=SUBS.map(function(s){return '<button type="button" data-s="'+s[0]+'" class="'+(s[0]===chosen?'on':'')+'">'+s[1]+' '+s[2]+'</button>'}).join('');
+function lockSheet(){var bt=document.querySelector('#csBg .cs-btns');if(!bt)return;var lock=!!NEED_SUBS[chosen];
+  bt.querySelectorAll('button').forEach(function(b){if(!b.classList.contains('n'))b.style.display=lock?'none':''});bt.style.gridTemplateColumns=lock?'1fr':'';
+  var note=document.getElementById('csNeedNote');if(!note){note=document.createElement('div');note.id='csNeedNote';note.className='subtext';note.style.cssText='text-align:center;font-size:11px;margin:-4px 0 8px';bt.parentNode.insertBefore(note,bt)}
+  note.textContent=lock?BY[chosen][1]+' '+BY[chosen][2]+' are always a need ✦':'';var q=document.querySelector('#csBg .cs-q');if(q)q.style.display=lock?'none':''}
+function paintSheet(){var row=document.getElementById('csSub');if(!row)return;lockSheet();row.innerHTML=SUBS.map(function(s){return '<button type="button" data-s="'+s[0]+'" class="'+(s[0]===chosen?'on':'')+'">'+s[1]+' '+s[2]+'</button>'}).join('');
   row.querySelectorAll('button').forEach(function(b){b.onclick=function(){chosen=b.getAttribute('data-s');touched=true;paintSheet()}});
   var on=row.querySelector('.on');if(on)try{on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
 var _cs=window.catchSpend;window.catchSpend=function(){_cs.apply(this,arguments);var box=document.querySelector('#csBg .cs');if(!box)return;var mer=document.getElementById('csMer');
   var row=document.getElementById('csSub');if(!row){row=document.createElement('div');row.id='csSub';row.className='sc-row';mer.parentNode.insertBefore(row,mer.nextSibling)}
   touched=false;chosen=guess(mer.value);paintSheet();mer.oninput=function(){if(!touched){chosen=guess(mer.value);paintSheet()}}};
-var _save=window.csSave;window.csSave=function(){var n=Q.tx.length;_save.apply(this,arguments);var t=Q.tx[Q.tx.length-1];if(Q.tx.length>n&&t){t.sub=chosen||guess(t.desc);sv();try{renderHome()}catch(e){}}};
+var _save=window.csSave;window.csSave=function(type){if(NEED_SUBS[chosen])type='need';var n=Q.tx.length;_save.call(this,type);var t=Q.tx[Q.tx.length-1];if(Q.tx.length>n&&t){t.sub=chosen||guess(t.desc);if(NEED_SUBS[t.sub])t.type='need';sv();try{renderHome()}catch(e){}}};
+var _cyc=window.cycleType;window.cycleType=function(id){var t=Q.tx.filter(function(x){return x.id===id})[0];if(t&&NEED_SUBS[subOf(t)]){if(t.type!=='need'){t.type='need';sv();renderHome()}toast(BY[subOf(t)][2]+' are always a need. Change the category if this wasn\u2019t one.');return}_cyc.apply(this,arguments)};
 
 /* 2 · in the daily list: the category, tap to change */
 window.pickSub=function(id){var t=Q.tx.filter(function(x){return x.id===id})[0];if(!t)return;var cur=subOf(t),bg=document.getElementById('scBg');
@@ -59,7 +66,7 @@ window.pickSub=function(id){var t=Q.tx.filter(function(x){return x.id===id})[0];
     '<div class="sc-pick">'+SUBS.map(function(s){return '<button type="button" data-s="'+s[0]+'" class="'+(s[0]===cur?'on':'')+'"><span>'+s[1]+'</span>'+s[2]+'</button>'}).join('')+'</div>'+
     '<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:11px;color:rgba(255,255,255,.7)"><input type="checkbox" id="scAll" checked> Use it for every purchase at '+E(t.desc)+'</label><button class="cs-later" id="scNo">Cancel</button></div>';
   bg.querySelectorAll('.sc-pick button').forEach(function(b){b.onclick=function(){var s=b.getAttribute('data-s'),all=document.getElementById('scAll').checked;
-    Q.tx.forEach(function(x){if(x===t||all&&x.desc===t.desc)x.sub=s});if(all){Q.subRules=Q.subRules||{};Q.subRules[t.desc.toLowerCase()]=s}sv();bg.classList.remove('on');renderHome()}});
+    Q.tx.forEach(function(x){if(x===t||all&&x.desc===t.desc){x.sub=s;if(NEED_SUBS[s])x.type='need'}});if(all){Q.subRules=Q.subRules||{};Q.subRules[t.desc.toLowerCase()]=s}sv();bg.classList.remove('on');renderHome()}});
   bg.querySelector('#scNo').onclick=function(){bg.classList.remove('on')};bg.classList.add('on')};
 /* her own choices win over the guess next time */
 var _g=guess;guess=function(d){var r=Q&&Q.subRules&&Q.subRules[String(d||'').toLowerCase()];return r||_g(d)};window.subGuess=guess;
@@ -86,6 +93,8 @@ function renderCats(){var el=document.getElementById('catBreak');if(!el)return;v
 var _home=window.renderHome;window.renderHome=function(){_home.apply(this,arguments);try{renderCats()}catch(e){console.error(e)}};
 
 /* statements: imported purchases get their category too */
-var _imp=window.importToSort;window.importToSort=function(){var n=Q.tx.length;_imp.apply(this,arguments);for(var i=n;i<Q.tx.length;i++){var t=Q.tx[i];if(!t.sub)t.sub=guess(t.desc)}sv();try{renderHome()}catch(e){}};
+var _imp=window.importToSort;window.importToSort=function(){var n=Q.tx.length;_imp.apply(this,arguments);for(var i=n;i<Q.tx.length;i++){var t=Q.tx[i];if(!t.sub)t.sub=guess(t.desc);if(NEED_SUBS[t.sub])t.type='need'}sv();try{renderHome()}catch(e){}};
+/* purchases already logged: groceries and bills become needs */
+(function(){if(!Q)return;var ch=0;(Q.tx||[]).forEach(function(t){if(NEED_SUBS[subOf(t)]&&t.type!=='need'){t.type='need';ch++}});if(ch)sv()})();
 try{renderHome()}catch(e){}
 })();
