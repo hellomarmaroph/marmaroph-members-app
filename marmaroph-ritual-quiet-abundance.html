@@ -710,7 +710,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 </style>
 <script src="ql-lessons.js"></script>
 <script src="ql-plan.js"></script>
-<link rel="stylesheet" href="lux.css?v=1" id="luxCss">
+<link rel="stylesheet" href="lux.css?v=2" id="luxCss">
 </head>
 <body>
 
@@ -1510,11 +1510,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
   </div>
 
-  <div class="sec-title" style="font-size:18px;margin-top:26px">Today's Sort</div>
-  <div class="sec-title-sub">swipe ← need · → joy · ↑ show-off · ↓ autopilot</div>
-  <div class="ds-wrap" id="dsBox"></div>
-
-  <div class="sec-title" style="font-size:18px;margin-top:22px">Today's Lesson</div>
+  <div class="sec-title" style="font-size:18px;margin-top:26px">Today's Lesson</div>
+  <div class="sec-title-sub">one new thing to learn each day</div>
   <div id="todayLesson"></div>
 
   <div id="todayMindset" style="display:none"></div>
@@ -1749,10 +1746,10 @@ function sv(){
 }
 
 /* ── Navigation ── */
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
+function show(id){if(id!=='s-r3'&&typeof bOn!=='undefined'&&bOn)stopBreath();document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===4){_ds.done=[];renderDailySort()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){if(typeof stopBreath==='function'&&bOn)stopBreath();show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -2663,29 +2660,37 @@ function breathSound(phase,secs){try{_ac=_ac||new (window.AudioContext||window.w
     var pad=ac.createOscillator(),pad2=ac.createOscillator(),pg=ac.createGain();pad.type='triangle';pad2.type='sine';pad.frequency.value=330;pad2.frequency.value=495;pg.gain.value=0;
     pad.connect(pg);pad2.connect(pg);pg.connect(ac.destination);src.connect(bp).connect(g).connect(ac.destination);src.start();pad.start();pad2.start();_bs.nodes={g:g,bp:bp,pad:pad,pad2:pad2,pg:pg}}
   var n=_bs.nodes;[n.g.gain,n.bp.frequency,n.pg.gain,n.pad.frequency,n.pad2.frequency].forEach(function(p){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t)});
-  if(phase==='in'){n.g.gain.linearRampToValueAtTime(.55,t+secs);n.bp.frequency.exponentialRampToValueAtTime(1800,t+secs);n.pg.gain.linearRampToValueAtTime(.06,t+secs*.6);n.pad.frequency.linearRampToValueAtTime(440,t+secs);n.pad2.frequency.linearRampToValueAtTime(660,t+secs)}
-  else if(phase==='hold'){n.g.gain.linearRampToValueAtTime(.08,t+1);n.pg.gain.linearRampToValueAtTime(.045,t+1)}
-  else if(phase==='out'){n.g.gain.linearRampToValueAtTime(.45,t+.5);n.g.gain.linearRampToValueAtTime(.0001,t+secs);n.bp.frequency.exponentialRampToValueAtTime(350,t+secs);n.pg.gain.linearRampToValueAtTime(.0001,t+secs);n.pad.frequency.linearRampToValueAtTime(330,t+secs);n.pad2.frequency.linearRampToValueAtTime(495,t+secs)}
-  else{n.g.gain.linearRampToValueAtTime(0,t+1.2);n.pg.gain.linearRampToValueAtTime(0,t+1.2)}
-  if(phase!=='stop'){var f=phase==='in'?880:phase==='hold'?659.25:587.33;[1,2.76].forEach(function(m,k){var o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=f*m;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(k?.05:.22,t+.01);og.gain.exponentialRampToValueAtTime(.0001,t+(k?.8:2.6));o.connect(og).connect(ac.destination);o.start(t);o.stop(t+2.7)})}
+  if(phase==='in'){n.g.gain.linearRampToValueAtTime(.16,t+secs);n.bp.frequency.exponentialRampToValueAtTime(1100,t+secs);n.pg.gain.linearRampToValueAtTime(.06,t+secs*.6);n.pad.frequency.linearRampToValueAtTime(440,t+secs);n.pad2.frequency.linearRampToValueAtTime(660,t+secs)}
+  else if(phase==='hold'){n.g.gain.linearRampToValueAtTime(.03,t+1);n.pg.gain.linearRampToValueAtTime(.045,t+1)}
+  else if(phase==='out'){n.g.gain.linearRampToValueAtTime(.13,t+.5);n.g.gain.linearRampToValueAtTime(.0001,t+secs);n.bp.frequency.exponentialRampToValueAtTime(350,t+secs);n.pg.gain.linearRampToValueAtTime(.0001,t+secs);n.pad.frequency.linearRampToValueAtTime(330,t+secs);n.pad2.frequency.linearRampToValueAtTime(495,t+secs)}
+  else{n.g.gain.linearRampToValueAtTime(0,t+.4);n.pg.gain.linearRampToValueAtTime(0,t+.4)}
+  if(phase!=='stop'){var f=phase==='in'?880:phase==='hold'?659.25:587.33;[1,2.76].forEach(function(m,k){var o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=f*m;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(k?.03:.13,t+.01);og.gain.exponentialRampToValueAtTime(.0001,t+(k?.8:2.6));o.connect(og).connect(ac.destination);o.start(t);o.stop(t+2.7)})}
   if(navigator.vibrate&&phase!=='stop')navigator.vibrate(phase==='in'?[40]:phase==='hold'?[20,80,20]:[60]);
 }catch(e){}}
-function startBreath(){if(bOn)return;bOn=true;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();_ac.resume()}catch(e){}bsSay('Close your eyes. Follow my voice.');setTimeout(function(){runCycle(0)},3200)}
-function runCycle(r){
-  if(r>=3){breathSound('stop');bsSay('Slowly open your eyes. You are here.');setTimeout(function(){chime(true)},1600);document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
+/* tap once to start, tap again to stop; it also stops when she leaves the step */
+var _bt=[];function bLater(f,ms){var id=setTimeout(f,ms);_bt.push(id);return id}function bEvery(f,ms){var id=setInterval(f,ms);_bt.push(id);return id}
+function startBreath(){if(bOn){stopBreath(true);return}bOn=true;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();_ac.resume()}catch(e){}
+  var l=document.getElementById('bLabel');if(l)l.textContent='TAP TO STOP';bsSay('Close your eyes. Follow my voice.');bLater(function(){runCycle(0)},3200)}
+function stopBreath(byTap){var was=bOn;bOn=false;_bt.forEach(function(id){clearTimeout(id);clearInterval(id)});_bt=[];
+  try{breathSound('stop')}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
+  if(ring){ring.style.transition='transform .6s ease';ring.style.transform='scale(1)'}if(cnt)cnt.textContent='4';if(lbl)lbl.textContent=was&&byTap?'PAUSED · TAP TO START':'TAP TO START'}
+function runCycle(r){if(!bOn)return;
+  if(r>=3){breathSound('stop');bsSay('Slowly open your eyes. You are here.');bLater(function(){chime(true)},1600);document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
   var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
   ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;breathSound('in',4);bsSay(r===0?'Breathe in through your nose':'Breathe in');
-  var t1=setInterval(function(){i--;cnt.textContent=i>0?i:''},1000);
+  var t1=bEvery(function(){i--;cnt.textContent=i>0?i:''},1000);
   ring.style.transition='transform 4s ease';ring.style.transform='scale(1.28)';
-  setTimeout(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;breathSound('hold',7);bsSay('Hold');
-    var t2=setInterval(function(){h--;cnt.textContent=h>0?h:''},1000);
-    setTimeout(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;breathSound('out',8);bsSay(r===0?'Breathe out slowly through your mouth':'And out');
+  bLater(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;breathSound('hold',7);bsSay('Hold');
+    var t2=bEvery(function(){h--;cnt.textContent=h>0?h:''},1000);
+    bLater(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;breathSound('out',8);bsSay(r===0?'Breathe out slowly through your mouth':'And out');
       ring.style.transition='transform 8s ease';ring.style.transform='scale(1)';
-      var t3=setInterval(function(){e--;cnt.textContent=e>0?e:''},1000);
-      setTimeout(function(){clearInterval(t3);runCycle(r+1)},8000);
+      var t3=bEvery(function(){e--;cnt.textContent=e>0?e:''},1000);
+      bLater(function(){clearInterval(t3);runCycle(r+1)},8000);
     },7000);
   },4000);
 }
+document.addEventListener('visibilitychange',function(){if(document.hidden&&bOn)stopBreath()});
 
 /* ── Lessons (dynamic, changes daily based on quiz) ── */
 var AFFS={
@@ -3416,5 +3421,6 @@ function openSistersCircle(){
 }
 </script>
 <script>(function(){var l=document.getElementById("luxCss");if(l)setTimeout(function(){document.head.appendChild(l)},0)})();</script>
+<script src="ql-daily-lesson.js?v=1"></script>
 </body>
 </html>
