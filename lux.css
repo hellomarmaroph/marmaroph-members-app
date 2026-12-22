@@ -6,7 +6,8 @@
   --au-line:linear-gradient(135deg,rgba(246,227,173,.85),rgba(163,122,46,.35) 40%,rgba(246,227,173,.7) 70%,rgba(124,90,34,.4));
   --au-ink:#21160a;
 }
-/* primary: brushed metallic gold with a slow light sweep */
+/* primary: brushed metallic gold with a slow light sweep (kept inside the button) */
+.btn-primary,.sp-go,.qlx-btn{position:relative!important;overflow:hidden!important;isolation:isolate}
 .btn{letter-spacing:.08em!important;border-radius:14px!important}
 .btn-primary,.lx .lx-next.btn-primary,.sp-go,.qlx-btn{
   background:var(--au-metal)!important;background-size:240% 100%!important;background-position:20% 0!important;
