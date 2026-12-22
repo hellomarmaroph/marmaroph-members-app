@@ -656,7 +656,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 
     <div class="ap-h"><div class="ap-n">Daily list</div><div class="ap-s">tap a label to change it</div></div>
     <div id="txList"></div>
-    <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Monthly: import a bank statement to catch anything missed</button></div>
+    <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Monthly: import bank and credit card statements</button></div>
   </section>
 
   <div class="row-btns" style="margin-top:18px"><button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button></div>
@@ -1083,7 +1083,7 @@ function renderTxList(){
   list.slice(0,60).forEach(function(t){
     if(t.date!==last){h+='<div class="flbl" style="margin:10px 18px 6px;color:rgba(255,255,255,.35)">'+fmtDate(t.date)+'</div>';last=t.date}
     var T=t.type?TYPES[t.type]:null;
-    h+='<div class="tx-row"><div class="tx-dot '+(T?T.d:'')+'"></div><div class="tx-main"><div class="tx-name">'+esc(t.desc)+'</div><div class="tx-meta">'+(t.src==='wallet'?'Wallet':t.src==='bank'?'Bank statement':'Added by you')+'</div></div><div class="tx-amt">'+money(t.amt,true)+'</div><button class="tx-tag '+(T?T.t:'')+'" onclick="cycleType(\''+t.id+'\')">'+(T?T.l:'Sort')+'</button><button class="x-btn" onclick="delTx(\''+t.id+'\')" aria-label="Delete">✕</button></div>';
+    h+='<div class="tx-row"><div class="tx-dot '+(T?T.d:'')+'"></div><div class="tx-main"><div class="tx-name">'+esc(t.desc)+'</div><div class="tx-meta">'+(t.src==='wallet'?'Wallet':t.src==='bank'?'Bank statement':t.src==='card'?'Card statement':'Added by you')+'</div></div><div class="tx-amt">'+money(t.amt,true)+'</div><button class="tx-tag '+(T?T.t:'')+'" onclick="cycleType(\''+t.id+'\')">'+(T?T.l:'Sort')+'</button><button class="x-btn" onclick="delTx(\''+t.id+'\')" aria-label="Delete">✕</button></div>';
   });
   if(list.length>60)h+='<div class="subtext" style="text-align:center">+'+(list.length-60)+' more in the month review</div>';
   document.getElementById('txList').innerHTML=h;
@@ -1611,6 +1611,8 @@ function parseCsvFile(file){
         var prow=splitCsvLine(lines[p],sep);
         if(prow[amtIdx]&&parseAmount(prow[amtIdx])<0){hasNeg=true;break}
       }
+      /* on a credit card statement, purchases are the positive lines and payments/refunds the negative ones */
+      if(window._stCard)hasNeg=false;
     }
 
     var expenses=[];
@@ -2336,5 +2338,6 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
 })();
 </script>
 <script src="ql-spending.js?v=2"></script>
+<script src="ql-statements.js?v=1"></script>
 </body>
 </html>
