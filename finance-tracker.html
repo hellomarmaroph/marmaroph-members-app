@@ -1079,8 +1079,8 @@ function renderSortCta(){
     '<div class="sort-cta" style="cursor:default;opacity:.75"><div class="sc-badge" style="background:rgba(255,255,255,.08);color:var(--gold)">✓</div><div><div class="sc-h">All sorted</div><div class="sc-d">New wallet taps and added expenses wait for you here.</div></div></div>';
 }
 function renderTxList(){
-  var mk=monthKey(),list=txFor(mk).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}),h='',last='';
-  if(!list.length){document.getElementById('txList').innerHTML='<div class="subtext">Nothing logged yet this month.</div>';return}
+  var mk=window._txMk||monthKey(),list=txFor(mk).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}),h='',last='';
+  if(!list.length){document.getElementById('txList').innerHTML='<div class="subtext">Nothing logged in '+monthName(mk)+' yet.</div>';return}
   list.slice(0,60).forEach(function(t){
     if(t.date!==last){h+='<div class="flbl" style="margin:10px 18px 6px;color:rgba(255,255,255,.35)">'+fmtDate(t.date)+'</div>';last=t.date}
     var T=t.type?TYPES[t.type]:null;
@@ -2348,9 +2348,10 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
 })();
 </script>
 <script src="ql-spending.js?v=4"></script>
-<script src="ql-statements.js?v=4"></script>
+<script src="ql-statements.js?v=5"></script>
 <script src="ql-pdf.js?v=3"></script>
 <script src="ql-categories.js?v=5"></script>
 <script src="ql-invest.js?v=2"></script>
+<script src="ql-match.js?v=1"></script>
 </body>
 </html>
