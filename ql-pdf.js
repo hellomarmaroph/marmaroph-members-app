@@ -11,7 +11,7 @@ var AMT=/^-?\(?[\d]{1,3}(,\d{3})*\.\d{2}\)?-?$/;
 var STOP=/(page \d+ of|total (amount|balance|due)|closing balance|opening balance|previous balance|minimum (amount|payment)|statement summary|transaction date|posting date|credit limit|available (credit|limit)|reward|points|important|terms)/i;
 function pad(n){return String(n).padStart(2,'0')}
 function toIso(m){var d=+m[1],mo=isNaN(+m[2])?MON[m[2].slice(0,3).toLowerCase()]:+m[2],y=+m[3];if(y<100)y+=2000;
-  if(!isNaN(+m[2])){var us=/^(US\$|\$)/.test((window.Q&&Q.cur)||'');if(d<=12&&mo>12||us&&d<=12&&mo<=12){var t=d;d=mo;mo=t}}
+  if(!isNaN(+m[2])&&d<=12&&mo>12){var t=d;d=mo;mo=t}
   if(!(mo>=1&&mo<=12&&d>=1&&d<=31))return '';return y+'-'+pad(mo)+'-'+pad(d)}
 function title(s){return s.toLowerCase().replace(/\b([a-z])/g,function(c){return c.toUpperCase()}).replace(/\b(Llc|Co|Ae|Uae|Dmcc|Fze|Fzco)\b/g,function(w){return w.toUpperCase()})}
 function clean(d){d=String(d)
