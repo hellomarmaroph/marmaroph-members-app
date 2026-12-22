@@ -541,6 +541,11 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 <div class="main" id="mainScroll">
 
 <!-- ═══════════ DIAGNOSIS (levels 1–3) ═══════════ -->
+<div class="view" id="v-caught"><div style="padding:90px 24px 40px;text-align:center;max-width:420px;margin:0 auto">
+  <div style="font-size:34px">✦</div><div class="heading" style="margin-top:10px">Purchase caught</div>
+  <div class="subtext" style="margin:10px 0 0;line-height:1.7">Saved and sorted. Open Marmaroph from your home screen to see it in your Spending tab.</div>
+  <div class="glass" style="padding:14px 16px;margin-top:18px;text-align:left;font-size:12px;line-height:1.7;color:rgba(255,255,255,.8)"><b style="color:#f3dfa6">Not there?</b> Your phone opened this link in a browser that doesn’t share your Marmaroph app’s data. In MacroDroid, open the <i>Open Website</i> action and choose <b>Chrome</b> (the browser you installed Marmaroph from), or install Marmaroph from the browser your phone uses by default.</div>
+</div></div>
 <div class="view" id="v-diag">
   <div style="padding:40px 18px 0;text-align:center">
     <div class="ql-hero" data-img="img/ql/ledger-check.jpg"></div>
@@ -1378,9 +1383,12 @@ function closeFinance(){try{parent.closeTool()}catch(e){window.history.back()}}
 document.addEventListener('DOMContentLoaded',function(){
   initBg();initGlitterOverlay();
   if(!Q)migrate();
-  var ritualLvl=+ls('qa_lvl')||0;
-  if(!Q.level&&ritualLvl>=1&&ritualLvl<=3){Q.level=ritualLvl;sv()}
-  if(!Q.level)startDiag();else if(!Q.baseIncome)openSetup();else goHome();
+  var ritualLvl=+ls('qa_p')||+ls('qa_lvl')||0;
+  if(!Q.level&&ritualLvl>=1&&ritualLvl<=4){Q.level=ritualLvl;sv()}
+  /* a purchase arriving from a payment link only asks "what type was it?", never the level quiz */
+  var arriving=/[?&](sms|text|add|title)=/.test(window._qsRaw||'')||/^#(sms|text|add|title)=/.test(location.hash)||/[?&](sms|text|add|title)=/.test(location.search);
+  if(arriving){if(Q.level)goHome();else showView('v-caught')}
+  else if(!Q.level)startDiag();else if(!Q.baseIncome)openSetup();else goHome();
   if(Q.level&&location.hash==='#import')showView('v-import');
   else if(Q.level&&location.hash==='#wallet')setTimeout(function(){if(window.apJump)apJump('spend','walletBox')},500);
 });
