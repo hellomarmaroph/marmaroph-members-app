@@ -633,6 +633,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
     <div id="monthGrid"></div>
     <div class="glass cd" id="cardDates"></div>
     <div class="glass" style="padding:14px 16px" id="monthShare"></div>
+    <div class="glass cb" id="catBreak"></div>
     <div id="cutCard"></div>
     <div id="sortCta"></div>
     <div class="row-btns" style="margin-top:12px"><button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button></div>
@@ -2166,16 +2167,25 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   window.extraFor=function(mk){return extras(mk).reduce(function(t,e){return t+(+e.amount||0)},0)};
   function sync(){var r=regularIncome();if(srcs().length){Q.baseIncome=Math.round(r*100)/100;Q.income=Q.income||{};delete Q.income[monthKey()]}}
   /* every month = regular income + that month's one-offs; an old manual override still wins */
-  var _if=window.incomeFor;window.incomeFor=function(mk){var base=(Q.income&&Q.income[mk]!=null&&!(Q.incomes&&Q.incomes.length))?Q.income[mk]:Q.baseIncome;return (+base||0)+extraFor(mk)};
+  /* variable income: the plan uses the lowest normal month; what really came in this month replaces it when she enters it */
+  function actual(mk,s){return Q.actualIncome&&Q.actualIncome[mk]&&Q.actualIncome[mk][s.id]!=null?+Q.actualIncome[mk][s.id]:null}
+  window.varianceFor=function(mk){return srcs().reduce(function(t,s){var a=s.vary&&s.freq!=='yearly'?actual(mk,s):null;return t+(a!=null?a-monthlyOf(s):0)},0)};
+  var _if=window.incomeFor;window.incomeFor=function(mk){var base=(Q.income&&Q.income[mk]!=null&&!(Q.incomes&&Q.incomes.length))?Q.income[mk]:Q.baseIncome;return (+base||0)+extraFor(mk)+varianceFor(mk)};
+  window.incActual=function(id){var mk=monthKey(),i=document.getElementById('act_'+id),v=parseFloat(i&&i.value);if(!(v>=0))return;Q.actualIncome=Q.actualIncome||{};(Q.actualIncome[mk]=Q.actualIncome[mk]||{})[id]=v;sv();try{applyAutoSave()}catch(e){}renderHome();
+    var s=srcs().filter(function(x){return x.id===id})[0],up=v-monthlyOf(s);toast(up>0?money(up)+' above your lowest month ✦ Save it or put it toward your goal':up<0?'A lighter month. Your plan already expects some of these.':'Noted for this month')};
+  window.incVary=function(sel){var v=sel.value==='var',f=sel.closest('.in-form');f.querySelector('#inAmt').placeholder=v?'Lowest normal month (after tax)':'Amount after tax';f.querySelector('#inAvg').style.display=v?'':'none';f.querySelector('#inVaryNote').style.display=v?'':'none'};
   window.editIncome=function(){if(window.apJump)apJump('plan','incomeBox');else{var b=document.getElementById('incomeBox');if(b)b.scrollIntoView({behavior:'smooth'})}};
   var openForm=null;
   window.renderIncome=function(){var el=document.getElementById('incomeBox');if(!el||!Q)return;var S=srcs(),mk=monthKey(),ex=extras(mk),reg=regularIncome(),h='';
-    h+='<div class="in-tot"><div><span>Every month</span><b>'+money(reg)+'</b></div><div><span>Extra in '+monthName(mk).split(' ')[0]+'</span><b>'+money(extraFor(mk))+'</b></div></div>';
-    S.forEach(function(s){var k=kind(s.kind);h+='<div class="in-row"><div class="in-ic">'+k[2]+'</div><div class="in-t"><b>'+esc(s.name||k[1])+'</b><small>'+(s.freq==='yearly'?'yearly · '+money(monthlyOf(s))+' a month':'every month')+'</small></div><div class="in-a">'+money(s.amount)+'</div><button class="in-x" onclick="incDel(\''+s.id+'\')" aria-label="Remove">×</button></div>'});
+    h+='<div class="in-tot"><div><span>Every month</span><b>'+money(reg)+'</b></div><div><span>Extra in '+monthName(mk).split(' ')[0]+'</span><b>'+money(extraFor(mk)+Math.max(0,varianceFor(mk)))+'</b></div></div>';
+    S.forEach(function(s){var k=kind(s.kind),a=s.vary?actual(mk,s):null;h+='<div class="in-row"><div class="in-ic">'+k[2]+'</div><div class="in-t"><b>'+esc(s.name||k[1])+'</b><small>'+(s.freq==='yearly'?'yearly · '+money(monthlyOf(s))+' a month':s.vary?'variable · plan uses your lowest month'+(s.avg?' · average '+money(s.avg):''):'fixed · every month')+'</small></div><div class="in-a">'+money(s.amount)+'</div><button class="in-x" onclick="incDel(\''+s.id+'\')" aria-label="Remove">×</button></div>';
+      if(s.vary&&s.freq!=='yearly')h+='<div class="in-row sm" style="margin-top:-4px"><div class="in-ic" style="opacity:.6">↳</div><div class="in-t"><small style="display:block">What came in for '+monthName(mk).split(' ')[0]+'</small>'+(a!=null&&a>monthlyOf(s)?'<small style="color:#7ee0a0">'+money(a-monthlyOf(s))+' above your lowest month: save it or put it toward your goal</small>':'')+'</div><div class="in-two" style="gap:6px;align-items:center"><input class="finp" id="act_'+s.id+'" type="number" inputmode="decimal" placeholder="'+(a!=null?money(a):'Amount')+'" style="padding:8px 10px;font-size:12px;width:110px"><button class="btn btn-ghost btn-sm" onclick="incActual(\''+s.id+'\')">'+(a!=null?'✓ '+money(a):'Save')+'</button></div></div>'});
     if(!S.length)h+='<div class="in-empty">Start with your salary, after tax.</div>';
     if(openForm==='src'){h+='<div class="in-form"><div class="in-kinds">'+KINDS.map(function(k,i){return '<button type="button" data-k="'+k[0]+'" class="'+(i===(S.length?1:0)?'on':'')+'" onclick="incKind(this)">'+k[2]+' '+k[1]+'</button>'}).join('')+'</div>'+
       '<input class="finp" id="inName" placeholder="Name it (optional), e.g. Emirates salary">'+
-      '<div class="in-two"><input class="finp" id="inAmt" type="number" inputmode="decimal" placeholder="Amount after tax"><select class="finp" id="inFreq"><option value="monthly">Every month</option><option value="yearly">Once a year</option></select></div>'+
+      '<div class="in-two"><select class="finp" id="inVary" onchange="incVary(this)"><option value="fix">Fixed: same every month</option><option value="var">Variable: changes each month</option></select><select class="finp" id="inFreq"><option value="monthly">Every month</option><option value="yearly">Once a year</option></select></div>'+
+      '<div class="in-two" style="margin-top:8px"><input class="finp" id="inAmt" type="number" inputmode="decimal" placeholder="Amount after tax"><input class="finp" id="inAvg" type="number" inputmode="decimal" placeholder="Average month (optional)" style="display:none"></div>'+
+      '<div class="subtext" id="inVaryNote" style="display:none;font-size:10.5px;margin:6px 0 0">Your plan uses your lowest normal month, so it stays safe. Each month, tap in what really came in: anything above goes to your savings or goal.</div>'+
       '<div class="row-btns" style="margin:8px 0 0"><button class="btn btn-ghost" onclick="incClose()">Cancel</button><button class="btn btn-primary" onclick="incSave()">Add source</button></div></div>'}
     else h+='<button class="gl-add" onclick="incOpen(\'src\')">+ Add an income source</button>';
     h+='<div class="in-sub">One-off income this month</div>';
@@ -2188,7 +2198,7 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   window.incKind=function(b){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
   window.incSave=function(){var a=parseFloat(document.getElementById('inAmt').value);if(!(a>0)){document.getElementById('inAmt').focus();return}
     var kb=document.querySelector('.in-kinds button.on'),k=kb?kb.getAttribute('data-k'):'other';
-    srcs().push({id:'s'+Date.now(),kind:k,name:document.getElementById('inName').value.trim()||kind(k)[1],amount:a,freq:document.getElementById('inFreq').value});
+    srcs().push({id:'s'+Date.now(),kind:k,name:document.getElementById('inName').value.trim()||kind(k)[1],amount:a,freq:document.getElementById('inFreq').value,vary:document.getElementById('inVary').value==='var'||undefined,avg:parseFloat(document.getElementById('inAvg').value)||undefined});
     sync();sv();openForm=null;try{applyAutoSave()}catch(e){}renderHome();toast('Income source added')};
   window.incDel=function(id){Q.incomes=srcs().filter(function(s){return s.id!==id});sync();sv();renderHome()};
   window.incExSave=function(){var a=parseFloat(document.getElementById('exAmt').value),n=document.getElementById('exName').value.trim()||'Extra income';if(!(a>0))return;
@@ -2337,7 +2347,10 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   if(document.getElementById('walletBox'))try{renderWallet()}catch(e){}
 })();
 </script>
-<script src="ql-spending.js?v=2"></script>
-<script src="ql-statements.js?v=1"></script>
+<script src="ql-spending.js?v=3"></script>
+<script src="ql-statements.js?v=2"></script>
+<script src="ql-pdf.js?v=2"></script>
+<script src="ql-categories.js?v=4"></script>
+<script src="ql-invest.js?v=2"></script>
 </body>
 </html>

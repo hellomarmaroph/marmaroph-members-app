@@ -92,13 +92,16 @@ function drawList(){var all=[],skipN=0,skipAmt=0,reasons={};
   list.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){batch.splice(+b.getAttribute('data-x'),1);drawList()}})}
 
 /* ── adding them: tied to the card, and not duplicating purchases already caught ── */
-window.importToSort=function(){var n=0,dup=0,have={};Q.tx.forEach(function(t){have[t.date+'|'+t.desc+'|'+t.amt]=1});
-  batch.forEach(function(st){classify(st).keep.forEach(function(r){var d=sDate(r.dt),k=d+'|'+r.desc+'|'+r.amt;if(have[k])return;
+window.importToSort=function(){var n=0,dup=0,have={},seen={};Q.tx.forEach(function(t){var k=t.date+'|'+String(t.desc).toLowerCase()+'|'+t.amt;have[k]=(have[k]||0)+1});
+  batch.forEach(function(st){classify(st).keep.forEach(function(r){var d=sDate(r.dt),k=d+'|'+String(r.desc).toLowerCase()+'|'+r.amt;seen[k]=(seen[k]||0)+1;if(seen[k]<=(have[k]||0))return;/* same ride twice in a day is two rides */
     var near=Q.tx.some(function(t){return Math.abs(t.amt-r.amt)<.01&&t.src!=='bank'&&t.src!=='card'&&Math.abs(new Date(t.date)-new Date(d))<=3*864e5});if(near){dup++;return}
-    have[k]=1;var m=st.pm?M().filter(function(x){return x.id===st.pm})[0]:null;
-    Q.tx.push({id:uid(),date:d,desc:r.desc,amt:r.amt,src:st.type==='credit'?'card':'bank',type:null,pm:m?m.id:undefined,method:'card',stmt:st.name});n++})});
+    var m=st.pm?M().filter(function(x){return x.id===st.pm})[0]:null;
+    Q.tx.push({id:uid(),date:d,desc:r.desc,amt:r.amt,src:st.type==='credit'?'card':'bank',type:null,pm:m?m.id:undefined,method:'card',stmt:st.name,fx:r.fx||undefined});n++})});
   sv();batch=[];queue=[];drawList();toast(n+' purchases added'+(dup?' · '+dup+' already caught':'')+' ✦');goHome();if(n)setTimeout(startSort,500)};
 
+/* from the card form: open with this card's statements already loading */
+window.stImportFiles=function(fs,type,pm){showView('v-import');cur.type=type;cur.pm=pm;drawPick();fs.forEach(function(f){queue.push({file:f,type:type,pm:pm})});next();
+  try{document.getElementById('stList').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
 /* every time the view opens, start fresh */
 var _show=window.showView;window.showView=function(id){_show.apply(this,arguments);if(id==='v-import'){drawPick();drawList()}};
 drawPick();
