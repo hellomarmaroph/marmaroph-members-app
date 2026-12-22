@@ -121,13 +121,18 @@ window.openPm=function(id,cb){var m=id?pmById(id):{name:'',kind:'credit',cut:'',
     '<label>Name it (no card numbers)</label><input class="finp" id="pmName" placeholder="'+(k==='credit'?'e.g. Emirates NBD Visa':k==='debit'?'e.g. ADCB debit':'Cash')+'" value="'+E(m.name)+'">'+
     (k==='credit'?'<div class="two"><div><label>Statement cut-off day</label><input class="finp" id="pmCut" type="number" min="1" max="31" inputmode="numeric" placeholder="e.g. 25" value="'+E(m.cut)+'"></div><div><label>Payment due day</label><input class="finp" id="pmDue" type="number" min="1" max="31" inputmode="numeric" placeholder="e.g. 15" value="'+E(m.due)+'"></div></div>'+
       '<label>Credit limit (optional)</label><input class="finp" id="pmLim" type="number" inputmode="decimal" placeholder="e.g. 20000" value="'+E(m.limit)+'">'+
+      '<label>How do you pay this card each month?</label><div class="seg" id="pmMode">'+[['full','Full bill, one payment'],['part','Part of it'],['inst','Instalments']].map(function(x){return '<button data-v="'+x[0]+'" class="'+((m.payMode||'full')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
+      '<div id="pmDebt" style="'+((m.payMode||'full')==='full'?'display:none':'')+'"><div class="two"><div><label>Still owed on it</label><input class="finp" id="pmBal" type="number" inputmode="decimal" placeholder="e.g. 8000" value="'+E(m.balance)+'"></div><div><label>Interest rate % a year</label><input class="finp" id="pmApr" type="number" inputmode="decimal" placeholder="e.g. 36" value="'+E(m.apr)+'"></div></div>'+
+      '<div class="fb-msg w2" style="margin-top:10px"><span>⚠️</span><div>Anything you don\u2019t pay in full is consumer debt with interest. We\u2019ll add it to your debt plan so it gets cleared first.</div></div></div>'+
+      '<div class="fb-msg ok" id="pmRule" style="margin-top:10px;'+((m.payMode||'full')==='full'?'':'display:none')+'"><span>✦</span><div>The rule: pay the full bill in one payment by the due day. No interest, no instalments.</div></div>'+
       '<div class="subtext" style="margin:8px 0 0;font-size:10.5px">Both days are on your card statement. The cut-off day closes the month\u2019s bill; the payment day is when it must be paid.</div>':'')+
     '</div><div style="display:flex;gap:8px;margin-top:16px">'+(id&&id!=='cash'?'<button class="btn btn-ghost" id="pmDel">Remove</button>':'')+'<button class="btn btn-primary" style="flex:1" id="pmOk">Save</button></div><button class="cs-later" id="pmNo">Cancel</button></div>';
     bg.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){m.name=document.getElementById('pmName').value;k=b.getAttribute('data-k');draw()}});
+    bg.querySelectorAll('#pmMode button').forEach(function(b){b.onclick=function(){m.payMode=b.getAttribute('data-v');bg.querySelectorAll('#pmMode button').forEach(function(x){x.classList.toggle('on',x===b)});var f=m.payMode==='full';bg.querySelector('#pmDebt').style.display=f?'none':'';bg.querySelector('#pmRule').style.display=f?'':'none'}});
     bg.querySelector('#pmNo').onclick=function(){bg.classList.remove('on')};
-    var del=bg.querySelector('#pmDel');if(del)del.onclick=function(){if(!confirm('Remove '+m.name+'? Past purchases keep their amounts.'))return;Q.methods=methods().filter(function(x){return x.id!==id});sv2();bg.classList.remove('on');renderHome()};
+    var del=bg.querySelector('#pmDel');if(del)del.onclick=function(){if(!confirm('Remove '+m.name+'? Past purchases keep their amounts.'))return;Q.methods=methods().filter(function(x){return x.id!==id});Q.debts=(Q.debts||[]).filter(function(d){return d.pm!==id});sv2();bg.classList.remove('on');renderHome()};
     bg.querySelector('#pmOk').onclick=function(){var nm=document.getElementById('pmName').value.trim()||KIND[k].l;nm=nm.replace(/\d{6,}/g,'');var o={id:id||('pm'+Date.now().toString(36)),name:nm,kind:k};
-      if(k==='credit'){var c=parseInt(document.getElementById('pmCut').value,10),d=parseInt(document.getElementById('pmDue').value,10),l=parseFloat(document.getElementById('pmLim').value);if(c>=1&&c<=31)o.cut=c;if(d>=1&&d<=31)o.due=d;if(l>0)o.limit=l}
+      if(k==='credit'){var c=parseInt(document.getElementById('pmCut').value,10),d=parseInt(document.getElementById('pmDue').value,10),l=parseFloat(document.getElementById('pmLim').value);if(c>=1&&c<=31)o.cut=c;if(d>=1&&d<=31)o.due=d;if(l>0)o.limit=l;o.payMode=m.payMode||'full';if(o.payMode!=='full'){var bl=parseFloat(document.getElementById('pmBal').value),ap=parseFloat(document.getElementById('pmApr').value);o.balance=bl>0?bl:0;o.apr=ap>0?ap:36}syncDebt(o)}
       var M=methods(),i=M.findIndex(function(x){return x.id===o.id});if(i>=0)M[i]=o;else M.push(o);sv2();bg.classList.remove('on');try{renderHome()}catch(e){}if(cb)cb(o.id);toast(id?'Saved ✦':KIND[k].ic+' '+nm+' added')}}
   draw();bg.classList.add('on');setTimeout(function(){var n=document.getElementById('pmName');if(n&&!id)n.focus()},200)};
 
@@ -167,11 +172,53 @@ function renderCardDates(){var el=document.getElementById('cardDates');if(!el)re
       '<div class="subtext" style="margin:8px 0 0;font-size:10px">Tip: buying right after the cut-off day gives you the longest time before paying.</div></div>'});
   el.innerHTML=h}
 
+
+/* ── a card not paid in full is consumer debt: it joins the Level 1 debt plan ── */
+function syncDebt(o){Q.debts=Q.debts||[];var d=Q.debts.filter(function(x){return x.pm===o.id})[0];
+  if(o.payMode==='full'||!(o.balance>0)){if(d&&o.payMode==='full'&&d.balance>0){/* keep history: she said it's paid in full now */d.balance=0}return}
+  var min=Math.max(25,Math.round(o.balance*.03));
+  if(d){d.name=o.name+' (card)';if(o.balance>d.original)d.original=o.balance;d.balance=o.balance;d.rate=o.apr;d.minPay=min}
+  else Q.debts.push({name:o.name+' (card)',balance:o.balance,original:o.balance,rate:o.apr,minPay:min,pm:o.id})}
+function payFor(b,apr,months){var r=apr/1200;return r?b*r/(1-Math.pow(1+r,-months)):b/months}
+function interestMin(b,apr){var r=apr/1200,m=0,i=0;while(b>0.5&&m<600){var p=Math.min(b*(1+r),Math.max(25,b*r+b*.01));i+=b*r;b=b*(1+r)-p;m++}return {m:m,i:i}}
+function debtPlan(m){var b=+m.balance||0,a=+m.apr||36,six=payFor(b,a,6),twelve=payFor(b,a,12),mn=interestMin(b,a),i12=twelve*12-b;
+  return '<div class="fb-msg w3" style="margin-top:10px;animation:none"><span>⚠️</span><div><b>'+money(b)+' is carried on this card at '+a+'%: that\u2019s consumer debt.</b> It costs about '+money(b*a/1200)+' in interest this month.</div></div>'+
+    '<div class="cd-g"><div class="hot"><b>'+money(six)+' / month</b><small>clear it in 6 months</small></div><div><b>'+money(twelve)+' / month</b><small>clear it in 12 months</small></div>'+
+    '<div><b>'+(mn.m>=600?'never':Math.round(mn.m/12)+' years')+'</b><small>minimum only</small></div><div><b>'+money(Math.max(0,mn.i-i12))+'</b><small>interest saved vs minimum</small></div></div>'+
+    '<div class="subtext" style="margin:10px 0 0;font-size:11px;line-height:1.6">Your plan: ① stop using this card until it\u2019s clear (pay with debit or cash) ② pay the 6- or 12-month amount on the due day, every month ③ once it\u2019s clear, pay the full bill in one payment, always. It\u2019s in your Level 1 debt plan in the Plan tab.</div>'+
+    (Q.level>1?'<div class="subtext" style="margin:6px 0 0;font-size:11px;color:#f5b07a">Card debt is Level 1 work: clear it before building your cushion or investing.</div>':'')}
+var _cd=renderCardDates;renderCardDates=function(){_cd();var el=document.getElementById('cardDates');if(!el)return;
+  var C=methods().filter(function(m){return m.kind==='credit'});if(!C.length)return;
+  el.querySelector('.flbl').insertAdjacentHTML('afterend','<div class="fb-msg ok" style="margin-top:10px"><span>✦</span><div><b>The card rule:</b> pay every credit card\u2019s full bill, in one payment, by the due day. No interest, no instalments. If a card isn\u2019t paid this way, it\u2019s consumer debt and gets a plan below.</div></div>');
+  el.querySelectorAll('.cd-card').forEach(function(card,i){var m=C[i];if(!m)return;
+    if(m.payMode&&m.payMode!=='full'&&m.balance>0){card.classList.add('soon');card.insertAdjacentHTML('beforeend',debtPlan(m))}
+    else if(m.cut)card.insertAdjacentHTML('beforeend','<div class="subtext" style="margin:6px 0 0;font-size:10.5px;color:#7ee0a0">✓ Paid in full each month: no interest.</div>')})};
+
+/* ── rent check: housing should stay a small part of income ── */
+function rentLevel(p){return p<=.25?0:p<=.3?1:p<=.4?2:3}
+function renderRent(){var el=document.getElementById('rentCheck');if(!el)return;var inc=+Q.baseIncome||0,r=+Q.rent||0,p=inc?r/inc:0,lv=rentLevel(p);
+  var msgs=[['ok','🌿','Comfortable. Rent at '+Math.round(p*100)+'% of your income leaves real room to save and enjoy.'],
+    ['w1','👍','Okay. '+Math.round(p*100)+'% is within the usual 30% guideline, but close to the edge.'],
+    ['w2','⚠️','Tight. At '+Math.round(p*100)+'% your rent squeezes saving and free spending. Aim for 30% or less: about '+money(inc*.3)+' a month for you.'],
+    ['w3','⛔','Very tight. '+Math.round(p*100)+'% of your income goes to rent. Most plans struggle above 40%. Look at a smaller place, a flatmate, negotiating the renewal, or growing your income. Under 30% would be about '+money(inc*.3)+'.']];
+  var h='<div class="fb-top"><div><div class="fb-k">Rent check</div><div class="fb-big">'+(r?money(r):'—')+' <small>'+(r?'a month · '+Math.round(p*100)+'% of your income':'add your monthly rent or mortgage')+'</small></div></div>'+
+    '<button class="btn btn-ghost btn-sm" onclick="setRent()">'+(r?'✎ Edit':'＋ Add rent')+'</button></div>';
+  if(r&&inc){var col=['#7ee0a0','#e7c877','#f0965a','#f06e82'][lv];
+    h+='<div class="fb-bar" style="margin-top:16px"><i style="width:'+Math.min(100,p/.6*100)+'%;background:'+col+'"></i><u style="left:'+(25/60*100)+'%"></u><u style="left:'+(30/60*100)+'%"></u><u style="left:'+(40/60*100)+'%"></u></div>'+
+      '<div class="fb-scale"><span>0%</span><span>25%</span><span>30%</span><span>40%</span><span>60%</span></div>'+
+      '<div class="fb-msg '+msgs[lv][0]+'"><span>'+msgs[lv][1]+'</span><div>'+msgs[lv][2]+'</div></div>'}
+  else h+='<div class="subtext" style="margin:10px 0 0;font-size:11px;line-height:1.6">A common guideline: keep rent or mortgage at 30% of your take-home income or less, ideally 25%. Above 40% your finances get very tight.</div>';
+  el.innerHTML=h}
+window.setRent=function(){var v=prompt('Your rent or mortgage each month',Q.rent||'');if(v===null)return;v=parseFloat(String(v).replace(/[^\d.]/g,''));if(!(v>=0))return;Q.rent=v;
+  if(!(+Q.needsBudget>0)&&v>0)toast('Rent is part of your essentials. Set essentials in Spending.');sv2();renderHome()};
+var _fb=renderFreeBar;renderFreeBar=function(){_fb();var el=document.getElementById('freeBar'),inc=+Q.baseIncome||0,r=+Q.rent||0;if(!el||!inc||!r)return;var p=r/inc;
+  if(p>.3)el.insertAdjacentHTML('beforeend','<div class="subtext" style="margin:8px 0 0;font-size:10.5px;color:#f5b07a">Rent is '+Math.round(p*100)+'% of your income (guideline: 30% or less). It\u2019s the biggest reason free spending feels tight.</div>')};
+
 /* show which card paid in the daily list */
 var _tx=window.renderTxList;window.renderTxList=function(){_tx.apply(this,arguments);var box=document.getElementById('txList');if(!box)return;
   box.querySelectorAll('.tx-row').forEach(function(r){var btn=r.querySelector('[onclick^="cycleType"]');if(!btn)return;var id=(btn.getAttribute('onclick').match(/'([^']+)'/)||[])[1],t=Q.tx.filter(function(x){return x.id===id})[0];if(!t)return;
     var m=pmOf(t),meta=r.querySelector('.tx-meta');if(meta)meta.insertAdjacentHTML('beforeend',' · <button class="tx-pm" onclick="cyclePm(\''+id+'\')">'+(m?KIND[m.kind].ic+' '+E(m.name):'＋ paid with?')+'</button>')})};
 
-var _home=window.renderHome;window.renderHome=function(){_home.apply(this,arguments);try{renderFreeBar();renderByMethod();renderCardDates()}catch(e){console.error(e)}};
+var _home=window.renderHome;window.renderHome=function(){_home.apply(this,arguments);try{renderFreeBar();renderByMethod();renderCardDates();renderRent()}catch(e){console.error(e)}};
 try{if(Q){methods();if(Q.level)renderHome()}}catch(e){}
 })();
