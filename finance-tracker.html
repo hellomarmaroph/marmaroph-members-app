@@ -515,6 +515,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .cut-go{font-size:12px;line-height:1.6;color:rgba(255,255,255,.75)}.cut-go b{color:#f3dfa6}
 .cut-keep{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:rgba(255,255,255,.55)}.cut-keep span{padding:5px 9px;border-radius:12px;border:1px solid rgba(126,224,160,.35);color:#a8ecc0}
 </style>
+<link rel="stylesheet" href="lux.css?v=1" id="luxCss">
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
@@ -2117,5 +2118,6 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
     '<div class="cut-keep"><span>✓ Needs protected</span><span>✓ Joy protected</span></div></div>'}
 (function(){var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);try{renderCut()}catch(e){}};if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderCut()})();
 </script>
+<script>(function(){var l=document.getElementById("luxCss");if(l)setTimeout(function(){document.head.appendChild(l)},0)})();</script>
 </body>
 </html>
