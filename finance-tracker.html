@@ -612,6 +612,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <section class="ap-p" data-p="plan">
     <div class="ap-h"><div class="ap-n">Your income</div><div class="ap-s">your salary and every other source, after tax</div></div>
     <div class="glass" id="incomeBox"></div>
+    <div class="glass fb" id="rentCheck"></div>
     <div class="ap-h"><div class="ap-n">Where your money goes</div><div class="ap-s">your suggested plan, from your real numbers</div></div>
     <div class="gl-sec" id="suggestBox"></div>
     <div id="levelTools"></div>
@@ -625,6 +626,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
     <div id="reviewBanner"></div>
     <div class="ap-h"><div class="ap-n">This month</div><div class="ap-s" id="monthLabel"></div></div>
     <div id="monthGrid"></div>
+    <div class="glass cd" id="cardDates"></div>
     <div class="glass" style="padding:14px 16px" id="monthShare"></div>
     <div id="cutCard"></div>
     <div id="sortCta"></div>
@@ -633,7 +635,9 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 
   <!-- 4 · SPENDING -->
   <section class="ap-p" data-p="spend">
-    <div class="ap-h"><div class="ap-n">Track your spending</div><div class="ap-s">the easy way: one tap, or one upload a month</div></div>
+    <div class="ap-h"><div class="ap-n">Your daily spending</div><div class="ap-s">every purchase as it happens · your free money for the month</div></div>
+    <div class="glass fb" id="freeBar"></div>
+    <div class="glass" style="padding:14px 16px;margin-bottom:14px" id="byMethod"></div>
     <div class="glass" id="walletBox"></div>
   <input type="file" id="walletFile" accept=".txt,.csv,text/plain,text/csv" class="hide" onchange="handleWalletFile(this)">
   <div class="glass hide" id="addBox">
@@ -647,7 +651,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 
     <div class="ap-h"><div class="ap-n">Daily list</div><div class="ap-s">tap a label to change it</div></div>
     <div id="txList"></div>
-    <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
+    <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Monthly: import a bank statement to catch anything missed</button></div>
   </section>
 
   <div class="row-btns" style="margin-top:18px"><button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button></div>
@@ -2323,5 +2327,6 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   if(document.getElementById('walletBox'))try{renderWallet()}catch(e){}
 })();
 </script>
+<script src="ql-spending.js?v=2"></script>
 </body>
 </html>
