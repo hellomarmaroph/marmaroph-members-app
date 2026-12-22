@@ -99,6 +99,9 @@ window.importToSort=function(){var n=0,dup=0,have={};Q.tx.forEach(function(t){ha
     Q.tx.push({id:uid(),date:d,desc:r.desc,amt:r.amt,src:st.type==='credit'?'card':'bank',type:null,pm:m?m.id:undefined,method:'card',stmt:st.name});n++})});
   sv();batch=[];queue=[];drawList();toast(n+' purchases added'+(dup?' · '+dup+' already caught':'')+' ✦');goHome();if(n)setTimeout(startSort,500)};
 
+/* from the card form: open with this card's statements already loading */
+window.stImportFiles=function(fs,type,pm){showView('v-import');cur.type=type;cur.pm=pm;drawPick();fs.forEach(function(f){queue.push({file:f,type:type,pm:pm})});next();
+  try{document.getElementById('stList').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
 /* every time the view opens, start fresh */
 var _show=window.showView;window.showView=function(id){_show.apply(this,arguments);if(id==='v-import'){drawPick();drawList()}};
 drawPick();

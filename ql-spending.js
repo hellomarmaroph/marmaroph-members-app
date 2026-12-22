@@ -114,12 +114,13 @@ var _add=window.addManual;window.addManual=function(){var before=freePct();_add.
 window.cyclePm=function(id){var t=Q.tx.filter(function(x){return x.id===id})[0];if(!t)return;var M=methods(),cur=pmOf(t),i=cur?M.indexOf(cur):-1,m=M[(i+1)%M.length];t.pm=m.id;t.method=m.kind==='cash'?'cash':'card';sv2();renderHome()};
 
 /* card manager */
-window.openPm=function(id,cb){var m=id?pmById(id):{name:'',kind:'credit',cut:'',due:'',limit:''},bg=document.getElementById('pmBg');
+window.openPm=function(id,cb){var m=id?JSON.parse(JSON.stringify(pmById(id))):{name:'',kind:'credit',cut:'',due:'',limit:''},bg=document.getElementById('pmBg'),files=[],found=null;
   if(!bg){bg=document.createElement('div');bg.id='pmBg';bg.className='cs-bg';document.body.appendChild(bg)}
   var k=m.kind;function draw(){bg.innerHTML='<div class="cs" role="dialog" aria-label="Card"><div class="cs-k">'+(id?'✦ Edit':'✦ Add a way you pay')+'</div>'+
     '<div class="pmf" style="border:none;background:none;padding:0;margin:0"><div class="seg">'+['credit','debit','cash'].map(function(x){return '<button data-k="'+x+'" class="'+(x===k?'on':'')+'">'+KIND[x].ic+' '+KIND[x].l+'</button>'}).join('')+'</div>'+
     '<label>Name it (no card numbers)</label><input class="finp" id="pmName" placeholder="'+(k==='credit'?'e.g. Emirates NBD Visa':k==='debit'?'e.g. ADCB debit':'Cash')+'" value="'+E(m.name)+'">'+
-    (k==='credit'?'<div class="two"><div><label>Statement cut-off day</label><input class="finp" id="pmCut" type="number" min="1" max="31" inputmode="numeric" placeholder="e.g. 25" value="'+E(m.cut)+'"></div><div><label>Payment due day</label><input class="finp" id="pmDue" type="number" min="1" max="31" inputmode="numeric" placeholder="e.g. 15" value="'+E(m.due)+'"></div></div>'+
+    (k==='credit'?'<label>Your card statements (optional)</label><button type="button" class="btn btn-ghost" style="width:100%" id="pmStmt">📄 '+(files.length?'Add another statement':'Add statements · I\u2019ll read the dates')+'</button><input type="file" id="pmStmtIn" accept=".pdf,.csv" multiple style="display:none"><div id="pmStmtInfo">'+stmtInfo()+'</div>'+
+      '<div class="two"><div><label>Statement cut-off day</label><input class="finp" id="pmCut" type="number" min="1" max="31" inputmode="numeric" placeholder="e.g. 25" value="'+E(m.cut)+'"></div><div><label>Payment due day</label><input class="finp" id="pmDue" type="number" min="1" max="31" inputmode="numeric" placeholder="e.g. 15" value="'+E(m.due)+'"></div></div>'+
       '<label>Credit limit (optional)</label><input class="finp" id="pmLim" type="number" inputmode="decimal" placeholder="e.g. 20000" value="'+E(m.limit)+'">'+
       '<label>How do you pay this card each month?</label><div class="seg" id="pmMode">'+[['full','Full bill, one payment'],['part','Part of it'],['inst','Instalments']].map(function(x){return '<button data-v="'+x[0]+'" class="'+((m.payMode||'full')===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'+
       '<div id="pmDebt" style="'+((m.payMode||'full')==='full'?'display:none':'')+'"><div class="two"><div><label>Still owed on it</label><input class="finp" id="pmBal" type="number" inputmode="decimal" placeholder="e.g. 8000" value="'+E(m.balance)+'"></div><div><label>Interest rate % a year</label><input class="finp" id="pmApr" type="number" inputmode="decimal" placeholder="e.g. 36" value="'+E(m.apr)+'"></div></div>'+
@@ -127,14 +128,46 @@ window.openPm=function(id,cb){var m=id?pmById(id):{name:'',kind:'credit',cut:'',
       '<div class="fb-msg ok" id="pmRule" style="margin-top:10px;'+((m.payMode||'full')==='full'?'':'display:none')+'"><span>✦</span><div>The rule: pay the full bill in one payment by the due day. No interest, no instalments.</div></div>'+
       '<div class="subtext" style="margin:8px 0 0;font-size:10.5px">Both days are on your card statement. The cut-off day closes the month\u2019s bill; the payment day is when it must be paid.</div>':'')+
     '</div><div style="display:flex;gap:8px;margin-top:16px">'+(id&&id!=='cash'?'<button class="btn btn-ghost" id="pmDel">Remove</button>':'')+'<button class="btn btn-primary" style="flex:1" id="pmOk">Save</button></div><button class="cs-later" id="pmNo">Cancel</button></div>';
-    bg.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){m.name=document.getElementById('pmName').value;k=b.getAttribute('data-k');draw()}});
+    bg.querySelectorAll('.seg:not(#pmMode) button').forEach(function(b){b.onclick=function(){keepForm();k=b.getAttribute('data-k');draw()}});
+    var sb=bg.querySelector('#pmStmt');if(sb){var si=bg.querySelector('#pmStmtIn');sb.onclick=function(){si.click()};si.onchange=function(){var fs=[].slice.call(si.files||[]);si.value='';if(!fs.length)return;
+      keepForm();fs.forEach(function(f){files.push(f)});bg.querySelector('#pmStmtInfo').innerHTML='<div class="subtext" style="font-size:11px;margin-top:8px">Reading '+fs.length+' statement'+(fs.length>1?'s':'')+'…</div>';
+      readStatements(fs).then(function(r){found=mergeFound(found,r);if(found){if(found.cut)m.cut=found.cut;if(found.due)m.due=found.due;if(found.limit)m.limit=found.limit;if(found.owed&&!m.name)m.name=m.name}draw()})}}
+    function keepForm(){var g=function(i){var e=document.getElementById(i);return e?e.value:undefined};m.name=g('pmName')!=null?g('pmName'):m.name;if(g('pmCut')!=null){m.cut=g('pmCut');m.due=g('pmDue');m.limit=g('pmLim')}}
     bg.querySelectorAll('#pmMode button').forEach(function(b){b.onclick=function(){m.payMode=b.getAttribute('data-v');bg.querySelectorAll('#pmMode button').forEach(function(x){x.classList.toggle('on',x===b)});var f=m.payMode==='full';bg.querySelector('#pmDebt').style.display=f?'none':'';bg.querySelector('#pmRule').style.display=f?'':'none'}});
     bg.querySelector('#pmNo').onclick=function(){bg.classList.remove('on')};
     var del=bg.querySelector('#pmDel');if(del)del.onclick=function(){if(!confirm('Remove '+m.name+'? Past purchases keep their amounts.'))return;Q.methods=methods().filter(function(x){return x.id!==id});Q.debts=(Q.debts||[]).filter(function(d){return d.pm!==id});sv2();bg.classList.remove('on');renderHome()};
     bg.querySelector('#pmOk').onclick=function(){var nm=document.getElementById('pmName').value.trim()||KIND[k].l;nm=nm.replace(/\d{6,}/g,'');var o={id:id||('pm'+Date.now().toString(36)),name:nm,kind:k};
       if(k==='credit'){var c=parseInt(document.getElementById('pmCut').value,10),d=parseInt(document.getElementById('pmDue').value,10),l=parseFloat(document.getElementById('pmLim').value);if(c>=1&&c<=31)o.cut=c;if(d>=1&&d<=31)o.due=d;if(l>0)o.limit=l;o.payMode=m.payMode||'full';if(o.payMode!=='full'){var bl=parseFloat(document.getElementById('pmBal').value),ap=parseFloat(document.getElementById('pmApr').value);o.balance=bl>0?bl:0;o.apr=ap>0?ap:36}syncDebt(o)}
-      var M=methods(),i=M.findIndex(function(x){return x.id===o.id});if(i>=0)M[i]=o;else M.push(o);sv2();bg.classList.remove('on');try{renderHome()}catch(e){}if(cb)cb(o.id);toast(id?'Saved ✦':KIND[k].ic+' '+nm+' added')}}
+      var M=methods(),i=M.findIndex(function(x){return x.id===o.id});if(i>=0)M[i]=o;else M.push(o);sv2();bg.classList.remove('on');try{renderHome()}catch(e){}if(cb)cb(o.id);toast(id?'Saved ✦':KIND[k].ic+' '+nm+' added');
+      if(files.length&&window.stImportFiles){if(found&&found.owed)o.lastBill=found.owed;if(found&&found.stDate)o.lastStmt=found.stDate;sv2();setTimeout(function(){stImportFiles(files,'credit',o.id)},300)}}}
+  function stmtInfo(){if(!files.length)return '';var h='<div style="margin-top:8px">'+files.map(function(f){return '<div class="subtext" style="font-size:11px;margin:3px 0">📄 '+E(f.name)+'</div>'}).join('');
+    if(found)h+='<div class="fb-msg ok" style="margin-top:8px"><span>✦</span><div>Read from your statement'+(found.n>1?'s':'')+': '+[found.cut?'cut-off '+ord(found.cut):'',found.due?'pay by '+ord(found.due):'',found.limit?'limit '+money(found.limit):'',found.owed?'amount due '+money(found.owed):''].filter(Boolean).join(' · ')+'. Check them below.</div></div>';
+    else if(files.some(function(f){return /\.pdf$/i.test(f.name)}))h+='<div class="subtext" style="font-size:10.5px;margin-top:6px">Couldn\u2019t find the dates on it. Type them below; the purchases will still be added.</div>';
+    else h+='<div class="subtext" style="font-size:10.5px;margin-top:6px">CSV files don\u2019t include the dates: type them below. The purchases will be added when you save.</div>';
+    return h+'<div class="subtext" style="font-size:10.5px;margin-top:6px">When you save, the purchases on '+(files.length>1?'these statements':'this statement')+' are added to this card.</div></div>'}
   draw();bg.classList.add('on');setTimeout(function(){var n=document.getElementById('pmName');if(n&&!id)n.focus()},200)};
+
+/* ── reading a card statement PDF: statement date, due date, limit, amount due ── */
+var MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function pdate(t){t=String(t||'');var m=t.match(/(\d{1,2})[\s\-\/\.]+([A-Za-z]{3,9})[\s\-\/\.,]+(\d{2,4})/);if(m&&MON[m[2].slice(0,3).toLowerCase()])return {d:+m[1],m:MON[m[2].slice(0,3).toLowerCase()],y:+m[3]};
+  m=t.match(/([A-Za-z]{3,9})[\s\.]+(\d{1,2}),?[\s]+(\d{2,4})/);if(m&&MON[m[1].slice(0,3).toLowerCase()])return {d:+m[2],m:MON[m[1].slice(0,3).toLowerCase()],y:+m[3]};
+  m=t.match(/(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})/);if(m){var a=+m[1],b=+m[2],us=/^(US\$|\$)/.test(Q.cur||'');return (a>12||!us&&b<=12)?{d:a,m:b,y:+m[3]}:{d:b,m:a,y:+m[3]}}
+  m=t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return {d:+m[3],m:+m[2],y:+m[1]};return null}
+function after(txt,re,span){var m=txt.match(re);if(!m)return '';return txt.slice(m.index+m[0].length,m.index+m[0].length+(span||60))}
+function num(t){var m=String(t).match(/(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+\.\d{2}|\d{3,})/);return m?parseFloat(m[1].replace(/,/g,'')):0}
+function scanText(txt){txt=txt.replace(/\s+/g,' ');var r={};
+  var sd=pdate(after(txt,/statement (date|closing date|period end(ing)?|cycle (end )?date|generation date)|closing date|billing date/i));
+  var dd=pdate(after(txt,/(payment )?due date|pay(ment)? by|payment due( on)?|due on/i));
+  var lim=num(after(txt,/(total )?credit limit/i,40)),owed=num(after(txt,/(total (amount )?due|total outstanding|statement balance|closing balance|new balance|amount due)/i,40));
+  if(sd&&sd.d>=1&&sd.d<=31){r.cut=sd.d;r.stDate=sd}if(dd&&dd.d>=1&&dd.d<=31){r.due=dd.d;r.dueDate=dd}if(lim>0)r.limit=lim;if(owed>0)r.owed=owed;return (r.cut||r.due||r.limit)?r:null}
+function pdfText(f){return new Promise(function(res){if(!/\.pdf$/i.test(f.name)||typeof pdfjsLib==='undefined')return res('');
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
+  var rd=new FileReader();rd.onload=function(e){pdfjsLib.getDocument({data:new Uint8Array(e.target.result)}).promise.then(function(pdf){var out=[],n=Math.min(pdf.numPages,3),i=0;
+    (function nx(){i++;if(i>n)return res(out.join(' '));pdf.getPage(i).then(function(p){return p.getTextContent()}).then(function(tc){out.push(tc.items.map(function(x){return x.str}).join(' '));nx()}).catch(function(){res(out.join(' '))})})()}).catch(function(){res('')})};rd.onerror=function(){res('')};rd.readAsArrayBuffer(f)})}
+function readStatements(fs){return Promise.all(fs.map(pdfText)).then(function(ts){var best=null,n=0;ts.forEach(function(t){var r=t&&scanText(t);if(!r)return;n++;var k=r.stDate?r.stDate.y*400+r.stDate.m*32+r.stDate.d:0,bk=best&&best.stDate?best.stDate.y*400+best.stDate.m*32+best.stDate.d:-1;if(!best||k>bk)best=r});if(best)best.n=n;return best})}
+function mergeFound(a,b){if(!b)return a;if(!a)return b;var ka=a.stDate?a.stDate.y*400+a.stDate.m*32+a.stDate.d:0,kb=b.stDate?b.stDate.y*400+b.stDate.m*32+b.stDate.d:0;var r=kb>=ka?Object.assign({},a,b):Object.assign({},b,a);r.n=(a.n||1)+(b.n||1);return r}
+window._qlScan=scanText;
+window.cardStmt=function(id){openPm(id);setTimeout(function(){var b=document.getElementById('pmStmt');if(b)b.click()},250)};
 
 /* spending by card */
 function renderByMethod(){var el=document.getElementById('byMethod');if(!el)return;var mk=monthKey(),list=txFor(mk),M=methods(),tot={},none=0,all=0;
@@ -163,7 +196,7 @@ function renderCardDates(){var el=document.getElementById('cardDates');if(!el)re
   C.forEach(function(m){if(!m.cut){h+='<div class="cd-card"><div class="cd-h"><div class="cd-n">💳 '+E(m.name)+'</div><button class="btn btn-ghost btn-sm" onclick="openPm(\''+m.id+'\')">Add dates</button></div></div>';return}
     var c=cycle(m),toDue=days(now,c.due),toCut=days(now,c.next),stmt=c.rolled?sumPm(m,c.last,new Date(2100,0,1)):sumPm(m,c.prev,c.last),cyc=sumPm(m,c.last,new Date(2100,0,1)),soon=toDue<=5&&stmt>0;
     var a=c.last.getTime(),z=Math.max(c.next.getTime(),c.due.getTime()),pos=function(d){return Math.max(0,Math.min(100,(d.getTime()-a)/(z-a)*100))};
-    h+='<div class="cd-card'+(soon?' soon':'')+'"><div class="cd-h"><div class="cd-n">💳 '+E(m.name)+'<small>cut-off '+ord(m.cut)+' · pay by '+ord(m.due||m.cut)+(m.limit?' · limit '+money(m.limit):'')+'</small></div><button class="cd-x" onclick="openPm(\''+m.id+'\')" aria-label="Edit">✎</button></div>'+
+    h+='<div class="cd-card'+(soon?' soon':'')+'"><div class="cd-h"><div class="cd-n">💳 '+E(m.name)+'<small>cut-off '+ord(m.cut)+' · pay by '+ord(m.due||m.cut)+(m.limit?' · limit '+money(m.limit):'')+'</small></div><span><button class="cd-x" style="font-size:12px;color:#f3dfa6" onclick="cardStmt(\''+m.id+'\')">📄 Statement</button><button class="cd-x" onclick="openPm(\''+m.id+'\')" aria-label="Edit">✎</button></span></div>'+
       '<div class="cd-tl"><i style="left:0;width:'+pos(now)+'%"></i><span class="cut lo e0" style="left:0">CUT '+fmt(c.last).toUpperCase()+'</span><span class="now'+(pos(now)>85?' e1':'')+'" style="left:'+pos(now)+'%">TODAY</span>'+
       '<span class="cut lo'+(pos(c.next)>85?' e1':'')+'" style="left:'+pos(c.next)+'%">CUT '+fmt(c.next).toUpperCase()+'</span>'+(c.due>c.last?'<span class="due'+(pos(c.due)>85?' e1':'')+'" style="left:'+pos(c.due)+'%">PAY '+fmt(c.due).toUpperCase()+'</span>':'')+'</div>'+
       '<div class="cd-g"><div class="'+(soon?'hot':'')+'"><b>'+(toDue===0?'Today':toDue===1?'Tomorrow':fmt(c.due)+' · '+toDue+' days')+'</b><small>pay by</small></div><div><b>'+money(stmt)+'</b><small>'+(c.rolled?'next bill so far':'bill to pay (tracked)')+'</small></div>'+
