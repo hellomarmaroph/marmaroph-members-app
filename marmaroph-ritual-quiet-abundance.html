@@ -310,6 +310,71 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .tg-pill{position:fixed;left:50%;top:12px;transform:translateX(-50%) translateY(-80px);z-index:8000;padding:8px 14px;border-radius:20px;background:rgba(26,32,80,.92);border:1px solid rgba(176,143,212,.5);color:#fff;font:600 10.5px Montserrat,sans-serif;white-space:nowrap;transition:transform .5s ease;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .tg-pill.on{transform:translateX(-50%) translateY(0)}
 .tg-pill a{color:var(--gold-light);text-decoration:none;border-left:1px solid rgba(255,255,255,.2);padding-left:8px}
+/* ═══ S1 Space, alive ═══ */
+.sp-hero{position:relative;width:300px;height:300px;margin:6px auto 0;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-hero .orb{position:relative;z-index:2;margin:0}
+.sp-compass{position:absolute;inset:0;width:100%;height:100%;z-index:1;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.sp-compass .rot{animation:spRot 90s linear infinite;transform-origin:150px 150px}
+@keyframes spRot{to{transform:rotate(360deg)}}
+.sp-compass text{font:700 9px Montserrat,sans-serif;letter-spacing:.14em;fill:rgba(255,255,255,.45)}
+.sp-compass .on text{fill:#f3dfa6}.sp-compass .on circle{fill:#f3dfa6;filter:drop-shadow(0 0 6px rgba(243,223,166,.9))}
+.sp-motes{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sp-dirtip{text-align:center;font-size:11px;color:rgba(243,223,166,.85);min-height:32px;margin:-2px 24px 4px;line-height:1.5;transition:opacity .4s}
+.sp-build{margin:20px 14px 0;padding:16px 14px 14px;border-radius:24px;background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--glass-border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sp-build-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp-k{font:700 9px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.sp-t{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-top:2px}
+.sp-ring{width:46px;height:46px;flex-shrink:0}.sp-ring circle#spRingArc{transition:stroke-dasharray .7s ease}
+.sp-scene{position:relative;margin:10px -4px 6px;aspect-ratio:320/190}
+.sp-scene svg,.sp-scene-fx{position:absolute;inset:0;width:100%;height:100%}.sp-scene-fx{pointer-events:none}
+.sp-scene .l1 path{stroke-dasharray:400;stroke-dashoffset:400;opacity:.25;transition:stroke-dashoffset 1.8s ease,opacity .6s}
+.sp-scene[data-lv="1"] .l1 path,.sp-scene[data-lv="2"] .l1 path,.sp-scene[data-lv="3"] .l1 path,.sp-scene[data-lv="4"] .l1 path{stroke-dashoffset:0;opacity:1}
+.sp-scene .l1 path{stroke-dashoffset:0;opacity:.22}
+.sp-scene.go .l1 path{animation:spDraw 1.8s ease forwards}
+@keyframes spDraw{from{stroke-dashoffset:400;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+.sp-scene .clutter>*{transition:transform 1s cubic-bezier(.5,-.3,.6,1),opacity .9s}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c1{transform:translate(-90px,-80px) rotate(-60deg);opacity:0}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c2{transform:translate(110px,-70px) rotate(70deg);opacity:0}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c3{transform:translate(0,-110px);opacity:0}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c4{transform:translate(120px,20px) rotate(40deg);opacity:0}
+.sp-scene .l3{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
+.sp-scene[data-lv="3"] .l3,.sp-scene[data-lv="4"] .l3{opacity:1;transform:none}
+.sp-scene .flame{transform-origin:204px 100px;animation:spFlame 1.4s ease-in-out infinite}
+@keyframes spFlame{0%,100%{transform:scale(1,1)}50%{transform:scale(.85,1.12)}}
+.sp-scene .l4{opacity:0;transition:opacity 1.6s ease}.sp-scene[data-lv="4"] .l4{opacity:1}
+.sp-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp-step{position:relative;text-align:left;padding:12px 11px 11px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;font-family:Montserrat,sans-serif;cursor:pointer;transition:all .35s;overflow:hidden}
+.sp-step b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:17px;margin:6px 0 3px}
+.sp-step small{display:block;font-size:10px;line-height:1.5;color:rgba(255,255,255,.55)}
+.sp-ic{font-size:18px;color:var(--gold);display:inline-block;transition:transform .5s}
+.sp-n{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.2);font:700 10px/20px Montserrat,sans-serif;text-align:center;color:rgba(255,255,255,.5);transition:all .35s}
+.sp-step.on{border-color:rgba(243,223,166,.6);background:linear-gradient(160deg,rgba(212,179,102,.2),rgba(9,14,42,.3));box-shadow:0 6px 24px rgba(212,179,102,.15)}
+.sp-step.on .sp-n{background:#d4b366;border-color:#d4b366;color:#0b1233}.sp-step.on .sp-n{font-size:0}.sp-step.on .sp-n:after{content:"✓";font-size:11px}
+.sp-step.on .sp-ic{transform:rotate(360deg) scale(1.15)}
+.sp-step.pop{animation:spPop .5s ease}@keyframes spPop{40%{transform:scale(.95)}}
+.sp-sit{display:none;margin:16px 18px 0;padding:20px 16px;border-radius:24px;background:linear-gradient(170deg,rgba(212,179,102,.12),rgba(9,14,42,.5));border:1px solid rgba(243,223,166,.4);text-align:center}
+.sp-sit.on{display:block;animation:lxIn .5s ease}
+.sp-sit-c{position:relative;width:200px;height:200px;margin:0 auto}.sp-sit-c svg{position:absolute;inset:0}
+.sp-breath{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(243,223,166,.45),rgba(243,223,166,.05) 70%);animation:spBr 10s ease-in-out infinite}
+@keyframes spBr{0%,100%{transform:scale(.62)}40%,50%{transform:scale(1.18)}}
+.sp-sit-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sp-sit-in b{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:400;color:#fff}.sp-sit-in span{font:600 9.5px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light)}
+.sp-an{margin:16px 14px 0}
+.sp-an-card{padding:16px;border-radius:22px;background:linear-gradient(160deg,rgba(150,110,220,.14),rgba(9,14,42,.55));border:1px solid rgba(180,160,220,.35)}
+.sp-ba{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;margin:10px 0 12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sp-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sp-ba .aft{clip-path:inset(0 0 0 50%)}
+.sp-ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#f3dfa6;box-shadow:0 0 12px rgba(243,223,166,.8)}
+.sp-ba .bar:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#0b1233;border:1px solid #f3dfa6;color:#f3dfa6;font-size:14px;line-height:32px;text-align:center}
+.sp-ba .lb{position:absolute;bottom:8px;font:700 8px Montserrat,sans-serif;letter-spacing:.18em;color:#fff;background:rgba(10,14,39,.6);padding:4px 8px;border-radius:10px}.sp-ba .lb.l{left:8px}.sp-ba .lb.r{right:8px}
+.sp-an-row{display:flex;align-items:center;gap:12px}.sp-an-row .t{flex:1}
+.sp-an-row .n{font-family:'Cormorant Garamond',serif;font-size:19px;color:#fff}.sp-an-row .s{font-size:10.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.sp-mini{height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin:8px 0 12px;overflow:hidden}.sp-mini i{display:block;height:100%;background:linear-gradient(90deg,#b8913f,#f3dfa6);border-radius:3px;transition:width .8s}
+.sp-cta{position:relative;overflow:hidden}.sp-cta:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:spShine 3.2s ease-in-out infinite}
+@keyframes spShine{60%,100%{left:130%}}
+.sp-go{transition:box-shadow .6s,transform .3s}.sp-go.ready{box-shadow:0 0 0 1px rgba(243,223,166,.7),0 0 34px rgba(243,223,166,.45);animation:spPulse 2.4s ease-in-out infinite}
+@keyframes spPulse{50%{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.sp-compass .rot,.sp-breath,.sp-cta:after,.sp-go.ready,.sp-scene .flame{animation:none}}
 /* Progress bar */
 .progress-wrap{margin:0 18px;position:relative;z-index:4}
 .progress-meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
@@ -1312,34 +1377,71 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r1">
   <div class="stage-head"><span class="back-link" onclick="goHome()">← Home</span><span class="stage-count">1 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S1 · SPACE</span></div>
-  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-space.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
+
+  <!-- compass hero: her corner at the centre, the eight directions around it -->
+  <div class="sp-hero" id="spHero" onclick="spSpin()">
+    <svg class="sp-compass" id="spCompass" viewBox="0 0 300 300" aria-hidden="true"></svg>
+    <div class="orb" style="--s:168px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-space.jpg" alt="Your Abundance Corner" loading="lazy"></div><div class="orb-shine"></div></div>
+    <canvas class="sp-motes" id="spMotes"></canvas>
+  </div>
+  <div class="sp-dirtip" id="spDirTip">Tap the compass ✦</div>
+
   <div class="sec-title">Your Abundance Corner</div>
   <div class="sec-title-sub">a dedicated place for your finances</div>
   <p class="body-copy" style="margin-top:10px">A ritual without a space is just a habit that fades. Before you can change your relationship with money, you need a physical place where that relationship lives.</p>
-  <div class="sec-title" style="font-size:18px;margin-top:20px">Set up your corner</div>
-  <div style="padding:0 18px">
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Choose a spot. Desk, shelf, or table corner.</div></div></div>
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Clear everything that does not belong.</div></div></div>
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Add one intentional element. A candle, a plant, your Abundance Bowl.</div></div></div>
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Sit in it for two minutes right now.</div></div></div>
-  </div>
-  <div style="padding:16px 18px 0">
-    <button class="btn btn-primary" style="width:100%;margin-bottom:10px" id="spaceBtn" onclick="spaceBtnGo()">✦ Diagnose your space</button>
-  </div>
 
-  <!-- Before photo from sanctuary analyzer -->
-  <div class="before-photo-wrap" id="spaceBeforeWrap" style="display:none">
-    <div class="before-photo-card">
-      <div class="bp-label" style="margin-bottom:8px">Your sanctuary vision</div>
-      <img id="spaceAfterImg" src="" alt="Your redesigned corner" style="display:none">
-      <div class="bp-label" style="margin:10px 0 8px">Your space before</div>
-      <img id="spaceBeforeImg" src="" alt="Before photo">
-      <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:4px">Captured with the Sanctuary Analyser · <span style="color:var(--gold);cursor:pointer" onclick="openTool('space','Abundance Corner Analyser')">open your analysis</span></div>
+  <!-- the corner comes to life as she sets it up -->
+  <div class="sp-build">
+    <div class="sp-build-h"><div><div class="sp-k">Build your corner</div><div class="sp-t" id="spBuildT">0 of 4 · let's begin</div></div><svg class="sp-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle id="spRingArc" cx="22" cy="22" r="18" fill="none" stroke="url(#spg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 113.1" transform="rotate(-90 22 22)"/><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs><text id="spRingTx" x="22" y="26" text-anchor="middle" font-size="11" fill="#fff" font-family="Montserrat">0</text></svg></div>
+    <div class="sp-scene" id="spScene" data-lv="0">
+      <svg viewBox="0 0 320 190" aria-hidden="true">
+        <defs><radialGradient id="spGlow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="rgba(243,223,166,.55)"/><stop offset="1" stop-color="rgba(243,223,166,0)"/></radialGradient></defs>
+        <ellipse class="l4" cx="160" cy="118" rx="150" ry="70" fill="url(#spGlow)"/>
+        <!-- 1 · the spot: room corner and desk drawn in gold line -->
+        <g class="l1 draw" fill="none" stroke="#d4b366" stroke-width="1.4" stroke-linecap="round">
+          <path d="M40 18 L160 50 L280 18"/><path d="M160 50 L160 176"/>
+          <path d="M70 118 L160 98 L250 118 L160 140 Z"/><path d="M84 121 L84 170 M236 121 L236 170 M160 140 L160 176"/>
+          <path d="M110 70 L110 34 L140 42 L140 78" opacity=".7"/>
+        </g>
+        <!-- 2 · clutter that leaves -->
+        <g class="clutter" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2">
+          <rect class="c1" x="96" y="104" width="22" height="14" rx="1" transform="rotate(-12 107 111)"/>
+          <rect class="c2" x="186" y="100" width="18" height="24" rx="1" transform="rotate(15 195 112)"/>
+          <path class="c3" d="M140 112 q10 -10 22 0 q-6 8 -22 0z"/>
+          <rect class="c4" x="212" y="112" width="16" height="10" rx="1" transform="rotate(-6 220 117)"/>
+        </g>
+        <!-- 3 · intentional elements: plant, bowl, candle -->
+        <g class="l3" fill="none" stroke="#f3dfa6" stroke-width="1.4" stroke-linecap="round">
+          <path d="M108 112 l6 -2 l2 10 l-10 2 z"/><path d="M111 110 c-6 -16 -14 -20 -18 -22 M112 110 c2 -18 8 -24 12 -26 M111 110 c-12 -6 -18 -4 -22 0"/>
+          <path d="M148 112 q12 12 24 0" /><path d="M148 112 h24"/><circle cx="156" cy="109" r="1.6" fill="#f3dfa6"/><circle cx="163" cy="108" r="1.6" fill="#f3dfa6"/>
+          <path d="M200 116 v-14 h8 v14"/><path class="flame" d="M204 100 c-3 -4 -1 -8 0 -10 c1 2 4 6 0 10z" fill="#ffe3a1" stroke="none"/>
+        </g>
+      </svg>
+      <canvas class="sp-scene-fx" id="spSceneFx"></canvas>
+    </div>
+    <div class="sp-steps" id="spSteps">
+      <button class="sp-step" data-i="0" onclick="spCheck(0)"><span class="sp-ic">◎</span><span class="sp-n">1</span><b>Choose a spot</b><small>Desk, shelf or a table corner. Ideally the far-left corner from your door, your wealth corner.</small></button>
+      <button class="sp-step" data-i="1" onclick="spCheck(1)"><span class="sp-ic">✧</span><span class="sp-n">2</span><b>Clear it</b><small>Remove everything that doesn't belong. Bills, receipts, clutter: out.</small></button>
+      <button class="sp-step" data-i="2" onclick="spCheck(2)"><span class="sp-ic">❦</span><span class="sp-n">3</span><b>Add one intention</b><small>A candle, a plant or your Abundance Bowl. Just one, chosen on purpose.</small></button>
+      <button class="sp-step" data-i="3" onclick="spSit()"><span class="sp-ic">◡</span><span class="sp-n">4</span><b>Sit for two minutes</b><small>Arrive in it. Tap to start a guided two minutes of breath.</small></button>
     </div>
   </div>
 
-  <div style="padding:12px 18px 0">
-    <button class="btn btn-primary" style="width:100%" onclick="goStep(2)">Space is set. Continue.</button>
+  <!-- two quiet minutes in her corner -->
+  <div class="sp-sit" id="spSit">
+    <div class="sp-sit-c"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle id="spSitArc" cx="100" cy="100" r="88" fill="none" stroke="#d4b366" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 553" transform="rotate(-90 100 100)"/></svg>
+      <div class="sp-breath" id="spBreath"></div><div class="sp-sit-in"><b id="spSitT">2:00</b><span id="spSitW">breathe in</span></div></div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="spSitEnd(false)">Finish early</button>
+  </div>
+
+  <!-- her analysis -->
+  <div class="sp-an" id="spAn"></div>
+  <div style="padding:6px 18px 0;display:none">
+    <button class="btn btn-primary" style="width:100%;margin-bottom:10px" id="spaceBtn" onclick="spaceBtnGo()">✦ Diagnose your space</button>
+  </div>
+
+  <div style="padding:14px 18px 0">
+    <button class="btn btn-primary sp-go" id="spGo" style="width:100%" onclick="goStep(2)">Space is set. Continue.</button>
   </div>
   <footer>Marmaroph</footer>
 </section>
@@ -1655,7 +1757,7 @@ function sv(){
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){loadBeforePhoto();setSpaceBtn()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -2028,6 +2130,7 @@ function loadBeforePhoto(){
   try{
     var data=localStorage.getItem('qa_space_before'),aft=localStorage.getItem('qa_space_after_day');
     if(data||aft){
+      if(!document.getElementById('spaceBeforeWrap'))return;
       if(data)document.getElementById('spaceBeforeImg').src=data;
       var a=document.getElementById('spaceAfterImg');if(aft){a.src=aft;a.style.display='block'}else a.style.display='none';
       document.getElementById('spaceBeforeWrap').style.display='block';
@@ -2436,6 +2539,75 @@ function tgSetHour(v,quiet){var h={k:'hour',h:v,off:new Date().getTimezoneOffset
 function tgPushSub(){if(!PUSH_KEY||!('serviceWorker' in navigator)||!window.Notification||Notification.permission!=='granted'||!getMemberId())return;
   navigator.serviceWorker.ready.then(function(reg){if(!reg.pushManager)return;var k=atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(k.length);for(var i=0;i<k.length;i++)a[i]=k.charCodeAt(i);
     return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:a}).then(function(sub){return fetch(BUDDY_API+'/pushSubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:getMemberId(),subscription:sub})})})}).catch(function(){})}
+/* ═══ S1 Space: compass hero, the corner coming to life, two quiet minutes, her analysis ═══ */
+var SP_DIRS=[['N','North','Career and life path'],['NE','North-East','Knowledge and self-growth'],['E','East','Family and health'],['SE','South-East','Wealth and abundance: your money corner'],['S','South','Fame and reputation'],['SW','South-West','Love and partnership'],['W','West','Creativity and joy'],['NW','North-West','Helpful people and travel']];
+function spDir(){var r=null;try{r=JSON.parse(localStorage.getItem('qa_sanctuary_results')||'null')}catch(e){}return r&&r.dir||'SE'}
+function spCompassDraw(){var svg=document.getElementById('spCompass');if(!svg)return;var mine=spDir(),h='<g class="rot">';
+  h+='<circle cx="150" cy="150" r="136" fill="none" stroke="rgba(212,179,102,.28)" stroke-width="1" stroke-dasharray="2 6"/><circle cx="150" cy="150" r="118" fill="none" stroke="rgba(212,179,102,.18)" stroke-width="1"/>';
+  for(var t=0;t<72;t++){var a=t*5*Math.PI/180,r1=t%9===0?110:114,x1=150+r1*Math.sin(a),y1=150-r1*Math.cos(a),x2=150+118*Math.sin(a),y2=150-118*Math.cos(a);h+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="rgba(212,179,102,.35)" stroke-width="1"/>'}
+  SP_DIRS.forEach(function(d,i){var a=i*45*Math.PI/180,x=150+128*Math.sin(a),y=150-128*Math.cos(a),on=d[0]===mine;
+    h+='<g class="'+(on?'on':'')+'" style="cursor:pointer" onclick="event.stopPropagation();spTell('+i+')"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?4:2.2)+'" fill="rgba(212,179,102,.6)"/><text x="'+(150+144*Math.sin(a)).toFixed(1)+'" y="'+(153-144*Math.cos(a)).toFixed(1)+'" text-anchor="middle">'+d[0]+'</text></g>'});
+  svg.innerHTML=h+'</g>'}
+var _spAng=0;
+function spTell(i){var d=SP_DIRS[i],mine=spDir(),tip=document.getElementById('spDirTip');
+  _spAng=-i*45;var g=document.querySelector('#spCompass .rot');if(g){g.style.animation='none';g.style.transition='transform 1.4s cubic-bezier(.2,.8,.2,1)';g.style.transform='rotate('+_spAng+'deg)'}
+  tip.style.opacity=0;setTimeout(function(){tip.innerHTML='<b style="color:#fff">'+d[1]+'</b> · '+d[2]+(d[0]===mine?' ✦ <span style="color:#fff">'+(localStorage.getItem('qa_sanctuary_results')?'your corner':'the classic money corner')+'</span>':'');tip.style.opacity=1},250);chime()}
+function spSpin(){var i=SP_DIRS.map(function(d){return d[0]}).indexOf(spDir());spTell(i<0?3:i)}
+
+/* light rising around the hero */
+var _spM={run:false,p:[]};
+function spMotes(){var c=document.getElementById('spMotes');if(!c||_spM.run)return;_spM.run=true;var d=Math.min(3,window.devicePixelRatio||1),x=c.getContext('2d'),W=300,H=300;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  (function fr(){var s=document.getElementById('s-r1');if(!s||!s.classList.contains('active')){_spM.run=false;return}x.clearRect(0,0,W,H);
+    if(Math.random()<.18){var a=Math.random()*Math.PI*2;_spM.p.push({a:a,r:86,v:.25+Math.random()*.5,l:0,L:140+Math.random()*80,s:.6+Math.random()*1.4})}
+    x.globalCompositeOperation='lighter';_spM.p=_spM.p.filter(function(q){q.l++;q.r+=q.v;q.a+=.002;var k=q.l/q.L,al=k<.2?k/.2:1-(k-.2)/.8,px=150+q.r*Math.cos(q.a),py=150+q.r*Math.sin(q.a);
+      var g=x.createRadialGradient(px,py,0,px,py,q.s*4);g.addColorStop(0,'rgba(255,240,200,'+(.85*al)+')');g.addColorStop(1,'rgba(212,179,102,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,q.s*4,0,7);x.fill();return q.l<q.L});
+    x.globalCompositeOperation='source-over';requestAnimationFrame(fr)})()}
+
+/* the corner coming to life, one step at a time (kept for the day) */
+function spKey(){return 'qa_spck_'+new Date().toISOString().slice(0,10)}
+function spState(){try{return JSON.parse(localStorage.getItem(spKey())||'[0,0,0,0]')}catch(e){return[0,0,0,0]}}
+function spRender(anim){var st=spState(),n=st.filter(Boolean).length,lv=0;for(var i=0;i<4;i++){if(st[i])lv=i+1;else break}
+  var sc=document.getElementById('spScene');if(!sc)return;sc.setAttribute('data-lv',lv);
+  document.querySelectorAll('#spSteps .sp-step').forEach(function(b,i){b.classList.toggle('on',!!st[i])});
+  var arc=document.getElementById('spRingArc');if(arc)arc.setAttribute('stroke-dasharray',(113.1*n/4).toFixed(1)+' 113.1');document.getElementById('spRingTx').textContent=n;
+  document.getElementById('spBuildT').textContent=['0 of 4 · let\u2019s begin','1 of 4 · your spot is chosen','2 of 4 · cleared and calm','3 of 4 · it holds your intention','Your corner is alive ✦'][n];
+  document.getElementById('spGo').classList.toggle('ready',n===4);
+  if(anim&&lv===1){sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go')}
+  if(anim&&n===4)spBurst()}
+function spCheck(i){var st=spState();st[i]=st[i]?0:1;try{localStorage.setItem(spKey(),JSON.stringify(st))}catch(e){}
+  var b=document.querySelector('#spSteps .sp-step[data-i="'+i+'"]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  if(st[i])chime(st.filter(Boolean).length===4);spRender(!!st[i])}
+function spBurst(){var c=document.getElementById('spSceneFx');if(!c)return;var r=c.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1),x=c.getContext('2d');c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);
+  var P=[];for(var i=0;i<70;i++)P.push({x:r.width*.5+(Math.random()-.5)*r.width*.5,y:r.height*.62,vx:(Math.random()-.5)*1.6,vy:-(.6+Math.random()*2.2),l:0,L:70+Math.random()*60,s:.8+Math.random()*1.8});
+  (function fr(){x.clearRect(0,0,r.width,r.height);x.globalCompositeOperation='lighter';P=P.filter(function(q){q.l++;q.x+=q.vx;q.y+=q.vy;q.vy*=.985;var a=1-q.l/q.L,g=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.s*4);g.addColorStop(0,'rgba(255,240,200,'+a+')');g.addColorStop(1,'rgba(212,179,102,0)');x.fillStyle=g;x.beginPath();x.arc(q.x,q.y,q.s*4,0,7);x.fill();return q.l<q.L});
+    if(P.length)requestAnimationFrame(fr);else x.clearRect(0,0,r.width,r.height)})()}
+
+/* two minutes sitting in the corner */
+var _spSit=null;
+function spSit(){var st=spState();if(st[3]){spCheck(3);return}var box=document.getElementById('spSit');box.classList.add('on');box.scrollIntoView({behavior:'smooth',block:'center'});
+  var T=120,t0=Date.now();clearInterval(_spSit);chime();
+  _spSit=setInterval(function(){var e=(Date.now()-t0)/1000,left=Math.max(0,T-e);document.getElementById('spSitT').textContent=Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0');
+    document.getElementById('spSitArc').setAttribute('stroke-dasharray',(553*Math.min(1,e/T)).toFixed(1)+' 553');var ph=(e%10);document.getElementById('spSitW').textContent=ph<4?'breathe in':ph<5?'hold':ph<9?'breathe out':'rest';
+    if(left<=0)spSitEnd(true)},250)}
+function spSitEnd(done){clearInterval(_spSit);document.getElementById('spSit').classList.remove('on');var st=spState();if(!st[3]){st[3]=1;try{localStorage.setItem(spKey(),JSON.stringify(st))}catch(e){}}chime(true);spRender(true);
+  document.getElementById('spScene').scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* her analysis: before/after slider and how many changes she has made */
+function spAnalysis(){var el=document.getElementById('spAn');if(!el)return;var r=spaceRes();
+  if(!r){el.innerHTML='<div class="sp-an-card"><div class="sp-an-row"><div class="t"><div class="sp-k">Space Analyser</div><div class="n">See your corner through a feng shui eye</div><div class="s">Take a photo. You get your direction, your five changes and a vision of your corner.</div></div></div><button class="btn btn-primary sp-cta" style="width:100%;margin-top:12px" onclick="openTool(\'space\',\'Abundance Corner Analyser\')">✦ Diagnose your space</button></div>';return}
+  var bef=localStorage.getItem('qa_space_before'),aft=localStorage.getItem('qa_space_after_day'),ch=srParse((r.sec||{}).priority||''),ck=srChecks(),done=0;ch.forEach(function(c,i){if(ck[i]==='done')done++});
+  var h='<div class="sp-an-card"><div class="sp-k">Your analysis</div>';
+  if(bef&&aft)h+='<div class="sp-ba" id="spBA"><img src="'+bef+'" alt="Before"><img class="aft" src="'+aft+'" alt="Your vision"><div class="bar"></div><span class="lb l">BEFORE</span><span class="lb r">YOUR VISION</span></div>';
+  else if(bef||aft)h+='<div class="sp-ba"><img src="'+(aft||bef)+'" alt=""><span class="lb l">'+(aft?'YOUR VISION':'BEFORE')+'</span></div>';
+  h+='<div class="sp-an-row"><div class="t"><div class="n">'+done+' of '+(ch.length||5)+' changes made</div><div class="s">Mark what you have changed in your corner</div></div></div><div class="sp-mini"><i style="width:'+(ch.length?done/ch.length*100:0)+'%"></i></div>'+
+    '<button class="btn btn-primary sp-cta" style="width:100%" onclick="spaceBtnGo()">✦ Review my analysis</button></div>';
+  el.innerHTML=h;var ba=document.getElementById('spBA');if(ba){var aftI=ba.querySelector('.aft'),bar=ba.querySelector('.bar');
+    function set(cx){var b=ba.getBoundingClientRect(),p=Math.max(0,Math.min(1,(cx-b.left)/b.width));aftI.style.clipPath='inset(0 0 0 '+(p*100)+'%)';bar.style.left=(p*100)+'%'}
+    var on=false;ba.addEventListener('pointerdown',function(e){on=true;ba.setPointerCapture(e.pointerId);set(e.clientX)});ba.addEventListener('pointermove',function(e){if(on)set(e.clientX)});ba.addEventListener('pointerup',function(){on=false});
+    /* a gentle first sweep so she sees it moves */
+    var t0=performance.now();(function sw(n){var k=(n-t0)/1800;if(k>1)return;var p=.5+.28*Math.sin(k*Math.PI*2);aftI.style.clipPath='inset(0 0 0 '+(p*100)+'%)';bar.style.left=(p*100)+'%';requestAnimationFrame(sw)})(t0)}}
+function spOpen(){spCompassDraw();spRender(false);spAnalysis();setTimeout(spMotes,80);var tip=document.getElementById('spDirTip');if(tip)tip.textContent='Tap the compass to find your money corner ✦'}
+
 function toggleCk(el){el.classList.toggle('checked');if(el.classList.contains('checked'))chime();var dot=el.querySelector('.ck-dot');if(dot)dot.style.color=el.classList.contains('checked')?'#0a0e27':'transparent'}
 function saveBowl(){if((document.getElementById('bowlOffering')||{}).value)bowlDrop();var t=document.getElementById('bowlOffering').value.trim();if(!t)return;S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block'}
 
@@ -2742,7 +2914,7 @@ function closeTool(){
   ov.classList.remove('open');
   var fr=document.getElementById('toolFrame');
   setTimeout(function(){fr.src='about:blank'},400);
-  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
+  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-r1').classList.contains('active'))spAnalysis()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
 }
 
 /* ── Listen for level-up from finance tracker iframe ── */
