@@ -215,7 +215,7 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .pg-empty{margin:8px 18px 0;padding:14px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);font-size:11.5px;color:rgba(255,255,255,.55);text-align:center;line-height:1.5}
 
 /* Living Abundance Bowl */
-.bowl-live{margin-top:14px}
+.bowl-live{margin-top:30px!important;margin-bottom:68px!important}
 .bowl-live .bowl-fx{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1}
 .bowl-live .bowl-halo{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:bowlSpin 40s linear infinite;pointer-events:none}
 .bowl-live .bowl-halo:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(212,179,102,.18);box-shadow:0 0 40px rgba(212,179,102,.18)}
@@ -342,16 +342,16 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .sp-scene .flame{transform-origin:204px 100px;animation:spFlame 1.4s ease-in-out infinite}
 @keyframes spFlame{0%,100%{transform:scale(1,1)}50%{transform:scale(.85,1.12)}}
 .sp-scene .l4{opacity:0;transition:opacity 1.6s ease}.sp-scene[data-lv="4"] .l4{opacity:1}
-.sp-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sp-step{position:relative;text-align:left;padding:12px 11px 11px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;font-family:Montserrat,sans-serif;cursor:pointer;transition:all .35s;overflow:hidden}
-.sp-step b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:17px;margin:6px 0 3px}
-.sp-step small{display:block;font-size:10px;line-height:1.5;color:rgba(255,255,255,.55)}
-.sp-ic{font-size:18px;color:var(--gold);display:inline-block;transition:transform .5s}
-.sp-n{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.2);font:700 10px/20px Montserrat,sans-serif;text-align:center;color:rgba(255,255,255,.5);transition:all .35s}
-.sp-step.on{border-color:rgba(243,223,166,.6);background:linear-gradient(160deg,rgba(212,179,102,.2),rgba(9,14,42,.3));box-shadow:0 6px 24px rgba(212,179,102,.15)}
-.sp-step.on .sp-n{background:#d4b366;border-color:#d4b366;color:#0b1233}.sp-step.on .sp-n{font-size:0}.sp-step.on .sp-n:after{content:"✓";font-size:11px}
-.sp-step.on .sp-ic{transform:rotate(360deg) scale(1.15)}
-.sp-step.pop{animation:spPop .5s ease}@keyframes spPop{40%{transform:scale(.95)}}
+.sp-steps{display:flex;flex-direction:column;gap:0;margin-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.sp-step{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:15px 4px;border:none;border-bottom:1px solid rgba(255,255,255,.07);background:none;color:#fff;font-family:Montserrat,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-box{position:relative;flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(212,179,102,.55);margin-top:1px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.sp-box svg{position:absolute;inset:3px;fill:none;stroke:#0b1233;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s ease .1s}
+.sp-txt b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;line-height:1.2;transition:color .3s}
+.sp-txt small{display:block;font-size:11px;line-height:1.55;color:rgba(255,255,255,.55);margin-top:3px}
+.sp-step.on .sp-box{background:linear-gradient(135deg,#f3dfa6,#b8913f);border-color:transparent;box-shadow:0 0 18px rgba(212,179,102,.5)}
+.sp-step.on .sp-box svg{stroke-dashoffset:0}
+.sp-step.on .sp-txt b{color:#f3dfa6}.sp-step.on .sp-txt small{color:rgba(255,255,255,.42)}
+.sp-step.pop .sp-box{animation:spPop .5s ease}@keyframes spPop{40%{transform:scale(1.25)}}
 .sp-sit{display:none;margin:16px 18px 0;padding:20px 16px;border-radius:24px;background:linear-gradient(170deg,rgba(212,179,102,.12),rgba(9,14,42,.5));border:1px solid rgba(243,223,166,.4);text-align:center}
 .sp-sit.on{display:block;animation:lxIn .5s ease}
 .sp-sit-c{position:relative;width:200px;height:200px;margin:0 auto}.sp-sit-c svg{position:absolute;inset:0}
@@ -375,6 +375,27 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .sp-go{transition:box-shadow .6s,transform .3s}.sp-go.ready{box-shadow:0 0 0 1px rgba(243,223,166,.7),0 0 34px rgba(243,223,166,.45);animation:spPulse 2.4s ease-in-out infinite}
 @keyframes spPulse{50%{transform:scale(1.02)}}
 @media (prefers-reduced-motion:reduce){.sp-compass .rot,.sp-breath,.sp-cta:after,.sp-go.ready,.sp-scene .flame{animation:none}}
+/* Today's sort inside the ritual */
+.ds-wrap{margin:8px 14px 0}
+.ds-count{text-align:center;font:700 9px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ds-stage{position:relative;height:250px;margin:0 6px;touch-action:none}
+.ds-h{position:absolute;font:700 9px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.25;transition:opacity .2s;pointer-events:none}
+.ds-h.up{top:2px;left:50%;transform:translateX(-50%);color:#d2aef0}.ds-h.down{bottom:2px;left:50%;transform:translateX(-50%);color:#b3c8ee}
+.ds-h.left{left:0;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;margin-left:8px;color:#7fd8cb}
+.ds-h.right{right:0;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;margin-right:8px;color:#e6ad85}
+.ds-card{position:absolute;left:34px;right:34px;top:26px;bottom:26px;border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  background:linear-gradient(165deg,#1d265e,#10164a) padding-box,linear-gradient(150deg,rgba(246,227,173,.7),rgba(163,122,46,.25) 45%,rgba(246,227,173,.55)) border-box;border:1px solid transparent;box-shadow:0 22px 40px -18px rgba(0,0,0,.8),0 0 30px -10px rgba(212,174,94,.35)}
+.ds-card.back{transform:translateY(8px) scale(.95);opacity:.45;cursor:default;box-shadow:none}
+.ds-date{font:700 9px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.ds-name{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;margin-top:6px;line-height:1.15}
+.ds-amt{font-family:'Cormorant Garamond',serif;font-size:34px;color:#f3dfa6;margin-top:4px}
+.ds-q{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:10px;line-height:1.5}
+.ds-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ds-btns button{padding:9px 2px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:rgba(255,255,255,.03);color:#fff;font:600 10px Montserrat,sans-serif;cursor:pointer}
+.ds-btns button span{display:block;font-size:15px;color:var(--c);margin-bottom:2px}
+.ds-done,.ds-empty{padding:18px 16px;border-radius:20px;text-align:center;border:1px solid rgba(246,227,173,.25);background:rgba(255,255,255,.03)}
+.ds-dt{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff}.ds-ds{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:6px;line-height:1.7}
+.ds-empty{font-size:11.5px;color:rgba(255,255,255,.6)}
 /* Progress bar */
 .progress-wrap{margin:0 18px;position:relative;z-index:4}
 .progress-meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
@@ -612,7 +633,7 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .hub-ql .hql-in{position:relative;z-index:2;padding:17px 15px;height:100%;background:linear-gradient(180deg,rgba(11,16,38,.15),rgba(11,16,38,.0) 40%,rgba(11,16,38,.75))}
 
 /* round framed step images */
-.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:14px auto 34px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
+.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:26px auto 58px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
 .orb::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:orbSpin 60s linear infinite}
 .orb::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #d4b366;box-shadow:0 0 0 5px rgba(212,179,102,.08),0 0 34px rgba(212,179,102,.28),inset 0 0 22px rgba(0,0,0,.35);pointer-events:none}
 .orb .orb-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0b1834}
@@ -689,6 +710,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 </style>
 <script src="ql-lessons.js"></script>
 <script src="ql-plan.js"></script>
+<link rel="stylesheet" href="lux.css?v=1" id="luxCss">
 </head>
 <body>
 
@@ -1393,45 +1415,12 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- the corner comes to life as she sets it up -->
   <div class="sp-build">
     <div class="sp-build-h"><div><div class="sp-k">Build your corner</div><div class="sp-t" id="spBuildT">0 of 4 · let's begin</div></div><svg class="sp-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle id="spRingArc" cx="22" cy="22" r="18" fill="none" stroke="url(#spg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 113.1" transform="rotate(-90 22 22)"/><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs><text id="spRingTx" x="22" y="26" text-anchor="middle" font-size="11" fill="#fff" font-family="Montserrat">0</text></svg></div>
-    <div class="sp-scene" id="spScene" data-lv="0">
-      <svg viewBox="0 0 320 190" aria-hidden="true">
-        <defs><radialGradient id="spGlow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="rgba(243,223,166,.55)"/><stop offset="1" stop-color="rgba(243,223,166,0)"/></radialGradient></defs>
-        <ellipse class="l4" cx="160" cy="118" rx="150" ry="70" fill="url(#spGlow)"/>
-        <!-- 1 · the spot: room corner and desk drawn in gold line -->
-        <g class="l1 draw" fill="none" stroke="#d4b366" stroke-width="1.4" stroke-linecap="round">
-          <path d="M40 18 L160 50 L280 18"/><path d="M160 50 L160 176"/>
-          <path d="M70 118 L160 98 L250 118 L160 140 Z"/><path d="M84 121 L84 170 M236 121 L236 170 M160 140 L160 176"/>
-          <path d="M110 70 L110 34 L140 42 L140 78" opacity=".7"/>
-        </g>
-        <!-- 2 · clutter that leaves -->
-        <g class="clutter" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2">
-          <rect class="c1" x="96" y="104" width="22" height="14" rx="1" transform="rotate(-12 107 111)"/>
-          <rect class="c2" x="186" y="100" width="18" height="24" rx="1" transform="rotate(15 195 112)"/>
-          <path class="c3" d="M140 112 q10 -10 22 0 q-6 8 -22 0z"/>
-          <rect class="c4" x="212" y="112" width="16" height="10" rx="1" transform="rotate(-6 220 117)"/>
-        </g>
-        <!-- 3 · intentional elements: plant, bowl, candle -->
-        <g class="l3" fill="none" stroke="#f3dfa6" stroke-width="1.4" stroke-linecap="round">
-          <path d="M108 112 l6 -2 l2 10 l-10 2 z"/><path d="M111 110 c-6 -16 -14 -20 -18 -22 M112 110 c2 -18 8 -24 12 -26 M111 110 c-12 -6 -18 -4 -22 0"/>
-          <path d="M148 112 q12 12 24 0" /><path d="M148 112 h24"/><circle cx="156" cy="109" r="1.6" fill="#f3dfa6"/><circle cx="163" cy="108" r="1.6" fill="#f3dfa6"/>
-          <path d="M200 116 v-14 h8 v14"/><path class="flame" d="M204 100 c-3 -4 -1 -8 0 -10 c1 2 4 6 0 10z" fill="#ffe3a1" stroke="none"/>
-        </g>
-      </svg>
-      <canvas class="sp-scene-fx" id="spSceneFx"></canvas>
-    </div>
     <div class="sp-steps" id="spSteps">
-      <button class="sp-step" data-i="0" onclick="spCheck(0)"><span class="sp-ic">◎</span><span class="sp-n">1</span><b>Choose a spot</b><small>Desk, shelf or a table corner. Ideally the far-left corner from your door, your wealth corner.</small></button>
-      <button class="sp-step" data-i="1" onclick="spCheck(1)"><span class="sp-ic">✧</span><span class="sp-n">2</span><b>Clear it</b><small>Remove everything that doesn't belong. Bills, receipts, clutter: out.</small></button>
-      <button class="sp-step" data-i="2" onclick="spCheck(2)"><span class="sp-ic">❦</span><span class="sp-n">3</span><b>Add one intention</b><small>A candle, a plant or your Abundance Bowl. Just one, chosen on purpose.</small></button>
-      <button class="sp-step" data-i="3" onclick="spSit()"><span class="sp-ic">◡</span><span class="sp-n">4</span><b>Sit for two minutes</b><small>Arrive in it. Tap to start a guided two minutes of breath.</small></button>
+      <button class="sp-step" data-i="0" onclick="spCheck(0)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Choose a spot</b><small>A desk, shelf or table corner. Ideally the far-left corner from your door: your wealth corner.</small></span></button>
+      <button class="sp-step" data-i="1" onclick="spCheck(1)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Clear it</b><small>Remove everything that doesn’t belong. Bills, receipts, clutter: out.</small></span></button>
+      <button class="sp-step" data-i="2" onclick="spCheck(2)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Add one intention</b><small>A candle, a plant or your Abundance Bowl. Just one, chosen on purpose.</small></span></button>
+      <button class="sp-step" data-i="3" onclick="spCheck(3)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Sit in it for two minutes</b><small>Phone down. Just arrive in your corner.</small></span></button>
     </div>
-  </div>
-
-  <!-- two quiet minutes in her corner -->
-  <div class="sp-sit" id="spSit">
-    <div class="sp-sit-c"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle id="spSitArc" cx="100" cy="100" r="88" fill="none" stroke="#d4b366" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 553" transform="rotate(-90 100 100)"/></svg>
-      <div class="sp-breath" id="spBreath"></div><div class="sp-sit-in"><b id="spSitT">2:00</b><span id="spSitW">breathe in</span></div></div>
-    <button class="btn btn-ghost" style="width:100%;margin-top:14px" onclick="spSitEnd(false)">Finish early</button>
   </div>
 
   <!-- her analysis -->
@@ -1480,6 +1469,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <div style="text-align:center"><div style="font-size:20px;font-weight:300;color:var(--sky)" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)" id="bLabel">TAP TO START</div></div>
     </div>
     <p style="font-size:11px;color:rgba(255,255,255,.35);margin-top:8px">3 cycles · vagus nerve activation</p>
+    <p style="font-size:11px;color:var(--gold-light);margin-top:6px">🔊 Turn your sound on, tap the circle and close your eyes. The voice guides you.</p>
   </div>
   <div class="sec-title" style="font-size:18px;margin-top:20px">Today's affirmation</div>
   <div class="glass-card">
@@ -1520,6 +1510,10 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
   </div>
 
+  <div class="sec-title" style="font-size:18px;margin-top:26px">Today's Sort</div>
+  <div class="sec-title-sub">swipe ← need · → joy · ↑ show-off · ↓ autopilot</div>
+  <div class="ds-wrap" id="dsBox"></div>
+
   <div class="sec-title" style="font-size:18px;margin-top:22px">Today's Lesson</div>
   <div id="todayLesson"></div>
 
@@ -1545,7 +1539,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="dci-q">Today I felt in control of my money</div>
     <div class="dci-opts" data-f="ctrl"><button data-v="1">Not at all</button><button data-v="2">A little</button><button data-v="3">Mostly</button><button data-v="4">Fully</button></div>
     <div class="dci-q">Today my spending came from</div>
-    <div class="dci-opts" data-f="src"><button data-v="need">Need</button><button data-v="joy">Joy</button><button data-v="show">Show-off</button><button data-v="none">I spent nothing</button></div>
+    <div class="dci-opts" data-f="src"><button data-v="need">Need</button><button data-v="joy">Joy</button><button data-v="show">Show-off</button><button data-v="auto">Autopilot</button><button data-v="none">I spent nothing</button></div>
     <textarea class="refl-ta" id="dciNote" rows="2" placeholder="One line about today (optional)"></textarea>
     <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="openTool('finance','The Abundance Plan','#add')">＋ Add what I spent today</button>
   </div>
@@ -1758,7 +1752,7 @@ function sv(){
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===4){_ds.done=[];renderDailySort()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -2442,8 +2436,9 @@ function renderWorking(){var el=document.getElementById('pgWorking');if(!el)retu
   else if(score>-.4){t='You are holding steady.';sub='Your feelings about money are stable'+(c1>=3?' and you feel mostly in control.':'.')+' Steady is how quiet abundance grows. Keep showing up.'}
   else{t='These days feel heavier.';sub='That is part of the journey, not a sign it is failing. Revisit your Abundance Plan, play this week’s meditation, and write to your Ritual Sister.'}
   if(showEarly>showRecent&&showEarly)sub+=' Your show-off spending is falling.';
+  var autoE=first.filter(function(r){return r.src==='auto'}).length,autoR=last.filter(function(r){return r.src==='auto'}).length;if(autoE>autoR&&autoE)sub+=' Fewer days on autopilot: you are spending on purpose.';
   el.innerHTML='<div class="pg-verdict"><div class="vt">'+t+'</div><div class="vs">'+sub+'</div></div><canvas class="pg-spark" id="pgSpark"></canvas>'+
-    '<div class="pg-mini"><div><b>'+calm+'</b><span>calm days</span></div><div><b>'+(c1?Math.round(c1/4*100):0)+'%</b><span>in control lately</span></div><div><b>'+show+'</b><span>show-off days</span></div></div>'+
+    '<div class="pg-mini"><div><b>'+calm+'</b><span>calm days</span></div><div><b>'+(c1?Math.round(c1/4*100):0)+'%</b><span>in control lately</span></div><div><b>'+(show+L.filter(function(r){return r.src==='auto'}).length)+'</b><span>show-off or autopilot days</span></div></div>'+
     '<div class="pg-notes">'+L.filter(function(r){return r.note}).slice(-3).reverse().map(function(r){return '<div><small>Day '+(r.day+1)+'</small>'+srEsc(r.note)+'</div>'}).join('')+'</div>';
   var c=document.getElementById('pgSpark'),dpr=Math.min(3,window.devicePixelRatio||1),W=c.getBoundingClientRect().width,H=110;c.width=W*dpr;c.height=H*dpr;var x=c.getContext('2d');x.scale(dpr,dpr);
   function line(key,max,col,fill){var pts=L.map(function(r,i){return[14+(W-28)*(L.length>1?i/(L.length-1):.5),H-16-(H-32)*((r[key]||0)-1)/(max-1)]}).filter(function(p,i){return L[i][key]>0});if(!pts.length)return;
@@ -2569,13 +2564,12 @@ function spMotes(){var c=document.getElementById('spMotes');if(!c||_spM.run)retu
 function spKey(){return 'qa_spck_'+new Date().toISOString().slice(0,10)}
 function spState(){try{return JSON.parse(localStorage.getItem(spKey())||'[0,0,0,0]')}catch(e){return[0,0,0,0]}}
 function spRender(anim){var st=spState(),n=st.filter(Boolean).length,lv=0;for(var i=0;i<4;i++){if(st[i])lv=i+1;else break}
-  var sc=document.getElementById('spScene');if(!sc)return;sc.setAttribute('data-lv',lv);
+  if(!document.getElementById('spSteps'))return;
   document.querySelectorAll('#spSteps .sp-step').forEach(function(b,i){b.classList.toggle('on',!!st[i])});
   var arc=document.getElementById('spRingArc');if(arc)arc.setAttribute('stroke-dasharray',(113.1*n/4).toFixed(1)+' 113.1');document.getElementById('spRingTx').textContent=n;
   document.getElementById('spBuildT').textContent=['0 of 4 · let\u2019s begin','1 of 4 · your spot is chosen','2 of 4 · cleared and calm','3 of 4 · it holds your intention','Your corner is alive ✦'][n];
   document.getElementById('spGo').classList.toggle('ready',n===4);
-  if(anim&&lv===1){sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go')}
-  if(anim&&n===4)spBurst()}
+}
 function spCheck(i){var st=spState();st[i]=st[i]?0:1;try{localStorage.setItem(spKey(),JSON.stringify(st))}catch(e){}
   var b=document.querySelector('#spSteps .sp-step[data-i="'+i+'"]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
   if(st[i])chime(st.filter(Boolean).length===4);spRender(!!st[i])}
@@ -2610,36 +2604,82 @@ function spAnalysis(){var el=document.getElementById('spAn');if(!el)return;var r
     var t0=performance.now();(function sw(n){var k=(n-t0)/1800;if(k>1)return;var p=.5+.28*Math.sin(k*Math.PI*2);aftI.style.clipPath='inset(0 0 0 '+(p*100)+'%)';bar.style.left=(p*100)+'%';requestAnimationFrame(sw)})(t0)}}
 function spOpen(){spCompassDraw();spRender(false);spAnalysis();setTimeout(spMotes,80);var tip=document.getElementById('spDirTip');if(tip)tip.textContent='Tap the compass to find your money corner ✦'}
 
+/* ═══ Today's sort, inside the ritual: swipe each expense left, right, up or down ═══
+   Reads and writes the same saved data as The Abundance Plan. */
+var DS_T={need:{l:'Need',c:'#2fa69a',dir:'←'},happy:{l:'Joy',c:'#c98458',dir:'→'},show:{l:'Show-off',c:'#b07ad6',dir:'↑'},auto:{l:'Autopilot',c:'#6f8fc4',dir:'↓'}};
+function dsQ(){try{return JSON.parse(localStorage.getItem('ql_v2')||'null')}catch(e){return null}}
+function dsSave(Q){try{localStorage.setItem('ql_v2',JSON.stringify(Q))}catch(e){}}
+function dsMoney(Q,n){return (Q&&Q.cur||'')+(+n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}
+var _ds={done:[]};
+function renderDailySort(){var el=document.getElementById('dsBox');if(!el)return;var Q=dsQ();
+  var deck=Q&&Q.tx?Q.tx.filter(function(t){return !t.type}):[];
+  if(!Q||!Q.tx){el.innerHTML='<div class="ds-empty">Open The Abundance Plan once and your spending will be sorted here every day.</div>';return}
+  if(!deck.length){var today=new Date().toISOString().slice(0,10),sorted=Q.tx.filter(function(t){return t.type&&t.date===today});
+    el.innerHTML='<div class="ds-done"><div class="ds-dt">'+(_ds.done.length?'All sorted ✦':'Nothing waiting to sort')+'</div><div class="ds-ds">'+(_ds.done.length?dsSummary(Q,_ds.done):sorted.length?dsSummary(Q,sorted):'Spent something today? Add it and sort it right here.')+'</div>'+
+      '<button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#add\')">＋ Add what I spent today</button></div>';return}
+  var t=deck[0];
+  el.innerHTML='<div class="ds-count">'+deck.length+' to sort</div><div class="ds-stage"><div class="ds-h up">↑ Show-off</div><div class="ds-h left">← Need</div><div class="ds-h right">Joy →</div><div class="ds-h down">↓ Autopilot</div>'+
+    (deck[1]?'<div class="ds-card back"></div>':'')+
+    '<div class="ds-card" id="dsCard"><div class="ds-date">'+new Date(t.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+'</div><div class="ds-name">'+String(t.desc||'Purchase').replace(/</g,'&lt;')+'</div><div class="ds-amt">'+dsMoney(Q,t.amt)+'</div><div class="ds-q">Need it, love it, show it, or didn\u2019t really decide?</div></div></div>'+
+    '<div class="ds-btns">'+['need','show','auto','happy'].map(function(k){return '<button onclick="dsPick(\''+k+'\')" style="--c:'+DS_T[k].c+'"><span>'+DS_T[k].dir+'</span>'+DS_T[k].l+'</button>'}).join('')+'</div>';
+  dsDrag(document.getElementById('dsCard'))}
+function dsSummary(Q,list){var r={need:0,happy:0,show:0,auto:0};list.forEach(function(t){if(r[t.type]!=null)r[t.type]+=t.amt});
+  return Object.keys(r).filter(function(k){return r[k]>0}).map(function(k){return '<span style="color:'+DS_T[k].c+'">●</span> '+DS_T[k].l+' '+dsMoney(Q,r[k])}).join(' · ')}
+function dsPick(type,fromDrag){var Q=dsQ();if(!Q)return;var t=Q.tx.filter(function(x){return !x.type})[0];if(!t)return;
+  var c=document.getElementById('dsCard'),v={need:[-600,0],happy:[600,0],show:[0,-600],auto:[0,600]}[type];
+  if(c&&!fromDrag){c.style.transition='transform .35s ease,opacity .35s';c.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+(v[0]*.04)+'deg)';c.style.opacity=0}
+  t.type=type;t.sortedAt=Date.now();dsSave(Q);_ds.done.push({type:type,amt:t.amt});
+  if(type==='need'||type==='happy')chime();else if(navigator.vibrate)navigator.vibrate(15);
+  setTimeout(renderDailySort,fromDrag?250:330)}
+function dsDrag(el){if(!el)return;var sx=0,sy=0,dx=0,dy=0,on=false,st=el.parentNode,H={left:st.querySelector('.ds-h.left'),right:st.querySelector('.ds-h.right'),up:st.querySelector('.ds-h.up'),down:st.querySelector('.ds-h.down')};
+  function hint(){var ax=Math.abs(dx),ay=Math.abs(dy);H.left.style.opacity=dx<-30&&ax>ay?1:.25;H.right.style.opacity=dx>30&&ax>ay?1:.25;H.up.style.opacity=dy<-30&&ay>ax?1:.25;H.down.style.opacity=dy>30&&ay>ax?1:.25}
+  el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;dx=dy=0;on=true;el.style.transition='none'});
+  el.addEventListener('pointermove',function(e){if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+dx*.06+'deg)';hint()});
+  function end(){if(!on)return;on=false;var ax=Math.abs(dx),ay=Math.abs(dy),type=null;
+    if(ax>ay&&ax>70)type=dx<0?'need':'happy';else if(ay>ax&&ay>70)type=dy<0?'show':'auto';
+    if(type){var v={need:[-600,0],happy:[600,0],show:[0,-600],auto:[0,600]}[type];el.style.transition='transform .3s ease,opacity .3s';el.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+(v[0]*.04)+'deg)';el.style.opacity=0;dsPick(type,true)}
+    else{el.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';el.style.transform='';Object.keys(H).forEach(function(k){H[k].style.opacity=.25})}}
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+
 function toggleCk(el){el.classList.toggle('checked');if(el.classList.contains('checked'))chime();var dot=el.querySelector('.ck-dot');if(dot)dot.style.color=el.classList.contains('checked')?'#0a0e27':'transparent'}
 function saveBowl(){if((document.getElementById('bowlOffering')||{}).value)bowlDrop();var t=document.getElementById('bowlOffering').value.trim();if(!t)return;S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block'}
 
 /* ── Breathing ── */
 var bOn=false;
-/* breathing sound: a soft ocean swell that rises as she breathes in, rests while she holds,
-   and falls as she breathes out, with a quiet bell at each change */
-var _bs={nodes:null};
+/* breathing guide for closed eyes: a calm voice says each phase, a bell marks it,
+   and a breath-like swell rises on the in-breath and falls on the out-breath.
+   Pitched for phone speakers (they cannot play deep bass). */
+var _bs={nodes:null,voice:null};
+function bsVoice(){if(_bs.voice!==null)return _bs.voice;var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[],pick=null;
+  ['Samantha','Karen','Moira','Tessa','Serena','Google UK English Female','Google US English','Microsoft Aria','Microsoft Jenny'].some(function(n){pick=v.filter(function(x){return x.name.indexOf(n)===0})[0];return !!pick});
+  if(!pick)pick=v.filter(function(x){return /^en/i.test(x.lang)&&/female|woman/i.test(x.name)})[0]||v.filter(function(x){return /^en/i.test(x.lang)})[0]||null;
+  if(v.length)_bs.voice=pick;return pick}
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){_bs.voice=null;bsVoice()};
+function bsSay(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);var v=bsVoice();if(v)u.voice=v;u.lang=(v&&v.lang)||'en-GB';u.rate=.78;u.pitch=1;u.volume=1;speechSynthesis.speak(u)}catch(e){}}
 function breathSound(phase,secs){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();var ac=_ac,t=ac.currentTime;
-  if(!_bs.nodes){var len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0),last=0;for(var i=0;i<len;i++){var w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2}
-    var src=ac.createBufferSource();src.buffer=buf;src.loop=true;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=300;lp.Q.value=.6;var g=ac.createGain();g.gain.value=0;
-    var pad=ac.createOscillator(),pg=ac.createGain();pad.type='sine';pad.frequency.value=174.6;pg.gain.value=0;pad.connect(pg).connect(ac.destination);
-    src.connect(lp).connect(g).connect(ac.destination);src.start();pad.start();_bs.nodes={g:g,lp:lp,pad:pad,pg:pg}}
-  var n=_bs.nodes;[n.g.gain,n.lp.frequency,n.pg.gain,n.pad.frequency].forEach(function(p){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t)});
-  if(phase==='in'){n.g.gain.linearRampToValueAtTime(.22,t+secs);n.lp.frequency.exponentialRampToValueAtTime(1400,t+secs);n.pg.gain.linearRampToValueAtTime(.035,t+secs);n.pad.frequency.linearRampToValueAtTime(220,t+secs)}
-  else if(phase==='hold'){n.g.gain.linearRampToValueAtTime(.08,t+1.2);n.lp.frequency.exponentialRampToValueAtTime(700,t+1.2);n.pg.gain.linearRampToValueAtTime(.028,t+1)}
-  else if(phase==='out'){n.g.gain.linearRampToValueAtTime(.16,t+.6);n.g.gain.linearRampToValueAtTime(.0001,t+secs);n.lp.frequency.exponentialRampToValueAtTime(180,t+secs);n.pg.gain.linearRampToValueAtTime(0,t+secs);n.pad.frequency.linearRampToValueAtTime(174.6,t+secs)}
-  else{n.g.gain.linearRampToValueAtTime(0,t+1.5);n.pg.gain.linearRampToValueAtTime(0,t+1.5)}
-  if(phase!=='stop'){var o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=phase==='in'?528:phase==='hold'?440:396;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.07,t+.01);og.gain.exponentialRampToValueAtTime(.0001,t+2.2);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+2.3)}
+  if(!_bs.nodes){var len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0),b0=0,b1=0,b2=0;
+      for(var i=0;i<len;i++){var w=Math.random()*2-1;b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0526;d[i]=(b0+b1+b2+w*.1848)*.18}
+    var src=ac.createBufferSource();src.buffer=buf;src.loop=true;var bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=600;bp.Q.value=.7;var g=ac.createGain();g.gain.value=0;
+    var pad=ac.createOscillator(),pad2=ac.createOscillator(),pg=ac.createGain();pad.type='triangle';pad2.type='sine';pad.frequency.value=330;pad2.frequency.value=495;pg.gain.value=0;
+    pad.connect(pg);pad2.connect(pg);pg.connect(ac.destination);src.connect(bp).connect(g).connect(ac.destination);src.start();pad.start();pad2.start();_bs.nodes={g:g,bp:bp,pad:pad,pad2:pad2,pg:pg}}
+  var n=_bs.nodes;[n.g.gain,n.bp.frequency,n.pg.gain,n.pad.frequency,n.pad2.frequency].forEach(function(p){p.cancelScheduledValues(t);p.setValueAtTime(p.value,t)});
+  if(phase==='in'){n.g.gain.linearRampToValueAtTime(.55,t+secs);n.bp.frequency.exponentialRampToValueAtTime(1800,t+secs);n.pg.gain.linearRampToValueAtTime(.06,t+secs*.6);n.pad.frequency.linearRampToValueAtTime(440,t+secs);n.pad2.frequency.linearRampToValueAtTime(660,t+secs)}
+  else if(phase==='hold'){n.g.gain.linearRampToValueAtTime(.08,t+1);n.pg.gain.linearRampToValueAtTime(.045,t+1)}
+  else if(phase==='out'){n.g.gain.linearRampToValueAtTime(.45,t+.5);n.g.gain.linearRampToValueAtTime(.0001,t+secs);n.bp.frequency.exponentialRampToValueAtTime(350,t+secs);n.pg.gain.linearRampToValueAtTime(.0001,t+secs);n.pad.frequency.linearRampToValueAtTime(330,t+secs);n.pad2.frequency.linearRampToValueAtTime(495,t+secs)}
+  else{n.g.gain.linearRampToValueAtTime(0,t+1.2);n.pg.gain.linearRampToValueAtTime(0,t+1.2)}
+  if(phase!=='stop'){var f=phase==='in'?880:phase==='hold'?659.25:587.33;[1,2.76].forEach(function(m,k){var o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=f*m;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(k?.05:.22,t+.01);og.gain.exponentialRampToValueAtTime(.0001,t+(k?.8:2.6));o.connect(og).connect(ac.destination);o.start(t);o.stop(t+2.7)})}
+  if(navigator.vibrate&&phase!=='stop')navigator.vibrate(phase==='in'?[40]:phase==='hold'?[20,80,20]:[60]);
 }catch(e){}}
-function startBreath(){if(bOn)return;bOn=true;runCycle(0)}
+function startBreath(){if(bOn)return;bOn=true;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();_ac.resume()}catch(e){}bsSay('Close your eyes. Follow my voice.');setTimeout(function(){runCycle(0)},3200)}
 function runCycle(r){
-  if(r>=3){breathSound('stop');chime(true);document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
+  if(r>=3){breathSound('stop');bsSay('Slowly open your eyes. You are here.');setTimeout(function(){chime(true)},1600);document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
   var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
-  ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;breathSound('in',4);
+  ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;breathSound('in',4);bsSay(r===0?'Breathe in through your nose':'Breathe in');
   var t1=setInterval(function(){i--;cnt.textContent=i>0?i:''},1000);
   ring.style.transition='transform 4s ease';ring.style.transform='scale(1.28)';
-  setTimeout(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;breathSound('hold',7);
+  setTimeout(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;breathSound('hold',7);bsSay('Hold');
     var t2=setInterval(function(){h--;cnt.textContent=h>0?h:''},1000);
-    setTimeout(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;breathSound('out',8);
+    setTimeout(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;breathSound('out',8);bsSay(r===0?'Breathe out slowly through your mouth':'And out');
       ring.style.transition='transform 8s ease';ring.style.transform='scale(1)';
       var t3=setInterval(function(){e--;cnt.textContent=e>0?e:''},1000);
       setTimeout(function(){clearInterval(t3);runCycle(r+1)},8000);
@@ -2995,7 +3035,7 @@ function closeTool(){
   ov.classList.remove('open');
   var fr=document.getElementById('toolFrame');
   setTimeout(function(){fr.src='about:blank'},400);
-  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-r1').classList.contains('active'))spAnalysis()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
+  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-r4').classList.contains('active'))renderDailySort()}catch(e){}try{if(document.getElementById('s-r1').classList.contains('active'))spAnalysis()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
 }
 
 /* ── Listen for level-up from finance tracker iframe ── */
@@ -3375,5 +3415,6 @@ function openSistersCircle(){
   try{window.top.location.href=u}catch(e){window.location.href=u}
 }
 </script>
+<script>(function(){var l=document.getElementById("luxCss");if(l)setTimeout(function(){document.head.appendChild(l)},0)})();</script>
 </body>
 </html>

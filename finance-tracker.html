@@ -286,7 +286,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:2px}
 
 /* ═══ The Abundance Plan (was Quiet Ledger) v2 — four levels ═══ */
-:root{--need:#2fa69a;--happy:#c98458;--show:#b07ad6;--gold-soft:rgba(212,179,102,.45)}
+:root{--need:#2fa69a;--happy:#c98458;--show:#b07ad6;--auto:#6f8fc4;--gold-soft:rgba(212,179,102,.45)}
 .hide{display:none!important}
 .lv-path{display:flex;align-items:flex-start;justify-content:space-between;margin:6px 16px 14px;position:relative}
 .lv-path::before{content:'';position:absolute;left:24px;right:24px;top:17px;height:1px;background:linear-gradient(90deg,rgba(212,179,102,.5),rgba(255,255,255,.08))}
@@ -323,7 +323,10 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .t-need{color:#7fd8cb!important;border-color:rgba(47,166,154,.5)!important}
 .t-happy{color:#e6ad85!important;border-color:rgba(201,132,88,.5)!important}
 .t-show{color:#d2aef0!important;border-color:rgba(176,122,214,.5)!important}
-.d-need{background:var(--need)}.d-happy{background:var(--happy)}.d-show{background:var(--show)}
+.d-need{background:var(--need)}.d-happy{background:var(--happy)}.d-show{background:var(--show)}.d-auto{background:var(--auto)}
+.t-auto{color:#b3c8ee!important;border-color:rgba(111,143,196,.55)!important}
+.sb-auto .sb-c{border-color:var(--auto);color:#b3c8ee;width:46px;height:46px;margin-top:5px}
+.swipe-hint.bottom{bottom:-30px;color:#b3c8ee}
 /* share bar */
 .share-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px;margin:10px 0 8px;background:transparent}
 .share-bar div{height:100%;position:relative;min-width:0;cursor:pointer;transition:filter .2s}
@@ -331,7 +334,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .share-bar div:hover{filter:brightness(1.15)}
 .pie path{cursor:pointer;transition:opacity .2s}.pie path:hover{opacity:.85}
 .share-bar.mini{height:10px;margin:6px 0}
-.share-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.share-legend{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .sl-item{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px}
 .sl-k{display:flex;align-items:center;gap:5px;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 .sl-k i{width:8px;height:8px;border-radius:2px;display:inline-block}
@@ -355,7 +358,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .swipe-card{background:linear-gradient(145deg,#141a37,#0f1532)!important}
 .swipe-card .sc-src{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:3px 8px;margin-top:10px}
 .swipe-card .sc-test{font-size:10.5px;color:rgba(255,255,255,.4);margin-top:14px;line-height:1.5;border-top:1px solid rgba(255,255,255,.06);padding-top:10px}
-.sw-btns{display:flex;justify-content:center;gap:18px;margin:4px 0 10px}
+.sw-btns{display:flex;justify-content:center;gap:10px;margin:4px 0 10px}
 .sw-btn{width:64px;text-align:center;cursor:pointer;background:none;border:none;font-family:var(--sans)}
 .sw-btn .sb-c{width:56px;height:56px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-size:20px;border:1.5px solid;background:rgba(255,255,255,.03);transition:transform .15s}
 .sw-btn:active .sb-c{transform:scale(.9)}
@@ -479,6 +482,40 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .gl-c{grid-template-columns:46px 1fr auto auto!important}
 @media (prefers-reduced-motion:reduce){.ns-k i{animation:none}}
 </style>
+<style>
+/* ═══ Clear structure: tabs + level roadmap ═══ */
+.ap-tabs{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);margin:10px 12px 4px;padding:5px;border-radius:18px;background:rgba(11,18,51,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(243,223,166,.22);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ap-tabs button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:none;background:none;color:rgba(255,255,255,.55);font:600 10px Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;transition:color .3s}
+.ap-tabs button i{font-style:normal;font-size:14px;color:rgba(243,223,166,.55);transition:color .3s,transform .3s}
+.ap-tabs button.on{color:#0b1233}.ap-tabs button.on i{color:#0b1233;transform:scale(1.15)}
+.ap-ink{position:absolute;top:5px;bottom:5px;left:5px;border-radius:13px;background:linear-gradient(135deg,#f3dfa6,#c9a24f);box-shadow:0 4px 16px rgba(212,179,102,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s}
+.ap-p{display:none;animation:apIn .45s ease}.ap-p.on{display:block}
+@keyframes apIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ap-h{margin:22px 18px 10px}.ap-n{font-family:var(--serif);font-size:22px;color:#fff}.ap-s{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;line-height:1.5}
+.ap-road{margin:0 14px;display:flex;flex-direction:column;gap:0;position:relative}
+.ap-st{position:relative;display:flex;gap:14px;align-items:flex-start;padding:12px 14px 14px 12px;border-radius:18px;margin-bottom:8px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);cursor:pointer;text-align:left;color:#fff;width:100%;font-family:Montserrat,sans-serif}
+.ap-st.next{border-color:rgba(243,223,166,.55);background:linear-gradient(160deg,rgba(212,179,102,.16),rgba(9,14,42,.4));box-shadow:0 8px 26px rgba(212,179,102,.12)}
+.ap-st .k{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px Montserrat,sans-serif;border:1.5px solid rgba(243,223,166,.45);color:#f3dfa6}
+.ap-st.done .k{background:linear-gradient(135deg,#f3dfa6,#b8913f);border-color:transparent;color:#0b1233}
+.ap-st.next .k{animation:apPulse 2.2s ease-in-out infinite}@keyframes apPulse{0%,100%{box-shadow:0 0 0 0 rgba(243,223,166,.5)}50%{box-shadow:0 0 0 8px rgba(243,223,166,0)}}
+.ap-st .t{flex:1;min-width:0}.ap-st b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.2}
+.ap-st small{display:block;font-size:11px;line-height:1.5;color:rgba(255,255,255,.58);margin-top:3px}
+.ap-st .go{align-self:center;font:700 8.5px Montserrat,sans-serif;letter-spacing:.16em;color:#f3dfa6;white-space:nowrap}
+.ap-st.done .go{color:#7ee0a0}
+.ap-st:not(:last-child):after{content:"";position:absolute;left:27px;top:46px;height:20px;width:1px;background:rgba(243,223,166,.25)}
+@media (prefers-reduced-motion:reduce){.ap-p,.ap-st.next .k{animation:none}}
+</style>
+<style>
+.cut{margin:12px 14px 0;padding:16px;border-radius:20px;background:linear-gradient(160deg,rgba(176,122,214,.14),rgba(111,143,196,.1) 50%,rgba(9,14,42,.5));border:1px solid rgba(180,170,230,.35)}
+.cut-k{font:700 9px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#d6c8f5}
+.cut-big{font-family:var(--serif);font-size:30px;color:#fff;margin:6px 0 2px}.cut-big small{font-size:13px;color:rgba(255,255,255,.55);font-family:Montserrat,sans-serif;margin-left:6px}
+.cut-row{display:flex;gap:8px;margin:10px 0}.cut-row div{flex:1;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.cut-row b{display:block;font-family:var(--serif);font-size:18px;color:#fff;font-weight:400}.cut-row span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.cut-row i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.cut-go{font-size:12px;line-height:1.6;color:rgba(255,255,255,.75)}.cut-go b{color:#f3dfa6}
+.cut-keep{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:rgba(255,255,255,.55)}.cut-keep span{padding:5px 9px;border-radius:12px;border:1px solid rgba(126,224,160,.35);color:#a8ecc0}
+</style>
+<link rel="stylesheet" href="lux.css?v=1" id="luxCss">
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
@@ -536,29 +573,52 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
       <div class="qc-pct"><span id="qcPct">0</span><small>% of your goal</small></div>
     </div>
   </div>
-  <div class="ns" id="northStar"></div>
   <div class="qc-phrase" id="qcPhrase"></div>
-  <div class="lv-path hide" id="lvPath"></div>
-  <div id="levelUpBox"></div>
-  <div class="heading">The path to your star</div>
-  <div class="subtext">the must first, then your dreams</div>
-  <div class="gl-sec" id="goalsBox"></div>
-  <div class="heading">Your suggested plan</div>
-  <div class="subtext">your goals, your real numbers</div>
-  <div class="gl-sec" id="suggestBox"></div>
-  <div id="goalCard" class="hide"></div>
-  <div id="reviewBanner"></div>
-
-  <div class="heading">This month</div>
-  <div class="subtext" id="monthLabel"></div>
-  <div id="monthGrid"></div>
-  <div class="glass" style="padding:14px 16px" id="monthShare"></div>
-
-  <div id="sortCta"></div>
-  <div class="row-btns">
-    <button class="btn btn-ghost" onclick="openAdd()">＋ Add expense</button>
-    <button class="btn btn-ghost" style="border-color:rgba(212,179,102,.35);color:var(--gold)" onclick="document.getElementById('walletBox').scrollIntoView({behavior:'smooth',block:'start'})">⚡ Track automatically</button>
+  <!-- tabs: one clear place for each thing -->
+  <div class="ap-tabs" id="apTabs" role="tablist">
+    <button role="tab" data-t="goal" onclick="apTab('goal')"><i>✦</i>Goal</button>
+    <button role="tab" data-t="plan" onclick="apTab('plan')"><i>◈</i>Plan</button>
+    <button role="tab" data-t="month" onclick="apTab('month')"><i>☾</i>Month</button>
+    <button role="tab" data-t="spend" onclick="apTab('spend')"><i>＋</i>Spending</button>
+    <span class="ap-ink" id="apInk"></span>
   </div>
+
+  <!-- 1 · MY GOAL -->
+  <section class="ap-p" data-p="goal">
+    <div class="ns" id="northStar"></div>
+    <div class="ap-h"><div class="ap-n">Your 3 steps</div><div class="ap-s" id="apStepsSub"></div></div>
+    <div class="ap-road" id="apRoad"></div>
+    <div class="lv-path hide" id="lvPath"></div>
+    <div id="levelUpBox"></div>
+    <div class="ap-h"><div class="ap-n">The path to your star</div><div class="ap-s">the must first, then your dreams</div></div>
+    <div class="gl-sec" id="goalsBox"></div>
+  </section>
+
+  <!-- 2 · MY PLAN -->
+  <section class="ap-p" data-p="plan">
+    <div class="ap-h"><div class="ap-n">Where your money goes</div><div class="ap-s">your suggested plan, from your real numbers</div></div>
+    <div class="gl-sec" id="suggestBox"></div>
+    <div id="levelTools"></div>
+    <div class="ap-h"><div class="ap-n">Your numbers</div><div class="ap-s">income, spending and your level’s details · they set your dates and how long your ritual lasts</div></div>
+    <div class="pl-wrap glass" id="planHere"></div>
+  </section>
+
+  <!-- 3 · THIS MONTH -->
+  <section class="ap-p" data-p="month">
+    <div id="goalCard" class="hide"></div>
+    <div id="reviewBanner"></div>
+    <div class="ap-h"><div class="ap-n">This month</div><div class="ap-s" id="monthLabel"></div></div>
+    <div id="monthGrid"></div>
+    <div class="glass" style="padding:14px 16px" id="monthShare"></div>
+    <div id="cutCard"></div>
+    <div id="sortCta"></div>
+    <div class="row-btns" style="margin-top:12px"><button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button></div>
+  </section>
+
+  <!-- 4 · SPENDING -->
+  <section class="ap-p" data-p="spend">
+    <div class="ap-h"><div class="ap-n">Track your spending</div><div class="ap-s">the easy way: one tap, or one upload a month</div></div>
+    <div class="glass" id="walletBox"></div>
   <input type="file" id="walletFile" accept=".txt,.csv,text/plain,text/csv" class="hide" onchange="handleWalletFile(this)">
   <div class="glass hide" id="addBox">
     <div class="mini-form" style="margin-bottom:8px">
@@ -569,25 +629,12 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
     <button class="btn btn-primary" style="width:100%" onclick="addManual()">Add to today's sort</button>
   </div>
 
-  <div class="heading">Daily list</div>
-  <div class="subtext">tap a label to change it</div>
-  <div id="txList"></div>
+    <div class="ap-h"><div class="ap-n">Daily list</div><div class="ap-s">tap a label to change it</div></div>
+    <div id="txList"></div>
+    <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
+  </section>
 
-  <div id="levelTools"></div>
-
-  <div class="heading">Build my plan</div>
-  <div class="subtext">your numbers set your date, and how long your ritual lasts</div>
-  <div class="pl-wrap glass" id="planHere"></div>
-
-  <div class="heading">Track your spending</div>
-  <div class="subtext">the easy way: one tap, or one upload a month</div>
-  <div class="glass" id="walletBox"></div>
-  <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Import a bank statement (CSV / PDF)</button></div>
-
-  <div class="row-btns" style="margin-top:6px">
-    <button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button>
-    <button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button>
-  </div>
+  <div class="row-btns" style="margin-top:18px"><button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button></div>
   <div class="disc">The Abundance Plan is education and self-reflection, not financial advice. Everything stays on your phone.</div>
   <footer>Marmaroph Home &amp; Living</footer>
 </div>
@@ -597,7 +644,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div style="padding:44px 18px 6px;text-align:center">
 <div class="ql-hero sm" data-img="img/ql/ledger-sort.jpg"></div>
     <div class="sec-lbl">TODAY'S SORT</div>
-    <div class="sec-title" style="font-style:italic">Need, joy or show?</div>
+    <div class="sec-title" style="font-style:italic">Need, joy, show-off or autopilot?</div>
   </div>
   <div class="sw-q">If you couldn't post it, would you still buy it?</div>
   <div class="swipe-counter" id="swipeCounter">0 / 0</div>
@@ -607,11 +654,13 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
       <div class="swipe-hint top" id="hintTop">SHOW-OFF</div>
       <div class="swipe-hint left" id="hintLeft">NEED</div>
       <div class="swipe-hint right" id="hintRight">MAKES ME HAPPY</div>
+      <div class="swipe-hint bottom" id="hintBottom">AUTOPILOT</div>
     </div>
   </div>
   <div id="swBtns" class="sw-btns">
     <button class="sw-btn sb-need" onclick="swipeBtn('need')"><div class="sb-c">←</div><div class="sb-l">Need</div></button>
     <button class="sw-btn sb-show" onclick="swipeBtn('show')"><div class="sb-c">↑</div><div class="sb-l">Show-off</div></button>
+    <button class="sw-btn sb-auto" onclick="swipeBtn('auto')"><div class="sb-c">↓</div><div class="sb-l">Autopilot</div></button>
     <button class="sw-btn sb-happy" onclick="swipeBtn('happy')"><div class="sb-c">→</div><div class="sb-l">Makes me happy</div></button>
   </div>
   <div style="text-align:center;margin-bottom:8px"><button class="link" id="undoBtn" onclick="undoSwipe()">Undo last</button></div>
@@ -695,8 +744,10 @@ var LEVELS={
   3:{name:'Dream & Build',short:'Dreams',eye:'LEVEL 3 · DREAM & BUILD',goal:'Your 5-year dream',sub:'A home, a trip, a studio: name it and date it within 5 years. Build it with a diversified mix of bonds, ETFs and stocks, and start enjoying what you built.'},
   4:{name:'Make It Grow',short:'Freedom',eye:'LEVEL 4 · MAKE IT GROW',goal:'Freedom for life',sub:'Retirement and lasting wealth. Your freedom number is about 25 times what you spend in a year. Time and compound interest do the work.'}
 };
-var TYPES={need:{l:'Need',c:'#2fa69a',t:'t-need',d:'d-need'},happy:{l:'Makes me happy',c:'#c98458',t:'t-happy',d:'d-happy'},show:{l:'Show-off',c:'#b07ad6',t:'t-show',d:'d-show'}};
-var TYPE_ORDER=['need','happy','show'];
+var TYPES={need:{l:'Need',c:'#2fa69a',t:'t-need',d:'d-need'},happy:{l:'Makes me happy',c:'#c98458',t:'t-happy',d:'d-happy'},show:{l:'Show-off',c:'#b07ad6',t:'t-show',d:'d-show'},auto:{l:'Autopilot',c:'#6f8fc4',t:'t-auto',d:'d-auto'}};
+var TYPE_ORDER=['need','happy','show','auto'];
+/* needs and joy are protected; show-off and autopilot are the money she can take back */
+var CUTTABLE=['show','auto'];
 
 function blankState(){return{v:2,level:0,cur:'$',baseIncome:0,income:{},tx:[],debts:[],paid:{},cushionMonths:6,deposits:[],saved:{},
   goal:null,longGoal:null,goals:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0,saveRate:10,autoSaved:{},autoStart:''}}
@@ -758,9 +809,9 @@ function setRate(v){Q.saveRate=Math.max(10,Math.min(60,+v||10));applyAutoSave();
 function incomeFor(mk){return Q.income[mk]!=null?Q.income[mk]:Q.baseIncome}
 function txFor(mk){return Q.tx.filter(function(t){return t.date.slice(0,7)===mk})}
 function split(mk){
-  var r={need:0,happy:0,show:0,unsorted:0,total:0,count:0};
+  var r={need:0,happy:0,show:0,auto:0,unsorted:0,total:0,count:0};
   txFor(mk).forEach(function(t){r.count++;r.total+=t.amt;if(t.type)r[t.type]+=t.amt;else r.unsorted+=t.amt});
-  r.sorted=r.need+r.happy+r.show;return r;
+  r.sorted=r.need+r.happy+r.show+r.auto;r.cut=r.show+r.auto;return r;
 }
 function totalDebt(){return Q.debts.reduce(function(s,d){return s+Math.max(0,d.balance)},0)}
 function totalOriginalDebt(){return Q.debts.reduce(function(s,d){return s+(d.original||d.balance)},0)}
@@ -938,7 +989,7 @@ function renderReviewBanner(){
   if(txFor(pm).length&&!Q.reviewed[pm]){el.innerHTML='<div class="review-banner" onclick="openReview(\''+pm+'\')"><div style="font-size:22px">✦</div><div style="flex:1"><div class="rb-h">Your '+monthName(pm).split(' ')[0]+' review is ready</div><div class="rb-d">See where your money went and what to change for your level.</div></div><div style="color:var(--gold)">›</div></div>'}
   else el.innerHTML='';
 }
-var PIE_GRAD={need:['#9ee6da','#2fa69a','#0e6660'],happy:['#f2c9a3','#c98458','#86492a'],show:['#e2c8f7','#b07ad6','#6a3d98']};
+var PIE_GRAD={need:['#9ee6da','#2fa69a','#0e6660'],happy:['#f2c9a3','#c98458','#86492a'],show:['#e2c8f7','#b07ad6','#6a3d98'],auto:['#cfdcf5','#6f8fc4','#34507e']};
 var pieN=0;
 function pieChart(r,size){
   size=size||180;pieN++;var id='pz'+pieN,tot=r.sorted,pad=14,S=size+pad*2,cx=S/2,R=size/2,a0=-Math.PI/2;
@@ -998,7 +1049,7 @@ function editIncome(){
 function unsorted(){return Q.tx.filter(function(t){return !t.type}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
 function renderSortCta(){
   var n=unsorted().length,el=document.getElementById('sortCta');
-  el.innerHTML=n?'<div class="sort-cta" onclick="startSort()"><div class="sc-badge">'+n+'</div><div style="flex:1"><div class="sc-h">Sort '+(n===1?'this expense':'these expenses')+'</div><div class="sc-d">Swipe left for need, right for happy, up for show-off.</div></div><div style="color:var(--gold);font-size:20px">›</div></div>':
+  el.innerHTML=n?'<div class="sort-cta" onclick="startSort()"><div class="sc-badge">'+n+'</div><div style="flex:1"><div class="sc-h">Sort '+(n===1?'this expense':'these expenses')+'</div><div class="sc-d">Left: need. Right: joy. Up: show-off. Down: autopilot.</div></div><div style="color:var(--gold);font-size:20px">›</div></div>':
     '<div class="sort-cta" style="cursor:default;opacity:.75"><div class="sc-badge" style="background:rgba(255,255,255,.08);color:var(--gold)">✓</div><div><div class="sc-h">All sorted</div><div class="sc-d">New wallet taps and added expenses wait for you here.</div></div></div>';
 }
 function renderTxList(){
@@ -1012,7 +1063,7 @@ function renderTxList(){
   if(list.length>60)h+='<div class="subtext" style="text-align:center">+'+(list.length-60)+' more in the month review</div>';
   document.getElementById('txList').innerHTML=h;
 }
-function cycleType(id){var t=Q.tx.find(function(x){return x.id===id});if(!t)return;var i=TYPE_ORDER.indexOf(t.type);t.type=TYPE_ORDER[(i+1)%3];sv();renderHome()}
+function cycleType(id){var t=Q.tx.find(function(x){return x.id===id});if(!t)return;var i=TYPE_ORDER.indexOf(t.type);t.type=TYPE_ORDER[(i+1)%TYPE_ORDER.length];sv();renderHome()}
 function delTx(id){Q.tx=Q.tx.filter(function(x){return x.id!==id});sv();renderHome()}
 function openAdd(){var b=document.getElementById('addBox');b.classList.toggle('hide');document.getElementById('addDate').value=todayISO();if(!b.classList.contains('hide'))document.getElementById('addDesc').focus()}
 function addManual(){
@@ -1042,7 +1093,7 @@ function renderLevelTools(){
       '<div class="fgrp"><input class="finp" type="number" inputmode="decimal" id="dMin" placeholder="Minimum payment per month"></div>'+
       '<button class="btn btn-ghost" style="width:100%" onclick="addDebt()">Add debt</button></div>';
   }
-  if(Q.level===2||Q.level===3){
+  if(Q.level===2){
     h+='<div class="heading">'+(Q.level===2?'Your term deposits':'Your cushion')+'</div><div class="subtext">'+(Q.level===2?'low return, steady, locked away from impulse':'keep it whole: it is what makes the next risk safe')+'</div>';
     Q.deposits.forEach(function(d,i){h+='<div class="dep-row"><div><div class="dn">'+esc(d.name)+'</div><div class="dm">'+(d.rate?d.rate+'% · ':'')+(d.maturity?'matures '+monthName(d.maturity):'savings')+'</div></div><div style="display:flex;align-items:center"><div class="dv">'+money(d.amount)+'</div><button class="x-btn" onclick="removeDeposit('+i+')">✕</button></div></div>'});
     h+='<div class="glass"><div class="fgrp"><label class="flbl">Add a deposit or savings</label><input class="finp" type="text" id="tdName" placeholder="e.g. Term deposit · Emirates NBD"></div>'+
@@ -1052,12 +1103,7 @@ function renderLevelTools(){
       (Q.level===2?'<div class="subtext" style="margin:10px 0 0">Saved this month: <b style="color:var(--gold)">'+money(Q.saved[monthKey()]||0)+'</b> · <button class="link" onclick="logSaved()">log a transfer</button></div>':'')+'</div>';
   }
   if(Q.level>=3){
-    h+='<div class="heading">'+(Q.level===3?'Your goal':'Your goals')+'</div><div class="subtext">set by you, in your words</div><div class="glass">'+
-      (Q.level===3?'<div class="fgrp"><label class="flbl">Your 5-year dream</label><input class="finp" type="text" id="gName" value="'+esc(Q.goal?Q.goal.name:'')+'" placeholder="Home deposit, a big trip, my studio..."></div><div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="gAmt" value="'+(Q.goal?Q.goal.target||'':'')+'" placeholder="Amount"><input class="finp" type="month" id="gBy" value="'+(Q.goal?Q.goal.by:'')+'"></div>':'')+
-      '<div class="fgrp"><label class="flbl">Long-term goal (retirement)</label><input class="finp" type="text" id="lgName" value="'+esc(Q.longGoal?Q.longGoal.name:'')+'" placeholder="Retire at 55, a rental home, freedom fund..."></div>'+
-      '<div class="mini-form" style="grid-template-columns:1fr 1fr;margin-bottom:12px"><input class="finp" type="number" inputmode="decimal" id="lgAmt" value="'+(Q.longGoal?Q.longGoal.target||'':'')+'" placeholder="Amount"><input class="finp" type="number" id="lgYears" value="'+(Q.longGoal?Q.longGoal.years||'':'')+'" placeholder="In years"></div>'+
-      '<button class="btn btn-ghost" style="width:100%" onclick="saveGoals()">Save my goals</button></div>';
-    h+='<div class="heading">Your investments</div><div class="subtext">'+(Q.level===3?'beyond the cushion: your first steps into growth':'money that works while you rest')+'</div>';
+    h+='<div class="heading">Your investments</div><div class="subtext">'+(Q.level===3?'your equity: log each monthly investment here':'money that works while you rest: log each one here')+'</div>';
     Q.investments.forEach(function(v,i){h+='<div class="dep-row"><div><div class="dn">'+esc(v.name)+'</div><div class="dm">'+esc(v.kind||'')+'</div></div><div style="display:flex;align-items:center"><div class="dv">'+money(v.amount)+'</div><button class="x-btn" onclick="removeInv('+i+')">✕</button></div></div>'});
     h+='<div class="glass"><div class="mini-form" style="grid-template-columns:1fr 120px;margin-bottom:8px"><input class="finp" type="text" id="ivName" placeholder="e.g. Global index fund"><input class="finp" type="number" inputmode="decimal" id="ivAmt" placeholder="Amount"></div>'+
       '<select class="finp" id="ivKind" style="margin-bottom:10px"><option>Index fund / ETF</option><option>Retirement account</option><option>Bonds</option><option>Property</option><option>Business</option><option>Other</option></select>'+
@@ -1130,31 +1176,31 @@ function renderStack(){
     var depth=arr.length-1-i,el=document.createElement('div');el.className='swipe-card';
     el.style.transform='translateY('+depth*8+'px) scale('+(1-depth*.04)+')';el.style.opacity=depth?.45:1;el.style.zIndex=10-depth;
     el.innerHTML='<div class="sc-cat">'+fmtDate(t.date)+'</div><div class="sc-name">'+esc(t.desc)+'</div><div class="sc-amt">'+money(t.amt,true)+'</div><div class="sc-src">'+(t.src==='wallet'?'From your wallet':t.src==='bank'?'From your statement':'Added by you')+'</div>'+
-      '<div class="sc-test">Would I still buy it if I couldn\'t post it? If no, it\'s a show-off.</div>';
+      '<div class="sc-test">Couldn\'t post it? Wouldn\'t buy it: show-off. Didn\'t really decide: autopilot.</div>';
     if(!depth)bindDrag(el,t);stack.appendChild(el);
   });
 }
 function bindDrag(el,t){
-  var sx=0,sy=0,dx=0,dy=0,on=false,hT=document.getElementById('hintTop'),hL=document.getElementById('hintLeft'),hR=document.getElementById('hintRight');
+  var sx=0,sy=0,dx=0,dy=0,on=false,hT=document.getElementById('hintTop'),hL=document.getElementById('hintLeft'),hR=document.getElementById('hintRight'),hB=document.getElementById('hintBottom');
   function start(x,y){sx=x;sy=y;dx=dy=0;on=true;el.classList.add('dragging')}
   function move(x,y){if(!on)return;dx=x-sx;dy=y-sy;el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+dx*.07+'deg)';
-    hT.style.opacity=dy<-40&&Math.abs(dy)>Math.abs(dx)?1:0;hL.style.opacity=dx<-40&&Math.abs(dx)>Math.abs(dy)?1:0;hR.style.opacity=dx>40&&Math.abs(dx)>Math.abs(dy)?1:0}
-  function end(){if(!on)return;on=false;el.classList.remove('dragging');hT.style.opacity=hL.style.opacity=hR.style.opacity=0;
-    if(dy<-70&&Math.abs(dy)>Math.abs(dx))fling(t,'show',el);else if(dx<-70&&Math.abs(dx)>Math.abs(dy))fling(t,'need',el);else if(dx>70&&Math.abs(dx)>Math.abs(dy))fling(t,'happy',el);
+    hT.style.opacity=dy<-40&&Math.abs(dy)>Math.abs(dx)?1:0;hL.style.opacity=dx<-40&&Math.abs(dx)>Math.abs(dy)?1:0;hR.style.opacity=dx>40&&Math.abs(dx)>Math.abs(dy)?1:0;if(hB)hB.style.opacity=dy>40&&Math.abs(dy)>Math.abs(dx)?1:0}
+  function end(){if(!on)return;on=false;el.classList.remove('dragging');hT.style.opacity=hL.style.opacity=hR.style.opacity=0;if(hB)hB.style.opacity=0;
+    if(dy<-70&&Math.abs(dy)>Math.abs(dx))fling(t,'show',el);else if(dy>70&&Math.abs(dy)>Math.abs(dx))fling(t,'auto',el);else if(dx<-70&&Math.abs(dx)>Math.abs(dy))fling(t,'need',el);else if(dx>70&&Math.abs(dx)>Math.abs(dy))fling(t,'happy',el);
     else{el.style.transition='transform .25s';el.style.transform=''}}
   el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);start(e.clientX,e.clientY)});
   el.addEventListener('pointermove',function(e){move(e.clientX,e.clientY)});
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
 function fling(t,type,el){
-  var v={need:[-700,0],happy:[700,0],show:[0,-700]}[type];
+  var v={need:[-700,0],happy:[700,0],show:[0,-700],auto:[0,700]}[type];
   if(el){el.classList.add('fly');el.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+v[0]*.05+'deg)';el.style.opacity=0}
   t.type=type;t.sortedAt=Date.now();sv();deck.shift();done.push(t);setTimeout(renderStack,el?300:0);
 }
 function swipeBtn(type){if(!deck.length)return;var el=document.querySelector('#swipeStack .swipe-card:last-child');fling(deck[0],type,el)}
 function undoSwipe(){var t=done.pop();if(!t)return;t.type=null;sv();deck.unshift(t);renderStack()}
 function showSortDone(){
-  var r={need:0,happy:0,show:0,unsorted:0};done.forEach(function(t){r[t.type]+=t.amt});r.sorted=r.need+r.happy+r.show;
+  var r={need:0,happy:0,show:0,auto:0,unsorted:0};done.forEach(function(t){r[t.type]+=t.amt});r.sorted=r.need+r.happy+r.show+r.auto;
   var h='<div class="sw-empty"><div class="sec-title" style="font-style:italic">All sorted ✦</div><div class="subtext" style="margin:4px 0 14px">'+(done.length?'This round':'Nothing waiting. Add an expense or sync your wallet.')+'</div></div>';
   if(done.length)h+='<div class="glass">'+pieBlock(r,170)+'</div>';
   document.getElementById('swDone').innerHTML=h;
@@ -1255,10 +1301,12 @@ function recos(mk){
       ' Half of it ('+money(halfShow)+') invested monthly is '+money(fv(halfShow,0.05,10))+' in 10 years at a 5% average return.';
     out.push({k:'warn',h:Math.round(pS*100)+'% went to show-off',b:'That is '+money(r.show)+' on things you wouldn\'t buy if you couldn\'t post them. Before the next one, wait 24 hours and ask the post question again.'+tail});
   }else out.push({k:'good',h:'Only '+Math.round(pS*100)+'% show-off',b:'Your money is going to what you need and what truly makes you happy. Keep asking the post question.'});
+  /* autopilot */
+  var pA=T?r.auto/T:0;if(r.auto>0)out.push({k:pA>=.1?'warn':'',h:Math.round(pA*100)+'% went on autopilot',b:money(r.auto)+' left without a real decision: subscriptions, delivery on tired nights, the checkout extras. Cancel one subscription and plan two easy dinners this week.'});
   /* needs */
   if(inc&&r.need/inc>0.6)out.push({h:'Needs take '+Math.round(r.need/inc*100)+'% of your income',b:'Above 50–60% leaves little room for your goal. Look at your three biggest needs (rent, phone, insurance, transport): one call to renegotiate or switch can free money every month.'});
   /* happy */
-  if(pH>0.35)out.push({h:'Joy is '+Math.round(pH*100)+'% of your spending',b:'Happy spending is welcome here. Give it a monthly joy budget'+(inc?' of about '+money(inc*0.2)+' (20% of income)':'')+' so it stays a choice and not a leak.'});
+  if(r.happy>0)out.push({k:'good',h:'Joy is '+Math.round(pH*100)+'% of your spending',b:'Protected. After your needs, this is where your money is meant to go. We never cut joy: we cut show-off and autopilot instead.'});
   /* level-specific */
   if(Q.level===1){
     if(!Q.debts.length)out.push({h:'Add your debts',b:'Your debt-free date needs your balances, interest rates and minimum payments.'});
@@ -1314,7 +1362,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!Q.level&&ritualLvl>=1&&ritualLvl<=3){Q.level=ritualLvl;sv()}
   if(!Q.level)startDiag();else if(!Q.baseIncome)openSetup();else goHome();
   if(Q.level&&location.hash==='#import')showView('v-import');
-  else if(Q.level&&Q.baseIncome&&location.hash==='#wallet')setTimeout(function(){var w=document.getElementById('walletBox');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},400);
+  else if(Q.level&&location.hash==='#wallet')setTimeout(function(){if(window.apJump)apJump('spend','walletBox')},500);
 });
 
 /* ═══════════════════════════════════════ */
@@ -1849,7 +1897,7 @@ function initGlitterOverlay(){
       var fresh=null;try{fresh=JSON.parse(localStorage.getItem('ql_v2'))}catch(e){}if(fresh){var keep=Q.goals;Object.assign(Q,fresh);if(keep&&!fresh.goals)Q.goals=keep}
       try{parent.postMessage({type:'planSaved',plan:p},'*')}catch(e){}renderHome()})};
   var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);renderGoals();renderPlanHere()};
-  if(location.hash==='#plan')setTimeout(function(){var p=document.getElementById('planHere');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})},500);
+  if(location.hash==='#plan')setTimeout(function(){if(window.apJump)apJump('plan','planHere')},600);
   if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderHome();
 })();
 </script>
@@ -1918,8 +1966,8 @@ function initGlitterOverlay(){
   '.cs-amt input{width:200px;background:none;border:none;border-bottom:1px solid rgba(243,223,166,.35);color:#fff;font:400 54px "Cormorant Garamond",serif;text-align:center;outline:none;padding:0}'+
   '.cs-m{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font:500 13px Montserrat,sans-serif;text-align:center;outline:none}'+
   '.cs-q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#fff;margin:14px 0 10px}'+
-  '.cs-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cs-btns button{padding:14px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:600 12px Montserrat,sans-serif;cursor:pointer}'+
-  '.cs-btns button i{display:block;font-style:normal;font-size:20px;margin-bottom:4px}.cs-btns .n{border-color:rgba(159,214,235,.5)}.cs-btns .j{border-color:rgba(243,223,166,.55)}.cs-btns .s{border-color:rgba(229,154,110,.5)}'+
+  '.cs-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cs-btns button{padding:14px 6px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font:600 12px Montserrat,sans-serif;cursor:pointer}'+
+  '.cs-btns button i{display:block;font-style:normal;font-size:20px;margin-bottom:4px}.cs-btns .n{border-color:rgba(159,214,235,.5)}.cs-btns .j{border-color:rgba(243,223,166,.55)}.cs-btns .s{border-color:rgba(176,122,214,.55)}.cs-btns .a{border-color:rgba(111,143,196,.6)}'+
   '.cs-later{margin-top:12px;background:none;border:none;color:rgba(255,255,255,.5);font:500 11px Montserrat,sans-serif;cursor:pointer}'+
   '.cs-fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:120;width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(135deg,#f3dfa6,#b8913f);color:#0b1233;font-size:30px;line-height:58px;box-shadow:0 10px 30px rgba(212,179,102,.45);cursor:pointer}'+
   '.ct-ways{display:flex;flex-direction:column;gap:10px}.ct-way{padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}.ct-way.best{border-color:rgba(243,223,166,.5);background:rgba(212,179,102,.07)}'+
@@ -1945,8 +1993,8 @@ function initGlitterOverlay(){
   var pend=null;
   function sheet(){var d=document.getElementById('csBg');if(d)return d;d=document.createElement('div');d.className='cs-bg';d.id='csBg';
     d.innerHTML='<div class="cs" role="dialog" aria-label="Just spent"><div class="cs-k" id="csK">✦ Just spent</div><div class="cs-amt"><span id="csCur"></span><input id="csAmt" type="number" inputmode="decimal" step="0.01" placeholder="0"></div>'+
-      '<input class="cs-m" id="csMer" placeholder="Where? (Carrefour, Talabat…)"><div class="cs-q">Where did this come from?</div>'+
-      '<div class="cs-btns"><button class="n" onclick="csSave(\'need\')"><i>◆</i>Need</button><button class="j" onclick="csSave(\'happy\')"><i>✦</i>Joy</button><button class="s" onclick="csSave(\'show\')"><i>◇</i>Show-off</button></div>'+
+      '<input class="cs-m" id="csMer" placeholder="Where? (Carrefour, Talabat…)"><div class="cs-q">Did I need it, love it, show it, or not really decide?</div>'+
+      '<div class="cs-btns"><button class="n" onclick="csSave(\'need\')"><i>◆</i>Need</button><button class="j" onclick="csSave(\'happy\')"><i>✦</i>Joy</button><button class="s" onclick="csSave(\'show\')"><i>◇</i>Show-off</button><button class="a" onclick="csSave(\'auto\')"><i>↻</i>Autopilot</button></div>'+
       '<button class="cs-later" onclick="csSave(null)">Save it, I’ll sort later</button><br><button class="cs-later" style="margin-top:2px" onclick="csClose()">Cancel</button></div>';
     d.addEventListener('click',function(e){if(e.target===d)csClose()});document.body.appendChild(d);return d}
   window.catchSpend=function(p,src){var d=sheet();pend={src:src||'manual'};document.getElementById('csCur').textContent=Q.cur||'';
@@ -1958,7 +2006,7 @@ function initGlitterOverlay(){
     var now=Date.now(),dup=(Q.tx||[]).some(function(t){return t.amt===a&&t.desc===m&&t.caughtAt&&now-t.caughtAt<180000});
     if(!dup){Q.tx.push({id:uid(),date:todayISO(),desc:m,amt:a,src:pend&&pend.src||'manual',type:type,sortedAt:type?now:undefined,caughtAt:now});sv()}
     csClose();try{renderHome()}catch(e){}
-    toast(type?({need:'A need. Noted with love.',happy:'Joy counts. Enjoy it.',show:'Seen. Next time, ask: who is it for?'})[type]:'Saved. Sort it at your evening ritual.')};
+    toast(type?({need:'A need. Noted with love.',happy:'Joy counts. Enjoy it.',show:'Seen. Next time, ask: who is it for?',auto:'Caught. Awareness is the first cut.'})[type]:'Saved. Sort it at your evening ritual.')};
 
   /* arrivals from automations or the share sheet */
   function fromUrl(){var q=new URLSearchParams(location.search),p=null,src='';
@@ -2011,5 +2059,65 @@ function initGlitterOverlay(){
   if(location.hash==='#add')setTimeout(function(){var go=function(){if(typeof Q!=='undefined'&&Q&&Q.tx)catchSpend(null,'manual');else setTimeout(go,300)};go()},700);
 })();
 </script>
+<script>
+/* ═══ Tabs and the level roadmap ═══ */
+(function(){
+  var ROAD={
+    1:{sub:'Level 1 · Clear the Weight. One weight at a time.',steps:[
+      ['List every debt','Card, loan, buy-now-pay-later: balance, rate and minimum.','plan','planHere',function(){return Q.debts.length>0}],
+      ['Choose your payoff order','Highest interest first, or smallest first for quick wins. Your plan gives you a date.','plan','suggestBox',function(){return !!lsJSON('qa_plan')}],
+      ['Pay, then mark it','Each month, pay your plan amount and update the balances. Watch the star fill.','plan','levelTools',function(){return Q.debts.some(function(d){return (+d.original||0)>(+d.balance||0)})}]]},
+    2:{sub:'Level 2 · Breathing Room. Build the cushion that holds you.',steps:[
+      ['Choose your cushion size','6 months of salary, or 12 for peace of mind.','plan','planHere',function(){return !!Q.baseIncome}],
+      ['Pick a safe home for it','A high-yield savings account or term deposit, apart from daily money.','plan','levelTools',function(){return (Q.deposits||[]).length>0}],
+      ['Pay yourself first, monthly','Move your amount on payday and log it. The ring fills with you.','plan','levelTools',function(){return (Q.deposits||[]).length>1}]]},
+    3:{sub:'Level 3 · Dream & Build. Something you want, and wealth beside it.',steps:[
+      ['Write your dream','A home, a trip, a studio: its cost and in how many years.','goal','goalsBox',function(){return (Q.goals||[]).some(function(g){return g.term==='medium'})}],
+      ['Split your free money','Part to your dream, part to building equity. Your plan suggests the split.','plan','suggestBox',function(){return !!lsJSON('qa_plan')}],
+      ['Invest every month','A wide, low-fee index fund, same day every month. Log it here.','plan','levelTools',function(){return (Q.investments||[]).length>0}]]},
+    4:{sub:'Level 4 · Make It Grow. Toward the day work is a choice.',steps:[
+      ['Know your freedom number','25 times what you spend in a year.','plan','planHere',function(){return !!(Q.planSpend||Q.baseIncome)}],
+      ['Set your mix','Shares for growth, bonds and cash for calm, chosen for your years.','plan','levelTools',function(){return (Q.investments||[]).length>0}],
+      ['Invest and rebalance','Invest monthly, rebalance once or twice a year.','plan','levelTools',function(){return (Q.investments||[]).length>1}]]}
+  };
+  function lsJSON(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  window.renderRoad=function(){var el=document.getElementById('apRoad');if(!el||!Q)return;var R=ROAD[Q.level]||ROAD[1],nextSet=false,h='';
+    document.getElementById('apStepsSub').textContent=R.sub;
+    R.steps.forEach(function(st,i){var done=false;try{done=st[4]()}catch(e){}var cls=done?'done':(!nextSet?(nextSet=true,'next'):'');
+      h+='<button class="ap-st '+cls+'" onclick="apJump(\''+st[2]+'\',\''+st[3]+'\')"><span class="k">'+(done?'✓':i+1)+'</span><span class="t"><b>'+st[0]+'</b><small>'+st[1]+'</small></span><span class="go">'+(done?'DONE':cls==='next'?'START ›':'›')+'</span></button>'});
+    el.innerHTML=h};
+  window.apTab=function(t,noScroll){document.querySelectorAll('.ap-p').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===t)});
+    var bs=document.querySelectorAll('#apTabs button'),ix=0;bs.forEach(function(b,i){var on=b.getAttribute('data-t')===t;b.classList.toggle('on',on);if(on)ix=i});
+    var ink=document.getElementById('apInk');if(ink&&bs[0]){var w=bs[0].getBoundingClientRect().width;ink.style.width=w+'px';ink.style.transform='translateX('+(ix*w)+'px)'}
+    try{sessionStorage.setItem('ap_tab',t)}catch(e){}
+    if(!noScroll){var tb=document.getElementById('apTabs');if(tb&&tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'})}
+    if(t==='goal'&&window.renderNorthStar)setTimeout(renderNorthStar,30)};
+  window.apJump=function(t,id){apTab(t,true);setTimeout(function(){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},80)};
+  var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);try{renderRoad()}catch(e){}
+    if(!document.querySelector('.ap-p.on')){var h=location.hash,t=h==='#plan'?'plan':(h==='#add'||h==='#wallet'||h==='#import')?'spend':(function(){try{return sessionStorage.getItem('ap_tab')}catch(e){return null}})()||'goal';apTab(t,true)}};
+  window.addEventListener('resize',function(){var on=document.querySelector('#apTabs button.on');if(on)apTab(on.getAttribute('data-t'),true)});
+  /* the + button and statement links land on the spending tab */
+  var _cs=window.catchSpend;if(_cs)window.catchSpend=function(){return _cs.apply(this,arguments)};
+  var _sv=window.showView;
+  if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderHome();
+})();
+</script>
+<script>
+/* ═══ The money she can take back: show-off + autopilot, redirected by level ═══ */
+function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return;var mk=monthKey(),r=split(mk);
+  if(!r.sorted){el.innerHTML='';return}
+  var cut=r.show+r.auto,L=Q.level||1,half=cut/2,go='';
+  if(!cut){el.innerHTML='<div class="cut"><div class="cut-k">✦ Nothing to take back</div><div class="cut-go" style="margin-top:6px">No show-off and no autopilot this month. Every '+(Q.cur||'')+'spent was a need or a joy. That is quiet abundance.</div></div>';return}
+  if(L===1){var top=highestDebt();go='Send it to <b>'+(top?esc(top.name):'your debt')+'</b> and you are debt-free <b>'+debtGain(cut)+'</b>.'}
+  else if(L===2)go='Move it into your cushion and it is full <b>'+cushionGain(cut)+'</b>.';
+  else if(L===3)go='Even half of it, <b>'+money(half)+'</b> a month, invested beside your dream is about <b>'+money(fv(half,.07,10))+'</b> in 10 years.';
+  else go='Half of it, <b>'+money(half)+'</b> a month, invested is about <b>'+money(fv(half,.07,10))+'</b> more in 10 years: your freedom date moves closer.';
+  el.innerHTML='<div class="cut"><div class="cut-k">✦ Money you can take back</div><div class="cut-big">'+money(cut)+'<small>this month</small></div>'+
+    '<div class="cut-row"><div><span><i style="background:#b07ad6"></i>Show-off</span><b>'+money(r.show)+'</b></div><div><span><i style="background:#6f8fc4"></i>Autopilot</span><b>'+money(r.auto)+'</b></div></div>'+
+    '<div class="cut-go">'+go+'</div>'+
+    '<div class="cut-keep"><span>✓ Needs protected</span><span>✓ Joy protected</span></div></div>'}
+(function(){var _rh=window.renderHome;window.renderHome=function(){_rh.apply(this,arguments);try{renderCut()}catch(e){}};if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderCut()})();
+</script>
+<script>(function(){var l=document.getElementById("luxCss");if(l)setTimeout(function(){document.head.appendChild(l)},0)})();</script>
 </body>
 </html>
