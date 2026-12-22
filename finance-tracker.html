@@ -2025,7 +2025,7 @@ function initGlitterOverlay(){
     toast(type?({need:'A need. Noted with love.',happy:'Joy counts. Enjoy it.',show:'Seen. Next time, ask: who is it for?',auto:'Caught. Awareness is the first cut.'})[type]:'Saved. Sort it at your evening ritual.')};
 
   /* arrivals from automations or the share sheet */
-  function fromUrl(){var q=new URLSearchParams(location.search),p=null,src='';
+  function fromUrl(){window._qsRaw=location.search;var q=new URLSearchParams(location.search),p=null,src='';
     if(q.get('add')){p=parseSpend(q.get('add'))||{amt:parseFloat(q.get('add'))};if(q.get('m'))p.desc=q.get('m');src='wallet'}
     else if(q.get('sms')||q.get('text')||q.get('title')){p=parseSpend([q.get('sms'),q.get('title'),q.get('text')].filter(Boolean).join(' '));src='sms';if(p&&p.income){toast('That looks like money coming in, not a purchase.');p=null}}
     if(q.get('add')||q.get('sms')||q.get('text')){try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}
@@ -2179,6 +2179,137 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   window.incExDel=function(i){var mk=monthKey();extras(mk).splice(i,1);sv();renderHome()};
   var _rh=window.renderHome;window.renderHome=function(){if(Q&&!Q.incomes)srcs();_rh.apply(this,arguments);try{renderIncome()}catch(e){}};
   if(document.getElementById('v-home')&&document.getElementById('v-home').classList.contains('active'))renderHome();
+})();
+</script>
+<script>
+/* ═══ Connect my spending: a 3-question guide that shows only the one route she needs ═══
+   Every route ends in the same one-tap sheet, then Today's Sort, Month and Plan. Cash is logged with one tap. */
+(function(){
+  var APP='https://app.marmaroph.com/finance-tracker.html';
+  var css='.cx-bg{position:fixed;inset:0;z-index:320;background:rgba(4,7,22,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;overflow:auto}.cx-bg.on{display:block}'+
+  '.cx{max-width:480px;margin:0 auto;min-height:100%;padding:22px 18px calc(28px + env(safe-area-inset-bottom));box-sizing:border-box}'+
+  '.cx-top{display:flex;justify-content:space-between;align-items:center}.cx-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(246,227,173,.4);background:none;color:#f3dfa6;font-size:16px;cursor:pointer}'+
+  '.cx-dots{display:flex;gap:6px}.cx-dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.15)}.cx-dots i.on{background:linear-gradient(90deg,#f6e3ad,#b88d3a)}'+
+  '.cx-k{font:700 9px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9bd7c;margin-top:22px}'+
+  '.cx-t{font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.15;color:#fff;margin:6px 0 4px}.cx-s{font-size:12px;color:rgba(255,255,255,.6);line-height:1.6}'+
+  '.cx-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.cx-opts.one{grid-template-columns:1fr}'+
+  '.cx-o{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 14px;border-radius:18px;text-align:left;cursor:pointer;color:#fff;font-family:Montserrat,sans-serif;border:1px solid transparent;'+
+    'background:linear-gradient(165deg,#1a2257,#0f1540) padding-box,linear-gradient(150deg,rgba(246,227,173,.45),rgba(255,255,255,.06) 45%,rgba(212,174,94,.3)) border-box}'+
+  '.cx-o .ic{font-size:24px}.cx-o b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px}.cx-o small{font-size:10.5px;color:rgba(255,255,255,.55);line-height:1.45}'+
+  '.cx-o:active{transform:scale(.98)}'+
+  '.cx-steps{margin-top:18px;counter-reset:s}.cx-st{position:relative;display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}'+
+  '.cx-st .n{flex-shrink:0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 12px Montserrat,sans-serif;color:#21160a;background:linear-gradient(135deg,#f6e3ad,#d4ae5e 55%,#a37a2e)}'+
+  '.cx-st .t{flex:1;font-size:13px;line-height:1.6;color:rgba(255,255,255,.85)}.cx-st .t b{color:#fff}.cx-st .t em{font-style:normal;color:#f3dfa6;font-weight:600}'+
+  '.cx-copy{display:flex;gap:8px;align-items:center;margin-top:8px}.cx-copy code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;padding:9px 10px;border-radius:10px;background:rgba(0,0,0,.3);color:#f3dfa6}'+
+  '.cx-copy button{padding:9px 14px;border-radius:10px;border:none;font:700 11px Montserrat,sans-serif;color:#21160a;background:linear-gradient(135deg,#f6e3ad,#d4ae5e 55%,#a37a2e);cursor:pointer}'+
+  '.cx-note{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(246,227,173,.35);font-size:11.5px;color:rgba(255,255,255,.7);line-height:1.6}'+
+  '.cx-foot{display:flex;flex-direction:column;gap:10px;margin-top:20px}'+
+  '.cx-card{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;margin-bottom:10px;border:1px solid transparent;background:linear-gradient(165deg,#1a2257,#0f1540) padding-box,linear-gradient(150deg,rgba(246,227,173,.5),rgba(212,174,94,.2)) border-box}'+
+  '.cx-card .ic{font-size:22px}.cx-card .t{flex:1}.cx-card b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:18px;color:#fff}.cx-card small{font-size:10.5px;color:rgba(255,255,255,.55)}'+
+  '.cx-on{font:700 8.5px Montserrat,sans-serif;letter-spacing:.16em;color:#7ee0a0;padding:4px 8px;border-radius:10px;background:rgba(126,224,160,.12)}'+
+  '.cs-pay{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}.cs-pay button{padding:7px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);font:600 11px Montserrat,sans-serif;cursor:pointer}'+
+  '.cs-pay button.on{border-color:#d4ae5e;background:rgba(212,174,94,.2);color:#fff}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  var ROUTES={
+    applewallet:{ic:'💳',name:'Apple Wallet / Apple Pay',on:'ios',sample:'Purchase AED 45.00 at Carrefour',
+      steps:['Open the <b>Shortcuts</b> app (it is already on your iPhone). Tap <em>Automation</em> at the bottom, then <em>+</em>.',
+        'Choose <em>Wallet</em>. Select your cards, choose <em>Run Immediately</em>, tap <em>Next</em>, then <em>Create New Shortcut</em>.',
+        'Search and add <em>Text</em>. In it, tap <em>Amount</em>, type a space and the word <em>at</em>, then tap <em>Merchant</em>.',
+        'Search and add <em>URL Encode</em>. It uses your Text by itself.',
+        'Search and add <em>Open URLs</em>. Paste the link below, then at its end tap <em>URL Encoded Text</em>. Tap <em>Done</em>.'],
+      link:APP+'?sms='},
+    sms:{ic:'💬',name:'Bank text message (SMS)',sample:'Purchase of AED 45.00 at CARREFOUR on your card ending 1234',
+      ios:['Open <b>Shortcuts</b> › <em>Automation</em> › <em>+</em> › <em>Message</em>.',
+        'Tap <em>Sender</em> and choose your bank. Choose <em>Run Immediately</em> › <em>Next</em> › <em>Create New Shortcut</em>.',
+        'Add <em>URL Encode</em> and tap its blue word to choose <em>Shortcut Input › Message</em>.',
+        'Add <em>Open URLs</em>, paste the link below, then at its end tap <em>URL Encoded Text</em>. Tap <em>Done</em>.'],
+      android:['Add the Marmaroph app to your home screen (Chrome menu › <em>Add to home screen</em>).',
+        'When your bank texts you about a purchase, <b>press and hold the message</b> › <em>Share</em> › <em>Marmaroph</em>.',
+        'That\u2019s it: the amount and the shop are read for you. <em>Want it fully automatic?</em> Use the <em>App notification</em> option with your Messages app.'],
+      link:APP+'?sms='},
+    email:{ic:'✉︎',name:'Bank email',sample:'Your card was used for AED 120.00 at Zara Dubai Mall',
+      ios:['In your bank app, turn on <em>email alerts for card purchases</em>.',
+        'Open <b>Shortcuts</b> › <em>Automation</em> › <em>+</em> › <em>Email</em>. Tap <em>Sender</em> and add your bank\u2019s email. Choose <em>Run Immediately</em> › <em>Next</em> › <em>Create New Shortcut</em>.',
+        'Add <em>URL Encode</em> and choose <em>Shortcut Input › Subject</em> (or <em>Body</em> if the amount is inside).',
+        'Add <em>Open URLs</em>, paste the link below, then at its end tap <em>URL Encoded Text</em>. Tap <em>Done</em>.'],
+      android:['In your bank app, turn on <em>email alerts for card purchases</em>.',
+        'Then follow the <em>App notification</em> steps and choose your <b>Gmail</b> (or email) app as the app to listen to.'],
+      link:APP+'?sms='},
+    notif:{ic:'🔔',name:'Bank app notification',sample:'You spent AED 68.00 at Talabat',
+      ios:null,
+      android:['Install the free app <b>MacroDroid</b> from the Play Store and open it.',
+        'Tap <em>Add Macro</em> › <em>Triggers +</em> › <em>Notification</em> › <em>Notification Received</em> › choose your <b>bank app</b> (or Google Wallet, Samsung Wallet, Messages, Gmail). Allow notification access when asked.',
+        'Tap <em>Actions +</em> › <em>Applications</em> › <em>Open Website / HTTP GET</em> › <em>Open in browser</em>. Paste the link below, tap <em>…</em> to add <em>[notification]</em> at its end, and tick <em>URL encode</em>.',
+        'Name it "Marmaroph" and save. Every purchase notification now opens your one-tap sort.'],
+      link:APP+'?sms='},
+    gwallet:{ic:'💳',name:'Google Wallet / Samsung Wallet',on:'android',sample:'Google Pay: AED 32.50 at Starbucks',
+      steps:null,alias:'notif'},
+    cash:{ic:'💵',name:'Cash',sample:null,
+      steps:['No setup. When you pay in cash, tap the gold <em>+</em> and choose <em>Cash</em>.',
+        'Taking cash out of an ATM is not spending yet: we note it, and you log each cash purchase as you make it.'],link:null}
+  };
+  var S={step:0,phone:IOS?'ios':'android',route:null};
+  function bg(){var d=document.getElementById('cxBg');if(d)return d;d=document.createElement('div');d.className='cx-bg';d.id='cxBg';document.body.appendChild(d);return d}
+  function dots(n){return '<div class="cx-dots">'+[0,1,2].map(function(i){return '<i class="'+(i<=n?'on':'')+'"></i>'}).join('')+'</div>'}
+  function top(n){return '<div class="cx-top">'+dots(n)+'<button class="cx-x" onclick="cxClose()" aria-label="Close">✕</button></div>'}
+  window.cxOpen=function(route){S.step=route?2:0;S.route=route||null;if(route==='gwallet'){S.route='notif';S.phone='android'}cxDraw();bg().classList.add('on')};
+  window.cxClose=function(){bg().classList.remove('on')};
+  window.cxPhone=function(p){S.phone=p;S.step=1;cxDraw()};
+  window.cxRoute=function(r){if(r==='gwallet'){S.route='notif'}else S.route=r;S.step=2;cxDraw()};
+  function opt(k,ic,b,s,fn){return '<button class="cx-o" onclick="'+fn+'"><span class="ic">'+ic+'</span><b>'+b+'</b><small>'+s+'</small></button>'}
+  function cxDraw(){var d=bg(),h='<div class="cx">';
+    if(S.step===0){h+=top(0)+'<div class="cx-k">Connect my spending · 1 of 3</div><div class="cx-t">Which phone do you use?</div><div class="cx-s">We\u2019ll show you only the steps for yours.</div><div class="cx-opts">'+
+      opt('ios','📱','iPhone','Apple','cxPhone(\'ios\')')+opt('android','🤖','Android','Samsung, Pixel, others','cxPhone(\'android\')')+'</div>'}
+    else if(S.step===1){var isI=S.phone==='ios';h+=top(1)+'<div class="cx-k">Connect my spending · 2 of 3</div><div class="cx-t">How do you usually pay, or hear about a purchase?</div><div class="cx-s">Pick the one you use most. You can add more later.</div><div class="cx-opts">'+
+      (isI?opt('','💳','Apple Pay','Paying with your iPhone or Apple Watch','cxRoute(\'applewallet\')'):opt('','💳','Google or Samsung Wallet','Paying with your phone','cxRoute(\'gwallet\')'))+
+      opt('','🔔','Bank app notification','A pop-up from your bank app','cxRoute(\'notif\')')+
+      opt('','💬','Text message (SMS)','Your bank texts you','cxRoute(\'sms\')')+
+      opt('','✉︎','Email','Your bank emails you','cxRoute(\'email\')')+
+      opt('','💵','Cash','Paying with notes and coins','cxRoute(\'cash\')')+
+      opt('','?','I\u2019m not sure','We\u2019ll suggest the easiest','cxRoute(\''+(isI?'applewallet':'notif')+'\')')+'</div>'+
+      '<button class="cs-later" style="margin-top:14px" onclick="S_back()">← Back</button>'}
+    else{var R=ROUTES[S.route],isI=S.phone==='ios',steps=R.steps||(isI?R.ios:R.android),title=R.name;
+      h+=top(2)+'<div class="cx-k">Connect my spending · 3 of 3 · '+(isI?'iPhone':'Android')+'</div><div class="cx-t">'+title+'</div>';
+      if(!steps&&S.route==='notif'&&isI){h+='<div class="cx-s">iPhone doesn\u2019t let any app read another app\u2019s notifications. Choose one of these instead: each takes two minutes.</div><div class="cx-opts one">'+
+        opt('','💳','Add your card to Apple Wallet','Then every Apple Pay purchase is caught by itself','cxRoute(\'applewallet\')')+
+        opt('','💬','Turn on text alerts in your bank app','Then follow the SMS steps','cxRoute(\'sms\')')+
+        opt('','✉︎','Turn on email alerts in your bank app','Then follow the email steps','cxRoute(\'email\')')+'</div>'}
+      else{h+='<div class="cx-s">'+(S.route==='cash'?'Simple and quick.':'About two minutes, once. After that it works by itself.')+'</div><div class="cx-steps">'+
+        steps.map(function(t,i){return '<div class="cx-st"><span class="n">'+(i+1)+'</span><div class="t">'+t+'</div></div>'}).join('')+'</div>';
+        if(R.link)h+='<div class="cx-copy"><code>'+R.link+'</code><button onclick="cxCopy(\''+R.link+'\',this)">Copy link</button></div>';
+        h+='<div class="cx-foot">'+(R.sample?'<button class="btn btn-ghost" onclick="cxTest()">Test it with a pretend purchase</button>':'')+
+          '<button class="btn btn-primary" onclick="cxDone()">'+(S.route==='cash'?'Got it ✦':'I\u2019ve set it up ✦')+'</button></div>'}
+      h+='<button class="cs-later" style="margin-top:14px" onclick="S_back()">← Choose another way</button>'}
+    d.innerHTML=h+'</div>';d.scrollTop=0}
+  window.S_back=function(){S.step=Math.max(0,S.step-1);cxDraw()};
+  window.cxCopy=function(t,b){try{navigator.clipboard.writeText(t);b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy link'},1600)}catch(e){prompt('Copy this link',t)}};
+  window.cxTest=function(){var R=ROUTES[S.route];cxClose();catchSpend(parseSpend(R.sample),'test')};
+  window.cxDone=function(){Q.connections=Q.connections||[];var key=S.phone+':'+S.route;if(Q.connections.indexOf(key)<0)Q.connections.push(key);sv();cxClose();renderWallet();toast(S.route==='cash'?'Cash: tap + and choose Cash':'Connected ✦ Your next purchase lands in Today\u2019s Sort')};
+  window.cxRemove=function(k){Q.connections=(Q.connections||[]).filter(function(x){return x!==k});sv();renderWallet()};
+
+  /* the Spending tab: connected ways first, then the guide */
+  window.renderWallet=function(){var b=document.getElementById('walletBox');if(!b||!Q)return;var C=Q.connections||[],h='';
+    C.forEach(function(k){var p=k.split(':'),R=ROUTES[p[1]]||{};h+='<div class="cx-card"><span class="ic">'+(p[1]==='notif'?'🔔':R.ic||'✦')+'</span><div class="t"><b>'+(p[1]==='notif'&&p[0]==='android'?'Notifications & wallets':R.name)+'</b><small>'+(p[0]==='ios'?'iPhone':'Android')+'</small></div><span class="cx-on">ON</span><button class="in-x" onclick="cxRemove(\''+k+'\')" aria-label="Remove">×</button></div>'});
+    h+='<button class="btn btn-primary" style="width:100%" onclick="cxOpen()">'+(C.length?'＋ Connect another way':'✦ Connect my spending')+'</button>'+
+      '<div class="ct-s" style="margin-top:10px;text-align:center">Apple or Google Wallet, bank texts, emails or notifications. Three questions, about two minutes.</div>'+
+      '<div class="cx-opts" style="margin-top:14px"><button class="cx-o" onclick="catchSpend(null,\'manual\',\'cash\')"><span class="ic">💵</span><b>Paid with cash</b><small>Log it in 5 seconds</small></button>'+
+      '<button class="cx-o" onclick="showView(\'v-import\')"><span class="ic">📄</span><b>Monthly statement</b><small>Upload a PDF or CSV</small></button></div>';
+    b.innerHTML=h};
+
+  /* cash in the one-tap sheet; ATM withdrawals are noted, not counted twice */
+  var pay='card';
+  var _cs=window.catchSpend;window.catchSpend=function(p,src,method){_cs.call(this,p,src);pay=method||'card';var box=document.querySelector('#csBg .cs');if(!box)return;
+    var row=document.getElementById('csPay');if(!row){row=document.createElement('div');row.className='cs-pay';row.id='csPay';box.insertBefore(row,document.getElementById('csMer'))}
+    row.innerHTML='<button data-m="card">💳 Card</button><button data-m="cash">💵 Cash</button>';row.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===pay);b.onclick=function(){pay=b.getAttribute('data-m');row.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+    if(p&&p.atm){document.getElementById('csK').textContent='✦ Cash taken out';}};
+  var _save=window.csSave;window.csSave=function(type){var n=(Q.tx||[]).length;_save.call(this,type);var t=Q.tx[Q.tx.length-1];if(Q.tx.length>n&&t){t.method=pay;sv()}};
+  var _ps=window.parseSpend;window.parseSpend=function(txt){var r=_ps(txt);if(r&&!r.income&&/\b(ATM|cash withdrawal|withdrawn)\b/i.test(String(txt||''))){r.atm=true}return r};
+  /* an ATM message: note the cash, don't count it as spending */
+  var _url=window._qsRaw||location.search;if(/[?&](sms|text|add)=/.test(_url)){var q=new URLSearchParams(_url),raw=[q.get('sms'),q.get('title'),q.get('text')].filter(Boolean).join(' ');
+    if(/\b(ATM|cash withdrawal|withdrawn)\b/i.test(raw)){setTimeout(function(){csClose();var r=_ps(raw);if(r&&r.amt){Q.cashOut=Q.cashOut||[];Q.cashOut.push({amt:r.amt,date:todayISO()});sv();toast(money(r.amt)+' cash taken out. Log each cash purchase with + › Cash.')}},1400)}}
+  if(document.getElementById('walletBox'))try{renderWallet()}catch(e){}
 })();
 </script>
 </body>
