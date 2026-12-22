@@ -42,7 +42,7 @@
   '.pf-sum .sub{font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.6}'+
   '.pf-edit{margin-top:10px;background:none;border:none;color:rgba(255,255,255,.5);font-size:11px;text-decoration:underline;cursor:pointer;font-family:inherit}';
 
-  var CURS=['$','€','£','AED ','COP ','AUD ','MXN ','CAD ','SAR ','₹'];
+  var CURS=['US$ ','C$ ','AED ','€','£','A$ ','COP ','MXN ','SAR ','₹'];
   function ql(){try{return JSON.parse(localStorage.getItem('ql_v2')||'null')}catch(e){return null}}
   function blank(){return{v:2,level:0,cur:'$',baseIncome:0,income:{},tx:[],debts:[],paid:{},cushionMonths:6,deposits:[],saved:{},goal:null,longGoal:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0,saveRate:10,autoSaved:{},autoStart:''}}
   function fmt(n,c){n=Math.round(n||0);return (c||'$')+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
