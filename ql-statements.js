@@ -96,15 +96,27 @@ function drawList(){var all=[],skipN=0,skipAmt=0,reasons={};
   list.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){batch.splice(+b.getAttribute('data-x'),1);drawList()}})}
 
 /* ── adding them: tied to the card, and not duplicating purchases already caught ── */
-window.importToSort=function(){var n=0,dup=0,have={},seen={};Q.tx.forEach(function(t){var k=t.date+'|'+String(t.desc).toLowerCase()+'|'+t.amt;have[k]=(have[k]||0)+1});
-  batch.forEach(function(st){var fm=fmtOf(st);classify(st).keep.forEach(function(r){var d=sDate(r.dt,fm),k=d+'|'+String(r.desc).toLowerCase()+'|'+r.amt;seen[k]=(seen[k]||0)+1;if(seen[k]<=(have[k]||0))return;/* same ride twice in a day is two rides */
-    var near=Q.tx.some(function(t){return Math.abs(t.amt-r.amt)<.01&&t.src!=='bank'&&t.src!=='card'&&Math.abs(new Date(t.date)-new Date(d))<=3*864e5});if(near){dup++;return}
-    var m=st.pm?M().filter(function(x){return x.id===st.pm})[0]:null;
-    Q.tx.push({id:uid(),date:d,desc:r.desc,amt:r.amt,src:st.type==='credit'?'card':'bank',type:null,pm:m?m.id:undefined,method:'card',stmt:st.name,fx:r.fx||undefined});n++})});
-  var on=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});Q.stmts=Q.stmts||[];
-  batch.forEach(function(st){if(st.err||!st.rows.length)return;var k=classify(st).keep,ds=k.map(function(r){return sDate(r.dt,fmtOf(st))}).sort();Q.stmts.push({name:st.name,size:st.size,pm:st.pm,type:st.type,on:on,n:k.length,from:ds[0],to:ds[ds.length-1]})});
-  Q.stmts=Q.stmts.slice(-60);sv();batch=[];queue=[];drawList();goHome();setTimeout(function(){if(window.apJump)apJump('spend','freeBar');else if(window.apTab)apTab('spend');toast(n+' purchases added'+(dup?' · '+dup+' already caught':'')+' ✦ Your plan and month are updated')},200)};
-
+window.importToSort=function(){var start=window.trackStart?trackStart():'',have={},seen={},n=0,dup=0;
+  /* lines already brought in from a statement are skipped when the same statement comes back */
+  Q.tx.forEach(function(t){if(t.src!=='bank'&&t.src!=='card')return;var k=t.date+'|'+String(t.desc).toLowerCase()+'|'+t.amt;have[k]=(have[k]||0)+1});
+  /* what she logged herself, waiting to be matched */
+  var logged=Q.tx.filter(function(t){return (!t.src||t.src==='manual'||t.src==='wallet'||t.src==='ritual')&&!t.matched}).map(function(t){return {t:t,used:false}});
+  var matched=[],missed=[],baseline=[],from='',to='',pms={},names=[];
+  batch.forEach(function(st){if(st.err)return;var fm=fmtOf(st),m=st.pm?M().filter(function(x){return x.id===st.pm})[0]:null;if(m)pms[m.id]=1;var cnt=0,ds=[];
+    classify(st).keep.forEach(function(r){var d=sDate(r.dt,fm),k=d+'|'+String(r.desc).toLowerCase()+'|'+r.amt;seen[k]=(seen[k]||0)+1;if(seen[k]<=(have[k]||0)){dup++;return}
+      ds.push(d);if(!from||d<from)from=d;if(!to||d>to)to=d;cnt++;
+      var tracking=start&&d>=start;
+      if(tracking){var c=logged.filter(function(x){return !x.used&&Math.abs(x.t.amt-r.amt)<=Math.max(.01,r.amt*.005)&&Math.abs(new Date(x.t.date)-new Date(d))<=3*864e5&&(!x.t.pm||!m||x.t.pm===m.id)})[0];
+        if(c){c.used=true;c.t.matched=st.name;if(!c.t.pm&&m){c.t.pm=m.id;c.t.method=m.kind==='cash'?'cash':'card'}matched.push(c.t);return}}
+      var t={id:uid(),date:d,desc:r.desc,amt:r.amt,src:st.type==='credit'?'card':'bank',type:null,pm:m?m.id:undefined,method:'card',stmt:st.name,fx:r.fx||undefined};
+      if(tracking){t.missed=true;missed.push(t)}else{t.baseline=true;baseline.push(t)}Q.tx.push(t);n++});
+    if(cnt){ds.sort();names.push(st.name);Q.stmts=Q.stmts||[];Q.stmts.push({name:st.name,size:st.size,pm:st.pm,type:st.type,on:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),n:cnt,from:ds[0],to:ds[ds.length-1]})}});
+  Q.stmts=(Q.stmts||[]).slice(-60);
+  /* logged in the same period on the same cards, but not on any statement: cash, another card, or not posted yet */
+  var notOn=start&&to>=start?logged.filter(function(x){var t=x.t;return !x.used&&t.date>=from&&t.date<=to&&t.date>=start&&(!t.pm||pms[t.pm])}).map(function(x){return x.t}):[];
+  sv();batch=[];queue=[];drawList();
+  if(window.qlMatchReport&&from)qlMatchReport({from:from,to:to,start:start,matched:matched,missed:missed,baseline:baseline,notOn:notOn,dup:dup,names:names});
+  else{goHome();setTimeout(function(){if(window.apJump)apJump('spend','freeBar');toast(n+' purchases added ✦ Your plan and month are updated')},200)}};
 /* from the card form: open with this card's statements already loading */
 window.stImportFiles=function(fs,type,pm){showView('v-import');cur.type=type;cur.pm=pm;drawPick();fs.forEach(function(f){queue.push({file:f,type:type,pm:pm})});next();
   try{document.getElementById('stList').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
