@@ -530,6 +530,7 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 .in-sub{font:700 9px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:16px 0 4px}
 #incomeBox .gl-add{margin-top:10px}
 </style>
+<script src="ql-parse.js?v=1"></script>
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
@@ -2012,7 +2013,7 @@ function initGlitterOverlay(){
 
   /* read an amount and a merchant from a bank SMS, a wallet notification or "AED 45.00" */
   var CUR={'AED':'AED','DH':'AED','DHS':'AED','USD':'US$','US$':'US$','$':'$','CAD':'C$','C$':'C$','CA$':'C$','EUR':'€','€':'€','GBP':'£','£':'£','COP':'COP','AUD':'A$','SAR':'SAR','QAR':'QAR','INR':'₹','₹':'₹'};
-  window.parseSpend=function(t){t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return null;
+  window.parseSpend=function(t){if(window.qlParseSpend)return qlParseSpend(t);t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return null;
     if(/(credited|received|refund|deposit|salary)/i.test(t)&&!/(purchase|spent|debited|paid|payment of|transaction)/i.test(t))return {income:true};
     var m=t.match(/(AED|DHS?|USD|US\$|CAD|CA\$|C\$|EUR|GBP|COP|AUD|SAR|QAR|INR|[$€£₹])\s?([0-9][0-9,]*(?:\.[0-9]{1,2})?)/i)||t.match(/([0-9][0-9,]*(?:\.[0-9]{1,2})?)\s?(AED|DHS?|USD|CAD|EUR|GBP|COP|AUD|SAR|QAR|INR)/i);
     var amt=null,cur='';if(m){var a=/[0-9]/.test(m[1])?m[1]:m[2];cur=/[0-9]/.test(m[1])?m[2]:m[1];amt=parseFloat(a.replace(/,/g,''))}
@@ -2350,8 +2351,10 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
 <script src="ql-spending.js?v=4"></script>
 <script src="ql-statements.js?v=5"></script>
 <script src="ql-pdf.js?v=3"></script>
-<script src="ql-categories.js?v=5"></script>
+<script src="ql-categories.js?v=6"></script>
 <script src="ql-invest.js?v=2"></script>
 <script src="ql-match.js?v=1"></script>
+<script src="ql-fx.js?v=1"></script>
+<script src="ql-focus.js?v=1"></script>
 </body>
 </html>
