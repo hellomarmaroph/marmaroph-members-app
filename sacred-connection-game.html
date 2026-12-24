@@ -249,7 +249,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
   </div>
 
   <div id="t-map" style="display:none"><div id="mapContent"></div>
-    <button class="btn btn-g" style="margin-top:12px;font-size:10.5px;padding:10px" onclick="redoProfiles()">Retake the love language quiz or change types</button>
+    <button class="btn btn-g" style="margin-top:12px;font-size:10.5px;padding:10px" onclick="redoProfiles()">Retake the love language quiz</button>
   </div>
 
   <div id="t-stars" style="display:none">
@@ -462,11 +462,9 @@ function nextProfileStep(){
   var L=linked();
   if(!G.lang.a&&!G.skipA)return startQuiz('a');
   if(!L&&!G.lang.b&&!G.skipB)return startQuiz('b');
-  if(G.ennea.a==null)return startEnnea('a');
-  if(!L&&G.ennea.b==null)return startEnnea('b');
   goTable();
 }
-function redoProfiles(){G.lang={a:null,b:null};G.ennea={a:null,b:null};G.skipA=G.skipB=false;save();nextProfileStep()}
+function redoProfiles(){G.lang={a:null,b:null};G.skipA=G.skipB=false;save();nextProfileStep()}
 
 /* ── quiz ── */
 function startQuiz(w){qWho=w;qIdx=0;qScore={words:0,time:0,gifts:0,service:0,touch:0};show('g-quiz');

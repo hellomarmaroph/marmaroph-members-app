@@ -2167,7 +2167,7 @@ function renderCoupleCards(){['coupleCardWelcome','coupleCardHome'].forEach(func
 function syncNow(){
   var c=coupleGet();if(!c)return Promise.resolve();
   var g=gameState();
-  var side={name:myName(),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null};
+  var side={name:myName(),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null};
   return cpost('coupleSync',{code:c.code,token:c.token,side:side}).then(function(){
     return cget('coupleState?code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));
   }).then(function(st){
@@ -2176,10 +2176,11 @@ function syncNow(){
     var g2=gameState();var pname=c.role==='a'?st.partnerName:st.ownerName;
     if(pname)g2.b=pname;if(!g2.a&&myName())g2.a=myName();
     g2.lang=g2.lang||{a:null,b:null};g2.ennea=g2.ennea||{a:null,b:null};
-    if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.stage&&p.stage.l&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
+    if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.stage&&p.stage.l&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
     renderCoupleCards();
+    try{if(window.miRefresh&&document.getElementById('s-r4').classList.contains('active'))miRefresh();if(g2.mirror&&g2.mirror.a&&g2.mirror.b&&document.getElementById('s-mirror')&&document.getElementById('s-mirror').classList.contains('active')&&window.miOpen)miOpen();}catch(e){}
   }).catch(function(e){if(String(e.message).indexOf('unauthorized')>-1||String(e.message).indexOf('not found')>-1){/* link removed */}});
 }
 
@@ -2297,5 +2298,6 @@ function openSistersCircle(){
 </script>
 <script src="sc-viz.js"></script>
 <script src="sc-viz-ritual.js"></script>
+<script src="sc-mirror.js"></script>
 </body>
 </html>

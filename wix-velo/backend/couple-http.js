@@ -119,10 +119,11 @@ export async function post_coupleSync(request) {
       name: clean(side.name, 30),
       days: Array.isArray(side.days) ? side.days.slice(0, 30).map(Boolean) : [],
       nights: Array.isArray(side.nights) ? side.nights.slice(0, 60).map(x => clean(x, 10)) : [],
-      lang: side.lang && typeof side.lang === 'object' ? { p: clean(side.lang.p, 12), s: clean(side.lang.s, 12) } : null,
       ennea: Number(side.ennea) || 0,
       rsvp: !!side.rsvp,
       startMonth: clean(side.startMonth, 7),
+      mirror: side.mirror && typeof side.mirror === 'object' ? { self: Math.min(9, Math.max(0, Number(side.mirror.self) || 0)), guess: Math.min(9, Math.max(0, Number(side.mirror.guess) || 0)), at: Number(side.mirror.at) || 0 } : null,
+      lang: side.lang && typeof side.lang === 'object' ? { p: clean(side.lang.p, 12), s: clean(side.lang.s, 12), score: side.lang.score && typeof side.lang.score === 'object' ? { words: Number(side.lang.score.words) || 0, time: Number(side.lang.score.time) || 0, gifts: Number(side.lang.score.gifts) || 0, service: Number(side.lang.score.service) || 0, touch: Number(side.lang.score.touch) || 0 } : null } : null,
       stage: side.stage && typeof side.stage === 'object' ? { l: Math.min(4, Math.max(1, Number(side.stage.l) || 1)), home: clean(side.stage.home, 8), ans: { time: Number(side.stage.ans && side.stage.ans.time) || 0, home: Number(side.stage.ans && side.stage.ans.home) || 0, bond: Number(side.stage.ans && side.stage.ans.bond) || 0 }, at: Number(side.stage.at) || 0 } : null,
       updatedAt: new Date().toISOString()
     };
