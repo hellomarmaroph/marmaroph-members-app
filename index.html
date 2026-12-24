@@ -4400,7 +4400,7 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
   if (MM_FLAGS.journeyPractice) {
     try {
     var RITUAL_KEY_MAP = {'mindful-eating':'me', 'energised-mornings':'em', 'quiet-abundance':'qa'};
-    var jpRituals = ['mindful-eating','energised-mornings','quiet-abundance'];
+    var jpRituals = ['mindful-eating','energised-mornings','quiet-abundance'].concat(typeof mmEarlyAccess==='function'?mmEarlyAccess():[]);
 
     // Build current card for dark section
     var jpCurrent = document.getElementById('jpGroupCurrent');
@@ -5277,6 +5277,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     if (slug===S.current) return 'current';
     if (S.completed.indexOf(slug)!==-1) return 'done';
     if (ACTIVE.indexOf(slug)!==-1) return 'open';
+    try { if (typeof mmEarlyAccess==='function' && mmEarlyAccess().indexOf(slug)!==-1) return 'open'; } catch(e) {}
     return 'soon';
   }
   function pcol(k){ return k==='protect' ? PROTECT.col : PBY[k].col; }
@@ -5598,6 +5599,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     var order=[]; if(S.current) order.push(S.current);
     S.completed.forEach(function(s){ if(order.indexOf(s)===-1) order.push(s); });
     ACTIVE.forEach(function(s){ if(order.indexOf(s)===-1) order.push(s); });
+    try { if (typeof mmEarlyAccess==='function') mmEarlyAccess().forEach(function(s){ if(order.indexOf(s)===-1) order.push(s); }); } catch(e) {}
     RIT.forEach(function(r){ if(order.indexOf(r.slug)===-1) order.push(r.slug); });
     $('hvRituals').innerHTML=order.filter(function(s){return RBY[s];}).map(function(s){
       var r=RBY[s], st=status(s), c=pcol(r.p);
