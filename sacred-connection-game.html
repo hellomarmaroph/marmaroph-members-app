@@ -99,6 +99,22 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
 .repair{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .repair div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic}
 .repair small{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-size:10px;color:rgba(255,255,255,.45);margin-top:3px}
+.wq{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.32;color:#fff;text-align:center;margin:10px 6px 0}
+.wq ol{text-align:left;font-size:18px;padding-left:22px;margin:6px 0 0}.wq ol li{margin-top:8px}
+.wdeck{text-align:center;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-top:6px}
+.steps{margin:0;padding-left:18px;font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.7}
+.slot{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;margin-top:12px;background:rgba(255,255,255,.035)}
+.slot h4{margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:#fff}
+.slot .st{font-size:11px;color:var(--gold);letter-spacing:.06em}
+.slot .tx{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.45;color:#fff;margin-top:8px;white-space:pre-wrap}
+.slot .rf{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.75);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+.slot .rf b{color:var(--rose);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:4px}
+.slot .row{display:flex;gap:8px;margin-top:4px}.slot .row .btn{flex:1;font-size:10.5px;padding:11px 6px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid rgba(230,185,143,.3);border-top-color:var(--gold);border-radius:50%;animation:spn .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spn{to{transform:rotate(360deg)}}
+.err{font-size:11.5px;color:#ffb4b4;margin-top:8px}
+.qa{border-left:2px solid var(--rose);padding:8px 12px;margin-top:12px;background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}
+.qa .q{font-family:'Cormorant Garamond',serif;font-size:16px;color:#fff}.qa .a{font-size:12px;color:rgba(255,255,255,.7);margin-top:6px;line-height:1.55}.qa .a i{color:var(--gold);font-style:normal;font-weight:600}
 .small{font-size:10.5px;color:rgba(255,255,255,.45);text-align:center;line-height:1.6;margin-top:10px}
 .heart-pop{position:fixed;font-size:28px;pointer-events:none;z-index:50;animation:pop 1.2s ease-out forwards}
 @keyframes pop{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{opacity:0;transform:translateY(-120px) scale(1)}}
@@ -271,7 +287,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
     </div>
   </div></div>
   <div id="cardActions" style="margin-top:16px;display:none">
-    <button class="btn btn-p" id="answeredBtn" onclick="toEcho()">Done ✦</button>
+    <button class="btn btn-p" id="answeredBtn" onclick="toWrite()">✎ &nbsp;Write our answers</button>
     <button class="btn btn-g" style="margin-top:8px" id="sendBtn" onclick="sendCard()">Send this card</button>
     <button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="redraw()">Draw another from this deck</button>
   </div>
@@ -283,6 +299,29 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
     </div>
     <button class="btn btn-p" style="margin-top:12px" onclick="finishCard()">Thank you ♥</button>
   </div>
+</section>
+
+<!-- ═════════ WRITE & SCAN ═════════ -->
+<section class="screen" id="g-write">
+  <div class="turn" id="turnDots3"></div>
+  <div class="wdeck" id="wDeck"></div>
+  <div class="wq" id="wQ"></div>
+  <div class="glass" id="wHow">
+    <ol class="steps">
+      <li>Each of you takes a piece of paper and a pen.</li>
+      <li>Write for 3 to 5 minutes. Honest, not perfect. No peeking.</li>
+      <li>Scan your paper. Your answers open when you have both scanned.</li>
+      <li>Read them out loud to each other, holding hands.</li>
+    </ol>
+  </div>
+  <div class="echo" id="wRules" style="display:none"></div>
+  <div id="slotA" class="slot"></div>
+  <div id="slotB" class="slot"></div>
+  <div class="glass" id="togetherBox" style="display:none;background:rgba(232,154,184,.07);border-color:rgba(232,154,184,.25)"></div>
+  <button class="btn btn-p" id="wDone" style="display:none;margin-top:14px" onclick="finishWrite()">We read them to each other ♥</button>
+  <button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="goTable()">Back to the table</button>
+  <p class="small">AI (Claude) reads your photo to type out your words and write a short reflection. Only the typed words are kept, never the photo. This is a connection practice, not couples therapy.</p>
+  <input type="file" id="scanInput" accept="image/*" capture="environment" style="display:none" onchange="onScan(this)">
 </section>
 
 <!-- ═════════ ROUND DONE ═════════ -->
@@ -307,6 +346,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:300;color:#fff;background:r
 
 </div>
 
+<script src="sc-game-cards.js"></script>
 <script>
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
@@ -482,9 +522,10 @@ function goTable(){
 }
 function renderDecks(sugg){
   var g=document.getElementById('deckGrid');var h='';
-  LKEYS.forEach(function(k){var d=LANGS[k];
+  if(isCheckinNight())h+='<button class="deck wide suggest" style="--c:#f3d9a4" onclick="drawCheckin()"><span class="sg">THIS WEEK</span><div class="ic">🕯️</div><div><div class="nm">Weekly check-in</div><div class="ds">Three honest questions, one paper each</div></div></button>';
+  QKEYS.forEach(function(k){var d=QDECKS[k];
     h+='<button class="deck'+(sugg===k?' suggest':'')+'" style="--c:'+d.c+'" onclick="draw(\''+k+'\')">'+(sugg===k?'<span class="sg">THEIR LANGUAGE</span>':'')+'<div class="ic">'+d.ic+'</div><div class="nm">'+d.short+'</div><div class="ds">'+d.n+'</div></button>'});
-  h+='<button class="deck'+(sugg==='who'?' suggest':'')+'" style="--c:#c89be0" onclick="draw(\'who\')">'+(sugg==='who'?'<span class="sg">TOGETHER</span>':'')+'<div class="ic">🧭</div><div class="nm">Who You Are</div><div class="ds">Your Enneagram types</div></button>';
+  h+='<button class="deck" style="--c:#c89be0" onclick="draw(\'who\')"><div class="ic">🧭</div><div class="nm">Who You Are</div><div class="ds">Your Enneagram types</div></button>';
   h+='<button class="deck wide" style="--c:#e6b98f" onclick="draw(\'surprise\')"><div class="ic">🔮</div><div><div class="nm">Surprise us</div><div class="ds">Let the pillows choose</div></div></button>';
   g.innerHTML=h;
 }
@@ -513,19 +554,16 @@ function renderMap(){
 
 /* ── draw a card ── */
 var cur=null;
-function pool(k){return k==='who'?WHO:LANGS[k].cards}
+function pool(k){return k==='checkin'?CHECKINS:k==='who'?WHO:QDECKS[k].q}
 function draw(k){
-  if(k==='surprise'){var all=LKEYS.concat(['who']);k=all[Math.floor(Math.random()*all.length)]}
+  if(k==='surprise'){var all=QKEYS.concat(['who']);k=all[Math.floor(Math.random()*all.length)]}
   var p=pool(k);var used=G.used[k]||[];if(used.length>=p.length)used=[];
   var opts=[];for(var i=0;i<p.length;i++){if(used.indexOf(i)<0)opts.push(i)}
   var idx=opts[Math.floor(Math.random()*opts.length)];used.push(idx);G.used[k]=used;save();
-  var ti=turnInfo();var receiver=ti.who==='together'?null:other(ti.who);
-  var q=p[idx].replace(/\{p\}/g,receiver?nm(receiver):'your partner');
-  if(!receiver&&k!=='who')q=q.replace(/your partner('s)?/g,function(m,s){return s?'each other\'s':'each other'});
-  cur={k:k,i:idx,q:q};openCard();
+  cur={k:k,i:idx,q:p[idx],id:k+'-'+idx};openCard();
 }
 function redraw(){if(cur)draw(cur.k)}
-function deckInfo(k){return k==='who'?{n:'Who You Are',ic:'🧭',c:'#c89be0'}:LANGS[k]}
+function deckInfo(k){return k==='checkin'?{n:'Weekly check-in',ic:'🕯️',c:'#f3d9a4'}:k==='who'?{n:'Who You Are',ic:'🧭',c:'#c89be0'}:QDECKS[k]}
 function openCard(){
   var d=deckInfo(cur.k);var ti=turnInfo();
   show('g-card');
@@ -628,8 +666,11 @@ function renderBadges(){var n=nightsCount(),st=streak();
   document.getElementById('badgeRow').innerHTML=B.map(function(b){return '<div class="badge'+(b.ok?'':' off')+'"><div class="bi">'+b.i+'</div><div class="bn">'+b.n+'</div></div>'}).join('')}
 
 /* ── init ── */
+window.addEventListener('DOMContentLoaded',function(){
 document.getElementById('pillowsSetup').innerHTML=pillowsSVG(220);
 if(G.a&&G.b){nextProfileStep()}else{fillSetup();show('g-setup')}
+});
 </script>
+<script src="sc-game-paper.js"></script>
 </body>
 </html>

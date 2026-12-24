@@ -153,3 +153,109 @@ export async function post_coupleNote(request) {
     return reply(ok, { ok: true });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
+
+// ─────────────────────────────────────────────────────────────
+// Pillow Game · paper answers read by AI
+//   POST coupleAnalyze {code, token, as?, name, partnerName, date, cardId, deck, q, image?|text?}
+//        -> {text, reflection, together?, flag?}
+//   GET  coupleAnswers?code=&token=&since=YYYY-MM-DD -> {list:[{by,date,cardId,deck,q,text,reflection,together,flag}]}
+// Needs the secret ANTHROPIC_API_KEY in the Wix Secrets Manager.
+// The photo is sent to Claude to read and is never stored; only the typed words are kept.
+// ─────────────────────────────────────────────────────────────
+import { fetch as wixFetch } from 'wix-fetch';
+import { getSecret } from 'wix-secrets-backend';
+
+const AI_MODEL = 'claude-sonnet-5-5';
+const AI_DAILY_LIMIT = 24;
+
+const AI_SYSTEM = `You support couples in the Marmaroph "Sacred Connection" ritual, a 30-day home practice built on Gary Chapman's 5 Love Languages, the Enneagram and gentle check-ins.
+One partner wrote an answer by hand to a card question. You may receive a photo of the page or typed text.
+Do this:
+1. "text": transcribe the handwriting exactly, keeping their words and line breaks. Fix nothing. If a word is unreadable write [?]. If there is no readable handwriting, set "text" to "" and "unreadable" to true.
+2. "reflection": 2 to 4 warm, specific sentences to the writer, in the same language they wrote in. Name what their answer shows about what they need or how they love, and the love language it points to when that is clear. End with one tiny, concrete thing their partner could do this week. Never diagnose, never take sides, never use therapy jargon.
+3. If the partner's answer to the same card is given, also write "together": 2 to 3 sentences to both of them, naming what their answers have in common, where they differ, and one small shared action. Otherwise "together" is "".
+4. For check-in cards, when an answer names a hurt or a complaint, reflect the feeling behind it and offer kind "I felt... when..." wording, so it can be heard without blame.
+5. "flag": if any answer mentions fear of the partner, violence, coercion, self-harm or wanting to die, write one caring sentence suggesting they speak to a professional or a local helpline, and keep the reflection gentle. Otherwise "".
+Reply with JSON only: {"text":"","unreadable":false,"reflection":"","together":"","flag":""}`;
+
+async function aiRead({ image, text, question, deck, name, partnerName, partnerText }) {
+  const key = await getSecret('ANTHROPIC_API_KEY');
+  if (!key) throw new Error('missing api key');
+  const parts = [];
+  if (image) parts.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } });
+  let p = `Card (${deck}): ${question}\nWriter: ${name}. Partner: ${partnerName}.\n`;
+  p += image ? 'Their answer is in the photo.\n' : `Their typed answer:\n"""${text}"""\n`;
+  if (partnerText) p += `\n${partnerName}'s answer to the same card:\n"""${partnerText}"""\n`;
+  parts.push({ type: 'text', text: p });
+  const r = await wixFetch('https://api.anthropic.com/v1/messages', {
+    method: 'post',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: AI_MODEL, max_tokens: 900, system: AI_SYSTEM, messages: [{ role: 'user', content: parts }] })
+  });
+  const j = await r.json();
+  if (!r.ok) throw new Error('ai ' + r.status + ' ' + ((j.error && j.error.message) || ''));
+  const out = (j.content || []).map(c => c.text || '').join('');
+  const m = out.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('ai bad reply');
+  return JSON.parse(m[0]);
+}
+
+export async function post_coupleAnalyze(request) {
+  try {
+    const b = await readBody(request);
+    const item = b && await findByCode(b.code);
+    if (!item) return reply(notFound, { error: 'not found' });
+    let role = roleOf(item, b.token);
+    if (!role) return reply(forbidden, { error: 'unauthorized' });
+    // One shared phone: until the partner joins with their own phone, the owner may answer for both sides.
+    if (role === 'a' && !item.partnerToken && (b.as === 'a' || b.as === 'b')) role = b.as;
+    const date = clean(b.date, 10), cardId = clean(b.cardId, 40), deck = clean(b.deck, 20), q = clean(b.q, 600);
+    if (!date || !cardId || !q) return reply(badRequest, { error: 'missing card' });
+    const image = typeof b.image === 'string' && b.image.length < 3000000 ? b.image.replace(/^data:[^,]+,/, '') : '';
+    const typed = clean(b.text, 4000);
+    if (!image && !typed) return reply(badRequest, { error: 'empty' });
+
+    const answers = item.answers && item.answers.list ? item.answers : { list: [], usage: {} };
+    answers.usage = answers.usage || {};
+    const today = new Date().toISOString().slice(0, 10);
+    const used = answers.usage[today] || 0;
+    if (used >= AI_DAILY_LIMIT) return reply(forbidden, { error: 'daily limit reached' });
+    answers.usage = { [today]: used + 1 };
+
+    const other = role === 'a' ? 'b' : 'a';
+    const theirs = answers.list.find(x => x.date === date && x.cardId === cardId && x.by === other);
+    const ai = await aiRead({
+      image, text: typed, question: q, deck,
+      name: clean(b.name, 30) || (role === 'a' ? item.ownerName : item.partnerName) || 'You',
+      partnerName: clean(b.partnerName, 30) || (role === 'a' ? item.partnerName : item.ownerName) || 'your partner',
+      partnerText: theirs ? theirs.text : ''
+    });
+    const text = clean(ai.text || typed, 4000);
+    if (!text) { await wixData.update(CL, Object.assign(item, { answers }), Q); return reply(badRequest, { error: 'unreadable' }); }
+    const entry = {
+      by: role, date, cardId, deck, q, text,
+      reflection: clean(ai.reflection, 1200), flag: clean(ai.flag, 400),
+      together: theirs ? clean(ai.together, 900) : '', at: new Date().toISOString()
+    };
+    answers.list = answers.list.filter(x => !(x.date === date && x.cardId === cardId && x.by === role));
+    if (theirs && entry.together) theirs.together = entry.together;
+    answers.list.push(entry);
+    answers.list = answers.list.slice(-200);
+    item.answers = answers;
+    await wixData.update(CL, item, Q);
+    return reply(ok, { text: entry.text, reflection: entry.reflection, together: entry.together, flag: entry.flag });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+export async function get_coupleAnswers(request) {
+  try {
+    const item = await findByCode(request.query.code);
+    if (!item) return reply(notFound, { error: 'not found' });
+    const role = roleOf(item, request.query.token);
+    if (!role) return reply(forbidden, { error: 'unauthorized' });
+    const since = clean(request.query.since, 10) || '0000';
+    const list = ((item.answers && item.answers.list) || []).filter(x => x.date >= since)
+      .map(x => ({ by: x.by, date: x.date, cardId: x.cardId, deck: x.deck, q: x.q, text: x.text, reflection: x.reflection, together: x.together, flag: x.flag }));
+    return reply(ok, { list });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
