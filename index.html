@@ -3593,6 +3593,13 @@ var RITUAL_ORDER = ['mindful-eating','energised-mornings','sanctuary-protection'
 
 /* Which rituals this device has practised. Only the open rituals, in the order members walk them. */
 var MM_BUILT_ORDER = ['mindful-eating','energised-mornings','quiet-abundance','sacred-connection'];
+/* Early access: rituals opened for specific accounts before launch (hashed email, so no address sits in this public file) */
+var MM_EARLY_ACCESS = { 't1gyca': ['sacred-connection'] };
+function mmEmailKey(s){ var x = 5381; s = String(s || '').trim().toLowerCase(); for (var i = 0; i < s.length; i++) { x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; } return x.toString(36); }
+function mmEarlyAccess(){
+  var e = (memberData && (memberData.loginEmail || (memberData.profile && memberData.profile.email))) || '';
+  return (e && MM_EARLY_ACCESS[mmEmailKey(e)]) || [];
+}
 function mmReadRitualLocal(slug){
   try {
     if (slug === 'mindful-eating' || slug === 'energised-mornings') {
@@ -4335,7 +4342,7 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
       var slug = allSlugs.find(function(k){ return RITUALS[k].name === h3.textContent; });
       if (!slug) return;
 
-      var availableRituals = ['mindful-eating','energised-mornings'];
+      var availableRituals = ['mindful-eating','energised-mornings'].concat(mmEarlyAccess());
       if (slug === displayRitual || completed.indexOf(slug) !== -1) {
         card.style.display = 'none';
       } else if (memberData.subscriptionActive && availableRituals.indexOf(slug) !== -1) {
