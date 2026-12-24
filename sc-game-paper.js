@@ -354,3 +354,153 @@ analyze = function (w, payload) {
   if (S) payload.stage = S.n + (isLD() ? ', long distance' : livesTogether() ? ', living together' : ', not living together') + ', ' + STAGE_QUIZ[2].o[G.stage.ans.bond][0].toLowerCase() + ', together ' + STAGE_QUIZ[0].o[G.stage.ans.time][0].toLowerCase();
   return _analyze(w, payload);
 };
+
+/* ── Our map: an illustrated sea chart of the relationship ── */
+(function () {
+  var css = document.createElement('style');
+  css.textContent =
+    '.rmap{position:relative;margin:14px -4px 0;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}' +
+    '.rmap svg{display:block;width:100%;height:auto}' +
+    '.rmap .isl{cursor:pointer;transition:opacity .4s}' +
+    '.rmap .wave{animation:rmWave 6s ease-in-out infinite}' +
+    '.rmap .wave.w2{animation-delay:-2s}.rmap .wave.w3{animation-delay:-4s}' +
+    '@keyframes rmWave{0%,100%{transform:translateX(0);opacity:.35}50%{transform:translateX(6px);opacity:.7}}' +
+    '.rmap .route{stroke-dasharray:3 7;animation:rmRoute 2.4s linear infinite}' +
+    '@keyframes rmRoute{to{stroke-dashoffset:-20}}' +
+    '.rmap .comp{transform-origin:62px 72px;animation:rmSpin 80s linear infinite}' +
+    '@keyframes rmSpin{to{transform:rotate(360deg)}}' +
+    '.rmap .needle{transform-origin:62px 72px;animation:rmNeedle 5s ease-in-out infinite}' +
+    '@keyframes rmNeedle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}' +
+    '.rmap .pin{animation:rmPin 1.8s ease-in-out infinite}' +
+    '@keyframes rmPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}' +
+    '.rmap .glow{animation:rmGlow 3s ease-in-out infinite}' +
+    '@keyframes rmGlow{0%,100%{opacity:.35}50%{opacity:.8}}' +
+    '.rmap .tw{animation:rmTw 2.6s ease-in-out infinite}' +
+    '@keyframes rmTw{0%,100%{opacity:.15}50%{opacity:.9}}' +
+    '.rmap .fog{animation:rmFog 9s ease-in-out infinite}' +
+    '@keyframes rmFog{0%,100%{transform:translateX(-4px);opacity:.55}50%{transform:translateX(5px);opacity:.8}}' +
+    '.rmap-info{margin-top:10px;border:1px solid rgba(230,185,143,.25);border-radius:14px;padding:14px 16px;background:rgba(230,185,143,.05)}' +
+    '.rmap-info h4{margin:0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:19px;color:#fff}' +
+    '.rmap-info .k{font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-top:2px}' +
+    '.rmap-info p{font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.72);margin:8px 0 0}' +
+    '.rmap-legend{display:flex;justify-content:center;gap:14px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:10px}' +
+    '.rmap-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}' +
+    '.terr-title{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:#fff;text-align:center;margin:22px 0 2px}' +
+    '@media (prefers-reduced-motion:reduce){.rmap *{animation:none!important}}';
+  document.head.appendChild(css);
+})();
+
+var RM = {
+  pos: { 1: [84, 418], 2: [262, 330], 3: [96, 226], 4: [262, 112] },
+  size: { 1: 34, 2: 40, 3: 46, 4: 54 },
+  seg: { 1: 'M84 418', 2: 'C150 440 230 400 262 330', 3: 'C292 262 150 290 96 226', 4: 'C50 170 200 160 262 112' }
+};
+function rmRand(seed) { var x = seed * 9301 + 49297; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+function rmBlob(cx, cy, r, seed, k) {
+  var rnd = rmRand(seed), n = 16, pts = [];
+  for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, rr = r * (0.78 + rnd() * 0.34) * k; pts.push([cx + Math.cos(a) * rr * 1.18, cy + Math.sin(a) * rr * 0.82]); }
+  var d = 'M' + ((pts[0][0] + pts[n - 1][0]) / 2).toFixed(1) + ' ' + ((pts[0][1] + pts[n - 1][1]) / 2).toFixed(1);
+  for (i = 0; i < n; i++) { var p = pts[i], q = pts[(i + 1) % n]; d += 'Q' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' ' + ((p[0] + q[0]) / 2).toFixed(1) + ' ' + ((p[1] + q[1]) / 2).toFixed(1); }
+  return d + 'Z';
+}
+function rmIcon(l, x, y, col) {
+  var s = 'fill="none" stroke="' + col + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+  if (l === 1) return '<path ' + s + ' d="M' + x + ' ' + (y - 13) + 'L' + (x + 3.5) + ' ' + (y - 3.5) + 'L' + (x + 13) + ' ' + y + 'L' + (x + 3.5) + ' ' + (y + 3.5) + 'L' + x + ' ' + (y + 13) + 'L' + (x - 3.5) + ' ' + (y + 3.5) + 'L' + (x - 13) + ' ' + y + 'L' + (x - 3.5) + ' ' + (y - 3.5) + 'Z"/>';
+  if (l === 2) return '<path ' + s + ' d="M' + x + ' ' + (y + 12) + 'V' + (y - 2) + 'M' + x + ' ' + (y + 2) + 'C' + (x - 2) + ' ' + (y - 8) + ' ' + (x - 12) + ' ' + (y - 8) + ' ' + (x - 13) + ' ' + (y - 2) + 'C' + (x - 8) + ' ' + (y + 2) + ' ' + (x - 2) + ' ' + (y + 2) + ' ' + x + ' ' + (y + 2) + 'M' + x + ' ' + (y - 2) + 'C' + (x + 2) + ' ' + (y - 12) + ' ' + (x + 12) + ' ' + (y - 13) + ' ' + (x + 14) + ' ' + (y - 7) + 'C' + (x + 10) + ' ' + (y - 2) + ' ' + (x + 3) + ' ' + (y - 1) + ' ' + x + ' ' + (y - 2) + '"/>';
+  if (l === 3) return '<path ' + s + ' d="M' + (x - 13) + ' ' + (y - 1) + 'L' + x + ' ' + (y - 12) + 'L' + (x + 13) + ' ' + (y - 1) + 'M' + (x - 10) + ' ' + (y - 3) + 'V' + (y + 11) + 'H' + (x + 10) + 'V' + (y - 3) + 'M' + (x - 3) + ' ' + (y + 11) + 'V' + (y + 4) + 'H' + (x + 3) + 'V' + (y + 11) + '"/><path fill="' + col + '" d="M' + x + ' ' + (y - 4) + 'c-1.6-1.8-4.4-.6-3.6 1.4c.5 1.2 2.4 2.4 3.6 3.2c1.2-.8 3.1-2 3.6-3.2c.8-2-2-3.2-3.6-1.4z"/>';
+  return '<path ' + s + ' d="M' + x + ' ' + (y + 14) + 'V' + (y - 1) + 'M' + x + ' ' + (y + 5) + 'L' + (x - 6) + ' ' + y + 'M' + x + ' ' + (y + 2) + 'L' + (x + 6) + ' ' + (y - 3) + 'M' + (x - 6) + ' ' + (y + 14) + 'Q' + x + ' ' + (y + 10) + ' ' + (x + 6) + ' ' + (y + 14) + '"/><path ' + s + ' d="' + rmBlob(x, y - 9, 10, 7, 1) + '"/>';
+}
+function mapSVG() {
+  var cur = G.stage ? G.stage.l : 1, ld = isLD(), visited = {};
+  (G.stageLog || []).forEach(function (x) { visited[x.l] = x.d; });
+  for (var v = 1; v <= cur; v++) if (!visited[v]) visited[v] = v === cur ? today() : '';
+  var gold = '#e6b98f', ink = 'rgba(230,185,143,', h = '';
+  h += '<svg viewBox="0 0 360 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of your relationship">';
+  h += '<defs><radialGradient id="rmSea" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#4a1236"/><stop offset=".6" stop-color="#2c0a20"/><stop offset="1" stop-color="#16060f"/></radialGradient>' +
+    '<radialGradient id="rmLand" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6a2a48"/><stop offset="1" stop-color="#3d1029"/></radialGradient>' +
+    '<radialGradient id="rmHere" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3d9a4" stop-opacity=".55"/><stop offset="1" stop-color="#f3d9a4" stop-opacity="0"/></radialGradient>' +
+    '<filter id="rmGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .9  0 0 0 0 .72  0 0 0 0 .56  0 0 0 .07 0"/></filter>' +
+    '<path id="rmFull" d="' + RM.seg[1] + RM.seg[2] + RM.seg[3] + RM.seg[4] + '"/></defs>';
+  h += '<rect width="360" height="520" fill="url(#rmSea)"/><rect width="360" height="520" filter="url(#rmGrain)"/>';
+  // grid lines like a sea chart
+  for (var gx = 30; gx < 360; gx += 60) h += '<line x1="' + gx + '" y1="14" x2="' + gx + '" y2="506" stroke="' + ink + '.07)" stroke-width=".6"/>';
+  for (var gy = 40; gy < 520; gy += 60) h += '<line x1="14" y1="' + gy + '" x2="346" y2="' + gy + '" stroke="' + ink + '.07)" stroke-width=".6"/>';
+  // rhumb lines from the compass
+  for (var a = 0; a < 16; a++) { var an = a / 16 * Math.PI * 2; h += '<line x1="62" y1="72" x2="' + (62 + Math.cos(an) * 420).toFixed(0) + '" y2="' + (72 + Math.sin(an) * 420).toFixed(0) + '" stroke="' + ink + '.05)" stroke-width=".6"/>'; }
+  // whale
+  h += '<image href="img/deco-whale-gold.png" x="196" y="404" width="118" height="70" opacity=".35" preserveAspectRatio="xMidYMid meet"/>';
+  // waves
+  [[40, 300], [200, 230], [300, 420], [150, 140], [230, 470], [30, 490], [310, 200]].forEach(function (w, i) {
+    h += '<path class="wave w' + (i % 3 + 1) + '" d="M' + w[0] + ' ' + w[1] + 'q5 -4 10 0t10 0t10 0" fill="none" stroke="' + ink + '.5)" stroke-width="1" stroke-linecap="round"/>';
+  });
+  // stars
+  [[300, 40], [330, 70], [180, 34], [26, 150], [340, 300], [20, 380], [150, 500], [210, 80]].forEach(function (s, i) {
+    h += '<circle class="tw" style="animation-delay:' + (-i * .7) + 's" cx="' + s[0] + '" cy="' + s[1] + '" r="' + (i % 3 ? 1 : 1.6) + '" fill="#fff"/>';
+  });
+  // route: travelled part solid-dashed gold, future part faint
+  var done = RM.seg[1], fut = 'M' + RM.pos[cur][0] + ' ' + RM.pos[cur][1];
+  for (var s = 2; s <= 4; s++) { if (s <= cur) done += RM.seg[s]; else fut += RM.seg[s]; }
+  h += '<path d="' + fut + '" fill="none" stroke="' + ink + '.22)" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>';
+  if (cur > 1) h += '<path class="route" d="' + done + '" fill="none" stroke="' + gold + '" stroke-width="1.8" stroke-linecap="round"/>';
+  if (ld) h += '<text x="178" y="378" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="11" fill="' + ink + '.55)">~ the sea between you ~</text>';
+  // islands
+  [1, 2, 3, 4].forEach(function (l) {
+    var S = STAGES[l], p = RM.pos[l], r = RM.size[l], isCur = l === cur, past = l < cur, fut2 = l > cur;
+    var col = fut2 ? ink + '.45)' : S.c;
+    h += '<g class="isl" onclick="rmShow(' + l + ')" opacity="' + (fut2 ? .55 : 1) + '">';
+    if (isCur) h += '<circle class="glow" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r * 1.9) + '" fill="url(#rmHere)"/>';
+    h += '<path d="' + rmBlob(p[0], p[1], r, l * 3, 1.42) + '" fill="none" stroke="' + ink + '.18)" stroke-width=".8" stroke-dasharray="1.5 3"/>';
+    h += '<path d="' + rmBlob(p[0], p[1], r, l * 3, 1.2) + '" fill="none" stroke="' + ink + '.3)" stroke-width=".8"/>';
+    h += '<path d="' + rmBlob(p[0], p[1], r, l * 3, 1) + '" fill="url(#rmLand)" stroke="' + (fut2 ? ink + '.35)' : gold) + '" stroke-width="1.4"/>';
+    h += rmIcon(l, p[0], p[1] - 4, col);
+    var ty = l === 1 || l === 3 ? p[1] + r + 22 : p[1] + r + 22;
+    h += '<text x="' + p[0] + '" y="' + ty + '" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="17" fill="' + (fut2 ? 'rgba(255,255,255,.5)' : '#fff') + '">' + S.n + '</text>';
+    var sub = isCur ? 'you are here' : past ? (visited[l] ? 'visited · ' + new Date(visited[l] + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'visited') : 'uncharted';
+    h += '<text x="' + p[0] + '" y="' + (ty + 13) + '" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" letter-spacing="1.6" fill="' + (isCur ? gold : 'rgba(255,255,255,.4)') + '">' + sub.toUpperCase() + '</text>';
+    if (fut2) h += '<g class="fog"><ellipse cx="' + (p[0] - 8) + '" cy="' + (p[1] + 6) + '" rx="' + (r * 1.3) + '" ry="' + (r * .42) + '" fill="#2c0a20" opacity=".55"/><ellipse cx="' + (p[0] + 14) + '" cy="' + (p[1] - 10) + '" rx="' + r + '" ry="' + (r * .3) + '" fill="#2c0a20" opacity=".45"/></g>';
+    h += '</g>';
+  });
+  // boat sailing to where you are
+  var pc = RM.pos[cur];
+  h += '<g transform="translate(' + (cur === 1 ? 0 : 36) + ' 18)"><g id="rmBoat"><g transform="translate(-9 -14)"><path d="M1 12h16l-3 5H4z" fill="#f3d9a4"/><path d="M9 0v11M9 1l7 9H9z" fill="none" stroke="#f3d9a4" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 1L3 10h6" fill="rgba(243,217,164,.55)"/></g>' +
+    (cur > 1 ? '<animateMotion dur="' + (2 + cur) + 's" fill="freeze" path="' + done + '" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/>' : '') + '</g></g>';
+  if (cur === 1) h = h.replace('<g id="rmBoat">', '<g id="rmBoat" transform="translate(' + (pc[0] + 44) + ' ' + (pc[1] + 6) + ')">');
+  // pin
+  h += '<g class="pin"><path d="M' + pc[0] + ' ' + (pc[1] - RM.size[cur] - 4) + 'c-7-9-11-13-11-19a11 11 0 0 1 22 0c0 6-4 10-11 19z" fill="#e89ab8" stroke="#fff" stroke-width="1.2"/><circle cx="' + pc[0] + '" cy="' + (pc[1] - RM.size[cur] - 23) + '" r="4" fill="#fff"/></g>';
+  // compass rose
+  h += '<g class="comp"><circle cx="62" cy="72" r="34" fill="none" stroke="' + ink + '.45)" stroke-width=".8"/><circle cx="62" cy="72" r="28" fill="none" stroke="' + ink + '.25)" stroke-width=".6" stroke-dasharray="1 3"/>';
+  for (a = 0; a < 8; a++) { var r1 = a % 2 ? 16 : 30, an2 = a / 8 * Math.PI * 2 - Math.PI / 2, ax = 62 + Math.cos(an2) * r1, ay = 72 + Math.sin(an2) * r1, lx = 62 + Math.cos(an2 + .35) * 6, ly = 72 + Math.sin(an2 + .35) * 6, rx = 62 + Math.cos(an2 - .35) * 6, ry = 72 + Math.sin(an2 - .35) * 6;
+    h += '<path d="M' + lx.toFixed(1) + ' ' + ly.toFixed(1) + 'L' + ax.toFixed(1) + ' ' + ay.toFixed(1) + 'L' + rx.toFixed(1) + ' ' + ry.toFixed(1) + 'Z" fill="' + (a % 2 ? ink + '.4)' : gold) + '"/>'; }
+  h += '</g><g class="needle"><path d="M62 50L65 72L62 76L59 72Z" fill="#e89ab8"/></g>';
+  h += '<text x="62" y="31" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" fill="' + gold + '">N</text>';
+  // cartouche
+  h += '<g><rect x="132" y="22" width="206" height="44" rx="6" fill="rgba(22,6,15,.55)" stroke="' + ink + '.5)" stroke-width=".8"/><rect x="136" y="26" width="198" height="36" rx="4" fill="none" stroke="' + ink + '.25)" stroke-width=".6"/>' +
+    '<text x="235" y="42" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7" letter-spacing="2.2" fill="' + ink + '.75)">THE MAP OF</text>' +
+    '<text x="235" y="57" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="15" fill="#fff">' + esc(G.a) + ' &amp; ' + esc(G.b) + '</text></g>';
+  // frame
+  h += '<rect x="7" y="7" width="346" height="506" rx="12" fill="none" stroke="' + ink + '.55)" stroke-width="1"/><rect x="12" y="12" width="336" height="496" rx="9" fill="none" stroke="' + ink + '.22)" stroke-width=".6"/>';
+  [[12, 12], [348, 12], [12, 508], [348, 508]].forEach(function (c) { h += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="3" fill="' + gold + '"/>'; });
+  // scale bar = nights together
+  var n = nightsCount();
+  h += '<g transform="translate(238 486)"><text x="0" y="-6" font-family="Montserrat,sans-serif" font-size="6.5" letter-spacing="1.4" fill="' + ink + '.6)">' + n + ' NIGHT' + (n === 1 ? '' : 'S') + ' TOGETHER</text>';
+  for (var b = 0; b < 6; b++) h += '<rect x="' + b * 14 + '" y="0" width="14" height="3" fill="' + (b % 2 ? 'none' : gold) + '" stroke="' + gold + '" stroke-width=".5" opacity="' + (b < Math.ceil(Math.min(n, 30) / 5) ? 1 : .35) + '"/>';
+  h += '</g></svg>';
+  return h;
+}
+function rmShow(l) {
+  var S = STAGES[l], cur = G.stage ? G.stage.l : 1, box = document.getElementById('rmInfo'); if (!box) return;
+  var tag = l === cur ? 'You are here' : l < cur ? 'Already sailed' : 'Still ahead';
+  box.innerHTML = '<h4>' + S.ic + ' ' + esc(S.n) + '</h4><div class="k" style="color:' + S.c + '">' + tag + '</div><p>' + esc(S.about) + '</p>' +
+    (l === cur ? '<p style="color:rgba(255,255,255,.5)">' + stageCards().length + ' cards in your stage deck.</p>' : l > cur ? '<p style="color:rgba(255,255,255,.5)">This island opens when your relationship moves here. Update your stage when it does.</p>' : '');
+}
+renderMap = function () {
+  _renderMap();
+  var c = document.getElementById('mapContent'); if (!c || !G.stage) return;
+  c.insertAdjacentHTML('afterbegin',
+    '<div class="rmap">' + mapSVG() + '</div>' +
+    '<div class="rmap-legend"><span><i style="background:#e89ab8"></i>You are here</span><span><i style="background:#e6b98f"></i>Sailed</span><span><i style="background:rgba(230,185,143,.3)"></i>Uncharted</span></div>' +
+    '<div class="rmap-info" id="rmInfo"></div>' +
+    '<button class="btn btn-g" style="margin-top:10px;font-size:10.5px;padding:10px" onclick="startStage(\'update\')">Our relationship changed: update our stage</button>' +
+    '<div class="terr-title">Your two territories</div><p class="small" style="margin-top:0">How each of you loves, and what each of you needs.</p>');
+  rmShow(G.stage.l);
+};
