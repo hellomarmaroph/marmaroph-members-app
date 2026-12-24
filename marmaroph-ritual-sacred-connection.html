@@ -2243,7 +2243,7 @@ document.addEventListener('DOMContentLoaded',function(){var j=document.getElemen
 /* ── Journey | Practice feature flag ── */
 (function(){
   try{var f=JSON.parse(localStorage.getItem('mm_feature_flags')||'{}');
-  if(f.journeyPractice)document.body.classList.add('mm-jp')}catch(e){}
+  if(f.journeyPractice||/[?&]keep=1/.test(location.search))document.body.classList.add('mm-jp')}catch(e){if(/[?&]keep=1/.test(location.search))document.body.classList.add('mm-jp')}
 })();
 function switchJPTab(tab){
   var jc=document.getElementById('jpJourneyContent');
@@ -2296,6 +2296,20 @@ function openSistersCircle(){
   var u='https://app.marmaroph.com/?go=circle&ritual=sacred-connection'+(ev?'&ev='+ev:'');
   try{window.top.location.href=u}catch(e){window.location.href=u}
 }
+</script>
+<script>
+/* Completed rituals stay with the member: ?keep=1 opens the Practice tab (tools, trackers, check-ins) */
+(function(){var p=new URLSearchParams(location.search);if(p.get('keep')!=='1'||p.get('tool'))return;
+  setTimeout(function(){try{
+    var nav=(typeof show==='function')?show:go; nav('s-home'); switchJPTab('practice');
+    if(p.get('view')!=='progress'){var tb=document.getElementById('jpTabBar');if(tb&&tb.getBoundingClientRect().top>innerHeight*0.6)tb.scrollIntoView({behavior:'smooth',block:'start'});}
+    if(p.get('view')==='progress'){
+      if(document.getElementById('s-dash'))go('s-dash');
+      else if(document.getElementById('s-progress'))show('s-progress');
+      else if(typeof openProgressSummary==='function')openProgressSummary();
+    }
+  }catch(e){}},2100);
+})();
 </script>
 </body>
 </html>
