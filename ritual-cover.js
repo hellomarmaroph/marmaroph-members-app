@@ -27,7 +27,7 @@
     'background:radial-gradient(circle,rgba(255,226,170,.55),rgba(255,180,120,.18) 35%,transparent 62%)}'+
   '.rcov-veil{position:absolute;inset:0}'+
   '.rcov canvas{position:absolute;inset:0;width:100%;height:100%}'+
-  '.rcov-koi{position:absolute;left:50%;top:430px;width:280px;height:280px;margin:-140px 0 0 -140px}'+
+  '.rcov-koi{position:absolute;left:50%;top:510px;width:280px;height:280px;margin:-140px 0 0 -140px}'+
   '.rcov-mandala{position:absolute;inset:0;background-size:contain;background-repeat:no-repeat;background-position:center;mix-blend-mode:screen;opacity:.32;animation:rcovSpin 120s linear infinite}'+
   '.rcov-ring{position:absolute;inset:0;animation:rcovSpin 26s linear infinite}'+
   '.rcov-ring img{position:absolute;width:140px;filter:brightness(1.25) drop-shadow(0 0 14px rgba(232,170,110,.6))}'+
@@ -72,7 +72,7 @@
     if(t.tone)el.classList.add('tone');
     var h='<div class="rcov-in">';
     if(t.img)h+='<div class="rcov-img" style="background-image:url('+t.img+')"></div>';
-    if(t.koi)h+='<div class="rcov-mandala" style="background-image:url('+t.mandala+');top:140px;height:580px;bottom:auto"></div>'+
+    if(t.koi)h+='<div class="rcov-mandala" style="background-image:url('+t.mandala+');top:220px;height:580px;bottom:auto"></div>'+
       '<div class="rcov-koi"><div class="rcov-ripple"></div><div class="rcov-ripple r2"></div><div class="rcov-ripple r3"></div>'+
       '<div class="rcov-ring"><img class="a" src="'+t.koi+'" alt=""><img class="b" src="'+t.koi+'" alt=""></div></div>';
     h+='<div class="rcov-tint" style="background:'+t.bg+'"></div>';
