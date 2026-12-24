@@ -5,9 +5,9 @@
 (function(){
 if(typeof Q==='undefined')return;
 var SUBS=[
- ['groceries','🛒','Groceries',/carrefour|lulu|spinneys|waitrose|choithram|union ?coop|co-?op|mini ?mart|supermarket|grocer|hypermarket|kibsons|instashop|noon minutes|quik|al maya|west zone|viva|nesto|baqala/i],
- ['dining','🍽️','Food & dining',/talabat|deliveroo|careem food|noon food|keeta|zomato|restaura|cafe|caf[eé]|coffee|starbucks|costa|tim hortons|mcdonald|kfc|burger|pizza|bakery|eatery|bistro|grill|sushi|shawarma|kitchen|diner|brunch|tea|juice/i],
- ['transport','🚕','Transport',/yango|uber|careem(?! food)|taxi|\brta\b|salik|\bnol\b|enoc|adnoc|eppco|emarat|petrol|fuel|parking|metro|tram|bus |car rental|ekar|udrive|hala/i],
+ ['groceries','🛒','Groceries',/monoprix|franprix|lidl|aldi|auchan|intermarch|leclerc|picard|casino|g20|naturalia|biocoop|mercadona|tesco|sainsbury|whole foods|trader joe|carrefour|lulu|spinneys|waitrose|choithram|union ?coop|co-?op|mini ?mart|supermarket|grocer|hypermarket|kibsons|instashop|noon minutes|quik|al maya|west zone|viva|nesto|baqala/i],
+ ['dining','🍽️','Food & dining',/boulangerie|brasserie|bistrot|p[aâ]tisserie|cr[eê]perie|paul\b|pret a manger|uber ?eats|just eat|glovo|talabat|deliveroo|careem food|noon food|keeta|zomato|restaura|cafe|caf[eé]|coffee|starbucks|costa|tim hortons|mcdonald|kfc|burger|pizza|bakery|eatery|bistro|grill|sushi|shawarma|kitchen|diner|brunch|tea|juice/i],
+ ['transport','🚕','Transport',/sncf|ratp|navigo|bolt|\bg7\b|v[ée]lib|blablacar|ouigo|eurostar|cabify|freenow|yango|uber|careem(?! food)|taxi|\brta\b|salik|\bnol\b|enoc|adnoc|eppco|emarat|petrol|fuel|parking|metro|tram|bus |car rental|ekar|udrive|hala/i],
  ['travel','✈️','Travel',/hotel|marriott|hilton|renaissance|intercontinental|hyatt|sheraton|westin|novotel|ibis|accor|airbnb|booking\.com|expedia|agoda|emirates|flydubai|airline|airways|air arabia|etihad|airport|aeropuer|\bvfs\b|visa fee|tourism|travel|resort|hostel|duty free/i],
  ['clothes','👗','Clothes & shoes',/zara|h&m|\bh & m\b|mango|massimo|bershka|pull ?& ?bear|stradivarius|uniqlo|shein|namshi|ounass|farfetch|nike|adidas|puma|clothing|fashion|boutique|shoes|footwear|lululemon|max fashion|splash|r&b/i],
  ['shopping','🛍️','Shopping & home',/amazon|\bnoon\b|temu|aliexpress|ikea|home ?centre|pan emirates|daiso|sharaf|jumbo|virgin megastore|ace hardware|homes r us|west elm|crate|zara home|h&m home|centrepoint/i],
