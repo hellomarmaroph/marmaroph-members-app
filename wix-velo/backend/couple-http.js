@@ -123,6 +123,7 @@ export async function post_coupleSync(request) {
       ennea: Number(side.ennea) || 0,
       rsvp: !!side.rsvp,
       startMonth: clean(side.startMonth, 7),
+      stage: side.stage && typeof side.stage === 'object' ? { l: Math.min(4, Math.max(1, Number(side.stage.l) || 1)), home: clean(side.stage.home, 8), ans: { time: Number(side.stage.ans && side.stage.ans.time) || 0, home: Number(side.stage.ans && side.stage.ans.home) || 0, bond: Number(side.stage.ans && side.stage.ans.bond) || 0 }, at: Number(side.stage.at) || 0 } : null,
       updatedAt: new Date().toISOString()
     };
     item.state = st;
@@ -175,15 +176,17 @@ Do this:
 2. "reflection": 2 to 4 warm, specific sentences to the writer, in the same language they wrote in. Name what their answer shows about what they need or how they love, and the love language it points to when that is clear. End with one tiny, concrete thing their partner could do this week. Never diagnose, never take sides, never use therapy jargon.
 3. If the partner's answer to the same card is given, also write "together": 2 to 3 sentences to both of them, naming what their answers have in common, where they differ, and one small shared action. Otherwise "together" is "".
 4. For check-in cards, when an answer names a hurt or a complaint, reflect the feeling behind it and offer kind "I felt... when..." wording, so it can be heard without blame.
-5. "flag": if any answer mentions fear of the partner, violence, coercion, self-harm or wanting to die, write one caring sentence suggesting they speak to a professional or a local helpline, and keep the reflection gentle. Otherwise "".
+5. Fit the reflection to their relationship stage when it is given: curiosity for new couples, blending two lives for couples building a life, protecting the couple inside routines for couples who share a home, renewal for couples with many years together. If they live apart or long distance, never suggest things that need the same home.
+6. "flag": if any answer mentions fear of the partner, violence, coercion, self-harm or wanting to die, write one caring sentence suggesting they speak to a professional or a local helpline, and keep the reflection gentle. Otherwise "".
 Reply with JSON only: {"text":"","unreadable":false,"reflection":"","together":"","flag":""}`;
 
-async function aiRead({ image, text, question, deck, name, partnerName, partnerText }) {
+async function aiRead({ image, text, question, deck, name, partnerName, partnerText, stage }) {
   const key = await getSecret('ANTHROPIC_API_KEY');
   if (!key) throw new Error('missing api key');
   const parts = [];
   if (image) parts.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image } });
   let p = `Card (${deck}): ${question}\nWriter: ${name}. Partner: ${partnerName}.\n`;
+  if (stage) p += `Relationship stage: ${stage}.\n`;
   p += image ? 'Their answer is in the photo.\n' : `Their typed answer:\n"""${text}"""\n`;
   if (partnerText) p += `\n${partnerName}'s answer to the same card:\n"""${partnerText}"""\n`;
   parts.push({ type: 'text', text: p });
@@ -228,7 +231,8 @@ export async function post_coupleAnalyze(request) {
       image, text: typed, question: q, deck,
       name: clean(b.name, 30) || (role === 'a' ? item.ownerName : item.partnerName) || 'You',
       partnerName: clean(b.partnerName, 30) || (role === 'a' ? item.partnerName : item.ownerName) || 'your partner',
-      partnerText: theirs ? theirs.text : ''
+      partnerText: theirs ? theirs.text : '',
+      stage: clean(b.stage, 160)
     });
     const text = clean(ai.text || typed, 4000);
     if (!text) { await wixData.update(CL, Object.assign(item, { answers }), Q); return reply(badRequest, { error: 'unreadable' }); }

@@ -164,6 +164,7 @@ function analyze(w, payload) {
     var o = { code: c.code, token: c.token, as: srv(w), name: nm(w), partnerName: nm(other(w)), date: W.d, cardId: W.id, deck: W.k,
       q: W.list ? W.list.join(' | ') : W.q };
     if (payload.image) o.image = payload.image; else o.text = payload.text;
+    if (payload.stage) o.stage = payload.stage;
     return scgPost('coupleAnalyze', o);
   }).then(function (j) {
     busy[w] = false;
@@ -231,4 +232,125 @@ renderBook = function () {
       (both && x.together ? '<div class="a" style="color:var(--rose)">' + esc(x.together) + '</div>' : '') + '</div>';
   }).join('');
   if (!G.book.length) c.innerHTML = h; else c.innerHTML += h;
+};
+
+/* ── Relationship stage ── */
+var stIdx = 0, stAns = {}, stFrom = null;
+function stageInfo() { return G.stage && STAGES[G.stage.l] ? STAGES[G.stage.l] : null; }
+function livesTogether() { return G.stage && (G.stage.home === 'home' || G.stage.home === 'new'); }
+function isLD() { return G.stage && G.stage.home === 'ld'; }
+function startStage(from) {
+  stFrom = from || null; stIdx = 0; stAns = {};
+  show('g-stage');
+  document.getElementById('stResult').style.display = 'none';
+  document.getElementById('stPick').style.display = '';
+  document.getElementById('stTitle').textContent = from === 'update' ? 'Has your relationship moved?' : 'Where are you two now?';
+  renderStageQ();
+}
+function renderStageQ() {
+  var q = STAGE_QUIZ[stIdx];
+  document.getElementById('stBar').style.width = (stIdx / STAGE_QUIZ.length * 100) + '%';
+  document.getElementById('stNum').textContent = (stIdx + 1) + ' of ' + STAGE_QUIZ.length + ' · ' + q.q;
+  var prev = G.stage && G.stage.ans ? G.stage.ans[q.k] : null;
+  document.getElementById('stPick').innerHTML = q.o.map(function (o, i) {
+    return '<button' + (prev === i ? ' class="on"' : '') + ' onclick="pickStage(' + i + ',this)">' + esc(o[0]) + '</button>';
+  }).join('');
+}
+function pickStage(i, el) {
+  el.classList.add('on'); stAns[STAGE_QUIZ[stIdx].k] = i;
+  setTimeout(function () { stIdx++; if (stIdx < STAGE_QUIZ.length) renderStageQ(); else finishStage(); }, 220);
+}
+function finishStage() {
+  var old = G.stage ? G.stage.l : 0;
+  var r = stageOf(stAns);
+  G.stage = { l: r.l, home: r.home, ans: r.ans, at: Date.now(), checkedAt: nightsCount() };
+  if (!G.stageLog) G.stageLog = [];
+  if (old !== r.l) G.stageLog.push({ l: r.l, d: today() });
+  save();
+  try { parent.postMessage({ type: 'scStage', stage: G.stage }, '*'); } catch (e) {}
+  var S = STAGES[r.l];
+  document.getElementById('stBar').style.width = '100%';
+  document.getElementById('stNum').textContent = '';
+  document.getElementById('stPick').style.display = 'none';
+  var moved = old && old !== r.l, up = r.l > old;
+  document.getElementById('stTitle').textContent = moved ? (up ? 'You\'ve grown into a new stage' : 'Your stage has changed') : (old ? 'Still in the same stage' : 'Your stage');
+  document.getElementById('stSub').textContent = '';
+  var dots = [1, 2, 3, 4].map(function (k) { var T = STAGES[k]; return '<div style="flex:1;text-align:center;opacity:' + (k === r.l ? 1 : .35) + '"><div style="font-size:' + (k === r.l ? 30 : 20) + 'px">' + T.ic + '</div><div style="font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;color:' + (k === r.l ? T.c : 'rgba(255,255,255,.6)') + '">' + T.n + '</div></div>'; }).join('');
+  var box = document.getElementById('stResult'); box.style.display = 'block';
+  box.innerHTML = '<div class="glass"><div style="display:flex;gap:4px;align-items:flex-end">' + dots + '</div></div>' +
+    '<div class="glass"><div class="eyebrow" style="color:' + S.c + '">' + S.ic + ' ' + S.n + (isLD() ? ' · long distance' : '') + '</div><p class="sub" style="margin-top:8px;text-align:left">' + esc(S.about) + '</p>' +
+    '<p class="sub" style="margin-top:8px;text-align:left;color:rgba(255,255,255,.55)">' + (moved ? 'New cards for this stage are now in your deck.' : 'Your deck now has ' + S.q.length + (isLD() ? ' + ' + STAGE_LD.length : '') + ' cards made for this stage.') + '</p></div>' +
+    '<button class="btn btn-p" style="margin-top:14px" onclick="afterStage()">' + (stFrom ? 'Back to the table' : 'Continue') + '</button>';
+  if (moved && up) heart();
+}
+function afterStage() { if (stFrom) { goTable(); tab('play'); } else nextProfileStep(); }
+/* Ask for the stage before the love-language quiz. */
+var _nextProfileStep = nextProfileStep;
+nextProfileStep = function () { if (!G.stage) return startStage(); _nextProfileStep(); };
+function stageDue() { return G.stage && (nightsCount() - (G.stage.checkedAt || 0)) >= 30; }
+
+/* Stage deck + filter the other decks for stage and living situation. */
+QDECKS.stage = { n: 'Our Stage', short: 'Our Stage', ic: '✨', c: '#f3d9a4', q: [] };
+function stageCards() { var S = stageInfo(); if (!S) return []; return S.q.concat(isLD() ? STAGE_LD : []); }
+function fits(k, i) {
+  var f = CARD_FIT[k + '-' + i]; if (!f) return true;
+  var l = G.stage ? G.stage.l : 2;
+  if (f.min && l < f.min) return false;
+  if (f.max && l > f.max) return false;
+  if (f.home && !livesTogether()) return false;
+  return true;
+}
+pool = function (k) {
+  if (k === 'checkin') return CHECKINS;
+  if (k === 'who') return WHO;
+  if (k === 'stage') return stageCards();
+  return QDECKS[k].q;
+};
+draw = function (k) {
+  if (k === 'surprise') { var all = QKEYS.concat(['who', 'stage']); k = all[Math.floor(Math.random() * all.length)]; }
+  var p = pool(k), used = G.used[k + (k === 'stage' ? (G.stage ? G.stage.l : '') : '')] || [];
+  var opts = []; for (var i = 0; i < p.length; i++) if (used.indexOf(i) < 0 && fits(k, i)) opts.push(i);
+  if (!opts.length) { used = []; for (i = 0; i < p.length; i++) if (fits(k, i)) opts.push(i); }
+  var idx = opts[Math.floor(Math.random() * opts.length)]; used.push(idx);
+  G.used[k + (k === 'stage' ? (G.stage ? G.stage.l : '') : '')] = used; save();
+  var id = k === 'stage' ? 'stage' + (G.stage ? G.stage.l : 0) + '-' + idx : k + '-' + idx;
+  cur = { k: k, i: idx, q: p[idx], id: id }; openCard();
+};
+deckInfo = function (k) {
+  if (k === 'checkin') return { n: 'Weekly check-in', ic: '🕯️', c: '#f3d9a4' };
+  if (k === 'who') return { n: 'Who You Are', ic: '🧭', c: '#c89be0' };
+  if (k === 'stage') { var S = stageInfo() || { n: 'Our Stage', ic: '✨', c: '#f3d9a4' }; return { n: S.n, ic: S.ic, c: S.c }; }
+  return QDECKS[k];
+};
+var _renderDecks = renderDecks;
+renderDecks = function (sugg) {
+  _renderDecks(sugg);
+  var g = document.getElementById('deckGrid'), S = stageInfo(); if (!S) return;
+  var b = document.createElement('button'); b.className = 'deck wide'; b.style.setProperty('--c', S.c);
+  b.innerHTML = '<span class="sg">YOUR STAGE</span><div class="ic">' + S.ic + '</div><div><div class="nm">' + esc(S.n) + '</div><div class="ds">' + stageCards().length + ' cards for where you are now' + (isLD() ? ', and for long distance' : '') + '</div></div>';
+  b.onclick = function () { draw('stage'); };
+  var first = g.querySelector('.deck:not(.wide)'); g.insertBefore(b, first);
+  if (stageDue()) {
+    var r = document.createElement('button'); r.className = 'deck wide suggest'; r.style.setProperty('--c', '#9fd3c7');
+    r.innerHTML = '<span class="sg">30 NIGHTS</span><div class="ic">🧭</div><div><div class="nm">Has anything changed?</div><div class="ds">Moved in, engaged, married? Update your stage</div></div>';
+    r.onclick = function () { startStage('update'); };
+    g.insertBefore(r, g.firstChild);
+  }
+};
+/* Our map: stage card on top. */
+var _renderMap = renderMap;
+renderMap = function () {
+  _renderMap();
+  var S = stageInfo(), c = document.getElementById('mapContent'); if (!S || !c) return;
+  var log = (G.stageLog || []).map(function (x) { return STAGES[x.l].ic + ' ' + STAGES[x.l].n + ' <span style="opacity:.5">' + new Date(x.d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) + '</span>'; }).join(' &nbsp;→&nbsp; ');
+  c.insertAdjacentHTML('afterbegin', '<div class="map-card"><h3>' + S.ic + ' ' + esc(S.n) + (isLD() ? ' · long distance' : '') + '</h3><p class="map-p">' + esc(S.about) + '</p>' +
+    (log ? '<div class="map-sec">Your path</div><p class="map-p">' + log + '</p>' : '') +
+    '<button class="btn btn-g" style="margin-top:10px;font-size:10.5px;padding:10px" onclick="startStage(\'update\')">Our relationship changed: update our stage</button></div>');
+};
+/* Tell the AI the stage so reflections fit where they are. */
+var _analyze = analyze;
+analyze = function (w, payload) {
+  var S = stageInfo();
+  if (S) payload.stage = S.n + (isLD() ? ', long distance' : livesTogether() ? ', living together' : ', not living together') + ', ' + STAGE_QUIZ[2].o[G.stage.ans.bond][0].toLowerCase() + ', together ' + STAGE_QUIZ[0].o[G.stage.ans.time][0].toLowerCase();
+  return _analyze(w, payload);
 };

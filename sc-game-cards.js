@@ -64,7 +64,7 @@ var QDECKS = {
     "What does holding hands in public mean to you?",
     "When you pull away from touch, what's usually going on for you?"
   ]},
-  closer: { n: 'Closer', short: 'Closer', ic: '🫶', c: '#c89be0', q: [
+  closer: { n: 'Deepen your bond', short: 'Closer', ic: '🫶', c: '#c89be0', q: [
     "What's something about you that you wish I understood better?",
     "What's a fear about our future that you haven't said out loud?",
     "When did you feel closest to me this year?",
@@ -105,3 +105,95 @@ var CHECKIN_RULES = [
   "Read slowly. The listener only says \"Thank you for telling me\" and repeats what they heard.",
   "No defending tonight. If something needs a longer talk, book it for tomorrow."
 ];
+
+/* ── Relationship stage ──
+   A short quiz places the couple in one stage. The stage changes which cards
+   come up, adds a deck of its own, and tells the AI how to frame reflections.
+   Couples can update it any time; the game asks again every 30 nights. */
+var STAGE_QUIZ = [
+  { k: 'time', q: 'How long have you been together?', o: [
+    ['Less than 6 months', 0], ['6 months to 2 years', 1], ['2 to 5 years', 2], ['5 to 10 years', 3], ['More than 10 years', 4] ] },
+  { k: 'home', q: 'Where do you live?', o: [
+    ['In our own homes, same city', 0, 'apart'], ['Long distance', 0, 'ld'], ['Together, less than a year', 1, 'new'], ['Together, a year or more', 2, 'home'] ] },
+  { k: 'bond', q: 'What are you to each other?', o: [
+    ['Dating', 0], ['Committed partners', 1], ['Engaged', 2], ['Married', 3] ] }
+];
+var STAGES = {
+  1: { n: 'New Spark', ic: '✨', c: '#f3d9a4',
+    about: 'You are still discovering each other. This stage is about curiosity: how the other one loves, what shaped them, what you both hope for.',
+    q: [
+      "What did you notice about me the first time we met?",
+      "What's something you're still shy to tell me?",
+      "What do you hope I'll learn about you this month?",
+      "What did your past relationships teach you about what you need?",
+      "What makes you feel safe enough to open up to someone?",
+      "Which of your habits do you think will surprise me later?",
+      "What's a dream you've had since you were a child?",
+      "When did you first think \"I really like this person\"?",
+      "What does a good relationship look like to you?",
+      "What would you like us to never stop doing, even years from now?"
+    ]},
+  2: { n: 'Building Us', ic: '🌱', c: '#9fd3c7',
+    about: 'You are building a shared life. This stage is about blending two worlds: routines, families, money talk, space and plans.',
+    q: [
+      "What's one thing about sharing life with me that's harder than you expected?",
+      "How much time alone do you need each week to feel like yourself?",
+      "What did money mean in your family growing up?",
+      "Which of my family's habits do you love, and which ones are hard for you?",
+      "What does \"our home\" mean to you, whether we share one yet or not?",
+      "Where do you see us in two years?",
+      "What's one thing you'd like us to decide together this month?",
+      "How do you like to make up after a disagreement?",
+      "What part of your life would you like me to be more part of?",
+      "What are you scared to lose of your own life as we grow closer?"
+    ]},
+  3: { n: 'Our Home', ic: '🏡', c: '#e6b98f',
+    about: 'Your life is shared. This stage is about protecting the two of you inside routines, chores, work and family, so you stay partners, not only roommates.',
+    q: [
+      "When did you last feel like we were a couple, not just a team running a house?",
+      "Which routine of ours do you love, and which one drains you?",
+      "Is the way we split the load at home fair to you? What would you change?",
+      "What's a part of me you miss from when we first met?",
+      "What do you need from me when work takes over your week?",
+      "What's one tradition you'd like us to start this year?",
+      "What topic do we avoid because it always becomes a fight?",
+      "How do you want us to handle decisions about family, money or moving?",
+      "What would make our bedroom feel like ours again?",
+      "What's one adventure you want us to have before next year?"
+    ]},
+  4: { n: 'Deep Roots', ic: '🌳', c: '#c89be0',
+    about: 'You have years of history together. This stage is about renewing: seeing each other as you are now, not as you were, and choosing each other again.',
+    q: [
+      "How have I changed since we met, and what do you love about who I am now?",
+      "What's a story about us you never get tired of telling?",
+      "What did we survive together that made us stronger?",
+      "Is there something you've wanted to say for years and never did?",
+      "What do you still want to discover about me?",
+      "Which old argument could we finally let go of?",
+      "What does choosing me again look like for you this year?",
+      "What would you like our next ten years to feel like?",
+      "What's one way I could surprise you after all this time?",
+      "Write a thank-you for something I've done for years that you rarely mention."
+    ]}
+};
+/* Long distance adds these to any stage. */
+var STAGE_LD = [
+  "What's the hardest moment of the day to be apart from me?",
+  "What could I send you that would feel like a hug from far away?",
+  "How do you want us to spend our first day together next time?",
+  "What helps you trust us when we're far apart?"
+];
+/* Cards that only make sense at some stages or living situations.
+   min/max = stage range, home = only for couples who live together. */
+var CARD_FIT = {
+  'service-2': { home: 1 }, 'gifts-7': { home: 1 },
+  'closer-6': { min: 2 }, 'closer-7': { min: 2 }, 'keys-2': { min: 2 }
+};
+function stageOf(ans) {
+  var s = 0, home = 'apart';
+  STAGE_QUIZ.forEach(function (q) { var o = q.o[ans[q.k]]; if (!o) return; s += o[1]; if (q.k === 'home') home = o[2]; });
+  var lvl = s <= 1 ? 1 : s <= 4 ? 2 : s <= 7 ? 3 : 4;
+  if (ans.time === 4 && lvl < 4) lvl = 4;          // 10+ years together
+  if (ans.time === 0 && lvl > 2) lvl = 2;          // under 6 months
+  return { l: lvl, home: home, ans: ans };
+}
