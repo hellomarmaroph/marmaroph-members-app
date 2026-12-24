@@ -217,7 +217,7 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .pg-empty{margin:8px 18px 0;padding:14px;border-radius:16px;border:1px dashed rgba(255,255,255,.16);font-size:11.5px;color:rgba(255,255,255,.55);text-align:center;line-height:1.5}
 
 /* Living Abundance Bowl */
-.bowl-live{margin-top:14px}
+.bowl-live{margin-top:30px!important;margin-bottom:68px!important}
 .bowl-live .bowl-fx{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:1}
 .bowl-live .bowl-halo{position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:bowlSpin 40s linear infinite;pointer-events:none}
 .bowl-live .bowl-halo:before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(212,179,102,.18);box-shadow:0 0 40px rgba(212,179,102,.18)}
@@ -312,6 +312,92 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .tg-pill{position:fixed;left:50%;top:12px;transform:translateX(-50%) translateY(-80px);z-index:8000;padding:8px 14px;border-radius:20px;background:rgba(26,32,80,.92);border:1px solid rgba(176,143,212,.5);color:#fff;font:600 10.5px Montserrat,sans-serif;white-space:nowrap;transition:transform .5s ease;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .tg-pill.on{transform:translateX(-50%) translateY(0)}
 .tg-pill a{color:var(--gold-light);text-decoration:none;border-left:1px solid rgba(255,255,255,.2);padding-left:8px}
+/* ═══ S1 Space, alive ═══ */
+.sp-hero{position:relative;width:300px;height:300px;margin:6px auto 0;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-hero .orb{position:relative;z-index:2;margin:0}
+.sp-compass{position:absolute;inset:0;width:100%;height:100%;z-index:1;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.sp-compass .rot{animation:spRot 90s linear infinite;transform-origin:150px 150px}
+@keyframes spRot{to{transform:rotate(360deg)}}
+.sp-compass text{font:700 9px Montserrat,sans-serif;letter-spacing:.14em;fill:rgba(255,255,255,.45)}
+.sp-compass .on text{fill:#f3dfa6}.sp-compass .on circle{fill:#f3dfa6;filter:drop-shadow(0 0 6px rgba(243,223,166,.9))}
+.sp-motes{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sp-dirtip{text-align:center;font-size:11px;color:rgba(243,223,166,.85);min-height:32px;margin:-2px 24px 4px;line-height:1.5;transition:opacity .4s}
+.sp-build{margin:20px 14px 0;padding:16px 14px 14px;border-radius:24px;background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--glass-border);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.sp-build-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sp-k{font:700 9px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.sp-t{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;margin-top:2px}
+.sp-ring{width:46px;height:46px;flex-shrink:0}.sp-ring circle#spRingArc{transition:stroke-dasharray .7s ease}
+.sp-scene{position:relative;margin:10px -4px 6px;aspect-ratio:320/190}
+.sp-scene svg,.sp-scene-fx{position:absolute;inset:0;width:100%;height:100%}.sp-scene-fx{pointer-events:none}
+.sp-scene .l1 path{stroke-dasharray:400;stroke-dashoffset:400;opacity:.25;transition:stroke-dashoffset 1.8s ease,opacity .6s}
+.sp-scene[data-lv="1"] .l1 path,.sp-scene[data-lv="2"] .l1 path,.sp-scene[data-lv="3"] .l1 path,.sp-scene[data-lv="4"] .l1 path{stroke-dashoffset:0;opacity:1}
+.sp-scene .l1 path{stroke-dashoffset:0;opacity:.22}
+.sp-scene.go .l1 path{animation:spDraw 1.8s ease forwards}
+@keyframes spDraw{from{stroke-dashoffset:400;opacity:.2}to{stroke-dashoffset:0;opacity:1}}
+.sp-scene .clutter>*{transition:transform 1s cubic-bezier(.5,-.3,.6,1),opacity .9s}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c1{transform:translate(-90px,-80px) rotate(-60deg);opacity:0}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c2{transform:translate(110px,-70px) rotate(70deg);opacity:0}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c3{transform:translate(0,-110px);opacity:0}
+.sp-scene:not([data-lv="0"]):not([data-lv="1"]) .clutter .c4{transform:translate(120px,20px) rotate(40deg);opacity:0}
+.sp-scene .l3{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
+.sp-scene[data-lv="3"] .l3,.sp-scene[data-lv="4"] .l3{opacity:1;transform:none}
+.sp-scene .flame{transform-origin:204px 100px;animation:spFlame 1.4s ease-in-out infinite}
+@keyframes spFlame{0%,100%{transform:scale(1,1)}50%{transform:scale(.85,1.12)}}
+.sp-scene .l4{opacity:0;transition:opacity 1.6s ease}.sp-scene[data-lv="4"] .l4{opacity:1}
+.sp-steps{display:flex;flex-direction:column;gap:0;margin-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.sp-step{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:15px 4px;border:none;border-bottom:1px solid rgba(255,255,255,.07);background:none;color:#fff;font-family:Montserrat,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sp-box{position:relative;flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(212,179,102,.55);margin-top:1px;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.sp-box svg{position:absolute;inset:3px;fill:none;stroke:#0b1233;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .45s ease .1s}
+.sp-txt b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;line-height:1.2;transition:color .3s}
+.sp-txt small{display:block;font-size:11px;line-height:1.55;color:rgba(255,255,255,.55);margin-top:3px}
+.sp-step.on .sp-box{background:linear-gradient(135deg,#f3dfa6,#b8913f);border-color:transparent;box-shadow:0 0 18px rgba(212,179,102,.5)}
+.sp-step.on .sp-box svg{stroke-dashoffset:0}
+.sp-step.on .sp-txt b{color:#f3dfa6}.sp-step.on .sp-txt small{color:rgba(255,255,255,.42)}
+.sp-step.pop .sp-box{animation:spPop .5s ease}@keyframes spPop{40%{transform:scale(1.25)}}
+.sp-sit{display:none;margin:16px 18px 0;padding:20px 16px;border-radius:24px;background:linear-gradient(170deg,rgba(212,179,102,.12),rgba(9,14,42,.5));border:1px solid rgba(243,223,166,.4);text-align:center}
+.sp-sit.on{display:block;animation:lxIn .5s ease}
+.sp-sit-c{position:relative;width:200px;height:200px;margin:0 auto}.sp-sit-c svg{position:absolute;inset:0}
+.sp-breath{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:radial-gradient(circle,rgba(243,223,166,.45),rgba(243,223,166,.05) 70%);animation:spBr 10s ease-in-out infinite}
+@keyframes spBr{0%,100%{transform:scale(.62)}40%,50%{transform:scale(1.18)}}
+.sp-sit-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sp-sit-in b{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:400;color:#fff}.sp-sit-in span{font:600 9.5px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light)}
+.sp-an{margin:16px 14px 0}
+.sp-an-card{padding:16px;border-radius:22px;background:linear-gradient(160deg,rgba(150,110,220,.14),rgba(9,14,42,.55));border:1px solid rgba(180,160,220,.35)}
+.sp-ba{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;margin:10px 0 12px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sp-ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sp-ba .aft{clip-path:inset(0 0 0 50%)}
+.sp-ba .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#f3dfa6;box-shadow:0 0 12px rgba(243,223,166,.8)}
+.sp-ba .bar:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#0b1233;border:1px solid #f3dfa6;color:#f3dfa6;font-size:14px;line-height:32px;text-align:center}
+.sp-ba .lb{position:absolute;bottom:8px;font:700 8px Montserrat,sans-serif;letter-spacing:.18em;color:#fff;background:rgba(10,14,39,.6);padding:4px 8px;border-radius:10px}.sp-ba .lb.l{left:8px}.sp-ba .lb.r{right:8px}
+.sp-an-row{display:flex;align-items:center;gap:12px}.sp-an-row .t{flex:1}
+.sp-an-row .n{font-family:'Cormorant Garamond',serif;font-size:19px;color:#fff}.sp-an-row .s{font-size:10.5px;color:rgba(255,255,255,.6);margin-top:2px}
+.sp-mini{height:5px;border-radius:3px;background:rgba(255,255,255,.08);margin:8px 0 12px;overflow:hidden}.sp-mini i{display:block;height:100%;background:linear-gradient(90deg,#b8913f,#f3dfa6);border-radius:3px;transition:width .8s}
+.sp-cta{position:relative;overflow:hidden}.sp-cta:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:spShine 3.2s ease-in-out infinite}
+@keyframes spShine{60%,100%{left:130%}}
+.sp-go{transition:box-shadow .6s,transform .3s}.sp-go.ready{box-shadow:0 0 0 1px rgba(243,223,166,.7),0 0 34px rgba(243,223,166,.45);animation:spPulse 2.4s ease-in-out infinite}
+@keyframes spPulse{50%{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.sp-compass .rot,.sp-breath,.sp-cta:after,.sp-go.ready,.sp-scene .flame{animation:none}}
+/* Today's sort inside the ritual */
+.ds-wrap{margin:8px 14px 0}
+.ds-count{text-align:center;font:700 9px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ds-stage{position:relative;height:250px;margin:0 6px;touch-action:none}
+.ds-h{position:absolute;font:700 9px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.25;transition:opacity .2s;pointer-events:none}
+.ds-h.up{top:2px;left:50%;transform:translateX(-50%);color:#d2aef0}.ds-h.down{bottom:2px;left:50%;transform:translateX(-50%);color:#b3c8ee}
+.ds-h.left{left:0;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center;margin-left:8px;color:#7fd8cb}
+.ds-h.right{right:0;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;margin-right:8px;color:#e6ad85}
+.ds-card{position:absolute;left:34px;right:34px;top:26px;bottom:26px;border-radius:22px;padding:18px;text-align:center;display:flex;flex-direction:column;justify-content:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;
+  background:linear-gradient(165deg,#1d265e,#10164a) padding-box,linear-gradient(150deg,rgba(246,227,173,.7),rgba(163,122,46,.25) 45%,rgba(246,227,173,.55)) border-box;border:1px solid transparent;box-shadow:0 22px 40px -18px rgba(0,0,0,.8),0 0 30px -10px rgba(212,174,94,.35)}
+.ds-card.back{transform:translateY(8px) scale(.95);opacity:.45;cursor:default;box-shadow:none}
+.ds-date{font:700 9px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.ds-name{font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;margin-top:6px;line-height:1.15}
+.ds-amt{font-family:'Cormorant Garamond',serif;font-size:34px;color:#f3dfa6;margin-top:4px}
+.ds-q{font-size:10.5px;color:rgba(255,255,255,.5);margin-top:10px;line-height:1.5}
+.ds-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ds-btns button{padding:9px 2px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);background:rgba(255,255,255,.03);color:#fff;font:600 10px Montserrat,sans-serif;cursor:pointer}
+.ds-btns button span{display:block;font-size:15px;color:var(--c);margin-bottom:2px}
+.ds-done,.ds-empty{padding:18px 16px;border-radius:20px;text-align:center;border:1px solid rgba(246,227,173,.25);background:rgba(255,255,255,.03)}
+.ds-dt{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff}.ds-ds{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:6px;line-height:1.7}
+.ds-empty{font-size:11.5px;color:rgba(255,255,255,.6)}
 /* Progress bar */
 .progress-wrap{margin:0 18px;position:relative;z-index:4}
 .progress-meta{display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:9px}
@@ -549,7 +635,7 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .hub-ql .hql-in{position:relative;z-index:2;padding:17px 15px;height:100%;background:linear-gradient(180deg,rgba(11,16,38,.15),rgba(11,16,38,.0) 40%,rgba(11,16,38,.75))}
 
 /* round framed step images */
-.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:6px auto 14px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
+.orb{position:relative;width:var(--s,150px);height:var(--s,150px);margin:26px auto 58px;border-radius:50%;animation:orbFloat 7s ease-in-out infinite alternate}
 .orb::before{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed rgba(212,179,102,.45);animation:orbSpin 60s linear infinite}
 .orb::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #d4b366;box-shadow:0 0 0 5px rgba(212,179,102,.08),0 0 34px rgba(212,179,102,.28),inset 0 0 22px rgba(0,0,0,.35);pointer-events:none}
 .orb .orb-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#0b1834}
@@ -625,7 +711,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .rtree-space{height:max(390px,calc(min(100vh,900px) * .95 - 300px))}
 </style>
 <script src="ql-lessons.js"></script>
-<script src="ql-plan.js"></script>
+<script src="ql-plan.js?v=2"></script>
+<link rel="stylesheet" href="lux.css?v=2" id="luxCss">
 </head>
 <body>
 
@@ -957,7 +1044,6 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
   </div>
 
-  <div id="planHome"></div>
 
   <!-- Journey | Practice tab bar (JP flag) -->
   <div class="jp-tab-bar mm-jp-only mm-jp-flex" id="jpTabBar">
@@ -1315,34 +1401,38 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r1">
   <div class="stage-head"><span class="back-link" onclick="goHome()">← Home</span><span class="stage-count">1 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S1 · SPACE</span></div>
-  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-space.jpg" alt="" loading="lazy"></div><div class="orb-shine"></div></div>
+
+  <!-- compass hero: her corner at the centre, the eight directions around it -->
+  <div class="sp-hero" id="spHero" onclick="spSpin()">
+    <svg class="sp-compass" id="spCompass" viewBox="0 0 300 300" aria-hidden="true"></svg>
+    <div class="orb" style="--s:168px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-space.jpg" alt="Your Abundance Corner" loading="lazy"></div><div class="orb-shine"></div></div>
+    <canvas class="sp-motes" id="spMotes"></canvas>
+  </div>
+  <div class="sp-dirtip" id="spDirTip">Tap the compass ✦</div>
+
   <div class="sec-title">Your Abundance Corner</div>
   <div class="sec-title-sub">a dedicated place for your finances</div>
   <p class="body-copy" style="margin-top:10px">A ritual without a space is just a habit that fades. Before you can change your relationship with money, you need a physical place where that relationship lives.</p>
-  <div class="sec-title" style="font-size:18px;margin-top:20px">Set up your corner</div>
-  <div style="padding:0 18px">
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Choose a spot. Desk, shelf, or table corner.</div></div></div>
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Clear everything that does not belong.</div></div></div>
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Add one intentional element. A candle, a plant, your Abundance Bowl.</div></div></div>
-    <div class="check-item" onclick="toggleCk(this)"><div class="ck-dot">✓</div><div><div class="ck-text">Sit in it for two minutes right now.</div></div></div>
-  </div>
-  <div style="padding:16px 18px 0">
-    <button class="btn btn-primary" style="width:100%;margin-bottom:10px" id="spaceBtn" onclick="spaceBtnGo()">✦ Diagnose your space</button>
-  </div>
 
-  <!-- Before photo from sanctuary analyzer -->
-  <div class="before-photo-wrap" id="spaceBeforeWrap" style="display:none">
-    <div class="before-photo-card">
-      <div class="bp-label" style="margin-bottom:8px">Your sanctuary vision</div>
-      <img id="spaceAfterImg" src="" alt="Your redesigned corner" style="display:none">
-      <div class="bp-label" style="margin:10px 0 8px">Your space before</div>
-      <img id="spaceBeforeImg" src="" alt="Before photo">
-      <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:4px">Captured with the Sanctuary Analyser · <span style="color:var(--gold);cursor:pointer" onclick="openTool('space','Abundance Corner Analyser')">open your analysis</span></div>
+  <!-- the corner comes to life as she sets it up -->
+  <div class="sp-build">
+    <div class="sp-build-h"><div><div class="sp-k">Build your corner</div><div class="sp-t" id="spBuildT">0 of 4 · let's begin</div></div><svg class="sp-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle id="spRingArc" cx="22" cy="22" r="18" fill="none" stroke="url(#spg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 113.1" transform="rotate(-90 22 22)"/><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset="1" stop-color="#b8913f"/></linearGradient></defs><text id="spRingTx" x="22" y="26" text-anchor="middle" font-size="11" fill="#fff" font-family="Montserrat">0</text></svg></div>
+    <div class="sp-steps" id="spSteps">
+      <button class="sp-step" data-i="0" onclick="spCheck(0)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Choose a spot</b><small>A desk, shelf or table corner. Ideally the far-left corner from your door: your wealth corner.</small></span></button>
+      <button class="sp-step" data-i="1" onclick="spCheck(1)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Clear it</b><small>Remove everything that doesn’t belong. Bills, receipts, clutter: out.</small></span></button>
+      <button class="sp-step" data-i="2" onclick="spCheck(2)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Add one intention</b><small>A candle, a plant or your Abundance Bowl. Just one, chosen on purpose.</small></span></button>
+      <button class="sp-step" data-i="3" onclick="spCheck(3)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Sit in it for two minutes</b><small>Phone down. Just arrive in your corner.</small></span></button>
     </div>
   </div>
 
-  <div style="padding:12px 18px 0">
-    <button class="btn btn-primary" style="width:100%" onclick="goStep(2)">Space is set. Continue.</button>
+  <!-- her analysis -->
+  <div class="sp-an" id="spAn"></div>
+  <div style="padding:6px 18px 0;display:none">
+    <button class="btn btn-primary" style="width:100%;margin-bottom:10px" id="spaceBtn" onclick="spaceBtnGo()">✦ Diagnose your space</button>
+  </div>
+
+  <div style="padding:14px 18px 0">
+    <button class="btn btn-primary sp-go" id="spGo" style="width:100%" onclick="goStep(2)">Space is set. Continue.</button>
   </div>
   <footer>Marmaroph</footer>
 </section>
@@ -1381,6 +1471,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
       <div style="text-align:center"><div style="font-size:20px;font-weight:300;color:var(--sky)" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)" id="bLabel">TAP TO START</div></div>
     </div>
     <p style="font-size:11px;color:rgba(255,255,255,.35);margin-top:8px">3 cycles · vagus nerve activation</p>
+    <p style="font-size:11px;color:var(--gold-light);margin-top:6px">🔊 Turn your sound on, tap the circle and close your eyes. The sound guides you: it rises as you breathe in, rests while you hold, and sinks as you breathe out.</p>
   </div>
   <div class="sec-title" style="font-size:18px;margin-top:20px">Today's affirmation</div>
   <div class="glass-card">
@@ -1421,7 +1512,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
   </div>
 
-  <div class="sec-title" style="font-size:18px;margin-top:22px">Today's Lesson</div>
+  <div class="sec-title" style="font-size:18px;margin-top:26px">Today's Lesson</div>
+  <div class="sec-title-sub">one new thing to learn each day</div>
   <div id="todayLesson"></div>
 
   <div id="todayMindset" style="display:none"></div>
@@ -1446,8 +1538,9 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="dci-q">Today I felt in control of my money</div>
     <div class="dci-opts" data-f="ctrl"><button data-v="1">Not at all</button><button data-v="2">A little</button><button data-v="3">Mostly</button><button data-v="4">Fully</button></div>
     <div class="dci-q">Today my spending came from</div>
-    <div class="dci-opts" data-f="src"><button data-v="need">Need</button><button data-v="joy">Joy</button><button data-v="show">Show-off</button><button data-v="none">I spent nothing</button></div>
+    <div class="dci-opts" data-f="src"><button data-v="need">Need</button><button data-v="joy">Joy</button><button data-v="show">Show-off</button><button data-v="auto">Autopilot</button><button data-v="none">I spent nothing</button></div>
     <textarea class="refl-ta" id="dciNote" rows="2" placeholder="One line about today (optional)"></textarea>
+    <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="openTool('finance','The Abundance Plan','#add')">＋ Add what I spent today</button>
   </div>
   <div style="padding:14px 18px"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Mark today's practice complete</button></div>
   <p style="font-size:12px;color:var(--gold);text-align:center;display:none" id="markMsg"></p>
@@ -1535,6 +1628,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div><b id="pgBest">0</b><span>best streak</span></div>
     <div><b id="pgLeft">30</b><span>days to go</span></div>
   </div>
+  <div id="planHome" class="pg-plan" style="margin-top:8px"></div>
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your ritual days</span></div>
   <div class="pg-cal" id="pgCal"></div>
   <div class="pg-legend"><span class="on">done</span><span class="today">today</span><span>still ahead</span></div>
@@ -1654,10 +1748,10 @@ function sv(){
 }
 
 /* ── Navigation ── */
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
+function show(id){if(id!=='s-r3'&&typeof bOn!=='undefined'&&bOn)stopBreath();document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
-function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){loadBeforePhoto();setSpaceBtn()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){if(typeof stopBreath==='function'&&bOn)stopBreath();show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});if(n===2){setTimeout(bowlFx,60)}if(n===3){renderQAMed()}if(n===1){setSpaceBtn();spOpen()}if(n===4){renderPlanBox();renderLesson();renderTodayMindset()}if(n===5){initDailyCheck();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.','You did not just look at your money. You returned home.')}
 function showDone(t,q){var dn=daysDone();var lvlN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' · LEVEL '+(S.level||1)+' · '+(lvlN[S.level]||'');document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1905,16 +1999,17 @@ function renderProgress(){
   for(var i=start;i<end;i++)h+='<i class="'+(S.days[i]?'on':(i===cur?'today':''))+'">'+(i+1)+'</i>';
   if(tot>30)h+='<div class="pg-more">Days '+(start+1)+' to '+end+' of your '+tot+'-day plan · window '+(Math.floor(start/30)+1)+' of '+Math.ceil(tot/30)+'</div>';
   document.getElementById('pgCal').innerHTML=h;
-  renderWorking();try{renderHome()}catch(e){}
+  renderWorking();try{renderHome()}catch(e){}try{renderPlanHome()}catch(e){}
   /* money journey from The Abundance Plan */
   var Q2={};try{Q2=JSON.parse(localStorage.getItem('ql_v2')||'{}')||{}}catch(e){}
   var cur$=Q2.cur||'$',m=function(n){return cur$+Math.round(+n||0).toLocaleString('en-US')},rows='';
   function row(n,s2,pct){pct=Math.max(0,Math.min(1,pct||0));return '<div class="pg-row"><div class="t"><div class="n">'+n+'</div><div class="s">'+s2+'</div><div class="pg-bar"><i style="width:'+(pct*100).toFixed(1)+'%"></i></div></div><div class="v">'+Math.round(pct*100)+'%</div></div>'}
   var debts=Q2.debts||[],left=debts.reduce(function(a,d){return a+Math.max(0,+d.balance||0)},0),orig=debts.reduce(function(a,d){return a+Math.max(+d.original||0,+d.balance||0)},0);
+  var LV=+S.path||1;if(LV>=2){left=0;orig=0}
   if(orig>0)rows+=row('Debt-free',m(orig-left)+' paid · '+m(left)+' left',1-left/orig);
   var ct=(+Q2.baseIncome||0)*(+Q2.cushionMonths||6),cs=(Q2.deposits||[]).reduce(function(a,d){return a+(+d.amount||0)},0);
-  if(ct>0)rows+=row('Your cushion',m(cs)+' of '+m(ct)+' · '+(Q2.cushionMonths||6)+' months of salary',cs/ct);
-  (Q2.goals||[]).forEach(function(g){rows+=row(String(g.name).replace(/</g,'&lt;'),m(g.saved||0)+' of '+m(g.target)+' · '+(g.term==='long'?'long term':'medium term'),g.target?(+g.saved||0)/g.target:0)});
+  if(LV>=3)rows+=row('Your cushion','In place, kept whole',1);else if(ct>0)rows+=row('Your cushion',m(cs)+' of '+m(ct)+' · '+(Q2.cushionMonths||6)+' months of salary',cs/ct);
+  if(LV>=3)(Q2.goals||[]).forEach(function(g){rows+=row(String(g.name).replace(/</g,'&lt;'),m(g.saved||0)+' of '+m(g.target)+' · '+(g.term==='long'?'long term':'medium term'),g.target?(+g.saved||0)/g.target:0)});
   document.getElementById('pgMoney').innerHTML=rows||'<div class="pg-empty">Your debt, cushion and goals show here once you fill in The Abundance Plan.</div>';
   /* learning */
   var lessons=0,beliefs=0;try{(LS[S.path]||[]).forEach(function(x){if(dn>=x.u){lessons++;if(x.bf)beliefs++}})}catch(e){}
@@ -2030,6 +2125,7 @@ function loadBeforePhoto(){
   try{
     var data=localStorage.getItem('qa_space_before'),aft=localStorage.getItem('qa_space_after_day');
     if(data||aft){
+      if(!document.getElementById('spaceBeforeWrap'))return;
       if(data)document.getElementById('spaceBeforeImg').src=data;
       var a=document.getElementById('spaceAfterImg');if(aft){a.src=aft;a.style.display='block'}else a.style.display='none';
       document.getElementById('spaceBeforeWrap').style.display='block';
@@ -2142,12 +2238,12 @@ function renderPlanStatus(){var pc=PLAN_COPY[String(S.path)];var pt=document.get
   st.textContent=S.plan?S.plan.months+'-month plan · until '+S.plan.end:'your numbers, your date';
   var nu=document.getElementById('nextUnlockTxt');if(nu)nu.textContent=S.plan?'Unlocks when your plan ends · '+S.plan.end:'Unlocks at the end of your plan'}
 function renderPlanHome(){var el=document.getElementById('planHome');if(!el)return;
-  if(!S.plan){el.innerHTML=S.path?'<div class="plan-home"><div class="ph-k">YOUR PLAN</div><div class="ph-t">How long is your journey?</div><div class="ph-s">Add your numbers and your ritual lasts as long as your plan: until you are debt-free, your cushion is full or your dream is reached.</div><div class="ph-btns" style="grid-template-columns:1fr"><button type="button" onclick="goWelcomePlan()">Build my plan \u2726</button></div></div>':'';return}
+  if(!S.plan){el.innerHTML=S.path?'<div class="plan-home"><div class="ph-k">YOUR PLAN</div><div class="ph-t">How long is your journey?</div><div class="ph-s">Add your numbers and your ritual lasts as long as your plan: until you are debt-free, your cushion is full or your dream is reached.</div><div class="ph-btns" style="grid-template-columns:1fr"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#plan\')">Build my plan \u2726</button></div></div>':'';return}
   var dn=daysDone(),T=TOTAL(),mo=Math.floor(dn/30)+1,check=dn>0&&dn%30===0;
   el.innerHTML='<div class="plan-home"><div class="ph-k">YOUR PLAN · MONTH '+mo+' OF '+S.plan.months+'</div><div class="ph-t">'+S.plan.head+' · '+S.plan.end+'</div><div class="ph-s">'+S.plan.detail+'</div>'+
     ((window.QLPlan&&QLPlan.homeTip(S.path,S.plan))?'<div class="ph-check" style="background:rgba(212,179,102,.08);border-color:rgba(212,179,102,.35)">'+QLPlan.homeTip(S.path,S.plan)+'</div>':'')+
     (check?'<div class="ph-check"><b>Monthly check-in ✦</b> Sync your wallet or scan this month\'s statement, update your balances, and see your new date.</div>':'')+
-    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#wallet\')">Sync wallet</button><button type="button" onclick="openTool(\'finance\',\'Quiet Ledger\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
+    '<div class="ph-btns"><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#wallet\')">Track spending</button><button type="button" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#import\')">Scan statement</button><button type="button" onclick="recalcPlan()">Recalculate</button></div></div>'}
 function recalcPlan(){if(!S.plan||!window.QLPlan)return;var rem=QLPlan.remaining(+S.path);
   if(rem===null){goWelcomePlan();return}
   var dn=daysDone(),months=Math.max(1,Math.min(60,Math.ceil(dn/30)+rem));
@@ -2339,8 +2435,9 @@ function renderWorking(){var el=document.getElementById('pgWorking');if(!el)retu
   else if(score>-.4){t='You are holding steady.';sub='Your feelings about money are stable'+(c1>=3?' and you feel mostly in control.':'.')+' Steady is how quiet abundance grows. Keep showing up.'}
   else{t='These days feel heavier.';sub='That is part of the journey, not a sign it is failing. Revisit your Abundance Plan, play this week’s meditation, and write to your Ritual Sister.'}
   if(showEarly>showRecent&&showEarly)sub+=' Your show-off spending is falling.';
+  var autoE=first.filter(function(r){return r.src==='auto'}).length,autoR=last.filter(function(r){return r.src==='auto'}).length;if(autoE>autoR&&autoE)sub+=' Fewer days on autopilot: you are spending on purpose.';
   el.innerHTML='<div class="pg-verdict"><div class="vt">'+t+'</div><div class="vs">'+sub+'</div></div><canvas class="pg-spark" id="pgSpark"></canvas>'+
-    '<div class="pg-mini"><div><b>'+calm+'</b><span>calm days</span></div><div><b>'+(c1?Math.round(c1/4*100):0)+'%</b><span>in control lately</span></div><div><b>'+show+'</b><span>show-off days</span></div></div>'+
+    '<div class="pg-mini"><div><b>'+calm+'</b><span>calm days</span></div><div><b>'+(c1?Math.round(c1/4*100):0)+'%</b><span>in control lately</span></div><div><b>'+(show+L.filter(function(r){return r.src==='auto'}).length)+'</b><span>show-off or autopilot days</span></div></div>'+
     '<div class="pg-notes">'+L.filter(function(r){return r.note}).slice(-3).reverse().map(function(r){return '<div><small>Day '+(r.day+1)+'</small>'+srEsc(r.note)+'</div>'}).join('')+'</div>';
   var c=document.getElementById('pgSpark'),dpr=Math.min(3,window.devicePixelRatio||1),W=c.getBoundingClientRect().width,H=110;c.width=W*dpr;c.height=H*dpr;var x=c.getContext('2d');x.scale(dpr,dpr);
   function line(key,max,col,fill){var pts=L.map(function(r,i){return[14+(W-28)*(L.length>1?i/(L.length-1):.5),H-16-(H-32)*((r[key]||0)-1)/(max-1)]}).filter(function(p,i){return L[i][key]>0});if(!pts.length)return;
@@ -2438,27 +2535,170 @@ function tgSetHour(v,quiet){var h={k:'hour',h:v,off:new Date().getTimezoneOffset
 function tgPushSub(){if(!PUSH_KEY||!('serviceWorker' in navigator)||!window.Notification||Notification.permission!=='granted'||!getMemberId())return;
   navigator.serviceWorker.ready.then(function(reg){if(!reg.pushManager)return;var k=atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/')),a=new Uint8Array(k.length);for(var i=0;i<k.length;i++)a[i]=k.charCodeAt(i);
     return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:a}).then(function(sub){return fetch(BUDDY_API+'/pushSubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:getMemberId(),subscription:sub})})})}).catch(function(){})}
+/* ═══ S1 Space: compass hero, the corner coming to life, two quiet minutes, her analysis ═══ */
+var SP_DIRS=[['N','North','Career and life path'],['NE','North-East','Knowledge and self-growth'],['E','East','Family and health'],['SE','South-East','Wealth and abundance: your money corner'],['S','South','Fame and reputation'],['SW','South-West','Love and partnership'],['W','West','Creativity and joy'],['NW','North-West','Helpful people and travel']];
+function spDir(){var r=null;try{r=JSON.parse(localStorage.getItem('qa_sanctuary_results')||'null')}catch(e){}return r&&r.dir||'SE'}
+function spCompassDraw(){var svg=document.getElementById('spCompass');if(!svg)return;var mine=spDir(),h='<g class="rot">';
+  h+='<circle cx="150" cy="150" r="136" fill="none" stroke="rgba(212,179,102,.28)" stroke-width="1" stroke-dasharray="2 6"/><circle cx="150" cy="150" r="118" fill="none" stroke="rgba(212,179,102,.18)" stroke-width="1"/>';
+  for(var t=0;t<72;t++){var a=t*5*Math.PI/180,r1=t%9===0?110:114,x1=150+r1*Math.sin(a),y1=150-r1*Math.cos(a),x2=150+118*Math.sin(a),y2=150-118*Math.cos(a);h+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="rgba(212,179,102,.35)" stroke-width="1"/>'}
+  SP_DIRS.forEach(function(d,i){var a=i*45*Math.PI/180,x=150+128*Math.sin(a),y=150-128*Math.cos(a),on=d[0]===mine;
+    h+='<g class="'+(on?'on':'')+'" style="cursor:pointer" onclick="event.stopPropagation();spTell('+i+')"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(on?4:2.2)+'" fill="rgba(212,179,102,.6)"/><text x="'+(150+144*Math.sin(a)).toFixed(1)+'" y="'+(153-144*Math.cos(a)).toFixed(1)+'" text-anchor="middle">'+d[0]+'</text></g>'});
+  svg.innerHTML=h+'</g>'}
+var _spAng=0;
+function spTell(i){var d=SP_DIRS[i],mine=spDir(),tip=document.getElementById('spDirTip');
+  _spAng=-i*45;var g=document.querySelector('#spCompass .rot');if(g){g.style.animation='none';g.style.transition='transform 1.4s cubic-bezier(.2,.8,.2,1)';g.style.transform='rotate('+_spAng+'deg)'}
+  tip.style.opacity=0;setTimeout(function(){tip.innerHTML='<b style="color:#fff">'+d[1]+'</b> · '+d[2]+(d[0]===mine?' ✦ <span style="color:#fff">'+(localStorage.getItem('qa_sanctuary_results')?'your corner':'the classic money corner')+'</span>':'');tip.style.opacity=1},250);chime()}
+function spSpin(){var i=SP_DIRS.map(function(d){return d[0]}).indexOf(spDir());spTell(i<0?3:i)}
+
+/* light rising around the hero */
+var _spM={run:false,p:[]};
+function spMotes(){var c=document.getElementById('spMotes');if(!c||_spM.run)return;_spM.run=true;var d=Math.min(3,window.devicePixelRatio||1),x=c.getContext('2d'),W=300,H=300;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  (function fr(){var s=document.getElementById('s-r1');if(!s||!s.classList.contains('active')){_spM.run=false;return}x.clearRect(0,0,W,H);
+    if(Math.random()<.18){var a=Math.random()*Math.PI*2;_spM.p.push({a:a,r:86,v:.25+Math.random()*.5,l:0,L:140+Math.random()*80,s:.6+Math.random()*1.4})}
+    x.globalCompositeOperation='lighter';_spM.p=_spM.p.filter(function(q){q.l++;q.r+=q.v;q.a+=.002;var k=q.l/q.L,al=k<.2?k/.2:1-(k-.2)/.8,px=150+q.r*Math.cos(q.a),py=150+q.r*Math.sin(q.a);
+      var g=x.createRadialGradient(px,py,0,px,py,q.s*4);g.addColorStop(0,'rgba(255,240,200,'+(.85*al)+')');g.addColorStop(1,'rgba(212,179,102,0)');x.fillStyle=g;x.beginPath();x.arc(px,py,q.s*4,0,7);x.fill();return q.l<q.L});
+    x.globalCompositeOperation='source-over';requestAnimationFrame(fr)})()}
+
+/* the corner coming to life, one step at a time (kept for the day) */
+function spKey(){return 'qa_spck_'+new Date().toISOString().slice(0,10)}
+function spState(){try{return JSON.parse(localStorage.getItem(spKey())||'[0,0,0,0]')}catch(e){return[0,0,0,0]}}
+function spRender(anim){var st=spState(),n=st.filter(Boolean).length,lv=0;for(var i=0;i<4;i++){if(st[i])lv=i+1;else break}
+  if(!document.getElementById('spSteps'))return;
+  document.querySelectorAll('#spSteps .sp-step').forEach(function(b,i){b.classList.toggle('on',!!st[i])});
+  var arc=document.getElementById('spRingArc');if(arc)arc.setAttribute('stroke-dasharray',(113.1*n/4).toFixed(1)+' 113.1');document.getElementById('spRingTx').textContent=n;
+  document.getElementById('spBuildT').textContent=['0 of 4 · let\u2019s begin','1 of 4 · your spot is chosen','2 of 4 · cleared and calm','3 of 4 · it holds your intention','Your corner is alive ✦'][n];
+  document.getElementById('spGo').classList.toggle('ready',n===4);
+}
+function spCheck(i){var st=spState();st[i]=st[i]?0:1;try{localStorage.setItem(spKey(),JSON.stringify(st))}catch(e){}
+  var b=document.querySelector('#spSteps .sp-step[data-i="'+i+'"]');if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  if(st[i])chime(st.filter(Boolean).length===4);spRender(!!st[i])}
+function spBurst(){var c=document.getElementById('spSceneFx');if(!c)return;var r=c.getBoundingClientRect(),d=Math.min(3,window.devicePixelRatio||1),x=c.getContext('2d');c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);
+  var P=[];for(var i=0;i<70;i++)P.push({x:r.width*.5+(Math.random()-.5)*r.width*.5,y:r.height*.62,vx:(Math.random()-.5)*1.6,vy:-(.6+Math.random()*2.2),l:0,L:70+Math.random()*60,s:.8+Math.random()*1.8});
+  (function fr(){x.clearRect(0,0,r.width,r.height);x.globalCompositeOperation='lighter';P=P.filter(function(q){q.l++;q.x+=q.vx;q.y+=q.vy;q.vy*=.985;var a=1-q.l/q.L,g=x.createRadialGradient(q.x,q.y,0,q.x,q.y,q.s*4);g.addColorStop(0,'rgba(255,240,200,'+a+')');g.addColorStop(1,'rgba(212,179,102,0)');x.fillStyle=g;x.beginPath();x.arc(q.x,q.y,q.s*4,0,7);x.fill();return q.l<q.L});
+    if(P.length)requestAnimationFrame(fr);else x.clearRect(0,0,r.width,r.height)})()}
+
+/* two minutes sitting in the corner */
+var _spSit=null,_spPh='';
+function spSit(){var st=spState();if(st[3]){spCheck(3);return}var box=document.getElementById('spSit');box.classList.add('on');box.scrollIntoView({behavior:'smooth',block:'center'});
+  var T=120,t0=Date.now();clearInterval(_spSit);chime();
+  _spSit=setInterval(function(){var e=(Date.now()-t0)/1000,left=Math.max(0,T-e);document.getElementById('spSitT').textContent=Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0');
+    document.getElementById('spSitArc').setAttribute('stroke-dasharray',(553*Math.min(1,e/T)).toFixed(1)+' 553');var ph=(e%10),pn=ph<4?'in':ph<5?'hold':ph<9?'out':'rest';if(pn!==_spPh){_spPh=pn;breathSound(pn==='rest'?'stop':pn,pn==='in'||pn==='out'?4:1)}document.getElementById('spSitW').textContent=ph<4?'breathe in':ph<5?'hold':ph<9?'breathe out':'rest';
+    if(left<=0)spSitEnd(true)},250)}
+function spSitEnd(done){clearInterval(_spSit);_spPh='';breathSound('stop');document.getElementById('spSit').classList.remove('on');var st=spState();if(!st[3]){st[3]=1;try{localStorage.setItem(spKey(),JSON.stringify(st))}catch(e){}}chime(true);spRender(true);
+  document.getElementById('spScene').scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* her analysis: before/after slider and how many changes she has made */
+function spAnalysis(){var el=document.getElementById('spAn');if(!el)return;var r=spaceRes();
+  if(!r){el.innerHTML='<div class="sp-an-card"><div class="sp-an-row"><div class="t"><div class="sp-k">Space Analyser</div><div class="n">See your corner through a feng shui eye</div><div class="s">Take a photo. You get your direction, your five changes and a vision of your corner.</div></div></div><button class="btn btn-primary sp-cta" style="width:100%;margin-top:12px" onclick="openTool(\'space\',\'Abundance Corner Analyser\')">✦ Diagnose your space</button></div>';return}
+  var bef=localStorage.getItem('qa_space_before'),aft=localStorage.getItem('qa_space_after_day'),ch=srParse((r.sec||{}).priority||''),ck=srChecks(),done=0;ch.forEach(function(c,i){if(ck[i]==='done')done++});
+  var h='<div class="sp-an-card"><div class="sp-k">Your analysis</div>';
+  if(bef&&aft)h+='<div class="sp-ba" id="spBA"><img src="'+bef+'" alt="Before"><img class="aft" src="'+aft+'" alt="Your vision"><div class="bar"></div><span class="lb l">BEFORE</span><span class="lb r">YOUR VISION</span></div>';
+  else if(bef||aft)h+='<div class="sp-ba"><img src="'+(aft||bef)+'" alt=""><span class="lb l">'+(aft?'YOUR VISION':'BEFORE')+'</span></div>';
+  h+='<div class="sp-an-row"><div class="t"><div class="n">'+done+' of '+(ch.length||5)+' changes made</div><div class="s">Mark what you have changed in your corner</div></div></div><div class="sp-mini"><i style="width:'+(ch.length?done/ch.length*100:0)+'%"></i></div>'+
+    '<button class="btn btn-primary sp-cta" style="width:100%" onclick="spaceBtnGo()">✦ Review my analysis</button></div>';
+  el.innerHTML=h;var ba=document.getElementById('spBA');if(ba){var aftI=ba.querySelector('.aft'),bar=ba.querySelector('.bar');
+    function set(cx){var b=ba.getBoundingClientRect(),p=Math.max(0,Math.min(1,(cx-b.left)/b.width));aftI.style.clipPath='inset(0 0 0 '+(p*100)+'%)';bar.style.left=(p*100)+'%'}
+    var on=false;ba.addEventListener('pointerdown',function(e){on=true;ba.setPointerCapture(e.pointerId);set(e.clientX)});ba.addEventListener('pointermove',function(e){if(on)set(e.clientX)});ba.addEventListener('pointerup',function(){on=false});
+    /* a gentle first sweep so she sees it moves */
+    var t0=performance.now();(function sw(n){var k=(n-t0)/1800;if(k>1)return;var p=.5+.28*Math.sin(k*Math.PI*2);aftI.style.clipPath='inset(0 0 0 '+(p*100)+'%)';bar.style.left=(p*100)+'%';requestAnimationFrame(sw)})(t0)}}
+function spOpen(){spCompassDraw();spRender(false);spAnalysis();setTimeout(spMotes,80);var tip=document.getElementById('spDirTip');if(tip)tip.textContent='Tap the compass to find your money corner ✦'}
+
+/* ═══ Today's sort, inside the ritual: swipe each expense left, right, up or down ═══
+   Reads and writes the same saved data as The Abundance Plan. */
+var DS_T={need:{l:'Need',c:'#2fa69a',dir:'←'},happy:{l:'Joy',c:'#c98458',dir:'→'},show:{l:'Show-off',c:'#b07ad6',dir:'↑'},auto:{l:'Autopilot',c:'#6f8fc4',dir:'↓'}};
+function dsQ(){try{return JSON.parse(localStorage.getItem('ql_v2')||'null')}catch(e){return null}}
+function dsSave(Q){try{localStorage.setItem('ql_v2',JSON.stringify(Q))}catch(e){}}
+function dsMoney(Q,n){return (Q&&Q.cur||'')+(+n||0).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2})}
+var _ds={done:[]};
+function renderDailySort(){var el=document.getElementById('dsBox');if(!el)return;var Q=dsQ();
+  var deck=Q&&Q.tx?Q.tx.filter(function(t){return !t.type}):[];
+  if(!Q||!Q.tx){el.innerHTML='<div class="ds-empty">Open The Abundance Plan once and your spending will be sorted here every day.</div>';return}
+  if(!deck.length){var today=new Date().toISOString().slice(0,10),sorted=Q.tx.filter(function(t){return t.type&&t.date===today});
+    el.innerHTML='<div class="ds-done"><div class="ds-dt">'+(_ds.done.length?'All sorted ✦':'Nothing waiting to sort')+'</div><div class="ds-ds">'+(_ds.done.length?dsSummary(Q,_ds.done):sorted.length?dsSummary(Q,sorted):'Spent something today? Add it and sort it right here.')+'</div>'+
+      '<button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openTool(\'finance\',\'The Abundance Plan\',\'#add\')">＋ Add what I spent today</button></div>';return}
+  var t=deck[0];
+  el.innerHTML='<div class="ds-count">'+deck.length+' to sort</div><div class="ds-stage"><div class="ds-h up">↑ Show-off</div><div class="ds-h left">← Need</div><div class="ds-h right">Joy →</div><div class="ds-h down">↓ Autopilot</div>'+
+    (deck[1]?'<div class="ds-card back"></div>':'')+
+    '<div class="ds-card" id="dsCard"><div class="ds-date">'+new Date(t.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})+'</div><div class="ds-name">'+String(t.desc||'Purchase').replace(/</g,'&lt;')+'</div><div class="ds-amt">'+dsMoney(Q,t.amt)+'</div><div class="ds-q">Need it, love it, show it, or didn\u2019t really decide?</div></div></div>'+
+    '<div class="ds-btns">'+['need','show','auto','happy'].map(function(k){return '<button onclick="dsPick(\''+k+'\')" style="--c:'+DS_T[k].c+'"><span>'+DS_T[k].dir+'</span>'+DS_T[k].l+'</button>'}).join('')+'</div>';
+  dsDrag(document.getElementById('dsCard'))}
+function dsSummary(Q,list){var r={need:0,happy:0,show:0,auto:0};list.forEach(function(t){if(r[t.type]!=null)r[t.type]+=t.amt});
+  return Object.keys(r).filter(function(k){return r[k]>0}).map(function(k){return '<span style="color:'+DS_T[k].c+'">●</span> '+DS_T[k].l+' '+dsMoney(Q,r[k])}).join(' · ')}
+function dsPick(type,fromDrag){var Q=dsQ();if(!Q)return;var t=Q.tx.filter(function(x){return !x.type})[0];if(!t)return;
+  var c=document.getElementById('dsCard'),v={need:[-600,0],happy:[600,0],show:[0,-600],auto:[0,600]}[type];
+  if(c&&!fromDrag){c.style.transition='transform .35s ease,opacity .35s';c.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+(v[0]*.04)+'deg)';c.style.opacity=0}
+  t.type=type;t.sortedAt=Date.now();dsSave(Q);_ds.done.push({type:type,amt:t.amt});
+  if(type==='need'||type==='happy')chime();else if(navigator.vibrate)navigator.vibrate(15);
+  setTimeout(renderDailySort,fromDrag?250:330)}
+function dsDrag(el){if(!el)return;var sx=0,sy=0,dx=0,dy=0,on=false,st=el.parentNode,H={left:st.querySelector('.ds-h.left'),right:st.querySelector('.ds-h.right'),up:st.querySelector('.ds-h.up'),down:st.querySelector('.ds-h.down')};
+  function hint(){var ax=Math.abs(dx),ay=Math.abs(dy);H.left.style.opacity=dx<-30&&ax>ay?1:.25;H.right.style.opacity=dx>30&&ax>ay?1:.25;H.up.style.opacity=dy<-30&&ay>ax?1:.25;H.down.style.opacity=dy>30&&ay>ax?1:.25}
+  el.addEventListener('pointerdown',function(e){el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;dx=dy=0;on=true;el.style.transition='none'});
+  el.addEventListener('pointermove',function(e){if(!on)return;dx=e.clientX-sx;dy=e.clientY-sy;el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+dx*.06+'deg)';hint()});
+  function end(){if(!on)return;on=false;var ax=Math.abs(dx),ay=Math.abs(dy),type=null;
+    if(ax>ay&&ax>70)type=dx<0?'need':'happy';else if(ay>ax&&ay>70)type=dy<0?'show':'auto';
+    if(type){var v={need:[-600,0],happy:[600,0],show:[0,-600],auto:[0,600]}[type];el.style.transition='transform .3s ease,opacity .3s';el.style.transform='translate('+v[0]+'px,'+v[1]+'px) rotate('+(v[0]*.04)+'deg)';el.style.opacity=0;dsPick(type,true)}
+    else{el.style.transition='transform .3s cubic-bezier(.2,.8,.2,1)';el.style.transform='';Object.keys(H).forEach(function(k){H[k].style.opacity=.25})}}
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+
 function toggleCk(el){el.classList.toggle('checked');if(el.classList.contains('checked'))chime();var dot=el.querySelector('.ck-dot');if(dot)dot.style.color=el.classList.contains('checked')?'#0a0e27':'transparent'}
 function saveBowl(){if((document.getElementById('bowlOffering')||{}).value)bowlDrop();var t=document.getElementById('bowlOffering').value.trim();if(!t)return;S.bowl.push({t:t,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})});sv();document.getElementById('bowlOffering').value='';document.getElementById('bowlMsg').style.display='block'}
 
 /* ── Breathing ── */
 var bOn=false;
-function startBreath(){if(bOn)return;bOn=true;runCycle(0)}
-function runCycle(r){
-  if(r>=3){document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
+/* breathing guide for closed eyes: no voice, only a warm low sound.
+   It grows and brightens as she breathes in, rests while she holds,
+   and sinks slowly as she breathes out. A soft singing bowl opens and closes it.
+   Tones sit low but keep gentle harmonics so phone speakers can still play them. */
+var _bs={nodes:null};
+function bsSay(){}/* the spoken guide is retired: the sound itself guides */
+function bsReverb(ac){var len=ac.sampleRate*3.2,ir=ac.createBuffer(2,len,ac.sampleRate);for(var c=0;c<2;c++){var d=ir.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}var cv=ac.createConvolver();cv.buffer=ir;return cv}
+function bsBowl(ac,dest,f,vol){var t=ac.currentTime;[[1,1],[2.01,.35],[2.76,.22],[5.4,.06]].forEach(function(p){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*p[0];
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*p[1],t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+7);o.connect(g).connect(dest);o.start(t);o.stop(t+7.2)})}
+function bsBuild(ac){var out=ac.createGain();out.gain.value=2.1;var rv=bsReverb(ac),wet=ac.createGain(),dry=ac.createGain();wet.gain.value=.55;dry.gain.value=.6;
+  out.connect(dry).connect(ac.destination);out.connect(rv).connect(wet).connect(ac.destination);
+  var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=260;lp.Q.value=.4;var pg=ac.createGain();pg.gain.value=0;lp.connect(pg).connect(out);
+  /* a soft open chord: A2 · E3 · A3 · C#4, each voice slightly detuned so it breathes */
+  var oscs=[];[[110,'sine',.55],[110.6,'triangle',.18],[164.8,'sine',.32],[220,'sine',.28],[219.3,'triangle',.08],[277.2,'sine',.10]].forEach(function(v){var o=ac.createOscillator(),g=ac.createGain();o.type=v[1];o.frequency.value=v[0];g.gain.value=v[2];o.connect(g).connect(lp);o.start();oscs.push(o)});
+  /* a slow sway, like water */
+  var lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.18;lg.gain.value=.015;lfo.connect(lg).connect(pg.gain);lfo.start();
+  /* a very quiet breath of air underneath */
+  var len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0),b0=0;for(var i=0;i<len;i++){b0=.995*b0+(Math.random()*2-1)*.05;d[i]=b0}
+  var ns=ac.createBufferSource();ns.buffer=buf;ns.loop=true;var nf=ac.createBiquadFilter();nf.type='lowpass';nf.frequency.value=380;var ng=ac.createGain();ng.gain.value=0;ns.connect(nf).connect(ng).connect(out);ns.start();
+  return {out:out,lp:lp,pg:pg,ng:ng,oscs:oscs,lfo:lfo,ns:ns}}
+function breathSound(phase,secs){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();var ac=_ac,t=ac.currentTime;
+  if(!_bs.nodes)_bs.nodes=bsBuild(ac);var n=_bs.nodes;
+  [n.pg.gain,n.lp.frequency,n.ng.gain].forEach(function(p){if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(t);else{p.cancelScheduledValues(t);p.setValueAtTime(Math.max(p.value,.0001),t)}});
+  if(phase==='begin'){bsBowl(ac,n.out,196,.09);n.pg.gain.linearRampToValueAtTime(.05,t+3);n.lp.frequency.linearRampToValueAtTime(380,t+3)}
+  else if(phase==='in'){n.pg.gain.linearRampToValueAtTime(.16,t+secs*.85);n.lp.frequency.linearRampToValueAtTime(950,t+secs);n.ng.gain.linearRampToValueAtTime(.05,t+secs)}
+  else if(phase==='hold'){n.pg.gain.linearRampToValueAtTime(.12,t+2);n.lp.frequency.exponentialRampToValueAtTime(700,t+secs);n.ng.gain.linearRampToValueAtTime(.012,t+1.5)}
+  else if(phase==='out'){n.pg.gain.linearRampToValueAtTime(.05,t+secs);n.lp.frequency.linearRampToValueAtTime(380,t+secs);n.ng.gain.linearRampToValueAtTime(.035,t+1.5);n.ng.gain.linearRampToValueAtTime(.0001,t+secs)}
+  else if(phase==='end'){bsBowl(ac,n.out,174.6,.09);n.pg.gain.linearRampToValueAtTime(.0001,t+6);n.ng.gain.linearRampToValueAtTime(.0001,t+2)}
+  else{n.pg.gain.linearRampToValueAtTime(.0001,t+1.2);n.ng.gain.linearRampToValueAtTime(.0001,t+.8)}
+}catch(e){}}
+/* tap once to start, tap again to stop; it also stops when she leaves the step */
+var _bt=[];function bLater(f,ms){var id=setTimeout(f,ms);_bt.push(id);return id}function bEvery(f,ms){var id=setInterval(f,ms);_bt.push(id);return id}
+function startBreath(){if(bOn){stopBreath(true);return}bOn=true;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();_ac.resume()}catch(e){}
+  var l=document.getElementById('bLabel');if(l)l.textContent='TAP TO STOP';breathSound('begin');bLater(function(){runCycle(0)},4200)}
+function stopBreath(byTap){var was=bOn;bOn=false;_bt.forEach(function(id){clearTimeout(id);clearInterval(id)});_bt=[];
+  try{breathSound('stop')}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
   var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
-  ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;
-  var t1=setInterval(function(){i--;cnt.textContent=i>0?i:''},1000);
+  if(ring){ring.style.transition='transform .6s ease';ring.style.transform='scale(1)'}if(cnt)cnt.textContent='4';if(lbl)lbl.textContent=was&&byTap?'PAUSED · TAP TO START':'TAP TO START'}
+function runCycle(r){if(!bOn)return;
+  if(r>=3){breathSound('end');document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
+  var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
+  ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;breathSound('in',4);bsSay(r===0?'Breathe in through your nose':'Breathe in');
+  var t1=bEvery(function(){i--;cnt.textContent=i>0?i:''},1000);
   ring.style.transition='transform 4s ease';ring.style.transform='scale(1.28)';
-  setTimeout(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;
-    var t2=setInterval(function(){h--;cnt.textContent=h>0?h:''},1000);
-    setTimeout(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;
+  bLater(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;breathSound('hold',7);bsSay('Hold');
+    var t2=bEvery(function(){h--;cnt.textContent=h>0?h:''},1000);
+    bLater(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;breathSound('out',8);bsSay(r===0?'Breathe out slowly through your mouth':'And out');
       ring.style.transition='transform 8s ease';ring.style.transform='scale(1)';
-      var t3=setInterval(function(){e--;cnt.textContent=e>0?e:''},1000);
-      setTimeout(function(){clearInterval(t3);runCycle(r+1)},8000);
+      var t3=bEvery(function(){e--;cnt.textContent=e>0?e:''},1000);
+      bLater(function(){clearInterval(t3);runCycle(r+1)},8000);
     },7000);
   },4000);
 }
+document.addEventListener('visibilitychange',function(){if(document.hidden&&bOn)stopBreath()});
 
 /* ── Lessons (dynamic, changes daily based on quiz) ── */
 var AFFS={
@@ -2565,7 +2805,70 @@ var BELIEF_LESSONS={
     {t:'Start before you\'re ready',b:'Waiting to understand everything is the most expensive mistake in investing. Begin small, learn as you go, and let time work.',i:'Confidence comes after starting, not before.',u:1},
     {t:'Money amplifies who you are',b:'Many women fear wealth will make them someone else. It won\'t. It makes you more of who you are: more generous, more free, more able to choose.',i:'Wealth is a tool for your values, not a replacement for them.',u:11}]
 };
-Object.keys(BELIEF_LESSONS).forEach(function(k){if(!LS[k])return;BELIEF_LESSONS[k].forEach(function(x){x.bf=1;LS[k].push(x)});LS[k].sort(function(a,b){return a.u-b.u})});
+/* beliefs live in the mindset flip now; Today's Lesson is always a financial lesson */
+/* ── More financial lessons, one new thing to learn on her level each time ── */
+var FIN_MORE={
+ '1':[
+  {t:'How Card Interest Really Grows',b:'Card interest is quoted as a yearly rate (APR) but charged every month on the balance you carry. Interest unpaid this month becomes balance next month, so you pay interest on interest. At 36% a year, a balance you never pay down roughly doubles in about two years.',i:'Interest is the price of yesterday. Stop paying for yesterday.',p:'debtInt'},
+  {t:'The Minimum Payment Trap',b:'The minimum payment is designed to keep you paying, not to free you. On a typical card, paying only the minimum can stretch a balance over many years and cost more in interest than you first borrowed. Any amount above the minimum goes straight to the debt itself.',i:'The minimum keeps them comfortable. The extra sets you free.',p:'minPay'},
+  {t:'Your Credit Score',b:'A credit score is a number lenders use to judge how reliably you repay. Paying on time, using little of your available limit and keeping old accounts open all help it. In the UAE it is the AECB score; most countries have their own bureau and you can check yours.',i:'Your score is a story about reliability. Write it one payment at a time.'},
+  {t:'Credit Utilisation',b:'Utilisation is how much of your card limits you are using. Below 30% is considered healthy, below 10% is even better. Paying a card down before the statement date lowers what lenders see, even if you pay it in full anyway.',i:'Used limit is borrowed calm. Give it back.',p:'util'},
+  {t:'Consolidation and Balance Transfers',b:'A balance transfer moves card debt to a new card with a low or zero rate for a set period, usually for a fee. A consolidation loan replaces several debts with one at a lower rate. Both help only if you stop adding new debt and pay it down before the offer ends.',i:'A lower rate is a door. You still have to walk through it.'},
+  {t:'Buy Now, Pay Later Is Still Debt',b:'Splitting a purchase into four payments feels free, but it is borrowing. Several plans at once quietly fill your month with payments, and late fees add up. Count every instalment plan as a debt in your plan.',i:'If you can\u2019t pay it now, you can\u2019t afford it yet.'},
+  {t:'Your Debt-to-Income Ratio',b:'Lenders compare your monthly debt payments to your monthly income. Above about 40% is considered stretched; below 20% gives you real room to breathe. Watching this number fall is one of the clearest signs your plan is working.',i:'Every percent you lower is space you take back.',p:'dti'},
+  {t:'A Small Buffer While You Pay',b:'Even while clearing debt, keep a small buffer, often one month of essentials, so a surprise bill doesn\u2019t go back on the card. It sits apart from your daily account, untouched.',i:'A small buffer stops one bad day from undoing a good month.'},
+  {t:'When You Miss a Payment',b:'A missed payment usually brings a late fee, can raise your rate and is reported to the credit bureau. If you know a payment will be late, call your bank before the due date: many will agree a plan. Automatic payments for at least the minimum prevent most misses.',i:'Silence is expensive. A phone call is free.'}
+ ],
+ '2':[
+  {t:'Inflation Quietly Shrinks Cash',b:'Prices rise a little each year. At 3% inflation, money that earns nothing loses almost a quarter of its buying power in ten years. That is why your cushion earns interest in a safe place instead of sleeping in a current account.',i:'Safe money still needs to work a little.'},
+  {t:'High-Yield Savings Accounts',b:'A high-yield savings account pays more interest than a normal account and lets you withdraw any time. It is the natural home for the part of your cushion you might need quickly. Compare the rate after any conditions, such as minimum balances.',i:'Easy to reach, slow to spend.'},
+  {t:'Money Market Funds',b:'A money market fund invests in very short-term, high-quality loans to governments and banks. It aims to keep its value steady and pays interest close to central bank rates. It is low risk, but not the same as a bank deposit.',i:'Steady and quiet: the way a cushion should feel.'},
+  {t:'Rate vs Yearly Yield',b:'The quoted rate and what you actually earn can differ. Yearly yield (APY or AER) includes the effect of interest being added monthly or daily. When comparing accounts, compare the yearly yield.',i:'Read the yield, not the headline.',p:'cushionEarn'},
+  {t:'Is Your Deposit Protected?',b:'Many countries guarantee bank deposits up to a limit if the bank fails: in the US up to US$250,000 per bank, in Canada up to C$100,000 per category. Rules differ by country, so check what applies where you bank.',i:'Safe money is money you have checked.'},
+  {t:'The 50/30/20 Shape',b:'A simple shape for a month: about 50% for needs, 30% for joy, 20% for your future. Your own numbers will differ, and that\u2019s fine. The point is to decide the shape on purpose instead of discovering it at the end of the month.',i:'Give every part of your money a job.',p:'shape'},
+  {t:'Sinking Funds',b:'Some costs come every year, not every month: insurance, school fees, flights home, gifts. A sinking fund saves a little each month for each one, so they never touch your cushion.',i:'A surprise you saw coming is just a bill.'},
+  {t:'Term Deposit Fine Print',b:'Term deposits pay a fixed rate if you leave the money for the whole term. Breaking one early often costs some or all of the interest. Keep the part you may need soon in an easy-access account and lock only what can rest.',i:'Lock only what can rest.'},
+  {t:'Where Your Cushion Never Lives',b:'Your cushion is not for shares, crypto or a friend\u2019s business. Those can fall exactly when you need the money. A cushion\u2019s only job is to be there, whole, on your worst day.',i:'Growth is for your dreams. Safety is for your cushion.'}
+ ],
+ '3':[
+  {t:'Risk and Return',b:'Higher possible returns come with bigger ups and downs. Cash is calm but grows slowly; shares can grow much more over time but can drop sharply in a bad year. Your time horizon decides how much movement you can live with.',i:'Risk is the price of growth. Choose a price you can sleep with.'},
+  {t:'Diversification',b:'Diversifying means owning many different investments so one bad company, country or sector can\u2019t sink you. A single global index fund can hold thousands of companies at once.',i:'Don\u2019t ask one tree to feed you. Plant a forest.'},
+  {t:'Index Funds vs Picking Winners',b:'An index fund buys the whole market instead of trying to guess the winners. Over long periods most professional stock pickers fail to beat their index after fees. Low cost and wide reach are quiet superpowers.',i:'You don\u2019t need to find the needle. Buy the haystack.'},
+  {t:'Dollar-Cost Averaging',b:'Investing the same amount every month, whatever the market does, means you buy more when prices are low and less when they are high. It also removes the stress of trying to pick the perfect day.',i:'Rhythm beats timing.',p:'monthlyInvest'},
+  {t:'What a Dividend Is',b:'Some companies share part of their profit with owners as dividends. Many funds let you reinvest them automatically, so they buy more shares and compound over time.',i:'Let the fruit fall back onto the soil.'},
+  {t:'Fees Quietly Eat Returns',b:'A 1% yearly fee sounds small, but over 30 years it can take around a quarter of what you would have had. Look for funds with low total costs, often well below 0.3% a year for wide index funds.',i:'Every fee is a guest at your table. Invite few.'},
+  {t:'Choosing a Broker',b:'A broker is the platform where you buy funds. Look for one regulated in your country or a major market, with low fees, your currency, and your investments held in your name. Avoid anyone promising guaranteed returns.',i:'Guaranteed high returns are the loudest warning sign.'},
+  {t:'Volatility Is Not Loss',b:'When markets fall, your investments are worth less on paper. You only lock in a loss if you sell. Investors who kept buying through past crashes were usually rewarded when markets recovered, though past results are no promise.',i:'A storm is not the end of the sky.'},
+  {t:'Owning Property vs Property Funds',b:'Buying a home ties up a large deposit and brings costs like maintenance and fees, but gives you a place to live. Property funds (REITs) let you own a slice of many buildings with small amounts and sell any day.',i:'Own the roof for living. Own the fund for growing.'},
+  {t:'Currency and Living Abroad',b:'If you earn in one currency and plan to spend in another, exchange rates matter. The UAE dirham is pegged to the US dollar. Investing in the currency you will spend later reduces that risk.',i:'Save in the currency of your future.'}
+ ],
+ '4':[
+  {t:'The 4% Rule',b:'A long-standing rule of thumb: withdrawing about 4% of your invested money in the first year, then adjusting for inflation, has historically lasted 30 years in most periods. That is where your freedom number, 25 times your yearly spending, comes from.',i:'Freedom has a number. Now you know yours.',p:'freedom'},
+  {t:'Asset Allocation',b:'Allocation is how you split money between shares, bonds and cash. More shares means more growth and more movement; more bonds means steadier and slower. Many people shift gradually towards bonds as they near the time they need the money.',i:'The mix matters more than the pick.'},
+  {t:'Rebalancing',b:'Over time your mix drifts as some investments grow faster. Once or twice a year, rebalancing brings it back to your target by selling a little of what grew and buying what lagged. It keeps your risk where you chose it.',i:'Tend the garden so one plant doesn\u2019t take over.'},
+  {t:'Sequence-of-Returns Risk',b:'A market fall in the first years of living from your investments hurts more than the same fall later. Keeping one to two years of spending in cash or bonds when you start withdrawing helps you avoid selling shares at a low.',i:'Protect the beginning, and the end takes care of itself.'},
+  {t:'Retirement Abroad',b:'As an expat you may not have a state pension where you live. In the UAE many employees receive an end-of-service gratuity, which can become a base for investing. Check what you have built in each country you have worked in.',i:'Gather every thread you have spun.'},
+  {t:'Tax Depends on Where You Live',b:'How your investments are taxed depends on your country of residence and sometimes your citizenship. A move can change it. Before big decisions, check the rules where you live or speak to a qualified adviser.',i:'Know the rules of the country you call home.'},
+  {t:'Protect What You Built',b:'Wealth also needs protection: health and life cover if others depend on you, and a valid will. In many countries, including the UAE for non-Muslims, a registered will makes sure your assets go where you choose.',i:'Love, written down, is a will.'},
+  {t:'Lifestyle Creep',b:'When income rises, spending tends to rise with it, and the freedom date never comes closer. Deciding in advance to invest half of every raise lets you enjoy more and still arrive sooner.',i:'Let your freedom grow faster than your wants.'},
+  {t:'Income That Arrives While You Rest',b:'Dividends, interest, rent and royalties are forms of income that don\u2019t need your hours. Building even small streams early gives your future self choices.',i:'Your money can work night shifts. You don\u2019t have to.'}
+ ]
+};
+Object.keys(FIN_MORE).forEach(function(k){if(!LS[k])return;var base=LS[k].filter(function(x){return !x.bf});LS[k]=base.concat(FIN_MORE[k]);LS[k].forEach(function(x,i){x.u=i*2})});
+if(LS['4'])LS['4']=LS['4'].slice();
+/* her own numbers, woven into a lesson */
+function lessonMine(key){var Q2={};try{Q2=JSON.parse(localStorage.getItem('ql_v2')||'{}')||{}}catch(e){}var c=Q2.cur||'$',m=function(n){return c+Math.round(+n||0).toLocaleString('en-US')};
+  var debts=Q2.debts||[],bal=debts.reduce(function(s,d){return s+(+d.balance||0)},0),inc=+Q2.baseIncome||0,mins=debts.reduce(function(s,d){return s+(+d.minPay||0)},0),spend=+Q2.planSpend||0,inv=(Q2.investments||[]).reduce(function(s,i){return s+(+i.amount||0)},0);
+  if(key==='debtInt'&&bal){var yr=debts.reduce(function(s,d){return s+(+d.balance||0)*(+d.rate||0)/100},0);return 'Your debts cost you about '+m(yr)+' a year in interest, '+m(yr/12)+' every month.'}
+  if(key==='minPay'&&mins)return 'Your minimums add up to '+m(mins)+' a month. Your plan pays more than that so the end date comes closer.';
+  if(key==='util'&&bal)return 'You owe '+m(bal)+' today. Watch this number fall each month in your Abundance Plan.';
+  if(key==='dti'&&inc&&mins)return 'Right now your debt payments are '+Math.round(mins/inc*100)+'% of your income.';
+  if(key==='cushionEarn'&&inc)return 'Your cushion of '+m(inc*(+Q2.cushionMonths||6))+' at 4% a year would earn about '+m(inc*(+Q2.cushionMonths||6)*.04)+' a year while it rests.';
+  if(key==='shape'&&inc)return 'For you, 20% for your future is '+m(inc*.2)+' a month.';
+  if(key==='monthlyInvest'&&inc){var a=inc*.1;return 'Investing '+m(a)+' a month at 7% a year could grow to about '+m(a*((Math.pow(1+.07/12,120)-1)/(.07/12)))+' in ten years. Not a promise, an illustration.'}
+  if(key==='freedom'&&spend)return 'You spend about '+m(spend)+' a month, so your freedom number is about '+m(spend*12*25)+'. You have '+m(inv)+' invested today.';
+  return ''}
+
 var blfLevel=null;
 function renderBeliefs(lv){
   var tabs=document.getElementById('blfTabs');if(!tabs)return;
@@ -2613,6 +2916,7 @@ function lsSplit(b){var t=String(b).replace(/<[^>]+>/g,'').match(/[^.!?]+[.!?]+[
 function lessonStory(l,idx,n){var parts=lsSplit(l.b),m=MINDSETS[daysDone()%MINDSETS.length],h='';
   var steps=[];
   parts.forEach(function(t,i){steps.push('<div class="lx-step" data-k="read"><div class="lx-n">'+(i+1)+' / '+parts.length+'</div><p class="lx-p">'+t+'</p></div>')});
+  var mine=l.p?lessonMine(l.p):'';if(mine)steps.push('<div class="lx-step" data-k="read"><div class="lx-n">✦ Your numbers</div><p class="lx-p">'+mine+'</p></div>');
   steps.push('<div class="lx-step" data-k="pin"><div class="lx-q">Which line do you want to keep?</div><div class="lx-pins">'+parts.map(function(t,i){return '<button type="button" class="lx-pin" data-i="'+i+'">'+t+'</button>'}).join('')+'</div><div class="lx-note" id="lxPinNote"></div></div>');
   if(l.w&&window.QLW)steps.push('<div class="lx-step" data-k="tool"><div class="lx-q">Try it with your numbers</div><div class="lx-tool">'+QLW.html(l.w,l.wo)+'</div></div>');
   steps.push('<div class="lx-step" data-k="flip"><div class="lx-q">Today&rsquo;s mindset shift · '+m.cat+'</div><div class="lx-flip" onclick="this.classList.add(\'on\');chime()"><div class="lx-fr"><div class="mp-label">Old belief</div>'+m.old+'<div class="lx-tap">Tap to turn it</div></div><div class="lx-bk"><div class="mp-label">New truth</div>'+m.nw+'</div></div><div class="lx-quote">“'+l.i+'”</div></div>');
@@ -2744,7 +3048,7 @@ function closeTool(){
   ov.classList.remove('open');
   var fr=document.getElementById('toolFrame');
   setTimeout(function(){fr.src='about:blank'},400);
-  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}
+  try{renderPlanBox()}catch(e){}try{setSpaceBtn()}catch(e){}try{if(document.getElementById('s-r4').classList.contains('active'))renderDailySort()}catch(e){}try{if(document.getElementById('s-r1').classList.contains('active'))spAnalysis()}catch(e){}try{if(document.getElementById('s-progress').classList.contains('active'))renderProgress()}catch(e){}
 }
 
 /* ── Listen for level-up from finance tracker iframe ── */
@@ -3124,5 +3428,8 @@ function openSistersCircle(){
   try{window.top.location.href=u}catch(e){window.location.href=u}
 }
 </script>
+<script>(function(){var l=document.getElementById("luxCss");if(l)setTimeout(function(){document.head.appendChild(l)},0)})();</script>
+<script src="ql-daily-lesson.js?v=2"></script>
+<script src="ql-focus.js?v=1"></script>
 </body>
 </html>

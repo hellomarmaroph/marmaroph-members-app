@@ -106,7 +106,8 @@
   function render(el,o){
     css();o=o||{};el.classList.add('qlc');
     el.querySelectorAll(':scope > .qlc-img, :scope > .qlc-veil, :scope > svg.qlc-art').forEach(function(n){n.remove()});
-    var img=o.image||(o.level?('img/ql/level-'+o.level+'.jpg'):'');
+    /* crisp animated vector art by default; a photo only when a sharp one is given */
+    var img=o.image&&!/level-\d|ledger-/.test(o.image)?o.image:'';
     var tmp=document.createElement('div');
     if(img){tmp.innerHTML='<div class="qlc-img" style="background-image:url(\''+img+'\')"></div><div class="qlc-veil"></div>'+overlay(o)}
     else tmp.innerHTML=svg(o);

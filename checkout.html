@@ -835,6 +835,16 @@
     .moon-glow { width: 60px; height: 60px; top: 30px; right: 5%; }
   }
 </style>
+<style>
+  .term-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
+  .term-pick .tp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;border-radius:12px;border:1px solid rgba(4,65,71,.15);background:rgba(255,255,255,.6);cursor:pointer;font-family:'Montserrat',sans-serif;color:#044147;transition:all .2s}
+  .term-pick .tp span{font-size:10.5px;font-weight:600;letter-spacing:.04em}
+  .term-pick .tp b{font-size:15px;font-weight:700}
+  .term-pick .tp small{font-size:9.5px;font-weight:600;color:#b87333;min-height:12px}
+  .term-pick .tp.on{border-color:#b87333;background:linear-gradient(135deg,rgba(201,154,92,.16),rgba(255,255,255,.85));box-shadow:0 6px 16px -8px rgba(184,115,51,.6)}
+  @media (max-width:420px){.term-pick{grid-template-columns:1fr 1fr}}
+  .term-note{font-family:'Montserrat',sans-serif;font-size:11px;color:rgba(4,65,71,.55);margin:0 0 10px}
+</style>
 </head>
 <body>
 
@@ -868,7 +878,9 @@
     <div class="sub-card">
       <img class="sub-card-img" id="subCardImg" src="https://static.wixstatic.com/media/00228e_52d89c9ee5954a2d852ed2737e4b21fe~mv2.png" alt="Home Wellness Sanctuary Club"/>
       <div class="sub-card-title">Home Wellness Sanctuary Club</div>
-      <div class="sub-card-price">$29 <span>/month</span></div>
+      <div class="sub-card-price" id="subCardPrice">$29 <span>/month</span></div>
+      <div class="term-pick" id="termPick" role="group" aria-label="Membership length"></div>
+      <div class="term-note" id="termNote">Billed monthly. Cancel anytime.</div>
       <div class="sub-card-desc">A guided 30-day ritual designed around your needs, with daily lessons, meditations, and a community gathering.</div>
       <div class="sub-card-features">
         <span class="sub-feature" id="ritualTag"></span>
@@ -1096,7 +1108,7 @@
       </div>
       <div class="summary-row">
         <span class="summary-label">Subscription</span>
-        <span class="summary-value">$29/month</span>
+        <span class="summary-value" id="sumPlan">$29/month</span>
       </div>
       <div class="summary-row" id="sumProductRow" style="display:none;">
         <span class="summary-label" id="sumProductLabel">Anchor Object</span>
@@ -1186,6 +1198,19 @@ var appliedPromo = null; // { code, type, discountPercent, description }
 var currentStep = 0;
 
 var urlParams = new URLSearchParams(window.location.search);
+/* Membership length: Monthly, 3 months, 6 months or 1 year (billed upfront, renews automatically) */
+var TERMS = { '1m': [29, 'Monthly', 'month', ''], '3m': [79, '3 months', '3 months', 'Save $8'], '6m': [149, '6 months', '6 months', 'Save $25'], '12m': [279, '1 year', 'year', 'Save $69'] };
+/* plan comes from the link, or from the plan she picked on the website before taking the quiz */
+var term = String(urlParams.get('term') || (function () { try { return localStorage.getItem('mm_term') || ''; } catch (e) { return ''; } })() || '1m').toLowerCase(); if (!TERMS[term]) term = '1m';
+function termPrice() { return TERMS[term][0]; }
+function termPer() { return term === '1m' ? '/month' : (term === '12m' ? '/year' : ' every ' + TERMS[term][2]); }
+function renderTerms() {
+  var box = document.getElementById('termPick'); if (!box) return;
+  box.innerHTML = Object.keys(TERMS).map(function (k) { var x = TERMS[k]; return '<button type="button" class="tp' + (k === term ? ' on' : '') + '" data-term="' + k + '" aria-pressed="' + (k === term) + '"><span>' + x[1] + '</span><b>$' + x[0] + '</b>' + (x[3] ? '<small>' + x[3] + '</small>' : '<small>&nbsp;</small>') + '</button>'; }).join('');
+  box.querySelectorAll('.tp').forEach(function (b) { b.onclick = function () { term = b.dataset.term; try { localStorage.setItem('mm_term', term); } catch (e) { } renderTerms(); updatePriceDisplay(); try { populateSummary(); } catch (e) { } sendHeight(); }; });
+  var pr = document.getElementById('subCardPrice'); if (pr) pr.innerHTML = '$' + termPrice() + ' <span>' + termPer() + '</span>';
+  var tn = document.getElementById('termNote'); if (tn) tn.textContent = term === '1m' ? 'Billed monthly. Cancel anytime.' : 'Billed upfront every ' + TERMS[term][2] + ', renews automatically. Cancel anytime.';
+}
 if (urlParams.get('success') === 'true') {
   var _goApp = 'https://app.marmaroph.com/?checkout=success' + (urlParams.get('email') ? '&email=' + encodeURIComponent(urlParams.get('email')) : '') + (urlParams.get('ritual') ? '&ritual=' + encodeURIComponent(urlParams.get('ritual')) : '');
   try { window.top.location.href = _goApp; } catch(e) { window.location.href = _goApp; }
@@ -1455,11 +1480,13 @@ function sendHeight() {
 
 function getSubscriptionDiscount() {
   if (!appliedPromo) return 0;
-  return SUBSCRIPTION_PRICE * (appliedPromo.discountPercent / 100);
+  // First month free on a longer plan = $29 off the first payment
+  if (term !== '1m' && (appliedPromo.type === 'first_month_free' || appliedPromo.type === 'referral')) return SUBSCRIPTION_PRICE;
+  return termPrice() * (appliedPromo.discountPercent / 100);
 }
 
 function getTotal() {
-  var subPrice = SUBSCRIPTION_PRICE - getSubscriptionDiscount();
+  var subPrice = termPrice() - getSubscriptionDiscount();
   var total = subPrice;
   if (selections.addProduct) total += ritualConfig.anchorPrice;
   return total;
@@ -1470,12 +1497,12 @@ function updatePriceDisplay() {
   document.getElementById('totalPrice').textContent = '$' + total.toFixed(2);
 
   var discount = getSubscriptionDiscount();
-  var subDisplay = discount > 0 ? '$0.00' : '$' + SUBSCRIPTION_PRICE.toFixed(2);
-  var breakdown = 'Subscription: ' + subDisplay + '/month';
+  var P = termPrice(), per = termPer();
+  var breakdown = 'Subscription: $' + (P - discount).toFixed(2) + (discount > 0 ? ' today' : per);
   if (appliedPromo && (appliedPromo.type === 'first_month_free' || appliedPromo.type === 'referral')) {
-    breakdown = 'Subscription: $0.00 first month (then $' + SUBSCRIPTION_PRICE.toFixed(2) + '/month)';
+    breakdown = term === '1m' ? 'Subscription: $0.00 first month (then $' + P.toFixed(2) + '/month)' : 'Subscription: $' + (P - discount).toFixed(2) + ' today, first month free (then $' + P.toFixed(2) + per + ')';
   } else if (appliedPromo && appliedPromo.type === 'two_weeks_free') {
-    breakdown = 'Subscription: FREE for 2 weeks (then $' + SUBSCRIPTION_PRICE.toFixed(2) + '/month)';
+    breakdown = 'Subscription: FREE for 2 weeks (then $' + P.toFixed(2) + per + ')';
   } else if (appliedPromo && appliedPromo.type === 'forever_free') {
     breakdown = 'Subscription: FREE (founding member)';
   }
@@ -1619,6 +1646,7 @@ function buildCelestialBg() {
 }
 
 function buildPage() {
+  try { renderTerms(); } catch (e) { }
   document.getElementById('step0Desc').textContent = ritualConfig.stepDesc;
   document.getElementById('ritualTag').textContent = ritualConfig.name;
   document.getElementById('addonLabel').textContent = 'Add the ' + ritualConfig.anchor + ' for your ritual';
@@ -1916,18 +1944,20 @@ function populateSummary() {
     discountRow.style.display = 'none';
   }
 
+  var sp = document.getElementById('sumPlan'); if (sp) sp.textContent = TERMS[term][1] + ' · $' + termPrice() + termPer();
   // Note
   var note = '';
+  var RN = '$' + termPrice() + termPer();
   if (appliedPromo && appliedPromo.type === 'forever_free') {
     note = 'Founding member: subscription is free forever.';
   } else if (appliedPromo && appliedPromo.type === 'first_month_free') {
-    note = 'Founding Sister: first month free. Then $29/month, locked for life. Cancel anytime.';
+    note = term === '1m' ? 'Founding Sister: first month free. Then $29/month, locked for life. Cancel anytime.' : 'Founding Sister: first month free ($29 off today). Then ' + RN + ', locked for life. Cancel anytime.';
   } else if (appliedPromo && appliedPromo.type === 'referral') {
-    note = 'Invited by a Sister: first month free. Then $29/month. Cancel anytime.';
+    note = term === '1m' ? 'Invited by a Sister: first month free. Then $29/month. Cancel anytime.' : 'Invited by a Sister: first month free ($29 off today). Then ' + RN + '. Cancel anytime.';
   } else if (appliedPromo && appliedPromo.type === 'two_weeks_free') {
-    note = 'Free 2-week trial. Subscription starts at $29/month after 14 days.';
+    note = 'Free 2-week trial. Subscription starts at ' + RN + ' after 14 days.';
   } else {
-    note = 'Subscription renews at $29/month.';
+    note = 'Subscription renews at ' + RN + '. Cancel anytime.';
   }
   if (selections.addProduct) note += ' ' + ritualConfig.anchor + ' is a one-time charge.';
   document.getElementById('sumNote').textContent = note;
@@ -1990,7 +2020,8 @@ function submitAndCheckout() {
     referralSource: selections.referralSource,
     promoCode: appliedPromo ? appliedPromo.code : '',
     promoType: appliedPromo ? appliedPromo.type : '',
-    promoDescription: appliedPromo ? appliedPromo.description : ''
+    promoDescription: appliedPromo ? appliedPromo.description : '',
+    term: term
   };
 
   // Save selections (non-blocking — don't let this prevent checkout)
@@ -2024,7 +2055,8 @@ function submitAndCheckout() {
       customText: selections.customText || '',
       promoCode: appliedPromo ? appliedPromo.code : '',
       promoType: appliedPromo ? appliedPromo.type : '',
-      promoDiscountPercent: appliedPromo ? appliedPromo.discountPercent : 0
+      promoDiscountPercent: appliedPromo ? appliedPromo.discountPercent : 0,
+      term: term
     })
   })
   .then(function(r) { return r.json(); })
