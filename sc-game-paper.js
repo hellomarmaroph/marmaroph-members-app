@@ -504,3 +504,54 @@ renderMap = function () {
     '<div class="terr-title">Your two territories</div><p class="small" style="margin-top:0">How each of you loves, and what each of you needs.</p>');
   rmShow(G.stage.l);
 };
+
+/* ── Charts and icons in the game ── */
+if (window.SCV) {
+  SCV.css();
+  var _rm2 = renderMap;
+  renderMap = function () {
+    _rm2();
+    var c = document.getElementById('mapContent'); if (!c) return;
+    var t = c.querySelector('.terr-title'); if (!t) return;
+    var sa = SCV.langShape(G.lang && G.lang.a), sb = SCV.langShape(G.lang && G.lang.b);
+    var h = '<div class="scv-card" style="margin:12px 0 0"><div class="scv-h">' + SCV.icon('heart', 16) + 'Love languages</div><div class="scv-sub">Where your shapes overlap, love lands easily. Where they don\'t, that\'s what to learn. Tap a name to show or hide it.</div>' +
+      (sa || sb ? SCV.radar(sa, sb, esc(G.a), esc(G.b), 'gmR') : '<p class="scv-sub">Take the quiz to see your shapes.</p>') + '</div>' +
+      '<div class="scv-card" style="margin:12px 0 0"><div class="scv-h">' + SCV.icon('compass', 16) + 'Enneagram wheel</div>' +
+      SCV.ennea(G.ennea && G.ennea.a, G.ennea && G.ennea.b, esc(G.a), esc(G.b), 'gmTip') + '<div class="scv-tip" id="gmTip">Tap any number to read about that type.</div></div>';
+    t.insertAdjacentHTML('afterend', h);
+  };
+  var _tab2 = tab;
+  tab = function (k) {
+    _tab2(k);
+    if (k === 'stars') {
+      var w = document.getElementById('t-stars'); var old = document.getElementById('gmLine'); if (old) old.remove();
+      w.insertAdjacentHTML('afterbegin', '<div class="scv-card" id="gmLine" style="margin:14px 0 0"><div class="scv-h">' + SCV.icon('moon', 16) + 'Nights on the pillows</div><div class="scv-t">' + nightsCount() + ' nights · ' + streak() + ' in a row</div>' + SCV.nightsLine(G.nights) + '</div>');
+    }
+    if (k === 'book') {
+      var b = document.getElementById('bookList'), cnt = {}, lab = {}, col = {};
+      (G.ans || []).forEach(function (x) { if (x.a || x.b) { var d = deckInfo(x.k) || {}; cnt[x.k] = (cnt[x.k] || 0) + 1; lab[x.k] = d.n || x.k; col[x.k] = d.c; } });
+      var dn = SCV.donut(cnt, lab, col, 'CARDS');
+      if (dn && b) b.insertAdjacentHTML('afterbegin', '<div class="scv-card" style="margin:14px 0 0"><div class="scv-h">' + SCV.icon('book', 16) + 'What you talk about</div><div class="scv-sub" style="margin-bottom:8px">The decks your answers came from.</div>' + dn + '</div>');
+    }
+  };
+}
+/* Badges with line icons; the game's main deck emoji too */
+if (window.SCV) {
+  var BICO = { '🕯': 'candle', '💬': 'words', '🧭': 'compass', '🔥': 'flame', '📖': 'book', '🗝': 'key', '💞': 'pillows', '✦': 'star' };
+  var _rb = renderBadges;
+  renderBadges = function () {
+    _rb();
+    document.querySelectorAll('#badgeRow .bi').forEach(function (e) { var k = BICO[e.textContent.trim()]; var off = e.parentNode.classList.contains('off'); if (k) e.innerHTML = SCV.icon(k, 24, off ? 'rgba(255,255,255,.35)' : '#f3d9a4'); });
+  };
+  var DICO = { words: 'words', time: 'time', gifts: 'gifts', service: 'service', touch: 'touch', closer: 'closer', keys: 'key', who: 'compass', stage: 'sparkle', stage1: 'sparkle', stage2: 'sprout', stage3: 'home', stage4: 'tree', checkin: 'candle', surprise: 'sparkle' };
+  var _rd2 = renderDecks;
+  renderDecks = function (sugg) {
+    _rd2(sugg);
+    document.querySelectorAll('#deckGrid .deck').forEach(function (d) {
+      var m = (d.getAttribute('onclick') || '').match(/draw(?:Checkin)?\('?(\w*)'?\)/); var k = m ? (m[1] || 'checkin') : (d.id === 'pBanner' ? 'note' : 'stage');
+      if (/drawCheckin/.test(d.getAttribute('onclick') || '')) k = 'checkin';
+      if (k === 'stage' && G.stage) k = 'stage' + G.stage.l;
+      var ic = d.querySelector('.ic'); if (ic && DICO[k]) ic.innerHTML = SCV.icon(DICO[k], 24, getComputedStyle(d).getPropertyValue('--c').trim() || '#e6b98f');
+    });
+  };
+}
