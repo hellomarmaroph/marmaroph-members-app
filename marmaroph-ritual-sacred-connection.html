@@ -2178,8 +2178,8 @@ function syncNow(){
     var g2=gameState();var pname=c.role==='a'?st.partnerName:st.ownerName;
     if(pname)g2.b=pname;if(!g2.a&&myName())g2.a=myName();
     g2.lang=g2.lang||{a:null,b:null};g2.ennea=g2.ennea||{a:null,b:null};
-    if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null');if(!mc||(p.check.at||0)>(mc.at||0)){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
-    if(p.stage&&p.stage.l&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
+    if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
+    if(p.stage&&p.stage.l&&(p.stage.at||0)>(g2.stageResetAt||0)&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
     renderCoupleCards();

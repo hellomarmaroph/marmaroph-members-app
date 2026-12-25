@@ -77,6 +77,9 @@
     '.pc-row i{font-size:10.5px;color:rgba(255,255,255,.45)}.pc-row button{all:unset;cursor:pointer;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);padding:5px 9px;border-radius:12px;margin-top:2px}' +
     '.pc-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3)}' +
     '.cc-link{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:10px 0;border-radius:12px;background:rgba(230,185,143,.08);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#f3d9a4}' +
+    '.cc-restart{all:unset;cursor:pointer;display:block;width:100%;text-align:center;margin-top:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}.cc-restart:hover{color:#f3d9a4}' +
+    '.cc-confirm{margin-top:10px;padding:14px;border-radius:14px;background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.25);text-align:center}.cc-confirm b{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:500;color:#fff}.cc-confirm p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.65);margin:6px 0 10px}' +
+    '.cc-cbtn{display:flex;gap:8px}.cc-cbtn button{all:unset;cursor:pointer;flex:1;padding:10px 0;border-radius:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.15)}.cc-cbtn .ok{color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);border:none}' +
     '.cc-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}.cc-edit span{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35)}.cc-edit button{all:unset;cursor:pointer;font-size:9.5px;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}' +
     '@media (prefers-reduced-motion:reduce){.pf-in,.pf-tile{opacity:1;animation:none}.pf-spin,.pf-pulse{animation:none}}';
   document.head.appendChild(css2);
@@ -225,6 +228,25 @@
       (!(l && l.p) && !(m && m.self) ? '<p style="opacity:.6">Finish the quizzes to see this.</p>' : '');
     return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div><div class="pc-nm">' + esc(nm) + '</div>' + typeRow + langRow + '<div class="pc-hint">tap to flip</div></div><div class="pc-b">' + back + '</div></div></div>';
   }
+  window.pfAskRestart = function () {
+    var box = document.getElementById('pfRestart'); if (!box) return;
+    var n = names(), st = status();
+    box.innerHTML = '<div class="cc-confirm"><b>Start the three quizzes again?</b><p>This clears your couple profile, ' + (st.linked ? 'your Enneagram type and guess, and your love language and guess. ' + esc(n.b) + '\'s own answers stay until ' + esc(n.b) + ' restarts too.' : 'both Enneagram types and guesses, and both love languages and guesses.') + ' Your ritual days, nights and notes are kept.</p>' +
+      '<div class="cc-cbtn"><button class="ok" onclick="pfRestart()">Yes, restart</button><button onclick="document.getElementById(\'pfRestart\').innerHTML=\'\'">Cancel</button></div></div>';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  window.pfRestart = function () {
+    var g = gs(), st = status(), now = Date.now();
+    g.stage = null; g.stageResetAt = now;
+    g.mirror = g.mirror || {}; g.ennea = g.ennea || { a: null, b: null }; g.lang = g.lang || { a: null, b: null };
+    g.mirror.a = null; g.ennea.a = null; g.lang.a = null; g.skipA = false;
+    if (!st.linked) { g.mirror.b = null; g.ennea.b = null; g.lang.b = null; g.skipB = false; }
+    save(g);
+    try { localStorage.removeItem('sc_check'); localStorage.setItem('sc_check_reset', String(now)); } catch (e) {}
+    try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
+    homeCard();
+    setTimeout(function () { var c = document.getElementById('cpfWrap'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  };
   function homeCard() {
     hideOldCheck();
     var host = document.getElementById('quizWrap'); if (!host) return;
@@ -239,7 +261,7 @@
         '<div><b>2</b><span>Who you are</span><i>each alone · sealed</i></div>' +
         '<div><b>3</b><span>Love languages</span><i>each · 10 choices</i></div></div>' +
         '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfOpen()">Start with our couple profile</button>' +
-        (st.whoA || st.whoB || st.langA || st.langB ? '<div class="pf-done-hint">' + (st.whoB || st.langB ? esc(n.b) + ' has already started ✓' : '') + '</div>' : '') + '</div>';
+        (st.whoA || st.whoB || st.langA || st.langB ? '<div class="pf-done-hint">' + (st.whoB || st.langB ? esc(n.b) + ' has already started ✓' : '') + '</div><button class="cc-restart" onclick="pfAskRestart()">↺ Restart with the quizzes</button><div id="pfRestart"></div>' : '') + '</div>';
     } else {
       var Sx = STAGES[g.stage.l], ans = ansText(g.stage);
       h = '<div class="cpf cc" id="cpfHome">' +
@@ -253,6 +275,7 @@
         (st.who ? '<button class="cc-link" onclick="miOpen()">' + ic('compass', 13) + 'Open your mirror: how you see each other</button>' : '') +
         ((g.lang && g.lang.a && g.lang.a.guess && g.lang.b && g.lang.b.guess) ? '<button class="cc-link" onclick="llOpen()">' + ic('heart', 13) + 'How you love each other: did you guess right?</button>' : '') +
         '<div class="cc-edit"><span>Edit</span><button onclick="pfOpen()">Couple profile</button><button onclick="miOpen()">Who you are</button><button onclick="pfLang()">Love languages</button></div>' +
+        '<button class="cc-restart" onclick="pfAskRestart()">↺ Restart with the quizzes</button><div id="pfRestart"></div>' +
         (c.by && c.by !== n.a ? '<div class="pf-done-hint">Couple profile filled by ' + esc(c.by) + '</div>' : '') +
         '</div>';
     }
