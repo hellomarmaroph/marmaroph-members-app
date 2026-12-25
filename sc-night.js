@@ -282,6 +282,9 @@
     var e = findAns(q.id, today()); var sk = G.skip && G.skip[today()] && G.skip[today()][q.id];
     if (bothOf(e)) return 'both'; if (e && e.a) return 'me'; if (e && e.b) return 'them'; if (sk) return 'skip'; return 'new';
   }
+  function seenQ(id) { return !!(G.seen && G.seen[today()] && G.seen[today()][id]); }
+  function markSeen(id) { G.seen = G.seen || {}; var d = today(); Object.keys(G.seen).forEach(function (k) { if (k < daysAgo(3)) delete G.seen[k]; }); G.seen[d] = G.seen[d] || {}; G.seen[d][id] = 1; save(); }
+  function slotOf(q, i) { return q.sw !== undefined ? q.sw : q.k === 'funny' ? 4 : i; }
   function noteDone() { return !!(G.noteDay && G.noteDay[today()]); }
 
   /* ── styles ── */
@@ -330,6 +333,12 @@
     '.nt-card{height:300px;max-width:340px;margin-top:12px}' +
     '.nt-card .front .fq{font-size:25px}' +
     '.nt-card .back svg{max-width:150px;height:auto}' +
+    '.nt-q.nt-back{background:linear-gradient(150deg,#6b1247 0%,#3b0a24 60%,#1d0612 100%);border-color:rgba(230,185,143,.35)}' +
+    '.nt-back .nb-in{display:flex;align-items:center;gap:14px;padding:4px 2px}' +
+    '.nt-back .nb-t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--gold)}' +
+    '.nt-back .nb-s{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:2px}' +
+    '.nt-back.cur{animation:ntPulse 2.4s ease-in-out infinite}' +
+    '@keyframes ntPulse{0%,100%{box-shadow:0 0 0 3px rgba(230,185,143,.12),0 10px 30px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 6px rgba(230,185,143,.22),0 10px 30px rgba(0,0,0,.3)}}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
     '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
     '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
@@ -419,11 +428,17 @@
       else if (s === 'them') lab = '<div class="st wait">' + esc(G.b) + ' answered · your turn</div>';
       else if (s === 'skip') lab = '<div class="st">Skipped</div>';
       else lab = '';
+      var hid = (s === 'new' || s === 'them') && !seenQ(q.id);
+      if (hid) {
+        h += '<button class="nt-q nt-back' + (i === nextI && !allDone ? ' cur' : '') + '" onclick="ntOpen(' + i + ')"><span class="dot">' + (i + 1) + '</span>' +
+          '<div class="nb-in">' + ic('pillows', 26, '#e6b98f') + '<div><div class="nb-t">Card ' + (i + 1) + '</div><div class="nb-s">' + (i === nextI && !allDone ? 'Tap to turn it' : 'Face down until you get here') + '</div></div></div></button>';
+        return;
+      }
       h += '<button class="nt-q' + (s === 'both' || s === 'skip' ? ' done' : '') + (i === nextI && !allDone ? ' cur' : '') + '" style="--c:' + t.c + '" onclick="ntOpen(' + i + ')">' +
         '<span class="dot">' + (s === 'both' ? '✓' : i + 1) + '</span>' +
         '<div class="tp">' + ic(t.ic, 14, t.c) + esc(t.n) + (q.deep ? ' · deep' : '') + '</div>' +
         '<div class="tq">' + esc(q.q) + '</div>' + lab +
-        (s === 'new' && !N.ci && !N.adopted ? '<span class="sw" onclick="event.stopPropagation();ntSwap(' + (q.sw !== undefined ? q.sw : q.k === 'funny' ? 4 : i) + ')">↻ Swap</span>' : '') + '</button>';
+        '</button>';
     });
     h += '<button class="nt-q note' + (noteDone() ? ' done' : '') + (allDone && !noteDone() ? ' cur' : '') + '" style="--c:#e89ab8" onclick="ntNote()"><span class="dot">' + (noteDone() ? '✓' : '♥') + '</span><div class="tp">' + ic('pillows', 14, '#e89ab8') + 'Pillow note</div><div class="tq">Write something nice to ' + esc(G.b) + '. It waits inside the pillow until 7:00 tomorrow.</div>' + (noteDone() ? '<div class="st ok">✓ Sent</div>' : '') + '</button>';
     h += '</div>';
@@ -493,10 +508,9 @@
         '<div class="fq">' + esc(W.q) + '</div><div class="ffor">' + (W.mood ? 'Tap a number · then a few words' : 'Both answer · no peeking') + '</div><div class="fnum">' + (NI + 1) + ' / ' + NL.length + '</div>' +
         '<div class="orn" style="background:linear-gradient(90deg,' + t.c + ',#e6b98f)"></div></div></div></div>';
       var cd = document.getElementById('ntCard');
-      var seen = (window.__ntSeen = window.__ntSeen || {});
-      if (seen[W.id] || W.a || W.b) cd.classList.add('flip');
+      if (seenQ(W.id) || W.a || W.b) cd.classList.add('flip');
       else { cd.onclick = function () { cd.classList.add('flip'); }; setTimeout(function () { cd.classList.add('flip'); }, 650); }
-      seen[W.id] = 1;
+      markSeen(W.id);
     }
     var how = document.getElementById('wHow');
     if (how) how.innerHTML = '<ol class="steps"><li>Answer on your own, no peeking. Honest, not perfect.</li><li>Type it, or write on paper and snap a photo.</li><li>Both answers open together. Read them out loud, holding hands.</li></ol>';
@@ -511,9 +525,17 @@
     h += '<div class="nt-nav">' + (NI > 0 ? '<button class="btn btn-g" onclick="ntGo(-1)">← Previous</button>' : '') +
       (bothOf(W) ? '<button class="btn btn-p" onclick="ntGo(1)">' + (last ? 'Pillow note ♥' : 'Next question →') + '</button>' :
         '<button class="btn btn-g" onclick="ntSkip()">' + (W.a ? 'Next, while we wait →' : 'Skip this one') + '</button>') + '</div>';
+    var N0 = tonight();
+    if (!W.a && !W.b && !N0.ci && !N0.adopted && !W.mood) h += '<button class="btn btn-g" style="margin-top:8px;font-size:10.5px;padding:10px" onclick="ntAnother()">↻ &nbsp;Draw another card</button>';
     h += '<button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="goTable()">Back to tonight</button></div>';
     var wd = document.getElementById('wDone'); wd.insertAdjacentHTML('afterend', h);
     document.querySelectorAll('#g-write button[onclick="goTable()"]').forEach(function (b) { if (!b.closest('#ntNav')) b.style.display = 'none'; });
+  };
+  window.ntAnother = function () {
+    var q = NL[NI]; if (!q) return;
+    var sl = slotOf(q, NI); G.swaps = G.swaps || {}; var d = today(); G.swaps[d] = G.swaps[d] || {}; G.swaps[d][sl] = (G.swaps[d][sl] || 0) + 1; save();
+    var wq = document.getElementById('wQ'); if (wq) wq.dataset.id = '';
+    ntOpen(NI);
   };
   window.ntReact = function (k) {
     G.react = G.react || {}; var r = G.react[W.id] || []; var i = r.indexOf(k);
