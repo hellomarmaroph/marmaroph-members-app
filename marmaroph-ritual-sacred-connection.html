@@ -387,8 +387,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="4" y="3" width="11" height="15" rx="2"/><path d="M9 21h9a2 2 0 002-2V8"/></svg></div>
       <div class="rtl-step">S4 · Sense</div>
-      <div class="rtl-title">The Pillow Game</div>
-      <div class="rtl-desc">Discover each other's love language and Enneagram type, then play three cards a night. Plus a daily tip or technique to learn together.</div>
+      <div class="rtl-title">Know Each Other</div>
+      <div class="rtl-desc">The card game, built on your profile: one card a night, two papers, read to each other. Plus a daily tip to learn together.</div>
     </div>
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.5c.8-.3 1.6-.5 2.5-.5 2.8 0 5 2.2 5 5"/></svg></div>
@@ -1002,7 +1002,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r4">
   <div class="stage-head"><span class="back-link" onclick="goStep(3)">← Grounding</span><span class="stage-count">4 / 5</span></div>
   <div class="rule-label"><span class="eyebrow" id="s4Eyebrow">S4 · SENSE</span></div>
-  <div class="sec-title">The Pillow Game</div>
+  <div class="sec-title">Know Each Other</div>
   <div class="sec-title-sub">love languages · the Enneagram · three cards</div>
 
   <div class="glass-card game-card" style="text-align:center">
@@ -1544,9 +1544,9 @@ var MINDSETS=[
 ];
 
 var LVL_S4={
-  'A':{eye:'S4 · SENSE · RECONNECT',title:'The Pillow Game',sub:'one thing to learn together'},
-  'B':{eye:'S4 · SENSE · DEEPEN',title:'The Pillow Game',sub:'one thing to learn together'},
-  'C':{eye:'S4 · SENSE · IGNITE',title:'The Pillow Game',sub:'one thing to learn together'}
+  'A':{eye:'S4 · SENSE · RECONNECT',title:'Know Each Other',sub:'one thing to learn together'},
+  'B':{eye:'S4 · SENSE · DEEPEN',title:'Know Each Other',sub:'one thing to learn together'},
+  'C':{eye:'S4 · SENSE · IGNITE',title:'Know Each Other',sub:'one thing to learn together'}
 };
 
 function renderLesson(){
@@ -2182,6 +2182,7 @@ function syncNow(){
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
     renderCoupleCards();
+    try{if(window.cpfRefresh)cpfRefresh();}catch(e){}
     try{if(window.miRefresh&&document.getElementById('s-r4').classList.contains('active'))miRefresh();if(g2.mirror&&g2.mirror.a&&g2.mirror.b&&document.getElementById('s-mirror')&&document.getElementById('s-mirror').classList.contains('active')&&window.miOpen)miOpen();}catch(e){}
   }).catch(function(e){if(String(e.message).indexOf('unauthorized')>-1||String(e.message).indexOf('not found')>-1){/* link removed */}});
 }
@@ -2315,5 +2316,7 @@ function openSistersCircle(){
 <script src="sc-viz.js"></script>
 <script src="sc-viz-ritual.js"></script>
 <script src="sc-mirror.js"></script>
+<script src="sc-game-cards.js"></script>
+<script src="sc-profile.js"></script>
 </body>
 </html>

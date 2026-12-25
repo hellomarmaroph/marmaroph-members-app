@@ -240,6 +240,7 @@ function stageInfo() { return G.stage && STAGES[G.stage.l] ? STAGES[G.stage.l] :
 function livesTogether() { return G.stage && (G.stage.home === 'home' || G.stage.home === 'new'); }
 function isLD() { return G.stage && G.stage.home === 'ld'; }
 function startStage(from) {
+  if (!from && window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'scNeedProfile' }, '*'); return; } catch (e) {} }
   stFrom = from || null; stIdx = 0; stAns = {};
   show('g-stage');
   document.getElementById('stResult').style.display = 'none';
@@ -555,3 +556,19 @@ if (window.SCV) {
     });
   };
 }
+
+/* Opened from the ritual's profile (?profile=lang): run only the love-language quiz, then hand back. */
+(function () {
+  var mode = /[?&]profile=lang\b/.test(location.search);
+  if (!mode) return;
+  var _n = nextProfileStep;
+  nextProfileStep = function () {
+    var L = linked();
+    if (!G.a || !G.b) return _n();
+    if (!G.lang.a && !G.skipA) return startQuiz('a');
+    if (!L && !G.lang.b && !G.skipB) return startQuiz('b');
+    try { parent.postMessage({ type: 'scLangDone', lang: G.lang }, '*'); } catch (e) {}
+  };
+  if (G.lang && G.lang.a) { G.lang.a = null; G.skipA = false; }
+  if (G.lang && G.lang.b && !linked()) { G.lang.b = null; G.skipB = false; }
+})();
