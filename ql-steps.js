@@ -13,18 +13,18 @@ function stmtRows(){var lm=lastMonth(),S=Q.stmts||[],R=[];
   (Q.methods||[]).forEach(function(m){if(m.kind!=='credit')return;var st=S.filter(function(x){return x.pm===m.id&&(x.to||'')>=lm.s}).sort(function(a,b){return (a.to||'')<(b.to||'')?1:-1})[0];R.push({i:'💳',n:m.name,ok:!!st,st:st})});
   var b=S.filter(function(x){return (x.type==='bank'||(!x.pm&&x.type!=='credit'))&&(x.to||'')>=lm.s}).sort(function(a,c){return (a.to||'')<(c.to||'')?1:-1})[0];
   R.push({i:'🏦',n:'Bank account',ok:!!b,st:b});return R}
-function goalHow(L){return {1:'Your one goal this year: <b>debt-free</b>. List every debt below: card, loan, buy-now-pay-later. Your plan gives you the date.',
-  2:'Your short-term goal: an <b>emergency fund</b> of 6 months of salary, safe in savings. If you like, add <b>one medium goal</b> (1 to 5 years).',
-  3:'Write your <b>medium goal</b> (a dream in 1 to 5 years) and your <b>long-term goal</b> (5 years and more). Your money is shared between them.',
-  4:'Set your <b>long-term goal</b>: freedom, about 25 times what you spend in a year. Add medium goals for the dreams on the way.'}[L]}
+function goalHow(L){return {1:'Your one goal: <b>be debt-free</b>. Add your debts and you get your date.',
+  2:'Your goal: an <b>emergency fund</b> of 6 months of salary. One medium goal is optional.',
+  3:'Write <b>one dream</b> (1 to 5 years) and <b>one long-term goal</b> (5+ years).',
+  4:'Set your <b>freedom goal</b>: 25 times what you spend in a year.'}[L]}
 var STEP={
   goal:{n:1,t:'Your goal',how:function(){return goalHow(Q.level||1)},done:function(){var L=Q.level||1,G=Q.goals||[];
     if(L<=1)return (Q.debts||[]).length>0;if(L===2)return cushionTarget()>0;if(L===3)return G.some(function(g){return g.term==='medium'})&&G.some(function(g){return g.term==='long'});return G.some(function(g){return g.term==='long'})}},
-  plan:{n:2,t:'Your income',how:function(){return 'Add your <b>salary</b> after tax and say if it\u2019s <b>fixed</b> (the same every month) or <b>variable</b> (it changes). Then add <b>every other source</b>: rent, freelance, a side business, a yearly bonus.'},
+  plan:{n:2,t:'Your income',how:function(){return 'Add your <b>salary</b> after tax: <b>fixed</b> or <b>variable</b>. Then any <b>other income</b>.'},
     done:function(){return +Q.baseIncome>0||(Q.incomes||Q.incomeSources||[]).length>0}},
-  spend:{n:3,t:'Your spending',how:function(){return '<b>Daily:</b> each purchase comes in from your wallet as it happens, or tap ＋.<br><b>Monthly:</b> add each credit card statement and your bank statement. They\u2019re checked against your daily spending, so nothing is missed.'},
+  spend:{n:3,t:'Your spending',how:function(){return '<b>Daily:</b> purchases arrive from your wallet, or tap ＋. <b>Monthly:</b> add your card and bank statements.'},
     done:function(){return txM(mk()).length>0&&stmtRows().every(function(r){return r.ok})}},
-  month:{n:4,t:'Sort it',how:function(){return 'Give each expense its <b>category</b>: Need, Makes me happy, Show-off or Autopilot. Then its <b>subcategory</b>: groceries, bills &amp; housing, transport, travel, clothes, health &amp; fitness, personal care, education\u2026 Groceries and bills are always Need.'},
+  month:{n:4,t:'Sort it',how:function(){return 'Give each expense its <b>category</b> and <b>subcategory</b>. Groceries and bills are always Need.'},
     done:function(){var T=txM(mk());return T.length>0&&T.every(function(t){return !!t.type})}}};
 function status(k){try{return STEP[k].done()}catch(e){return false}}
 var css='.st-head{margin:14px 0 6px;padding:16px;border-radius:20px;border:1px solid transparent;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) padding-box,linear-gradient(150deg,rgba(246,227,173,.5),rgba(255,255,255,.05) 50%,rgba(212,174,94,.3)) border-box;animation:stIn .45s both}'+
@@ -55,9 +55,32 @@ function paintStmts(){var el=document.getElementById('stmtStatus');if(!el)return
     ((Q.methods||[]).some(function(m){return m.kind==='credit'})?'':'<div class="subtext" style="font-size:11px;margin:8px 0 0">Add your credit cards (＋ Card or account) and each one gets its own line here.</div>')+
     '<div class="row-btns" style="margin:12px 0 0"><button class="btn btn-primary" onclick="showView(\'v-import\')">'+(got<R.length?'＋ Add '+lm.n+'\u2019s statements':'＋ Add a statement')+'</button>'+((Q.methods||[]).some(function(m){return m.kind==='credit'})?'':'<button class="btn btn-ghost" onclick="openPm()">＋ Card or account</button>')+'</div>'+
     '<div class="subtext" style="font-size:10.5px;margin:8px 0 0">Every purchase on them is matched with your daily spending. What you missed is added, ready to sort.</div>'}
+
+/* ── simple structure: each tab shows only what you do there; the rest waits in drawers ── */
+var DRAW={goal:[['road','How you get there','your level\u2019s 3 steps',['apRoad']],['money','Your money each month','what goes to your goal',['suggestBox']],['tools',function(){return {1:'Your debts',2:'Your savings',3:'Your investments',4:'Your investments'}[Q.level||1]},function(){return {1:'balance, rate and minimum of each',2:'where your fund is kept',3:'what you own, and the mix',4:'what you own, and the mix'}[Q.level||1]},['levelTools'],function(){return (Q.level||1)<=1&&!(Q.debts||[]).length}]],
+  plan:[['acct','Your accounts','cards, savings and debts in one place',['acctBox']],['rent','Rent check','how much of your income rent should be',['rentCheck']],['big','Big expense check','before a big buy',['bigBox']],['nums','Your numbers','spending, savings rate and your ritual length',['planHere']]],
+  spend:[['start','Your starting picture','from your first statements',['mtStart']],['wal','Connect your wallet','purchases arrive by themselves',['walletBox','addBox']],['meth','By card, debit and cash','where each purchase was paid',['byMethod']],['cards','Card dates','cut-off, payment day and total due',['cardDates']]],
+  month:[['cat','By category','every subcategory, biggest first',['catBreak']],['glance','Your month at a glance','everything your level tracks',['fcPlan']],['nums2','This month\u2019s numbers','income, spending, saved',['monthGrid']],['rec','Recurring charges','subscriptions to keep or trim',['recurBox','cutCard']],['bills','Bills ahead','the next 30 days',['billsBox']]]};
+var css2='.more{margin:10px 0 0;border-radius:18px;border:1px solid rgba(246,227,173,.16);background:rgba(255,255,255,.03);overflow:hidden}.more>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}.more>summary::-webkit-details-marker{display:none}'+
+ '.more>summary b{display:block;font:600 13px Montserrat,sans-serif;color:#fff}.more>summary small{display:block;font-size:10.5px;color:rgba(255,255,255,.5);margin-top:2px}.more>summary .ch{margin-left:auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(246,227,173,.1);color:#f3dfa6;transition:transform .3s}'+
+ '.more[open]>summary .ch{transform:rotate(90deg)}.more-b{padding:0 10px 12px;animation:stIn .35s both}.more-b>.glass,.more-b>div{margin-top:0}.more-b .ap-h{display:none}'+
+ '.fb-more>summary{list-style:none;cursor:pointer;margin-top:12px;font:600 10.5px Montserrat,sans-serif;letter-spacing:.06em;color:#f3dfa6;display:flex;gap:6px;align-items:center}.fb-more>summary::-webkit-details-marker{display:none}.fb-more>summary span{transition:transform .3s}.fb-more[open]>summary span{transform:rotate(90deg)}'+
+ '#sortCta{margin-top:10px}.ap-p .ap-h+.more{margin-top:4px}#fcPlan .tk-hd{display:none}';
+var st2=document.createElement('style');st2.textContent=css2;document.head.appendChild(st2);
+function tidy(){var fb=document.getElementById('freeBar');if(fb&&!fb.querySelector('details.fb-more')){var a=fb.querySelector('.fb-today'),h=fb.querySelector('.fb-how');if(a||h){var d=document.createElement('details');d.className='fb-more';
+    d.innerHTML='<summary>How it\u2019s worked out <span>›</span></summary>';var first=a||h;fb.insertBefore(d,first);var n=first;while(n){var nx=n.nextSibling;d.appendChild(n);n=nx}}}
+  var mp=document.querySelector('.ap-p[data-p="month"]'),sc=document.getElementById('sortCta'),hd=mp&&mp.querySelector('.st-head');if(sc&&hd&&hd.nextElementSibling!==sc)hd.after(sc)}
+function organize(){tidy();ORDER.forEach(function(k){var pane=document.querySelector('.ap-p[data-p="'+k+'"]');if(!pane)return;var nx=pane.querySelector('.st-next');
+  (DRAW[k]||[]).forEach(function(d){var id='dr_'+d[0],dr=document.getElementById(id),t=typeof d[1]==='function'?d[1]():d[1],sb=typeof d[2]==='function'?d[2]():d[2];
+    if(!dr){dr=document.createElement('details');dr.className='more';dr.id=id;dr.innerHTML='<summary><span><b></b><small></small></span><span class="ch">›</span></summary><div class="more-b"></div>';pane.insertBefore(dr,nx);
+      if(d[4]&&d[4]())dr.open=true}
+    dr.querySelector('summary b').textContent=t;dr.querySelector('summary small').textContent=sb;
+    var body=dr.querySelector('.more-b');d[3].forEach(function(eid){var e=document.getElementById(eid);if(!e||e.parentNode===body)return;
+      var pv=e.previousElementSibling;if(pv&&pv.classList.contains('ap-h')&&!pv.querySelector('.st-pill,#monthLabel'))pv.style.display='none';body.appendChild(e)});
+    var any=d[3].some(function(eid){var e=document.getElementById(eid);return e&&e.innerHTML.trim()&&!e.classList.contains('hide')});dr.style.display=any?'':'none'})})}
 /* a jump goes to the tab that really holds the section */
-var _j=window.apJump;window.apJump=function(t,id){var e=id&&document.getElementById(id),p=e&&e.closest('.ap-p');_j(p?p.getAttribute('data-p'):t,id)};
+var _j=window.apJump;window.apJump=function(t,id){var e=id&&document.getElementById(id),p=e&&e.closest('.ap-p'),dr=e&&e.closest('details.more');if(dr)dr.open=true;_j(p?p.getAttribute('data-p'):t,id)};
 var _t=window.apTab;window.apTab=function(t){_t.apply(this,arguments);paintHeads()};
-var _h=window.renderHome;window.renderHome=function(){_h.apply(this,arguments);try{paintHeads();paintStmts()}catch(e){console.error(e)}};
+var _h=window.renderHome;window.renderHome=function(){_h.apply(this,arguments);try{paintHeads();paintStmts();organize()}catch(e){console.error(e)}};
 try{if(window.Q)renderHome()}catch(e){}
 })();
