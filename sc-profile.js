@@ -77,6 +77,11 @@
     '.pc-row i{font-size:10.5px;color:rgba(255,255,255,.45)}.pc-row button{all:unset;cursor:pointer;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);padding:5px 9px;border-radius:12px;margin-top:2px}' +
     '.pc-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3)}' +
     '.cc-link{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:10px 0;border-radius:12px;background:rgba(230,185,143,.08);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#f3d9a4}' +
+    '.pc-own{position:absolute;top:8px;left:10px;font-size:7px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold)}.pf-lbl{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:10px 0 4px}' +
+    '.pf-whos{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:11.5px;color:rgba(255,255,255,.7)}.pf-whos b{color:#fff;font-weight:600}.pf-whos button{all:unset;cursor:pointer;margin-left:auto;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#f3d9a4}' +
+    '.cc-restart{all:unset;cursor:pointer;display:block;width:100%;text-align:center;margin-top:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}.cc-restart:hover{color:#f3d9a4}' +
+    '.cc-confirm{margin-top:10px;padding:14px;border-radius:14px;background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.25);text-align:center}.cc-confirm b{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:500;color:#fff}.cc-confirm p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.65);margin:6px 0 10px}' +
+    '.cc-cbtn{display:flex;gap:8px}.cc-cbtn button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.15)}.cc-cbtn .ok{color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);border:none}' +
     '.cc-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}.cc-edit span{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35)}.cc-edit button{all:unset;cursor:pointer;font-size:9.5px;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}' +
     '@media (prefers-reduced-motion:reduce){.pf-in,.pf-tile{opacity:1;animation:none}.pf-spin,.pf-pulse{animation:none}}';
   document.head.appendChild(css2);
@@ -99,6 +104,7 @@
   function body(h) { document.getElementById('pfBody').innerHTML = h; window.scrollTo(0, 0); }
   window.pfBack = function () { if (P.back === 's4') goStep(4); else pfHome(); };
   window.pfOpen = function (from) {
+    var g0 = gs(); if ((!realName(g0.a) || !realName(g0.b)) && !status().linked) { pfHome(); setTimeout(pfNames, 200); return; }
     var a0 = (gs().stage && gs().stage.ans) ? JSON.parse(JSON.stringify(gs().stage.ans)) : {}, c = chk();
     ['c1', 'c2', 'c3'].forEach(function (k, i) { var v = c[k] || (k === 'c1' ? curPath() : ''); var idx = ['A', 'B', 'C'].indexOf(v); if (idx > -1) a0[k] = idx; });
     P = { i: 0, ans: a0, back: from || 's-home' };
@@ -128,7 +134,10 @@
   function pfDone() {
     var c = { c1: 'ABC'[P.ans.c1] || 'B', c2: 'ABC'[P.ans.c2] || 'B', c3: 'ABC'[P.ans.c3] || 'B', by: names().a, at: Date.now() };
     try { localStorage.setItem('sc_check', JSON.stringify(c)); } catch (e) {}
-    try { if (window.S) { window.S.path = c.c1; if (typeof sv === 'function') sv(); } else localStorage.setItem('sc_p', c.c1); } catch (e) {}
+    var locked = !canRestart() && curPath(); if (locked) c.c1 = curPath();
+    try { localStorage.setItem('sc_check', JSON.stringify(c)); } catch (e) {}
+    if (!locked) { try { if (window.S) { window.S.path = c.c1; if (typeof sv === 'function') sv(); } else localStorage.setItem('sc_p', c.c1); } catch (e) {} }
+    P.locked = locked;
     var g = gs(), old = g.stage ? g.stage.l : 0, r = stageOf({ time: P.ans.time, home: P.ans.home, bond: P.ans.bond });
     g.stage = { l: r.l, home: r.home, ans: r.ans, at: Date.now(), checkedAt: (g.nights || []).length };
     g.stageLog = g.stageLog || []; if (old !== r.l) { var d = new Date(); g.stageLog.push({ l: r.l, d: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) }); }
@@ -166,7 +175,7 @@
       '<div class="pf-steps pf-in" style="animation-delay:.25s">' + steps + '</div>' +
       '<div class="pf-tip" id="pfStageTip">' + esc(Sx.about) + '</div>' +
       '<div class="pf-tiles">' + tiles + '</div><div class="pf-tip" id="pfTileTip">Tap an answer to see why it matters.</div>' +
-      '<div class="pf-path pf-in" style="animation-delay:.9s"><div class="pf-letter">' + p + '</div><div><div class="pf-pk">Your path</div><div class="pf-pn">' + PATHN[p] + '</div><div class="pf-pd">' + esc(PATHFOCUS[p]) + '</div></div></div>' +
+      '<div class="pf-path pf-in" style="animation-delay:.9s"><div class="pf-letter">' + p + '</div><div><div class="pf-pk">Your path</div><div class="pf-pn">' + PATHN[p] + '</div><div class="pf-pd">' + esc(PATHFOCUS[p]) + (P.locked ? ' Your path stays the same after your first two days, so your ritual isn\'t broken.' : '') + '</div></div></div>' +
       (pd.m ? '<div class="pf-marmi pf-in" style="animation-delay:1s"><span>Marmi says</span>' + esc(pd.m) + '</div>' : '') +
       '<div class="pf-games pf-in" style="animation-delay:1.1s"><div class="pf-pk" style="margin-bottom:8px">What this changes</div>' +
       '<div>' + ic('sparkle', 16) + '<span><b>' + stageCards().length + ' cards</b> made for ' + Sx.n + ' join your deck</span></div>' +
@@ -223,8 +232,49 @@
       (l && l.p ? '<p>' + ic(LICO[l.p], 13) + ' ' + LTIP[l.p] + '</p>' : '') +
       (m && m.self && T[m.self] ? '<p>' + ic('compass', 13) + ' ' + esc(T[m.self].love) + '</p>' : '') +
       (!(l && l.p) && !(m && m.self) ? '<p style="opacity:.6">Finish the quizzes to see this.</p>' : '');
-    return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div><div class="pc-nm">' + esc(nm) + '</div>' + typeRow + langRow + '<div class="pc-hint">tap to flip</div></div><div class="pc-b">' + back + '</div></div></div>';
+    return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-own">' + (mine ? 'You' : 'Partner') + '</div><div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div><div class="pc-nm">' + esc(nm) + '</div>' + typeRow + langRow + '<div class="pc-hint">tap to flip</div></div><div class="pc-b">' + back + '</div></div></div>';
   }
+  function canRestart() { try { return (typeof daysDone === 'function' ? daysDone() : 0) <= 1; } catch (e) { return true; } }
+  window.pfAskRestart = function () {
+    var box = document.getElementById('pfRestart'); if (!box) return;
+    var n = names(), st = status();
+    if (!canRestart()) {
+      box.innerHTML = '<div class="cc-confirm"><b>Restart is closed</b><p>You can restart the quizzes during your first two days. After that, your ritual is already built on your answers, and restarting would break your progress. You can still edit each quiz with the buttons above.</p><div class="cc-cbtn"><button onclick="document.getElementById(\'pfRestart\').innerHTML=\'\'">OK</button></div></div>';
+      return;
+    }
+    box.innerHTML = '<div class="cc-confirm"><b>Start the three quizzes again?</b><p>Your ritual will be rebuilt on your new answers: your path, your cards and your tips. This clears your couple profile, ' + (st.linked ? 'your Enneagram type and guess, and your love language and guess. ' + esc(n.b) + '\'s own answers stay until ' + esc(n.b) + ' restarts too.' : 'both Enneagram types and guesses, and both love languages and guesses.') + ' Your ritual days and notes are kept. You can restart during your first two days only.</p>' +
+      '<div class="cc-cbtn"><button class="ok" onclick="pfRestart()">Yes, restart</button><button onclick="document.getElementById(\'pfRestart\').innerHTML=\'\'">Cancel</button></div></div>';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  window.pfRestart = function () {
+    var g = gs(), st = status(), now = Date.now();
+    g.stage = null; g.stageResetAt = now;
+    g.mirror = g.mirror || {}; g.ennea = g.ennea || { a: null, b: null }; g.lang = g.lang || { a: null, b: null };
+    g.mirror.a = null; g.ennea.a = null; g.lang.a = null; g.skipA = false;
+    if (!st.linked) { g.mirror.b = null; g.ennea.b = null; g.lang.b = null; g.skipB = false; }
+    save(g);
+    try { localStorage.removeItem('sc_check'); localStorage.setItem('sc_check_reset', String(now)); } catch (e) {}
+    try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
+    homeCard();
+    setTimeout(function () { var c = document.getElementById('cpfWrap'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  };
+  function realName(x) { return x && x !== 'You' && x !== 'Partner' && x !== 'your partner'; }
+  window.pfNames = function () {
+    var box = document.getElementById('pfRestart') || document.getElementById('pfNamesBox'); var g = gs();
+    var h = '<div class="cc-confirm" style="text-align:left"><b>Who\'s who</b><p>This is your profile. Write your own name first, then your partner\'s.</p>' +
+      '<label class="pf-lbl">You (this profile is yours)</label><input class="finp" id="pfNA" maxlength="20" value="' + esc(realName(g.a) ? g.a : (typeof myName === 'function' ? myName() : '')) + '" placeholder="Your name">' +
+      '<label class="pf-lbl">Your partner</label><input class="finp" id="pfNB" maxlength="20" value="' + esc(realName(g.b) ? g.b : '') + '" placeholder="Your partner\'s name"' + (status().linked ? ' disabled' : '') + '>' +
+      '<div class="cc-cbtn" style="margin-top:12px"><button class="ok" onclick="pfSaveNames()">Save</button>' + (realName(g.a) && realName(g.b) ? '<button onclick="this.closest(\'.cc-confirm\').remove()">Cancel</button>' : '') + '</div></div>';
+    if (box) { box.innerHTML = h; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  };
+  window.pfSaveNames = function () {
+    var a = (document.getElementById('pfNA').value || '').trim(), b = (document.getElementById('pfNB').value || '').trim();
+    if (!a) { document.getElementById('pfNA').focus(); return; }
+    var g = gs(); g.a = a; if (b && !status().linked) g.b = b; save(g);
+    try { var c = typeof coupleGet === 'function' && coupleGet(); if (c) { c.myName = a; coupleSet(c); } } catch (e) {}
+    try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
+    homeCard();
+  };
   function homeCard() {
     hideOldCheck();
     var host = document.getElementById('quizWrap'); if (!host) return;
@@ -238,8 +288,11 @@
         '<div><b>1</b><span>Couple profile</span><i>together · 6 questions</i></div>' +
         '<div><b>2</b><span>Who you are</span><i>each alone · sealed</i></div>' +
         '<div><b>3</b><span>Love languages</span><i>each · 10 choices</i></div></div>' +
-        '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfOpen()">Start with our couple profile</button>' +
-        (st.whoA || st.whoB || st.langA || st.langB ? '<div class="pf-done-hint">' + (st.whoB || st.langB ? esc(n.b) + ' has already started ✓' : '') + '</div>' : '') + '</div>';
+        (realName(gs().a) && realName(gs().b) ? '<div class="pf-whos">' + ic('closer', 14) + '<span>You: <b>' + esc(n.a) + '</b> · Partner: <b>' + esc(n.b) + '</b></span><button onclick="pfNames()">Change</button></div>' +
+          '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfOpen()">Start with our couple profile</button>' :
+          '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfNames()">First, who\'s who</button>') +
+        '<div id="pfNamesBox"></div>' +
+        (st.whoA || st.whoB || st.langA || st.langB ? '<div class="pf-done-hint">' + (st.whoB || st.langB ? esc(n.b) + ' has already started ✓' : '') + '</div><button class="cc-restart" onclick="pfAskRestart()">↺ Restart with the quizzes</button><div id="pfRestart"></div>' : '') + '</div>';
     } else {
       var Sx = STAGES[g.stage.l], ans = ansText(g.stage);
       h = '<div class="cpf cc" id="cpfHome">' +
@@ -252,7 +305,8 @@
         '<div class="cc-people">' + personTile('a') + '<div class="cc-heart">' + ic('heart', 18, '#e89ab8') + '</div>' + personTile('b') + '</div>' +
         (st.who ? '<button class="cc-link" onclick="miOpen()">' + ic('compass', 13) + 'Open your mirror: how you see each other</button>' : '') +
         ((g.lang && g.lang.a && g.lang.a.guess && g.lang.b && g.lang.b.guess) ? '<button class="cc-link" onclick="llOpen()">' + ic('heart', 13) + 'How you love each other: did you guess right?</button>' : '') +
-        '<div class="cc-edit"><span>Edit</span><button onclick="pfOpen()">Couple profile</button><button onclick="miOpen()">Who you are</button><button onclick="pfLang()">Love languages</button></div>' +
+        '<div class="cc-edit"><span>Edit</span><button onclick="pfNames()">Names</button><button onclick="pfOpen()">Couple profile</button><button onclick="miOpen()">Who you are</button><button onclick="pfLang()">Love languages</button></div>' +
+        '<button class="cc-restart" onclick="pfAskRestart()">↺ Restart with the quizzes</button><div id="pfRestart"></div>' +
         (c.by && c.by !== n.a ? '<div class="pf-done-hint">Couple profile filled by ' + esc(c.by) + '</div>' : '') +
         '</div>';
     }

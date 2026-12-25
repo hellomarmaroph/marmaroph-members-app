@@ -98,19 +98,21 @@
     body(PAGES[i]() + '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="llPage(' + (i + 1) + ')">' + (i < PAGES.length - 1 ? 'Next' : 'Start: my love language') + '</button>' +
       (i ? '<button class="btn btn-ghost" style="width:100%;margin-top:8px;font-size:11px" onclick="llPage(' + (i - 1) + ')">Back</button>' : ''));
   }
-  window.llPage = function (i) { if (i >= PAGES.length) { F.i = 0; F.score = {}; F.tie = null; return quiz(); } page(i); };
+  window.llPage = function (i) { if (i >= PAGES.length) { F.i = 0; F.score = {}; F.tie = null; F.hist = []; return quiz(); } page(i); };
 
   function quiz() {
     var q = QZ[F.i];
     body('<div class="ll-tag">Step 1 · ' + esc(who()) + '\'s own love language · ' + (F.i + 1) + ' of ' + QZ.length + '</div>' +
       '<div class="qbar" style="margin-top:10px"><i style="width:' + (F.i / QZ.length * 100) + '%"></i></div>' +
       '<div class="ll-title" style="font-size:26px;margin-top:14px">Which would make you feel more loved?</div>' +
-      '<div class="ll-pair"><button onclick="llPick(0,this)">' + esc(q[0][1]) + '</button><div class="ll-or">or</div><button onclick="llPick(1,this)">' + esc(q[1][1]) + '</button></div>');
+      '<div class="ll-pair"><button onclick="llPick(0,this)">' + esc(q[0][1]) + '</button><div class="ll-or">or</div><button onclick="llPick(1,this)">' + esc(q[1][1]) + '</button></div>' +
+      '<button class="btn btn-ghost" style="width:100%;margin-top:14px;font-size:11px" onclick="llBack()">← Previous</button>');
   }
   window.llPick = function (k, el) {
-    el.classList.add('on'); var key = QZ[F.i][k][0]; F.score[key] = (F.score[key] || 0) + 1;
+    el.classList.add('on'); var key = QZ[F.i][k][0]; F.score[key] = (F.score[key] || 0) + 1; (F.hist = F.hist || []).push(key);
     setTimeout(function () { F.i++; if (F.i < QZ.length) quiz(); else result(); }, 240);
   };
+  window.llBack = function () { F.hist = F.hist || []; if (!F.hist.length) return page(PAGES.length - 1); var key = F.hist.pop(); F.score[key]--; F.i = F.hist.length; F.tie = null; quiz(); };
   function result() {
     LK.forEach(function (k) { F.score[k] = F.score[k] || 0; });
     var order = LK.slice().sort(function (x, y) { return F.score[y] - F.score[x] || (F.tie === y) - (F.tie === x); });
@@ -136,8 +138,10 @@
     var p = esc(other());
     body('<div class="ll-tag">Step 2 · Your guess about ' + p + '</div><div class="ll-title">Which one do you think is ' + p + '\'s love language?</div>' +
       '<p class="ll-sub">Think about what makes ' + p + ' light up, and what ' + p + ' complains about most. ' + p + ' takes the quiz separately, then you compare.</p>' +
+      '<button class="btn btn-ghost" style="width:auto;padding:8px 14px;font-size:10.5px;margin:12px 0 0" onclick="llBackToResult()">← Back to my result</button>' +
       '<div class="ll-five">' + LK.map(function (k) { return '<button onclick="llChooseGuess(\'' + k + '\',this)"><span class="ll-ico">' + ic(LL[k].ic, 20, LL[k].c) + '</span><div><b>' + LL[k].n + '</b><span>' + LL[k].what + '</span></div></button>'; }).join('') + '</div>');
   };
+  window.llBackToResult = function () { result(); };
   window.llChooseGuess = function (k, el) {
     el.classList.add('on');
     setTimeout(function () {
