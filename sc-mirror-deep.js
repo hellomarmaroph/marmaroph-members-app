@@ -69,7 +69,7 @@
     '.mi-scene{margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(243,217,164,.1),rgba(232,154,184,.05));border:1px solid rgba(230,185,143,.25);text-align:center}' +
     '.mi-scene span{display:block;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}.mi-scene b{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;font-weight:400;color:#fff;margin-top:4px}' +
     '.mi-sq{font-family:"Cormorant Garamond",serif;font-size:19px;color:#fff;text-align:center;margin:14px 0 4px}' +
-    '.mi-match{display:inline-block;font-size:8px;letter-spacing:.12em;font-weight:700;color:#2a0717;background:var(--gold);border-radius:10px;padding:3px 7px;margin-left:auto}' +
+    '.mi-mtag{display:inline-block;font-size:8px;letter-spacing:.12em;font-weight:700;color:#2a0717;background:var(--gold);border-radius:10px;padding:3px 7px;margin-left:auto}' +
     '.mi-tabs{display:flex;gap:4px;margin:4px 0 10px;background:rgba(255,255,255,.04);border-radius:10px;padding:3px}.mi-tabs button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.5);padding:7px 0;border-radius:8px}.mi-tabs button.on{background:rgba(230,185,143,.16);color:#f3d9a4}' +
     '.mi-tp{display:none}.mi-tp.on{display:block;animation:miIn .35s ease both}@keyframes miIn{from{opacity:0;transform:translateY(4px)}}' +
     '.mi-life{display:grid;gap:8px}.mi-life div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.035)}.mi-life span{display:block;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3px}';
@@ -160,6 +160,7 @@
 
   /* ── 3. Rich type list, ranked by the situations ── */
   function showTypes() {
+    window.__miScore = st.score; window.__miShowTypes = showTypes;
     var f = window.__miState; if (f) { f.tri = null; }
     var order = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(function (a, b) { return (st.score[b] || 0) - (st.score[a] || 0); });
     var hasScore = Object.keys(st.score).length > 0, top = hasScore ? order.slice(0, 3) : [];
@@ -184,4 +185,45 @@
     var bar = document.getElementById('mt' + k); bar.querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('on', j === i); });
     document.querySelectorAll('.mi-tp[data-t="' + k + '"]').forEach(function (p, j) { p.classList.toggle('on', j === i); });
   };
+})();
+
+/* ── Wings: the neighbour type that colours the main one ── */
+(function () {
+  if (!window.miChoose || !window.SC_TYPES) return;
+  var WING = { 1: 'principled', 2: 'warm', 3: 'driven', 4: 'deep', 5: 'thoughtful', 6: 'loyal', 7: 'playful', 8: 'bold', 9: 'easygoing' };
+  var WD = {
+    1: 'More principled and self-controlled: high standards, a sense of what is right.', 2: 'Warmer and more giving: tuned in to people and their needs.',
+    3: 'More driven and polished: goal-focused, adaptable, likes to shine.', 4: 'Deeper and more creative: feeling-led, drawn to beauty and meaning.',
+    5: 'More thoughtful and private: curious, needs time to think and recharge.', 6: 'More loyal and careful: cautious, committed, thinks ahead.',
+    7: 'More playful and curious: optimistic, social, loves new things.', 8: 'Bolder and more direct: confident, protective, says what they think.',
+    9: 'More easygoing and gentle: calm, accepting, keeps the peace.'
+  };
+  window.SC_WING = WING;
+  function nb(n) { return [n === 1 ? 9 : n - 1, n === 9 ? 1 : n + 1]; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function names() { var g; try { g = JSON.parse(localStorage.getItem('scg_state') || '{}'); } catch (e) { g = {}; } return { a: g.a || 'You', b: g.b || 'your partner' }; }
+  var T = SC_TYPES, _choose = window.miChoose;
+  window.miChoose = function (n) {
+    var F = window.__miState, guess = F && F.step === 'guess';
+    var sc = window.__miScore || {}, ws = nb(n), hint = (sc[ws[0]] || 0) === (sc[ws[1]] || 0) ? 0 : ((sc[ws[0]] || 0) > (sc[ws[1]] || 0) ? ws[0] : ws[1]);
+    var also = Object.keys(sc).map(Number).filter(function (k) { return k !== n && sc[k] > 0; }).sort(function (a, b) { return sc[b] - sc[a]; }).slice(0, 2);
+    window.__miPending = { n: n, also: guess ? [] : also };
+    var who = (F && F.who === 'b') ? names().a : names().b, other = esc(who);
+    var h = '<div class="mi-tag">' + (guess ? 'Step 2 · Your guess about ' + other : 'Step 1 · You') + ' · wing</div>' +
+      '<div style="display:flex;justify-content:center;margin-top:14px"><div class="mi-num" style="width:58px;height:58px;font-size:30px">' + n + '</div></div>' +
+      '<div class="mi-title" style="font-size:26px;margin-top:8px">' + (guess ? other + ' is ' : 'You are ') + T[n].n + '</div>' +
+      '<p class="mi-sub">Most people lean towards one of the two types next to their own on the circle. That neighbour is the <b style="color:#fff">wing</b>: it colours the main type. Which one sounds more like ' + (guess ? other : 'you') + '?</p>' +
+      ws.map(function (w) { return '<button class="mi-opt" onclick="miWing(' + w + ',this)"><b>' + n + 'w' + w + ' · ' + T[n].n.replace('The ', '') + ' with a ' + WING[w] + ' wing' + (w === hint ? ' <span class="mi-mtag" style="vertical-align:2px">YOUR ANSWERS</span>' : '') + '</b><span>' + esc(WD[w]) + '</span></button>'; }).join('') +
+      '<button class="mi-opt" onclick="miWing(0,this)"><b>Not sure</b><span>Both feel the same, or neither. You can change it later.</span></button>' +
+      (!guess && also.length ? '<div class="mi-match" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);margin-top:12px"><b>Also strong in your answers</b><br>' + also.map(function (k) { return k + ' · ' + T[k].n; }).join('<br>') + '<br><span style="opacity:.7">These are the next types you lean on. Everyone has a bit of all nine.</span></div>' : '') +
+      '<button class="btn btn-ghost" style="width:100%;margin-top:12px;font-size:11px" onclick="miBackToTypes()">← Back to the types</button>';
+    document.getElementById('miBody').innerHTML = h; window.scrollTo(0, 0);
+  };
+  window.miWing = function (w, el) {
+    if (el) el.classList.add('on');
+    var F = window.__miState, p = window.__miPending || {};
+    if (F) { if (F.step === 'guess') F.guessWing = w; else { F.selfWing = w; F.also = p.also || []; } }
+    setTimeout(function () { _choose(p.n); }, 220);
+  };
+  window.miBackToTypes = function () { if (window.__miShowTypes) window.__miShowTypes(); };
 })();
