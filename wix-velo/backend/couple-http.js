@@ -305,3 +305,68 @@ export async function get_coupleAnswers(request) {
     return reply(ok, { list });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
+
+// ─────────────────────────────────────────────────────────────
+// Couple diagnosis: where the two of you match and what to work on.
+//   POST coupleDiagnosis {code, token, profile, refresh?} -> {at, strengths:[], work:[], summary, focus}
+// Built on the studies the Sacred Connection ritual uses. Cached for 20 hours.
+// ─────────────────────────────────────────────────────────────
+const DIAG_SYSTEM = `You write a short, warm "couple diagnosis" for the Marmaroph Sacred Connection ritual.
+Use ONLY these sources, and name the one each point rests on:
+- Gary Chapman, The 5 Love Languages (love languages, giving love in your own language)
+- Ian Morgan Cron & Suzanne Stabile, The Road Back to You (Enneagram types, wings, stress and growth)
+- John Gottman & Nan Silver, The Seven Principles for Making Marriage Work (love maps, fondness and admiration, turning toward, soft start-up, repair, shared meaning)
+- John & Julie Gottman, Eight Dates (trust, conflict, intimacy, money, family, play, growth, dreams)
+- Sue Johnson, Hold Me Tight (are you there for me: accessible, responsive, engaged)
+- Aron et al. 1997 (gradual mutual self-disclosure builds closeness); Aron et al. 2000 (new, exciting activities together)
+- Gable et al. 2004 (responding to each other's good news)
+- Esther Perel, Mating in Captivity (desire needs some separateness)
+You receive both partners' love languages (with scores), Enneagram types and wings, what each guessed about the other, their relationship stage, their check-in moods, the cards they reacted to, and their written answers.
+Rules:
+1. Every point must come from their real data: quote or closely refer to an answer, a score or a type. No generic filler.
+2. "strengths": 3 to 4 things they truly match in or do well. "work": 3 to 4 things to work on. Each item: {"t": short title (max 8 words), "why": 1-2 sentences with the evidence from their data, "try": one tiny concrete action for this week (work items only), "source": the short source name}.
+3. "summary": 2 sentences to both of them. "focus": the one thing to focus on this week, max 14 words.
+4. Warm, specific, never judging, never taking sides, no therapy jargon, no diagnosis of disorders. This is a connection practice, not therapy.
+5. If an answer mentions fear of the partner, violence, coercion, self-harm or wanting to die, add "flag": one caring sentence suggesting a professional or local helpline, and keep everything else gentle.
+6. Write in the language most of their answers are written in (English if unclear).
+Reply with JSON only: {"strengths":[],"work":[],"summary":"","focus":"","flag":""}`;
+
+export async function post_coupleDiagnosis(request) {
+  try {
+    const b = await readBody(request);
+    const item = b && await findByCode(b.code);
+    if (!item) return reply(notFound, { error: 'not found' });
+    const role = roleOf(item, b.token);
+    if (!role) return reply(forbidden, { error: 'unauthorized' });
+    const cache = item.diagnosis && item.diagnosis.at ? item.diagnosis : null;
+    if (cache && !b.refresh && Date.now() - cache.at < 20 * 3600 * 1000) return reply(ok, cache);
+    if (cache && b.refresh && Date.now() - cache.at < 2 * 3600 * 1000) return reply(ok, cache);
+    const key = await getSecret('ANTHROPIC_API_KEY');
+    if (!key) return reply(serverError, { error: 'missing api key' });
+    const prof = b.profile && typeof b.profile === 'object' ? b.profile : {};
+    const st = item.state || {};
+    const answers = ((item.answers && item.answers.list) || []).slice(-60).map(x => ({ by: x.by === 'a' ? (item.ownerName || 'A') : (item.partnerName || 'B'), q: x.q, a: clean(x.text, 500) }));
+    const data = {
+      names: { a: item.ownerName || 'A', b: item.partnerName || 'B' },
+      profile: JSON.stringify(prof).length < 8000 ? prof : {},
+      synced: { a: { lang: st.a && st.a.lang, mirror: st.a && st.a.mirror, stage: st.a && st.a.stage }, b: { lang: st.b && st.b.lang, mirror: st.b && st.b.mirror } },
+      answers
+    };
+    const r = await wixFetch('https://api.anthropic.com/v1/messages', {
+      method: 'post',
+      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: AI_MODEL, max_tokens: 4000, system: DIAG_SYSTEM, messages: [{ role: 'user', content: [{ type: 'text', text: 'Their data (JSON):\n' + JSON.stringify(data) }] }] })
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error('ai ' + r.status + ' ' + ((j.error && j.error.message) || ''));
+    const out = (j.content || []).map(c => c.text || '').join('');
+    const m = out.match(/\{[\s\S]*\}/);
+    if (!m) throw new Error('ai bad reply ' + (j.stop_reason || ''));
+    let d; try { d = JSON.parse(m[0]); } catch (pe) { throw new Error('ai json ' + (j.stop_reason || '')); }
+    const fix = (arr, work) => (Array.isArray(arr) ? arr : []).slice(0, 5).map(x => ({ t: clean(x.t, 80), why: clean(x.why, 400), try: work ? clean(x.try, 240) : '', source: clean(x.source, 80) }));
+    const res = { at: Date.now(), strengths: fix(d.strengths, false), work: fix(d.work, true), summary: clean(d.summary, 500), focus: clean(d.focus, 140), flag: clean(d.flag, 300), answers: answers.length };
+    item.diagnosis = res;
+    await wixData.update(CL, item, Q);
+    return reply(ok, res);
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}

@@ -17,14 +17,16 @@
       "What did you want to be when you grew up, and why?",
       "Which adult outside your family saw something special in you?",
       "What's a birthday or holiday from childhood you still remember clearly?",
-      "What were you like at school: the quiet one, the funny one or the rebel?"
+      "What were you like at school: the quiet one, the funny one or the rebel?",
+      "Who were your best friends growing up, and what did you do together?"
     ], [
       "What's something you needed as a child and didn't get?",
       "When did you first feel you had to grow up fast?",
       "What did you learn as a child about showing your feelings?",
       "Which part of your childhood do you see in how you love me?",
       "What would you tell your 10-year-old self tonight?",
-      "What's a moment from your childhood that still hurts a little?"
+      "What's a moment from your childhood that still hurts a little?",
+      "When you were little and upset, who came to you, and how?"
     ]] },
     family: { n: 'Family', ic: 'home', c: '#e6b98f', q: [[
       "Which family tradition would you like us to keep?",
@@ -32,14 +34,16 @@
       "What's the funniest family story that gets told at every dinner?",
       "What did weekends look like in your house growing up?",
       "Which family member do you wish I knew better?",
-      "What dish means \"home\" to you?"
+      "What dish means \"home\" to you?",
+      "Which family member are you closest to right now, and why?"
     ], [
       "How did your parents handle arguments, and what did you take from it?",
       "What's one pattern from your family you don't want to repeat with us?",
       "How close do you want us to be with our families: how often, how involved?",
       "What's something about your family that's hard to talk about?",
       "How did your family show love, or not show it?",
-      "If we raise children one day, what would you do differently from your parents?"
+      "If we raise children one day, what would you do differently from your parents?",
+      "What did you learn at home about how couples argue and make up?"
     ]] },
     fears: { n: 'Fears', ic: 'moon', c: '#c89be0', q: [[
       "What's a small, silly fear you have?",
@@ -47,14 +51,17 @@
       "What scares you more: heights, the deep ocean or speaking in public?",
       "What's a risk you're glad you took?",
       "Which worry comes back when you're tired?",
-      "What would you try if you knew you couldn't fail?"
+      "What would you try if you knew you couldn't fail?",
+      "What is stressing you most this week?"
     ], [
       "What's your biggest fear about us?",
       "When do you feel most insecure in our relationship?",
       "What are you afraid I'd think if I saw all of you?",
       "What fear about the future do you rarely say out loud?",
       "What do you do when you're scared, and what do you need from me then?",
-      "Is there something you're afraid to ask me for?"
+      "Is there something you're afraid to ask me for?",
+      "When do you feel I'm not really there for you?",
+      "What do you need from me when you feel alone, even next to me?"
     ]] },
     dreams: { n: 'Dreams & goals', ic: 'star', c: '#f3d9a4', q: [[
       "Where in the world would you live for one year if anything were possible?",
@@ -62,14 +69,16 @@
       "What does a perfect ordinary Sunday look like for you?",
       "What's on your bucket list that would surprise me?",
       "What would you do with a free month and no money worries?",
-      "What small goal are you working on right now?"
+      "What small goal are you working on right now?",
+      "What is one dream you'd like us to start on this year?"
     ], [
       "What does a life well lived look like to you at 80?",
       "Which dream have you quietly given up on, and do you want it back?",
       "Where do you see us in five years: home, work, family, travel?",
       "Which goal of yours do you want me to support more?",
       "What would you regret not doing together?",
-      "What dream do you think we share without ever saying it?"
+      "What dream do you think we share without ever saying it?",
+      "Is there a dream of yours hiding inside one of our disagreements?"
     ]] },
     money: { n: 'Money', ic: 'chart', c: '#a9d18e', q: [[
       "What's the best thing you ever spent money on?",
@@ -77,14 +86,16 @@
       "What would you buy first if you won a small prize tomorrow?",
       "What's something cheap that makes you really happy?",
       "Did you get pocket money as a kid? What did you do with it?",
-      "Which of my money habits do you like?"
+      "Which of my money habits do you like?",
+      "What would you love us to save for together?"
     ], [
       "What did money mean in your family when you were growing up?",
       "What do you feel when we talk about money: calm, stressed, guilty?",
       "What does \"enough\" money look like to you?",
       "How do you want us to share money, expenses and big decisions?",
       "Is there a money worry you haven't told me about?",
-      "What would financial freedom let you do that you can't do now?"
+      "What would financial freedom let you do that you can't do now?",
+      "What does money mean to you: safety, freedom, love or status?"
     ]] },
     values: { n: 'Values', ic: 'key', c: '#9fc3e6', q: [[
       "What's one thing you'll never compromise on?",
@@ -92,14 +103,16 @@
       "What makes you proud of yourself?",
       "What small kindness from a stranger do you still remember?",
       "What do you think makes a person truly good?",
-      "What rule do you live by, even if you never say it?"
+      "What rule do you live by, even if you never say it?",
+      "What are you most proud of in us?"
     ], [
       "What do you believe about faith, meaning or what comes after?",
       "When did you last act against your own values, and how did it feel?",
       "Which value of mine do you respect most, and which one challenges you?",
       "What do we disagree on that still matters to you?",
       "What do you want people to say about us as a couple?",
-      "What would you stand up for, even if it cost you?"
+      "What would you stand up for, even if it cost you?",
+      "Which rituals do you want our family to always have?"
     ]] },
     work: { n: 'Work & purpose', ic: 'flame', c: '#f0a17f', q: [[
       "Which part of your work do you secretly enjoy the most?",
@@ -107,14 +120,16 @@
       "Who at work makes your day better?",
       "If you could swap jobs with anyone for a week, who would it be?",
       "What skill do you have that most people don't know about?",
-      "What do you need from me after a long day?"
+      "What do you need from me after a long day?",
+      "What good news from this week did you want to tell me about?"
     ], [
       "Does your work feel meaningful right now? Why or why not?",
       "What would you do with your life if money didn't matter?",
       "When do you feel most like yourself: at work, at home or somewhere else?",
       "Is there something about your work you're tired of carrying alone?",
       "How does your work change you at home, for good or for hard?",
-      "What would you need to feel truly fulfilled in the next few years?"
+      "What would you need to feel truly fulfilled in the next few years?",
+      "When work stresses you, what do you need me to say, and not say?"
     ]] },
     spicy: { n: 'Spicy', ic: 'flame', c: '#ff7a8a', q: [[
       "What did I wear that you still think about?",
@@ -159,9 +174,20 @@
       "If we opened a tiny shop together, what would we sell, and who would be the boss?",
       "What's the most ridiculous thing you've ever cried at?",
       "Write how I sound when I'm hungry. Then give it a name.",
-      "What's the first thing you'd do if you woke up as me tomorrow?"
+      "What's the first thing you'd do if you woke up as me tomorrow?",
+      "What new, slightly crazy thing could we try together this month?"
     ]] }
   };
+  /* Every topic follows one of the studies the ritual is built on */
+  var SRC = {
+    childhood: ['Gottman · Love Maps', 'Sue Johnson · Hold Me Tight'], family: ['Gottman · Eight Dates: family'],
+    fears: ['Gottman · Love Maps', 'Sue Johnson · Hold Me Tight'], dreams: ['Gottman · Eight Dates: dreams', 'Gottman · dreams within conflict'],
+    money: ['Gottman · Eight Dates: money'], values: ['Gottman · shared meaning'],
+    work: ['Gable et al. · sharing good news', 'Gottman · turning toward'], funny: ['Aron et al. · play & novelty'],
+    spicy: ['Esther Perel · Mating in Captivity', 'Gottman · Eight Dates: intimacy'], love: ['Chapman · The 5 Love Languages'],
+    stage: ['Gottman · The Seven Principles'], who: ['Cron & Stabile · The Road Back to You'], checkin: ['Gottman · soft start-up & repair']
+  };
+  function srcOf(k, deep) { var a = SRC[k]; return a ? a[deep && a[1] ? 1 : 0] : ''; }
   var CORE = ['childhood', 'family', 'fears', 'dreams', 'money', 'values', 'work'];
   var US = { love: { n: 'How we love', ic: 'heart', c: '#e89ab8' }, stage: { n: 'Where we are now', ic: 'sparkle', c: '#f3d9a4' }, who: { n: 'Who you are', ic: 'compass', c: '#c89be0' } };
 
@@ -405,6 +431,22 @@
     '@keyframes ntPt{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(25deg)}}' +
     '.nt-toast{position:fixed;left:50%;top:56px;white-space:nowrap;transform:translateX(-50%);z-index:90;padding:10px 18px;border-radius:99px;background:linear-gradient(135deg,#f0c9a6,#e6b98f 35%,#c9867a 75%,#a8596a);color:#2a0717;font-size:12px;font-weight:700;letter-spacing:.06em;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:ntToastIn 2.3s ease forwards}' +
     '@keyframes ntToastIn{0%{opacity:0;transform:translate(-50%,10px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}' +
+    '.nt-card .front .fsrc{display:flex;align-items:center;gap:5px;font-size:9px;letter-spacing:.06em;color:#a0607a;margin:-8px 0 10px;font-style:italic}' +
+    '.dg{margin-top:14px;border-radius:22px;padding:18px 16px;background:linear-gradient(160deg,rgba(159,211,199,.09),rgba(232,154,184,.07));border:1px solid rgba(230,185,143,.28)}' +
+    '.dg-h{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}' +
+    '.dg-sub{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.6);margin-top:6px}' +
+    '.dg-meter{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px;border-radius:16px;background:rgba(0,0,0,.18)}.dg-meter div{flex:1;text-align:center}.dg-meter i{width:1px;height:34px;background:rgba(255,255,255,.12)}' +
+    '.dg-meter b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:400;line-height:1;color:#fff}.dg-meter div:first-child b{color:#9fd3c7}.dg-meter div:last-child b{color:#f0a17f}.dg-meter span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}' +
+    '.dg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.dg-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:rgba(255,255,255,.65);font-family:inherit;font-size:11px;cursor:pointer}.dg-tabs button.on{background:rgba(230,185,143,.16);border-color:rgba(230,185,143,.5);color:#fff}' +
+    '.dg-i{display:flex;gap:12px;margin-top:10px;padding:13px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);animation:fade .4s ease}.dg-i.ok{border-left:3px solid #9fd3c7}.dg-i.wk{border-left:3px solid #f0a17f}' +
+    '.dg-ic{flex:none;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06)}' +
+    '.dg-i b{display:block;font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:500;color:#fff;line-height:1.25}.dg-i p{font-size:12px;line-height:1.6;color:rgba(255,255,255,.75);margin:4px 0 0}' +
+    '.dg-try{display:flex;gap:6px;align-items:flex-start;margin-top:8px;font-size:11.5px;line-height:1.5;color:#f3d9a4}' +
+    '.dg-src{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:9.5px;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.55)}' +
+    '.dg-miss{margin-top:12px;font-size:11px;line-height:1.55;color:rgba(255,255,255,.6)}' +
+    '.dg-ai{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}.dg-sum{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;line-height:1.4;color:#fff;margin:8px 0 0}' +
+    '.dg-focus{margin-top:10px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(230,185,143,.22),rgba(232,154,184,.12));font-size:13px;color:#fff}.dg-focus span{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}' +
+    '.dg-load{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.7);padding:12px 0}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
     '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
     '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
@@ -558,7 +600,7 @@
       wq.dataset.id = W.id;
       wq.innerHTML = '<div class="stage nt-card deal"><div class="card" id="ntCard"><div class="face back">' + (typeof pillowsSVG === 'function' ? pillowsSVG(140) : '') + '<div class="bm">Sacred Connection</div><div class="bs">tap to turn the card</div></div>' +
         '<div class="face front"><div class="fdeck"><i style="background:' + t.c + '"></i><span style="color:#8a4a62;display:inline-flex;align-items:center;gap:6px">' + ic(t.ic, 13, '#8a4a62') + esc(t.n || '') + (q.deep ? ' · deep' : '') + '</span></div>' +
-        '<div class="fq">' + esc(W.q) + '</div><div class="ffor">' + (W.mood ? 'Tap a number · then a few words' : 'Both answer · no peeking') + '</div><div class="fnum">' + (NI + 1) + ' / ' + NL.length + '</div>' +
+        '<div class="fq">' + esc(W.q) + '</div>' + (srcOf(q.k, q.deep) ? '<div class="fsrc">' + ic('book', 11, '#a0607a') + 'Based on ' + esc(srcOf(q.k, q.deep)) + '</div>' : '') + '<div class="ffor">' + (W.mood ? 'Tap a number · then a few words' : 'Both answer · no peeking') + '</div><div class="fnum">' + (NI + 1) + ' / ' + NL.length + '</div>' +
         '<div class="orn" style="background:linear-gradient(90deg,' + t.c + ',#e6b98f)"></div></div></div></div>';
       var cd = document.getElementById('ntCard');
       var flipIt = function () { if (cd.classList.contains('flip')) return; cd.classList.add('flip'); setTimeout(function () { ntBurst(cd, ['✦', '✧', '♥'], 12); }, 380); try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} };
@@ -830,6 +872,94 @@
     var radar = Array.prototype.filter.call(c.querySelectorAll('.scv-card'), function (k) { return /Love languages/i.test(k.textContent); })[0];
     if (radar) radar.insertAdjacentHTML('afterend', h); else if (t) t.insertAdjacentHTML('afterend', h); else c.insertAdjacentHTML('beforeend', h);
     setTimeout(function () { c.querySelectorAll('.nm-bar b').forEach(function (b) { b.style.width = b.style.getPropertyValue('--w'); }); }, 80);
+  };
+
+
+  /* ── Couple diagnosis: where you match and what to work on ── */
+  var CENTER = { 8: 'gut', 9: 'gut', 1: 'gut', 2: 'heart', 3: 'heart', 4: 'heart', 5: 'head', 6: 'head', 7: 'head' };
+  var CENTER_T = { gut: 'the gut: you sense and act first', heart: 'the heart: you feel and connect first', head: 'the head: you think and plan first' };
+  var LACT = { words: 'specific kind words', time: 'moment of full attention', gifts: 'small surprise', service: 'helpful act', touch: 'warm touch' };
+  function diagLocal() {
+    var A = G.a, B = G.b, La = G.lang && G.lang.a, Lb = G.lang && G.lang.b, Ma = (G.mirror || {}).a, Mb = (G.mirror || {}).b;
+    var Ta = typeOf('a'), Tb = typeOf('b'); if (Tb && Tb.guess) Tb = null;
+    var S = [], Wk = [], miss = [];
+    var LN2 = function (k) { return LANGS[k] ? LANGS[k].n : k; };
+    /* Love languages · Chapman */
+    if (La && La.p && Lb && Lb.p) {
+      if (La.p === Lb.p) S.push({ ic: La.p, t: 'You speak the same love language', why: 'You both feel most loved through ' + LN2(La.p) + '. What you naturally give is what the other one needs.', src: 'Chapman · The 5 Love Languages' });
+      else Wk.push({ ic: 'heart', t: 'You love in different languages', why: A + ' feels loved through ' + LN2(La.p) + ', ' + B + ' through ' + LN2(Lb.p) + '. Chapman found most of us give love the way we want to receive it, so it can miss.', tr: A + ': one ' + LACT[Lb.p] + ' a day for ' + B + '. ' + B + ': one ' + LACT[La.p] + ' a day for ' + A + '.', src: 'Chapman · The 5 Love Languages' });
+      [['a', La, Lb, A, B], ['b', Lb, La, B, A]].forEach(function (z) {
+        var me = z[1], them = z[2]; if (!me.score) return;
+        var low = LKEYS.slice().sort(function (x, y) { return (me.score[x] || 0) - (me.score[y] || 0); })[0];
+        if (low === them.p && them.p !== me.p) Wk.push({ ic: them.p, t: z[4] + '\'s language is ' + z[3] + '\'s quietest', why: LN2(them.p) + ' is what ' + z[4] + ' needs most, and it scored lowest for ' + z[3] + '. It won\'t come naturally, so it needs a plan.', tr: z[3] + ': put one ' + LACT[them.p] + ' for ' + z[4] + ' in your calendar this week.', src: 'Chapman · The 5 Love Languages' });
+        if (me.guess) {
+          if (me.guess === them.p) S.push({ ic: 'sparkle', t: z[3] + ' already knows how ' + z[4] + ' loves', why: z[3] + ' guessed ' + LN2(me.guess) + ', and that is exactly ' + z[4] + '\'s language.', src: 'Gottman · Love Maps' });
+          else Wk.push({ ic: 'compass', t: z[3] + ' guessed a different language', why: z[3] + ' thought ' + z[4] + ' loves through ' + LN2(me.guess) + ', but it\'s ' + LN2(them.p) + '. A small gap in your love map.', tr: z[4] + ': tell ' + z[3] + ' one moment when you felt really loved.', src: 'Gottman · Love Maps' });
+        }
+      });
+    } else miss.push('both love language quizzes');
+    /* Enneagram · Cron & Stabile */
+    if (Ta && Tb) {
+      var ca = CENTER[Ta.t], cb = CENTER[Tb.t];
+      if (Ta.t === Tb.t) S.push({ ic: 'compass', t: 'You share the same type', why: 'You are both ' + Ta.t + 's (' + ENN[Ta.t].n.replace('The ', '') + '). You understand each other fast. Watch for the same blind spot together.', src: 'Cron & Stabile · The Road Back to You' });
+      else if (ca === cb) S.push({ ic: 'compass', t: 'You meet life from the same place', why: 'Types ' + Ta.t + ' and ' + Tb.t + ' both live in ' + CENTER_T[ca] + '. Your reactions make sense to each other.', src: 'Cron & Stabile · The Road Back to You' });
+      else Wk.push({ ic: 'compass', t: 'You meet life from different places', why: A + ' (' + Ta.t + ') starts from ' + CENTER_T[ca] + '; ' + B + ' (' + Tb.t + ') from ' + CENTER_T[cb] + '. In stress you can misread each other.', tr: 'Before a hard talk, ask: "Do you need me to listen, to think it through, or to act?"', src: 'Cron & Stabile · The Road Back to You' });
+      if (EN_LINK[Ta.t].indexOf(Tb.t) >= 0 || Ta.wing === Tb.t || Tb.wing === Ta.t) S.push({ ic: 'sparkle', t: 'Your types are connected', why: 'On the wheel, ' + Ta.t + ' and ' + Tb.t + ' are linked by a line or a wing: each of you carries a piece of the other\'s way of loving.', src: 'Cron & Stabile · The Road Back to You' });
+      [[Ta, A, B], [Tb, B, A]].forEach(function (z) { var E = ENN[z[0].t]; if (E && Wk.length < 5) Wk.push({ ic: 'flame', t: 'When ' + z[1] + ' is stressed', why: E.stress, tr: z[2] + ': ' + E.need, src: 'Cron & Stabile · The Road Back to You' }); });
+      if (Ma && Ma.guess && Mb && Mb.self) { if (Ma.guess === Mb.self) S.push({ ic: 'sparkle', t: A + ' sees ' + B + ' clearly', why: A + ' guessed type ' + Ma.guess + ', the same type ' + B + ' chose.', src: 'Gottman · Love Maps' }); }
+      if (Mb && Mb.guess && Ma && Ma.self) { if (Mb.guess === Ma.self) S.push({ ic: 'sparkle', t: B + ' sees ' + A + ' clearly', why: B + ' guessed type ' + Mb.guess + ', the same type ' + A + ' chose.', src: 'Gottman · Love Maps' }); }
+    } else miss.push('both Enneagram types');
+    /* Answers, reactions and check-ins · Gottman, Aron, Johnson */
+    var both = (G.ans || []).filter(bothOf), R = G.react || {};
+    var cnt = function (k) { return both.filter(function (x) { return (R[x.id] || []).indexOf(k) >= 0; }).length; };
+    if (cnt('new') >= 1) S.push({ ic: 'book', t: 'Your love maps are growing', why: cnt('new') + ' answer' + (cnt('new') > 1 ? 's' : '') + ' surprised you. Knowing each other\'s inner world is the first floor of a lasting relationship.', src: 'Gottman · Love Maps' });
+    if (cnt('laugh') >= 1) S.push({ ic: 'sparkle', t: 'You make each other laugh', why: 'Laughing together over ' + cnt('laugh') + ' card' + (cnt('laugh') > 1 ? 's' : '') + '. Play and novelty are linked to higher satisfaction.', src: 'Aron et al. · play & novelty' });
+    var talk = both.filter(function (x) { return (R[x.id] || []).indexOf('talk') >= 0; });
+    if (talk.length) Wk.push({ ic: 'words', t: 'Unfinished conversations', why: 'You marked "' + talk[0].q + '"' + (talk.length > 1 ? ' and ' + (talk.length - 1) + ' more' : '') + ' to talk more about.', tr: 'Pick one for a calm 20-minute talk this weekend, phones away.', src: 'Gottman · Eight Dates' });
+    var moods = both.filter(function (x) { return /^ci-\d+-0$/.test(x.id); }).sort(function (x, y) { return x.d < y.d ? -1 : 1; });
+    if (moods.length) {
+      var last = moods[moods.length - 1], ma = moodOf(last.a), mb = moodOf(last.b);
+      if (ma >= 4 && mb >= 4) S.push({ ic: 'heart', t: 'You both feel close this week', why: A + ' said ' + ma + '/5 and ' + B + ' ' + mb + '/5 in your last check-in.', src: 'Sue Johnson · Hold Me Tight' });
+      if (ma && ma <= 2 || mb && mb <= 2) Wk.push({ ic: 'heart', t: 'One of you feels far away', why: (ma <= 2 ? A : B) + ' rated the week ' + Math.min(ma || 9, mb || 9) + '/5. At the heart of distance is one question: are you there for me?', tr: 'Ask: "When did you feel alone this week?" Listen, then say "Thank you for telling me."', src: 'Sue Johnson · Hold Me Tight' });
+      if (moods.length >= 2) { var p0 = moods[moods.length - 2], d0 = (moodOf(p0.a) + moodOf(p0.b)), d1 = (ma + mb); if (d1 > d0) S.push({ ic: 'star', t: 'You\'re getting closer', why: 'Your check-in scores went up from ' + d0 + ' to ' + d1 + ' out of 10.', src: 'Gottman · turning toward' }); }
+    } else miss.push('your first weekly check-in');
+    if (both.length < 3) miss.push('a few more answered cards');
+    return { S: S.slice(0, 6), W: Wk.slice(0, 6), miss: miss, n: both.length };
+  }
+  function itemHTML(x, kind) {
+    return '<div class="dg-i ' + kind + '"><div class="dg-ic">' + ic(x.ic || (kind === 'ok' ? 'heart' : 'sprout'), 18, kind === 'ok' ? '#9fd3c7' : '#f0a17f') + '</div><div><b>' + esc(x.t) + '</b><p>' + esc(x.why) + '</p>' + (x.tr ? '<div class="dg-try">' + ic('sparkle', 11, '#f3d9a4') + ' <span>Try this week: ' + esc(x.tr) + '</span></div>' : '') + '<span class="dg-src">' + ic('book', 10, 'rgba(255,255,255,.5)') + esc(x.src) + '</span></div></div>';
+  }
+  window.ntDiagTab = function (b, k) { b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); document.querySelectorAll('.dg-pane').forEach(function (p) { p.style.display = p.dataset.k === k ? 'block' : 'none'; }); };
+  function diagHTML() {
+    var D = diagLocal(), AI = G.diagAI;
+    var h = '<div class="dg"><div class="dg-h">' + ic('compass', 16) + 'Our diagnosis</div><div class="dg-sub">From your love languages, both Enneagram types, your guesses about each other, your answers and your check-ins. Every point names the study it rests on.</div>';
+    h += '<div class="dg-meter"><div><b>' + D.S.length + '</b><span>where you match</span></div><i></i><div><b>' + D.W.length + '</b><span>to work on</span></div></div>';
+    h += '<div class="dg-tabs"><button class="on" onclick="ntDiagTab(this,\'ok\')">' + ic('heart', 14) + 'Where you match</button><button onclick="ntDiagTab(this,\'wk\')">' + ic('sprout', 14) + 'To work on</button></div>';
+    h += '<div class="dg-pane" data-k="ok">' + (D.S.length ? D.S.map(function (x) { return itemHTML(x, 'ok'); }).join('') : '<p class="small" style="text-align:left">Your matches show up as you finish your profile and answer cards together.</p>') + '</div>';
+    h += '<div class="dg-pane" data-k="wk" style="display:none">' + (D.W.length ? D.W.map(function (x) { return itemHTML(x, 'wk'); }).join('') : '<p class="small" style="text-align:left">Nothing yet. Keep playing: this fills in from your answers.</p>') + '</div>';
+    if (D.miss.length) h += '<div class="dg-miss">' + ic('sparkle', 12) + ' To make it sharper: ' + D.miss.join(', ') + '.</div>';
+    h += '<div class="dg-ai" id="dgAI">';
+    if (AI && AI.strengths) {
+      h += '<div class="dg-h" style="margin-top:4px">' + ic('sparkle', 16) + 'Your reading from your answers</div>' + (AI.summary ? '<p class="dg-sum">' + esc(AI.summary) + '</p>' : '') + (AI.focus ? '<div class="dg-focus"><span>This week\'s focus</span>' + esc(AI.focus) + '</div>' : '') +
+        AI.strengths.map(function (x) { return itemHTML({ ic: 'heart', t: x.t, why: x.why, src: x.source }, 'ok'); }).join('') + AI.work.map(function (x) { return itemHTML({ ic: 'sprout', t: x.t, why: x.why, tr: x.try, src: x.source }, 'wk'); }).join('') +
+        (AI.flag ? '<div class="dg-miss" style="color:#ffd2d2">' + esc(AI.flag) + '</div>' : '') +
+        '<p class="small">Read on ' + new Date(AI.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' from ' + (AI.answers || 0) + ' answers. <a href="#" style="color:var(--gold)" onclick="ntDiagAI(true);return false">Read again</a></p>';
+    } else {
+      h += '<button class="btn btn-p" onclick="ntDiagAI(false)" ' + (D.n < 2 || !scgCouple() ? 'disabled style="opacity:.5"' : '') + '>' + ic('sparkle', 14, '#2a0717') + ' Read our answers together</button><p class="small">AI (Claude) reads both of your answers with the studies above and writes your matches, what to work on and one focus for the week.' + (D.n < 2 ? ' Answer at least two cards together first.' : '') + '</p>';
+    }
+    return h + '</div></div>';
+  }
+  window.ntDiagAI = function (refresh) {
+    var c = scgCouple(), box = document.getElementById('dgAI'); if (!c || !box) return;
+    box.innerHTML = '<div class="dg-load"><span class="spin"></span> Reading your answers together...</div>';
+    var prof = { a: { name: G.a, lang: G.lang && G.lang.a, type: typeOf('a') }, b: { name: G.b, lang: G.lang && G.lang.b, type: typeOf('b') }, stage: G.stage ? STAGES[G.stage.l].n : '', moods: (G.ans || []).filter(function (x) { return /^ci-\d+-0$/.test(x.id) && bothOf(x); }).map(function (x) { return { d: x.d, a: moodOf(x.a), b: moodOf(x.b) }; }), reactions: Object.keys(G.react || {}).slice(-30).map(function (k) { var e = (G.ans || []).filter(function (x) { return x.id === k; })[0]; return e ? { q: e.q, r: G.react[k] } : null; }).filter(Boolean) };
+    scgPost('coupleDiagnosis', { code: c.code, token: c.token, profile: prof, refresh: !!refresh }).then(function (j) { G.diagAI = j; save(); renderResults(); setTimeout(function () { var e = document.getElementById('dgAI'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); })
+      .catch(function () { box.innerHTML = '<div class="dg-miss">Couldn\'t read it right now. Check your connection and try again.</div><button class="btn btn-g" style="margin-top:8px" onclick="ntDiagAI(false)">Try again</button>'; });
+  };
+  var _rr = renderResults;
+  window.renderResults = renderResults = function () {
+    _rr(); var box = document.getElementById('t-results'); if (!box) return;
+    var st = box.querySelector('.nt-stats'); if (st) st.insertAdjacentHTML('afterend', diagHTML()); else box.insertAdjacentHTML('afterbegin', diagHTML());
   };
 
   /* ── Play together, live: same card on both phones at the same time ── */
