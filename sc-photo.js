@@ -23,13 +23,13 @@
         var f = i.files && i.files[0]; if (!f) return;
         var u = URL.createObjectURL(f), img = new Image();
         img.onload = function () {
-          var big = kind === 'couple', W0 = big ? 360 : 160, H0 = big ? 270 : 160;
+          var big = kind === 'couple', W0 = big ? 480 : 160, H0 = big ? 400 : 160;
           var sw = img.naturalWidth, sh = img.naturalHeight, r = W0 / H0, cw = sw, ch = sw / r; if (ch > sh) { ch = sh; cw = sh * r; }
           var c = document.createElement('canvas'); c.width = W0; c.height = H0;
           var x = c.getContext('2d'); x.drawImage(img, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W0, H0);
           URL.revokeObjectURL(u);
           var d = c.toDataURL('image/jpeg', big ? 0.72 : 0.82), o = load();
-          if (d.length > 59000) d = c.toDataURL('image/jpeg', 0.55);
+          [0.6, 0.5, 0.4].forEach(function (q) { if (d.length > 59000) d = c.toDataURL('image/jpeg', q); });
           if (big) { o.couple = d; o.coupleAt = Date.now(); } else o.me = d;
           store(o);
           try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
