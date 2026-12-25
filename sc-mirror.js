@@ -187,7 +187,7 @@
     ['miP1', 'miP2', 'miP2note'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
     var sub = s4.querySelector('.sec-title-sub'); if (sub && /three cards|one card a night/.test(sub.textContent)) sub.textContent = 'your profile · the card game';
     gc.querySelectorAll('p').forEach(function (p) {
-      if (/^Then, every night/.test(p.textContent)) p.innerHTML = 'Then, every night: one card, two papers. Each of you writes your answer, you scan it, and you read them to each other holding hands.';
+      if (/^Then, every night/.test(p.textContent)) p.innerHTML = 'Then, every night: a deck of surprise cards. Turn them together, answer on your own (type it or snap your paper), and both answers open at the same time. You end with a pillow note.';
     });
     gc.querySelectorAll('p').forEach(function (p) {
       if (/each of you discovers your/.test(p.textContent)) p.innerHTML = 'Every card is chosen from your profile: your stage, your love languages (after Dr. Gary Chapman\'s <i>The 5 Love Languages</i>) and your Enneagram types. Your types and love languages come from <b style="color:#fff">Our profile</b> on your main screen.';

@@ -138,6 +138,8 @@ export async function post_coupleSync(request) {
     st[role] = {
       name: clean(side.name, 30),
       photo: (typeof side.photo === 'string' && ((/^https:\/\/[^"'<>\s]+$/.test(side.photo) && side.photo.length < 600) || (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(side.photo) && side.photo.length < 60000))) ? side.photo : '',
+      couple: (typeof side.couple === 'string' && ((/^https:\/\/[^"'<>\s]+$/.test(side.couple) && side.couple.length < 600) || (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(side.couple) && side.couple.length < 60000))) ? side.couple : '',
+      coupleAt: Number(side.coupleAt) || 0,
       days: Array.isArray(side.days) ? side.days.slice(0, 30).map(Boolean) : [],
       nights: Array.isArray(side.nights) ? side.nights.slice(0, 60).map(x => clean(x, 10)) : [],
       ennea: Number(side.ennea) || 0,

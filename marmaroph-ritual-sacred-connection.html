@@ -91,9 +91,9 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .ms2-new .mp-label{color:#9fd6eb}
 .ms2-t{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.35}
 .ms2-ch{position:absolute;left:12px;width:74px;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
-.ms2-marmi{top:-16px;animation:msSway 4s ease-in-out infinite;transform-origin:50% 100%}
-.ms2-lumi{top:-26px;width:72px;animation:msFloat 3.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(159,214,235,.65))}
-.ms2-glow{position:absolute;left:8px;top:-10px;width:84px;height:84px;border-radius:50%;background:radial-gradient(rgba(159,214,235,.45),transparent 70%);animation:msGlow 3s ease-in-out infinite;pointer-events:none}
+.ms2-lumi-old{top:-22px;width:68px;animation:msSway 4s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4)) saturate(.75)}
+.ms2-marmi-new{top:-24px;width:74px;animation:msFloat 3.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(230,185,143,.6))}
+.ms2-glow{position:absolute;left:8px;top:-10px;width:84px;height:84px;border-radius:50%;background:radial-gradient(rgba(230,185,143,.45),transparent 70%);animation:msGlow 3s ease-in-out infinite;pointer-events:none}
 @keyframes msSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes msFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(4deg)}}
 @keyframes msGlow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
@@ -102,7 +102,7 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 @keyframes msPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,185,143,.25)}50%{box-shadow:0 0 0 8px rgba(230,185,143,0)}}
 .ms2.on .ms2-old{opacity:.55;transform:scale(.97)}
 .ms2.on .ms2-old .ms2-t{text-decoration:line-through;text-decoration-color:rgba(255,140,140,.6);text-decoration-thickness:1.5px}
-.ms2.on .ms2-marmi{animation:none;transform:rotate(-8deg) translateY(4px);opacity:.75;transition:all .6s}
+.ms2.on .ms2-lumi-old{animation:none;transform:rotate(-8deg) translateY(4px);opacity:.75;transition:all .6s}
 .ms2.on .ms2-new{opacity:1;filter:none;transform:none;box-shadow:0 14px 40px rgba(159,214,235,.18)}
 .ms2.on .ms2-shift{animation:none;opacity:.4;pointer-events:none}
 .ms2.on .ms2-shift i{transform:rotate(90deg) scale(1.2)}
@@ -1015,6 +1015,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="b-ring" id="bRing" onclick="startBreath()">
       <div style="text-align:center"><div style="font-size:20px;font-weight:300;color:var(--sky)" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)" id="bLabel">TAP TO START</div></div>
     </div>
+    <button id="bSnd" onclick="bToggleSound(event)" style="margin-top:12px;font-family:inherit;font-size:10.5px;letter-spacing:.08em;padding:7px 14px;border-radius:99px;border:1px solid rgba(159,214,235,.3);background:rgba(159,214,235,.08);color:var(--sky);cursor:pointer">&#128266; Sound on</button>
     <p style="font-size:11px;color:rgba(255,255,255,.45);margin-top:10px;line-height:1.6">3 cycles, holding hands · in through the nose for 4, hold for 7, out through the mouth for 8</p>
   </div>
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">We're calm. Continue.</button></div>
@@ -1503,16 +1504,18 @@ function saveBowl(){var t=document.getElementById('bowlOffering').value.trim();i
 
 /* ── Breathing ── */
 var bOn=false;
-function startBreath(){if(bOn)return;bOn=true;runCycle(0)}
+function startBreath(){if(bOn)return;bOn=true;try{SCB.unlock()}catch(e){}runCycle(0)}
+function bSound(k,s){try{if(window.SCB)SCB[k](s)}catch(e){}}
+function bToggleSound(ev){if(ev)ev.stopPropagation();var on=window.SCB?SCB.toggle():false;var b=document.getElementById('bSnd');if(b)b.innerHTML=on?'&#128266; Sound on':'&#128263; Sound off'}
 function runCycle(r){
-  if(r>=3){document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;return}
+  if(r>=3){document.getElementById('bNum').textContent='✓';document.getElementById('bLabel').textContent='COMPLETE';bOn=false;bSound('done');return}
   var ring=document.getElementById('bRing'),cnt=document.getElementById('bNum'),lbl=document.getElementById('bLabel');
-  ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;
+  ring.style.transform='scale(1)';lbl.textContent='INHALE';var i=4;cnt.textContent=i;bSound('inhale',4);
   var t1=setInterval(function(){i--;cnt.textContent=i>0?i:''},1000);
   ring.style.transition='transform 4s ease';ring.style.transform='scale(1.28)';
-  setTimeout(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;
+  setTimeout(function(){clearInterval(t1);lbl.textContent='HOLD';var h=7;cnt.textContent=h;bSound('hold',7);
     var t2=setInterval(function(){h--;cnt.textContent=h>0?h:''},1000);
-    setTimeout(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;
+    setTimeout(function(){clearInterval(t2);lbl.textContent='EXHALE';var e=8;cnt.textContent=e;bSound('exhale',8);
       ring.style.transition='transform 8s ease';ring.style.transform='scale(1)';
       var t3=setInterval(function(){e--;cnt.textContent=e>0?e:''},1000);
       setTimeout(function(){clearInterval(t3);runCycle(r+1)},8000);
@@ -1599,9 +1602,9 @@ function renderTodayMindset(){
   var dn=daysDone();
   var m=MINDSETS[dn%MINDSETS.length];
   c.innerHTML='<div style="margin:10px 18px"><div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-bottom:6px">'+m.cat+'</div>'+
-    '<div class="ms2" id="ms2"><div class="ms2-old"><img class="ms2-ch ms2-marmi" src="img/marmi.png" alt="Marmi"><div class="mp-label">Old belief</div><div class="ms2-t">'+m.old+'</div></div>'+
+    '<div class="ms2" id="ms2"><div class="ms2-old"><img class="ms2-ch ms2-lumi-old" src="img/lumi.png" alt="Lumi"><div class="mp-label">Old belief</div><div class="ms2-t">'+m.old+'</div></div>'+
     '<button class="ms2-shift" onclick="msShift()" aria-label="Shift the belief"><span>Shift it</span><i>&#10140;</i></button>'+
-    '<div class="ms2-new"><img class="ms2-ch ms2-lumi" src="img/lumi.png" alt="Lumi"><div class="ms2-glow"></div><div class="mp-label">New truth</div><div class="ms2-t">'+m.nw+'</div></div></div>'+
+    '<div class="ms2-new"><img class="ms2-ch ms2-marmi-new" src="img/marmi.png" alt="Marmi"><div class="ms2-glow"></div><div class="mp-label">New truth</div><div class="ms2-t">'+m.nw+'</div></div></div>'+
     '<div style="background:rgba(232,154,184,.05);border-radius:8px;padding:8px 12px;margin-top:6px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:3px">What experts say</div><p style="font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;font-style:italic">'+m.expert+'</p></div></div>';
 }
 
@@ -2201,7 +2204,7 @@ function renderCoupleCards(){['coupleCardWelcome','coupleCardHome'].forEach(func
 function syncNow(){
   var c=coupleGet();if(!c)return Promise.resolve();
   var g=gameState();
-  var side={name:myName(),photo:(window.SCP?SCP.me():''),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
+  var side={name:myName(),photo:(window.SCP?SCP.me():''),couple:(window.SCP?SCP.couple():''),coupleAt:(window.SCP?SCP.coupleAt():0),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
   return cpost('coupleSync',{code:c.code,token:c.token,side:side}).then(function(){
     return cget('coupleState?code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));
   }).then(function(st){
@@ -2210,7 +2213,7 @@ function syncNow(){
     var g2=gameState();var pname=c.role==='a'?st.partnerName:st.ownerName;
     if(pname)g2.b=pname;if(!g2.a&&myName())g2.a=myName();
     g2.lang=g2.lang||{a:null,b:null};g2.ennea=g2.ennea||{a:null,b:null};
-    if(p.photo&&window.SCP&&SCP.setPartner(p.photo)){try{if(typeof homeCard==='function')homeCard()}catch(e){}}if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
+    if(p.couple&&window.SCP)SCP.setCouple(p.couple,p.coupleAt||0);if(p.photo&&window.SCP&&SCP.setPartner(p.photo)){try{if(typeof homeCard==='function')homeCard()}catch(e){}}if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
     if(p.stage&&p.stage.l&&(p.stage.at||0)>(g2.stageResetAt||0)&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
@@ -2297,6 +2300,7 @@ function scRestoreCouple(){
   }).catch(function(){return false});
 }
 document.addEventListener('DOMContentLoaded',function(){
+  try{var bs=document.getElementById('bSnd');if(bs&&window.SCB&&!SCB.on())bs.innerHTML='&#128263; Sound off'}catch(e){}
   renderCoupleCards();
   if(!checkJoin()){scRestoreCouple().then(function(x){if(x)renderCoupleCards();syncNow()})}
   setInterval(function(){if(!document.hidden)syncNow()},45000);
@@ -2388,6 +2392,7 @@ function openSistersCircle(){
 <script src="sc-mirror-deep.js"></script>
 <script src="sc-game-cards.js"></script>
 <script src="sc-lovelang.js"></script>
+<script src="sc-breath-sound.js"></script>
 <script src="sc-photo.js"></script>
 <script src="sc-profile.js"></script>
 </body>
