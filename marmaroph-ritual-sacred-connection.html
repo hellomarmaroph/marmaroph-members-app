@@ -83,6 +83,30 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .lc-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;padding:14px 16px 8px;line-height:1.2;color:#fff;font-style:italic}
 .lc-body{font-size:13px;line-height:1.85;padding:0 16px 14px;color:rgba(255,255,255,.75)}
 .lc-quote{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--gold-soft);padding:12px 16px;border-top:1px solid var(--glass-border);text-align:center;line-height:1.6}
+.ms2{position:relative;margin-top:30px}
+.ms2-old,.ms2-new{position:relative;border-radius:18px;padding:18px 16px 16px 96px;min-height:96px;font-size:13px;line-height:1.65}
+.ms2-old{background:rgba(255,255,255,.035);border:1px solid rgba(255,120,120,.22);color:rgba(255,255,255,.7);transition:all .6s}
+.ms2-old .mp-label{color:rgba(255,140,140,.75)}
+.ms2-new{margin-top:10px;background:linear-gradient(135deg,rgba(159,214,235,.16),rgba(230,185,143,.1));border:1px solid rgba(159,214,235,.35);color:#fff;opacity:.35;filter:blur(3px);transform:translateY(8px) scale(.98);transition:all .8s cubic-bezier(.2,.9,.3,1);overflow:visible}
+.ms2-new .mp-label{color:#9fd6eb}
+.ms2-t{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.35}
+.ms2-ch{position:absolute;left:12px;width:74px;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.ms2-marmi{top:-16px;animation:msSway 4s ease-in-out infinite;transform-origin:50% 100%}
+.ms2-lumi{top:-26px;width:72px;animation:msFloat 3.4s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(159,214,235,.65))}
+.ms2-glow{position:absolute;left:8px;top:-10px;width:84px;height:84px;border-radius:50%;background:radial-gradient(rgba(159,214,235,.45),transparent 70%);animation:msGlow 3s ease-in-out infinite;pointer-events:none}
+@keyframes msSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes msFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@keyframes msGlow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+.ms2-shift{display:flex;align-items:center;gap:8px;margin:10px auto 0;padding:10px 18px;border-radius:99px;border:1px solid rgba(230,185,143,.45);background:linear-gradient(135deg,rgba(230,185,143,.2),rgba(159,214,235,.12));color:var(--gold);font-family:Montserrat,sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;animation:msPulse 2.4s ease-in-out infinite}
+.ms2-shift i{font-style:normal;display:inline-block;transform:rotate(90deg);transition:transform .5s}
+@keyframes msPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,185,143,.25)}50%{box-shadow:0 0 0 8px rgba(230,185,143,0)}}
+.ms2.on .ms2-old{opacity:.55;transform:scale(.97)}
+.ms2.on .ms2-old .ms2-t{text-decoration:line-through;text-decoration-color:rgba(255,140,140,.6);text-decoration-thickness:1.5px}
+.ms2.on .ms2-marmi{animation:none;transform:rotate(-8deg) translateY(4px);opacity:.75;transition:all .6s}
+.ms2.on .ms2-new{opacity:1;filter:none;transform:none;box-shadow:0 14px 40px rgba(159,214,235,.18)}
+.ms2.on .ms2-shift{animation:none;opacity:.4;pointer-events:none}
+.ms2.on .ms2-shift i{transform:rotate(90deg) scale(1.2)}
+@media (prefers-reduced-motion:reduce){.ms2 *{animation:none!important}}
 .mindset-pair{margin:10px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mp-side{background:rgba(255,255,255,.03);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.7}
 .mp-old{border-left:2px solid rgba(255,80,80,.3);color:rgba(255,255,255,.5)}
@@ -1567,13 +1591,17 @@ function renderLesson(){
   document.getElementById('todayAff').textContent='"'+(AFFS[p]||AFFS['B'])+'"';
 }
 
+/* Mindset shift: Marmi holds the old belief, Lumi brings the new truth */
+function msShift(){var e=document.getElementById('ms2');if(!e)return;e.classList.add('on');try{if(navigator.vibrate)navigator.vibrate(18)}catch(x){}}
 /* ONE mindset pair per day (rotating) */
 function renderTodayMindset(){
   var c=document.getElementById('todayMindset');if(!c)return;
   var dn=daysDone();
   var m=MINDSETS[dn%MINDSETS.length];
   c.innerHTML='<div style="margin:10px 18px"><div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-bottom:6px">'+m.cat+'</div>'+
-    '<div class="mindset-pair" style="margin:0"><div class="mp-side mp-old"><div class="mp-label">Old belief</div>'+m.old+'</div><div class="mp-side mp-new"><div class="mp-label">New truth</div>'+m.nw+'</div></div>'+
+    '<div class="ms2" id="ms2"><div class="ms2-old"><img class="ms2-ch ms2-marmi" src="img/marmi.png" alt="Marmi"><div class="mp-label">Old belief</div><div class="ms2-t">'+m.old+'</div></div>'+
+    '<button class="ms2-shift" onclick="msShift()" aria-label="Shift the belief"><span>Shift it</span><i>&#10140;</i></button>'+
+    '<div class="ms2-new"><img class="ms2-ch ms2-lumi" src="img/lumi.png" alt="Lumi"><div class="ms2-glow"></div><div class="mp-label">New truth</div><div class="ms2-t">'+m.nw+'</div></div></div>'+
     '<div style="background:rgba(232,154,184,.05);border-radius:8px;padding:8px 12px;margin-top:6px"><div style="font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:3px">What experts say</div><p style="font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;font-style:italic">'+m.expert+'</p></div></div>';
 }
 
@@ -2173,7 +2201,7 @@ function renderCoupleCards(){['coupleCardWelcome','coupleCardHome'].forEach(func
 function syncNow(){
   var c=coupleGet();if(!c)return Promise.resolve();
   var g=gameState();
-  var side={name:myName(),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
+  var side={name:myName(),photo:(window.SCP?SCP.me():''),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
   return cpost('coupleSync',{code:c.code,token:c.token,side:side}).then(function(){
     return cget('coupleState?code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));
   }).then(function(st){
@@ -2182,7 +2210,7 @@ function syncNow(){
     var g2=gameState();var pname=c.role==='a'?st.partnerName:st.ownerName;
     if(pname)g2.b=pname;if(!g2.a&&myName())g2.a=myName();
     g2.lang=g2.lang||{a:null,b:null};g2.ennea=g2.ennea||{a:null,b:null};
-    if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
+    if(p.photo&&window.SCP&&SCP.setPartner(p.photo)){try{if(typeof homeCard==='function')homeCard()}catch(e){}}if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
     if(p.stage&&p.stage.l&&(p.stage.at||0)>(g2.stageResetAt||0)&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
@@ -2360,6 +2388,7 @@ function openSistersCircle(){
 <script src="sc-mirror-deep.js"></script>
 <script src="sc-game-cards.js"></script>
 <script src="sc-lovelang.js"></script>
+<script src="sc-photo.js"></script>
 <script src="sc-profile.js"></script>
 </body>
 </html>
