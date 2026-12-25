@@ -8,6 +8,7 @@ var KEY='qa_focus';
 function get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
 var I={ /* gold line icons */
+ month:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/>',
  accounts:'<path d="M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18M12 3l9 5H3z"/>',
  where:'<path d="M5 20V11M10 20V5M15 20v-9M20 20V8M3 20h18"/>',
  recurring:'<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>',
@@ -45,7 +46,7 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 /* ── the picker (both pages) ── */
 var sel=[];
 window.openFocus=function(first){sel=(get()||[]).slice();var bg=document.getElementById('fcBg');if(!bg){bg=document.createElement('div');bg.id='fcBg';bg.className='fc-bg';document.body.appendChild(bg)}
-  bg.innerHTML='<div class="fc-in"><button class="fc-x" onclick="closeFocus()" aria-label="Close">✕</button><div class="fc-k">Quiet Abundance</div><div class="fc-t">What would you like<br>help with?</div><div class="fc-s">Choose as many as you like. Your ritual and your plan open these first.</div>'+
+  bg.innerHTML='<div class="fc-in"><button class="fc-x" onclick="closeFocus()" aria-label="Close">✕</button><div class="fc-k">Quiet Abundance</div><div class="fc-t">What would you like<br>help with?</div><div class="fc-s">Your level already decides what we track. Pick anything you want to see first.</div>'+
     '<div class="fc-g">'+G.map(function(g,i){return '<button type="button" data-k="'+g[0]+'" class="'+(sel.indexOf(g[0])>=0?'on':'')+'" style="animation-delay:'+(i*35)+'ms">'+svg(g[0],30)+'<span>'+g[1]+'</span></button>'}).join('')+'</div></div>'+
     '<button class="btn btn-primary fc-go" id="fcGo" onclick="saveFocus()">'+(first?'Continue ✦':'Save ✦')+'</button>';
   bg.querySelectorAll('.fc-g button').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-k'),i=sel.indexOf(k);if(i>=0)sel.splice(i,1);else sel.push(k);b.classList.toggle('on');try{chime()}catch(e){}
@@ -55,13 +56,75 @@ window.closeFocus=function(){var bg=document.getElementById('fcBg');if(bg)bg.cla
 window.saveFocus=function(){set(sel);closeFocus();paintAll();try{if(window.toast)toast(sel.length?'Your focus is saved ✦':'Saved')}catch(e){}};
 function tiles(list,go){return '<div class="fc-row">'+list.map(function(k){var g=BY[k];return g?'<button type="button" onclick="'+go+'(\''+k+'\')">'+svg(k,22)+'<span>'+g[1]+'</span></button>':''}).join('')+'</div>'}
 
+
+/* ── trackers: every focus is a live number, and each level tracks its own set ── */
+var LV={1:['debt','budget','where','bills','recurring','bigexp'],2:['emergency','budget','where','uneven','bills','bigexp'],3:['bigbuy','invest','accounts','where','recurring','bigexp'],4:['freedom','invest','accounts','uneven','where','recurring']};
+var TL={month:'This month',accounts:'Net worth',where:'Where it goes',recurring:'Recurring charges',bills:'Bills ahead',budget:'Free to spend',bigexp:'Biggest purchase',emergency:'Emergency cushion',bigbuy:'Your dream',debt:'Debt left',uneven:'Your income',invest:'Investments',freedom:'Freedom number'};
+var LVN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};
+function keysFor(l){var f=get()||[],L=LV[l]||LV[1],out=[];f.concat(L).forEach(function(k){if(BY[k]&&out.indexOf(k)<0)out.push(k)});return out}
+function mTx(mk){return (Q.tx||[]).filter(function(t){return t.date&&t.date.slice(0,7)===mk&&+t.amt>0&&!t.credit&&t.type!=='income'})}
+function avgSpend(){var by={};(Q.tx||[]).forEach(function(t){if(t.date&&+t.amt>0&&!t.credit)by[t.date.slice(0,7)]=(by[t.date.slice(0,7)]||0)+(+t.amt)});var k=Object.keys(by).sort().slice(-3);return k.length?k.reduce(function(s,x){return s+by[x]},0)/k.length:0}
+function owned(){return (Q.deposits||[]).reduce(function(s,d){return s+(+d.amount||0)},0)+(window.investedTotal?investedTotal():0)}
+function monthCard(){var now=new Date(),lm=new Date(now.getFullYear(),now.getMonth()-1,1),lmk=monthKey(lm),lmS=lmk+'-01',ln=lm.toLocaleDateString('en-US',{month:'long'}),tn=now.toLocaleDateString('en-US',{month:'long'});
+  var S=Q.stmts||[],need=[];(Q.methods||[]).forEach(function(m){if(m.kind==='credit')need.push({n:m.name,ok:S.some(function(x){return x.pm===m.id&&(x.to||'')>=lmS})})});
+  need.push({n:'Bank account',ok:S.some(function(x){return x.type!=='credit'&&!x.pm&&(x.to||'')>=lmS})||S.some(function(x){return x.type==='bank'&&(x.to||'')>=lmS})});
+  var got=need.filter(function(x){return x.ok}).length,miss=need.filter(function(x){return !x.ok}).map(function(x){return x.n});
+  var dn=now.getDate(),cur=mTx(monthKey()).reduce(function(a,t){return a+(+t.amt)},0),prev=(Q.tx||[]).filter(function(t){return t.date&&t.date.slice(0,7)===lmk&&+t.amt>0&&!t.credit&&+t.date.slice(8,10)<=dn}).reduce(function(a,t){return a+(+t.amt)},0);
+  var dl=prev?Math.round((cur-prev)/prev*100):null;
+  return{k:'month',wide:1,v:tn+' · '+money(cur),s:(dl==null?'spent so far':'spent so far · '+(dl>0?'+':'')+dl+'% vs '+ln+' by day '+dn)+' — '+(miss.length?ln+' statements: '+got+' of '+need.length+' in · add '+miss.join(', '):ln+' statements all in ✓ matched with your daily spending'),p:need.length?got/need.length:null,w:miss.length?1:0}}
+function metric(k){var mk=monthKey(),T=mTx(mk),inc=incomeFor(mk)||0;
+  try{switch(k){
+  case 'month':return monthCard();
+  case 'where':{var tot=T.reduce(function(s,t){return s+(+t.amt)},0);if(!tot)return{e:'Your first purchase starts this'};var by={};T.forEach(function(t){var y=t.type||'unsorted';by[y]=(by[y]||0)+(+t.amt)});var top=Object.keys(by).sort(function(a,b){return by[b]-by[a]})[0];
+    return{v:money(tot),s:'spent this month · most on '+(top==='unsorted'?'not sorted yet':((window.TYPES&&TYPES[top])?TYPES[top].l:top))+' ('+Math.round(by[top]/tot*100)+'%)'}}
+  case 'budget':{var B=window.freeBudget?freeBudget(mk):null;if(!B||!B.inc)return{e:'Add your income in the plan'};var sp=T.filter(function(t){return t.type!=='need'}).reduce(function(s,t){return s+(+t.amt)},0),left=B.free-sp,p=B.free?sp/B.free:1;
+    return{v:money(Math.max(0,left)),s:(left<0?money(-left)+' over · ':'')+'left of '+money(B.free)+' free',p:Math.min(1,p),w:p>=1?3:p>=.9?2:p>=.75?1:0}}
+  case 'bills':{var L=billsList();if(!L.length)return{e:'Add card payment and rent days'};var n=L[0],dd=Math.round((n.d-new Date())/864e5);
+    return{v:L.length+' due',s:'next: '+String(n.n).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&')+' '+(dd<=0?'today':dd===1?'tomorrow':'in '+dd+' days'),w:dd<=3?2:0}}
+  case 'recurring':{var R=recurring(),Tm=Q.trim||{},sum=0,tr=0;R.forEach(function(r){sum+=r.amt;if(Tm[r.key])tr+=r.amt});if(!R.length)return{e:'Shows once a charge repeats'};
+    return{v:money(sum)+'/mo',s:R.length+' charge'+(R.length>1?'s':'')+(tr?' · '+money(tr*12)+' a year back':' · choose what to trim')}}
+  case 'bigexp':{if(!T.length)return{e:'Check a big buy before it happens'};var b=T.slice().sort(function(a,c){return c.amt-a.amt})[0],B2=window.freeBudget?freeBudget(mk):{free:0},pc=B2.free?Math.round(b.amt/B2.free*100):0;
+    return{v:money(b.amt),s:String(b.desc||'').slice(0,22)+(pc?' · '+pc+'% of your free money':''),w:pc>=50?2:0}}
+  case 'emergency':{var sv2=cushionSaved(),tg=cushionTarget();if(!tg)return{e:'Add your income to set your cushion'};var avg=avgSpend();
+    return{v:money(sv2),s:'of '+money(tg)+(avg?' · covers '+(sv2/avg).toFixed(1)+' months':''),p:Math.min(1,sv2/tg)}}
+  case 'bigbuy':{var G=Q.goals||[],g=G.filter(function(x){return x.id===Q.northStar})[0]||G.filter(function(x){return x.term!=='long'})[0]||G[0];if(!g||!+g.target)return{e:'Name your dream and its price'};
+    return{v:money(+g.saved||0),s:String(g.name||'Your dream').slice(0,22)+' · of '+money(g.target),p:Math.min(1,(+g.saved||0)/g.target)}}
+  case 'debt':{var d=totalDebt(),o=totalOriginalDebt();if(!(Q.debts||[]).length)return{e:'Add your debts to see your free date'};if(d<=0)return{v:'Debt-free ✦',s:'every bad debt is gone',p:1};
+    return{v:money(d),s:Math.round((1-d/Math.max(o,d))*100)+'% paid off',p:Math.max(0,1-d/Math.max(o,d))}}
+  case 'uneven':{var ks=[],dt=new Date();for(var i=0;i<3;i++){ks.push(monthKey(new Date(dt.getFullYear(),dt.getMonth()-i,1)))}var V=ks.map(function(x){return +incomeFor(x)||0}).filter(Boolean);if(!V.length)return{e:'Add what came in each month'};
+    var av=V.reduce(function(s,x){return s+x},0)/V.length,mn=Math.min.apply(null,V);return{v:money(av),s:'average · lowest month '+money(mn)+(av?' ('+Math.round(mn/av*100)+'%)':'')}}
+  case 'invest':{var it=window.investedTotal?investedTotal():0,n2=(Q.investments||[]).length;if(!n2)return{e:'Log or scan your investments'};return{v:money(it),s:n2+' holding'+(n2>1?'s':'')+' · your share'}}
+  case 'accounts':{var ow=owned(),de=totalDebt();if(!ow&&!de&&!(Q.methods||[]).length)return{e:'Add your cards, savings and debts'};return{v:money(ow-de),s:'own '+money(ow)+' · owe '+money(de),w:ow-de<0?1:0}}
+  case 'freedom':{var a2=avgSpend();if(!a2)return{e:'A few months of spending sets this'};var fn=a2*12*25,ow2=owned();return{v:Math.round(Math.min(1,ow2/fn)*100)+'%',s:'of '+money(fn)+' · 25× your year',p:Math.min(1,ow2/fn)}}
+  }}catch(e){console.error(e)}return{e:'Open to start'}}
+function snap(){var l=+Q.level||+localStorage.getItem('qa_p')||1,K=['month'].concat(keysFor(l)),it=K.map(function(k){var m=metric(k);m.k=k;return m});
+  try{localStorage.setItem('qa_trk',JSON.stringify({l:l,at:Date.now(),it:it}))}catch(e){}return{l:l,it:it}}
+var css2='.tk-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 16px 0}#fcPlan .tk-g,#fcPlan .tk-hd{margin-left:0;margin-right:0}'+
+ '.tk{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;padding:13px 13px 12px;border-radius:18px;cursor:pointer;text-align:left;color:#fff;font-family:Montserrat,sans-serif;border:1px solid transparent;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)) padding-box,linear-gradient(150deg,rgba(246,227,173,.45),rgba(255,255,255,.04) 50%,rgba(212,174,94,.28)) border-box;animation:fcIn .5s both;transition:transform .25s}'+
+ '.tk:active{transform:scale(.97)}.tk:before{content:"";position:absolute;top:-40%;left:-60%;width:50%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:rotate(12deg);animation:tkSh 6s ease-in-out infinite}'+
+ '@keyframes tkSh{0%,70%{left:-60%}100%{left:130%}}'+
+ '.tk-h{display:flex;align-items:center;gap:7px;font:700 8.5px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d9c389}.tk-h svg{color:#e7c877;flex:0 0 auto}'+
+ '.tk-v{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.1;color:#fff;margin-top:5px}.tk-s{font-size:10px;line-height:1.4;color:rgba(255,255,255,.6)}'+
+ '.tk.e .tk-v{color:rgba(255,255,255,.35)}.tk.e .tk-s{color:#9fc4ea}'+
+ '.tk-b{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}.tk-b i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#b8913d,#f6e3ad);transition:width 1.2s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px rgba(246,227,173,.5)}'+
+ '.tk.w1 .tk-b i{background:linear-gradient(90deg,#d9a54a,#f3ce78)}.tk.w2 .tk-b i,.tk.w3 .tk-b i{background:linear-gradient(90deg,#e0606f,#f5b07a)}.tk.w2 .tk-s,.tk.w3 .tk-s{color:#f5b07a}'+
+ '.tk-hd{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between;margin:4px 16px 0}.tk-hd0{display:flex;align-items:baseline;justify-content:space-between;margin:4px 18px 0}.tk-hd b{font:700 9px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9c389}.tk-hd small{font-size:9.5px;color:rgba(255,255,255,.45)}';
+var st2=document.createElement('style');st2.textContent=css2;document.head.appendChild(st2);
+function trackers(d,go){var h='<div class="tk-hd"><b>Level '+d.l+' · '+(LVN[d.l]||'')+' · what we track</b>'+(d.at?'<small>updated '+new Date(d.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small>':'')+'</div><div class="tk-g">'+
+  d.it.map(function(m,i){var e=!!m.e;return '<button type="button" class="tk'+(e?' e':'')+(m.w?' w'+m.w:'')+'" style="animation-delay:'+(i*45)+'ms'+(m.k==='month'?';grid-column:1/-1':'')+'" onclick="'+go+'(\''+m.k+'\')"><div class="tk-h">'+svg(m.k,15)+'<span>'+TL[m.k]+'</span></div><div class="tk-v">'+(e?'—':E(m.v))+'</div><div class="tk-s">'+E(e?m.e:m.s)+'</div>'+(m.p!=null&&!e?'<div class="tk-b"><i data-p="'+Math.round(m.p*100)+'"></i></div>':'')+'</button>'}).join('')+'</div>';
+  return h}
+function fill(root){setTimeout(function(){(root||document).querySelectorAll('.tk-b i[data-p]').forEach(function(i){i.style.width=Math.max(3,+i.getAttribute('data-p'))+'%'})},80)}
+function ritualData(){var d=null;try{d=JSON.parse(localStorage.getItem('qa_trk')||'null')}catch(e){}var l=+localStorage.getItem('qa_p')||(d&&d.l)||1;
+  if(d&&d.l===l){var K=keysFor(l),have={};d.it.forEach(function(m){have[m.k]=m});d.it=['month'].concat(K).map(function(k){return have[k]||{k:k,e:'Open your plan to start'}});return d}
+  return{l:l,it:['month'].concat(keysFor(l)).map(function(k){return{k:k,e:'Open your plan to start'}})}}
+
 /* ── in the ritual ── */
 var inRitual=!!document.getElementById('s-r4')&&!document.getElementById('v-home');
 window.focusOpenTool=function(k){var g=BY[k];if(window.openTool)openTool('finance','The Abundance Plan','#focus-'+k);else location.href='finance-tracker.html#focus-'+k};
-function paintRitual(){var f=get()||[];
-  var s4=document.getElementById('planSec');if(s4){var o=document.getElementById('fcS4');if(o)o.remove();if(f.length)s4.insertAdjacentHTML('beforebegin','<div id="fcS4"><div class="sec-title" style="font-size:18px;margin-top:6px">Your focus</div><div class="sec-title-sub">what you asked for help with</div>'+tiles(f,'focusOpenTool')+'<button class="fc-edit" onclick="openFocus()">Change my focus</button></div>')}
+function paintRitual(){var d=ritualData();
+  var s4=document.getElementById('planSec');if(s4){var o=document.getElementById('fcS4');if(o)o.remove();s4.insertAdjacentHTML('beforebegin','<div id="fcS4"><div class="sec-title" style="font-size:18px;margin-top:6px">What you\u2019re tracking</div><div class="sec-title-sub">your level decides what we watch together</div>'+trackers(d,'focusOpenTool')+'<button class="fc-edit" onclick="openFocus()">Choose what to track first</button></div>');fill(s4.parentNode)}
   var pg=document.getElementById('planHome');if(pg){var o2=document.getElementById('fcPg');if(o2)o2.remove();
-    pg.insertAdjacentHTML('afterend','<div id="fcPg"><div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your focus</span></div>'+(f.length?tiles(f,'focusOpenTool'):'<div class="sec-title-sub" style="margin-top:6px">Tell me what you\u2019d like help with</div>')+'<button class="fc-edit" onclick="openFocus()">'+(f.length?'Change my focus':'Choose my focus')+'</button></div>')}}
+    pg.insertAdjacentHTML('afterend','<div id="fcPg"><div class="rule-label" style="margin-top:22px"><span class="eyebrow">What you\u2019re tracking</span></div>'+trackers(d,'focusOpenTool')+'<button class="fc-edit" onclick="openFocus()">Choose what to track first</button></div>');fill(pg.parentNode)}}
 if(inRitual){var _gh=window.goHome;if(_gh)window.goHome=function(){_gh.apply(this,arguments);if(get()===null)setTimeout(function(){openFocus(true)},500)};
   var _gs=window.goStep;if(_gs)window.goStep=function(n){_gs.apply(this,arguments);if(n===4)paintRitual()};
   var _rp=window.renderProgress;if(_rp)window.renderProgress=function(){_rp.apply(this,arguments);paintRitual()};
@@ -70,7 +133,7 @@ if(inRitual){var _gh=window.goHome;if(_gh)window.goHome=function(){_gh.apply(thi
 /* ── in The Abundance Plan ── */
 var inPlan=!!document.getElementById('v-home')&&typeof Q!=='undefined';
 function E(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-window.focusGo=function(k){var g=BY[k];if(!g)return;if(typeof showView==='function')showView('v-home');var go=function(){if(window.apJump)apJump(g[2],document.getElementById(g[3])?g[3]:'');var el=document.getElementById(g[3]);if(el){el.style.transition='box-shadow .6s';el.style.boxShadow='0 0 0 2px rgba(246,227,173,.7),0 0 40px rgba(246,227,173,.25)';setTimeout(function(){el.style.boxShadow=''},2200)}};setTimeout(go,120)};
+window.focusGo=function(k){if(k==='month'){if(typeof showView==='function')showView('v-import');return}var g=BY[k];if(!g)return;if(typeof showView==='function')showView('v-home');var go=function(){if(window.apJump)apJump(g[2],document.getElementById(g[3])?g[3]:'');var el=document.getElementById(g[3]);if(el){el.style.transition='box-shadow .6s';el.style.boxShadow='0 0 0 2px rgba(246,227,173,.7),0 0 40px rgba(246,227,173,.25)';setTimeout(function(){el.style.boxShadow=''},2200)}};setTimeout(go,120)};
 function box(id,afterId,cls){var el=document.getElementById(id);if(el)return el;var a=document.getElementById(afterId);if(!a)return null;el=document.createElement('div');el.id=id;el.className='glass '+(cls||'');el.style.cssText='padding:16px;margin-top:12px';a.parentNode.insertBefore(el,a.nextSibling);return el}
 
 /* recurring charges: the same shop in 2+ months at a similar amount, or a subscription-like name */
@@ -91,11 +154,13 @@ function renderRecur(){var el=box('recurBox','catBreak');if(!el)return;var R=rec
 window.trimToggle=function(k){Q.trim=Q.trim||{};if(Q.trim[k])delete Q.trim[k];else Q.trim[k]=1;sv();renderRecur()};
 
 /* bills in the next 30 days: card payments and repeating charges */
-function renderBills(){var el=box('billsBox','recurBox');if(!el)return;var now=new Date(),end=new Date(now.getTime()+30*864e5),L=[];
+function billsList(){var now=new Date(),end=new Date(now.getTime()+30*864e5),L=[];
   (Q.methods||[]).forEach(function(m){if(m.kind!=='credit'||!m.due)return;var d=new Date(now.getFullYear(),now.getMonth(),Math.min(+m.due,28));if(d<now)d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(+m.due,28));if(d<=end)L.push({d:d,n:'💳 '+m.name+' payment',a:m.payMode&&m.payMode!=='full'&&m.balance?null:null,tag:'Pay the full bill'})});
   recurring().forEach(function(r){var p=r.last.split('-'),d=new Date(+p[0],+p[1],+p[2]);while(d<now)d=new Date(d.getFullYear(),d.getMonth()+1,d.getDate());if(d<=end&&!(Q.trim||{})[r.key])L.push({d:d,n:E(r.desc),a:r.amt,tag:'expected'})});
   if(+Q.rent>0&&+Q.rentDay>0){var rd=new Date(now.getFullYear(),now.getMonth(),Math.min(+Q.rentDay,28));if(rd<now)rd=new Date(now.getFullYear(),now.getMonth()+1,Math.min(+Q.rentDay,28));if(rd<=end)L.push({d:rd,n:'🏡 Rent',a:+Q.rent,tag:'rent'})}
-  L.sort(function(a,b){return a.d-b.d});var tot=L.reduce(function(s,x){return s+(x.a||0)},0);
+  L.sort(function(a,b){return a.d-b.d});return L}
+function renderBills(){var el=box('billsBox','recurBox');if(!el)return;var now=new Date(),L=billsList();
+  var tot=L.reduce(function(s,x){return s+(x.a||0)},0);
   var h='<div class="fb-k" style="display:flex;align-items:center;gap:8px">'+svg('bills',16)+'Coming up · next 30 days</div>';
   if(!L.length)h+='<div class="subtext" style="margin:8px 0 0;font-size:11.5px">Add your cards\u2019 payment days and your rent day, and repeating bills appear here before they\u2019re due.</div>';
   else h+='<div class="subtext" style="margin:4px 0 8px;font-size:11px">'+L.length+' payment'+(L.length>1?'s':'')+(tot?' · about '+money(tot)+' known':'')+'</div>'+L.map(function(x){var dd=Math.round((x.d-now)/864e5);return '<div style="display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)"><div style="text-align:center;padding:5px 0;border-radius:10px;background:'+(dd<=3?'rgba(240,150,90,.18)':'rgba(255,255,255,.05)')+'"><b style="display:block;font-size:15px;color:#fff">'+x.d.getDate()+'</b><small style="font-size:8.5px;letter-spacing:.1em;color:rgba(255,255,255,.55)">'+x.d.toLocaleDateString('en-US',{month:'short'}).toUpperCase()+'</small></div><div style="font-size:12px;color:#fff">'+x.n+'<small style="display:block;font-size:10px;color:'+(dd<=3?'#f5b07a':'rgba(255,255,255,.5)')+'">'+(dd===0?'today':dd===1?'tomorrow':'in '+dd+' days')+' · '+x.tag+'</small></div><b style="font-family:Cormorant Garamond,serif;font-size:17px;color:#f3dfa6;font-weight:500">'+(x.a?money(x.a):'')+'</b></div>'}).join('');
@@ -130,8 +195,8 @@ function renderAccts(){var el=box('acctBox','incomeBox');if(!el)return;var M=(Q.
   if(!M.length&&!dep&&!inv&&!owe)h+='<div class="subtext" style="font-size:11.5px">Add your cards in Spending, and your savings, investments and debts in your plan: they all appear here together.</div>';
   else h+='<div class="row-btns" style="margin:10px 0 0"><button class="btn btn-ghost btn-sm" onclick="openPm()">＋ Card or account</button></div>';el.innerHTML=h}
 
-function paintFocusRow(){var f=get()||[],host=document.querySelector('.ap-tabs');if(!host)return;var o=document.getElementById('fcPlan');if(o)o.remove();
-  host.insertAdjacentHTML('beforebegin','<div id="fcPlan" style="margin-bottom:6px">'+(f.length?tiles(f,'focusGo'):'')+'<button class="fc-edit" style="margin-top:6px" onclick="openFocus()">'+(f.length?'Change my focus':'✦ What would you like help with?')+'</button></div>')}
+function paintFocusRow(){var host=document.querySelector('.ap-tabs');if(!host)return;var o=document.getElementById('fcPlan');if(o)o.remove();var d=snap();d.at=0;
+  host.insertAdjacentHTML('beforebegin','<div id="fcPlan" style="margin:0 0 10px">'+trackers(d,'focusGo')+'<button class="fc-edit" style="margin-top:8px" onclick="openFocus()">Choose what to track first</button></div>');fill(document.getElementById('fcPlan'))}
 function paintAll(){if(inRitual)paintRitual();if(inPlan)try{renderHome()}catch(e){}}
 if(inPlan){var _h=window.renderHome;window.renderHome=function(){_h.apply(this,arguments);try{paintFocusRow();renderRecur();renderBills();renderBig();renderAccts()}catch(e){console.error(e)}};
   var m=location.hash.match(/^#focus-(\w+)/);if(m)setTimeout(function(){focusGo(m[1])},700);
