@@ -106,7 +106,7 @@
         '<div><span class="mi-num" style="width:30px;height:30px;font-size:16px">1</span><div><b>Six real-life moments</b><span>A free Saturday, an argument, a hard week. Pick what you would really do.</span></div></div>' +
         '<div><span class="mi-num" style="width:30px;height:30px;font-size:16px">2</span><div><b>Read your top matches</b><span>Your answers point to a few types. Open each one, with real examples, and choose the one that feels like home.</span></div></div>' +
         '<div><span class="mi-num" style="width:30px;height:30px;font-size:16px">3</span><div><b>Guess ' + p + '\'s type</b><span>The same moments, about ' + p + '. Then you compare how you see yourselves and each other.</span></div></div></div>' +
-        '<p class="mi-sub" style="font-size:11.5px">Do it alone, about 10 minutes. Be honest: who you are, not who you\'d like to be. Answers stay sealed until you both finish.</p>' +
+        '<p class="mi-sub" style="font-size:11.5px">Do it alone, about 10 minutes. Be honest: who you are, not who you\'d like to be. Your partner answers on their own phone, and answers stay sealed until you both finish.</p>' +
         '<p style="font-size:10.5px;color:rgba(255,255,255,.4);text-align:center;margin-top:8px">Types after <i>The Road Back to You</i> by Ian Morgan Cron &amp; Suzanne Stabile.</p>';
     }
   ];

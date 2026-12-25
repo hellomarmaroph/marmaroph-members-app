@@ -72,9 +72,8 @@
     var g = gs(), l = g.lang || {};
     show('s-love');
     if (full(l.a) && full(l.b)) return compare();
-    if (full(l.a) && twoPhones()) return waiting();
-    F = { who: full(l.a) ? 'b' : 'a', i: 0, score: {}, page: 0 };
-    if (F.who === 'b') return handOver();
+    if (full(l.a)) return waiting();
+    F = { who: 'a', i: 0, score: {}, page: 0 };
     page(0);
   };
   var PAGES = [
@@ -90,7 +89,7 @@
         '<button><span class="ll-ico" style="font-family:Cormorant Garamond,serif;font-size:18px;color:var(--gold)">1</span><div><b>Your love language</b><span>Ten quick choices between two moments. Pick the one that would make <i>you</i> feel more loved.</span></div></button>' +
         '<button><span class="ll-ico" style="font-family:Cormorant Garamond,serif;font-size:18px;color:var(--gold)">2</span><div><b>Your guess about ' + p + '</b><span>Which language do you think fills ' + p + '\'s heart most?</span></div></button>' +
         '<button><span class="ll-ico" style="font-family:Cormorant Garamond,serif;font-size:18px;color:var(--gold)">3</span><div><b>Compare</b><span>See if you read each other right, and what to do this week if you didn\'t.</span></div></button></div>' +
-        '<p class="ll-sub" style="font-size:11.5px">Answer for yourself, quickly, with your gut. Your answers stay hidden until you both finish.</p>';
+        '<p class="ll-sub" style="font-size:11.5px">Answer for yourself, quickly, with your gut. Your partner answers on their own phone, and your answers stay hidden until you both finish.</p>';
     }
   ];
   function page(i) {
@@ -151,7 +150,6 @@
       try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
       var l = g.lang;
       if (full(l.a) && full(l.b)) return compare();
-      if (F.who === 'a' && !twoPhones()) return handOver();
       waiting();
     }, 260);
   };
@@ -163,8 +161,9 @@
   window.llStartB = function () { F = { who: 'b', i: 0, score: {}, page: 0, tie: null }; page(0); };
   function waiting() {
     var n = names();
-    body('<div style="text-align:center;font-size:40px;margin-top:30px">✦</div><div class="ll-title">Sealed</div><p class="ll-sub">Your answers are hidden until ' + esc(n.b) + ' finishes on their phone. You\'ll see the comparison here and in Our profile.</p>' +
-      '<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="llHome()">Back to my ritual</button>');
+    body('<div style="text-align:center;font-size:40px;margin-top:30px">✦</div><div class="ll-title">Sealed</div><p class="ll-sub">Your answers are hidden until ' + esc(n.b) + ' answers on their own phone. Then you\'ll both see the comparison here and in Our profile.</p>' +
+      (twoPhones() ? '' : '<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="pfInvite()">Invite ' + esc(n.b) + ' to answer on their phone</button>') +
+      '<button class="btn ' + (twoPhones() ? 'btn-primary' : 'btn-ghost') + '" style="width:100%;margin-top:10px" onclick="llHome()">Back to my ritual</button>');
   }
   /* The comparison: own language vs the partner's guess, both ways */
   function verdict(person, actual, guessedBy, guess) {
