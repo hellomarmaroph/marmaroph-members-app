@@ -2182,6 +2182,7 @@ function syncNow(){
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
     renderCoupleCards();
+    try{if(window.cpfRefresh)cpfRefresh();}catch(e){}
     try{if(window.miRefresh&&document.getElementById('s-r4').classList.contains('active'))miRefresh();if(g2.mirror&&g2.mirror.a&&g2.mirror.b&&document.getElementById('s-mirror')&&document.getElementById('s-mirror').classList.contains('active')&&window.miOpen)miOpen();}catch(e){}
   }).catch(function(e){if(String(e.message).indexOf('unauthorized')>-1||String(e.message).indexOf('not found')>-1){/* link removed */}});
 }
@@ -2315,5 +2316,7 @@ function openSistersCircle(){
 <script src="sc-viz.js"></script>
 <script src="sc-viz-ritual.js"></script>
 <script src="sc-mirror.js"></script>
+<script src="sc-game-cards.js"></script>
+<script src="sc-profile.js"></script>
 </body>
 </html>

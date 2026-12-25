@@ -240,6 +240,7 @@ function stageInfo() { return G.stage && STAGES[G.stage.l] ? STAGES[G.stage.l] :
 function livesTogether() { return G.stage && (G.stage.home === 'home' || G.stage.home === 'new'); }
 function isLD() { return G.stage && G.stage.home === 'ld'; }
 function startStage(from) {
+  if (!from && window.parent && window.parent !== window) { try { window.parent.postMessage({ type: 'scNeedProfile' }, '*'); return; } catch (e) {} }
   stFrom = from || null; stIdx = 0; stAns = {};
   show('g-stage');
   document.getElementById('stResult').style.display = 'none';
