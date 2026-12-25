@@ -83,6 +83,27 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .lc-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;padding:14px 16px 8px;line-height:1.2;color:#fff;font-style:italic}
 .lc-body{font-size:13px;line-height:1.85;padding:0 16px 14px;color:rgba(255,255,255,.75)}
 .lc-quote{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--gold-soft);padding:12px 16px;border-top:1px solid var(--glass-border);text-align:center;line-height:1.6}
+.ready-list{margin:16px 18px 0;display:flex;flex-direction:column;gap:8px}
+.rl-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:#fff;font-family:inherit;cursor:pointer;transition:all .3s}
+.rl-i b{display:block;font-size:13px;font-weight:600}.rl-i small{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;line-height:1.45}
+.rl-box{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(230,185,143,.55);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.rl-i.on{border-color:rgba(159,211,199,.5);background:rgba(159,211,199,.08)}
+.rl-i.on .rl-box{background:#9fd3c7;border-color:#9fd3c7;animation:rlPop .4s ease}
+.rl-i.on .rl-box:after{content:"";width:6px;height:11px;border:solid #1a0714;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+@keyframes rlPop{50%{transform:scale(1.25)}}
+.np-card{position:relative;margin:16px 18px 0;padding:18px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(232,154,184,.06));border:1px solid rgba(230,185,143,.3);overflow:hidden}
+.np-tag{display:inline-block;font-size:8.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#2a0717;background:var(--gold);padding:4px 10px;border-radius:99px}
+.np-t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:#fff;margin-top:8px}
+.np-s{font-size:12px;line-height:1.6;color:rgba(255,255,255,.65);margin:4px 0 0}
+.np-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.np-p{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;box-shadow:0 14px 30px rgba(0,0,0,.35);animation:npFloat 5s ease-in-out infinite;container-type:inline-size}
+.np-p+.np-p{animation-delay:-2.5s}
+.np-p img{display:block;width:100%;height:100%;object-fit:cover}
+.np-n{position:absolute;left:0;right:0;top:57.6%;transform:translateY(-50%);text-align:center;font-family:Montserrat,sans-serif;font-weight:300;font-size:5.6cqw;letter-spacing:.06em;color:#141414;white-space:nowrap;text-transform:uppercase}
+@keyframes npFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+.np-swap{display:block;margin:10px auto 0;font-family:inherit;font-size:10.5px;color:var(--gold);background:transparent;border:1px solid rgba(230,185,143,.3);border-radius:99px;padding:6px 14px;cursor:pointer}
+.np-buy{margin-top:12px;text-decoration:none;align-items:center;justify-content:center}
+.np-foot{font-size:10.5px;color:rgba(255,255,255,.45);text-align:center;margin:10px 0 0;line-height:1.5}
 .ms2{position:relative;margin-top:30px}
 .ms2-old,.ms2-new{position:relative;border-radius:18px;padding:18px 16px 16px 96px;min-height:96px;font-size:13px;line-height:1.65}
 .ms2-old{background:rgba(255,255,255,.035);border:1px solid rgba(255,120,120,.22);color:rgba(255,255,255,.7);transition:all .6s}
@@ -988,10 +1009,23 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div style="font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);text-align:center;margin-bottom:8px">ONE FOR YOU · ONE FOR THEM</div>
   <p class="body-copy" style="margin-top:6px">Two throw pillows, chosen on purpose. Not one big cushion you share, but two: two whole people, each with a life of their own, who choose to sit close. You sit on them to play. At night, they keep your words to each other.</p>
 
-  <div class="pillow-rules">
-    <div class="pr"><div class="pr-ico">♡</div><div><b>To play</b><span>Face to face on the floor or sofa, knees almost touching. This is where every Pillow Game is played.</span></div></div>
-    <div class="pr"><div class="pr-ico">✉</div><div><b>To keep your notes</b><span>Choose pillows with a zip or envelope cover. Every night, a folded note goes inside your partner's pillow, so they find it when they wake up.</span></div></div>
-    <div class="pr"><div class="pr-ico">☾</div><div><b>When you're apart</b><span>Travel, a late shift, a hard night. Place the pillows side by side, touching: a promise that you'll come back to each other.</span></div></div>
+
+  <div class="ready-list" id="readyList">
+    <button class="rl-i" data-k="pillows" onclick="rlTick(this)"><span class="rl-box"></span><span><b>Our two pillows are ready</b><small>One for each of you, in your connection nook</small></span></button>
+    <button class="rl-i" data-k="paper" onclick="rlTick(this)"><span class="rl-box"></span><span><b>Paper and pen</b><small>Two pieces of paper, two pens: for your answers and your pillow notes</small></span></button>
+  </div>
+
+  <div class="np-card">
+    <div class="np-tag">Optional add-on</div>
+    <div class="np-t">Make them yours</div>
+    <p class="np-s">Two white throw pillows with your names and a row of watercolour hearts, made for this ritual.</p>
+    <div class="np-row">
+      <div class="np-p" id="npA"><img src="img/pillow-hearts-pink.jpg" alt=""><span class="np-n" id="npNameA">YOU</span></div>
+      <div class="np-p" id="npB"><img src="img/pillow-hearts-green.jpg" alt=""><span class="np-n" id="npNameB">PARTNER</span></div>
+    </div>
+    <button class="np-swap" onclick="npSwap()">&#8646; Swap the colours</button>
+    <a class="btn btn-primary np-buy" id="npBuy" href="#" onclick="return npOrder()" style="width:100%;display:flex">Order our name pillows</a>
+    <p class="np-foot">Already have pillows you love? Use them: the ritual works with any two pillows.</p>
   </div>
 
   <div class="glass-card" style="margin-top:14px">
@@ -1037,6 +1071,14 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <p style="font-size:12.5px;color:rgba(255,255,255,.65);line-height:1.7;margin:0 0 14px">Then, every night: one card where you love your partner in <i>their</i> language, one where they love you in <i>yours</i>, and one you answer together about who you really are.</p>
     <div id="gameStatus" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px"></div>
     <button class="btn btn-primary" style="width:100%" onclick="openTool('game','The Pillow Game')">Play tonight's cards ✦</button>
+  </div>
+
+  <div class="sec-title" style="font-size:18px;margin-top:22px">How the pillows play</div>
+  <div class="sec-title-sub">the pillow game, step by step</div>
+  <div class="pillow-rules">
+    <div class="pr"><div class="pr-ico">♡</div><div><b>To play</b><span>Face to face on the floor or sofa, knees almost touching. This is where every Pillow Game is played.</span></div></div>
+    <div class="pr"><div class="pr-ico">✉</div><div><b>To keep your notes</b><span>Choose pillows with a zip or envelope cover. Every night, a folded note goes inside your partner's pillow, so they find it when they wake up.</span></div></div>
+    <div class="pr"><div class="pr-ico">☾</div><div><b>When you're apart</b><span>Travel, a late shift, a hard night. Place the pillows side by side, touching: a promise that you'll come back to each other.</span></div></div>
   </div>
 
   <div class="sec-title" style="font-size:18px;margin-top:22px">Today's tip</div>
@@ -1195,7 +1237,7 @@ function show(id){document.querySelectorAll('.screen').forEach(function(s){s.cla
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome');try{var h=document.getElementById('homeHello');if(h)h.textContent='Hi, '+(localStorage.getItem('sc_greet')||'beautiful')}catch(e){}}
 function pickGreet(b){document.querySelectorAll('#greetPick button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
-function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero()}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero();try{npRender()}catch(e){}}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.',DONE_QUOTES[dn%DONE_QUOTES.length])}
 function showDone(t,q){var dn=daysDone();var lvlN={A:'Reconnect',B:'Deepen',C:'Ignite'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' OF 30 · '+(lvlN[S.path]||'Deepen').toUpperCase();document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1594,6 +1636,20 @@ function renderLesson(){
   document.getElementById('todayAff').textContent='"'+(AFFS[p]||AFFS['B'])+'"';
 }
 
+/* S2: ready checklist and the name pillows add-on */
+var NP_URL='https://www.marmaroph.com/product-page/colorful-heart-collection-velvet-throw-pillow-home-decor';
+function rlTick(b){b.classList.toggle('on');try{var o=JSON.parse(localStorage.getItem('sc_ready')||'{}');o[b.dataset.k]=b.classList.contains('on');localStorage.setItem('sc_ready',JSON.stringify(o))}catch(e){}if(b.classList.contains('on')){try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}}}
+function npNames(){var g=gameState()||{};var a=(g.a&&g.a!=='You')?g.a:(myName()||'You');var b=(g.b&&g.b!=='Your love')?g.b:'Partner';return{a:a,b:b}}
+function npRender(){
+  try{var o=JSON.parse(localStorage.getItem('sc_ready')||'{}');document.querySelectorAll('#readyList .rl-i').forEach(function(b){b.classList.toggle('on',!!o[b.dataset.k])})}catch(e){}
+  var n=npNames(),sw=localStorage.getItem('sc_np_swap')==='1';
+  var fit=function(el,t){el.textContent=String(t).toUpperCase().slice(0,14);el.style.fontSize=(t.length>8?Math.max(3.2,5.6*8/t.length):5.6)+'cqw'};
+  var ia=document.querySelector('#npA img'),ib=document.querySelector('#npB img');if(!ia)return;
+  ia.src=sw?'img/pillow-hearts-green.jpg':'img/pillow-hearts-pink.jpg';ib.src=sw?'img/pillow-hearts-pink.jpg':'img/pillow-hearts-green.jpg';
+  fit(document.getElementById('npNameA'),n.a);fit(document.getElementById('npNameB'),n.b);
+}
+function npSwap(){try{localStorage.setItem('sc_np_swap',localStorage.getItem('sc_np_swap')==='1'?'0':'1')}catch(e){}npRender()}
+function npOrder(){var n=npNames();window.open(NP_URL+'?names='+encodeURIComponent(n.a+' & '+n.b),'_blank');return false}
 /* Mindset shift: Marmi holds the old belief, Lumi brings the new truth */
 function msShift(){var e=document.getElementById('ms2');if(!e)return;e.classList.add('on');try{if(navigator.vibrate)navigator.vibrate(18)}catch(x){}}
 /* ONE mindset pair per day (rotating) */
@@ -2300,6 +2356,7 @@ function scRestoreCouple(){
   }).catch(function(){return false});
 }
 document.addEventListener('DOMContentLoaded',function(){
+  try{npRender()}catch(e){}
   try{var bs=document.getElementById('bSnd');if(bs&&window.SCB&&!SCB.on())bs.innerHTML='&#128263; Sound off'}catch(e){}
   renderCoupleCards();
   if(!checkJoin()){scRestoreCouple().then(function(x){if(x)renderCoupleCards();syncNow()})}
