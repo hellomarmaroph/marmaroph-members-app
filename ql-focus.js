@@ -64,7 +64,7 @@ var LVN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Gr
 function keysFor(l){var f=get()||[],L=LV[l]||LV[1],out=[];f.concat(L).forEach(function(k){if(BY[k]&&out.indexOf(k)<0)out.push(k)});return out}
 function mTx(mk){return (Q.tx||[]).filter(function(t){return t.date&&t.date.slice(0,7)===mk&&+t.amt>0&&!t.credit&&t.type!=='income'})}
 function avgSpend(){var by={};(Q.tx||[]).forEach(function(t){if(t.date&&+t.amt>0&&!t.credit)by[t.date.slice(0,7)]=(by[t.date.slice(0,7)]||0)+(+t.amt)});var k=Object.keys(by).sort().slice(-3);return k.length?k.reduce(function(s,x){return s+by[x]},0)/k.length:0}
-function owned(){return (Q.deposits||[]).reduce(function(s,d){return s+(+d.amount||0)},0)+(window.investedTotal?investedTotal():0)}
+function owned(){return (Q.deposits||[]).reduce(function(s,d){return s+(+d.amount||0)},0)+(window.investedTotal?investedTotal():0)+(Q.assets||[]).reduce(function(s,a){return s+(+a.value||0)-(+a.loan||0)},0)}
 function monthCard(){var now=new Date(),lm=new Date(now.getFullYear(),now.getMonth()-1,1),lmk=monthKey(lm),lmS=lmk+'-01',ln=lm.toLocaleDateString('en-US',{month:'long'}),tn=now.toLocaleDateString('en-US',{month:'long'});
   var S=Q.stmts||[],need=[];(Q.methods||[]).forEach(function(m){if(m.kind==='credit')need.push({n:m.name,ok:S.some(function(x){return x.pm===m.id&&(x.to||'')>=lmS})})});
   need.push({n:'Bank account',ok:S.some(function(x){return x.type!=='credit'&&!x.pm&&(x.to||'')>=lmS})||S.some(function(x){return x.type==='bank'&&(x.to||'')>=lmS})});
