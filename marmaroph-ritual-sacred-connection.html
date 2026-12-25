@@ -2215,21 +2215,21 @@ function doJoin(){
   }).catch(function(e){b.textContent='Join our ritual ✦';b.disabled=false;showToast(String(e.message).indexOf('already')>-1?'This invite was already used.':'Could not join. Check your connection.')});
 }
 
-/* Digital pillow note (unlocks at 6am on their phone) */
-function nextMorning(){var d=new Date();var m=new Date(d.getFullYear(),d.getMonth(),d.getDate(),6,0,0);if(d.getHours()>=4)m.setDate(m.getDate()+1);return m}
+/* Digital pillow note (unlocks at 7am on their phone) */
+function nextMorning(){var d=new Date();var m=new Date(d.getFullYear(),d.getMonth(),d.getDate(),7,0,0);if(d.getHours()>=4)m.setDate(m.getDate()+1);return m}
 function renderDigitalNoteBox(){
   var el=document.getElementById('digitalNoteBox');if(!el)return;var c=coupleGet();var st=window._cpState;
   if(!c||(c.role==='a'&&!(st&&st.joined))){el.innerHTML='<p class="cp-body" style="margin:0">Invite your partner from the ritual home to also send a digital note that opens on their phone in the morning.</p>';return}
   var pn=(st&&(c.role==='a'?st.partnerName:st.ownerName))||'your partner';
   el.innerHTML='<div class="eyebrow" style="text-align:left;margin-bottom:8px">Also send it to '+escH(pn)+'\'s phone</div>'+
-    '<textarea class="refl-ta" id="digitalNote" rows="2" placeholder="It opens on their phone at 6am..."></textarea>'+
+    '<textarea class="refl-ta" id="digitalNote" rows="2" placeholder="It opens on their phone at 7am..."></textarea>'+
     '<button class="btn btn-ghost" style="width:100%;margin-top:8px" id="dnBtn" onclick="sendDigitalNote()">Send for the morning ♥</button>';
 }
 function sendDigitalNote(){
   var c=coupleGet();var t=document.getElementById('digitalNote');if(!c||!t||!t.value.trim())return;
   var b=document.getElementById('dnBtn');b.disabled=true;b.textContent='Sending...';
   cpost('coupleNote',{code:c.code,token:c.token,text:t.value.trim(),unlockAt:nextMorning().toISOString()}).then(function(){
-    t.value='';b.textContent='✓ Sent. It opens at 6am';showToast('Your note is waiting for the morning ♥');
+    t.value='';b.textContent='✓ Sent. It opens at 7am';showToast('Your note is waiting for the morning ♥');
   }).catch(function(){b.disabled=false;b.textContent='Try again'});
 }
 

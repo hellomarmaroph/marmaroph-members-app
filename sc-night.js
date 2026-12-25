@@ -1,0 +1,586 @@
+/* Sacred Connection · The Pillow Game as one guided night.
+   Loaded last on the game page. Replaces the deck menu with:
+   1. Tonight's 5 questions, picked for the couple (stage, path, love languages, types)
+   2. Each answers privately (type it or a photo of paper), both answers reveal together
+   3. A weekly check-in night, on the day the couple chooses
+   4. A pillow note that opens on the partner's phone at 7:00 the next morning
+   5. Results: topics, feelings over the weeks, AI readings, what you learned
+   Question wording written by Marmaroph. */
+(function () {
+  if (typeof G === 'undefined') return;
+
+  /* ── Question bank: [light, deep] per topic ── */
+  var TOPICS = {
+    childhood: { n: 'Childhood', ic: 'sprout', c: '#9fd3c7', q: [[
+      "What was your favourite place to play or hide as a child?",
+      "Which smell or song takes you straight back to being a kid?",
+      "What did you want to be when you grew up, and why?",
+      "Which adult outside your family saw something special in you?",
+      "What's a birthday or holiday from childhood you still remember clearly?",
+      "What were you like at school: the quiet one, the funny one or the rebel?"
+    ], [
+      "What's something you needed as a child and didn't get?",
+      "When did you first feel you had to grow up fast?",
+      "What did you learn as a child about showing your feelings?",
+      "Which part of your childhood do you see in how you love me?",
+      "What would you tell your 10-year-old self tonight?",
+      "What's a moment from your childhood that still hurts a little?"
+    ]] },
+    family: { n: 'Family', ic: 'home', c: '#e6b98f', q: [[
+      "Which family tradition would you like us to keep?",
+      "Who in your family are you most like, and how?",
+      "What's the funniest family story that gets told at every dinner?",
+      "What did weekends look like in your house growing up?",
+      "Which family member do you wish I knew better?",
+      "What dish means \"home\" to you?"
+    ], [
+      "How did your parents handle arguments, and what did you take from it?",
+      "What's one pattern from your family you don't want to repeat with us?",
+      "How close do you want us to be with our families: how often, how involved?",
+      "What's something about your family that's hard to talk about?",
+      "How did your family show love, or not show it?",
+      "If we raise children one day, what would you do differently from your parents?"
+    ]] },
+    fears: { n: 'Fears', ic: 'moon', c: '#c89be0', q: [[
+      "What's a small, silly fear you have?",
+      "What are you nervous about this month?",
+      "What scares you more: heights, the deep ocean or speaking in public?",
+      "What's a risk you're glad you took?",
+      "Which worry comes back when you're tired?",
+      "What would you try if you knew you couldn't fail?"
+    ], [
+      "What's your biggest fear about us?",
+      "When do you feel most insecure in our relationship?",
+      "What are you afraid I'd think if I saw all of you?",
+      "What fear about the future do you rarely say out loud?",
+      "What do you do when you're scared, and what do you need from me then?",
+      "Is there something you're afraid to ask me for?"
+    ]] },
+    dreams: { n: 'Dreams & goals', ic: 'star', c: '#f3d9a4', q: [[
+      "Where in the world would you live for one year if anything were possible?",
+      "What's one thing you want to learn this year?",
+      "What does a perfect ordinary Sunday look like for you?",
+      "What's on your bucket list that would surprise me?",
+      "What would you do with a free month and no money worries?",
+      "What small goal are you working on right now?"
+    ], [
+      "What does a life well lived look like to you at 80?",
+      "Which dream have you quietly given up on, and do you want it back?",
+      "Where do you see us in five years: home, work, family, travel?",
+      "Which goal of yours do you want me to support more?",
+      "What would you regret not doing together?",
+      "What dream do you think we share without ever saying it?"
+    ]] },
+    money: { n: 'Money', ic: 'chart', c: '#a9d18e', q: [[
+      "What's the best thing you ever spent money on?",
+      "Honestly, are you a saver or a spender?",
+      "What would you buy first if you won a small prize tomorrow?",
+      "What's something cheap that makes you really happy?",
+      "Did you get pocket money as a kid? What did you do with it?",
+      "Which of my money habits do you like?"
+    ], [
+      "What did money mean in your family when you were growing up?",
+      "What do you feel when we talk about money: calm, stressed, guilty?",
+      "What does \"enough\" money look like to you?",
+      "How do you want us to share money, expenses and big decisions?",
+      "Is there a money worry you haven't told me about?",
+      "What would financial freedom let you do that you can't do now?"
+    ]] },
+    values: { n: 'Values', ic: 'key', c: '#9fc3e6', q: [[
+      "What's one thing you'll never compromise on?",
+      "Who do you admire most, and why?",
+      "What makes you proud of yourself?",
+      "What small kindness from a stranger do you still remember?",
+      "What do you think makes a person truly good?",
+      "What rule do you live by, even if you never say it?"
+    ], [
+      "What do you believe about faith, meaning or what comes after?",
+      "When did you last act against your own values, and how did it feel?",
+      "Which value of mine do you respect most, and which one challenges you?",
+      "What do we disagree on that still matters to you?",
+      "What do you want people to say about us as a couple?",
+      "What would you stand up for, even if it cost you?"
+    ]] },
+    work: { n: 'Work & purpose', ic: 'flame', c: '#f0a17f', q: [[
+      "Which part of your work do you secretly enjoy the most?",
+      "What was your very first job, and what did it teach you?",
+      "Who at work makes your day better?",
+      "If you could swap jobs with anyone for a week, who would it be?",
+      "What skill do you have that most people don't know about?",
+      "What do you need from me after a long day?"
+    ], [
+      "Does your work feel meaningful right now? Why or why not?",
+      "What would you do with your life if money didn't matter?",
+      "When do you feel most like yourself: at work, at home or somewhere else?",
+      "Is there something about your work you're tired of carrying alone?",
+      "How does your work change you at home, for good or for hard?",
+      "What would you need to feel truly fulfilled in the next few years?"
+    ]] },
+    funny: { n: 'End with a laugh', ic: 'sparkle', c: '#ffd27f', q: [[
+      "If we were a movie, what would it be called and who would play us?",
+      "What's the most embarrassing thing that happened to you in public?",
+      "Which animal am I most like, and why?",
+      "What weird food combination do you secretly love?",
+      "Describe me in three emojis. Then explain them.",
+      "What's the worst haircut or outfit you've ever had?",
+      "If our home had a theme song, what would it be?",
+      "What would be your entrance song walking into a room?",
+      "What's the strangest dream you remember?",
+      "Which of my habits would make a great reality TV episode?",
+      "If you could have one useless superpower, what would it be?",
+      "What word do you always say wrong, or used to?",
+      "If we opened a tiny shop together, what would we sell, and who would be the boss?",
+      "What's the most ridiculous thing you've ever cried at?",
+      "Write how I sound when I'm hungry. Then give it a name.",
+      "What's the first thing you'd do if you woke up as me tomorrow?"
+    ]] }
+  };
+  var CORE = ['childhood', 'family', 'fears', 'dreams', 'money', 'values', 'work'];
+  var US = { love: { n: 'How we love', ic: 'heart', c: '#e89ab8' }, stage: { n: 'Where we are now', ic: 'sparkle', c: '#f3d9a4' }, who: { n: 'Who you are', ic: 'compass', c: '#c89be0' } };
+
+  /* Weekly check-in */
+  var CI_MOOD = "How are you feeling in our relationship this week?";
+  var CI_FIX = [
+    "Is there something in our relationship you'd like to change?",
+    "Did I do something this week that bothered you? Try: \"I felt ... when ...\"",
+    "How could I make it different next time?"
+  ];
+  var CI_ROT = [
+    "What did I do this week that made you feel loved?",
+    "What do you need from me in the coming week?",
+    "What can we improve as a team next week?",
+    "Is there something you didn't say this week that you want to say now?",
+    "What's one small promise we can both keep next week?"
+  ];
+  var MOODS = [['1', 'Distant'], ['2', 'Low'], ['3', 'Okay'], ['4', 'Good'], ['5', 'Close']];
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  /* ── helpers ── */
+  function ic(n, s, c) { return window.SCV ? SCV.icon(n, s || 20, c || '#e6b98f') : ''; }
+  function hash(s) { var h = 7; s = String(s); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 1000003; return h; }
+  function dayNum(d) { return Math.floor(Date.parse(d + 'T12:00:00Z') / 864e5); }
+  function seed() { var c = scgCouple(); return hash(c && c.code ? c.code : [G.a, G.b].sort().join('|')); }
+  function pathNow() { try { return (JSON.parse(localStorage.getItem('sc_check') || 'null') || {}).c1 || localStorage.getItem('sc_p') || 'B'; } catch (e) { return 'B'; } }
+  function topicOf(id) {
+    if (/^ci-/.test(id)) return 'checkin';
+    var m = id.match(/^t-([a-z]+)-/); if (m) return m[1];
+    if (/^love-/.test(id)) return 'love'; if (/^stage/.test(id)) return 'stage'; if (/^who-/.test(id)) return 'who';
+    return 'other';
+  }
+  function tInfo(k) {
+    if (TOPICS[k]) return TOPICS[k]; if (US[k]) return US[k];
+    if (k === 'checkin') return { n: 'Weekly check-in', ic: 'candle', c: '#f3d9a4' };
+    return null;
+  }
+  function at7() { var d = new Date(); var m = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 7, 0, 0); if (d.getHours() >= 4) m.setDate(m.getDate() + 1); return m; }
+  function bothOf(e) { return !!(e && e.a && e.b); }
+  function moodOf(a) { var m = a && String(a.text || '').match(/^\s*([1-5])\s*\/\s*5/); return m ? +m[1] : 0; }
+
+  /* Make the old deck names work in the book and charts for the new topics. */
+  var _deckInfo = deckInfo;
+  deckInfo = function (k) { var t = tInfo(k); if (t) return { n: t.n, ic: '✦', c: t.c }; return _deckInfo(k); };
+
+  /* ── Which night is it? ── */
+  function isCheckinDate(d) {
+    if (G.ciDay === undefined || G.ciDay === null) return false;
+    if (G.ciDay === 'n7') { var before = G.nights.filter(function (x) { return x < d; }).length; return (before + 1) % 7 === 0; }
+    return new Date(d + 'T12:00:00').getDay() === +G.ciDay;
+  }
+  function deepCount() {
+    var l = G.stage ? G.stage.l : 2, base = { 1: 0, 2: 1, 3: 2, 4: 2 }[l];
+    var p = pathNow(); if (p === 'A') base--; if (p === 'C') base++;
+    if (G.nights.length >= 10) base++;
+    if (G.nights.length < 3) base = Math.min(base, 1);
+    return Math.max(0, Math.min(3, base));
+  }
+  function usKinds() {
+    var k = ['love'];
+    if (G.stage && STAGES[G.stage.l]) k.push('stage');
+    if ((G.ennea && (G.ennea.a || G.ennea.b))) k.push('who');
+    return k;
+  }
+  function usQuestion(kind, n, sw) {
+    if (kind === 'love') {
+      var ls = []; if (G.lang && G.lang.a) ls.push(G.lang.a.p); if (G.lang && G.lang.b) ls.push(G.lang.b.p);
+      ls = ls.filter(function (x, i) { return ls.indexOf(x) === i && QDECKS[x]; }).sort();
+      if (!ls.length) ls = ['words', 'time', 'gifts', 'service', 'touch'];
+      var L = ls[(n + sw) % ls.length], p = QDECKS[L].q, i = (seed() + n + sw) % p.length;
+      return { id: 'love-' + L + '-' + i, k: 'love', q: p[i] };
+    }
+    if (kind === 'stage') { var sc = stageCards(), j = (seed() + n + sw) % sc.length; return { id: 'stage' + G.stage.l + '-' + j, k: 'stage', q: sc[j] }; }
+    var w = (seed() + n + sw) % WHO.length; return { id: 'who-' + w, k: 'who', q: WHO[w] };
+  }
+  function buildNight(d) {
+    var n = dayNum(d), s = seed(), sw = (G.swaps && G.swaps[d]) || {};
+    if (isCheckinDate(d)) {
+      var wk = Math.floor(n / 7);
+      var list = [{ id: 'ci-' + wk + '-0', k: 'checkin', q: CI_MOOD, mood: 1 }];
+      CI_FIX.forEach(function (q, i) { list.push({ id: 'ci-' + wk + '-' + (i + 1), k: 'checkin', q: q }); });
+      list.push({ id: 'ci-' + wk + '-4', k: 'checkin', q: CI_ROT[(wk + s) % CI_ROT.length] });
+      return { ci: true, list: list };
+    }
+    var start = (s + n * 3) % CORE.length, deep = deepCount(), out = [];
+    for (var i = 0; i < 3; i++) {
+      var t = CORE[(start + i) % CORE.length], lvl = i >= 3 - deep ? 1 : 0, pool = TOPICS[t].q[lvl], x = (s + n + (sw[i] || 0)) % pool.length;
+      out.push({ id: 't-' + t + '-' + lvl + '-' + x, k: t, q: pool[x], deep: lvl });
+    }
+    var kinds = usKinds();
+    out.push(usQuestion(kinds[n % kinds.length], n, sw[3] || 0));
+    var fp = TOPICS.funny.q[0], f = (s + n + (sw[4] || 0)) % fp.length;
+    out.push({ id: 't-funny-0-' + f, k: 'funny', q: fp[f] });
+    return { ci: false, list: out };
+  }
+  /* The partner may have answered a different question (another phone, a swap). Follow them. */
+  function adopt(night, d) {
+    var theirs = (G.ans || []).filter(function (x) { return x.d === d && x.b; });
+    if (!night.ci && theirs.some(function (x) { return topicOf(x.id) === 'checkin'; })) {
+      var keep = G.ciDay; G.ciDay = new Date(d + 'T12:00:00').getDay(); night = buildNight(d); G.ciDay = keep; night.adopted = true;
+    }
+    theirs.forEach(function (x) {
+      if (night.list.some(function (q) { return q.id === x.id; })) return;
+      var t = topicOf(x.id), slot = -1;
+      night.list.forEach(function (q, i) { if (slot < 0 && (q.k === t || (US[t] && US[q.k]))) slot = i; });
+      if (slot >= 0 && !(findAns(night.list[slot].id, d) || {}).a) night.list[slot] = { id: x.id, k: t, q: x.q };
+    });
+    return night;
+  }
+  function tonight() { var d = today(); return adopt(buildNight(d), d); }
+  window.ntTonight = tonight;
+  function stateOf(q) {
+    var e = findAns(q.id, today()); var sk = G.skip && G.skip[today()] && G.skip[today()][q.id];
+    if (bothOf(e)) return 'both'; if (e && e.a) return 'me'; if (e && e.b) return 'them'; if (sk) return 'skip'; return 'new';
+  }
+  function noteDone() { return !!(G.noteDay && G.noteDay[today()]); }
+
+  /* ── styles ── */
+  var css = document.createElement('style');
+  css.textContent =
+    '.nt-h{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:34px;line-height:1.05;text-align:center;color:#fff;margin:16px 0 2px}' +
+    '.nt-h em{color:var(--gold)}' +
+    '.nt-chip{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(230,185,143,.12);color:var(--gold);border:1px solid rgba(230,185,143,.3)}' +
+    '.nt-how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}' +
+    '.nt-how div{text-align:center;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);font-size:10.5px;line-height:1.45;color:rgba(255,255,255,.7)}' +
+    '.nt-how b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:400;color:var(--gold);margin-bottom:2px}' +
+    '.nt-path{position:relative;margin-top:18px;padding-left:28px}' +
+    '.nt-path:before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--gold),rgba(232,154,184,.5));opacity:.35}' +
+    '.nt-q{position:relative;display:block;width:100%;text-align:left;border-radius:16px;padding:13px 14px 13px 14px;margin-bottom:10px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));color:#fff;cursor:pointer;font-family:inherit;transition:transform .2s,border-color .2s}' +
+    '.nt-q:active{transform:scale(.985)}' +
+    '.nt-q.cur{border-color:rgba(230,185,143,.6);box-shadow:0 0 0 3px rgba(230,185,143,.12),0 10px 30px rgba(0,0,0,.3)}' +
+    '.nt-q .dot{position:absolute;left:-26px;top:16px;width:20px;height:20px;border-radius:50%;background:#2a0b1c;border:2px solid var(--c,#e6b98f);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--c,#e6b98f)}' +
+    '.nt-q.done .dot{background:var(--c,#e6b98f);color:#2a0717}' +
+    '.nt-q .tp{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--c,#e6b98f)}' +
+    '.nt-q .tq{font-family:"Cormorant Garamond",serif;font-size:18px;line-height:1.3;margin-top:5px;color:rgba(255,255,255,.92)}' +
+    '.nt-q .st{font-size:10.5px;margin-top:7px;color:rgba(255,255,255,.55)}' +
+    '.nt-q .st.ok{color:#9fd3c7}.nt-q .st.wait{color:var(--rose)}' +
+    '.nt-q .sw{position:absolute;right:10px;top:9px;font-size:10px;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:4px 9px;background:transparent;font-family:inherit;cursor:pointer}' +
+    '.nt-q.note{border-style:dashed;border-color:rgba(232,154,184,.4)}' +
+    '.nt-days{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}' +
+    '.nt-days button{font-family:inherit;font-size:11px;padding:8px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#fff;cursor:pointer}' +
+    '.nt-days button.on{background:var(--gold);color:#2a0717;border-color:var(--gold)}' +
+    '.nt-inbox{margin-top:14px;border-radius:18px;padding:16px;background:linear-gradient(135deg,rgba(232,154,184,.18),rgba(230,185,143,.08));border:1px solid rgba(232,154,184,.35);text-align:center}' +
+    '.nt-inbox .tx{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.35;color:#fff;margin-top:8px}' +
+    '.nt-bar{display:flex;gap:6px;justify-content:center;margin:14px 0 4px}' +
+    '.nt-bar i{width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.12)}.nt-bar i.on{background:var(--gold)}.nt-bar i.cur{background:var(--rose)}' +
+    '.nt-react{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}' +
+    '.nt-react button{font-family:inherit;font-size:11.5px;padding:9px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#fff;cursor:pointer}' +
+    '.nt-react button.on{background:rgba(232,154,184,.25);border-color:var(--rose)}' +
+    '.nt-nav{display:flex;gap:8px;margin-top:12px}.nt-nav .btn{flex:1}' +
+    '.nt-mood{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px}' +
+    '.nt-mood button{font-family:inherit;padding:10px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font-size:10px}' +
+    '.nt-mood button b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:400;color:var(--gold)}' +
+    '.nt-mood button.on{background:var(--gold);color:#2a0717}.nt-mood button.on b{color:#2a0717}' +
+    '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
+    '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
+    '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
+    '.nt-stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:400;color:#fff;line-height:1}' +
+    '.nt-stats span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}' +
+    '.nt-tb{display:flex;align-items:center;gap:10px;margin-top:9px;font-size:12px;color:rgba(255,255,255,.8)}' +
+    '.nt-tb .nm{width:128px;font-size:11.5px;display:flex;align-items:center;gap:6px}' +
+    '.nt-tb .tr{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}' +
+    '.nt-tb .tr i{display:block;height:100%;border-radius:8px;width:0;transition:width 1s cubic-bezier(.2,.9,.3,1)}' +
+    '.nt-tb .ct{width:22px;text-align:right;color:rgba(255,255,255,.5);font-size:11px}' +
+    '.nt-read{border-radius:16px;padding:14px 16px;margin-top:10px;background:rgba(232,154,184,.07);border:1px solid rgba(232,154,184,.22);font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.8)}' +
+    '.nt-read .d{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);margin-bottom:5px}' +
+    '.nt-learn{border-left:2px solid var(--gold);padding:8px 12px;margin-top:10px;background:rgba(255,255,255,.03);border-radius:0 12px 12px 0;font-size:12px;line-height:1.55;color:rgba(255,255,255,.78)}' +
+    '.nt-learn .q{font-family:"Cormorant Garamond",serif;font-size:16px;color:#fff;margin-bottom:4px}' +
+    '.nt-learn i{color:var(--gold);font-style:normal}' +
+    '@keyframes ntDraw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}' +
+    '.nt-line{stroke-dasharray:600;animation:ntDraw 1.6s ease-out forwards}';
+  document.head.appendChild(css);
+
+  /* ── tabs: Tonight · Results · Our map · Book ── */
+  var tabs = document.querySelector('#g-table .tabs');
+  if (tabs) tabs.innerHTML = '<button class="on" data-t="play" onclick="tab(\'play\')">Tonight</button><button data-t="results" onclick="tab(\'results\')">Results</button><button data-t="map" onclick="tab(\'map\')">Our map</button><button data-t="book" onclick="tab(\'book\')">Book</button>';
+  var tp = document.getElementById('t-play');
+  if (tp) { tp.innerHTML = '<div id="ntBody"></div>'; tp.insertAdjacentHTML('afterend', '<div id="t-results" style="display:none"></div>'); }
+  var nm2 = document.getElementById('tableNames'); if (nm2) nm2.style.display = 'none';
+  var eb = document.querySelector('#g-table > .eyebrow'); if (eb) eb.style.display = 'none';
+
+  tab = function (t) {
+    ['play', 'results', 'map', 'stars', 'book', 'repair'].forEach(function (k) { var el = document.getElementById('t-' + k); if (el) el.style.display = k === t ? 'block' : 'none'; });
+    document.querySelectorAll('#g-table .tabs button').forEach(function (b) { b.classList.toggle('on', b.dataset.t === t); });
+    if (t === 'book') renderBook();
+    if (t === 'map') renderMap();
+    if (t === 'results') renderResults();
+    if (t === 'play') renderTonight();
+    window.scrollTo(0, 0);
+  };
+  window.ntRepair = function () { tab('repair'); };
+
+  goTable = function () {
+    newRoundIfNeeded(); show('g-table'); tab('play');
+    pullAnswers().then(function () { if (document.getElementById('t-play').style.display !== 'none') renderTonight(); });
+    loadInbox();
+  };
+
+  /* ── Tonight ── */
+  var INBOX = null;
+  function loadInbox() {
+    var c = scgCouple(); if (!c) return;
+    scgGet('coupleState?code=' + encodeURIComponent(c.code) + '&token=' + encodeURIComponent(c.token)).then(function (j) {
+      COUP.joined = !!j.joined; COUP.checked = true; INBOX = j;
+      if (document.getElementById('t-play').style.display !== 'none') renderTonight();
+    }).catch(function () {});
+  }
+  function inboxHTML() {
+    if (!INBOX) return '';
+    var recent = (INBOX.inbox || []).filter(function (n) { return Date.now() - Date.parse(n.unlockAt) < 20 * 3600e3; });
+    if (recent.length) { var n = recent[recent.length - 1]; return '<div class="nt-inbox"><div class="nt-chip">' + ic('pillows', 14) + 'In your pillow this morning</div><div class="tx">"' + esc(n.text) + '"</div><div class="small" style="margin-top:6px">from ' + esc(G.b) + '</div></div>'; }
+    if (INBOX.waiting) return '<div class="nt-inbox" style="padding:12px"><div class="sub" style="margin:0;color:#fff">' + ic('pillows', 14, '#e89ab8') + ' ' + esc(G.b) + ' left a note in your pillow. It opens at 7:00.</div></div>';
+    return '';
+  }
+  window.renderTonight = function () {
+    var box = document.getElementById('ntBody'); if (!box) return;
+    var N = tonight(), list = N.list, st = list.map(stateOf);
+    var doneQ = st.filter(function (s) { return s === 'both' || s === 'skip'; }).length;
+    var nextI = st.findIndex(function (s) { return s === 'new' || s === 'them'; });
+    if (nextI < 0) nextI = st.findIndex(function (s) { return s === 'me'; });
+    var allDone = doneQ === list.length || nextI < 0;
+    var finished = G.round && G.round.done;
+    var nightNo = G.nights.length + (G.nights.indexOf(today()) < 0 ? 1 : 0);
+    var h = inboxHTML();
+    h += '<div class="nt-h">Tonight, <em>' + esc(G.a) + ' &amp; ' + esc(G.b) + '</em></div>';
+    h += '<div style="text-align:center;margin-top:8px"><span class="nt-chip">' + (N.ci ? ic('candle', 14) + 'Weekly check-in' : ic('moon', 14) + 'Night ' + nightNo) + '</span></div>';
+    if (N.ci) h += '<p class="sub">Once a week, instead of the usual questions: how you feel, what bothered you and what to change. Gently.</p>';
+    if (!G.seenHow) {
+      h += '<div class="nt-how"><div><b>1</b>Answer 5 questions on your own. Type it, or write on paper and snap it.</div><div><b>2</b>Both answers open together. Read them and talk.</div><div><b>3</b>Write a pillow note. It opens on their phone at 7:00.</div></div>';
+    }
+    if (G.ciDay === undefined || G.ciDay === null) {
+      h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Choose your check-in night</div><p class="sub" style="margin-top:6px">Once a week the night becomes a check-in: how you feel, what bothered you, what to change. Pick what works for you.</p><div class="nt-days">' +
+        DAYS.map(function (d, i) { return '<button onclick="ntCiDay(' + i + ')">' + d.slice(0, 3) + '</button>'; }).join('') + '<button onclick="ntCiDay(\'n7\')">Every 7th night we play</button></div></div>';
+    }
+    h += '<div class="nt-bar">' + list.map(function (q, i) { return '<i class="' + (st[i] === 'both' || st[i] === 'skip' ? 'on' : i === nextI && !allDone ? 'cur' : '') + '"></i>'; }).join('') + '<i class="' + (noteDone() ? 'on' : allDone && !noteDone() ? 'cur' : '') + '"></i></div>';
+    h += '<div class="nt-path">';
+    list.forEach(function (q, i) {
+      var t = tInfo(q.k) || {}, s = st[i], lab;
+      if (s === 'both') lab = '<div class="st ok">✓ You both answered · tap to read</div>';
+      else if (s === 'me') lab = '<div class="st wait">✓ Yours is in · waiting for ' + esc(G.b) + '</div>';
+      else if (s === 'them') lab = '<div class="st wait">' + esc(G.b) + ' answered · your turn</div>';
+      else if (s === 'skip') lab = '<div class="st">Skipped</div>';
+      else lab = '';
+      h += '<button class="nt-q' + (s === 'both' || s === 'skip' ? ' done' : '') + (i === nextI && !allDone ? ' cur' : '') + '" style="--c:' + t.c + '" onclick="ntOpen(' + i + ')">' +
+        '<span class="dot">' + (s === 'both' ? '✓' : i + 1) + '</span>' +
+        '<div class="tp">' + ic(t.ic, 14, t.c) + esc(t.n) + (q.deep ? ' · deep' : '') + '</div>' +
+        '<div class="tq">' + esc(q.q) + '</div>' + lab +
+        (s === 'new' && !N.ci && !N.adopted ? '<span class="sw" onclick="event.stopPropagation();ntSwap(' + i + ')">↻ Swap</span>' : '') + '</button>';
+    });
+    h += '<button class="nt-q note' + (noteDone() ? ' done' : '') + (allDone && !noteDone() ? ' cur' : '') + '" style="--c:#e89ab8" onclick="ntNote()"><span class="dot">' + (noteDone() ? '✓' : '♥') + '</span><div class="tp">' + ic('pillows', 14, '#e89ab8') + 'Pillow note</div><div class="tq">Write something nice to ' + esc(G.b) + '. It waits inside the pillow until 7:00 tomorrow.</div>' + (noteDone() ? '<div class="st ok">✓ Sent</div>' : '') + '</button>';
+    h += '</div>';
+    if (finished && noteDone()) h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Tonight is complete</div><p class="sub" style="margin-top:6px">Sleep well. Your note opens at 7:00. Come back tomorrow for new questions.</p><button class="btn btn-g" style="margin-top:12px" onclick="tab(\'results\')">See our results</button></div>';
+    else if (allDone) h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntNote()">Write your pillow note ♥</button>';
+    else h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntOpen(' + nextI + ')">' + (doneQ ? 'Continue: question ' + (nextI + 1) : 'Start question 1') + ' →</button>';
+    h += '<p class="small">' + (G.mode === 'apart' ? 'Apart tonight? Answer on a call, then open the answers together.' : 'On the pillows: face to face, holding hands. Phones down between questions.') + '</p>';
+    h += '<p class="small" style="margin-top:4px">Weekly check-in: <b style="color:var(--gold)">' + (G.ciDay === 'n7' ? 'every 7th night' : G.ciDay !== undefined && G.ciDay !== null ? DAYS[G.ciDay] + 's' : 'not chosen') + '</b> · <a href="#" style="color:var(--gold)" onclick="ntCiChange();return false">change</a> &nbsp;·&nbsp; <a href="#" style="color:var(--rose)" onclick="ntRepair();return false">Rough day? Repair first</a></p>';
+    box.innerHTML = h;
+  };
+  window.ntCiDay = function (d) { G.ciDay = d; save(); renderTonight(); };
+  window.ntCiChange = function () { G.ciDay = null; save(); renderTonight(); window.scrollTo(0, 0); };
+  window.ntSwap = function (i) {
+    G.swaps = G.swaps || {}; var d = today(); G.swaps[d] = G.swaps[d] || {}; G.swaps[d][i] = (G.swaps[d][i] || 0) + 1;
+    Object.keys(G.swaps).forEach(function (k) { if (k < daysAgo(3)) delete G.swaps[k]; });
+    save(); renderTonight();
+  };
+
+  /* ── One question ── */
+  var NI = 0, NL = [];
+  window.ntOpen = function (i) {
+    G.seenHow = true; save();
+    var N = tonight(); NL = N.list; NI = i; var q = NL[i];
+    cur = { k: q.k, i: i, q: q.q, id: q.id, mood: q.mood };
+    toWrite();
+    W.mood = q.mood ? 1 : 0;
+    renderWrite();
+  };
+  var _slot = slotHTML;
+  slotHTML = function (w) {
+    if (W && W.mood && !W[w] && !busy[w] && canScan(w)) {
+      var sel = (typing['m_' + w] || 0);
+      var h = '<h4>' + esc(nm(w)) + '</h4><div class="nt-mood">' + MOODS.map(function (m) { return '<button class="' + (sel == m[0] ? 'on' : '') + '" onclick="ntMood(\'' + w + '\',' + m[0] + ')"><b>' + m[0] + '</b>' + m[1] + '</button>'; }).join('') + '</div>' +
+        '<textarea class="inp" id="type_' + w + '" rows="3" style="resize:vertical" placeholder="A few words: why this number?"></textarea>' +
+        '<button class="btn btn-p" style="margin-top:8px" onclick="ntMoodSend(\'' + w + '\')">Save my answer</button>';
+      if (errs[w]) h += '<div class="err">' + esc(errs[w]) + '</div>';
+      return h;
+    }
+    var out = _slot(w);
+    out = out.replace(/📷 &nbsp;Scan ([^<]*)'s paper/, '📷 &nbsp;Photo of paper').replace('>Type it<', '>✎ &nbsp;Type it<').replace(' to scan on their phone...', ' to answer on their phone...').replace('✓ Scanned. Hidden until', '✓ Saved. Hidden until').replace(' scans too.', ' answers too.');
+    if (W && W[w] && bothOf(W) && W.mood) { var m = moodOf(W[w]); if (m) out = out.replace('<h4>', '<h4>' + '<span style="float:right;color:var(--gold);font-family:Cormorant Garamond,serif;font-size:22px">' + m + '/5</span>'); }
+    return out;
+  };
+  window.ntMood = function (w, v) { var t = document.getElementById('type_' + w); var keep = t ? t.value : ''; typing['m_' + w] = v; renderWrite(); var t2 = document.getElementById('type_' + w); if (t2) t2.value = keep; };
+  window.ntMoodSend = function (w) {
+    var v = typing['m_' + w]; if (!v) { errs[w] = 'Tap a number first.'; renderWrite(); return; }
+    var t = ((document.getElementById('type_' + w) || {}).value || '').trim();
+    busy[w] = true; errs[w] = ''; renderWrite();
+    analyze(w, { text: v + '/5 · ' + MOODS[v - 1][1] + (t ? '. ' + t : '') }).catch(function (e) { busy[w] = false; errs[w] = friendlyErr(e); renderWrite(); });
+  };
+  var REACT = [['new', 'I didn\'t know this'], ['laugh', 'Made me laugh'], ['love', 'Loved this'], ['talk', 'Let\'s talk more']];
+  var _rw = renderWrite;
+  renderWrite = function () {
+    _rw();
+    if (!W) return;
+    var q = NL[NI] || { k: W.k }, t = tInfo(q.k) || {};
+    var bar = NL.map(function (x, i) { return '<i class="' + (i < NI ? 'on' : i === NI ? 'cur' : '') + '"></i>'; }).join('');
+    document.getElementById('turnDots3').innerHTML = '<div class="nt-bar" style="margin:0">' + bar + '</div>';
+    document.getElementById('wDeck').innerHTML = '<span style="color:' + t.c + ';display:inline-flex;align-items:center;gap:6px">' + ic(t.ic, 14, t.c) + 'Question ' + (NI + 1) + ' of ' + NL.length + ' · ' + esc(t.n || '') + '</span>';
+    var how = document.getElementById('wHow');
+    if (how) how.innerHTML = '<ol class="steps"><li>Answer on your own, no peeking. Honest, not perfect.</li><li>Type it, or write on paper and snap a photo.</li><li>Both answers open together. Read them out loud, holding hands.</li></ol>';
+    document.getElementById('wDone').style.display = 'none';
+    var old = document.getElementById('ntNav'); if (old) old.remove();
+    var h = '<div id="ntNav">';
+    if (bothOf(W)) {
+      var r = (G.react && G.react[W.id]) || [];
+      h += '<div class="nt-react">' + REACT.map(function (x) { return '<button class="' + (r.indexOf(x[0]) >= 0 ? 'on' : '') + '" onclick="ntReact(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>';
+    }
+    var last = NI >= NL.length - 1;
+    h += '<div class="nt-nav">' + (NI > 0 ? '<button class="btn btn-g" onclick="ntGo(-1)">← Previous</button>' : '') +
+      (bothOf(W) ? '<button class="btn btn-p" onclick="ntGo(1)">' + (last ? 'Pillow note ♥' : 'Next question →') + '</button>' :
+        '<button class="btn btn-g" onclick="ntSkip()">' + (W.a ? 'Next, while we wait →' : 'Skip this one') + '</button>') + '</div>';
+    h += '<button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="goTable()">Back to tonight</button></div>';
+    var wd = document.getElementById('wDone'); wd.insertAdjacentHTML('afterend', h);
+    document.querySelectorAll('#g-write button[onclick="goTable()"]').forEach(function (b) { if (!b.closest('#ntNav')) b.style.display = 'none'; });
+  };
+  window.ntReact = function (k) {
+    G.react = G.react || {}; var r = G.react[W.id] || []; var i = r.indexOf(k);
+    if (i >= 0) r.splice(i, 1); else { r.push(k); heart(); }
+    G.react[W.id] = r; save(); renderWrite();
+  };
+  window.ntGo = function (d) {
+    clearInterval(pollT);
+    if (d > 0 && W && bothOf(W) && !(G.counted || {})[W.id]) { G.counted = G.counted || {}; G.counted[W.id] = 1; G.cards++; save(); }
+    var n = NI + d;
+    if (n >= NL.length) return ntNote();
+    if (n < 0) n = 0;
+    ntOpen(n);
+  };
+  window.ntSkip = function () {
+    if (W && !W.a) { G.skip = G.skip || {}; var d = today(); G.skip[d] = G.skip[d] || {}; G.skip[d][W.id] = 1; save(); }
+    ntGo(1);
+  };
+
+  /* ── Pillow note ── */
+  var sec = document.createElement('section'); sec.className = 'screen'; sec.id = 'g-pnote';
+  document.getElementById('g-done').insertAdjacentElement('beforebegin', sec);
+  window.ntNote = function () {
+    clearInterval(pollT);
+    var c = scgCouple(), joined = COUP.joined, sent = noteDone();
+    var h = '<div style="text-align:center;margin-top:24px">' + ic('pillows', 44, '#e89ab8') + '</div>' +
+      '<div class="nt-h" style="margin-top:6px">A note for <em>' + esc(G.b) + '</em></div>' +
+      '<p class="sub">Something you love about them, something from tonight, or simply thank you. It stays inside the pillow and opens on their phone at <b style="color:var(--gold)">7:00 tomorrow</b>.</p>';
+    if (sent) {
+      h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">✓ Your note is in the pillow</div><p class="sub" style="margin-top:6px">It opens at 7:00. No peeking for ' + esc(G.b) + '.</p></div>' +
+        '<button class="btn btn-p" style="margin-top:14px" onclick="ntFinish()">Finish tonight ✦</button>';
+    } else if (c && joined) {
+      h += '<div class="glass"><textarea class="inp" id="pnText" rows="5" maxlength="600" style="resize:vertical" placeholder="' + esc(G.b) + ', tonight I loved..."></textarea>' +
+        '<button class="btn btn-p" style="margin-top:10px" onclick="ntNoteSend()">Put it in the pillow ♥</button><div class="err" id="pnErr"></div></div>' +
+        '<p class="small">Want it on paper too? Write it, fold it, and slip it inside their pillow.</p>' +
+        '<button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="ntFinish(true)">We wrote ours on paper tonight</button>';
+    } else {
+      h += '<div class="glass" style="text-align:center"><p class="sub" style="margin:0;color:rgba(255,255,255,.8)">Each of you writes your note on paper, folds it and slips it inside the other\'s pillow. You\'ll find them in the morning.</p>' +
+        '<p class="small">When ' + esc(G.b) + ' joins on their own phone, your notes can also open on their phone at 7:00.</p></div>' +
+        '<button class="btn btn-p" style="margin-top:14px" onclick="ntFinish(true)">Our notes are in the pillows ✦</button>';
+    }
+    h += '<button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="goTable()">Back to tonight</button>';
+    sec.innerHTML = h; show('g-pnote');
+  };
+  window.ntNoteSend = function () {
+    var t = (document.getElementById('pnText').value || '').trim(); if (!t) return;
+    var c = scgCouple(), e = document.getElementById('pnErr'); e.textContent = '';
+    scgPost('coupleNote', { code: c.code, token: c.token, text: t, unlockAt: at7().toISOString() }).then(function () {
+      G.noteDay = G.noteDay || {}; G.noteDay[today()] = 1; save(); heart(); ntNote();
+    }).catch(function () { e.textContent = 'Couldn\'t send it right now. Check your connection and try again.'; });
+  };
+  window.ntFinish = function (paper) {
+    if (paper) { G.noteDay = G.noteDay || {}; G.noteDay[today()] = 1; }
+    G.round.step = 3; G.round.done = true;
+    if (G.nights.indexOf(today()) < 0) G.nights.push(today());
+    save(); roundDone();
+    var n = nightsCount();
+    var ds = document.getElementById('doneSub'); if (ds) ds.textContent = n >= 30 ? 'Thirty nights. Your constellation is complete.' : 'A new star tonight. ' + (30 - n) + ' nights left to complete your constellation.';
+    document.querySelectorAll('#g-done .glass').forEach(function (g) { if (/Before you sleep/.test(g.textContent)) g.style.display = 'none'; });
+    var stay = document.querySelector('#g-done button[onclick="goTable()"]'); if (stay) stay.textContent = 'See tonight\'s answers';
+    try { parent.postMessage({ type: 'scRoundDone', nights: n }, '*'); } catch (e) {}
+  };
+
+  /* ── Results ── */
+  function moodSVG() {
+    var pts = { a: [], b: [] };
+    (G.ans || []).forEach(function (x) { if (!/^ci-\d+-0$/.test(x.id)) return; ['a', 'b'].forEach(function (w) { var m = moodOf(x[w]); if (m) pts[w].push([x.d, m]); }); });
+    var dates = pts.a.concat(pts.b).map(function (p) { return p[0]; }).filter(function (d, i, s) { return s.indexOf(d) === i; }).sort().slice(-8);
+    if (!dates.length) return '';
+    var W0 = 320, H0 = 150, L = 30, R = 12, T = 12, B = 26, sx = function (i) { return dates.length === 1 ? (L + W0 - R) / 2 : L + i * (W0 - L - R) / (dates.length - 1); }, sy = function (v) { return T + (5 - v) * (H0 - T - B) / 4; };
+    var s = '<svg viewBox="0 0 ' + W0 + ' ' + H0 + '" width="100%" style="display:block">';
+    for (var v = 1; v <= 5; v++) s += '<line x1="' + L + '" x2="' + (W0 - R) + '" y1="' + sy(v) + '" y2="' + sy(v) + '" stroke="rgba(255,255,255,.07)"/><text x="' + (L - 8) + '" y="' + (sy(v) + 3) + '" fill="rgba(255,255,255,.4)" font-size="9" text-anchor="end">' + v + '</text>';
+    dates.forEach(function (d, i) { s += '<text x="' + sx(i) + '" y="' + (H0 - 8) + '" fill="rgba(255,255,255,.4)" font-size="8.5" text-anchor="middle">' + new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</text>'; });
+    [['a', '#e6b98f'], ['b', '#e89ab8']].forEach(function (z) {
+      var p = pts[z[0]].filter(function (x) { return dates.indexOf(x[0]) >= 0; }).sort(function (x, y) { return x[0] < y[0] ? -1 : 1; });
+      if (!p.length) return;
+      var d = p.map(function (x, i) { return (i ? 'L' : 'M') + sx(dates.indexOf(x[0])).toFixed(1) + ' ' + sy(x[1]).toFixed(1); }).join(' ');
+      s += '<path class="nt-line" d="' + d + '" fill="none" stroke="' + z[1] + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      p.forEach(function (x) { s += '<circle cx="' + sx(dates.indexOf(x[0])) + '" cy="' + sy(x[1]) + '" r="4" fill="#2a0b1c" stroke="' + z[1] + '" stroke-width="2"/>'; });
+    });
+    return s + '</svg><div class="rmap-legend" style="display:flex;justify-content:center;gap:14px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:6px"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e6b98f;margin-right:5px"></i>' + esc(G.a) + '</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e89ab8;margin-right:5px"></i>' + esc(G.b) + '</span></div>';
+  }
+  window.renderResults = function () {
+    var box = document.getElementById('t-results'); if (!box) return;
+    var both = (G.ans || []).filter(bothOf);
+    var h = '<div class="nt-stats"><div><b>' + nightsCount() + '</b><span>Nights</span></div><div><b>' + both.length + '</b><span>Answered</span></div><div><b>' + streak() + '</b><span>In a row</span></div></div>';
+    h += '<div class="scv-card" style="margin-top:12px;text-align:center"><svg id="constSvgR" width="300" height="230" viewBox="0 0 320 250"></svg><div class="small" style="margin-top:0">' + Math.min(30, nightsCount()) + ' of 30 stars lit</div></div>';
+    var cnt = {}; both.forEach(function (x) { var t = topicOf(x.id); if (t === 'other') t = x.k; cnt[t] = (cnt[t] || 0) + 1; });
+    var keys = CORE.concat(['love', 'stage', 'who', 'funny', 'checkin']), max = Math.max.apply(null, keys.map(function (k) { return cnt[k] || 0; }).concat([1]));
+    h += '<div class="nt-sec">' + ic('compass', 14) + 'What you\'ve explored</div>';
+    keys.forEach(function (k) {
+      var t = tInfo(k); if (!t) return; if ((k === 'stage' || k === 'who') && !cnt[k]) return;
+      h += '<div class="nt-tb"><div class="nm">' + ic(t.ic, 14, t.c) + esc(t.n) + '</div><div class="tr"><i data-w="' + Math.round((cnt[k] || 0) / max * 100) + '" style="background:' + t.c + (cnt[k] ? '' : ';opacity:.3') + '"></i></div><div class="ct">' + (cnt[k] || '·') + '</div></div>';
+    });
+    var unexplored = CORE.filter(function (k) { return !cnt[k]; });
+    if (unexplored.length && both.length) h += '<p class="small" style="text-align:left">Not explored yet: ' + unexplored.map(function (k) { return TOPICS[k].n; }).join(', ') + '. They\'ll come up in the next nights.</p>';
+    h += '<div class="nt-sec">' + ic('heart', 14) + 'How you feel, week by week</div>';
+    var ms = moodSVG();
+    h += ms ? '<div class="scv-card" style="margin:0">' + ms + '</div>' : '<p class="small" style="text-align:left;margin-top:0">Your first weekly check-in starts this chart: each of you rates the week from 1 (distant) to 5 (close).</p>';
+    var reads = (G.ans || []).filter(function (x) { return bothOf(x) && x.together; }).sort(function (x, y) { return x.d < y.d ? 1 : -1; });
+    var ciRead = reads.filter(function (x) { return x.k === 'checkin'; })[0];
+    h += '<div class="nt-sec">' + ic('sparkle', 14) + 'Your reading</div>';
+    if (!reads.length) h += '<p class="small" style="text-align:left;margin-top:0">After you both answer a question, AI reads the two answers together and writes what you share, where you differ and one small thing to try.</p>';
+    var shown = ciRead ? [ciRead].concat(reads.filter(function (x) { return x !== ciRead; }).slice(0, 1)) : reads.slice(0, 2);
+    shown.forEach(function (x) {
+      h += '<div class="nt-read"><div class="d">' + (x.k === 'checkin' ? 'This week\'s check-in' : esc((tInfo(topicOf(x.id)) || deckInfo(x.k) || {}).n || '')) + ' · ' + new Date(x.d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</div>' + esc(x.together) + '</div>';
+    });
+    var learned = both.filter(function (x) { var r = (G.react || {})[x.id] || []; return r.indexOf('new') >= 0 || r.indexOf('talk') >= 0; }).slice(0, 6);
+    h += '<div class="nt-sec">' + ic('book', 14) + 'Things you learned</div>';
+    if (!learned.length) h += '<p class="small" style="text-align:left;margin-top:0">Tap "I didn\'t know this" or "Let\'s talk more" after reading your answers, and they\'ll be kept here.</p>';
+    learned.forEach(function (x) {
+      var cut = function (s) { s = String(s || ''); return s.length > 140 ? s.slice(0, 137) + '...' : s; };
+      var r = (G.react || {})[x.id] || [];
+      h += '<div class="nt-learn"><div class="q">' + esc(x.q) + '</div><i>' + esc(G.a) + ':</i> ' + esc(cut(x.a.text)) + '<br><i>' + esc(G.b) + ':</i> ' + esc(cut(x.b.text)) + (r.indexOf('talk') >= 0 ? '<div style="color:var(--rose);font-size:10.5px;margin-top:4px">To talk more about</div>' : '') + '</div>';
+    });
+    h += '<p class="small" style="margin-top:18px">The Pillow Game is a connection practice, not couples therapy.</p>';
+    box.innerHTML = h;
+    if (typeof drawConst === 'function') drawConst('constSvgR', true);
+    setTimeout(function () { box.querySelectorAll('.nt-tb .tr i').forEach(function (i) { i.style.width = i.dataset.w + '%'; }); }, 60);
+  };
+
+  /* Done screen keeps its own buttons; "Stay at the table" goes to Tonight. */
+  window.addEventListener('DOMContentLoaded', function () {
+    var b = document.querySelector('#g-done button[onclick="goTable()"]'); if (b) b.textContent = 'See tonight\'s answers';
+  });
+})();
