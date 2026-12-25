@@ -379,6 +379,32 @@
     '.nm-p-ic{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(230,185,143,.22),rgba(230,185,143,.04))}' +
     '.nm-p-k{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}' +
     '.nm-p-in p{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.82);margin:5px 0 0}.nm-p-in p.nm-wing{font-size:11px;color:#c89be0}' +
+    '.nt-us{position:relative;display:block;margin:14px auto 0;width:100%;max-width:360px;border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.45);border:1px solid rgba(230,185,143,.35);animation:fade .5s ease}' +
+    '.nt-us img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;animation:ntKen 18s ease-in-out infinite alternate}' +
+    '@keyframes ntKen{from{transform:scale(1)}to{transform:scale(1.08) translate(-2%,-1%)}}' +
+    '.nt-us:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(42,7,23,.75))}' +
+    '.nt-us-ch{position:absolute;right:12px;bottom:10px;z-index:2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}' +
+    '.nt-us.empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px;background:linear-gradient(135deg,rgba(230,185,143,.1),rgba(232,154,184,.08));border:1px dashed rgba(230,185,143,.45);color:#fff;font-family:inherit;box-shadow:none}' +
+    '.nt-us.empty:after{display:none}.nt-us.empty b{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:500}.nt-us.empty small{font-size:10.5px;color:rgba(255,255,255,.55)}' +
+    '.nt-us-av{display:flex}' +
+    '.nt-deck{position:relative;height:300px;margin:26px auto 34px;width:220px;cursor:pointer;perspective:900px}' +
+    '.nd-c{position:absolute;left:0;top:0;width:220px;height:290px;border-radius:22px;background:linear-gradient(150deg,#6b1247 0%,#3b0a24 55%,#1d0612 100%);border:1px solid rgba(230,185,143,.4);box-shadow:0 18px 40px rgba(0,0,0,.45);transform:rotate(calc((var(--i) - 1) * 5deg)) translate(calc(var(--i) * 6px),calc(var(--i) * 4px));transition:transform .5s cubic-bezier(.2,.9,.3,1)}' +
+    '.nd-c[style*="--i:0"]{animation:ndFloat 3.2s ease-in-out infinite;z-index:5}' +
+    '@keyframes ndFloat{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-10px)}}' +
+    '.nt-deck:hover .nd-c,.nt-deck:active .nd-c{transform:rotate(calc((var(--i) - 1) * 9deg)) translate(calc(var(--i) * 14px),calc(var(--i) * 2px))}' +
+    '.nd-in{position:absolute;inset:10px;border-radius:16px;border:1px solid rgba(230,185,143,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 50% 35%,rgba(230,185,143,.16),transparent 60%)}' +
+    '.nd-in b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;font-weight:400;color:var(--gold)}.nd-in small{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.5)}' +
+    '.nd-spark{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(rgba(232,154,184,.25),transparent 65%);animation:msGlow2 3s ease-in-out infinite;pointer-events:none;z-index:-1}' +
+    '@keyframes msGlow2{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}' +
+    '.nt-score{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:8px 0 14px}' +
+    '.nt-score span{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff}.nt-score span.wait{border-color:var(--rose);color:var(--rose)}' +
+    '.nt-card.deal{animation:ntDeal .75s cubic-bezier(.2,.9,.3,1.15) both}' +
+    '@keyframes ntDeal{from{transform:translateY(-120px) rotate(-16deg) scale(.6);opacity:0}to{transform:none;opacity:1}}' +
+    '.nt-card.deal.away{animation:ntAway .42s ease-in forwards}@keyframes ntAway{to{transform:translateX(130%) rotate(24deg);opacity:0}}' +
+    '.nt-pt{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-50%);animation:ntPt 1.2s cubic-bezier(.2,.8,.3,1) forwards;text-shadow:0 0 10px currentColor}' +
+    '@keyframes ntPt{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(25deg)}}' +
+    '.nt-toast{position:fixed;left:50%;top:56px;white-space:nowrap;transform:translateX(-50%);z-index:90;padding:10px 18px;border-radius:99px;background:linear-gradient(135deg,#f0c9a6,#e6b98f 35%,#c9867a 75%,#a8596a);color:#2a0717;font-size:12px;font-weight:700;letter-spacing:.06em;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:ntToastIn 2.3s ease forwards}' +
+    '@keyframes ntToastIn{0%{opacity:0;transform:translate(-50%,10px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
     '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
     '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
@@ -448,6 +474,9 @@
     var finished = G.round && G.round.done;
     var nightNo = G.nights.length + (G.nights.indexOf(today()) < 0 ? 1 : 0);
     var h = inboxHTML();
+    var cp = window.SCP ? SCP.couple() : '';
+    h += cp ? '<div class="nt-us" onclick="ntUsPhoto()"><img src="' + esc(cp) + '" alt=""><span class="nt-us-ch">Change</span></div>'
+      : '<button class="nt-us empty" onclick="ntUsPhoto()"><span class="nt-us-av">' + (window.SCP ? SCP.avatar('a', 46, G.a) + SCP.avatar('b', 46, G.b, 'margin-left:-12px') : '') + '</span><b>Add a photo of you two</b><small>It stays here at the top of your nights, on both phones.</small></button>';
     h += '<div class="nt-h">Tonight, <em>' + esc(G.a) + ' &amp; ' + esc(G.b) + '</em></div>';
     h += '<div style="text-align:center;margin-top:8px"><span class="nt-chip">' + (N.ci ? ic('candle', 14) + 'Weekly check-in' : ic('moon', 14) + 'Night ' + nightNo) + '</span></div>';
     h += '<div id="ntLiveBox"></div>';
@@ -460,36 +489,21 @@
         DAYS.map(function (d, i) { return '<button onclick="ntCiDay(' + i + ')">' + d.slice(0, 3) + '</button>'; }).join('') + '<button onclick="ntCiDay(\'n7\')">Every 7th night we play</button></div></div>';
     }
     h += '<div class="nt-bar">' + list.map(function (q, i) { return '<i class="' + (st[i] === 'both' ? 'on' : i === nextI && !allDone ? 'cur' : '') + '"></i>'; }).join('') + '<i class="' + (noteDone() ? 'on' : allDone && !noteDone() ? 'cur' : '') + '"></i></div>';
-    h += '<div class="nt-path">';
-    list.forEach(function (q, i) {
-      var t = tInfo(q.k) || {}, s = st[i], lab;
-      if (s === 'both') lab = '<div class="st ok">✓ You both answered · tap to read</div>';
-      else if (s === 'me') lab = '<div class="st wait">✓ Yours is in · waiting for ' + esc(G.b) + '</div>';
-      else if (s === 'them') lab = '<div class="st wait">' + esc(G.b) + ' answered · your turn</div>';
-      else if (s === 'skip') lab = '<div class="st">Skipped</div>';
-      else lab = '';
-      var isCur = i === nextI && !allDone;
-      var sub = s === 'both' ? '✓ You both answered · tap to read' : s === 'me' ? '✓ Yours is in · waiting for ' + esc(G.b) : s === 'them' ? esc(G.b) + ' answered · your turn' : s === 'skip' ? 'Skipped · tap to answer' : isCur ? 'Tap to turn it' : 'Face down until you get here';
-      h += '<button class="nt-q nt-back' + (s === 'both' ? ' done' : '') + (isCur ? ' cur' : '') + '" onclick="ntOpen(' + i + ')"><span class="dot">' + (s === 'both' ? '✓' : i + 1) + '</span>' +
-        '<div class="nb-in">' + ic('pillows', 26, s === 'both' ? '#9fd3c7' : '#e6b98f') + '<div><div class="nb-t">Card ' + (i + 1) + '</div><div class="nb-s' + (s === 'both' ? ' ok' : s === 'me' || s === 'them' ? ' wait' : '') + '">' + sub + '</div></div></div></button>';
-      return;
-      h += '<button class="nt-q' + (s === 'both' || s === 'skip' ? ' done' : '') + (i === nextI && !allDone ? ' cur' : '') + '" style="--c:' + t.c + '" onclick="ntOpen(' + i + ')">' +
-        '<span class="dot">' + (s === 'both' ? '✓' : i + 1) + '</span>' +
-        '<div class="tp">' + ic(t.ic, 14, t.c) + esc(t.n) + (q.deep ? ' · deep' : '') + '</div>' +
-        '<div class="tq">' + esc(q.q) + '</div>' + lab +
-        '</button>';
-    });
-    h += '<button class="nt-q note' + (noteDone() ? ' done' : '') + (allDone && !noteDone() ? ' cur' : '') + '" style="--c:#e89ab8" onclick="ntNote()"><span class="dot">' + (noteDone() ? '✓' : '♥') + '</span><div class="tp">' + ic('pillows', 14, '#e89ab8') + 'Pillow note</div><div class="tq">Write something nice to ' + esc(G.b) + '. It waits inside the pillow until 7:00 tomorrow.</div>' + (noteDone() ? '<div class="st ok">✓ Sent</div>' : '') + '</button>';
-    h += '</div>';
+    var left = list.length - doneQ, nDeck = Math.max(1, Math.min(5, left || 1));
+    h += '<div class="nt-deck' + (allDone ? ' empty' : '') + '" onclick="' + (finished && noteDone() ? 'tab(\'results\')' : allDone ? 'ntNote()' : 'ntOpen(' + nextI + ')') + '">';
+    for (var di = nDeck - 1; di >= 0; di--) h += '<div class="nd-c" style="--i:' + di + '"><div class="nd-in">' + (di === 0 ? ic('pillows', 40, '#e6b98f') + '<b>' + (allDone ? (noteDone() ? 'All done' : 'Pillow note') : 'Card ' + (nextI + 1)) + '</b><small>' + (allDone ? (noteDone() ? 'see you tomorrow' : 'one last thing') : 'of ' + list.length + ' tonight') + '</small>' : '') + '</div></div>';
+    h += '<div class="nd-spark"></div></div>';
+    h += '<div class="nt-score"><span>' + ic('heart', 14, '#e89ab8') + (G.hearts || 0) + ' hearts</span><span>' + ic('star', 14, '#f3d9a4') + doneQ + ' / ' + list.length + ' tonight</span>' + (st.some(function (x) { return x === 'them'; }) ? '<span class="wait">' + esc(G.b) + ' answered one</span>' : '') + '</div>';
     if (finished && noteDone()) h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Tonight is complete</div><p class="sub" style="margin-top:6px">Sleep well. Your note opens at 7:00. Come back tomorrow for new questions.</p><button class="btn btn-g" style="margin-top:12px" onclick="tab(\'results\')">See our results</button></div>';
     else if (allDone) h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntNote()">Write your pillow note ♥</button>';
-    else h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntOpen(' + nextI + ')">' + (doneQ || nextI > 0 ? 'Continue: card ' + (nextI + 1) : 'Turn the first card') + ' →</button>';
+    else h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntOpen(' + nextI + ')">' + (doneQ || nextI > 0 ? 'Continue: card ' + (nextI + 1) : 'Start playing') + ' ✦</button>';
     h += '<p class="small">' + (G.mode === 'apart' ? 'Apart tonight? Answer on a call, then open the answers together.' : 'On the pillows: face to face, holding hands. Phones down between questions.') + '</p>';
     h += '<div class="nt-spice" onclick="ntSpicy()"><span>' + ic('flame', 16, '#ff7a8a') + '<b>Spicy question</b><small>' + (G.spicy ? 'One flirty or intimate question each night' : 'Add one flirty or intimate question each night') + '</small></span><i class="' + (G.spicy ? 'on' : '') + '"></i></div>';
     h += '<p class="small" style="margin-top:4px">Weekly check-in: <b style="color:var(--gold)">' + (G.ciDay === 'n7' ? 'every 7th night' : G.ciDay !== undefined && G.ciDay !== null ? DAYS[G.ciDay] + 's' : 'not chosen') + '</b> · <a href="#" style="color:var(--gold)" onclick="ntCiChange();return false">change</a> &nbsp;·&nbsp; <a href="#" style="color:var(--rose)" onclick="ntRepair();return false">Rough day? Repair first</a></p>';
     box.innerHTML = h;
   };
   window.ntSpicy = function () { G.spicy = !G.spicy; save(); renderTonight(); if (G.spicy) heart(); };
+  window.ntUsPhoto = function () { if (window.SCP) SCP.pick(function () { renderTonight(); heart(); }, 'couple'); };
   window.ntCiDay = function (d) { G.ciDay = d; save(); renderTonight(); };
   window.ntCiChange = function () { G.ciDay = null; save(); renderTonight(); window.scrollTo(0, 0); };
   window.ntSwap = function (i) {
@@ -542,13 +556,14 @@
     var wq = document.getElementById('wQ');
     if (wq && wq.dataset.id !== W.id) {
       wq.dataset.id = W.id;
-      wq.innerHTML = '<div class="stage nt-card"><div class="card" id="ntCard"><div class="face back">' + (typeof pillowsSVG === 'function' ? pillowsSVG(140) : '') + '<div class="bm">Sacred Connection</div><div class="bs">tap to turn the card</div></div>' +
+      wq.innerHTML = '<div class="stage nt-card deal"><div class="card" id="ntCard"><div class="face back">' + (typeof pillowsSVG === 'function' ? pillowsSVG(140) : '') + '<div class="bm">Sacred Connection</div><div class="bs">tap to turn the card</div></div>' +
         '<div class="face front"><div class="fdeck"><i style="background:' + t.c + '"></i><span style="color:#8a4a62;display:inline-flex;align-items:center;gap:6px">' + ic(t.ic, 13, '#8a4a62') + esc(t.n || '') + (q.deep ? ' · deep' : '') + '</span></div>' +
         '<div class="fq">' + esc(W.q) + '</div><div class="ffor">' + (W.mood ? 'Tap a number · then a few words' : 'Both answer · no peeking') + '</div><div class="fnum">' + (NI + 1) + ' / ' + NL.length + '</div>' +
         '<div class="orn" style="background:linear-gradient(90deg,' + t.c + ',#e6b98f)"></div></div></div></div>';
       var cd = document.getElementById('ntCard');
+      var flipIt = function () { if (cd.classList.contains('flip')) return; cd.classList.add('flip'); setTimeout(function () { ntBurst(cd, ['✦', '✧', '♥'], 12); }, 380); try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} };
       if (seenQ(W.id) || W.a || W.b) cd.classList.add('flip');
-      else { cd.onclick = function () { cd.classList.add('flip'); }; setTimeout(function () { cd.classList.add('flip'); }, 650); }
+      else { cd.onclick = flipIt; setTimeout(flipIt, 900); }
       markSeen(W.id);
     }
     var how = document.getElementById('wHow');
@@ -557,13 +572,15 @@
     var old = document.getElementById('ntNav'); if (old) old.remove();
     var h = '<div id="ntNav">';
     if (bothOf(W)) {
+      G.rev = G.rev || {};
+      if (!G.rev[W.id]) { G.rev[W.id] = 1; G.hearts = (G.hearts || 0) + 1; save(); setTimeout(function () { var a = document.getElementById('slotA'); ntBurst(a || document.body, ['♥', '♥', '✦', '♡'], 22); ntToast('+1 heart · you both answered'); }, 120); }
       var r = (G.react && G.react[W.id]) || [];
       h += '<div class="nt-react">' + REACT.map(function (x) { return '<button class="' + (r.indexOf(x[0]) >= 0 ? 'on' : '') + '" onclick="ntReact(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>';
     }
     var last = NI >= NL.length - 1;
     h += '<div class="nt-nav">' + (NI > 0 ? '<button class="btn btn-g" onclick="ntGo(-1)">← Previous</button>' : '') +
       (bothOf(W) ? '<button class="btn btn-p" onclick="ntGo(1)">' + (last ? 'Pillow note ♥' : 'Next question →') + '</button>' :
-        '<button class="btn btn-g" onclick="ntSkip()">' + (W.a ? 'Next, while we wait →' : 'Skip this one') + '</button>') + '</div>';
+        '<button class="btn btn-p" onclick="ntSkip()">' + (W.a ? 'Next, while we wait →' : 'Next question →') + '</button>') + '</div>';
     var N0 = tonight();
     if (!W.a && !W.b && !N0.ci && !N0.adopted && !W.mood) h += '<button class="btn btn-g" style="margin-top:8px;font-size:10.5px;padding:10px" onclick="ntAnother()">↻ &nbsp;Draw another card</button>';
     h += '<button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="goTable()">Back to tonight</button></div>';
@@ -573,12 +590,25 @@
   window.ntAnother = function () {
     var q = NL[NI]; if (!q) return;
     var sl = slotOf(q, NI); G.swaps = G.swaps || {}; var d = today(); G.swaps[d] = G.swaps[d] || {}; G.swaps[d][sl] = (G.swaps[d][sl] || 0) + 1; save();
-    var wq = document.getElementById('wQ'); if (wq) wq.dataset.id = '';
-    ntOpen(NI);
+    var wq = document.getElementById('wQ'), cdx = document.getElementById('ntCard');
+    if (cdx) { cdx.parentNode.classList.add('away'); }
+    setTimeout(function () { if (wq) wq.dataset.id = ''; ntOpen(NI); }, 420);
   };
+  window.ntBurst = function (el, chars, n) {
+    if (!el || !el.getBoundingClientRect) return; var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + Math.min(r.height / 2, 160);
+    var cols = ['#e6b98f', '#e89ab8', '#f3d9a4', '#9fd3c7', '#ffffff'];
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement('span'); p.className = 'nt-pt'; p.textContent = chars[i % chars.length];
+      var a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+      p.style.left = cx + 'px'; p.style.top = cy + 'px'; p.style.color = cols[i % cols.length];
+      p.style.setProperty('--dx', Math.cos(a) * d + 'px'); p.style.setProperty('--dy', Math.sin(a) * d - 40 + 'px'); p.style.fontSize = (12 + Math.random() * 14) + 'px';
+      document.body.appendChild(p); (function (q) { setTimeout(function () { q.remove(); }, 1300); })(p);
+    }
+  };
+  window.ntToast = function (t) { var e = document.createElement('div'); e.className = 'nt-toast'; e.innerHTML = t; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2300); };
   window.ntReact = function (k) {
     G.react = G.react || {}; var r = G.react[W.id] || []; var i = r.indexOf(k);
-    if (i >= 0) r.splice(i, 1); else { r.push(k); heart(); }
+    if (i >= 0) r.splice(i, 1); else { r.push(k); heart(); var bt = document.querySelector('.nt-react button:nth-child(' + (REACT.findIndex(function (x) { return x[0] === k; }) + 1) + ')'); ntBurst(bt, k === 'laugh' ? ['😂', '✦'] : k === 'love' ? ['♥', '♡'] : k === 'new' ? ['✧', '!'] : ['💬', '✦'], 8); }
     G.react[W.id] = r; save(); renderWrite();
   };
   window.ntGo = function (d) {

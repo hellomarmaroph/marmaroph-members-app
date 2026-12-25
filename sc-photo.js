@@ -12,18 +12,26 @@
     partner: function () { var o = load(); return okUrl(o.partner) ? o.partner : ''; },
     of: function (w) { return w === 'a' ? SCP.me() : SCP.partner(); },
     setPartner: function (u) { var o = load(); if (u && okUrl(u)) { if (o.partner === u) return false; o.partner = u; store(o); return true; } return false; },
+    couple: function () { var o = load(); return okUrl(o.couple) ? o.couple : ''; },
+    coupleAt: function () { return load().coupleAt || 0; },
+    setCouple: function (u, at) { var o = load(); if (!u || !okUrl(u) || (at || 0) <= (o.coupleAt || 0)) return false; o.couple = u; o.coupleAt = at; store(o); return true; },
     clearMine: function () { var o = load(); delete o.me; store(o); },
     /* Open the camera or gallery, crop to a circle-friendly square, keep it small */
-    pick: function (cb) {
+    pick: function (cb, kind) {
       var i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.style.display = 'none';
       i.onchange = function () {
         var f = i.files && i.files[0]; if (!f) return;
         var u = URL.createObjectURL(f), img = new Image();
         img.onload = function () {
-          var s = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 160;
-          var x = c.getContext('2d'); x.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, 160, 160);
+          var big = kind === 'couple', W0 = big ? 360 : 160, H0 = big ? 270 : 160;
+          var sw = img.naturalWidth, sh = img.naturalHeight, r = W0 / H0, cw = sw, ch = sw / r; if (ch > sh) { ch = sh; cw = sh * r; }
+          var c = document.createElement('canvas'); c.width = W0; c.height = H0;
+          var x = c.getContext('2d'); x.drawImage(img, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W0, H0);
           URL.revokeObjectURL(u);
-          var d = c.toDataURL('image/jpeg', 0.82), o = load(); o.me = d; store(o);
+          var d = c.toDataURL('image/jpeg', big ? 0.72 : 0.82), o = load();
+          if (d.length > 59000) d = c.toDataURL('image/jpeg', 0.55);
+          if (big) { o.couple = d; o.coupleAt = Date.now(); } else o.me = d;
+          store(o);
           try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
           if (cb) cb(d);
         };
