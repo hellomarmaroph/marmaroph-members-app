@@ -7,7 +7,8 @@
 // Endpoints (https://www.marmaroph.com/_functions/...):
 //   POST coupleCreate  {ownerName, memberId}            -> {code, token, role:'a'}
 //   GET  coupleInfo?code=                                -> {ownerName, joined}
-//   POST coupleJoin    {code, partnerName, token?}       -> {code, token, role:'b'}
+//   POST coupleJoin    {code, partnerName, token?, memberId?} -> {code, token, role:'b'}
+//   GET  coupleMine?memberId=                           -> {found, code, token, role, ownerName, partnerName}
 //   GET  coupleState?code=&token=                        -> {role, ownerName, partnerName, mine, partner, inbox, sentLocked}
 //   POST coupleSync    {code, token, side}               -> {ok}
 //   POST coupleNote    {code, token, text, unlockAt}     -> {ok}
@@ -76,11 +77,29 @@ export async function post_coupleJoin(request) {
     const b = await readBody(request);
     const item = b && await findByCode(b.code);
     if (!item) return reply(notFound, { error: 'not found' });
-    if (item.partnerToken && b.token !== item.partnerToken) return reply(forbidden, { error: 'already joined' });
+    const mid = clean(b.memberId, 80);
+    const same = mid && item.partnerMemberId && mid === item.partnerMemberId;
+    if (item.partnerToken && b.token !== item.partnerToken && !same) return reply(forbidden, { error: 'already joined' });
+    if (mid && item.ownerMemberId && mid === item.ownerMemberId) return reply(badRequest, { error: 'own invite' });
     item.partnerToken = item.partnerToken || newToken();
     item.partnerName = clean(b.partnerName, 30) || item.partnerName || 'Your partner';
+    if (mid) item.partnerMemberId = mid;
     await wixData.update(CL, item, Q);
     return reply(ok, { code: item.code, token: item.partnerToken, role: 'b', ownerName: item.ownerName });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+// GET coupleMine?memberId= -> the couple this account belongs to, so any device can reconnect
+export async function get_coupleMine(request) {
+  try {
+    const mid = clean(request.query.memberId, 80);
+    if (!mid || mid.length < 10) return reply(badRequest, { error: 'missing member' });
+    const r = await wixData.query(CL).eq('partnerMemberId', mid).or(wixData.query(CL).eq('ownerMemberId', mid)).descending('_createdDate').limit(5).find(Q);
+    const item = r.items.find(x => x.partnerMemberId === mid) || r.items.find(x => x.ownerMemberId === mid);
+    if (!item) return reply(ok, { found: false });
+    const isB = item.partnerMemberId === mid;
+    return reply(ok, { found: true, code: item.code, token: isB ? item.partnerToken : item.ownerToken, role: isB ? 'b' : 'a',
+      ownerName: item.ownerName, partnerName: item.partnerName || '', joined: !!item.partnerToken });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
 
@@ -101,6 +120,7 @@ export async function get_coupleState(request) {
       role, ownerName: item.ownerName, partnerName: item.partnerName || '',
       joined: !!item.partnerToken,
       mine: st[role] || {}, partner: st[other] || {},
+      live: (item.live && item.live[other]) || null,
       inbox, waiting
     });
   } catch (e) { return reply(serverError, { error: e.message }); }
@@ -133,6 +153,23 @@ export async function post_coupleSync(request) {
     if (role === 'b' && side.name) item.partnerName = clean(side.name, 30);
     await wixData.update(CL, item, Q);
     return reply(ok, { ok: true });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+// POST coupleLive {code, token, live:{on, night, i}} -> {ok}. Playing the same card on two phones.
+export async function post_coupleLive(request) {
+  try {
+    const b = await readBody(request);
+    const item = b && await findByCode(b.code);
+    if (!item) return reply(notFound, { error: 'not found' });
+    const role = roleOf(item, b.token);
+    if (!role) return reply(forbidden, { error: 'unauthorized' });
+    const l = b.live || {};
+    const live = item.live && typeof item.live === 'object' ? item.live : {};
+    live[role] = { on: !!l.on, night: clean(l.night, 10), i: Math.max(-1, Math.min(20, Number(l.i) || 0)), at: Date.now() };
+    item.live = live;
+    await wixData.update(CL, item, Q);
+    return reply(ok, { ok: true, partner: live[role === 'a' ? 'b' : 'a'] || null });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
 
