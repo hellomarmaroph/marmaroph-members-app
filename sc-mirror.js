@@ -97,8 +97,10 @@
       '<div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:24px;color:#fff;margin-top:6px;line-height:1.2">Now think about ' + esc(partner()) + '</div>' +
       '<p style="font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.72);margin-top:8px">Which type do <b style="color:#fff">you</b> think ' + esc(partner()) + ' is? Picture how ' + esc(partner()) + ' really acts on a normal day, and when things get hard.</p>' +
       '<p style="font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.72);margin-top:6px">' + esc(partner()) + ' chooses their own type separately. At the end you\'ll see if your guess matches how ' + esc(partner()) + ' sees themselves. Matching or not, it\'s a great conversation.</p></div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="miTri()">Guess ' + esc(partner()) + '\'s type</button>');
+      '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="miTri()">Guess ' + esc(partner()) + '\'s type</button>' +
+      '<button class="btn btn-ghost" style="width:100%;margin-top:8px;font-size:11px" onclick="miRedoSelf()">← Change my own type</button>');
   };
+  window.miRedoSelf = function () { F.step = 'self'; F.self = null; F.tri = null; F.open = null; miTri(); };
   window.miTri = function () {
     var target = F.step === 'guess' ? partner() : 'you';
     var h = '<div class="mi-tag">' + (F.step === 'guess' ? 'Step 2 · Your guess about ' + esc(partner()) : 'Step 1 · You') + '</div><div class="mi-title">' + (F.step === 'guess' ? 'When life gets hard, ' + esc(partner()) + ' first...' : 'When life gets hard,<br>I first...') + '</div>' +

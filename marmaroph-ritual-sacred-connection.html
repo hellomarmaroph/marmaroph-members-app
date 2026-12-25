@@ -301,6 +301,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 @keyframes noteIn{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 .note-prompt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.4;color:#fff}
 #s-home .hello{font-size:28px;margin:4px 0 0}
+.greet-pick{display:flex;gap:8px;margin-top:6px}.greet-pick button{all:unset;cursor:pointer;flex:1;text-align:center;padding:12px 0;border-radius:14px;border:1px solid rgba(255,255,255,.15);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:rgba(255,255,255,.7)}.greet-pick button.on{border-color:var(--gold);color:#fff;background:rgba(230,185,143,.14)}
 .cp-card{margin:16px 18px 0;padding:20px 18px;border-radius:18px;text-align:center;border:1.5px solid rgba(212,132,154,.3);background:linear-gradient(160deg,rgba(212,132,154,.12) 0%,rgba(60,12,40,.35) 100%)}
 .cp-ico{font-size:28px}
 .cp-title{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#fff;margin-top:4px}
@@ -528,7 +529,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="rise">
     <div style="text-align:center;margin:10px 0 0"><img src="logo-copper.png" alt="Marmaroph" style="width:140px;opacity:0.92;filter:drop-shadow(0 2px 12px rgba(0,0,0,0.15))"></div>
     <div class="rule-label" style="margin-top:2px"><span class="eyebrow">The Sanctuary Club</span></div>
-    <div class="hello">Hi, beautiful</div>
+    <div class="hello" id="homeHello">Hi, beautiful</div>
     <div style="position:relative;text-align:center;margin-top:0;padding:10px 0 8px">
       <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:38px;line-height:1;color:#fff;text-shadow:0 2px 24px rgba(26,7,20,.35)">Sacred Connection</div>
       <div style="font-size:10px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-top:8px;text-shadow:0 1px 8px rgba(26,7,20,.4)">R I T U A L</div>
@@ -1091,6 +1092,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="glass-card" style="margin-top:16px">
     <label class="flbl">Your first name</label>
     <input class="finp" id="joinName" maxlength="20" placeholder="Your name">
+    <label class="flbl" style="margin-top:12px">How should we greet you?</label>
+    <div class="greet-pick" id="greetPick"><button type="button" class="on" data-g="beautiful" onclick="pickGreet(this)">Hi, beautiful</button><button type="button" data-g="handsome" onclick="pickGreet(this)">Hi, handsome</button></div>
     <button class="btn btn-primary" id="joinBtn" style="width:100%;margin-top:12px" onclick="doJoin()">Join our ritual ✦</button>
   </div>
   <footer>Marmaroph</footer>
@@ -1165,7 +1168,8 @@ function sv(){
 /* ── Navigation ── */
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
-function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
+function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome');try{var h=document.getElementById('homeHello');if(h)h.textContent='Hi, '+(localStorage.getItem('sc_greet')||'beautiful')}catch(e){}}
+function pickGreet(b){document.querySelectorAll('#greetPick button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
 function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero()}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.',DONE_QUOTES[dn%DONE_QUOTES.length])}
 function showDone(t,q){var dn=daysDone();var lvlN={A:'Reconnect',B:'Deepen',C:'Ignite'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' OF 30 · '+(lvlN[S.path]||'Deepen').toUpperCase();document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
@@ -2143,7 +2147,7 @@ function coupleCardHTML(){
   if(!c){
     return '<div class="cp-card"><div class="cp-ico">💞</div><div class="cp-title">Do it together</div>'+
       '<p class="cp-body">Your partner joins on their own phone, for free. You\'ll share your heart calendar, your love languages and types, and your morning notes.</p>'+
-      (myName()?'':'<input class="finp" id="cpMyName" placeholder="Your first name" maxlength="20" style="margin:10px 0 0">')+
+      (myName()?'':'<label class="flbl" style="margin-top:10px;display:block;text-align:left">Your name (you, the owner of this ritual)</label><input class="finp" id="cpMyName" placeholder="Your first name" maxlength="20" style="margin:4px 0 0">')+
       '<button class="btn btn-primary" id="cpCreateBtn" style="width:100%;margin-top:12px" onclick="createInvite()">Invite my partner ✦</button></div>';
   }
   if(c.role==='a'&&!(st&&st.joined)){
@@ -2205,6 +2209,7 @@ function doJoin(){
   cpost('coupleJoin',{code:window._joinCode,partnerName:n}).then(function(r){
     coupleSet({code:r.code,token:r.token,role:'b',myName:n});
     var g=gameState();g.a=n;g.b=r.ownerName;saveGameState(g);
+    try{var gp=document.querySelector('#greetPick .on');localStorage.setItem('sc_greet',gp?gp.getAttribute('data-g'):'beautiful')}catch(e){}
     try{history.replaceState(null,'',window.location.pathname)}catch(e){}
     syncNow();goHome();showToast('You\'re in. Welcome, '+n+' ♥');
   }).catch(function(e){b.textContent='Join our ritual ✦';b.disabled=false;showToast(String(e.message).indexOf('already')>-1?'This invite was already used.':'Could not join. Check your connection.')});

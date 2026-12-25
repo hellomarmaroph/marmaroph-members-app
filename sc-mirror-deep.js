@@ -131,7 +131,7 @@
 
   /* ── 2. Real-life situations instead of a single sorting question ── */
   window.miTri = function () {
-    var f = window.__miState; st.guess = !!(f && f.step === 'guess'); st.i = 0; st.score = {};
+    var f = window.__miState; st.guess = !!(f && f.step === 'guess'); st.i = 0; st.score = {}; st.hist = [];
     scene();
   };
   function scene() {
@@ -142,13 +142,19 @@
       '<div class="qbar" style="margin-top:10px"><i style="width:' + (st.i / SC.length * 100) + '%"></i></div>' +
       '<div class="mi-scene"><span>Picture this</span><b>' + esc(sc.s) + '</b></div><div class="mi-sq">' + esc(qtxt) + '</div>';
     sc.o.forEach(function (o, k) { h += '<button class="mi-opt" onclick="miScene(' + k + ',this)"><span style="font-size:13px;color:#fff">' + esc(st.guess ? they(o[0]) : o[0]) + '</span></button>'; });
-    h += '<button class="btn btn-ghost" style="width:100%;margin-top:12px;font-size:11px" onclick="miSkipScenes()">Skip, show all nine types</button>';
+    h += '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-ghost" style="flex:1;font-size:11px" onclick="miSceneBack()">← Previous</button><button class="btn btn-ghost" style="flex:1;font-size:11px" onclick="miSkipScenes()">Show all nine</button></div>';
     body(h);
   }
   window.miScene = function (k, el) {
     el.classList.add('on');
-    SC[st.i].o[k][1].forEach(function (t, j) { st.score[t] = (st.score[t] || 0) + (j ? 1 : 2); });
+    st.hist.push(k); SC[st.i].o[k][1].forEach(function (t, j) { st.score[t] = (st.score[t] || 0) + (j ? 1 : 2); });
     setTimeout(function () { st.i++; if (st.i < SC.length) scene(); else showTypes(); }, 220);
+  };
+  window.miSceneBack = function () {
+    if (!st.hist.length) { if (st.guess) return miGuessIntro(); return page(PAGES.length - 1); }
+    st.i = st.hist.length - 1; var k = st.hist.pop();
+    SC[st.i].o[k][1].forEach(function (t, j) { st.score[t] -= (j ? 1 : 2); });
+    scene();
   };
   window.miSkipScenes = function () { st.score = {}; showTypes(); };
 
@@ -158,7 +164,8 @@
     var order = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(function (a, b) { return (st.score[b] || 0) - (st.score[a] || 0); });
     var hasScore = Object.keys(st.score).length > 0, top = hasScore ? order.slice(0, 3) : [];
     var n = names(), who = (f && f.who === 'b') ? n.a : n.b, other = esc(who);
-    var h = '<div class="mi-tag">' + (st.guess ? 'Step 2 · Your guess about ' + other : 'Step 1 · You') + '</div><div class="mi-title">' + (st.guess ? 'Your guess: which one is ' + other + '?' : 'Which one is you?') + '</div>' +
+    var h = '<button class="btn btn-ghost" style="width:auto;padding:8px 14px;font-size:10.5px;margin:6px 0 0" onclick="miBackToScenes()">← Previous question</button>' +
+      '<div class="mi-tag">' + (st.guess ? 'Step 2 · Your guess about ' + other : 'Step 1 · You') + '</div><div class="mi-title">' + (st.guess ? 'Your guess: which one is ' + other + '?' : 'Which one is you?') + '</div>' +
       '<p class="mi-sub">' + (hasScore ? 'Your answers point to the three marked types. Open each one and read the real-life examples. Choose the one that feels like home.' : 'Open each type and read the real-life examples. Choose the one that feels like home.') + '</p>';
     order.forEach(function (k, idx) {
       var t = T[k], isTop = top.indexOf(k) > -1;
@@ -172,6 +179,7 @@
     });
     body(h);
   }
+  window.miBackToScenes = function () { if (st.hist && st.hist.length) { miSceneBack(); } else { st.i = 0; st.score = {}; st.hist = []; scene(); } };
   window.miTab = function (k, i) {
     var bar = document.getElementById('mt' + k); bar.querySelectorAll('button').forEach(function (b, j) { b.classList.toggle('on', j === i); });
     document.querySelectorAll('.mi-tp[data-t="' + k + '"]').forEach(function (p, j) { p.classList.toggle('on', j === i); });
