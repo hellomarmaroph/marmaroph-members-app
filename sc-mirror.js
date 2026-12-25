@@ -126,7 +126,7 @@
   window.miToggle = function (n) { F.open = F.open === n ? null : n; document.querySelectorAll('.mi-type').forEach(function (e) { e.classList.toggle('open', e.id === 'mi' + F.open); }); var el = document.getElementById('mi' + n); if (el && F.open) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); };
   window.miChoose = function (n) {
     if (F.step !== 'guess') { F.self = n; F.step = 'guess'; F.tri = null; F.open = null; return miGuessIntro(); }
-    var g = M(); g.mirror[F.who] = { self: F.self, guess: n, at: Date.now() };
+    var g = M(); g.mirror[F.who] = { self: F.self, wing: F.selfWing || 0, also: F.also || [], guess: n, guessWing: F.guessWing || 0, at: Date.now() };
     g.ennea = g.ennea || { a: null, b: null }; g.ennea[F.who] = F.self;
     save(g);
     try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
@@ -148,14 +148,15 @@
   function reveal() {
     show('s-mirror');
     var g = gs(), m = g.mirror, n = names(), A = m.a, B = m.b;
-    var cell = function (w, v) { return '<div class="mi-cell"><div class="w">' + w + '</div><div class="v">' + v + '</div><div class="n">' + T[v].n.replace('The ', '') + '</div></div>'; };
+    var cell = function (w, v, wg) { return '<div class="mi-cell"><div class="w">' + w + '</div><div class="v">' + v + (wg ? '<span style="font-size:17px;color:var(--gold)">w' + wg + '</span>' : '') + '</div><div class="n">' + T[v].n.replace('The ', '') + (wg ? ' · ' + (window.SC_WING ? SC_WING[wg] : '') + ' wing' : '') + '</div></div>'; };
     var talk = function (person, self, seen, by) {
       if (self === seen) return '<div class="mi-match">✦ <b>' + esc(by) + ' sees ' + esc(person) + ' exactly as ' + esc(person) + ' sees themselves:</b> type ' + self + '. Tell each other one moment that shows it.</div>';
       return '<div class="mi-match"><b>' + esc(person) + ' chose ' + self + ', ' + esc(by) + ' sees a ' + seen + '.</b> Talk about it on your pillows: ' + esc(by) + ', what do you see in ' + esc(person) + ' that looks like ' + T[seen].n.replace('The ', 'a ') + '? ' + esc(person) + ', what is it like inside that they might not see?</div>';
     };
     var h = '<div class="mi-tag">S4 · Who you are</div><div class="mi-title">Your mirror</div><p class="mi-sub">How you see yourselves, and how you see each other.</p>' +
-      '<div class="mi-grid">' + cell(esc(n.a) + ' says<br>about ' + esc(n.a), A.self) + cell(esc(n.b) + ' says<br>about ' + esc(n.a), B.guess) + cell(esc(n.b) + ' says<br>about ' + esc(n.b), B.self) + cell(esc(n.a) + ' says<br>about ' + esc(n.b), A.guess) + '</div>' +
-      talk(n.a, A.self, B.guess, n.b) + talk(n.b, B.self, A.guess, n.a);
+      '<div class="mi-grid">' + cell(esc(n.a) + ' says<br>about ' + esc(n.a), A.self, A.wing) + cell(esc(n.b) + ' says<br>about ' + esc(n.a), B.guess, B.guessWing) + cell(esc(n.b) + ' says<br>about ' + esc(n.b), B.self, B.wing) + cell(esc(n.a) + ' says<br>about ' + esc(n.b), A.guess, A.guessWing) + '</div>' +
+      talk(n.a, A.self, B.guess, n.b) + talk(n.b, B.self, A.guess, n.a) +
+      ((A.also && A.also.length) || (B.also && B.also.length) ? '<div class="mi-match" style="background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)"><b>Also strong in your answers</b><br>' + [['a', A], ['b', B]].filter(function (x) { return x[1].also && x[1].also.length; }).map(function (x) { return esc(n[x[0]]) + ': ' + x[1].also.map(function (k) { return k + ' ' + T[k].n.replace('The ', ''); }).join(', '); }).join('<br>') + '<br><span style="opacity:.7">Everyone has a bit of all nine. These are the next types you lean on.</span></div>' : '');
     if (window.SCV) h += '<div class="scv-card" style="margin:14px 0 0"><div class="scv-h">' + SCV.icon('compass', 16) + 'Your types on the wheel</div>' + SCV.ennea(A.self, B.self, esc(n.a), esc(n.b), 'miTip') + '<div class="scv-tip" id="miTip">Tap any number to read about that type.</div></div>';
     [['a', A.self], ['b', B.self]].forEach(function (x) {
       var t = T[x[1]], nm = n[x[0]];

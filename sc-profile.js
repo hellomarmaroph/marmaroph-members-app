@@ -231,13 +231,14 @@
   function personTile(w) {
     var g = gs(), st = status(), n = names(), m = (g.mirror || {})[w], l = (g.lang || {})[w], T = window.SC_TYPES || {}, nm = n[w];
     var mine = w === 'a', canHere = mine;
-    var typeRow = m && m.self ? '<div class="pc-row">' + ic('compass', 16) + '<div><span>Type</span><b>' + m.self + ' · ' + (T[m.self] ? T[m.self].n.replace('The ', '') : '') + '</b></div></div>'
+    var typeRow = m && m.self ? '<div class="pc-row">' + ic('compass', 16) + '<div><span>Type' + (m.wing ? ' · wing' : '') + '</span><b>' + m.self + (m.wing ? 'w' + m.wing : '') + ' · ' + (T[m.self] ? T[m.self].n.replace('The ', '') : '') + '</b></div></div>'
       : '<div class="pc-row pc-miss">' + ic('compass', 16, 'rgba(255,255,255,.35)') + '<div><span>Type</span>' + (canHere ? '<button onclick="event.stopPropagation();miOpen()">Find yours</button>' : '<i class="pc-lock">' + ic('key', 11, 'rgba(255,255,255,.4)') + ' ' + esc(nm) + ' answers</i>') + '</div></div>';
     var langRow = l && l.p ? '<div class="pc-row">' + ic(LICO[l.p], 16) + '<div><span>Love language</span><b>' + LN[l.p] + '</b></div></div>'
       : '<div class="pc-row pc-miss">' + ic('heart', 16, 'rgba(255,255,255,.35)') + '<div><span>Love language</span>' + (canHere ? '<button onclick="event.stopPropagation();pfLang()">Take the quiz</button>' : '<i class="pc-lock">' + ic('key', 11, 'rgba(255,255,255,.4)') + ' ' + esc(nm) + ' answers</i>') + '</div></div>';
     var back = '<div class="pc-k">How to love ' + esc(nm) + '</div>' +
       (l && l.p ? '<p>' + ic(LICO[l.p], 13) + ' ' + LTIP[l.p] + '</p>' : '') +
       (m && m.self && T[m.self] ? '<p>' + ic('compass', 13) + ' ' + esc(T[m.self].love) + '</p>' : '') +
+      (m && m.also && m.also.length ? '<p style="opacity:.7">Also leans on: ' + m.also.map(function (k) { return k + ' ' + (T[k] ? T[k].n.replace('The ', '') : ''); }).join(', ') + '</p>' : '') +
       (!(l && l.p) && !(m && m.self) ? '<p style="opacity:.6">Finish the quizzes to see this.</p>' : '');
     return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-own">' + (mine ? 'You' : 'Partner') + '</div>' + (mine && memberMe() && memberMe().photo ? '<div style="display:flex;justify-content:center">' + meAvatar(38) + '</div>' : '<div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div>') + '<div class="pc-nm">' + esc(nm) + '</div>' + (mine && memberMe() && memberMe().email ? '<div class="pc-em">' + esc(memberMe().email) + '</div>' : '') + typeRow + langRow + (!mine && (!(m && m.self) || !(l && l.p)) ? '<div class="pc-wait">' + (st.linked ? 'Waiting for ' + esc(nm) + '\'s answers' : '<button onclick="event.stopPropagation();pfInvite()">Invite ' + esc(nm.split(' ')[0]) + ' to answer</button>') + '</div>' : '<div class="pc-hint">tap to flip</div>') + '</div><div class="pc-b">' + back + '</div></div></div>';
   }
@@ -360,8 +361,8 @@
     var h = '<div class="s4-sum" id="s4Prof"><div class="cpf-h" style="margin-bottom:8px">' + ic('closer', 14) + 'Your profile<button class="cpf-edit" style="position:static;margin-left:auto" onclick="pfHome()">Edit</button></div>' +
       cell(st.stage ? ICO[g.stage.l] : 'home', 'Stage', st.stage ? STAGES[g.stage.l].n + (g.stage.home === 'ld' ? ' · long distance' : '') : '<i>not yet</i>') +
       '<div class="s4g">' +
-      '<div class="s4p"><div class="s4n">' + esc(n.a) + '</div>' + cell('compass', 'Type', st.whoA ? m.a.self + ' · ' + (T[m.a.self] ? T[m.a.self].n.replace('The ', '') : '') : '<i>not yet</i>') + cell('heart', 'Love language', st.langA ? LN[l.a.p] : '<i>not yet</i>') + '</div>' +
-      '<div class="s4p"><div class="s4n">' + esc(n.b) + '</div>' + cell('compass', 'Type', st.whoB ? m.b.self + ' · ' + (T[m.b.self] ? T[m.b.self].n.replace('The ', '') : '') : '<i>not yet</i>') + cell('heart', 'Love language', st.langB ? LN[l.b.p] : '<i>not yet</i>') + '</div>' +
+      '<div class="s4p"><div class="s4n">' + esc(n.a) + '</div>' + cell('compass', 'Type', st.whoA ? m.a.self + (m.a.wing ? 'w' + m.a.wing : '') + ' · ' + (T[m.a.self] ? T[m.a.self].n.replace('The ', '') : '') : '<i>not yet</i>') + cell('heart', 'Love language', st.langA ? LN[l.a.p] : '<i>not yet</i>') + '</div>' +
+      '<div class="s4p"><div class="s4n">' + esc(n.b) + '</div>' + cell('compass', 'Type', st.whoB ? m.b.self + (m.b.wing ? 'w' + m.b.wing : '') + ' · ' + (T[m.b.self] ? T[m.b.self].n.replace('The ', '') : '') : '<i>not yet</i>') + cell('heart', 'Love language', st.langB ? LN[l.b.p] : '<i>not yet</i>') + '</div>' +
       '</div>' + ((st.stage && st.who && st.lang) ? '' : '<button class="btn btn-ghost" style="width:100%;margin-top:10px;font-size:10.5px;padding:10px" onclick="pfHome()">Finish our profile on the main screen</button>') + '</div>';
     gc.insertAdjacentHTML('beforebegin', h);
   }
