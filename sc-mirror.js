@@ -59,7 +59,7 @@
   /* screen */
   var sec = document.createElement('section');
   sec.className = 'screen'; sec.id = 's-mirror';
-  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="miBack()">← My Ritual</span><span class="stage-count">4 / 5</span></div><div class="mi-wrap" id="miBody"></div>';
+  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="miBack()">← My Ritual</span><span class="stage-count"></span></div><div class="mi-wrap" id="miBody"></div>';
   document.body.appendChild(sec);
 
   var F = { who: 'a', step: 'intro', tri: null, open: null, self: null };
@@ -87,11 +87,22 @@
       '<p style="font-size:10.5px;color:rgba(255,255,255,.4);margin-top:10px;line-height:1.5">Choose who you are, not who you\'d like to be. Types after <i>The Road Back to You</i> by Ian Morgan Cron &amp; Suzanne Stabile.</p></div>' +
       '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="miTri()">' + (one ? 'I\'m alone. Start.' : 'I\'m alone. Start.') + '</button>');
   }
+  window.miGuessIntro = function () {
+    var t = T[F.self];
+    body('<div class="mi-tag">Step 1 done</div>' +
+      '<div style="display:flex;justify-content:center;margin-top:14px"><div class="mi-num" style="width:58px;height:58px;font-size:30px">' + F.self + '</div></div>' +
+      '<div class="mi-title" style="font-size:26px;margin-top:8px">You chose ' + t.n + '</div>' +
+      '<div class="glass-card" style="margin:18px 0 0;padding:18px"><div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700">Step 2 · Your guess</div>' +
+      '<div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:24px;color:#fff;margin-top:6px;line-height:1.2">Now think about ' + esc(partner()) + '</div>' +
+      '<p style="font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.72);margin-top:8px">Which type do <b style="color:#fff">you</b> think ' + esc(partner()) + ' is? Picture how ' + esc(partner()) + ' really acts on a normal day, and when things get hard.</p>' +
+      '<p style="font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.72);margin-top:6px">' + esc(partner()) + ' chooses their own type separately. At the end you\'ll see if your guess matches how ' + esc(partner()) + ' sees themselves. Matching or not, it\'s a great conversation.</p></div>' +
+      '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="miTri()">Guess ' + esc(partner()) + '\'s type</button>');
+  };
   window.miTri = function () {
     var target = F.step === 'guess' ? partner() : 'you';
-    var h = '<div class="mi-tag">' + (F.step === 'guess' ? 'Step 2 · ' + esc(partner()) : 'Step 1 · You') + '</div><div class="mi-title">' + (F.step === 'guess' ? 'When life gets hard, ' + esc(partner()) + ' first...' : 'When life gets hard,<br>I first...') + '</div>' +
+    var h = '<div class="mi-tag">' + (F.step === 'guess' ? 'Step 2 · Your guess about ' + esc(partner()) : 'Step 1 · You') + '</div><div class="mi-title">' + (F.step === 'guess' ? 'When life gets hard, ' + esc(partner()) + ' first...' : 'When life gets hard,<br>I first...') + '</div>' +
       '<p class="mi-sub">Go with your gut. This only suggests where to start reading.</p>';
-    ['head', 'heart', 'gut'].forEach(function (k) { h += '<button class="mi-opt" onclick="miPickTri(\'' + k + '\',this)"><b>' + TRI[k].n + '</b><span>' + (F.step === 'guess' ? TRI[k].d.replace(/\bI\b/g, 'they').replace(/\bme\b/g, 'them') : TRI[k].d) + '</span></button>'; });
+    ['head', 'heart', 'gut'].forEach(function (k) { h += '<button class="mi-opt" onclick="miPickTri(\'' + k + '\',this)"><b>' + TRI[k].n + '</b><span>' + (F.step === 'guess' ? TRI[k].d.replace(/\bI\b/g, 'they').replace(/\bme\b/g, 'them').replace(/\bmy\b/g, 'their') : TRI[k].d) + '</span></button>'; });
     h += '<button class="btn btn-ghost" style="width:100%;margin-top:12px;font-size:11px" onclick="miPickTri(null)">Skip, show all nine</button>';
     body(h);
   };
@@ -99,19 +110,19 @@
   function list() {
     var hint = F.tri ? TRI[F.tri].t : [], order = hint.concat([1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (n) { return hint.indexOf(n) < 0; }));
     var guess = F.step === 'guess';
-    var h = '<div class="mi-tag">' + (guess ? 'Step 2 · ' + esc(partner()) : 'Step 1 · You') + '</div><div class="mi-title">' + (guess ? 'Which one is ' + esc(partner()) + '?' : 'Which one is you?') + '</div><p class="mi-sub">Tap a type to read it. ' + (hint.length ? 'Start with the three marked.' : '') + '</p>';
+    var h = '<div class="mi-tag">' + (guess ? 'Step 2 · ' + esc(partner()) : 'Step 1 · You') + '</div><div class="mi-title">' + (guess ? 'Your guess: which one is ' + esc(partner()) + '?' : 'Which one is you?') + '</div><p class="mi-sub">Tap a type to read it. ' + (hint.length ? 'Start with the three marked.' : '') + '</p>';
     order.forEach(function (n) {
       var t = T[n], isH = hint.indexOf(n) > -1;
       h += '<div class="mi-type' + (isH ? ' hint' : '') + (F.open === n ? ' open' : '') + '" id="mi' + n + '"><div class="hd" onclick="miToggle(' + n + ')"><div class="mi-num">' + n + '</div><div><div class="nm">' + t.n + '</div><div class="ds">wants ' + t.want + '</div></div>' + (isH ? '<span class="hint-tag">START HERE</span>' : '') + '</div>' +
         '<div class="bd"><div class="k">' + (guess ? 'Might be ' + esc(partner()) + ' if' : 'This might be you if') + '</div><ul>' + t.you.map(function (x) { return '<li>' + (guess ? x.replace(/^You /, 'They ').replace(/\byou\b/g, 'they').replace(/\byour\b/g, 'their').replace(/\bYour\b/g, 'Their').replace(/\byourself\b/g, 'themselves') : x) + '</li>'; }).join('') + '</ul>' +
         '<div class="k">Deepest fear</div><div>' + t.fear.charAt(0).toUpperCase() + t.fear.slice(1) + '.</div>' +
-        '<button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="miChoose(' + n + ')">' + (guess ? 'This is ' + esc(partner()) : 'This is me') + '</button></div></div>';
+        '<button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="miChoose(' + n + ')">' + (guess ? 'I think this is ' + esc(partner()) : 'This is me') + '</button></div></div>';
     });
     body(h);
   }
   window.miToggle = function (n) { F.open = F.open === n ? null : n; document.querySelectorAll('.mi-type').forEach(function (e) { e.classList.toggle('open', e.id === 'mi' + F.open); }); var el = document.getElementById('mi' + n); if (el && F.open) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); };
   window.miChoose = function (n) {
-    if (F.step !== 'guess') { F.self = n; F.step = 'guess'; F.tri = null; F.open = null; return miTri(); }
+    if (F.step !== 'guess') { F.self = n; F.step = 'guess'; F.tri = null; F.open = null; return miGuessIntro(); }
     var g = M(); g.mirror[F.who] = { self: F.self, guess: n, at: Date.now() };
     g.ennea = g.ennea || { a: null, b: null }; g.ennea[F.who] = F.self;
     save(g);
