@@ -116,6 +116,33 @@
       "How does your work change you at home, for good or for hard?",
       "What would you need to feel truly fulfilled in the next few years?"
     ]] },
+    spicy: { n: 'Spicy', ic: 'flame', c: '#ff7a8a', q: [[
+      "What did I wear that you still think about?",
+      "When did you last look at me and think \"wow\"?",
+      "What's the most romantic thing I've ever done for you?",
+      "Where is the most unexpected place you've wanted to kiss me?",
+      "What small thing I do drives you crazy, in a good way?",
+      "Describe our perfect date night, from the first look to falling asleep.",
+      "What's a compliment about my body you've never said out loud?",
+      "Which song makes you think of us in a flirty way?",
+      "What's the first moment you felt attracted to me?",
+      "If we had a whole hotel weekend, no plans, what would you want?",
+      "What's one way I could flirt with you more during the week?",
+      "Which kiss of ours do you remember best, and why?"
+    ], [
+      "When do you feel most desired by me?",
+      "What helps you feel relaxed and open to being close?",
+      "Is there something new you'd like us to try together? Start small.",
+      "What do you need more of from me to feel close: words, time, touch or surprise?",
+      "What gets in the way of intimacy for you lately: tiredness, stress, timing?",
+      "What's a fantasy or idea you've been shy to share? Only what feels safe.",
+      "How do you like me to start things when you're in the mood?",
+      "What makes you feel beautiful or attractive in your own skin?",
+      "What's one thing about our intimacy you'd never want to change?",
+      "When you're not in the mood, how can I still make you feel loved?",
+      "How has what you want changed since we first met?",
+      "What would make our bedroom feel more like ours?"
+    ]] },
     funny: { n: 'End with a laugh', ic: 'sparkle', c: '#ffd27f', q: [[
       "If we were a movie, what would it be called and who would play us?",
       "What's the most embarrassing thing that happened to you in public?",
@@ -226,6 +253,10 @@
     }
     var kinds = usKinds();
     out.push(usQuestion(kinds[n % kinds.length], n, sw[3] || 0));
+    if (G.spicy) {
+      var sl = (G.stage && G.stage.l >= 2 && (n % 2 || pathNow() === 'C')) && G.nights.length >= 2 ? 1 : 0, sp = TOPICS.spicy.q[sl], y = (s + n + (sw[5] || 0)) % sp.length;
+      out.push({ id: 't-spicy-' + sl + '-' + y, k: 'spicy', q: sp[y], deep: sl, sw: 5 });
+    }
     var fp = TOPICS.funny.q[0], f = (s + n + (sw[4] || 0)) % fp.length;
     out.push({ id: 't-funny-0-' + f, k: 'funny', q: fp[f] });
     return { ci: false, list: out };
@@ -240,6 +271,7 @@
       if (night.list.some(function (q) { return q.id === x.id; })) return;
       var t = topicOf(x.id), slot = -1;
       night.list.forEach(function (q, i) { if (slot < 0 && (q.k === t || (US[t] && US[q.k]))) slot = i; });
+      if (slot < 0 && t === 'spicy' && !night.ci) { night.list.splice(night.list.length - 1, 0, { id: x.id, k: 'spicy', q: x.q }); return; }
       if (slot >= 0 && !(findAns(night.list[slot].id, d) || {}).a) night.list[slot] = { id: x.id, k: t, q: x.q };
     });
     return night;
@@ -289,6 +321,11 @@
     '.nt-mood button{font-family:inherit;padding:10px 2px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;font-size:10px}' +
     '.nt-mood button b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:400;color:var(--gold)}' +
     '.nt-mood button.on{background:var(--gold);color:#2a0717}.nt-mood button.on b{color:#2a0717}' +
+    '.nt-spice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,122,138,.3);background:linear-gradient(135deg,rgba(255,122,138,.12),rgba(255,255,255,.02));cursor:pointer}' +
+    '.nt-spice span{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#fff}.nt-spice span svg{margin-bottom:2px}.nt-spice small{font-size:10.5px;color:rgba(255,255,255,.55)}' +
+    '.nt-spice i{flex:none;width:44px;height:26px;border-radius:26px;background:rgba(255,255,255,.14);position:relative;transition:background .3s}' +
+    '.nt-spice i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s}' +
+    '.nt-spice i.on{background:#ff7a8a}.nt-spice i.on:after{transform:translateX(18px)}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
     '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
     '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
@@ -363,7 +400,7 @@
     h += '<div style="text-align:center;margin-top:8px"><span class="nt-chip">' + (N.ci ? ic('candle', 14) + 'Weekly check-in' : ic('moon', 14) + 'Night ' + nightNo) + '</span></div>';
     if (N.ci) h += '<p class="sub">Once a week, instead of the usual questions: how you feel, what bothered you and what to change. Gently.</p>';
     if (!G.seenHow) {
-      h += '<div class="nt-how"><div><b>1</b>Answer 5 questions on your own. Type it, or write on paper and snap it.</div><div><b>2</b>Both answers open together. Read them and talk.</div><div><b>3</b>Write a pillow note. It opens on their phone at 7:00.</div></div>';
+      h += '<div class="nt-how"><div><b>1</b>Answer ' + list.length + ' questions on your own. Type it, or write on paper and snap it.</div><div><b>2</b>Both answers open together. Read them and talk.</div><div><b>3</b>Write a pillow note. It opens on their phone at 7:00.</div></div>';
     }
     if (G.ciDay === undefined || G.ciDay === null) {
       h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Choose your check-in night</div><p class="sub" style="margin-top:6px">Once a week the night becomes a check-in: how you feel, what bothered you, what to change. Pick what works for you.</p><div class="nt-days">' +
@@ -382,7 +419,7 @@
         '<span class="dot">' + (s === 'both' ? '✓' : i + 1) + '</span>' +
         '<div class="tp">' + ic(t.ic, 14, t.c) + esc(t.n) + (q.deep ? ' · deep' : '') + '</div>' +
         '<div class="tq">' + esc(q.q) + '</div>' + lab +
-        (s === 'new' && !N.ci && !N.adopted ? '<span class="sw" onclick="event.stopPropagation();ntSwap(' + i + ')">↻ Swap</span>' : '') + '</button>';
+        (s === 'new' && !N.ci && !N.adopted ? '<span class="sw" onclick="event.stopPropagation();ntSwap(' + (q.sw !== undefined ? q.sw : q.k === 'funny' ? 4 : i) + ')">↻ Swap</span>' : '') + '</button>';
     });
     h += '<button class="nt-q note' + (noteDone() ? ' done' : '') + (allDone && !noteDone() ? ' cur' : '') + '" style="--c:#e89ab8" onclick="ntNote()"><span class="dot">' + (noteDone() ? '✓' : '♥') + '</span><div class="tp">' + ic('pillows', 14, '#e89ab8') + 'Pillow note</div><div class="tq">Write something nice to ' + esc(G.b) + '. It waits inside the pillow until 7:00 tomorrow.</div>' + (noteDone() ? '<div class="st ok">✓ Sent</div>' : '') + '</button>';
     h += '</div>';
@@ -390,9 +427,11 @@
     else if (allDone) h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntNote()">Write your pillow note ♥</button>';
     else h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntOpen(' + nextI + ')">' + (doneQ ? 'Continue: question ' + (nextI + 1) : 'Start question 1') + ' →</button>';
     h += '<p class="small">' + (G.mode === 'apart' ? 'Apart tonight? Answer on a call, then open the answers together.' : 'On the pillows: face to face, holding hands. Phones down between questions.') + '</p>';
+    h += '<div class="nt-spice" onclick="ntSpicy()"><span>' + ic('flame', 16, '#ff7a8a') + '<b>Spicy question</b><small>' + (G.spicy ? 'One flirty or intimate question each night' : 'Add one flirty or intimate question each night') + '</small></span><i class="' + (G.spicy ? 'on' : '') + '"></i></div>';
     h += '<p class="small" style="margin-top:4px">Weekly check-in: <b style="color:var(--gold)">' + (G.ciDay === 'n7' ? 'every 7th night' : G.ciDay !== undefined && G.ciDay !== null ? DAYS[G.ciDay] + 's' : 'not chosen') + '</b> · <a href="#" style="color:var(--gold)" onclick="ntCiChange();return false">change</a> &nbsp;·&nbsp; <a href="#" style="color:var(--rose)" onclick="ntRepair();return false">Rough day? Repair first</a></p>';
     box.innerHTML = h;
   };
+  window.ntSpicy = function () { G.spicy = !G.spicy; save(); renderTonight(); if (G.spicy) heart(); };
   window.ntCiDay = function (d) { G.ciDay = d; save(); renderTonight(); };
   window.ntCiChange = function () { G.ciDay = null; save(); renderTonight(); window.scrollTo(0, 0); };
   window.ntSwap = function (i) {
@@ -546,10 +585,10 @@
     var h = '<div class="nt-stats"><div><b>' + nightsCount() + '</b><span>Nights</span></div><div><b>' + both.length + '</b><span>Answered</span></div><div><b>' + streak() + '</b><span>In a row</span></div></div>';
     h += '<div class="scv-card" style="margin-top:12px;text-align:center"><svg id="constSvgR" width="300" height="230" viewBox="0 0 320 250"></svg><div class="small" style="margin-top:0">' + Math.min(30, nightsCount()) + ' of 30 stars lit</div></div>';
     var cnt = {}; both.forEach(function (x) { var t = topicOf(x.id); if (t === 'other') t = x.k; cnt[t] = (cnt[t] || 0) + 1; });
-    var keys = CORE.concat(['love', 'stage', 'who', 'funny', 'checkin']), max = Math.max.apply(null, keys.map(function (k) { return cnt[k] || 0; }).concat([1]));
+    var keys = CORE.concat(['love', 'stage', 'who', 'spicy', 'funny', 'checkin']), max = Math.max.apply(null, keys.map(function (k) { return cnt[k] || 0; }).concat([1]));
     h += '<div class="nt-sec">' + ic('compass', 14) + 'What you\'ve explored</div>';
     keys.forEach(function (k) {
-      var t = tInfo(k); if (!t) return; if ((k === 'stage' || k === 'who') && !cnt[k]) return;
+      var t = tInfo(k); if (!t) return; if ((k === 'stage' || k === 'who' || k === 'spicy') && !cnt[k]) return;
       h += '<div class="nt-tb"><div class="nm">' + ic(t.ic, 14, t.c) + esc(t.n) + '</div><div class="tr"><i data-w="' + Math.round((cnt[k] || 0) / max * 100) + '" style="background:' + t.c + (cnt[k] ? '' : ';opacity:.3') + '"></i></div><div class="ct">' + (cnt[k] || '·') + '</div></div>';
     });
     var unexplored = CORE.filter(function (k) { return !cnt[k]; });
