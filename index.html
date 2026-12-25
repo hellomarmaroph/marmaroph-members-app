@@ -2910,7 +2910,45 @@ function doMicrosoftLogin() {
 }
 
 var authMode = 'login';
+function mmPartnerInvite(){ try { var v = JSON.parse(localStorage.getItem('mm_partner_invite') || 'null'); if (v && v.code && Date.now() - (v.ts || 0) < 30 * 864e5) return v; } catch(e) {} return null; }
+function mmPartnerAccess(){ try { return JSON.parse(localStorage.getItem('mm_partner_access') || 'null'); } catch(e) { return null; } }
+function mmPartnerBanner(){
+  var inv = mmPartnerInvite(); if (!inv) return;
+  setTimeout(function(){
+    var card = document.getElementById('signupFields'); if (!card) return;
+    var box = card.closest('div[style*="backdrop-filter"]') || card.parentNode;
+    if (document.getElementById('mmPartnerBox')) return;
+    var b = document.createElement('div'); b.id = 'mmPartnerBox';
+    b.style.cssText = 'margin:0 0 18px;padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(232,154,184,.22),rgba(230,185,143,.12));border:1px solid rgba(232,154,184,.4);text-align:center;font-family:Montserrat,sans-serif';
+    b.innerHTML = '<div style="font-size:24px">&#128158;</div><div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:22px;color:#fff;margin-top:4px" id="mmPartnerTitle">You\'ve been invited</div>'
+      + '<div style="font-size:12px;line-height:1.6;color:rgba(255,255,255,.75);margin-top:6px">to the Sacred Connection ritual. It\'s a gift: create your free account and it opens for you. No subscription needed.</div>';
+    box.parentNode.insertBefore(b, box);
+    try { showAuthTab('signup'); } catch(e) {}
+    fetch(API + '/coupleInfo?code=' + encodeURIComponent(inv.code)).then(function(r){ return r.json(); }).then(function(d){
+      var t = document.getElementById('mmPartnerTitle'); if (t && d && d.ownerName) t.textContent = d.ownerName + ' invited you';
+    }).catch(function(){});
+  }, 60);
+}
+function mmOpenPartnerJoin(){
+  var inv = mmPartnerInvite(); if (!inv || !memberData || !memberData.memberId) return false;
+  var acc = mmPartnerAccess(); if (acc && acc.code === inv.code) { try { localStorage.removeItem('mm_partner_invite'); } catch(e) {} return false; }
+  var url = 'https://app.marmaroph.com/' + RITUALS['sacred-connection'].html + '?memberId=' + encodeURIComponent(memberData.memberId) + '&join=' + encodeURIComponent(inv.code);
+  setTimeout(function(){ window.open(url, '_top'); }, 500);
+  return true;
+}
+/* Any device: if this account is a partner in a couple, keep Sacred Connection open for them */
+function mmCheckPartnerAccount(){
+  if (!memberData || !memberData.memberId) return;
+  fetch(API + '/coupleMine?memberId=' + encodeURIComponent(memberData.memberId)).then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.found && d.role === 'b') {
+      try { localStorage.setItem('mm_partner_access', JSON.stringify({ code: d.code, slug: 'sacred-connection' })); } catch(e) {}
+      try { var sb = document.getElementById('subscribeBanner'); if (sb && !memberData.subscriptionActive) sb.remove(); } catch(e) {}
+      try { mmApplyEarlyAccess(); } catch(e) {}
+    }
+  }).catch(function(){});
+}
 function showLoginScreen() {
+  mmPartnerBanner();
   var loader = document.getElementById('loading');
   if (!loader) return;
   var logoEl = document.querySelector('.loading-logo');
@@ -3156,6 +3194,11 @@ function doAuth() {
 (function() {
   // 0. Check query params (from Stripe checkout redirect)
   var qp = new URLSearchParams(window.location.search);
+  // Partner invite (?partner=CODE): their own free account, Sacred Connection only
+  if (qp.get('partner')) {
+    try { localStorage.setItem('mm_partner_invite', JSON.stringify({ code: String(qp.get('partner')).toUpperCase().slice(0, 12), ts: Date.now() })); } catch(e) {}
+    window.history.replaceState(null, '', window.location.pathname);
+  }
   if (qp.get('checkout') === 'success') {
     var saved = loadSavedMember();
     var checkoutEmail = qp.get('email') || '';
@@ -3255,6 +3298,8 @@ function initApp() {
   document.getElementById('loading').classList.add('hide');
   document.getElementById('app').classList.add('ready');
   loadDashboard();
+  mmCheckPartnerAccount();
+  if (mmOpenPartnerJoin()) return;
 
   if (m.autoOpenRitual && RITUALS[m.autoOpenRitual]) {
     setTimeout(function() { selectRitual(m.autoOpenRitual); }, 600);
@@ -3653,6 +3698,7 @@ function mmApplyEarlyAccess(){
 }
 function mmEmailKey(s){ var x = 5381; s = String(s || '').trim().toLowerCase(); for (var i = 0; i < s.length; i++) { x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; } return x.toString(36); }
 function mmEarlyAccess(){
+  if (mmPartnerAccess() || mmPartnerInvite()) return ['sacred-connection'];
   var cands = [];
   try { cands.push(memberData && memberData.loginEmail); } catch(e) {}
   try { var pe = document.getElementById('profileEmail'); if (pe) cands.push(pe.value); } catch(e) {}
@@ -4689,6 +4735,7 @@ function lockAllRituals() {
 }
 
 function showSubscribeBanner() {
+  if (mmPartnerAccess() || mmPartnerInvite()) return;
   var existing = document.getElementById('subscribeBanner');
   if (existing) return;
   var overlay = document.createElement('div');

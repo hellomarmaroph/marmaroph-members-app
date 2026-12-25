@@ -337,6 +337,8 @@
     '.nt-back .nb-in{display:flex;align-items:center;gap:14px;padding:4px 2px}' +
     '.nt-back .nb-t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:var(--gold)}' +
     '.nt-back .nb-s{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:2px}' +
+    '.nt-back .nb-s.ok{color:#9fd3c7}.nt-back .nb-s.wait{color:var(--rose)}' +
+    '.nt-back.done{opacity:.85}' +
     '.nt-back.cur{animation:ntPulse 2.4s ease-in-out infinite}' +
     '@keyframes ntPulse{0%,100%{box-shadow:0 0 0 3px rgba(230,185,143,.12),0 10px 30px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 6px rgba(230,185,143,.22),0 10px 30px rgba(0,0,0,.3)}}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
@@ -402,10 +404,9 @@
   window.renderTonight = function () {
     var box = document.getElementById('ntBody'); if (!box) return;
     var N = tonight(), list = N.list, st = list.map(stateOf);
-    var doneQ = st.filter(function (s) { return s === 'both' || s === 'skip'; }).length;
-    var nextI = st.findIndex(function (s) { return s === 'new' || s === 'them'; });
-    if (nextI < 0) nextI = st.findIndex(function (s) { return s === 'me'; });
-    var allDone = doneQ === list.length || nextI < 0;
+    var doneQ = st.filter(function (s) { return s === 'both'; }).length;
+    var nextI = st.findIndex(function (s) { return s === 'new' || s === 'them' || s === 'skip'; });
+    var allDone = nextI < 0;
     var finished = G.round && G.round.done;
     var nightNo = G.nights.length + (G.nights.indexOf(today()) < 0 ? 1 : 0);
     var h = inboxHTML();
@@ -419,7 +420,7 @@
       h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Choose your check-in night</div><p class="sub" style="margin-top:6px">Once a week the night becomes a check-in: how you feel, what bothered you, what to change. Pick what works for you.</p><div class="nt-days">' +
         DAYS.map(function (d, i) { return '<button onclick="ntCiDay(' + i + ')">' + d.slice(0, 3) + '</button>'; }).join('') + '<button onclick="ntCiDay(\'n7\')">Every 7th night we play</button></div></div>';
     }
-    h += '<div class="nt-bar">' + list.map(function (q, i) { return '<i class="' + (st[i] === 'both' || st[i] === 'skip' ? 'on' : i === nextI && !allDone ? 'cur' : '') + '"></i>'; }).join('') + '<i class="' + (noteDone() ? 'on' : allDone && !noteDone() ? 'cur' : '') + '"></i></div>';
+    h += '<div class="nt-bar">' + list.map(function (q, i) { return '<i class="' + (st[i] === 'both' ? 'on' : i === nextI && !allDone ? 'cur' : '') + '"></i>'; }).join('') + '<i class="' + (noteDone() ? 'on' : allDone && !noteDone() ? 'cur' : '') + '"></i></div>';
     h += '<div class="nt-path">';
     list.forEach(function (q, i) {
       var t = tInfo(q.k) || {}, s = st[i], lab;
@@ -428,12 +429,11 @@
       else if (s === 'them') lab = '<div class="st wait">' + esc(G.b) + ' answered · your turn</div>';
       else if (s === 'skip') lab = '<div class="st">Skipped</div>';
       else lab = '';
-      var hid = (s === 'new' || s === 'them') && !seenQ(q.id);
-      if (hid) {
-        h += '<button class="nt-q nt-back' + (i === nextI && !allDone ? ' cur' : '') + '" onclick="ntOpen(' + i + ')"><span class="dot">' + (i + 1) + '</span>' +
-          '<div class="nb-in">' + ic('pillows', 26, '#e6b98f') + '<div><div class="nb-t">Card ' + (i + 1) + '</div><div class="nb-s">' + (i === nextI && !allDone ? 'Tap to turn it' : 'Face down until you get here') + '</div></div></div></button>';
-        return;
-      }
+      var isCur = i === nextI && !allDone;
+      var sub = s === 'both' ? '✓ You both answered · tap to read' : s === 'me' ? '✓ Yours is in · waiting for ' + esc(G.b) : s === 'them' ? esc(G.b) + ' answered · your turn' : s === 'skip' ? 'Skipped · tap to answer' : isCur ? 'Tap to turn it' : 'Face down until you get here';
+      h += '<button class="nt-q nt-back' + (s === 'both' ? ' done' : '') + (isCur ? ' cur' : '') + '" onclick="ntOpen(' + i + ')"><span class="dot">' + (s === 'both' ? '✓' : i + 1) + '</span>' +
+        '<div class="nb-in">' + ic('pillows', 26, s === 'both' ? '#9fd3c7' : '#e6b98f') + '<div><div class="nb-t">Card ' + (i + 1) + '</div><div class="nb-s' + (s === 'both' ? ' ok' : s === 'me' || s === 'them' ? ' wait' : '') + '">' + sub + '</div></div></div></button>';
+      return;
       h += '<button class="nt-q' + (s === 'both' || s === 'skip' ? ' done' : '') + (i === nextI && !allDone ? ' cur' : '') + '" style="--c:' + t.c + '" onclick="ntOpen(' + i + ')">' +
         '<span class="dot">' + (s === 'both' ? '✓' : i + 1) + '</span>' +
         '<div class="tp">' + ic(t.ic, 14, t.c) + esc(t.n) + (q.deep ? ' · deep' : '') + '</div>' +
@@ -444,7 +444,7 @@
     h += '</div>';
     if (finished && noteDone()) h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Tonight is complete</div><p class="sub" style="margin-top:6px">Sleep well. Your note opens at 7:00. Come back tomorrow for new questions.</p><button class="btn btn-g" style="margin-top:12px" onclick="tab(\'results\')">See our results</button></div>';
     else if (allDone) h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntNote()">Write your pillow note ♥</button>';
-    else h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntOpen(' + nextI + ')">' + (doneQ ? 'Continue: question ' + (nextI + 1) : 'Start question 1') + ' →</button>';
+    else h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntOpen(' + nextI + ')">' + (doneQ || nextI > 0 ? 'Continue: card ' + (nextI + 1) : 'Turn the first card') + ' →</button>';
     h += '<p class="small">' + (G.mode === 'apart' ? 'Apart tonight? Answer on a call, then open the answers together.' : 'On the pillows: face to face, holding hands. Phones down between questions.') + '</p>';
     h += '<div class="nt-spice" onclick="ntSpicy()"><span>' + ic('flame', 16, '#ff7a8a') + '<b>Spicy question</b><small>' + (G.spicy ? 'One flirty or intimate question each night' : 'Add one flirty or intimate question each night') + '</small></span><i class="' + (G.spicy ? 'on' : '') + '"></i></div>';
     h += '<p class="small" style="margin-top:4px">Weekly check-in: <b style="color:var(--gold)">' + (G.ciDay === 'n7' ? 'every 7th night' : G.ciDay !== undefined && G.ciDay !== null ? DAYS[G.ciDay] + 's' : 'not chosen') + '</b> · <a href="#" style="color:var(--gold)" onclick="ntCiChange();return false">change</a> &nbsp;·&nbsp; <a href="#" style="color:var(--rose)" onclick="ntRepair();return false">Rough day? Repair first</a></p>';

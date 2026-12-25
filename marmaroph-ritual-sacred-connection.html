@@ -2137,8 +2137,8 @@ function createInvite(){
     renderCoupleCards();syncNow();
   }).catch(function(e){if(btn){btn.textContent='Try again';btn.disabled=false}showToast('Could not create the link. Check your connection.')});
 }
-function inviteLink(c){return 'https://app.marmaroph.com/marmaroph-ritual-sacred-connection.html?join='+c.code}
-function shareInvite(){var c=coupleGet();if(!c)return;var msg='💞 Join me in our Sacred Connection ritual: two pillows, a game about our love languages, and a little note every night.\n\n'+inviteLink(c);
+function inviteLink(c){return 'https://app.marmaroph.com/?partner='+c.code}
+function shareInvite(){var c=coupleGet();if(!c)return;var msg='💞 Join me in our Sacred Connection ritual: two pillows, a game about us, and a little note in your pillow every night. It\'s a gift for you: open the link, create your free Marmaroph account, and you\'re in.\n\n'+inviteLink(c);
   if(navigator.share){navigator.share({text:msg}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}}
 function copyInvite(){var c=coupleGet();if(!c)return;try{navigator.clipboard.writeText(inviteLink(c));showToast('Link copied')}catch(e){prompt('Copy this link',inviteLink(c))}}
 
@@ -2193,10 +2193,15 @@ function syncNow(){
 }
 
 /* Join flow for the partner (?join=CODE) */
+function scMember(){try{return JSON.parse(localStorage.getItem('marmaroph_member')||'null')||{}}catch(e){return {}}}
+function scMemberId(){return getMemberId()||scMember().memberId||''}
 function checkJoin(){
   var code=new URLSearchParams(window.location.search).get('join');if(!code)return false;
   var c=coupleGet();if(c&&c.code===code.toUpperCase())return false;
+  /* The partner needs their own free account: send them through the app first */
+  if(!scMemberId()){try{localStorage.setItem('mm_partner_invite',JSON.stringify({code:code.toUpperCase(),ts:Date.now()}))}catch(e){}window.location.replace('https://app.marmaroph.com/?partner='+encodeURIComponent(code.toUpperCase()));return true}
   show('s-join');
+  var jn=document.getElementById('joinName');if(jn&&!jn.value)jn.value=scMember().firstName||'';
   cget('coupleInfo?code='+encodeURIComponent(code)).then(function(r){
     document.getElementById('joinTitle').innerHTML=escH(r.ownerName)+' invited you';
     if(r.joined)document.getElementById('joinSub').textContent='This invite has already been used. Ask '+r.ownerName+' for a new link.';
@@ -2206,13 +2211,15 @@ function checkJoin(){
 function doJoin(){
   var n=document.getElementById('joinName').value.trim();if(!n){document.getElementById('joinName').focus();return}
   var b=document.getElementById('joinBtn');b.textContent='Joining...';b.disabled=true;
-  cpost('coupleJoin',{code:window._joinCode,partnerName:n}).then(function(r){
+  cpost('coupleJoin',{code:window._joinCode,partnerName:n,memberId:scMemberId()}).then(function(r){
     coupleSet({code:r.code,token:r.token,role:'b',myName:n});
+    try{localStorage.setItem('mm_partner_access',JSON.stringify({code:r.code,slug:'sacred-connection'}));localStorage.removeItem('mm_partner_invite')}catch(e){}
+    setTimeout(scInstallTip,1800);
     var g=gameState();g.a=n;g.b=r.ownerName;saveGameState(g);
     try{var gp=document.querySelector('#greetPick .on');localStorage.setItem('sc_greet',gp?gp.getAttribute('data-g'):'beautiful')}catch(e){}
     try{history.replaceState(null,'',window.location.pathname)}catch(e){}
     syncNow();goHome();showToast('You\'re in. Welcome, '+n+' ♥');
-  }).catch(function(e){b.textContent='Join our ritual ✦';b.disabled=false;showToast(String(e.message).indexOf('already')>-1?'This invite was already used.':'Could not join. Check your connection.')});
+  }).catch(function(e){b.textContent='Join our ritual ✦';b.disabled=false;showToast(String(e.message).indexOf('own invite')>-1?'This is your own invite. Send it to your partner.':String(e.message).indexOf('already')>-1?'This invite was already used.':'Could not join. Check your connection.')});
 }
 
 /* Digital pillow note (unlocks at 7am on their phone) */
@@ -2233,9 +2240,37 @@ function sendDigitalNote(){
   }).catch(function(){b.disabled=false;b.textContent='Try again'});
 }
 
+/* Install tip for the partner after joining (when not opened from the home screen app) */
+function scInstallTip(){
+  if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return;
+  if(document.getElementById('scInstall'))return;
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  var steps=ios?['Tap the Share button &#11014; at the bottom of Safari','Tap <b>Add to Home Screen</b>','Tap <b>Add</b>']:['Open the browser menu &#8942; at the top right','Tap <b>Install app</b> or <b>Add to Home screen</b>','Tap <b>Install</b>'];
+  var o=document.createElement('div');o.id='scInstall';o.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(20,4,12,.78);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+  o.innerHTML='<div style="max-width:420px;width:100%;background:linear-gradient(160deg,#4a0f30,#22061a);border:1px solid rgba(230,185,143,.35);border-radius:22px;padding:22px;color:#fff;font-family:Montserrat,sans-serif">'+
+    '<div style="font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#e6b98f;font-weight:700">Keep it on your phone</div>'+
+    '<div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:26px;margin:6px 0 10px">Add Marmaroph to your home screen</div>'+
+    '<p style="font-size:12px;line-height:1.6;color:rgba(255,255,255,.7);margin:0 0 12px">So your nightly cards and morning pillow notes are one tap away.</p>'+
+    steps.map(function(t,i){return '<div style="display:flex;gap:10px;align-items:center;margin:8px 0;font-size:12.5px"><span style="width:24px;height:24px;border-radius:50%;background:#e6b98f;color:#2a0717;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">'+(i+1)+'</span><span>'+t+'</span></div>'}).join('')+
+    (ios?'<p style="font-size:10.5px;color:rgba(255,255,255,.5);margin:8px 0 0">On iPhone this works in Safari.</p>':'')+
+    '<button onclick="document.getElementById(\'scInstall\').remove()" style="width:100%;margin-top:14px;padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,#f0c9a6,#e6b98f 35%,#c9867a 75%,#a8596a);color:#2a0717;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px">Got it</button></div>';
+  o.onclick=function(e){if(e.target===o)o.remove()};document.body.appendChild(o);
+}
+/* New phone or cleared browser: reconnect to the couple through the account */
+function scRestoreCouple(){
+  if(coupleGet()||!scMemberId())return Promise.resolve(false);
+  return cget('coupleMine?memberId='+encodeURIComponent(scMemberId())).then(function(r){
+    if(!r||!r.found)return false;
+    var me=r.role==='b'?(r.partnerName||scMember().firstName||'Me'):r.ownerName;
+    coupleSet({code:r.code,token:r.token,role:r.role,myName:me});
+    var g=gameState();if(!g.a||g.a==='You'){g.a=me;g.b=r.role==='b'?r.ownerName:(r.partnerName||g.b||'');saveGameState(g)}
+    if(r.role==='b'){try{localStorage.setItem('mm_partner_access',JSON.stringify({code:r.code,slug:'sacred-connection'}))}catch(e){}}
+    return true;
+  }).catch(function(){return false});
+}
 document.addEventListener('DOMContentLoaded',function(){
   renderCoupleCards();
-  if(!checkJoin()){syncNow()}
+  if(!checkJoin()){scRestoreCouple().then(function(x){if(x)renderCoupleCards();syncNow()})}
   setInterval(function(){if(!document.hidden)syncNow()},45000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)syncNow()});
 });
