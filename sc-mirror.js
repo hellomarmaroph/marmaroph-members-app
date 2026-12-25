@@ -63,6 +63,7 @@
   document.body.appendChild(sec);
 
   var F = { who: 'a', step: 'intro', tri: null, open: null, self: null };
+  try { Object.defineProperty(window, '__miState', { get: function () { return F; }, configurable: true }); } catch (e) {}
   function body(h) { document.getElementById('miBody').innerHTML = h; window.scrollTo(0, 0); }
   window.miBack = function () { miHome(); };
   window.miHome = function () { if (window.pfHome) pfHome(); else show('s-welcome'); };
