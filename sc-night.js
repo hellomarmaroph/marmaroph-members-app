@@ -351,6 +351,34 @@
     '@keyframes ntSpin{to{transform:rotate(360deg)}}' +
     '.nt-pres{position:fixed;left:50%;top:10px;white-space:nowrap;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:rgba(30,6,20,.88);border:1px solid rgba(230,185,143,.35);color:#fff;font-size:11.5px;box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(8px)}' +
     '.nt-pres i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.nt-pres i.on{background:#9fd3c7;box-shadow:0 0 8px #9fd3c7}' +
+    '.nw-card .nw-arc{stroke-dasharray:400;stroke-dashoffset:400;animation:ntDraw2 1.4s .3s ease-out forwards}' +
+    '@keyframes ntDraw2{to{stroke-dashoffset:0}}' +
+    '.nw-link{stroke-dasharray:4 5;animation:nwFlow 1.6s linear infinite}@keyframes nwFlow{to{stroke-dashoffset:-18}}' +
+    '.nw-legs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}' +
+    '.nw-leg{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
+    '.nw-leg b{display:block;font-size:12px;color:#fff;font-weight:600}.nw-leg small{display:block;font-size:10px;color:rgba(255,255,255,.55);line-height:1.35}' +
+    '.nw-meet{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:11px 12px;border-radius:14px;background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.22);font-size:12px;line-height:1.55;color:rgba(255,255,255,.8)}' +
+    '.nm-card{position:relative;margin-top:14px;border-radius:22px;padding:18px 16px 16px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);overflow:hidden}' +
+    '.nm-card:before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(var(--c),transparent 70%);opacity:.18}' +
+    '.nm-head{position:relative;display:flex;align-items:center;gap:14px}' +
+    '.nm-name{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;color:#fff;line-height:1}' +
+    '.nm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}' +
+    '.nm-chips span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--lc,rgba(230,185,143,.35));color:#fff}' +
+    '.nm-chips span.ty{border-color:rgba(200,155,224,.45)}.nm-chips span.off{color:rgba(255,255,255,.5);border-style:dashed;border-color:rgba(255,255,255,.2)}' +
+    '.nm-bars{margin-top:14px;display:grid;gap:7px}' +
+    '.nm-bar{display:grid;grid-template-columns:22px 1fr 54px;align-items:center;gap:8px}' +
+    '.nm-bar i{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}.nm-bar i b{display:block;height:100%;width:0;border-radius:8px;transition:width 1.1s cubic-bezier(.2,.9,.3,1)}' +
+    '.nm-bar em{font-style:normal;font-size:10.5px;color:rgba(255,255,255,.6)}' +
+    '.nm-duo{display:flex;gap:10px;margin-top:14px}.nm-duo div{flex:1;text-align:center;padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
+    '.nm-duo b{display:block;font-family:"Cormorant Garamond",serif;font-size:19px;color:#fff;font-weight:500;margin-top:4px}.nm-duo small{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}' +
+    '.nm-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:14px}' +
+    '.nm-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:rgba(255,255,255,.6);font-family:inherit;font-size:9.5px;cursor:pointer;transition:all .25s}' +
+    '.nm-tabs button.on{background:linear-gradient(160deg,rgba(230,185,143,.25),rgba(232,154,184,.12));border-color:var(--c);color:#fff;transform:translateY(-2px)}' +
+    '.nm-pane{margin-top:10px}.nm-pane.in .nm-p-in{animation:fade .35s ease}' +
+    '.nm-p-in{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06)}' +
+    '.nm-p-ic{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(230,185,143,.22),rgba(230,185,143,.04))}' +
+    '.nm-p-k{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}' +
+    '.nm-p-in p{font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.82);margin:5px 0 0}.nm-p-in p.nm-wing{font-size:11px;color:#c89be0}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
     '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
     '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
@@ -668,6 +696,111 @@
     setTimeout(function () { box.querySelectorAll('.nt-tb .tr i').forEach(function (i) { i.style.width = i.dataset.w + '%'; }); }, 60);
   };
 
+
+
+  /* ── Our map: wheel with wings and both of you, and graphical person cards ── */
+  var EN_LINK = { 1: [4, 7], 2: [4, 8], 3: [6, 9], 4: [1, 2], 5: [7, 8], 6: [3, 9], 7: [1, 5], 8: [2, 5], 9: [3, 6] };
+  var LCOL = { words: '#e89ab8', time: '#e6b98f', gifts: '#f3d9a4', service: '#f0a17f', touch: '#ff9fb0' };
+  function typeOf(w) {
+    var m = (G.mirror || {})[w]; if (m && m.self) return { t: m.self, wing: m.wing || 0, also: m.also || [], guess: false };
+    if (G.ennea && G.ennea[w]) return { t: G.ennea[w], wing: 0, also: [], guess: false };
+    var mine = (G.mirror || {}).a;
+    if (w === 'b' && mine && mine.guess) return { t: mine.guess, wing: mine.guessWing || 0, also: [], guess: true };
+    return null;
+  }
+  function wheelSVG(A, B) {
+    var cx = 150, cy = 140, R = 100, pt = function (n, r) { var a = -Math.PI / 2 + (n % 9) / 9 * 2 * Math.PI; return [cx + Math.cos(a) * (r || R), cy + Math.sin(a) * (r || R)]; };
+    var arc = function (t, w, r) { var a1 = -Math.PI / 2 + (t % 9) / 9 * 2 * Math.PI, a2 = -Math.PI / 2 + (w % 9) / 9 * 2 * Math.PI; var d = a2 - a1; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; a2 = a1 + d; var p1 = [cx + Math.cos(a1) * r, cy + Math.sin(a1) * r], p2 = [cx + Math.cos(a2) * r, cy + Math.sin(a2) * r]; return 'M' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1); };
+    var s = '<svg viewBox="0 0 300 290" width="100%" style="display:block;max-width:340px;margin:0 auto">';
+    s += '<defs><radialGradient id="nwGlow"><stop offset="0" stop-color="#e89ab8" stop-opacity=".22"/><stop offset="1" stop-color="#e89ab8" stop-opacity="0"/></radialGradient>' +
+      '<clipPath id="nwClipA"><circle r="17"/></clipPath><clipPath id="nwClipB"><circle r="17"/></clipPath>' +
+      '<linearGradient id="nwBoth"><stop offset=".5" stop-color="#e6b98f"/><stop offset=".5" stop-color="#e89ab8"/></linearGradient></defs>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 26) + '" fill="url(#nwGlow)"/>';
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="rgba(230,185,143,.28)"/>';
+    s += '<polygon points="' + [9, 3, 6].map(function (n) { return pt(n).join(','); }).join(' ') + '" fill="none" stroke="rgba(230,185,143,.14)"/>';
+    s += '<polyline points="' + [1, 4, 2, 8, 5, 7, 1].map(function (n) { return pt(n).join(','); }).join(' ') + '" fill="none" stroke="rgba(230,185,143,.14)"/>';
+    /* the line that connects your two types, if there is one */
+    if (A && B && A.t !== B.t && EN_LINK[A.t].indexOf(B.t) >= 0) { var pa = pt(A.t), pb = pt(B.t); s += '<line class="nw-link" x1="' + pa[0] + '" y1="' + pa[1] + '" x2="' + pb[0] + '" y2="' + pb[1] + '" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>'; }
+    [[A, '#e6b98f', R + 14], [B, '#e89ab8', R + 22]].forEach(function (z) {
+      var P = z[0]; if (!P || !P.wing) return;
+      s += '<path class="nw-arc" d="' + arc(P.t, P.wing, z[2]) + '" fill="none" stroke="' + z[1] + '" stroke-width="4" stroke-linecap="round"' + (P.guess ? ' stroke-dasharray="2 6"' : '') + '/>';
+      var q = pt(P.wing, z[2]); s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4.5" fill="#2a0b1c" stroke="' + z[1] + '" stroke-width="2"/>';
+    });
+    for (var n = 1; n <= 9; n++) {
+      var q = pt(n), isA = A && A.t === n, isB = B && B.t === n, also = (A && A.also.indexOf(n) >= 0) || (B && B.also.indexOf(n) >= 0);
+      s += '<g style="cursor:pointer" onclick="SCV.enTip(' + n + ',\'nwTip\')">';
+      if (isA || isB) {
+        s += '<circle class="scv-pulse" cx="' + q[0] + '" cy="' + q[1] + '" r="24" fill="none" stroke="' + (isA && isB ? '#fff' : isA ? '#e6b98f' : '#e89ab8') + '" stroke-opacity=".6"/>';
+        var w = isA ? 'a' : 'b', ph = window.SCP ? SCP.of(w) : '';
+        if (isA && isB) s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="19" fill="url(#nwBoth)"/><text x="' + q[0] + '" y="' + (q[1] + 6) + '" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="18" fill="#2a0717">' + n + '</text>';
+        else if (ph) s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="19" fill="' + (isA ? '#e6b98f' : '#e89ab8') + '"/><image href="' + esc(ph) + '" x="' + (q[0] - 17) + '" y="' + (q[1] - 17) + '" width="34" height="34" clip-path="circle(17px at 17px 17px)" preserveAspectRatio="xMidYMid slice"' + ((isB && B.guess) ? ' opacity=".55"' : '') + '/><circle cx="' + (q[0] + 13) + '" cy="' + (q[1] + 13) + '" r="8" fill="#2a0b1c" stroke="' + (isA ? '#e6b98f' : '#e89ab8') + '"/><text x="' + (q[0] + 13) + '" y="' + (q[1] + 16.5) + '" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" fill="#fff">' + n + '</text>';
+        else s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="19" fill="' + (isA ? '#e6b98f' : '#e89ab8') + '"' + ((isB && !isA && B.guess) ? ' fill-opacity=".55" stroke="#e89ab8" stroke-dasharray="3 3"' : '') + '/><text x="' + q[0] + '" y="' + (q[1] + 6) + '" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="18" fill="#2a0717">' + n + '</text>';
+      } else {
+        s += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="12" fill="rgba(40,10,28,.95)" stroke="' + (also ? 'rgba(232,154,184,.7)' : 'rgba(230,185,143,.4)') + '"' + (also ? ' stroke-dasharray="2 2"' : '') + '/><text x="' + q[0] + '" y="' + (q[1] + 4) + '" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="rgba(255,255,255,.75)">' + n + '</text>';
+      }
+      s += '</g>';
+    }
+    var lab = function (P) { return P ? P.t + (P.wing ? 'w' + P.wing : '') : '?'; };
+    s += '<text x="' + cx + '" y="' + (cy - 2) + '" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="24" fill="#fff">' + lab(A) + ' <tspan fill="rgba(255,255,255,.45)" font-size="16">&amp;</tspan> ' + lab(B) + '</text>';
+    s += '<text x="' + cx + '" y="' + (cy + 18) + '" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="7.5" letter-spacing="2" fill="rgba(255,255,255,.45)">TAP A NUMBER</text>';
+    return s + '</svg>';
+  }
+  function meetLine(A, B) {
+    if (!A || !B) return '';
+    var T = window.SC_TYPES || {}, na = (ENN[A.t] || {}).n || '', nb = (ENN[B.t] || {}).n || '';
+    if (A.t === B.t) return 'You share the same type. You understand each other fast, and you can fall into the same blind spots. Name them kindly.';
+    if ((A.wing && A.wing === B.t) || (B.wing && B.wing === A.t)) return 'One of you carries the other\'s type as a wing. You already speak a bit of each other\'s language.';
+    if (Math.abs(A.t - B.t) === 1 || Math.abs(A.t - B.t) === 8) return 'Your types sit side by side on the circle: neighbours who balance each other.';
+    if (EN_LINK[A.t].indexOf(B.t) >= 0) return 'A line connects your types on the wheel. Under stress or in growth, each of you moves towards the other: a natural teacher for each other.';
+    return 'Your types sit far apart on the wheel. ' + na.replace('The ', '') + ' and ' + nb.replace('The ', '') + ' see life differently, which is exactly what you can learn from each other.';
+  }
+  function personCard(w) {
+    var nm0 = w === 'a' ? G.a : G.b, L = G.lang && G.lang[w], P = typeOf(w), E = P ? ENN[P.t] : null, LL = L && L.p ? LANGS[L.p] : null;
+    var h = '<div class="nm-card" style="--c:' + (w === 'a' ? '#e6b98f' : '#e89ab8') + '">';
+    h += '<div class="nm-head">' + (window.SCP ? SCP.avatar(w, 56, nm0) : '') + '<div><div class="nm-name">' + esc(nm0) + '</div><div class="nm-chips">' +
+      (LL ? '<span style="--lc:' + LCOL[L.p] + '">' + ic(L.p, 13, LCOL[L.p]) + LL.n + '</span>' : '<span class="off">' + (w === 'b' ? 'Love language: waiting' : 'Love language: take the quiz') + '</span>') +
+      (P ? '<span class="ty">' + ic('compass', 13, '#c89be0') + 'Type ' + P.t + (P.wing ? 'w' + P.wing : '') + (P.guess ? ' · your guess' : '') + '</span>' : '<span class="off">Type: not yet</span>') + '</div></div></div>';
+    /* love language bars */
+    if (L && L.score) {
+      var tot = 0; LKEYS.forEach(function (k) { tot = Math.max(tot, L.score[k] || 0); });
+      h += '<div class="nm-bars">' + LKEYS.map(function (k) { var v = L.score[k] || 0; return '<div class="nm-bar"><span>' + ic(k, 16, LCOL[k]) + '</span><i><b style="--w:' + Math.round(v / Math.max(1, tot) * 100) + '%;background:' + LCOL[k] + '"></b></i><em>' + LANGS[k].short + '</em></div>'; }).join('') + '</div>';
+    } else if (LL) {
+      h += '<div class="nm-duo"><div>' + ic(L.p, 30, LCOL[L.p]) + '<b>' + LL.short + '</b><small>first</small></div>' + (L.s && LANGS[L.s] ? '<div>' + ic(L.s, 24, LCOL[L.s]) + '<b>' + LANGS[L.s].short + '</b><small>then</small></div>' : '') + '</div>';
+    }
+    var tabs = [['love', 'heart', 'Love me', LL ? LL.how : ''], ['hurt', 'moon', 'Hurts', LL ? LL.hurts : ''], ['need', 'compass', 'Needs', E ? E.need : ''], ['stress', 'flame', 'Stress', E ? E.stress : ''], ['gift', 'gifts', 'Gift', E ? E.gift : '']];
+    h += '<div class="nm-tabs">' + tabs.map(function (t, i) { return '<button class="' + (i ? '' : 'on') + '" onclick="ntMapTab(this,\'' + w + '\',' + i + ')">' + ic(t[1], 16) + '<span>' + t[2] + '</span></button>'; }).join('') + '</div>';
+    h += '<div class="nm-pane" id="nmPane_' + w + '">' + paneHTML(w, 0) + '</div></div>';
+    return h;
+  }
+  function paneHTML(w, i) {
+    var nm0 = w === 'a' ? G.a : G.b, L = G.lang && G.lang[w], P = typeOf(w), E = P ? ENN[P.t] : null, LL = L && L.p ? LANGS[L.p] : null;
+    var T = [['How to love ' + nm0, LL ? LL.how : '', 'heart'], ['What hurts ' + nm0 + ' most', LL ? LL.hurts : '', 'moon'], ['What ' + (E ? 'a ' + E.n.replace('The ', '') : nm0) + ' needs', E ? E.need : '', 'compass'], ['Under stress', E ? E.stress : '', 'flame'], [nm0 + '\'s gift to you', E ? E.gift : '', 'gifts']][i];
+    var empty = i < 2 ? (w === 'b' ? 'Shows up when ' + nm0 + ' takes the love language quiz.' : 'Take the love language quiz to see this.') : (w === 'b' ? 'Shows up when ' + nm0 + ' finds their type.' : 'Find your type to see this.');
+    return '<div class="nm-p-in"><div class="nm-p-ic">' + ic(T[2], 26) + '</div><div><div class="nm-p-k">' + esc(T[0]) + '</div><p>' + esc(T[1] || empty) + '</p>' + (i === 2 && P && P.wing && ENN[P.wing] ? '<p class="nm-wing">' + ic('sparkle', 12) + ' Wing ' + P.wing + ': a touch of ' + ENN[P.wing].n.replace('The ', '') + ', ' + ENN[P.wing].d + '.</p>' : '') + '</div></div>';
+  }
+  window.ntMapTab = function (btn, w, i) {
+    btn.parentNode.querySelectorAll('button').forEach(function (b) { b.classList.remove('on'); }); btn.classList.add('on');
+    var p = document.getElementById('nmPane_' + w); p.classList.remove('in'); void p.offsetWidth; p.innerHTML = paneHTML(w, i); p.classList.add('in');
+  };
+  var _rmN = renderMap;
+  renderMap = function () {
+    _rmN();
+    var c = document.getElementById('mapContent'); if (!c) return;
+    c.querySelectorAll('.scv-card').forEach(function (k) { if (/Enneagram wheel/i.test(k.textContent)) k.remove(); });
+    c.querySelectorAll('.map-card').forEach(function (k) { var h3 = k.querySelector('h3'); if (h3 && (h3.textContent === G.a || h3.textContent === G.b)) k.remove(); });
+    var A = typeOf('a'), B = typeOf('b');
+    var leg = function (w, P) { var nm0 = w === 'a' ? G.a : G.b; return '<div class="nw-leg">' + (window.SCP ? SCP.avatar(w, 26, nm0) : '') + '<div><b>' + esc(nm0) + '</b><small>' + (P ? P.t + (P.wing ? 'w' + P.wing : '') + ' · ' + esc((ENN[P.t] || {}).n || '').replace('The ', '') + (P.guess ? ' · your guess' : '') : (w === 'b' ? 'Waiting for their type' : 'Find your type')) + '</small></div></div>'; };
+    var h = '<div class="scv-card nw-card" style="margin:12px 0 0"><div class="scv-h">' + ic('compass', 16) + 'Your types on the wheel</div>' +
+      '<div class="scv-sub">Big circles are your main types, the arcs reach to your wings, dotted circles are the types you also lean on.</div>' + wheelSVG(A, B) +
+      '<div class="nw-legs">' + leg('a', A) + leg('b', B) + '</div>' +
+      (meetLine(A, B) ? '<div class="nw-meet">' + ic('sparkle', 14) + '<span>' + esc(meetLine(A, B)) + '</span></div>' : '') +
+      '<div class="scv-tip" id="nwTip">Tap any number to read about that type.</div></div>';
+    h += personCard('a') + personCard('b');
+    var t = c.querySelector('.terr-title');
+    var radar = Array.prototype.filter.call(c.querySelectorAll('.scv-card'), function (k) { return /Love languages/i.test(k.textContent); })[0];
+    if (radar) radar.insertAdjacentHTML('afterend', h); else if (t) t.insertAdjacentHTML('afterend', h); else c.insertAdjacentHTML('beforeend', h);
+    setTimeout(function () { c.querySelectorAll('.nm-bar b').forEach(function (b) { b.style.width = b.style.getPropertyValue('--w'); }); }, 80);
+  };
 
   /* ── Play together, live: same card on both phones at the same time ── */
   var LV = { on: false, sent: null, partner: null, t: null, joinedAt: 0 };

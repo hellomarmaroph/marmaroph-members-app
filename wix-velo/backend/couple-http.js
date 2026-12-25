@@ -137,6 +137,7 @@ export async function post_coupleSync(request) {
     const st = item.state || { a: {}, b: {} };
     st[role] = {
       name: clean(side.name, 30),
+      photo: (typeof side.photo === 'string' && ((/^https:\/\/[^"'<>\s]+$/.test(side.photo) && side.photo.length < 600) || (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(side.photo) && side.photo.length < 60000))) ? side.photo : '',
       days: Array.isArray(side.days) ? side.days.slice(0, 30).map(Boolean) : [],
       nights: Array.isArray(side.nights) ? side.nights.slice(0, 60).map(x => clean(x, 10)) : [],
       ennea: Number(side.ennea) || 0,
