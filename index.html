@@ -2930,11 +2930,60 @@ function mmPartnerBanner(){
   }, 60);
 }
 function mmOpenPartnerJoin(){
+  /* Partner just signed in with an invite: link the couple silently and keep them in the app */
   var inv = mmPartnerInvite(); if (!inv || !memberData || !memberData.memberId) return false;
   var acc = mmPartnerAccess(); if (acc && acc.code === inv.code) { try { localStorage.removeItem('mm_partner_invite'); } catch(e) {} return false; }
-  var url = 'https://app.marmaroph.com/' + RITUALS['sacred-connection'].html + '?memberId=' + encodeURIComponent(memberData.memberId) + '&join=' + encodeURIComponent(inv.code);
-  setTimeout(function(){ window.open(url, '_top'); }, 500);
-  return true;
+  var name = String(memberData.nickname || memberData.firstName || '').trim() || 'Me';
+  fetch(API + '/coupleJoin', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ code: inv.code, partnerName: name, memberId: memberData.memberId }) })
+    .then(function(r){ return r.json().then(function(j){ if (!r.ok) throw new Error(j.error || r.status); return j; }); })
+    .then(function(r){ mmPartnerLinked(r.code, r.token, name, r.ownerName); })
+    .catch(function(e){
+      var m = String(e.message || '');
+      try { localStorage.removeItem('mm_partner_invite'); } catch(x) {}
+      if (m.indexOf('own invite') > -1) { mmPartnerNotice('This is your own invite', 'Send the link to your partner so they can join you.'); return; }
+      /* Already linked from another device? Reconnect through the account */
+      fetch(API + '/coupleMine?memberId=' + encodeURIComponent(memberData.memberId)).then(function(r){ return r.json(); }).then(function(d){
+        if (d && d.found && d.role === 'b') mmPartnerLinked(d.code, d.token, d.partnerName || name, d.ownerName);
+        else mmPartnerNotice('This invite was already used', 'Ask your partner to send you a new link from the ritual.');
+      }).catch(function(){ mmPartnerNotice('We couldn\'t connect you yet', 'Check your connection and open the invite link again.'); });
+    });
+  return false;
+}
+function mmPartnerLinked(code, token, me, owner){
+  try {
+    localStorage.setItem('sc_couple', JSON.stringify({ code: code, token: token, role: 'b', myName: me }));
+    localStorage.setItem('mm_partner_access', JSON.stringify({ code: code, slug: 'sacred-connection' }));
+    localStorage.removeItem('mm_partner_invite');
+    var g = JSON.parse(localStorage.getItem('scg_state') || 'null') || {};
+    if (!g.a || g.a === 'You') g.a = me; if (owner) g.b = owner;
+    localStorage.setItem('scg_state', JSON.stringify(g));
+  } catch(e) {}
+  try { var sb = document.getElementById('subscribeBanner'); if (sb && !memberData.subscriptionActive) sb.remove(); } catch(e) {}
+  try { mmApplyEarlyAccess(); } catch(e) {}
+  mmPartnerWelcome(owner || 'Your partner');
+}
+function mmPartnerBox(inner){
+  var o = document.createElement('div'); o.id = 'mmPartnerWelcome';
+  o.style.cssText = 'position:fixed;inset:0;z-index:10000;background:rgba(1,20,24,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;animation:mmPwIn .35s ease';
+  o.innerHTML = '<style>@keyframes mmPwIn{from{opacity:0}to{opacity:1}}@keyframes mmPwUp{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}@keyframes mmPwBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}</style>'
+    + '<div style="max-width:380px;width:100%;text-align:center;padding:28px 24px 22px;border-radius:24px;background:linear-gradient(160deg,#4a0f30,#22061a);border:1px solid rgba(230,185,143,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);color:#fff;font-family:Montserrat,sans-serif;animation:mmPwUp .45s cubic-bezier(.2,.8,.2,1)">' + inner + '</div>';
+  o.onclick = function(e){ if (e.target === o) o.remove(); };
+  var old = document.getElementById('mmPartnerWelcome'); if (old) old.remove();
+  document.body.appendChild(o); return o;
+}
+function mmPartnerWelcome(owner){
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); };
+  mmPartnerBox('<div style="font-size:40px;animation:mmPwBeat 1.6s ease-in-out infinite">&#128158;</div>'
+    + '<div style="font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#e6b98f;font-weight:700;margin-top:8px">You\'re connected</div>'
+    + '<div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:28px;line-height:1.15;margin:8px 0 10px">You &amp; ' + esc(owner) + '</div>'
+    + '<p style="font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.75);margin:0 0 18px">Sacred Connection is open for you, as a gift from ' + esc(owner) + '. Your games, notes and progress now sync together. Feel free to look around the rest of the app too.</p>'
+    + '<button onclick="document.getElementById(\'mmPartnerWelcome\').remove();selectRitual(\'sacred-connection\')" style="width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#f0c9a6,#e6b98f 35%,#c9867a 75%,#a8596a);color:#2a0717;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;cursor:pointer">Open our ritual &#10022;</button>'
+    + '<button onclick="document.getElementById(\'mmPartnerWelcome\').remove()" style="width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.8);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;cursor:pointer">Explore the app first</button>');
+}
+function mmPartnerNotice(title, body){
+  mmPartnerBox('<div style="font-size:34px">&#128140;</div><div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:24px;margin:8px 0">' + title + '</div>'
+    + '<p style="font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.75);margin:0 0 16px">' + body + '</p>'
+    + '<button onclick="document.getElementById(\'mmPartnerWelcome\').remove()" style="width:100%;padding:13px;border-radius:14px;border:none;background:#e6b98f;color:#2a0717;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;cursor:pointer">OK</button>');
 }
 /* Any device: if this account is a partner in a couple, keep Sacred Connection open for them */
 function mmCheckPartnerAccount(){
@@ -3299,7 +3348,7 @@ function initApp() {
   document.getElementById('app').classList.add('ready');
   loadDashboard();
   mmCheckPartnerAccount();
-  if (mmOpenPartnerJoin()) return;
+  mmOpenPartnerJoin();
 
   if (m.autoOpenRitual && RITUALS[m.autoOpenRitual]) {
     setTimeout(function() { selectRitual(m.autoOpenRitual); }, 600);
