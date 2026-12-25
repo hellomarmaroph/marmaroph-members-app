@@ -20,7 +20,7 @@ function goalHow(L){return {1:'Your one goal: <b>be debt-free</b>. Add your debt
 var STEP={
   goal:{n:1,t:'Your goal',how:function(){return goalHow(Q.level||1)},done:function(){var L=Q.level||1,G=Q.goals||[];
     if(L<=1)return (Q.debts||[]).length>0;if(L===2)return cushionTarget()>0;if(L===3)return G.some(function(g){return g.term==='medium'})&&G.some(function(g){return g.term==='long'});return G.some(function(g){return g.term==='long'})}},
-  plan:{n:2,t:'Your income',how:function(){return 'Add your <b>salary</b> after tax: <b>fixed</b> or <b>variable</b>. Then any <b>other income</b>.'},
+  plan:{n:2,t:'Income & wealth',how:function(){return 'Add your <b>salary</b> after tax, <b>fixed</b> or <b>variable</b>, and any <b>other income</b>. Then see what you\u2019ve built: <b>savings</b>, <b>assets</b> and your <b>equity</b>.'},
     done:function(){return +Q.baseIncome>0||(Q.incomes||Q.incomeSources||[]).length>0}},
   spend:{n:3,t:'Your spending',how:function(){return '<b>Daily:</b> purchases arrive from your wallet, or tap ＋. <b>Monthly:</b> add your card and bank statements.'},
     done:function(){return txM(mk()).length>0&&stmtRows().every(function(r){return r.ok})}},
@@ -58,21 +58,30 @@ function paintStmts(){var el=document.getElementById('stmtStatus');if(!el)return
 
 /* ── simple structure: each tab shows only what you do there; the rest waits in drawers ── */
 var DRAW={goal:[['road','How you get there','your level\u2019s 3 steps',['apRoad']],['money','Your money each month','what goes to your goal',['suggestBox']],['tools',function(){return {1:'Your debts',2:'Your savings',3:'Your investments',4:'Your investments'}[Q.level||1]},function(){return {1:'balance, rate and minimum of each',2:'where your fund is kept',3:'what you own, and the mix',4:'what you own, and the mix'}[Q.level||1]},['levelTools'],function(){return (Q.level||1)<=1&&!(Q.debts||[]).length}]],
-  plan:[['acct','Your accounts','cards, savings and debts in one place',['acctBox']],['rent','Rent check','how much of your income rent should be',['rentCheck']],['big','Big expense check','before a big buy',['bigBox']],['nums','Your numbers','spending, savings rate and your ritual length',['planHere']]],
+  plan:[['rent','Rent check','how much of your income rent should be',['rentCheck']],['big','Big expense check','before a big buy',['bigBox']],['nums','Your numbers','spending, savings rate and your ritual length',['planHere']]],
   spend:[['start','Your starting picture','from your first statements',['mtStart']],['wal','Connect your wallet','purchases arrive by themselves',['walletBox','addBox']],['meth','By card, debit and cash','where each purchase was paid',['byMethod']],['cards','Card dates','cut-off, payment day and total due',['cardDates']]],
   month:[['cat','By category','every subcategory, biggest first',['catBreak']],['glance','Your month at a glance','everything your level tracks',['fcPlan']],['nums2','This month\u2019s numbers','income, spending, saved',['monthGrid']],['rec','Recurring charges','subscriptions to keep or trim',['recurBox','cutCard']],['bills','Bills ahead','the next 30 days',['billsBox']]]};
+var GL={road:'☍',money:'◈',tools:'⚖',rent:'⌂',big:'◆',nums:'∑',start:'☼',wal:'◎',meth:'▭',cards:'☾',cat:'❖',glance:'✧',nums2:'▤',rec:'↻',bills:'✉'};
 var css2='.more{margin:10px 0 0;border-radius:18px;border:1px solid rgba(246,227,173,.16);background:rgba(255,255,255,.03);overflow:hidden}.more>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}.more>summary::-webkit-details-marker{display:none}'+
  '.more>summary b{display:block;font:600 13px Montserrat,sans-serif;color:#fff}.more>summary small{display:block;font-size:10.5px;color:rgba(255,255,255,.5);margin-top:2px}.more>summary .ch{margin-left:auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(246,227,173,.1);color:#f3dfa6;transition:transform .3s}'+
  '.more[open]>summary .ch{transform:rotate(90deg)}.more-b{padding:0 10px 12px;animation:stIn .35s both}.more-b>.glass,.more-b>div{margin-top:0}.more-b .ap-h{display:none}'+
  '.fb-more>summary{list-style:none;cursor:pointer;margin-top:12px;font:600 10.5px Montserrat,sans-serif;letter-spacing:.06em;color:#f3dfa6;display:flex;gap:6px;align-items:center}.fb-more>summary::-webkit-details-marker{display:none}.fb-more>summary span{transition:transform .3s}.fb-more[open]>summary span{transform:rotate(90deg)}'+
- '#sortCta{margin-top:10px}.ap-p .ap-h+.more{margin-top:4px}#fcPlan .tk-hd{display:none}';
+ '#sortCta{margin-top:10px}'+
+ '.more>summary .gl{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#f3dfa6;background:radial-gradient(circle at 30% 30%,rgba(246,227,173,.28),rgba(246,227,173,.06));box-shadow:inset 0 0 0 1px rgba(246,227,173,.25)}'+
+ '.more{transition:border-color .3s,background .3s,transform .25s}.more:active{transform:scale(.99)}.more[open]{border-color:rgba(246,227,173,.45);background:rgba(246,227,173,.05);box-shadow:0 18px 40px -24px rgba(246,227,173,.5)}'+
+ '.st-head{position:relative;overflow:hidden}.st-head:after{content:"";position:absolute;top:-60%;left:-40%;width:35%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:rotate(14deg);animation:wbSh2 6s ease-in-out infinite;pointer-events:none}@keyframes wbSh2{0%,70%{left:-40%}100%{left:130%}}'+
+ '.st-dots i.c{animation:stDot 2s ease-in-out infinite}@keyframes stDot{50%{box-shadow:0 0 14px rgba(246,227,173,.9)}}'+
+ '.st-next button{position:relative;overflow:hidden}.st-next button:after{content:"";position:absolute;top:-50%;left:-30%;width:25%;height:200%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg);animation:wbSh2 4.5s ease-in-out infinite}'+
+ '.st-next button:active{transform:scale(.98)}#apTabs button i.ok{animation:tkPop .5s both}@keyframes tkPop{0%{transform:scale(.4)}70%{transform:scale(1.3)}100%{transform:scale(1)}}'+
+ '.ap-p.on{animation:apSlide .5s cubic-bezier(.2,.8,.2,1)}@keyframes apSlide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}'+
+ '.ap-p .ap-h+.more{margin-top:4px}#fcPlan .tk-hd{display:none}';
 var st2=document.createElement('style');st2.textContent=css2;document.head.appendChild(st2);
 function tidy(){var fb=document.getElementById('freeBar');if(fb&&!fb.querySelector('details.fb-more')){var a=fb.querySelector('.fb-today'),h=fb.querySelector('.fb-how');if(a||h){var d=document.createElement('details');d.className='fb-more';
     d.innerHTML='<summary>How it\u2019s worked out <span>›</span></summary>';var first=a||h;fb.insertBefore(d,first);var n=first;while(n){var nx=n.nextSibling;d.appendChild(n);n=nx}}}
   var mp=document.querySelector('.ap-p[data-p="month"]'),sc=document.getElementById('sortCta'),hd=mp&&mp.querySelector('.st-head');if(sc&&hd&&hd.nextElementSibling!==sc)hd.after(sc)}
 function organize(){tidy();ORDER.forEach(function(k){var pane=document.querySelector('.ap-p[data-p="'+k+'"]');if(!pane)return;var nx=pane.querySelector('.st-next');
   (DRAW[k]||[]).forEach(function(d){var id='dr_'+d[0],dr=document.getElementById(id),t=typeof d[1]==='function'?d[1]():d[1],sb=typeof d[2]==='function'?d[2]():d[2];
-    if(!dr){dr=document.createElement('details');dr.className='more';dr.id=id;dr.innerHTML='<summary><span><b></b><small></small></span><span class="ch">›</span></summary><div class="more-b"></div>';pane.insertBefore(dr,nx);
+    if(!dr){dr=document.createElement('details');dr.className='more';dr.id=id;dr.innerHTML='<summary><span class="gl">'+(GL[d[0]]||'✦')+'</span><span><b></b><small></small></span><span class="ch">›</span></summary><div class="more-b"></div>';pane.insertBefore(dr,nx);
       if(d[4]&&d[4]())dr.open=true}
     dr.querySelector('summary b').textContent=t;dr.querySelector('summary small').textContent=sb;
     var body=dr.querySelector('.more-b');d[3].forEach(function(eid){var e=document.getElementById(eid);if(!e||e.parentNode===body)return;
