@@ -43,6 +43,44 @@
     '.s4-prof b{font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:500;color:#fff}.s4-prof span{font-size:10.5px;color:rgba(255,255,255,.55)}';
   document.head.appendChild(css);
 
+  var css2 = document.createElement('style');
+  css2.textContent =
+    '.pf-in{opacity:0;animation:pfIn .7s cubic-bezier(.2,.8,.2,1) forwards}@keyframes pfIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}' +
+    '.pf-hero{display:flex;justify-content:center;margin-top:10px}.pf-spin{animation:pfSpin 30s linear infinite}@keyframes pfSpin{to{transform:rotate(360deg)}}' +
+    '.pf-pulse{animation:pfPulse 2.6s ease-in-out infinite}@keyframes pfPulse{0%,100%{opacity:.55}50%{opacity:1}}' +
+    '.pf-steps{display:flex;align-items:center;margin:16px 0 0}.pf-line{flex:1;height:1px;background:rgba(230,185,143,.25);margin-bottom:18px}' +
+    '.pf-step{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;width:62px}.pf-step i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.03);transition:all .3s}' +
+    '.pf-step span{font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);text-align:center}.pf-step.past i{border-color:rgba(230,185,143,.4)}' +
+    '.pf-step.on i{border-color:var(--gold);background:rgba(230,185,143,.16);box-shadow:0 0 18px rgba(243,217,164,.35)}.pf-step.on span{color:var(--gold)}.pf-step.sel i{transform:scale(1.12)}' +
+    '.pf-tip{font-size:12px;line-height:1.6;color:rgba(255,255,255,.66);text-align:center;margin:10px 6px 0;min-height:36px;transition:opacity .3s}' +
+    '.pf-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}' +
+    '.pf-tile{all:unset;cursor:pointer;opacity:0;animation:pfIn .6s forwards;border-radius:16px;padding:12px 8px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:border-color .25s,transform .25s}' +
+    '.pf-tile.on{border-color:var(--gold);transform:translateY(-3px)}.pf-tile span{display:block;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:6px}.pf-tile b{display:block;font-family:"Cormorant Garamond",serif;font-size:15px;font-weight:500;color:#fff;line-height:1.2;margin-top:3px}' +
+    '.pf-path{display:flex;gap:14px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(243,217,164,.12),rgba(232,154,184,.06));border:1px solid rgba(230,185,143,.3)}' +
+    '.pf-letter{width:54px;height:54px;flex:none;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:34px;color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a)}' +
+    '.pf-pk{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}.pf-pn{font-family:"Cormorant Garamond",serif;font-size:22px;color:#fff;line-height:1.1}.pf-pd{font-size:11.5px;color:rgba(255,255,255,.62);line-height:1.5;margin-top:3px}' +
+    '.pf-marmi{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.035);font-size:12.5px;font-style:italic;line-height:1.65;color:rgba(255,255,255,.72)}.pf-marmi span{display:block;font-style:normal;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky,#9fd3c7);margin-bottom:4px}' +
+    '.pf-games{margin-top:12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.08)}.pf-games>div:not(.pf-pk){display:flex;gap:10px;align-items:center;font-size:12px;color:rgba(255,255,255,.72);margin-top:8px}.pf-games b{color:#fff;font-weight:600}' +
+    '.pf-plan{display:grid;gap:8px;margin-top:12px}.pf-plan div{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04)}.pf-plan b{width:24px;height:24px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:14px;font-weight:500;color:var(--gold);border:1px solid rgba(230,185,143,.5)}.pf-plan span{font-family:"Cormorant Garamond",serif;font-size:17px;color:#fff}.pf-plan i{margin-left:auto;font-style:normal;font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.45)}' +
+    '.pf-done-hint{font-size:10.5px;color:rgba(255,255,255,.45);text-align:center;margin-top:10px}' +
+    '.cc{padding:16px}.cc-top{display:flex;gap:10px;align-items:center}.cc-orb{flex:none;cursor:pointer;margin:-8px -6px -8px -10px}.cc-id{flex:1;min-width:0}' +
+    '.cc-names{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:#fff;line-height:1.1;margin-top:4px}.cc-names em{color:var(--gold)}.cc-stage{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-top:4px}' +
+    '.cc-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.cc-chips span{font-size:9.5px;color:rgba(255,255,255,.8);padding:4px 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}.cc-chips .pth{border-color:rgba(230,185,143,.5);color:#f3d9a4}' +
+    '.cc-prog{height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin:14px 0 0;overflow:hidden}.cc-prog i{display:block;height:100%;background:linear-gradient(90deg,#f3d9a4,#e89ab8);transition:width .8s}' +
+    '.cc-people{display:grid;grid-template-columns:1fr 26px 1fr;gap:4px;align-items:center;margin-top:14px}.cc-heart{display:flex;justify-content:center;animation:pfPulse 1.8s ease-in-out infinite}' +
+    '.pc{perspective:800px;cursor:pointer;height:206px}.pc-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}.pc.flip .pc-in{transform:rotateY(180deg)}' +
+    '.pc-f,.pc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:12px 10px;border:1px solid rgba(230,185,143,.22);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(60,12,40,.4))}' +
+    '.pc-b{transform:rotateY(180deg);overflow:auto}.pc-b p{font-size:11px;line-height:1.5;color:rgba(255,255,255,.75);margin:8px 0 0}.pc-k{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}' +
+    '.pc-av{width:38px;height:38px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:20px;color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#e89ab8);box-shadow:0 0 16px rgba(243,217,164,.3)}' +
+    '.pc-nm{text-align:center;font-family:"Cormorant Garamond",serif;font-size:17px;color:#fff;margin-top:4px}' +
+    '.pc-row{display:flex;gap:8px;align-items:center;margin-top:9px}.pc-row span{display:block;font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}.pc-row b{display:block;font-family:"Cormorant Garamond",serif;font-size:14.5px;font-weight:500;color:#fff;line-height:1.15}' +
+    '.pc-row i{font-size:10.5px;color:rgba(255,255,255,.45)}.pc-row button{all:unset;cursor:pointer;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);padding:5px 9px;border-radius:12px;margin-top:2px}' +
+    '.pc-hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.3)}' +
+    '.cc-link{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:10px 0;border-radius:12px;background:rgba(230,185,143,.08);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#f3d9a4}' +
+    '.cc-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}.cc-edit span{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35)}.cc-edit button{all:unset;cursor:pointer;font-size:9.5px;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}' +
+    '@media (prefers-reduced-motion:reduce){.pf-in,.pf-tile{opacity:1;animation:none}.pf-spin,.pf-pulse{animation:none}}';
+  document.head.appendChild(css2);
+
   var sec = document.createElement('section');
   sec.className = 'screen'; sec.id = 's-profile';
   sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="pfBack()">← My Ritual</span><span class="stage-count"></span></div><div class="pf-wrap" id="pfBody"></div>';
@@ -88,23 +126,58 @@
     setTimeout(function () { P.i++; if (P.i < QS.length) pfQ(); else pfDone(); }, 220);
   };
   function pfDone() {
-    var c = { c1: 'ABC'[P.ans.c1] || 'B', c2: 'ABC'[P.ans.c2] || 'B', c3: 'ABC'[P.ans.c3] || 'B' };
+    var c = { c1: 'ABC'[P.ans.c1] || 'B', c2: 'ABC'[P.ans.c2] || 'B', c3: 'ABC'[P.ans.c3] || 'B', by: names().a, at: Date.now() };
     try { localStorage.setItem('sc_check', JSON.stringify(c)); } catch (e) {}
     try { if (window.S) { window.S.path = c.c1; if (typeof sv === 'function') sv(); } else localStorage.setItem('sc_p', c.c1); } catch (e) {}
-    try { if (typeof applyPathCopy === 'function') applyPathCopy(); } catch (e) {}
     var g = gs(), old = g.stage ? g.stage.l : 0, r = stageOf({ time: P.ans.time, home: P.ans.home, bond: P.ans.bond });
     g.stage = { l: r.l, home: r.home, ans: r.ans, at: Date.now(), checkedAt: (g.nights || []).length };
     g.stageLog = g.stageLog || []; if (old !== r.l) { var d = new Date(); g.stageLog.push({ l: r.l, d: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) }); }
     save(g);
     try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
-    var S = STAGES[r.l], moved = old && old !== r.l;
-    body('<div style="text-align:center;margin-top:26px">' + '<div class="cpf-badge" style="margin:0 auto;width:84px;height:84px;border-radius:26px">' + ic(ICO[r.l], 40, S.c) + '</div></div>' +
-      '<div class="eyebrow" style="text-align:center;display:block;margin-top:16px">' + (moved ? 'You\'ve moved to a new stage' : 'Your stage') + '</div>' +
-      '<div class="sec-title" style="margin-top:4px">' + S.n + (r.home === 'ld' ? '<br><span style="font-size:18px">long distance</span>' : '') + '</div>' +
-      '<p class="cpf-s" style="text-align:center;margin:10px 8px 0">' + esc(S.about) + '</p>' +
-      '<div class="cpf-chips" style="justify-content:center"><span style="border-color:rgba(230,185,143,.5)">Path ' + c.c1 + ' · ' + PATHN[c.c1] + '</span>' + ansText(g.stage).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
-      '<button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="pfBack()">Save</button>');
+    resultView(old && old !== r.l);
   }
+  /* The result: a living profile, not a list */
+  var TIP = {
+    time: ['How long', 'Long love needs renewal; new love needs curiosity. Your cards follow where you are.'],
+    home: ['Where you live', 'Sharing a home brings chores and routines into love. Living apart brings distance. The cards fit both.'],
+    bond: ['What you are', 'Dating, committed, engaged or married: each brings its own questions about the future.']
+  };
+  var PATHFOCUS = { A: 'Gentle reconnection first: small, safe moments and repair.', B: 'Curiosity: rediscover the person you think you already know.', C: 'Newness and play: add spark to something already strong.' };
+  function orbit(l, size) {
+    var Sx = STAGES[l], R = size / 2, h = '<svg class="pf-orbit" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
+      '<defs><radialGradient id="pfGlow"><stop offset="0" stop-color="' + Sx.c + '" stop-opacity=".45"/><stop offset="1" stop-color="' + Sx.c + '" stop-opacity="0"/></radialGradient></defs>' +
+      '<circle cx="' + R + '" cy="' + R + '" r="' + (R * .62) + '" fill="url(#pfGlow)" class="pf-pulse"/>' +
+      '<g class="pf-spin" style="transform-origin:' + R + 'px ' + R + 'px"><circle cx="' + R + '" cy="' + R + '" r="' + (R * .86) + '" fill="none" stroke="rgba(230,185,143,.35)" stroke-dasharray="2 6"/>';
+    [1, 2, 3, 4].forEach(function (k, i) { var an = -Math.PI / 2 + i * Math.PI / 2, x = R + Math.cos(an) * R * .86, y = R + Math.sin(an) * R * .86; h += '<circle cx="' + x + '" cy="' + y + '" r="' + (k === l ? 6 : 3.5) + '" fill="' + (k <= l ? STAGES[k].c : 'rgba(255,255,255,.25)') + '"' + (k === l ? ' class="pf-pulse"' : '') + '/>'; });
+    h += '</g><circle cx="' + R + '" cy="' + R + '" r="' + (R * .5) + '" fill="rgba(42,7,23,.6)" stroke="' + Sx.c + '" stroke-opacity=".6"/>' +
+      '<foreignObject x="' + (R - 22) + '" y="' + (R - 22) + '" width="44" height="44">' + ic(ICO[l], 44, Sx.c) + '</foreignObject></svg>';
+    return h;
+  }
+  function resultView(moved) {
+    var g = gs(), st = g.stage, Sx = STAGES[st.l], c = chk(), p = c.c1 || curPath() || 'B', pd = (window.pD && pD[p]) || {};
+    var q = STAGE_QUIZ, a = st.ans || {};
+    var tiles = ['time', 'home', 'bond'].map(function (k, i) { var qq = q.filter(function (x) { return x.k === k; })[0], o = qq && qq.o[a[k]];
+      return '<button class="pf-tile" style="animation-delay:' + (.5 + i * .12) + 's" onclick="pfTip(\'' + k + '\',this)">' + ic(k === 'time' ? 'time' : k === 'home' ? 'home' : 'heart', 20) + '<span>' + TIP[k][0] + '</span><b>' + esc(o ? o[0] : '') + '</b></button>'; }).join('');
+    var steps = [1, 2, 3, 4].map(function (k) { return '<button class="pf-step' + (k === st.l ? ' on' : k < st.l ? ' past' : '') + '" onclick="pfStage(' + k + ',this)"><i>' + ic(ICO[k], 16, k <= st.l ? STAGES[k].c : 'rgba(255,255,255,.4)') + '</i><span>' + STAGES[k].n + '</span></button>'; }).join('<div class="pf-line"></div>');
+    body('<div class="pf-res">' +
+      '<div class="pf-hero pf-in">' + orbit(st.l, 190) + '</div>' +
+      '<div class="eyebrow pf-in" style="text-align:center;display:block;margin-top:6px;animation-delay:.1s">' + (moved ? 'You\'ve moved to a new stage' : 'Your couple profile') + '</div>' +
+      '<div class="sec-title pf-in" style="margin-top:2px;animation-delay:.15s">' + Sx.n + (st.home === 'ld' ? ' <span style="font-size:17px;opacity:.7">· long distance</span>' : '') + '</div>' +
+      '<div class="pf-steps pf-in" style="animation-delay:.25s">' + steps + '</div>' +
+      '<div class="pf-tip" id="pfStageTip">' + esc(Sx.about) + '</div>' +
+      '<div class="pf-tiles">' + tiles + '</div><div class="pf-tip" id="pfTileTip">Tap an answer to see why it matters.</div>' +
+      '<div class="pf-path pf-in" style="animation-delay:.9s"><div class="pf-letter">' + p + '</div><div><div class="pf-pk">Your path</div><div class="pf-pn">' + PATHN[p] + '</div><div class="pf-pd">' + esc(PATHFOCUS[p]) + '</div></div></div>' +
+      (pd.m ? '<div class="pf-marmi pf-in" style="animation-delay:1s"><span>Marmi says</span>' + esc(pd.m) + '</div>' : '') +
+      '<div class="pf-games pf-in" style="animation-delay:1.1s"><div class="pf-pk" style="margin-bottom:8px">What this changes</div>' +
+      '<div>' + ic('sparkle', 16) + '<span><b>' + stageCards().length + ' cards</b> made for ' + Sx.n + ' join your deck</span></div>' +
+      '<div>' + ic('compass', 16) + '<span>Your daily tips follow <b>Path ' + p + '</b></span></div>' +
+      '<div>' + ic('words', 16) + '<span>Reflections on your answers speak to <b>' + Sx.n.toLowerCase() + '</b> couples</span></div></div>' +
+      '<button class="btn btn-primary pf-in" style="width:100%;margin-top:18px;animation-delay:1.2s" onclick="pfBack()">Save our profile ✦</button></div>');
+  }
+  function stageCards() { var Sx = STAGES[(gs().stage || {}).l || 2]; return Sx.q.concat(gs().stage && gs().stage.home === 'ld' ? (window.STAGE_LD || []) : []); }
+  window.pfTip = function (k, el) { document.querySelectorAll('.pf-tile').forEach(function (t) { t.classList.remove('on'); }); el.classList.add('on'); document.getElementById('pfTileTip').textContent = TIP[k][1]; };
+  window.pfStage = function (k, el) { document.querySelectorAll('.pf-step').forEach(function (t) { t.classList.remove('sel'); }); el.classList.add('sel'); var cur = (gs().stage || {}).l; document.getElementById('pfStageTip').innerHTML = '<b style="color:' + STAGES[k].c + '">' + STAGES[k].n + (k === cur ? ' · you are here' : k < cur ? ' · already lived' : ' · still ahead') + '</b><br>' + esc(STAGES[k].about); };
+  window.pfView = function () { show('s-profile'); P.back = 's-home'; resultView(false); };
 
   /* ── Our profile: the three set-up quizzes, on the main screen ── */
   var LN = { words: 'Words', time: 'Quality Time', gifts: 'Gifts', service: 'Service', touch: 'Touch' };
@@ -118,10 +191,7 @@
       lang: !!(l.a && l.a.p && l.b && l.b.p), langA: !!(l.a && l.a.p), langB: !!(l.b && l.b.p), linked: linked
     };
   }
-  window.pfLang = function () {
-    openTool('game', 'Love languages');
-    var fr = document.getElementById('toolFrame'); if (fr) fr.src = TOOL_URLS.game + (TOOL_URLS.game.indexOf('?') > -1 ? '&' : '?') + 'profile=lang';
-  };
+  window.pfLang = function () { if (window.llOpen) return llOpen(); openTool('game', 'Love languages'); };
   function row(n, done, title, sub, answer, btn, onclick, ico) {
     return '<div class="pfr' + (done ? ' done' : '') + '"><div class="pfr-n">' + (done ? '✓' : n) + '</div><div class="pfr-b">' +
       '<div class="pfr-t">' + ic(ico, 15, done ? '#f3d9a4' : 'rgba(255,255,255,.55)') + title + '</div>' +
@@ -140,27 +210,53 @@
       }
     });
   }
+  var LTIP = { words: 'Say it out loud: specific praise, kind texts, "I\'m proud of you".', time: 'Undivided attention: phones away, eyes up, unhurried time.', gifts: 'Small, thoughtful things that say "I thought of you".', service: 'Take something off their plate without being asked.', touch: 'Hugs, a hand held, closeness without a reason.' };
+  var LICO = { words: 'words', time: 'time', gifts: 'gifts', service: 'service', touch: 'touch' };
+  function personTile(w) {
+    var g = gs(), st = status(), n = names(), m = (g.mirror || {})[w], l = (g.lang || {})[w], T = window.SC_TYPES || {}, nm = n[w];
+    var mine = w === 'a', canHere = mine || !st.linked;
+    var typeRow = m && m.self ? '<div class="pc-row">' + ic('compass', 16) + '<div><span>Type</span><b>' + m.self + ' · ' + (T[m.self] ? T[m.self].n.replace('The ', '') : '') + '</b></div></div>'
+      : '<div class="pc-row pc-miss">' + ic('compass', 16, 'rgba(255,255,255,.35)') + '<div><span>Type</span>' + (canHere ? '<button onclick="event.stopPropagation();miOpen()">Find ' + (mine ? 'yours' : nm.split(' ')[0] + '\'s') + '</button>' : '<i>waiting for ' + esc(nm) + '</i>') + '</div></div>';
+    var langRow = l && l.p ? '<div class="pc-row">' + ic(LICO[l.p], 16) + '<div><span>Love language</span><b>' + LN[l.p] + '</b></div></div>'
+      : '<div class="pc-row pc-miss">' + ic('heart', 16, 'rgba(255,255,255,.35)') + '<div><span>Love language</span>' + (canHere ? '<button onclick="event.stopPropagation();pfLang()">Take the quiz</button>' : '<i>waiting for ' + esc(nm) + '</i>') + '</div></div>';
+    var back = '<div class="pc-k">How to love ' + esc(nm) + '</div>' +
+      (l && l.p ? '<p>' + ic(LICO[l.p], 13) + ' ' + LTIP[l.p] + '</p>' : '') +
+      (m && m.self && T[m.self] ? '<p>' + ic('compass', 13) + ' ' + esc(T[m.self].love) + '</p>' : '') +
+      (!(l && l.p) && !(m && m.self) ? '<p style="opacity:.6">Finish the quizzes to see this.</p>' : '');
+    return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div><div class="pc-nm">' + esc(nm) + '</div>' + typeRow + langRow + '<div class="pc-hint">tap to flip</div></div><div class="pc-b">' + back + '</div></div></div>';
+  }
   function homeCard() {
     hideOldCheck();
     var host = document.getElementById('quizWrap'); if (!host) return;
     var old = document.getElementById('cpfWrap'); if (old) old.remove();
-    var g = gs(), st = status(), n = names(), cnt = (st.stage ? 1 : 0) + (st.who ? 1 : 0) + (st.lang ? 1 : 0);
-    var m = g.mirror || {}, l = g.lang || {}, T = window.SC_TYPES || {};
-    var stageAns = st.stage ? '<b>' + STAGES[g.stage.l].n + '</b><span>Path ' + curPath() + ' · ' + (PATHN[curPath()] || '') + ' · ' + esc(ansText(g.stage).join(' · ')) + '</span>' : '';
-    var whoAns = st.who ? '<b>' + esc(n.a) + ' ' + m.a.self + ' · ' + (T[m.a.self] ? T[m.a.self].n.replace('The ', '') : '') + '</b><b>' + esc(n.b) + ' ' + m.b.self + ' · ' + (T[m.b.self] ? T[m.b.self].n.replace('The ', '') : '') + '</b><span>' + esc(n.b) + ' sees ' + esc(n.a) + ' as ' + m.b.guess + ' · ' + esc(n.a) + ' sees ' + esc(n.b) + ' as ' + m.a.guess + '</span>' : '';
-    var whoSub = 'Each of you, alone, once' + (st.whoA || st.whoB ? ' · ' + (st.whoA ? esc(n.a) + ' ✓ ' : '') + (st.whoB ? esc(n.b) + ' ✓' : '') : '');
-    var langAns = st.lang ? '<b>' + esc(n.a) + ': ' + LN[l.a.p] + '</b><b>' + esc(n.b) + ': ' + LN[l.b.p] + '</b><span>Second: ' + LN[l.a.s] + ' · ' + LN[l.b.s] + '</span>' : '';
-    var langSub = '10 quick choices each' + (st.langA || st.langB ? ' · ' + (st.langA ? esc(n.a) + ' ✓ ' : '') + (st.langB ? esc(n.b) + ' ✓' : '') : '');
-    var h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Couple · you · your partner' + '<span style="margin-left:auto;color:rgba(255,255,255,.5);letter-spacing:.12em">' + cnt + ' of 3</span></div>' +
-      '<div class="cpf-t">' + (cnt === 3 ? esc(n.a) + ' &amp; ' + esc(n.b) : 'Three quizzes, answered once') + '</div>' +
-      (cnt < 3 ? '<p class="cpf-s">Your path, your cards, your questions and your reflections are all built on them.</p>' : '<p class="cpf-s">Your path and every game in this ritual are built on these answers.</p>') +
-      '<div class="cpf-prog"><i style="width:' + (cnt / 3 * 100) + '%"></i></div>' +
-      row(1, st.stage, 'Couple profile', 'Together · 6 questions · sets your path', stageAns, 'Start', 'pfOpen()', st.stage ? ICO[g.stage.l] : 'home') +
-      row(2, st.who, 'Who you are', whoSub, whoAns, st.whoA && !st.linked ? 'Continue' : 'Start', 'miOpen()', 'compass') +
-      row(3, st.lang, 'Love languages', langSub, langAns, 'Start', 'pfLang()', 'heart') +
-      '</div>';
+    var g = gs(), st = status(), n = names(), cnt = (st.stage ? 1 : 0) + (st.who ? 1 : 0) + (st.lang ? 1 : 0), c = chk(), p = curPath();
+    var h;
+    if (!st.stage) {
+      h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Couple · you · your partner<span style="margin-left:auto;color:rgba(255,255,255,.5)">' + cnt + ' of 3</span></div>' +
+        '<div class="cpf-t">Three quizzes, answered once</div><p class="cpf-s">Your path, your cards, your questions and your reflections are all built on them.</p>' +
+        '<div class="pf-plan">' +
+        '<div><b>1</b><span>Couple profile</span><i>together · 6 questions</i></div>' +
+        '<div><b>2</b><span>Who you are</span><i>each alone · sealed</i></div>' +
+        '<div><b>3</b><span>Love languages</span><i>each · 10 choices</i></div></div>' +
+        '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfOpen()">Start with our couple profile</button>' +
+        (st.whoA || st.whoB || st.langA || st.langB ? '<div class="pf-done-hint">' + (st.whoB || st.langB ? esc(n.b) + ' has already started ✓' : '') + '</div>' : '') + '</div>';
+    } else {
+      var Sx = STAGES[g.stage.l], ans = ansText(g.stage);
+      h = '<div class="cpf cc" id="cpfHome">' +
+        '<div class="cc-top"><div class="cc-orb" onclick="pfView()">' + orbit(g.stage.l, 112) + '</div>' +
+        '<div class="cc-id"><div class="cpf-h" style="font-size:8.5px">' + ic('closer', 13) + 'Our couple profile · ' + cnt + ' of 3</div>' +
+        '<div class="cc-names">' + esc(n.a) + ' <em>&amp;</em> ' + esc(n.b) + '</div>' +
+        '<div class="cc-stage" style="color:' + Sx.c + '">' + Sx.n + (g.stage.home === 'ld' ? ' · long distance' : '') + '</div>' +
+        '<div class="cc-chips"><span class="pth">Path ' + p + ' · ' + (PATHN[p] || '') + '</span>' + ans.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>' +
+        '<div class="cc-prog"><i style="width:' + (cnt / 3 * 100) + '%"></i></div>' +
+        '<div class="cc-people">' + personTile('a') + '<div class="cc-heart">' + ic('heart', 18, '#e89ab8') + '</div>' + personTile('b') + '</div>' +
+        (st.who ? '<button class="cc-link" onclick="miOpen()">' + ic('compass', 13) + 'Open your mirror: how you see each other</button>' : '') +
+        ((g.lang && g.lang.a && g.lang.a.guess && g.lang.b && g.lang.b.guess) ? '<button class="cc-link" onclick="llOpen()">' + ic('heart', 13) + 'How you love each other: did you guess right?</button>' : '') +
+        '<div class="cc-edit"><span>Edit</span><button onclick="pfOpen()">Couple profile</button><button onclick="miOpen()">Who you are</button><button onclick="pfLang()">Love languages</button></div>' +
+        (c.by && c.by !== n.a ? '<div class="pf-done-hint">Couple profile filled by ' + esc(c.by) + '</div>' : '') +
+        '</div>';
+    }
     host.insertAdjacentHTML('afterend', '<div id="cpfWrap"><div class="sec-title" style="font-size:22px;margin-top:32px">Our profile</div><div class="sec-title-sub">the base for every game</div>' + h + '</div>');
-    var ow = document.querySelectorAll('#cpfWrap'); if (ow.length > 1) ow[0].remove();
   }
   /* Stage 4: the answers, read-only, above the card game */
   function s4Strip() {
