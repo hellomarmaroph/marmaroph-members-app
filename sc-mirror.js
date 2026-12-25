@@ -59,13 +59,13 @@
   /* screen */
   var sec = document.createElement('section');
   sec.className = 'screen'; sec.id = 's-mirror';
-  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="miBack()">← My ritual</span><span class="stage-count">4 / 5</span></div><div class="mi-wrap" id="miBody"></div>';
+  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="miBack()">← My Ritual</span><span class="stage-count">4 / 5</span></div><div class="mi-wrap" id="miBody"></div>';
   document.body.appendChild(sec);
 
   var F = { who: 'a', step: 'intro', tri: null, open: null, self: null };
   function body(h) { document.getElementById('miBody').innerHTML = h; window.scrollTo(0, 0); }
   window.miBack = function () { miHome(); };
-  window.miHome = function () { show('s-home'); try { renderHome(); } catch (e) {} };
+  window.miHome = function () { if (window.pfHome) pfHome(); else show('s-welcome'); };
 
   window.miOpen = function () {
     var g = M();

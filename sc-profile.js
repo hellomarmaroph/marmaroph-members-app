@@ -45,39 +45,54 @@
 
   var sec = document.createElement('section');
   sec.className = 'screen'; sec.id = 's-profile';
-  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="pfBack()">← My ritual</span><span class="stage-count"></span></div><div class="pf-wrap" id="pfBody"></div>';
+  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="pfBack()">← My Ritual</span><span class="stage-count"></span></div><div class="pf-wrap" id="pfBody"></div>';
   document.body.appendChild(sec);
 
+  var CHECK = [
+    { k: 'c1', q: 'Right now, the two of you feel most like...', o: [['Roommates who run a home', 'A', 'We talk about bills, plans and who\'s picking up what.'], ['Good, but on autopilot', 'B', 'There\'s love. There\'s also a lot of routine.'], ['Close, and we want more', 'C', 'We\'re solid. We want more spark and depth.']] },
+    { k: 'c2', q: 'When something bothers you, you usually...', o: [['Keep it in', 'A', 'It\'s easier than starting a conversation that might go wrong.'], ['Bring it up, and it turns into a fight', 'B', 'We talk, but it gets heated fast.'], ['Talk it through', 'C', 'It\'s not always easy, but we get there.']] },
+    { k: 'c3', q: 'Your last real conversation (not logistics) was...', o: [['I honestly can\'t remember', 'A', 'Life has been loud.'], ['Sometime last week', 'B', 'On a good day, when we had the energy.'], ['Today or yesterday', 'C', 'We make time, and we want to protect it.']] }
+  ];
+  var QS = CHECK.concat(STAGE_QUIZ);
+  var PATHN = { A: 'Reconnect', B: 'Deepen', C: 'Ignite' };
+  function chk() { try { return JSON.parse(localStorage.getItem('sc_check') || 'null') || {}; } catch (e) { return {}; } }
+  function curPath() { try { return (window.S && window.S.path) || localStorage.getItem('sc_p') || ''; } catch (e) { return ''; } }
   var P = { i: 0, ans: {}, back: 's-home' };
   function body(h) { document.getElementById('pfBody').innerHTML = h; window.scrollTo(0, 0); }
-  window.pfBack = function () { if (P.back === 's4') goStep(4); else { show('s-home'); try { renderHome(); } catch (e) {} } };
+  window.pfBack = function () { if (P.back === 's4') goStep(4); else pfHome(); };
   window.pfOpen = function (from) {
-    P = { i: 0, ans: (gs().stage && gs().stage.ans) ? JSON.parse(JSON.stringify(gs().stage.ans)) : {}, back: from || 's-home' };
+    var a0 = (gs().stage && gs().stage.ans) ? JSON.parse(JSON.stringify(gs().stage.ans)) : {}, c = chk();
+    ['c1', 'c2', 'c3'].forEach(function (k, i) { var v = c[k] || (k === 'c1' ? curPath() : ''); var idx = ['A', 'B', 'C'].indexOf(v); if (idx > -1) a0[k] = idx; });
+    P = { i: 0, ans: a0, back: from || 's-home' };
     show('s-profile'); pfIntro();
   };
   function pfIntro() {
     var g = gs();
     body('<div class="eyebrow" style="text-align:center;display:block;margin-top:12px">Our couple profile</div>' +
       '<div class="sec-title" style="margin-top:6px">Where are you two now?</div>' +
-      '<p class="cpf-s" style="text-align:center;margin:10px 8px 0">Answer together, once. Every game in this ritual is built on these answers: the cards you get, the questions you\'re asked and the reflections you read. You can update it whenever your relationship moves.</p>' +
+      '<p class="cpf-s" style="text-align:center;margin:10px 8px 0">Six questions, answered together, once. Answer for how it feels today, not how it looked on your best holiday. Every game in this ritual is built on these answers: the cards you get, the questions you\'re asked and the reflections you read. You can update it whenever your relationship moves.</p>' +
       '<div style="display:flex;justify-content:center;gap:18px;margin:22px 0 4px">' + [1, 2, 3, 4].map(function (l) { return '<div style="text-align:center;width:64px">' + ic(ICO[l], 26, STAGES[l].c) + '<div style="font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:6px">' + STAGES[l].n + '</div></div>'; }).join('') + '</div>' +
       '<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="pfQ()">' + (g.stage ? 'Update our answers' : 'Start together') + '</button>');
   }
   window.pfQ = function () {
-    var q = STAGE_QUIZ[P.i];
-    body('<div class="pf-bar"><i style="width:' + (P.i / STAGE_QUIZ.length * 100) + '%"></i></div>' +
-      '<div class="eyebrow" style="text-align:center;display:block;margin-top:16px">' + (P.i + 1) + ' of ' + STAGE_QUIZ.length + '</div>' +
+    var q = QS[P.i];
+    body('<div class="pf-bar"><i style="width:' + (P.i / QS.length * 100) + '%"></i></div>' +
+      '<div class="eyebrow" style="text-align:center;display:block;margin-top:16px">' + (P.i + 1) + ' of ' + QS.length + '</div>' +
       '<div class="pf-q">' + esc(q.q) + '</div>' +
-      q.o.map(function (o, i) { return '<button class="pf-o' + (P.ans[q.k] === i ? ' on' : '') + '" onclick="pfPick(' + i + ',this)">' + esc(o[0]) + '</button>'; }).join('') +
+      q.o.map(function (o, i) { return '<button class="pf-o' + (P.ans[q.k] === i ? ' on' : '') + '" onclick="pfPick(' + i + ',this)">' + esc(o[0]) + (typeof o[2] === 'string' && o[2].length > 6 ? '<span style="display:block;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:3px">' + esc(o[2]) + '</span>' : '') + '</button>'; }).join('') +
       (P.i ? '<button class="btn btn-ghost" style="width:100%;margin-top:12px;font-size:11px" onclick="P_back()">Back</button>' : ''));
   };
   window.P_back = function () { P.i = Math.max(0, P.i - 1); pfQ(); };
   window.pfPick = function (i, el) {
-    el.classList.add('on'); P.ans[STAGE_QUIZ[P.i].k] = i;
-    setTimeout(function () { P.i++; if (P.i < STAGE_QUIZ.length) pfQ(); else pfDone(); }, 220);
+    el.classList.add('on'); P.ans[QS[P.i].k] = i;
+    setTimeout(function () { P.i++; if (P.i < QS.length) pfQ(); else pfDone(); }, 220);
   };
   function pfDone() {
-    var g = gs(), old = g.stage ? g.stage.l : 0, r = stageOf(P.ans);
+    var c = { c1: 'ABC'[P.ans.c1] || 'B', c2: 'ABC'[P.ans.c2] || 'B', c3: 'ABC'[P.ans.c3] || 'B' };
+    try { localStorage.setItem('sc_check', JSON.stringify(c)); } catch (e) {}
+    try { if (window.S) { window.S.path = c.c1; if (typeof sv === 'function') sv(); } else localStorage.setItem('sc_p', c.c1); } catch (e) {}
+    try { if (typeof applyPathCopy === 'function') applyPathCopy(); } catch (e) {}
+    var g = gs(), old = g.stage ? g.stage.l : 0, r = stageOf({ time: P.ans.time, home: P.ans.home, bond: P.ans.bond });
     g.stage = { l: r.l, home: r.home, ans: r.ans, at: Date.now(), checkedAt: (g.nights || []).length };
     g.stageLog = g.stageLog || []; if (old !== r.l) { var d = new Date(); g.stageLog.push({ l: r.l, d: d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) }); }
     save(g);
@@ -87,7 +102,7 @@
       '<div class="eyebrow" style="text-align:center;display:block;margin-top:16px">' + (moved ? 'You\'ve moved to a new stage' : 'Your stage') + '</div>' +
       '<div class="sec-title" style="margin-top:4px">' + S.n + (r.home === 'ld' ? '<br><span style="font-size:18px">long distance</span>' : '') + '</div>' +
       '<p class="cpf-s" style="text-align:center;margin:10px 8px 0">' + esc(S.about) + '</p>' +
-      '<div class="cpf-chips" style="justify-content:center">' + ansText(g.stage).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<div class="cpf-chips" style="justify-content:center"><span style="border-color:rgba(230,185,143,.5)">Path ' + c.c1 + ' · ' + PATHN[c.c1] + '</span>' + ansText(g.stage).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       '<button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="pfBack()">Save</button>');
   }
 
@@ -113,25 +128,39 @@
       (done ? '<div class="pfr-a">' + answer + '</div>' : '<div class="pfr-s">' + sub + '</div>') + '</div>' +
       '<button class="pfr-btn' + (done ? ' ed' : '') + '" onclick="' + onclick + '">' + (done ? 'Edit' : btn) + '</button></div>';
   }
+  function hideOldCheck() {
+    var qw = document.getElementById('quizWrap'); if (!qw) return;
+    qw.style.display = 'none';
+    var p = qw.previousElementSibling, n = 0;
+    while (p && !p.classList.contains('deco-art')) { p.style.display = 'none'; p = p.previousElementSibling; }
+    document.querySelectorAll('#s-welcome .flow-card').forEach(function (fc) {
+      var t = fc.querySelector('.flow-title'); if (t && /Connection Check/.test(t.textContent)) {
+        t.textContent = 'Our profile'; var d = fc.querySelector('.flow-desc'); if (d) d.textContent = 'Three quizzes that shape every game';
+        fc.onclick = function () { var c = document.getElementById('cpfWrap'); if (c) c.scrollIntoView({ behavior: 'smooth' }); };
+      }
+    });
+  }
   function homeCard() {
-    var host = document.getElementById('coupleCardHome'); if (!host) return;
-    var old = document.getElementById('cpfHome'); if (old) old.remove();
+    hideOldCheck();
+    var host = document.getElementById('quizWrap'); if (!host) return;
+    var old = document.getElementById('cpfWrap'); if (old) old.remove();
     var g = gs(), st = status(), n = names(), cnt = (st.stage ? 1 : 0) + (st.who ? 1 : 0) + (st.lang ? 1 : 0);
     var m = g.mirror || {}, l = g.lang || {}, T = window.SC_TYPES || {};
-    var stageAns = st.stage ? '<b>' + STAGES[g.stage.l].n + '</b><span>' + esc(ansText(g.stage).join(' · ')) + '</span>' : '';
+    var stageAns = st.stage ? '<b>' + STAGES[g.stage.l].n + '</b><span>Path ' + curPath() + ' · ' + (PATHN[curPath()] || '') + ' · ' + esc(ansText(g.stage).join(' · ')) + '</span>' : '';
     var whoAns = st.who ? '<b>' + esc(n.a) + ' ' + m.a.self + ' · ' + (T[m.a.self] ? T[m.a.self].n.replace('The ', '') : '') + '</b><b>' + esc(n.b) + ' ' + m.b.self + ' · ' + (T[m.b.self] ? T[m.b.self].n.replace('The ', '') : '') + '</b><span>' + esc(n.b) + ' sees ' + esc(n.a) + ' as ' + m.b.guess + ' · ' + esc(n.a) + ' sees ' + esc(n.b) + ' as ' + m.a.guess + '</span>' : '';
     var whoSub = 'Each of you, alone, once' + (st.whoA || st.whoB ? ' · ' + (st.whoA ? esc(n.a) + ' ✓ ' : '') + (st.whoB ? esc(n.b) + ' ✓' : '') : '');
     var langAns = st.lang ? '<b>' + esc(n.a) + ': ' + LN[l.a.p] + '</b><b>' + esc(n.b) + ': ' + LN[l.b.p] + '</b><span>Second: ' + LN[l.a.s] + ' · ' + LN[l.b.s] + '</span>' : '';
     var langSub = '10 quick choices each' + (st.langA || st.langB ? ' · ' + (st.langA ? esc(n.a) + ' ✓ ' : '') + (st.langB ? esc(n.b) + ' ✓' : '') : '');
-    var h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Our profile' + '<span style="margin-left:auto;color:rgba(255,255,255,.5);letter-spacing:.12em">' + cnt + ' of 3</span></div>' +
-      '<div class="cpf-t">' + (cnt === 3 ? esc(n.a) + ' &amp; ' + esc(n.b) : 'The base for every game') + '</div>' +
-      (cnt < 3 ? '<p class="cpf-s">Answer these once. Every card, question and reflection in this ritual is built on them.</p>' : '<p class="cpf-s">Every game in this ritual is built on these answers.</p>') +
+    var h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Couple · you · your partner' + '<span style="margin-left:auto;color:rgba(255,255,255,.5);letter-spacing:.12em">' + cnt + ' of 3</span></div>' +
+      '<div class="cpf-t">' + (cnt === 3 ? esc(n.a) + ' &amp; ' + esc(n.b) : 'Three quizzes, answered once') + '</div>' +
+      (cnt < 3 ? '<p class="cpf-s">Your path, your cards, your questions and your reflections are all built on them.</p>' : '<p class="cpf-s">Your path and every game in this ritual are built on these answers.</p>') +
       '<div class="cpf-prog"><i style="width:' + (cnt / 3 * 100) + '%"></i></div>' +
-      row(1, st.stage, 'Couple profile', 'Together · 3 questions', stageAns, 'Start', 'pfOpen()', st.stage ? ICO[g.stage.l] : 'home') +
+      row(1, st.stage, 'Couple profile', 'Together · 6 questions · sets your path', stageAns, 'Start', 'pfOpen()', st.stage ? ICO[g.stage.l] : 'home') +
       row(2, st.who, 'Who you are', whoSub, whoAns, st.whoA && !st.linked ? 'Continue' : 'Start', 'miOpen()', 'compass') +
       row(3, st.lang, 'Love languages', langSub, langAns, 'Start', 'pfLang()', 'heart') +
       '</div>';
-    host.insertAdjacentHTML('beforebegin', h);
+    host.insertAdjacentHTML('afterend', '<div id="cpfWrap"><div class="sec-title" style="font-size:22px;margin-top:32px">Our profile</div><div class="sec-title-sub">the base for every game</div>' + h + '</div>');
+    var ow = document.querySelectorAll('#cpfWrap'); if (ow.length > 1) ow[0].remove();
   }
   /* Stage 4: the answers, read-only, above the card game */
   function s4Strip() {
@@ -148,8 +177,8 @@
       '</div>' + ((st.stage && st.who && st.lang) ? '' : '<button class="btn btn-ghost" style="width:100%;margin-top:10px;font-size:10.5px;padding:10px" onclick="pfHome()">Finish our profile on the main screen</button>') + '</div>';
     gc.insertAdjacentHTML('beforebegin', h);
   }
-  window.pfHome = function () { show('s-home'); try { renderHome(); } catch (e) {} setTimeout(function () { var c = document.getElementById('cpfHome'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); };
-  if (typeof renderHome === 'function') { var _rh = renderHome; renderHome = function () { var r = _rh.apply(this, arguments); try { homeCard(); } catch (e) {} return r; }; }
+  window.pfHome = function () { show('s-welcome'); try { homeCard(); } catch (e) {} setTimeout(function () { var c = document.getElementById('cpfHome'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); };
+  if (typeof goWelcome === 'function') { var _gw = goWelcome; goWelcome = function () { var r = _gw.apply(this, arguments); try { homeCard(); } catch (e) {} return r; }; }
   if (typeof goStep === 'function') { var _gs = goStep; goStep = function (n) { var r = _gs.apply(this, arguments); if (n === 4) { try { s4Strip(); } catch (e) {} } return r; }; }
   /* The game asks for the profile here instead of inside the game. */
   window.addEventListener('message', function (e) {
@@ -158,6 +187,6 @@
     if (e.data.type === 'scLangDone') { try { closeTool(); } catch (x) {} setTimeout(function () { try { syncNow(); } catch (x) {} pfHome(); }, 300); }
     if (e.data.type === 'scStage') setTimeout(function () { try { homeCard(); s4Strip(); } catch (x) {} }, 200);
   });
-  try { if (document.getElementById('s-home').classList.contains('active')) homeCard(); } catch (e) {}
+  try { homeCard(); } catch (e) {}
   window.cpfRefresh = function () { homeCard(); s4Strip(); };
 })();
