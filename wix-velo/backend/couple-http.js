@@ -370,3 +370,21 @@ export async function post_coupleDiagnosis(request) {
     return reply(ok, res);
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
+
+// GET couplePillows?memberId=&code=&token= -> {has, design, names}
+// Did this couple add the name pillows (Connection Pillow Set) at checkout? Either partner's account counts.
+export async function get_couplePillows(request) {
+  try {
+    const ids = [];
+    const mid = clean(request.query.memberId, 80); if (mid && mid.length >= 10) ids.push(mid);
+    if (request.query.code) {
+      const item = await findByCode(request.query.code);
+      if (item && roleOf(item, request.query.token)) { if (item.ownerMemberId) ids.push(item.ownerMemberId); if (item.partnerMemberId) ids.push(item.partnerMemberId); }
+    }
+    if (!ids.length) return reply(ok, { has: false });
+    const r = await wixData.query('CheckoutSelections').hasSome('memberId', ids).eq('ritual', 'sacred-connection').eq('addProduct', true).descending('_createdDate').limit(1).find(Q);
+    const x = r.items[0];
+    if (!x) return reply(ok, { has: false });
+    return reply(ok, { has: true, design: clean(x.collectionName || x.collection, 40), names: x.customise ? clean(x.customText, 60) : '', at: x._createdDate });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}

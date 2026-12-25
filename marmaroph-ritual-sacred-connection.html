@@ -83,6 +83,38 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .lc-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;padding:14px 16px 8px;line-height:1.2;color:#fff;font-style:italic}
 .lc-body{font-size:13px;line-height:1.85;padding:0 16px 14px;color:rgba(255,255,255,.75)}
 .lc-quote{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--gold-soft);padding:12px 16px;border-top:1px solid var(--glass-border);text-align:center;line-height:1.6}
+.ls2{position:relative;margin:10px 18px;padding:18px 16px 14px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);overflow:hidden;animation:lsIn .5s ease}
+.ls2:before{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(var(--lc),transparent 70%);opacity:.2;pointer-events:none}
+.ls2.in-l{animation:lsL .45s cubic-bezier(.2,.9,.3,1)}.ls2.in-r{animation:lsR .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes lsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes lsL{from{opacity:0;transform:translateX(40px) rotate(2deg)}to{opacity:1;transform:none}}
+@keyframes lsR{from{opacity:0;transform:translateX(-40px) rotate(-2deg)}to{opacity:1;transform:none}}
+.ls2-top{position:relative;display:flex;align-items:center;gap:14px}
+.ls2-med{position:relative;flex:none;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,.02));border:1px solid var(--lc)}
+.ls2-orb{position:absolute;inset:-7px;border-radius:50%;border:1px dashed var(--lc);opacity:.55;animation:lsSpin 12s linear infinite}
+.ls2-orb:after{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;border-radius:50%;background:var(--lc);box-shadow:0 0 10px var(--lc)}
+@keyframes lsSpin{to{transform:rotate(360deg)}}
+.ls2-cat{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--lc)}
+.ls2-t{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;line-height:1.15;color:#fff;margin-top:3px}
+.ls2-lead{position:relative;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,.82);margin:14px 0 0}
+.ls2-more{display:none;margin-top:10px}.ls2-more.on{display:block}
+.ls2-pt{display:flex;gap:10px;margin-top:9px;opacity:0;animation:lsIn .45s ease forwards;animation-delay:var(--d)}
+.ls2-pt span{flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#2a0717;background:var(--lc)}
+.ls2-pt p{margin:0;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.75)}
+.ls2-open{display:flex;align-items:center;gap:7px;margin:12px 0 0;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;font-size:11px;cursor:pointer}
+.ls2-flip{perspective:800px;margin-top:14px;cursor:pointer}
+.ls2-fi{position:relative;min-height:86px;transition:transform .7s cubic-bezier(.3,.9,.3,1);transform-style:preserve-3d}
+.ls2-flip.on .ls2-fi{transform:rotateX(180deg)}
+.ls2-ff,.ls2-fb{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.ls2-ff{background:rgba(0,0,0,.2);border:1px dashed var(--lc);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.ls2-fb{transform:rotateX(180deg);background:linear-gradient(135deg,rgba(230,185,143,.2),rgba(232,154,184,.12));border:1px solid rgba(230,185,143,.35);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;line-height:1.4;color:#fff}
+.ls2-act{display:flex;gap:8px;margin-top:14px}
+.ls2-act button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;padding:12px;border-radius:14px;border:1px solid var(--lc);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;font-size:11.5px;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:all .3s}
+.ls2-act button.sv{flex:none;width:48px}
+.ls2-act button.on{background:var(--lc);color:#2a0717;animation:rlPop .4s ease}
+.ls2-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.ls2-nav>button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;font-size:18px;cursor:pointer}.ls2-nav>button:disabled{opacity:.25}
+.ls2-dots{display:flex;gap:6px}.ls2-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;transition:all .3s}.ls2-dots i.ok{background:rgba(159,211,199,.6)}.ls2-dots i.on{width:20px;border-radius:7px;background:var(--lc)}
 .ready-list{margin:16px 18px 0;display:flex;flex-direction:column;gap:8px}
 .rl-i{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:#fff;font-family:inherit;cursor:pointer;transition:all .3s}
 .rl-i b{display:block;font-size:13px;font-weight:600}.rl-i small{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;line-height:1.45}
@@ -330,7 +362,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .pr span{font-size:12px;color:rgba(255,255,255,.62);line-height:1.6}
 .promise{border-left:2px solid var(--gold);padding:6px 10px;margin-top:8px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:rgba(255,255,255,.8);background:rgba(255,255,255,.02);border-radius:0 8px 8px 0}
 .promise span{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
-.b-ring{width:88px;height:88px;border-radius:50%;border:2px solid var(--sky);background:rgba(232,154,184,.08);display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:pointer;transition:transform .5s}
+.b-ring{width:190px;height:190px;border-radius:50%;border:2px solid var(--sky);background:rgba(232,154,184,.08);display:flex;align-items:center;justify-content:center;margin:0 auto;cursor:pointer;transition:transform .5s}
 .game-card{background:linear-gradient(160deg,rgba(212,132,154,.1),rgba(60,12,40,.35))}
 .mini-cards{display:flex;justify-content:center;margin-top:6px}
 .mini-cards span{width:54px;height:76px;border-radius:9px;background:linear-gradient(160deg,#fbf1ea,#f1ddd2);display:flex;align-items:center;justify-content:center;font-size:20px;transform:rotate(var(--r));margin:0 -6px;box-shadow:0 8px 20px rgba(0,0,0,.35);border-bottom:4px solid var(--c)}
@@ -1015,17 +1047,14 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <button class="rl-i" data-k="paper" onclick="rlTick(this)"><span class="rl-box"></span><span><b>Paper and pen</b><small>Two pieces of paper, two pens: for your answers and your pillow notes</small></span></button>
   </div>
 
-  <div class="np-card">
-    <div class="np-tag">Optional add-on</div>
-    <div class="np-t">Make them yours</div>
-    <p class="np-s">Two white throw pillows with your names and a row of watercolour hearts, made for this ritual.</p>
+  <div class="np-card" id="npCard" style="display:none">
+    <div class="np-tag">From your order</div>
+    <div class="np-t">Your name pillows</div>
+    <p class="np-s" id="npSub">Made for this ritual, with your names and a row of watercolour hearts. Use them as your two pillows.</p>
     <div class="np-row">
       <div class="np-p" id="npA"><img src="img/pillow-hearts-pink.jpg" alt=""><span class="np-n" id="npNameA">YOU</span></div>
-      <div class="np-p" id="npB"><img src="img/pillow-hearts-green.jpg" alt=""><span class="np-n" id="npNameB">PARTNER</span></div>
+      <div class="np-p" id="npB"><img src="img/pillow-hearts-pink.jpg" alt=""><span class="np-n" id="npNameB">PARTNER</span></div>
     </div>
-    <button class="np-swap" onclick="npSwap()">&#8646; Swap the colours</button>
-    <a class="btn btn-primary np-buy" id="npBuy" href="#" onclick="return npOrder()" style="width:100%;display:flex">Order our name pillows</a>
-    <p class="np-foot">Already have pillows you love? Use them: the ritual works with any two pillows.</p>
   </div>
 
   <div class="glass-card" style="margin-top:14px">
@@ -1047,7 +1076,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div class="glass-card" style="text-align:center;margin-top:14px">
     <div class="eyebrow" style="margin-bottom:10px">4 · 7 · 8 Breathing</div>
     <div class="b-ring" id="bRing" onclick="startBreath()">
-      <div style="text-align:center"><div style="font-size:20px;font-weight:300;color:var(--sky)" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)" id="bLabel">TAP TO START</div></div>
+      <div style="text-align:center"><div style="font-size:52px;font-weight:200;line-height:1;color:var(--sky);font-family:'Cormorant Garamond',serif" id="bNum">4</div><div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);margin-top:6px" id="bLabel">TAP TO START</div></div>
     </div>
     <button id="bSnd" onclick="bToggleSound(event)" style="margin-top:12px;font-family:inherit;font-size:10.5px;letter-spacing:.08em;padding:7px 14px;border-radius:99px;border:1px solid rgba(159,214,235,.3);background:rgba(159,214,235,.08);color:var(--sky);cursor:pointer">&#128266; Sound on</button>
     <p style="font-size:11px;color:rgba(255,255,255,.45);margin-top:10px;line-height:1.6">3 cycles, holding hands · in through the nose for 4, hold for 7, out through the mouth for 8</p>
@@ -1237,7 +1266,7 @@ function show(id){document.querySelectorAll('.screen').forEach(function(s){s.cla
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome');try{var h=document.getElementById('homeHello');if(h)h.textContent='Hi, '+(localStorage.getItem('sc_greet')||'beautiful')}catch(e){}}
 function pickGreet(b){document.querySelectorAll('#greetPick button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
-function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero();try{npRender()}catch(e){}}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero();try{npRender();npCheck()}catch(e){}}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.',DONE_QUOTES[dn%DONE_QUOTES.length])}
 function showDone(t,q){var dn=daysDone();var lvlN={A:'Reconnect',B:'Deepen',C:'Ignite'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' OF 30 · '+(lvlN[S.path]||'Deepen').toUpperCase();document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1637,19 +1666,33 @@ function renderLesson(){
 }
 
 /* S2: ready checklist and the name pillows add-on */
-var NP_URL='https://www.marmaroph.com/product-page/colorful-heart-collection-velvet-throw-pillow-home-decor';
+var NP={has:false,design:'',names:''};
+try{NP=JSON.parse(localStorage.getItem('sc_np')||'null')||NP}catch(e){}
 function rlTick(b){b.classList.toggle('on');try{var o=JSON.parse(localStorage.getItem('sc_ready')||'{}');o[b.dataset.k]=b.classList.contains('on');localStorage.setItem('sc_ready',JSON.stringify(o))}catch(e){}if(b.classList.contains('on')){try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}}}
-function npNames(){var g=gameState()||{};var a=(g.a&&g.a!=='You')?g.a:(myName()||'You');var b=(g.b&&g.b!=='Your love')?g.b:'Partner';return{a:a,b:b}}
+function npNames(){
+  var g=gameState()||{};var a=(g.a&&g.a!=='You')?g.a:(myName()||'You');var b=(g.b&&g.b!=='Your love')?g.b:'Partner';
+  if(NP.names){var pr=String(NP.names).split(/\s*(?:&|\+|,|\band\b|\by\b)\s*/i).filter(Boolean);if(pr.length>=2)return{a:pr[0],b:pr[1]}}
+  return{a:a,b:b}
+}
 function npRender(){
   try{var o=JSON.parse(localStorage.getItem('sc_ready')||'{}');document.querySelectorAll('#readyList .rl-i').forEach(function(b){b.classList.toggle('on',!!o[b.dataset.k])})}catch(e){}
-  var n=npNames(),sw=localStorage.getItem('sc_np_swap')==='1';
-  var fit=function(el,t){el.textContent=String(t).toUpperCase().slice(0,14);el.style.fontSize=(t.length>8?Math.max(3.2,5.6*8/t.length):5.6)+'cqw'};
-  var ia=document.querySelector('#npA img'),ib=document.querySelector('#npB img');if(!ia)return;
-  ia.src=sw?'img/pillow-hearts-green.jpg':'img/pillow-hearts-pink.jpg';ib.src=sw?'img/pillow-hearts-pink.jpg':'img/pillow-hearts-green.jpg';
+  var card=document.getElementById('npCard');if(!card)return;
+  var pb=document.querySelector('#readyList .rl-i[data-k="pillows"] b'),ps=document.querySelector('#readyList .rl-i[data-k="pillows"] small');
+  var guide=Array.prototype.filter.call(document.querySelectorAll('#s-r2 .glass-card'),function(g){return /Choosing your pillows/.test(g.textContent)})[0];
+  if(!NP.has){card.style.display='none';if(guide)guide.style.display='';if(pb){pb.textContent='Our two pillows are ready';ps.textContent='One for each of you, chosen together, in your connection nook'}return}
+  card.style.display='';if(guide)guide.style.display='none';
+  if(pb){pb.textContent='Our name pillows are here';ps.textContent='Yours and theirs, ready in your connection nook'}
+  var img=/green/i.test(NP.design)?'img/pillow-hearts-green.jpg':'img/pillow-hearts-pink.jpg';
+  document.querySelector('#npA img').src=img;document.querySelector('#npB img').src=img;
+  var n=npNames(),fit=function(el,t){t=String(t);el.textContent=t.toUpperCase().slice(0,14);el.style.fontSize=(t.length>8?Math.max(3.2,5.6*8/t.length):5.6)+'cqw'};
   fit(document.getElementById('npNameA'),n.a);fit(document.getElementById('npNameB'),n.b);
+  var sub=document.getElementById('npSub');if(sub)sub.textContent=(NP.design?NP.design+', ':'')+'made for this ritual with your names. These are your two pillows: sit on them to play, and slip your notes inside.';
 }
-function npSwap(){try{localStorage.setItem('sc_np_swap',localStorage.getItem('sc_np_swap')==='1'?'0':'1')}catch(e){}npRender()}
-function npOrder(){var n=npNames();window.open(NP_URL+'?names='+encodeURIComponent(n.a+' & '+n.b),'_blank');return false}
+function npCheck(){
+  var c=coupleGet(),mid=(typeof scMemberId==='function')?scMemberId():getMemberId();
+  var q=[];if(mid)q.push('memberId='+encodeURIComponent(mid));if(c&&c.code)q.push('code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));if(!q.length)return;
+  cget('couplePillows?'+q.join('&')).then(function(r){NP={has:!!(r&&r.has),design:(r&&r.design)||'',names:(r&&r.names)||''};try{localStorage.setItem('sc_np',JSON.stringify(NP))}catch(e){}npRender()}).catch(function(){});
+}
 /* Mindset shift: Marmi holds the old belief, Lumi brings the new truth */
 function msShift(){var e=document.getElementById('ms2');if(!e)return;e.classList.add('on');try{if(navigator.vibrate)navigator.vibrate(18)}catch(x){}}
 /* ONE mindset pair per day (rotating) */
@@ -2111,9 +2154,36 @@ function renderLesson(){
   var c=document.getElementById('todayLesson');if(!c)return;
   var p=S.path||'B',dn=daysDone();var s4=LVL_S4[p]||LVL_S4['B'];
   var e=document.getElementById('s4Eyebrow');if(e)e.textContent=s4.eye;
-  var l=DAILY[dn%DAILY.length];
-  c.innerHTML='<div class="lesson-card"><div class="lc-cat">DAY '+(dn+1)+' · '+l.c.toUpperCase()+'</div><div class="lc-title">'+l.t+'</div><div class="lc-body">'+l.b+'</div><div class="lc-quote">"'+l.i+'"</div></div>';
+  if(window.__lsI===undefined||window.__lsDay!==dn){window.__lsI=dn;window.__lsDay=dn}
+  lsPaint();
 }
+var LS_CAT={'Love Languages':{ic:'heart',c:'#e89ab8'},'Technique':{ic:'sparkle',c:'#f3d9a4'},'The Road Back to You':{ic:'compass',c:'#c89be0'},'Together':{ic:'closer',c:'#9fd3c7'}};
+function lsSt(){try{return JSON.parse(localStorage.getItem('sc_lessons')||'{}')}catch(e){return {}}}
+function lsSave(o){try{localStorage.setItem('sc_lessons',JSON.stringify(o))}catch(e){}}
+function lsIcon(n,sz,col){return window.SCV?SCV.icon(n,sz||20,col||'#e6b98f'):''}
+function lsPaint(dir){
+  var c=document.getElementById('todayLesson');if(!c)return;
+  var dn=daysDone(),i=Math.max(0,Math.min(window.__lsI,dn)),l=DAILY[i%DAILY.length],K=LS_CAT[l.c]||LS_CAT['Technique'],st=lsSt(),me=st[i]||{};
+  var raw=String(l.b).split(/(?<=[.!?])\s+(?=[A-Z"“])/).filter(Boolean),sent=[];
+  raw.forEach(function(x){var pv=sent[sent.length-1];if(pv&&(/\b(Dr|Mr|Mrs|Ms|St|vs|e\.g|i\.e)\.$/.test(pv)||pv.length<12))sent[sent.length-1]=pv+' '+x;else sent.push(x)});
+  var lead=sent.slice(0,1).join(' '),rest=sent.slice(1);
+  var dots='';var from=Math.max(0,dn-6);for(var d=from;d<=dn;d++)dots+='<i class="'+(d===i?'on':'')+((lsSt()[d]||{}).tried?' ok':'')+'" onclick="lsGo('+d+')"></i>';
+  c.innerHTML='<div class="ls2'+(dir?' in-'+dir:'')+'" style="--lc:'+K.c+'" id="ls2">'+
+    '<div class="ls2-top"><div class="ls2-med"><span class="ls2-orb"></span>'+lsIcon(K.ic,26,K.c)+'</div><div><div class="ls2-cat">Day '+(i+1)+' · '+l.c+'</div><div class="ls2-t">'+l.t+'</div></div></div>'+
+    '<p class="ls2-lead">'+lead+'</p>'+
+    (rest.length?'<div class="ls2-more'+(window.__lsOpen===i?' on':'')+'" id="ls2More">'+rest.map(function(x,k){return '<div class="ls2-pt" style="--d:'+(k*90)+'ms"><span>'+(k+1)+'</span><p>'+x+'</p></div>'}).join('')+'</div>'+(window.__lsOpen===i?'':'<button class="ls2-open" onclick="lsMore(this)">'+lsIcon('book',14,K.c)+'<span>Read the whole tip</span></button>'):'')+
+    '<div class="ls2-flip'+(window.__lsFlip===i?' on':'')+'" onclick="this.classList.toggle(\'on\');window.__lsFlip=this.classList.contains(\'on\')?window.__lsI:-1"><div class="ls2-fi"><div class="ls2-ff">'+lsIcon('sparkle',16,K.c)+'<span>Tap for the takeaway</span></div><div class="ls2-fb">“'+l.i+'”</div></div></div>'+
+    '<div class="ls2-act"><button class="'+(me.tried?'on':'')+'" onclick="lsTry('+i+',this)">'+lsIcon('star',15,me.tried?'#2a0717':K.c)+'<span>'+(me.tried?'We tried it':'We\'ll try it tonight')+'</span></button><button class="sv'+(me.saved?' on':'')+'" onclick="lsSaveTip('+i+',this)" aria-label="Save">'+lsIcon('heart',16,me.saved?'#2a0717':K.c)+'</button></div>'+
+    '<div class="ls2-nav"><button onclick="lsGo('+(i-1)+',\'r\')" '+(i<=0?'disabled':'')+'>‹</button><div class="ls2-dots">'+dots+'</div><button onclick="lsGo('+(i+1)+',\'l\')" '+(i>=dn?'disabled':'')+'>›</button></div>'+
+  '</div>';
+  var el=document.getElementById('ls2'),x0=null;
+  el.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX},{passive:true});
+  el.addEventListener('touchend',function(ev){if(x0===null)return;var dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60){if(dx<0)lsGo(window.__lsI+1,'l');else lsGo(window.__lsI-1,'r')}},{passive:true});
+}
+function lsGo(i,dir){var dn=daysDone();if(i<0||i>dn)return;window.__lsI=i;lsPaint(dir||(i>window.__lsI?'l':'r'))}
+function lsMore(b){var m=document.getElementById('ls2More');if(m){m.classList.add('on')}window.__lsOpen=window.__lsI;b.remove()}
+function lsTry(i,b){var o=lsSt();o[i]=o[i]||{};o[i].tried=!o[i].tried;lsSave(o);lsPaint();if(o[i].tried){try{showToast('Lovely. Tell each other how it went ♥')}catch(e){}try{if(navigator.vibrate)navigator.vibrate(14)}catch(e){}}}
+function lsSaveTip(i,b){var o=lsSt();o[i]=o[i]||{};o[i].saved=!o[i].saved;lsSave(o);lsPaint()}
 
 /* ── Pillow note (S5) ── */
 var NOTE_PROMPTS=[
@@ -2356,7 +2426,7 @@ function scRestoreCouple(){
   }).catch(function(){return false});
 }
 document.addEventListener('DOMContentLoaded',function(){
-  try{npRender()}catch(e){}
+  try{npRender();npCheck()}catch(e){}
   try{var bs=document.getElementById('bSnd');if(bs&&window.SCB&&!SCB.on())bs.innerHTML='&#128263; Sound off'}catch(e){}
   renderCoupleCards();
   if(!checkJoin()){scRestoreCouple().then(function(x){if(x)renderCoupleCards();syncNow()})}
