@@ -76,7 +76,7 @@ function organize(){tidy();ORDER.forEach(function(k){var pane=document.querySele
       if(d[4]&&d[4]())dr.open=true}
     dr.querySelector('summary b').textContent=t;dr.querySelector('summary small').textContent=sb;
     var body=dr.querySelector('.more-b');d[3].forEach(function(eid){var e=document.getElementById(eid);if(!e||e.parentNode===body)return;
-      var pv=e.previousElementSibling;if(pv&&pv.classList.contains('ap-h')&&!pv.querySelector('.st-pill'))pv.remove();body.appendChild(e)});
+      var pv=e.previousElementSibling;if(pv&&pv.classList.contains('ap-h')&&!pv.querySelector('.st-pill,#monthLabel'))pv.style.display='none';body.appendChild(e)});
     var any=d[3].some(function(eid){var e=document.getElementById(eid);return e&&e.innerHTML.trim()&&!e.classList.contains('hide')});dr.style.display=any?'':'none'})})}
 /* a jump goes to the tab that really holds the section */
 var _j=window.apJump;window.apJump=function(t,id){var e=id&&document.getElementById(id),p=e&&e.closest('.ap-p'),dr=e&&e.closest('details.more');if(dr)dr.open=true;_j(p?p.getAttribute('data-p'):t,id)};
