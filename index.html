@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="i18n/es-app.js"></script>
+<script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -1539,6 +1541,41 @@
   @keyframes invNext { 0%,100% { border-color: rgba(243,212,142,.35); } 50% { border-color: rgba(243,212,142,.95); box-shadow: 0 0 14px rgba(243,212,142,.35); } }
   .inv-circle p { font-size: 12px; line-height: 1.6; color: rgba(233,226,210,.7); margin: 0; }
 
+  /* Yours to keep: completed rituals */
+  .keep-sub { font-family: var(--fb); font-size: 10.5px; letter-spacing: .4px; color: rgba(187,217,215,.6); margin: -2px 0 12px; }
+  .keep-card { position: relative; margin: 0 0 14px; padding: 18px 18px 16px; border-radius: 22px; cursor: pointer; overflow: hidden;
+    background: linear-gradient(150deg, rgba(10,92,96,.55), rgba(3,41,45,.82)); border: 1px solid rgba(214,190,150,.22);
+    box-shadow: 0 14px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .keep-card::before { content: ''; position: absolute; inset: -1px; border-radius: 22px; padding: 1px; pointer-events: none;
+    background: linear-gradient(120deg, transparent 20%, rgba(232,206,160,.75) 45%, rgba(159,214,235,.5) 55%, transparent 80%); background-size: 260% 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: keepShine 6s linear infinite; }
+  .keep-card::after { content: ''; position: absolute; width: 180px; height: 180px; right: -60px; top: -70px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(232,206,160,.22), transparent 65%); animation: keepGlow 7s ease-in-out infinite alternate; }
+  @keyframes keepShine { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+  @keyframes keepGlow { from { transform: translate(0,0) scale(1); opacity: .7; } to { transform: translate(-30px,20px) scale(1.15); opacity: 1; } }
+  .keep-top { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+  .keep-ico { width: 52px; height: 52px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+  .keep-ico img { width: 100%; height: 100%; object-fit: cover; }
+  .keep-head h3 { font-family: var(--fh); font-size: 21px; font-weight: 500; color: #fdf8ef; margin: 6px 0 0; line-height: 1.15; }
+  .keep-tag { display: inline-block; font-family: var(--fb); font-size: 8.5px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: #e8cea0;
+    padding: 5px 10px; border-radius: 20px; background: rgba(232,206,160,.1); border: 1px solid rgba(232,206,160,.3); backdrop-filter: blur(8px); }
+  .keep-line { position: relative; z-index: 1; font-family: var(--fb); font-size: 11.5px; line-height: 1.55; color: rgba(253,248,239,.72); margin: 12px 0 12px; }
+  .keep-chips { position: relative; z-index: 1; display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; }
+  .keep-chips::-webkit-scrollbar { display: none; }
+  .keep-chip { flex: none; display: flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 16px; cursor: pointer;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); color: #fdf8ef; font-family: var(--fb); font-size: 10.5px; font-weight: 500;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .2s, background .2s; }
+  .keep-chip:active { transform: scale(.96); background: rgba(232,206,160,.18); }
+  .keep-chip i { font-style: normal; font-size: 13px; color: #e8cea0; }
+  .keep-cta { position: relative; z-index: 1; margin-top: 10px; font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #9fd6eb; }
+  .keep-cta span { display: inline-block; transition: transform .25s; } .keep-card:active .keep-cta span { transform: translateX(4px); }
+
+  /* Language switch */
+  .mm-langsw { display: flex; gap: 4px; padding: 3px; border-radius: 20px; background: rgba(4,65,71,.07); }
+  .mm-langsw button { border: 0; background: transparent; padding: 6px 11px; border-radius: 16px; font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: 1.2px; color: rgba(4,65,71,.55); cursor: pointer; }
+  html[lang="en"] .mm-langsw .l-en, html[lang="es"] .mm-langsw .l-es { background: #044147; color: #fdf8ef; }
+
 </style>
 <script src="quiz-bank.js"></script>
 <script src="sister-code.js"></script>
@@ -1573,6 +1610,7 @@
       <div class="mm-label">Help</div>
       <div class="sb-item mm-row" onclick="navigate('guide',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8-.9 5.5-.6 8 1v13c-2.5-1.6-5.2-1.9-8-1z"/><path d="M20 5.5c-2.8-.9-5.5-.6-8 1v13c2.5-1.6 5.2-1.9 8-1z"/></svg></span><span class="mm-txt"><b>How to Use</b><small>Your guide to the sanctuary</small></span><span class="mm-chev">&#8250;</span></div>
       <div class="sb-item mm-row" onclick="promptDownloadApp();mmClose()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="mm-txt"><b>Download App</b><small>Add Marmaroph to your phone</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-item mm-row mm-lang"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></span><span class="mm-txt"><b>Language</b><small>English / Español</small></span><span class="mm-langsw"><button onclick="mmSetLang('en')" class="l-en">EN</button><button onclick="mmSetLang('es')" class="l-es">ES</button></span></div>
       <div class="sb-logout mm-logout" onclick="doLogout()">Log out</div>
       <div class="mm-foot">&#10022; Marmaroph &middot; The Sanctuary Club &#10022;</div>
      </aside>
@@ -1882,7 +1920,8 @@
 
           <div class="mm-jp-hide">
           <div id="homeCompletedWrap" style="display:none">
-            <div style="font-family:var(--fh);font-size:18px;font-weight:500;color:var(--muted);margin:24px 0 6px;letter-spacing:0.3px">Completed Rituals</div>
+            <div style="font-family:var(--fh);font-size:18px;font-weight:500;color:var(--muted);margin:24px 0 6px;letter-spacing:0.3px">Yours to keep</div>
+            <div class="keep-sub">Every ritual you finish stays with you.</div>
             <div id="homeCompletedList"></div>
           </div>
           <div style="font-family:var(--fh);font-size:18px;font-weight:500;color:var(--muted);margin:24px 0 6px;letter-spacing:0.3px">Next Rituals</div>
@@ -2072,7 +2111,8 @@
 
           <div class="mm-jp-hide">
           <div id="ritualsCompletedWrap" style="display:none">
-            <div style="font-family:var(--fh);font-size:18px;font-weight:500;color:rgba(187,217,215,0.5);margin:24px 0 6px;letter-spacing:0.3px">Completed Rituals</div>
+            <div style="font-family:var(--fh);font-size:18px;font-weight:500;color:rgba(187,217,215,0.5);margin:24px 0 6px;letter-spacing:0.3px">Yours to keep</div>
+            <div class="keep-sub">Every ritual you finish stays with you.</div>
             <div id="ritualsCompletedList"></div>
           </div>
           <div style="font-family:var(--fh);font-size:18px;font-weight:500;color:rgba(187,217,215,0.5);margin:24px 0 6px;letter-spacing:0.3px">Next Rituals</div>
@@ -4155,9 +4195,70 @@ function updateSisterCard() {
 }
 var displayRitualSlug = '';
 
+/* ── Completed rituals stay with the member: tools, trackers and check-ins, even after the subscription ends ── */
+var MM_KEEP = {
+  'mindful-eating': [
+    {i:'&#10022;', l:'My progress', v:'progress'}, {i:'&#127788;', l:'Grounding breath', t:'grounding'},
+    {i:'&#9673;', l:'Protein', t:'protein'}, {i:'&#127991;', l:'Labels', t:'labels'},
+    {i:'&#8962;', l:'Space analyser', t:'space'}, {i:'&#9834;', l:'Meditation', t:'meditation'}],
+  'energised-mornings': [
+    {i:'&#10022;', l:'My progress', v:'progress'}, {i:'&#127788;', l:'Breathwork', t:'breathwork'},
+    {i:'&#9728;', l:'Morning builder', t:'routine'}, {i:'&#8962;', l:'Sanctuary analyser', t:'sanctuary'},
+    {i:'&#9834;', l:'Meditation', t:'meditation'}],
+  'quiet-abundance': [
+    {i:'&#10022;', l:'My progress', v:'progress'}, {i:'&#9672;', l:'Abundance Plan', t:'finance'},
+    {i:'&#127788;', l:'Grounding breath', t:'breathwork'}, {i:'&#8962;', l:'Corner analyser', t:'space'}],
+  'sacred-connection': [
+    {i:'&#10084;', l:'Pillow Game', t:'game'}, {i:'&#127788;', l:'Breathe together', t:'breathwork'},
+    {i:'&#8962;', l:'Nook analyser', t:'space'}]
+};
+function mmKeepUrl(slug, it) {
+  var r = RITUALS[slug]; if (!r) return '';
+  var q = [];
+  if (memberData.memberId) q.push('memberId=' + memberData.memberId);
+  q.push('keep=1');
+  if (it && it.t) { q.push('startScreen=s-tools'); q.push('tool=' + it.t); }
+  else { q.push('startScreen=s-home'); if (it && it.v) q.push('view=' + it.v); }
+  return 'https://app.marmaroph.com/' + r.html + '?' + q.join('&');
+}
+function mmOpenKeep(slug, idx) {
+  var list = MM_KEEP[slug] || [];
+  var url = mmKeepUrl(slug, typeof idx === 'number' ? list[idx] : null);
+  if (!url) return;
+  try { if (typeof markPractice === 'function') markPractice(slug); } catch(e) {}
+  postToParent({ type: 'navigate', url: url });
+  setTimeout(function(){ window.open(url, '_top'); }, 300);
+}
+function mmRenderKeep(completed, displayRitual) {
+  try {
+    var html = '';
+    (completed || []).forEach(function(slug) {
+      var r = RITUALS[slug];
+      if (!r || slug === displayRitual || !MM_KEEP[slug]) return;
+      var hasImg = r.icon.indexOf('<img') !== -1;
+      var chips = MM_KEEP[slug].map(function(it, n) {
+        return '<button class="keep-chip" onclick="event.stopPropagation();mmOpenKeep(\'' + slug + '\',' + n + ')"><i>' + it.i + '</i><span>' + it.l + '</span></button>';
+      }).join('');
+      html += '<div class="keep-card" onclick="mmOpenKeep(\'' + slug + '\')">' +
+        '<div class="keep-top"><div class="keep-ico"' + (hasImg ? ' style="overflow:hidden;padding:0"' : '') + '>' + r.icon + '</div>' +
+        '<div class="keep-head"><span class="keep-tag">&#10003; Completed &middot; yours to keep</span><h3>' + r.name + '</h3></div></div>' +
+        '<p class="keep-line">Your tools, trackers and check-ins stay open for you, always.</p>' +
+        '<div class="keep-chips">' + chips + '</div>' +
+        '<div class="keep-cta">Open my practice <span>&#8594;</span></div></div>';
+    });
+    ['home', 'rituals'].forEach(function(px) {
+      var list = document.getElementById(px + 'CompletedList');
+      var wrap = document.getElementById(px + 'CompletedWrap');
+      if (list) list.innerHTML = html;
+      if (wrap) wrap.style.display = html ? '' : 'none';
+    });
+  } catch(e) { console.warn('Keep section error:', e); }
+}
+
 function selectRitual(slug) {
   var r = RITUALS[slug];
   if (!r) return;
+  if ((memberData.completedRituals || []).indexOf(slug) !== -1 && MM_KEEP[slug]) { mmOpenKeep(slug); return; }
   if (memberData.subscriptionActive || mmEarlyAccess().indexOf(slug) !== -1) {
     if (MM_FLAGS.journeyPractice) {
       var rKey = RITUAL_SLUG_TO_KEY[slug];
@@ -4329,32 +4430,7 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
     });
   }
 
-  // Build completed rituals sections
-  try {
-  var completedHtml = { home: '', rituals: '' };
-  completed.forEach(function(slug) {
-    var r = RITUALS[slug];
-    if (!r || slug === displayRitual) return;
-    var rPillars = (MM_FLAGS.journeyPractice && r.pillarsJP) ? r.pillarsJP : r.pillars;
-    var pillarsHtml2 = rPillars.map(function(p){return '<span class="ptag ptag-'+p+'">'+p.toUpperCase()+'</span>';}).join('');
-    var hasImg = r.icon.indexOf('<img') !== -1;
-    var cIconStyle = hasImg ? 'overflow:hidden;padding:0' : '';
-    completedHtml.home += '<div class="ritual-card-light completed" onclick="selectRitual(\''+slug+'\')" style="cursor:pointer"><div class="ritual-icon"'+(cIconStyle?' style="'+cIconStyle+'"':'')+'>'+r.icon+'</div><div class="ritual-info"><h3>'+r.name+'</h3><div class="ritual-pillars">'+pillarsHtml2+'</div><div class="ritual-desc">'+r.desc+'</div></div><div class="ritual-right"><span class="status-tag status-current" style="background:rgba(110,200,155,0.1);color:#1a7a42">COMPLETED</span><button class="btn-teal" onclick="event.stopPropagation();selectRitual(\''+slug+'\')">REVISIT &#8594;</button></div></div>';
-    completedHtml.rituals += '<div class="ritual-card-dark completed" onclick="selectRitual(\''+slug+'\')" style="cursor:pointer"><div class="ritual-icon"'+(cIconStyle?' style="'+cIconStyle+'"':'')+'>'+r.icon+'</div><div class="ritual-info"><h3>'+r.name+'</h3><div class="ritual-pillars">'+pillarsHtml2+'</div><div class="ritual-desc">'+r.desc+'</div></div><div class="ritual-right"><span class="status-tag dark-status-current" style="background:rgba(110,200,155,0.1);color:#6ec89b">COMPLETED</span><button class="btn-glow" onclick="event.stopPropagation();selectRitual(\''+slug+'\')">REVISIT &#8594;</button></div></div>';
-  });
-
-  var homeCompWrap = document.getElementById('homeCompletedWrap');
-  var ritualsCompWrap = document.getElementById('ritualsCompletedWrap');
-  if (completedHtml.home) {
-    document.getElementById('homeCompletedList').innerHTML = completedHtml.home;
-    if (homeCompWrap) homeCompWrap.style.display = '';
-    document.getElementById('ritualsCompletedList').innerHTML = completedHtml.rituals;
-    if (ritualsCompWrap) ritualsCompWrap.style.display = '';
-  } else {
-    if (homeCompWrap) homeCompWrap.style.display = 'none';
-    if (ritualsCompWrap) ritualsCompWrap.style.display = 'none';
-  }
-  } catch(e) { console.warn('Completed section error:', e); }
+  mmRenderKeep(completed, displayRitual);
 
   ['homeLockedList','ritualsLockedList'].forEach(function(listId) {
     var list = document.getElementById(listId);
@@ -4584,6 +4660,7 @@ function calcPillarScores(completed, currentRitualSlug) {
 }
 
 function lockAllRituals() {
+  setTimeout(function(){ mmRenderKeep(memberData.completedRituals || [], null); }, 0);
   memberData.currentRitual = null;
   var spotlight = document.getElementById('ritualSpotlight');
   if (spotlight) spotlight.classList.remove('active');
@@ -5170,6 +5247,7 @@ function drawSolarSystem(ritualData) {
       var nm=document.createElement('span');
       nm.className='ritual-legend-name';
       var sn=ritualObj.name.replace(/ Ritual™?/i,'').replace(/^The /,'');
+      if(window.mmT) sn=mmT(sn);
       if(sn.length>14) sn=sn.substring(0,13)+'…';
       nm.textContent=sn;
       if(isComp||isCur) nm.style.color='rgba(255,255,255,0.9)';
@@ -5370,8 +5448,8 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     V._pos=pos; V._G=G;
     X.restore();
   }
-  function spaced(s){ return s.split('').join(String.fromCharCode(8202)); }
-  function halo(X,txt,x,y,col){ X.lineWidth=3.5; X.strokeStyle='rgba(255,255,255,0.92)'; X.strokeText(txt,x,y); X.fillStyle=col; X.fillText(txt,x,y); }
+  function spaced(s){ if(window.mmT) s=mmT(s); return s.split('').join(String.fromCharCode(8202)); }
+  function halo(X,txt,x,y,col){ if(window.mmT) txt=mmT(txt); X.lineWidth=3.5; X.strokeStyle='rgba(255,255,255,0.92)'; X.strokeText(txt,x,y); X.fillStyle=col; X.fillText(txt,x,y); }
   function drawSun(X,G,t,A){
     var br=reduce?0.5:0.5+0.5*Math.sin(t*1.57); // ~4s breath — Ground
     var al=(V.focus?0.35:1)*A;
@@ -5473,7 +5551,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     if (sel.type==='planet'){
       var r=RBY[sel.slug], st=status(r.slug), col=pcol(r.p), pn=r.p==='protect'?'Guards the whole sky':PBY[r.p].name+' orbit';
       var R=(typeof RITUALS!=='undefined'&&RITUALS[r.slug])||{};
-      var d=R.desc||''; if (d.length>190) d=d.slice(0,186).replace(/\s\S*$/,'')+'…';
+      var d=R.desc||''; if(window.mmT) d=mmT(d); if (d.length>190) d=d.slice(0,186).replace(/\s\S*$/,'')+'…';
       var btn = st==='current' ? '<button class="hv-sheet-btn" onclick="hvBeginCurrent()">'+(S.day>1?'Continue · Day '+S.day:'Begin today')+' &#8594;</button>'
         : st==='done' ? '<button class="hv-sheet-btn" onclick="hvPracticeAgain(\''+r.slug+'\')">Practice again &#8594;</button>'
         : st==='open' ? '<button class="hv-sheet-btn" onclick="selectRitual(\''+r.slug+'\')">Start this ritual &#8594;</button>'

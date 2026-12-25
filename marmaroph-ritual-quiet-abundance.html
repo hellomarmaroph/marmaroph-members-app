@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="i18n/es-quiet-abundance.js"></script>
+<script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Marmaroph — Quiet Abundance Ritual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1071,6 +1073,11 @@ body.mm-jp .mm-jp-hide{display:none !important}
           <div class="ptc-ico">🏠</div>
           <div class="ptc-title">Corner Analyser</div>
           <div class="ptc-sub">Diagnose your abundance corner</div>
+        </button>
+        <button class="practice-tool-card" onclick="show('s-progress')">
+          <div class="ptc-ico">✦</div>
+          <div class="ptc-title">My Progress</div>
+          <div class="ptc-sub">Your days, check-ins & streak</div>
         </button>
         <button class="practice-tool-card" onclick="showRefs()">
           <div class="ptc-ico">📚</div>
@@ -3352,7 +3359,7 @@ function showToast(msg){
 /* ── Journey | Practice feature flag ── */
 (function(){
   try{var f=JSON.parse(localStorage.getItem('mm_feature_flags')||'{}');
-  if(f.journeyPractice)document.body.classList.add('mm-jp')}catch(e){}
+  if(f.journeyPractice||/[?&]keep=1/.test(location.search))document.body.classList.add('mm-jp')}catch(e){if(/[?&]keep=1/.test(location.search))document.body.classList.add('mm-jp')}
 })();
 function switchJPTab(tab){
   var jc=document.getElementById('jpJourneyContent');
@@ -3429,5 +3436,19 @@ function openSistersCircle(){
 <script>(function(){var l=document.getElementById("luxCss");if(l)setTimeout(function(){document.head.appendChild(l)},0)})();</script>
 <script src="ql-daily-lesson.js?v=2"></script>
 <script src="ql-focus.js?v=1"></script>
+<script>
+/* Completed rituals stay with the member: ?keep=1 opens the Practice tab (tools, trackers, check-ins) */
+(function(){var p=new URLSearchParams(location.search);if(p.get('keep')!=='1'||p.get('tool'))return;
+  setTimeout(function(){try{
+    var nav=(typeof show==='function')?show:go; nav('s-home'); switchJPTab('practice');
+    if(p.get('view')!=='progress'){var tb=document.getElementById('jpTabBar');if(tb&&tb.getBoundingClientRect().top>innerHeight*0.6)tb.scrollIntoView({behavior:'smooth',block:'start'});}
+    if(p.get('view')==='progress'){
+      if(document.getElementById('s-dash'))go('s-dash');
+      else if(document.getElementById('s-progress'))show('s-progress');
+      else if(typeof openProgressSummary==='function')openProgressSummary();
+    }
+  }catch(e){}},2100);
+})();
+</script>
 </body>
 </html>

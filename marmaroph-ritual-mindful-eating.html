@@ -3059,7 +3059,7 @@ function toggleSound(){
   fetch('https://www.marmaroph.com/_functions/memberDashboard?memberId='+mid)
     .then(function(r){return r.json()})
     .then(function(d){
-      if(!d.progress||!d.progress.subscriptionActive){
+      if(!d.progress||(!d.progress.subscriptionActive&&(d.progress.completedRituals||[]).indexOf('mindful-eating')===-1)){
         document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Montserrat,sans-serif;color:#fff;background:#044147;text-align:center;padding:20px"><div><h2 style="font-size:18px;font-weight:400;margin-bottom:12px">Subscription Required</h2><p style="font-size:13px;font-weight:300;opacity:.7;margin-bottom:20px">Your subscription is not active. Please subscribe to access this ritual.</p><a href="https://app.marmaroph.com" style="color:#9fd6eb;font-size:13px">Go to Members Area</a></div></div>';
       }
     })
@@ -5727,8 +5727,8 @@ var MM_FLAGS_KEY = 'mm_feature_flags';
 var MM_FLAGS = (function(){
   try {
     var stored = JSON.parse(localStorage.getItem(MM_FLAGS_KEY) || '{}');
-    return { journeyPractice: !!stored.journeyPractice };
-  } catch(e) { return { journeyPractice: false }; }
+    return { journeyPractice: !!stored.journeyPractice || /[?&]keep=1/.test(location.search) };
+  } catch(e) { return { journeyPractice: /[?&]keep=1/.test(location.search) }; }
 })();
 if (MM_FLAGS.journeyPractice) document.body.classList.add('mm-jp');
 
@@ -5770,6 +5770,20 @@ function openSistersCircle(){
   var u='https://app.marmaroph.com/?go=circle&ritual=mindful-eating'+(ev?'&ev='+ev:'');
   try{window.top.location.href=u}catch(e){window.location.href=u}
 }
+</script>
+<script>
+/* Completed rituals stay with the member: ?keep=1 opens the Practice tab (tools, trackers, check-ins) */
+(function(){var p=new URLSearchParams(location.search);if(p.get('keep')!=='1'||p.get('tool'))return;
+  setTimeout(function(){try{
+    var nav=(typeof show==='function')?show:go; nav('s-home'); switchJPTab('practice');
+    if(p.get('view')!=='progress'){var tb=document.getElementById('jpTabBar');if(tb&&tb.getBoundingClientRect().top>innerHeight*0.6)tb.scrollIntoView({behavior:'smooth',block:'start'});}
+    if(p.get('view')==='progress'){
+      if(document.getElementById('s-dash'))go('s-dash');
+      else if(document.getElementById('s-progress'))show('s-progress');
+      else if(typeof openProgressSummary==='function')openProgressSummary();
+    }
+  }catch(e){}},2100);
+})();
 </script>
 </body>
 </html>
