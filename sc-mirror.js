@@ -47,17 +47,19 @@
     '.mi-cell .w{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);line-height:1.4}' +
     '.mi-cell .v{font-family:"Cormorant Garamond",serif;font-size:30px;color:#fff;line-height:1.1;margin-top:4px}.mi-cell .n{font-size:11px;color:rgba(255,255,255,.7)}' +
     '.mi-match{margin-top:10px;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.6;color:rgba(255,255,255,.8);background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.22)}' +
-    '.mi-pin{margin:14px 18px 0;padding:14px 16px;border-radius:18px;border:1px solid rgba(230,185,143,.3);background:linear-gradient(135deg,rgba(243,217,164,.1),rgba(232,154,184,.06));cursor:pointer;display:flex;align-items:center;gap:12px}' +
+    '.mi-pin{margin:10px 18px 0;padding:14px 16px;border-radius:18px;border:1px solid rgba(230,185,143,.3);background:linear-gradient(135deg,rgba(243,217,164,.1),rgba(232,154,184,.06));cursor:pointer;display:flex;align-items:center;gap:12px}' +
     '.mi-pin .p{flex:1;text-align:center}.mi-pin .p b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;color:#fff;font-weight:500}.mi-pin .p span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}' +
     '.mi-pin .x{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:20px}' +
-    '.mi-invite{margin:14px 18px 0;padding:18px;border-radius:20px;border:1px solid rgba(230,185,143,.35);background:radial-gradient(circle at 20% 0%,rgba(243,217,164,.14),rgba(60,12,40,.35));text-align:center}' +
+    '.mi-part{display:flex;align-items:center;gap:12px;margin:22px 18px 0}.mi-pn{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--gold);border:1.5px solid rgba(230,185,143,.55)}.mi-pn.ok{background:var(--gold);color:#2a0717}' +
+    '.mi-pt{font-family:"Cormorant Garamond",serif;font-size:21px;color:#fff;line-height:1.1}.mi-ps{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:3px}' +
+    '.mi-invite{margin:10px 18px 0;padding:18px;border-radius:20px;border:1px solid rgba(230,185,143,.35);background:radial-gradient(circle at 20% 0%,rgba(243,217,164,.14),rgba(60,12,40,.35));text-align:center}' +
     '.mi-steps{display:flex;justify-content:center;gap:18px;margin:12px 0 2px}.mi-steps div{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}.mi-steps i{display:block;width:26px;height:26px;margin:0 auto 4px;border-radius:50%;border:1.5px solid rgba(230,185,143,.5);line-height:23px;font-style:normal;color:var(--gold);font-size:12px}.mi-steps .ok i{background:var(--gold);color:#2a0717}';
   document.head.appendChild(st);
 
   /* screen */
   var sec = document.createElement('section');
   sec.className = 'screen'; sec.id = 's-mirror';
-  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="miBack()">← The Pillow Game</span><span class="stage-count">4 / 5</span></div><div class="mi-wrap" id="miBody"></div>';
+  sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="miBack()">← Know Each Other</span><span class="stage-count">4 / 5</span></div><div class="mi-wrap" id="miBody"></div>';
   document.body.appendChild(sec);
 
   var F = { who: 'a', step: 'intro', tri: null, open: null, self: null };
@@ -125,8 +127,8 @@
   window.miStartB = function () { F = { who: 'b', step: 'intro', tri: null, open: null, self: null }; miTri(); };
   function waiting() {
     show('s-mirror');
-    body('<div style="text-align:center;font-size:40px;margin-top:30px">✦</div><div class="mi-title">Sealed</div><p class="mi-sub">Your answers are hidden until ' + esc(names().b) + ' finishes on their phone. You\'ll see all four answers here, and above the Pillow Game.</p>' +
-      '<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="goStep(4)">Back to the Pillow Game</button>');
+    body('<div style="text-align:center;font-size:40px;margin-top:30px">✦</div><div class="mi-title">Sealed</div><p class="mi-sub">Your answers are hidden until ' + esc(names().b) + ' finishes on their phone. You\'ll see all four answers here, and in Part 1 of Know Each Other.</p>' +
+      '<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="goStep(4)">Back to Know Each Other</button>');
   }
   function reveal() {
     show('s-mirror');
@@ -144,7 +146,7 @@
       var t = T[x[1]], nm = n[x[0]];
       h += '<div class="glass-card" style="margin:12px 0 0;padding:16px 18px"><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700">How to love ' + esc(nm) + '</div><div style="font-family:Cormorant Garamond,serif;font-size:20px;color:#fff;margin-top:4px">' + x[1] + ' · ' + t.n + '</div><p style="font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.72);margin-top:6px">' + t.love + '</p></div>';
     });
-    h += '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="goStep(4)">To the Pillow Game ✦</button>' +
+    h += '<button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="goStep(4)">Continue to Part 2: the card game ✦</button>' +
       '<button class="btn btn-ghost" style="width:100%;margin-top:8px;font-size:11px" onclick="miRedo()">We\'ve changed our minds: do it again</button>';
     body(h);
   }
@@ -160,19 +162,23 @@
       h = '<div class="mi-pin" id="miCard" onclick="miOpen()"><div class="p"><span>' + esc(n.a) + '</span><b>' + m.a.self + ' · ' + T[m.a.self].n.replace('The ', '') + '</b><span style="text-transform:none;letter-spacing:0">' + esc(n.b) + ' sees ' + m.b.guess + '</span></div><div class="x">&amp;</div><div class="p"><span>' + esc(n.b) + '</span><b>' + m.b.self + ' · ' + T[m.b.self].n.replace('The ', '') + '</b><span style="text-transform:none;letter-spacing:0">' + esc(n.a) + ' sees ' + m.a.guess + '</span></div></div>';
     } else {
       var ad = !!(m.a && m.a.self), bd = !!(m.b && m.b.self);
-      h = '<div class="mi-invite" id="miCard"><div style="font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700">First, once · Who you are</div>' +
+      h = '<div class="mi-invite" id="miCard">' +
         '<div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:24px;color:#fff;margin-top:6px">Find your type, alone</div>' +
         '<p style="font-size:12px;color:rgba(255,255,255,.62);line-height:1.6;margin-top:6px">Each of you chooses your Enneagram type and guesses the other\'s. Then you see how you see each other.</p>' +
         '<div class="mi-steps"><div class="' + (ad ? 'ok' : '') + '"><i>' + (ad ? '✓' : '1') + '</i>' + esc(n.a) + '</div><div class="' + (bd ? 'ok' : '') + '"><i>' + (bd ? '✓' : '2') + '</i>' + esc(n.b) + '</div><div><i>✦</i>Reveal</div></div>' +
         '<button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="miOpen()">' + (ad && !twoPhones() ? 'Hand over to ' + esc(n.b) : ad ? 'Waiting for ' + esc(n.b) : 'Start alone') + '</button></div>';
     }
-    gc.insertAdjacentHTML('beforebegin', h);
-    var sub = s4.querySelector('.sec-title-sub'); if (sub && /three cards/.test(sub.textContent)) sub.textContent = 'who you are · love languages · one card a night';
+    var done = bothDone(g);
+    var part = function (num, title, sub, ok) { return '<div class="mi-part"><span class="mi-pn' + (ok ? ' ok' : '') + '">' + (ok ? '✓' : num) + '</span><div><div class="mi-pt">Part ' + num + ' · ' + title + '</div><div class="mi-ps">' + sub + '</div></div></div>'; };
+    ['miP1', 'miP2', 'miP2note'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); });
+    gc.insertAdjacentHTML('beforebegin', '<div id="miP1">' + part(1, 'Who you are', 'Your Enneagram types · alone · only once', done) + '</div>' + h + '<div id="miP2">' + part(2, 'The card game', 'The Pillow Game · one card a night, two papers', false) + '</div>');
+    if (!done) gc.insertAdjacentHTML('afterbegin', '<div id="miP2note" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px">Best after Part 1</div>');
+    var sub = s4.querySelector('.sec-title-sub'); if (sub && /three cards|one card a night/.test(sub.textContent)) sub.textContent = 'two parts · who you are · the card game';
     gc.querySelectorAll('p').forEach(function (p) {
       if (/^Then, every night/.test(p.textContent)) p.innerHTML = 'Then, every night: one card, two papers. Each of you writes your answer, you scan it, and you read them to each other holding hands.';
     });
     gc.querySelectorAll('p').forEach(function (p) {
-      if (/each of you discovers your/.test(p.textContent)) p.innerHTML = 'On your first night, each of you discovers your <b style="color:#fff">love language</b> (after Dr. Gary Chapman\'s <i>The 5 Love Languages</i>). Your Enneagram types come from <b style="color:#fff">Who you are</b>, above.';
+      if (/each of you discovers your/.test(p.textContent)) p.innerHTML = 'On your first night, each of you discovers your <b style="color:#fff">love language</b> (after Dr. Gary Chapman\'s <i>The 5 Love Languages</i>). Your Enneagram types come from <b style="color:#fff">Part 1</b>, above.';
     });
     if (window.SCV) { var mc = gc.querySelector('.mini-cards'); if (mc && !mc.querySelector('svg')) { var ic = ['words', 'compass', 'touch'], cl = ['#e89ab8', '#c89be0', '#ff9fb0']; mc.querySelectorAll('span').forEach(function (sp, i) { sp.innerHTML = SCV.icon(ic[i] || 'heart', 22, cl[i] ? '#8a4a62' : '#8a4a62', 1.6); }); } }
     var gb = gc.querySelector('.btn-primary'); if (gb && /cards/.test(gb.textContent)) gb.textContent = 'Play tonight\'s card ✦';
