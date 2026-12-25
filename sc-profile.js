@@ -30,6 +30,15 @@
     '.pf-bar{height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin:18px 0 0;overflow:hidden}.pf-bar i{display:block;height:100%;background:linear-gradient(90deg,#f3d9a4,#e89ab8);transition:width .4s}' +
     '.pf-o{display:block;width:100%;text-align:left;margin-top:10px;padding:16px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:14px;cursor:pointer;transition:all .25s}' +
     '.pf-o.on{border-color:var(--gold);background:rgba(230,185,143,.14)}' +
+    '.cpf-prog{height:3px;border-radius:3px;background:rgba(255,255,255,.1);margin:12px 0 4px;overflow:hidden}.cpf-prog i{display:block;height:100%;background:linear-gradient(90deg,#f3d9a4,#e89ab8);transition:width .6s}' +
+    '.pfr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}.pfr:first-of-type{border-top:none}' +
+    '.pfr-n{width:28px;height:28px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:16px;color:var(--gold);border:1.5px solid rgba(230,185,143,.5)}.pfr.done .pfr-n{background:var(--gold);color:#2a0717;border-color:var(--gold)}' +
+    '.pfr-b{flex:1;min-width:0}.pfr-t{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.8)}' +
+    '.pfr-s{font-size:11px;color:rgba(255,255,255,.5);margin-top:3px}.pfr-a{margin-top:4px}.pfr-a b{display:block;font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:500;color:#fff;line-height:1.25}.pfr-a span{display:block;font-size:10.5px;color:rgba(255,255,255,.5);margin-top:2px}' +
+    '.pfr-btn{all:unset;cursor:pointer;flex:none;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);padding:9px 14px;border-radius:20px}.pfr-btn.ed{background:none;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.15);padding:7px 11px}' +
+    '.s4-sum{margin:14px 18px 0;padding:14px 16px;border-radius:18px;border:1px solid rgba(230,185,143,.25);background:linear-gradient(135deg,rgba(243,217,164,.08),rgba(232,154,184,.05))}' +
+    '.s4c{display:flex;align-items:center;gap:10px;margin-top:8px}.s4c span{display:block;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}.s4c b{display:block;font-family:"Cormorant Garamond",serif;font-size:16px;font-weight:500;color:#fff;line-height:1.2}.s4c i{font-style:italic;color:rgba(255,255,255,.4)}' +
+    '.s4g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.s4p{padding:10px;border-radius:12px;background:rgba(255,255,255,.04)}.s4n{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700}' +
     '.s4-prof{margin:12px 18px 0;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);display:flex;align-items:center;gap:10px;cursor:pointer}' +
     '.s4-prof b{font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:500;color:#fff}.s4-prof span{font-size:10.5px;color:rgba(255,255,255,.55)}';
   document.head.appendChild(css);
@@ -82,45 +91,71 @@
       '<button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="pfBack()">Save</button>');
   }
 
-  /* Main screen card */
+  /* ── Our profile: the three set-up quizzes, on the main screen ── */
+  var LN = { words: 'Words', time: 'Quality Time', gifts: 'Gifts', service: 'Service', touch: 'Touch' };
+  function names() { var g = gs(); return { a: g.a || (typeof myName === 'function' && myName()) || 'You', b: g.b || 'Partner' }; }
+  function status() {
+    var g = gs(), m = g.mirror || {}, l = g.lang || {};
+    var linked = false; try { linked = !!(window._cpState && window._cpState.joined); } catch (e) {}
+    return {
+      stage: !!(g.stage && STAGES[g.stage.l]),
+      who: !!(m.a && m.a.self && m.b && m.b.self), whoA: !!(m.a && m.a.self), whoB: !!(m.b && m.b.self),
+      lang: !!(l.a && l.a.p && l.b && l.b.p), langA: !!(l.a && l.a.p), langB: !!(l.b && l.b.p), linked: linked
+    };
+  }
+  window.pfLang = function () {
+    openTool('game', 'Love languages');
+    var fr = document.getElementById('toolFrame'); if (fr) fr.src = TOOL_URLS.game + (TOOL_URLS.game.indexOf('?') > -1 ? '&' : '?') + 'profile=lang';
+  };
+  function row(n, done, title, sub, answer, btn, onclick, ico) {
+    return '<div class="pfr' + (done ? ' done' : '') + '"><div class="pfr-n">' + (done ? '✓' : n) + '</div><div class="pfr-b">' +
+      '<div class="pfr-t">' + ic(ico, 15, done ? '#f3d9a4' : 'rgba(255,255,255,.55)') + title + '</div>' +
+      (done ? '<div class="pfr-a">' + answer + '</div>' : '<div class="pfr-s">' + sub + '</div>') + '</div>' +
+      '<button class="pfr-btn' + (done ? ' ed' : '') + '" onclick="' + onclick + '">' + (done ? 'Edit' : btn) + '</button></div>';
+  }
   function homeCard() {
     var host = document.getElementById('coupleCardHome'); if (!host) return;
     var old = document.getElementById('cpfHome'); if (old) old.remove();
-    var g = gs(), st = g.stage, h;
-    if (!st || !STAGES[st.l]) {
-      h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Our couple profile</div>' +
-        '<div class="cpf-t">Start here, together</div>' +
-        '<p class="cpf-s">Three quick questions about where you are as a couple. The games in this ritual are built on your answers.</p>' +
-        '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfOpen()">Fill our profile</button></div>';
-    } else {
-      var S = STAGES[st.l];
-      h = '<div class="cpf" id="cpfHome"><button class="cpf-edit" onclick="pfOpen()">' + ic('compass', 12, 'rgba(255,255,255,.55)') + 'Update</button>' +
-        '<div class="cpf-h">' + ic('closer', 16) + 'Our couple profile</div>' +
-        '<div class="cpf-stage"><div class="cpf-badge">' + ic(ICO[st.l], 30, S.c) + '</div><div><div style="font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)">Your stage</div>' +
-        '<div class="cpf-t" style="margin-top:2px">' + S.n + (st.home === 'ld' ? ' · long distance' : '') + '</div></div></div>' +
-        '<div class="cpf-chips">' + ansText(st).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
-        '<div class="cpf-path">' + [1, 2, 3, 4].map(function (l) { return '<div class="' + (l <= st.l ? 'on' : '') + '"></div>'; }).join('') + '</div>' +
-        '<div class="cpf-pl">' + [1, 2, 3, 4].map(function (l) { return l === st.l ? '<b>' + STAGES[l].n + '</b>' : '<span>' + STAGES[l].n + '</span>'; }).join('') + '</div>' +
-        '<p class="cpf-s" style="margin-top:10px">Your cards, questions and reflections are chosen for this stage.</p></div>';
-    }
+    var g = gs(), st = status(), n = names(), cnt = (st.stage ? 1 : 0) + (st.who ? 1 : 0) + (st.lang ? 1 : 0);
+    var m = g.mirror || {}, l = g.lang || {}, T = window.SC_TYPES || {};
+    var stageAns = st.stage ? '<b>' + STAGES[g.stage.l].n + '</b><span>' + esc(ansText(g.stage).join(' · ')) + '</span>' : '';
+    var whoAns = st.who ? '<b>' + esc(n.a) + ' ' + m.a.self + ' · ' + (T[m.a.self] ? T[m.a.self].n.replace('The ', '') : '') + '</b><b>' + esc(n.b) + ' ' + m.b.self + ' · ' + (T[m.b.self] ? T[m.b.self].n.replace('The ', '') : '') + '</b><span>' + esc(n.b) + ' sees ' + esc(n.a) + ' as ' + m.b.guess + ' · ' + esc(n.a) + ' sees ' + esc(n.b) + ' as ' + m.a.guess + '</span>' : '';
+    var whoSub = 'Each of you, alone, once' + (st.whoA || st.whoB ? ' · ' + (st.whoA ? esc(n.a) + ' ✓ ' : '') + (st.whoB ? esc(n.b) + ' ✓' : '') : '');
+    var langAns = st.lang ? '<b>' + esc(n.a) + ': ' + LN[l.a.p] + '</b><b>' + esc(n.b) + ': ' + LN[l.b.p] + '</b><span>Second: ' + LN[l.a.s] + ' · ' + LN[l.b.s] + '</span>' : '';
+    var langSub = '10 quick choices each' + (st.langA || st.langB ? ' · ' + (st.langA ? esc(n.a) + ' ✓ ' : '') + (st.langB ? esc(n.b) + ' ✓' : '') : '');
+    var h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Our profile' + '<span style="margin-left:auto;color:rgba(255,255,255,.5);letter-spacing:.12em">' + cnt + ' of 3</span></div>' +
+      '<div class="cpf-t">' + (cnt === 3 ? esc(n.a) + ' &amp; ' + esc(n.b) : 'The base for every game') + '</div>' +
+      (cnt < 3 ? '<p class="cpf-s">Answer these once. Every card, question and reflection in this ritual is built on them.</p>' : '<p class="cpf-s">Every game in this ritual is built on these answers.</p>') +
+      '<div class="cpf-prog"><i style="width:' + (cnt / 3 * 100) + '%"></i></div>' +
+      row(1, st.stage, 'Couple profile', 'Together · 3 questions', stageAns, 'Start', 'pfOpen()', st.stage ? ICO[g.stage.l] : 'home') +
+      row(2, st.who, 'Who you are', whoSub, whoAns, st.whoA && !st.linked ? 'Continue' : 'Start', 'miOpen()', 'compass') +
+      row(3, st.lang, 'Love languages', langSub, langAns, 'Start', 'pfLang()', 'heart') +
+      '</div>';
     host.insertAdjacentHTML('beforebegin', h);
   }
-  /* Stage 4: small summary strip above Part 1 */
+  /* Stage 4: the answers, read-only, above the card game */
   function s4Strip() {
     var s4 = document.getElementById('s-r4'); if (!s4) return;
     var old = document.getElementById('s4Prof'); if (old) old.remove();
-    var st = gs().stage, anchor = document.getElementById('miP1') || s4.querySelector('.game-card'); if (!anchor) return;
-    var h = st && STAGES[st.l]
-      ? '<div class="s4-prof" id="s4Prof" onclick="pfOpen(\'s4\')">' + ic(ICO[st.l], 22, STAGES[st.l].c) + '<div style="flex:1"><b>' + STAGES[st.l].n + '</b><br><span>' + esc(ansText(st).join(' · ')) + '</span></div>' + ic('compass', 14, 'rgba(255,255,255,.4)') + '</div>'
-      : '<div class="s4-prof" id="s4Prof" onclick="pfOpen(\'s4\')">' + ic('closer', 22) + '<div style="flex:1"><b>Fill your couple profile first</b><br><span>Three questions that shape every game</span></div></div>';
-    anchor.insertAdjacentHTML('beforebegin', h);
+    var gc = s4.querySelector('.game-card'); if (!gc) return;
+    var g = gs(), st = status(), n = names(), m = g.mirror || {}, l = g.lang || {}, T = window.SC_TYPES || {};
+    var cell = function (ico, k, v) { return '<div class="s4c">' + ic(ico, 18) + '<div><span>' + k + '</span><b>' + v + '</b></div></div>'; };
+    var h = '<div class="s4-sum" id="s4Prof"><div class="cpf-h" style="margin-bottom:8px">' + ic('closer', 14) + 'Your profile<button class="cpf-edit" style="position:static;margin-left:auto" onclick="pfHome()">Edit</button></div>' +
+      cell(st.stage ? ICO[g.stage.l] : 'home', 'Stage', st.stage ? STAGES[g.stage.l].n + (g.stage.home === 'ld' ? ' · long distance' : '') : '<i>not yet</i>') +
+      '<div class="s4g">' +
+      '<div class="s4p"><div class="s4n">' + esc(n.a) + '</div>' + cell('compass', 'Type', st.whoA ? m.a.self + ' · ' + (T[m.a.self] ? T[m.a.self].n.replace('The ', '') : '') : '<i>not yet</i>') + cell('heart', 'Love language', st.langA ? LN[l.a.p] : '<i>not yet</i>') + '</div>' +
+      '<div class="s4p"><div class="s4n">' + esc(n.b) + '</div>' + cell('compass', 'Type', st.whoB ? m.b.self + ' · ' + (T[m.b.self] ? T[m.b.self].n.replace('The ', '') : '') : '<i>not yet</i>') + cell('heart', 'Love language', st.langB ? LN[l.b.p] : '<i>not yet</i>') + '</div>' +
+      '</div>' + ((st.stage && st.who && st.lang) ? '' : '<button class="btn btn-ghost" style="width:100%;margin-top:10px;font-size:10.5px;padding:10px" onclick="pfHome()">Finish our profile on the main screen</button>') + '</div>';
+    gc.insertAdjacentHTML('beforebegin', h);
   }
+  window.pfHome = function () { show('s-home'); try { renderHome(); } catch (e) {} setTimeout(function () { var c = document.getElementById('cpfHome'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120); };
   if (typeof renderHome === 'function') { var _rh = renderHome; renderHome = function () { var r = _rh.apply(this, arguments); try { homeCard(); } catch (e) {} return r; }; }
   if (typeof goStep === 'function') { var _gs = goStep; goStep = function (n) { var r = _gs.apply(this, arguments); if (n === 4) { try { s4Strip(); } catch (e) {} } return r; }; }
   /* The game asks for the profile here instead of inside the game. */
   window.addEventListener('message', function (e) {
     if (!e.data) return;
     if (e.data.type === 'scNeedProfile') { try { closeTool(); } catch (x) {} pfOpen(); }
+    if (e.data.type === 'scLangDone') { try { closeTool(); } catch (x) {} setTimeout(function () { try { syncNow(); } catch (x) {} pfHome(); }, 300); }
     if (e.data.type === 'scStage') setTimeout(function () { try { homeCard(); s4Strip(); } catch (x) {} }, 200);
   });
   try { if (document.getElementById('s-home').classList.contains('active')) homeCard(); } catch (e) {}

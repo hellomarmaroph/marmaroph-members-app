@@ -556,3 +556,19 @@ if (window.SCV) {
     });
   };
 }
+
+/* Opened from the ritual's profile (?profile=lang): run only the love-language quiz, then hand back. */
+(function () {
+  var mode = /[?&]profile=lang\b/.test(location.search);
+  if (!mode) return;
+  var _n = nextProfileStep;
+  nextProfileStep = function () {
+    var L = linked();
+    if (!G.a || !G.b) return _n();
+    if (!G.lang.a && !G.skipA) return startQuiz('a');
+    if (!L && !G.lang.b && !G.skipB) return startQuiz('b');
+    try { parent.postMessage({ type: 'scLangDone', lang: G.lang }, '*'); } catch (e) {}
+  };
+  if (G.lang && G.lang.a) { G.lang.a = null; G.skipA = false; }
+  if (G.lang && G.lang.b && !linked()) { G.lang.b = null; G.skipB = false; }
+})();
