@@ -326,6 +326,10 @@
     '.nt-spice i{flex:none;width:44px;height:26px;border-radius:26px;background:rgba(255,255,255,.14);position:relative;transition:background .3s}' +
     '.nt-spice i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .3s}' +
     '.nt-spice i.on{background:#ff7a8a}.nt-spice i.on:after{transform:translateX(18px)}' +
+    '#wQ.wq{margin:6px 0 0}' +
+    '.nt-card{height:300px;max-width:340px;margin-top:12px}' +
+    '.nt-card .front .fq{font-size:25px}' +
+    '.nt-card .back svg{max-width:150px;height:auto}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
     '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
     '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
@@ -481,6 +485,19 @@
     var bar = NL.map(function (x, i) { return '<i class="' + (i < NI ? 'on' : i === NI ? 'cur' : '') + '"></i>'; }).join('');
     document.getElementById('turnDots3').innerHTML = '<div class="nt-bar" style="margin:0">' + bar + '</div>';
     document.getElementById('wDeck').innerHTML = '<span style="color:' + t.c + ';display:inline-flex;align-items:center;gap:6px">' + ic(t.ic, 14, t.c) + 'Question ' + (NI + 1) + ' of ' + NL.length + ' · ' + esc(t.n || '') + '</span>';
+    var wq = document.getElementById('wQ');
+    if (wq && wq.dataset.id !== W.id) {
+      wq.dataset.id = W.id;
+      wq.innerHTML = '<div class="stage nt-card"><div class="card" id="ntCard"><div class="face back">' + (typeof pillowsSVG === 'function' ? pillowsSVG(140) : '') + '<div class="bm">Sacred Connection</div><div class="bs">tap to turn the card</div></div>' +
+        '<div class="face front"><div class="fdeck"><i style="background:' + t.c + '"></i><span style="color:#8a4a62;display:inline-flex;align-items:center;gap:6px">' + ic(t.ic, 13, '#8a4a62') + esc(t.n || '') + (q.deep ? ' · deep' : '') + '</span></div>' +
+        '<div class="fq">' + esc(W.q) + '</div><div class="ffor">' + (W.mood ? 'Tap a number · then a few words' : 'Both answer · no peeking') + '</div><div class="fnum">' + (NI + 1) + ' / ' + NL.length + '</div>' +
+        '<div class="orn" style="background:linear-gradient(90deg,' + t.c + ',#e6b98f)"></div></div></div></div>';
+      var cd = document.getElementById('ntCard');
+      var seen = (window.__ntSeen = window.__ntSeen || {});
+      if (seen[W.id] || W.a || W.b) cd.classList.add('flip');
+      else { cd.onclick = function () { cd.classList.add('flip'); }; setTimeout(function () { cd.classList.add('flip'); }, 650); }
+      seen[W.id] = 1;
+    }
     var how = document.getElementById('wHow');
     if (how) how.innerHTML = '<ol class="steps"><li>Answer on your own, no peeking. Honest, not perfect.</li><li>Type it, or write on paper and snap a photo.</li><li>Both answers open together. Read them out loud, holding hands.</li></ol>';
     document.getElementById('wDone').style.display = 'none';
