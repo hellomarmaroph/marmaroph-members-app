@@ -81,6 +81,7 @@
     '.pf-whos{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);font-size:11.5px;color:rgba(255,255,255,.7)}.pf-whos b{color:#fff;font-weight:600}.pf-whos button{all:unset;cursor:pointer;margin-left:auto;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#f3d9a4}' +
     '.pf-me{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(230,185,143,.25)}.pf-me b{display:block;font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:500;color:#fff}.pf-me span{font-size:10.5px;color:rgba(255,255,255,.5)}' +
     '.pf-ph{border-radius:50%;object-fit:cover;border:1.5px solid rgba(243,217,164,.6);flex:none}.pc-em{text-align:center;font-size:8.5px;color:rgba(255,255,255,.45);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pf-whos i{font-style:normal;color:rgba(255,255,255,.45);font-size:10px}' +
+    '.pc-lock{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:10px;color:rgba(255,255,255,.45)}.pc-wait{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:8.5px;letter-spacing:.08em;color:rgba(255,255,255,.45)}.pc-wait button{all:unset;cursor:pointer;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#f3d9a4;border:1px solid rgba(230,185,143,.45);border-radius:12px;padding:5px 9px}' +
     '.cc-restart{all:unset;cursor:pointer;display:block;width:100%;text-align:center;margin-top:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}.cc-restart:hover{color:#f3d9a4}' +
     '.cc-confirm{margin-top:10px;padding:14px;border-radius:14px;background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.25);text-align:center}.cc-confirm b{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:500;color:#fff}.cc-confirm p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.65);margin:6px 0 10px}' +
     '.cc-cbtn{display:flex;gap:8px}.cc-cbtn button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.15)}.cc-cbtn .ok{color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);border:none}' +
@@ -229,18 +230,31 @@
   }
   function personTile(w) {
     var g = gs(), st = status(), n = names(), m = (g.mirror || {})[w], l = (g.lang || {})[w], T = window.SC_TYPES || {}, nm = n[w];
-    var mine = w === 'a', canHere = mine || !st.linked;
+    var mine = w === 'a', canHere = mine;
     var typeRow = m && m.self ? '<div class="pc-row">' + ic('compass', 16) + '<div><span>Type</span><b>' + m.self + ' · ' + (T[m.self] ? T[m.self].n.replace('The ', '') : '') + '</b></div></div>'
-      : '<div class="pc-row pc-miss">' + ic('compass', 16, 'rgba(255,255,255,.35)') + '<div><span>Type</span>' + (canHere ? '<button onclick="event.stopPropagation();miOpen()">Find ' + (mine ? 'yours' : nm.split(' ')[0] + '\'s') + '</button>' : '<i>waiting for ' + esc(nm) + '</i>') + '</div></div>';
+      : '<div class="pc-row pc-miss">' + ic('compass', 16, 'rgba(255,255,255,.35)') + '<div><span>Type</span>' + (canHere ? '<button onclick="event.stopPropagation();miOpen()">Find yours</button>' : '<i class="pc-lock">' + ic('key', 11, 'rgba(255,255,255,.4)') + ' ' + esc(nm) + ' answers</i>') + '</div></div>';
     var langRow = l && l.p ? '<div class="pc-row">' + ic(LICO[l.p], 16) + '<div><span>Love language</span><b>' + LN[l.p] + '</b></div></div>'
-      : '<div class="pc-row pc-miss">' + ic('heart', 16, 'rgba(255,255,255,.35)') + '<div><span>Love language</span>' + (canHere ? '<button onclick="event.stopPropagation();pfLang()">Take the quiz</button>' : '<i>waiting for ' + esc(nm) + '</i>') + '</div></div>';
+      : '<div class="pc-row pc-miss">' + ic('heart', 16, 'rgba(255,255,255,.35)') + '<div><span>Love language</span>' + (canHere ? '<button onclick="event.stopPropagation();pfLang()">Take the quiz</button>' : '<i class="pc-lock">' + ic('key', 11, 'rgba(255,255,255,.4)') + ' ' + esc(nm) + ' answers</i>') + '</div></div>';
     var back = '<div class="pc-k">How to love ' + esc(nm) + '</div>' +
       (l && l.p ? '<p>' + ic(LICO[l.p], 13) + ' ' + LTIP[l.p] + '</p>' : '') +
       (m && m.self && T[m.self] ? '<p>' + ic('compass', 13) + ' ' + esc(T[m.self].love) + '</p>' : '') +
       (!(l && l.p) && !(m && m.self) ? '<p style="opacity:.6">Finish the quizzes to see this.</p>' : '');
-    return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-own">' + (mine ? 'You' : 'Partner') + '</div>' + (mine && memberMe() && memberMe().photo ? '<div style="display:flex;justify-content:center">' + meAvatar(38) + '</div>' : '<div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div>') + '<div class="pc-nm">' + esc(nm) + '</div>' + (mine && memberMe() && memberMe().email ? '<div class="pc-em">' + esc(memberMe().email) + '</div>' : '') + typeRow + langRow + '<div class="pc-hint">tap to flip</div></div><div class="pc-b">' + back + '</div></div></div>';
+    return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-own">' + (mine ? 'You' : 'Partner') + '</div>' + (mine && memberMe() && memberMe().photo ? '<div style="display:flex;justify-content:center">' + meAvatar(38) + '</div>' : '<div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div>') + '<div class="pc-nm">' + esc(nm) + '</div>' + (mine && memberMe() && memberMe().email ? '<div class="pc-em">' + esc(memberMe().email) + '</div>' : '') + typeRow + langRow + (!mine && (!(m && m.self) || !(l && l.p)) ? '<div class="pc-wait">' + (st.linked ? 'Waiting for ' + esc(nm) + '\'s answers' : '<button onclick="event.stopPropagation();pfInvite()">Invite ' + esc(nm.split(' ')[0]) + ' to answer</button>') + '</div>' : '<div class="pc-hint">tap to flip</div>') + '</div><div class="pc-b">' + back + '</div></div></div>';
   }
   function canRestart() { try { return (typeof daysDone === 'function' ? daysDone() : 0) <= 1; } catch (e) { return true; } }
+  window.pfInvite = function () {
+    try {
+      var c = typeof coupleGet === 'function' && coupleGet();
+      if (c) { shareInvite(); return; }
+      var nm = names().a;
+      cpost('coupleCreate', { ownerName: nm, memberId: typeof getMemberId === 'function' ? getMemberId() : '' }).then(function (r) {
+        coupleSet({ code: r.code, token: r.token, role: 'a', myName: nm });
+        try { renderCoupleCards(); syncNow(); } catch (e) {}
+        try { shareInvite(); } catch (e) { copyInvite(); }
+        homeCard();
+      }).catch(function () { if (typeof showToast === 'function') showToast('Could not create the invite. Check your connection.'); });
+    } catch (e) {}
+  };
   window.pfAskRestart = function () {
     var box = document.getElementById('pfRestart'); if (!box) return;
     var n = names(), st = status();
@@ -310,8 +324,8 @@
         '<div class="cpf-t">Three quizzes, answered once</div><p class="cpf-s">Your path, your cards, your questions and your reflections are all built on them.</p>' +
         '<div class="pf-plan">' +
         '<div><b>1</b><span>Couple profile</span><i>together · 6 questions</i></div>' +
-        '<div><b>2</b><span>Who you are</span><i>each alone · sealed</i></div>' +
-        '<div><b>3</b><span>Love languages</span><i>each · 10 choices</i></div></div>' +
+        '<div><b>2</b><span>Who you are</span><i>each on your own phone</i></div>' +
+        '<div><b>3</b><span>Love languages</span><i>each on your own phone</i></div></div>' +
         (realName(gs().a) && realName(gs().b) ? '<div class="pf-whos">' + (memberMe() ? meAvatar(26) : ic('closer', 14)) + '<span>You: <b>' + esc(n.a) + '</b>' + (memberMe() && memberMe().email ? ' <i>(' + esc(memberMe().email) + ')</i>' : '') + '<br>Partner: <b>' + esc(n.b) + '</b></span><button onclick="pfNames()">Change</button></div>' +
           '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfOpen()">Start with our couple profile</button>' :
           '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfNames()">First, who\'s who</button>') +

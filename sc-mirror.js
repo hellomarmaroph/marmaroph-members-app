@@ -72,7 +72,7 @@
     var g = M();
     if (bothDone(g)) return reveal();
     var mine = g.mirror.a && g.mirror.a.self;
-    if (mine && twoPhones()) return waiting();
+    if (mine) return waiting();
     F = { who: mine ? 'b' : 'a', step: 'intro', tri: null, open: null, self: null };
     show('s-mirror'); intro();
   };
@@ -131,7 +131,6 @@
     save(g);
     try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
     if (bothDone(g)) return reveal();
-    if (!twoPhones() && F.who === 'a') return handOver();
     waiting();
   };
   function handOver() {
@@ -142,8 +141,9 @@
   window.miStartB = function () { F = { who: 'b', step: 'intro', tri: null, open: null, self: null }; miTri(); };
   function waiting() {
     show('s-mirror');
-    body('<div style="text-align:center;font-size:40px;margin-top:30px">✦</div><div class="mi-title">Sealed</div><p class="mi-sub">Your answers are hidden until ' + esc(names().b) + ' finishes on their phone. You\'ll see all four answers here, and in Our profile.</p>' +
-      '<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="miHome()">Back to my ritual</button>');
+    body('<div style="text-align:center;font-size:40px;margin-top:30px">✦</div><div class="mi-title">Sealed</div><p class="mi-sub">Your answers are hidden until ' + esc(names().b) + ' answers on their own phone. Then you\'ll both see all four answers here and in Our profile.</p>' +
+      (twoPhones() ? '' : '<button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="pfInvite()">Invite ' + esc(names().b) + ' to answer on their phone</button>') +
+      '<button class="btn ' + (twoPhones() ? 'btn-primary' : 'btn-ghost') + '" style="width:100%;margin-top:10px" onclick="miHome()">Back to my ritual</button>');
   }
   function reveal() {
     show('s-mirror');
