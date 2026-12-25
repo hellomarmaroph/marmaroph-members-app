@@ -596,53 +596,59 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <div class="qc-phrase" id="qcPhrase"></div>
   <!-- tabs: one clear place for each thing -->
   <div class="ap-tabs" id="apTabs" role="tablist">
-    <button role="tab" data-t="goal" onclick="apTab('goal')"><i>✦</i>Goal</button>
-    <button role="tab" data-t="plan" onclick="apTab('plan')"><i>◈</i>Plan</button>
-    <button role="tab" data-t="month" onclick="apTab('month')"><i>☾</i>Month</button>
-    <button role="tab" data-t="spend" onclick="apTab('spend')"><i>＋</i>Spending</button>
+    <button role="tab" data-t="goal" onclick="apTab('goal')"><i>1</i>Goal</button>
+    <button role="tab" data-t="plan" onclick="apTab('plan')"><i>2</i>Income</button>
+    <button role="tab" data-t="spend" onclick="apTab('spend')"><i>3</i>Spending</button>
+    <button role="tab" data-t="month" onclick="apTab('month')"><i>4</i>Sort</button>
     <span class="ap-ink" id="apInk"></span>
   </div>
 
   <!-- 1 · MY GOAL -->
   <section class="ap-p" data-p="goal">
+    <div class="st-head" data-step="goal"></div>
     <div class="ns" id="northStar"></div>
-    <div class="ap-h"><div class="ap-n">Your 3 steps</div><div class="ap-s" id="apStepsSub"></div></div>
+    <div class="ap-h"><div class="ap-n" id="goalsTitle">Your goal</div><div class="ap-s" id="goalsSub"></div></div>
+    <div class="gl-sec" id="goalsBox"></div>
+    <div class="ap-h"><div class="ap-n">How you get there</div><div class="ap-s" id="apStepsSub"></div></div>
     <div class="ap-road" id="apRoad"></div>
     <div class="lv-path hide" id="lvPath"></div>
     <div id="levelUpBox"></div>
-    <div class="ap-h"><div class="ap-n">The path to your star</div><div class="ap-s">the must first, then your dreams</div></div>
-    <div class="gl-sec" id="goalsBox"></div>
+    <div class="ap-h"><div class="ap-n">Your money each month</div><div class="ap-s">what goes to your goal, from your real income and spending</div></div>
+    <div class="gl-sec" id="suggestBox"></div>
+    <div id="levelTools"></div>
+    <div class="st-next" data-step="goal"></div>
   </section>
 
   <!-- 2 · MY PLAN -->
   <section class="ap-p" data-p="plan">
-    <div class="ap-h"><div class="ap-n">Your income</div><div class="ap-s">your salary and every other source, after tax</div></div>
+    <div class="st-head" data-step="plan"></div>
+    <div class="ap-h"><div class="ap-n">Your income every month</div><div class="ap-s">your salary first, fixed or variable, after tax · then every other source</div></div>
     <div class="glass" id="incomeBox"></div>
     <div class="glass fb" id="rentCheck"></div>
-    <div class="ap-h"><div class="ap-n">Where your money goes</div><div class="ap-s">your suggested plan, from your real numbers</div></div>
-    <div class="gl-sec" id="suggestBox"></div>
-    <div id="levelTools"></div>
     <div class="ap-h"><div class="ap-n">Your numbers</div><div class="ap-s">income, spending and your level’s details · they set your dates and how long your ritual lasts</div></div>
     <div class="pl-wrap glass" id="planHere"></div>
+    <div class="st-next" data-step="plan"></div>
   </section>
 
   <!-- 3 · THIS MONTH -->
   <section class="ap-p" data-p="month">
+    <div class="st-head" data-step="month"></div>
     <div id="goalCard" class="hide"></div>
     <div id="reviewBanner"></div>
-    <div class="ap-h"><div class="ap-n">This month</div><div class="ap-s" id="monthLabel"></div></div>
+    <div class="ap-h"><div class="ap-n">Every expense in its category</div><div class="ap-s" id="monthLabel"></div></div>
     <div id="monthGrid"></div>
-    <div class="glass cd" id="cardDates"></div>
     <div class="glass" style="padding:14px 16px" id="monthShare"></div>
     <div class="glass cb" id="catBreak"></div>
     <div id="cutCard"></div>
     <div id="sortCta"></div>
     <div class="row-btns" style="margin-top:12px"><button class="btn btn-ghost" onclick="openReview(monthKey())">Month review</button></div>
+    <div class="st-next" data-step="month"></div>
   </section>
 
   <!-- 4 · SPENDING -->
   <section class="ap-p" data-p="spend">
-    <div class="ap-h"><div class="ap-n">Your daily spending</div><div class="ap-s">every purchase as it happens · your free money for the month</div></div>
+    <div class="st-head" data-step="spend"></div>
+    <div class="ap-h"><div class="ap-n"><span class="st-pill">Daily</span> Your wallet</div><div class="ap-s">every purchase as it happens · your free money for the month</div></div>
     <div class="glass fb" id="freeBar"></div>
     <div class="glass" style="padding:14px 16px;margin-bottom:14px" id="byMethod"></div>
     <div class="glass" id="walletBox"></div>
@@ -658,7 +664,10 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
 
     <div class="ap-h"><div class="ap-n">Daily list</div><div class="ap-s">tap a label to change it</div></div>
     <div id="txList"></div>
-    <div class="row-btns"><button class="btn btn-ghost" onclick="showView('v-import')">Monthly: import bank and credit card statements</button></div>
+    <div class="ap-h" style="margin-top:22px"><div class="ap-n"><span class="st-pill m">Monthly</span> Your statements</div><div class="ap-s">once a month: each credit card and your bank · they check your daily spending</div></div>
+    <div class="glass" id="stmtStatus"></div>
+    <div class="glass cd" id="cardDates"></div>
+    <div class="st-next" data-step="spend"></div>
   </section>
 
   <div class="row-btns" style="margin-top:18px"><button class="btn btn-ghost" onclick="retakeDiag()">Retake level check</button></div>
@@ -1852,25 +1861,33 @@ function initGlitterOverlay(){
   var openForm=null;
 
   window.renderGoals=function(){
-    var el=document.getElementById('goalsBox');if(!el||!Q)return;var G=goals(),h='',debt=lvDebt(),orig=Q.debts.reduce(function(s,d){return s+Math.max(+d.original||0,+d.balance||0)},0);
+    var el=document.getElementById('goalsBox');if(!el||!Q)return;var G=goals(),h='',L=Q.level||1,debt=totalDebt(),orig=Q.debts.reduce(function(s,d){return s+Math.max(+d.original||0,+d.balance||0)},0);
     var cs=cushionSaved(),ct=cushionTarget(),full=cushionFull();
-    h+='<div class="gl-k">'+(Q.level>=3?'Your foundation <span>· already built</span>':'Now <span>· the must</span>')+'</div>';
-    if(debt>0)h+='<div class="gl-c must">'+ring(orig?1-debt/orig:0)+'<div><div class="gl-n">Debt-free</div><div class="gl-s"><b>'+money(debt)+'</b> left of '+money(orig)+'</div></div><div class="gl-tag">LEVEL 1</div></div>';
-    if(Q.level>=3)h+='<div class="gl-c">'+ring(1,'#7ee0a0')+'<div><div class="gl-n">Your cushion</div><div class="gl-s">In place. Kept whole, never touched: it\u2019s what lets you dream.</div></div><div class="gl-tag ok">IN PLACE ✓</div></div>';
-    else if(Q.level<=1)h+='<div class="gl-c next">'+ring(ct?cs/ct:0,'#7ee0a0')+'<div><div class="gl-n">Your cushion</div><div class="gl-s">Your next star, once you are debt-free. Your 10% starts it now.</div></div><div class="gl-tag">NEXT</div></div>';
-    else h+='<div class="gl-c must">'+ring(ct?cs/ct:0,'#7ee0a0')+'<div><div class="gl-n">Your cushion</div><div class="gl-s">'+(Q.cushionMonths||6)+' months of salary: <b>'+money(cs)+'</b> of '+money(ct)+'</div></div><div class="gl-tag'+(full?' ok':'')+'">'+(full?'FULL ✓':'LEVEL 2')+'</div></div>';
-    ['medium','long'].forEach(function(term){
-      var lab=term==='medium'?'Your dreams <span>· 1 to 5 years</span>':(Q.level>=4?'Your freedom <span>· 5 years and more</span>':'Building equity <span>· 5 years and more</span>');
-      if(full||term==='medium')h+='<div class="gl-k">'+(full?lab:'Your dreams <span>· locked for now</span>')+'</div>';
-      if(!full){if(term==='medium')h+='<div class="gl-lock"><div class="lk">🔒</div><div>'+(Q.level<=1?'Your dreams unlock after debt-free and a full cushion. One weight at a time.':'Unlocks when your cushion of '+(Q.cushionMonths||6)+' months of salary is full. Safety first, then your dreams.')+'</div></div>';return}
-      G.filter(function(g){return g.term===term}).forEach(function(g){var p=g.target?(+g.saved||0)/g.target:0;
-        h+='<div class="gl-c">'+ring(p,term==='medium'?'#9fd6eb':'#b07ad6')+'<div><div class="gl-n">'+esc(g.name)+'</div><div class="gl-s"><b>'+money(g.target)+'</b> in '+g.years+' years · '+money(g.saved||0)+' saved</div></div><button class="gl-star'+(Q.northStar===g.id?' on':'')+'" onclick="setStar(\''+g.id+'\')" aria-label="Make this my north star">★</button><button class="gl-x" onclick="delGoal(\''+g.id+'\')" aria-label="Remove">×</button></div>'});
+    var T={1:['Your short-term goal','this year · kill the debt'],2:['Your short-term goal','a safe emergency fund · and, if you like, one medium goal'],3:['Your medium and long-term goals','a dream in 1 to 5 years · and wealth for 5 years and more'],4:['Your long-term goals','freedom for life · and the dreams on the way']}[L]||['Your goal',''];
+    var gt=document.getElementById('goalsTitle'),gs=document.getElementById('goalsSub');if(gt)gt.textContent=T[0];if(gs)gs.textContent=T[1];
+    function goalCards(term){var out='';G.filter(function(g){return g.term===term}).forEach(function(g){var p=g.target?(+g.saved||0)/g.target:0;
+        out+='<div class="gl-c">'+ring(p,term==='medium'?'#9fd6eb':'#b07ad6')+'<div><div class="gl-n">'+esc(g.name)+'</div><div class="gl-s"><b>'+money(g.target)+'</b> in '+g.years+' years · '+money(g.saved||0)+' saved</div></div><button class="gl-star'+(Q.northStar===g.id?' on':'')+'" onclick="setStar(\''+g.id+'\')" aria-label="Make this my north star">★</button><button class="gl-x" onclick="delGoal(\''+g.id+'\')" aria-label="Remove">×</button></div>'});
       if(openForm===term){var ideas=(term==='medium'?MED_IDEAS:LONG_IDEAS).map(function(x){return '<button type="button" onclick="document.getElementById(\'gfName\').value=this.textContent">'+x+'</button>'}).join('');
-        h+='<div class="gl-form"><div class="gl-ideas">'+ideas+'</div><label>Your goal</label><input class="finp" id="gfName" placeholder="Write your goal"><div class="rw"><div><label>It costs</label><input class="finp" id="gfAmt" type="number" inputmode="decimal" placeholder="30000"></div><div><label>Saved so far</label><input class="finp" id="gfSaved" type="number" inputmode="decimal" placeholder="0"></div></div>'+
+        out+='<div class="gl-form"><div class="gl-ideas">'+ideas+'</div><label>Your goal</label><input class="finp" id="gfName" placeholder="Write your goal"><div class="rw"><div><label>It costs</label><input class="finp" id="gfAmt" type="number" inputmode="decimal" placeholder="30000"></div><div><label>Saved so far</label><input class="finp" id="gfSaved" type="number" inputmode="decimal" placeholder="0"></div></div>'+
           '<label>In how many years</label><input class="finp" id="gfYears" type="number" inputmode="numeric" value="'+(term==='medium'?3:15)+'" min="'+(term==='medium'?1:5)+'" max="'+(term==='medium'?5:40)+'">'+
           '<div class="row-btns" style="margin:0"><button class="btn btn-ghost" onclick="closeGoalForm()">Cancel</button><button class="btn btn-primary" onclick="saveGoal(\''+term+'\')">Add goal</button></div></div>'}
-      else h+='<button class="gl-add" onclick="openGoalForm(\''+term+'\')">+ Add a '+(term==='medium'?'medium-term':'long-term')+' goal</button>';
-    });
+      else if(!(L===2&&term==='medium'&&G.some(function(g){return g.term==='medium'})))out+='<button class="gl-add" onclick="openGoalForm(\''+term+'\')">+ Add a '+(term==='medium'?'medium-term goal (1 to 5 years)':'long-term goal (5 years and more)')+'</button>';
+      return out}
+    if(L<=1){
+      if(!Q.debts.length)h+='<div class="gl-c must">'+ring(0)+'<div><div class="gl-n">Debt-free</div><div class="gl-s">List every debt: card, loan, buy-now-pay-later. Your plan gives you a debt-free date.</div></div><button class="gl-tag" style="border:none;cursor:pointer" onclick="apJump(\'goal\',\'levelTools\')">ADD ›</button></div>';
+      else if(debt>0)h+='<div class="gl-c must">'+ring(orig?1-debt/orig:0)+'<div><div class="gl-n">Debt-free</div><div class="gl-s"><b>'+money(debt)+'</b> left of '+money(orig)+(window._sp&&_sp.debt&&_sp.debt.d?' · free by <b>'+_sp.debt.d+'</b>':'')+'</div></div><div class="gl-tag">SHORT TERM</div></div>';
+      else h+='<div class="gl-c">'+ring(1,'#7ee0a0')+'<div><div class="gl-n">Debt-free ✦</div><div class="gl-s">Every bad debt is gone. Your next goal is your emergency fund.</div></div><div class="gl-tag ok">DONE ✓</div></div>';
+      h+='<div class="gl-lock"><div class="lk">✦</div><div>One goal at a time. After debt-free comes your emergency fund (Level 2), then your dreams (Level 3).</div></div>';
+    }else if(L===2){
+      h+='<div class="gl-k">Short term <span>· your emergency fund</span></div>';
+      h+='<div class="gl-c must">'+ring(ct?cs/ct:0,'#7ee0a0')+'<div><div class="gl-n">Emergency fund</div><div class="gl-s">'+(ct?(Q.cushionMonths||6)+' months of salary: <b>'+money(cs)+'</b> of '+money(ct):'Add your income (step 2) to set it: 6 months of salary')+'</div></div><div class="gl-tag'+(full?' ok':'')+'">'+(full?'FULL ✓':'SHORT TERM')+'</div></div>';
+      h+='<div class="gl-k">Optional <span>· one medium goal, 1 to 5 years</span></div>'+goalCards('medium');
+      h+='<div class="gl-lock"><div class="lk">✦</div><div>Your emergency fund comes first: most of your free money goes there, a smaller part to your medium goal. Long-term goals open at Level 3.</div></div>';
+    }else{
+      h+='<div class="gl-c" style="padding:10px 12px">'+ring(1,'#7ee0a0')+'<div><div class="gl-n" style="font-size:14px">Your foundation is built</div><div class="gl-s">Debt-free, emergency fund in place. Kept whole, never touched.</div></div></div>';
+      var order=L>=4?['long','medium']:['medium','long'];
+      order.forEach(function(term){h+='<div class="gl-k">'+(term==='medium'?'Medium term <span>· 1 to 5 years · your dream</span>':'Long term <span>· 5 years and more · '+(L>=4?'your freedom':'building wealth')+'</span>')+'</div>'+goalCards(term)});
+    }
     el.innerHTML=h;renderSuggest();renderNorthStar();
   };
   window.openGoalForm=function(t){openForm=t;renderGoals();var n=document.getElementById('gfName');if(n)n.focus()};
@@ -1896,8 +1913,9 @@ function initGlitterOverlay(){
       rows.push({key:'debt',m:s.ok?s.months:Infinity,n:'Debt-free',s:'all your debts, highest interest first',a:toDebt,d:s.ok?when(s.months):'raise the amount'});
       rows.push({key:'cushion',n:'Your cushion',s:'your 10% paid to you first',a:seg.cushion,d:'starts now'});
       note='Every month you are debt-free sooner. When the debt is gone, this money fills your cushion.';
-    }else if(!cushionFull()){seg.cushion=free;var cm=monthsTo(cushionSaved(),cushionTarget(),free,.035);
-      rows.push({key:'cushion',m:cm,n:'Your cushion',s:(Q.cushionMonths||6)+' months of salary in savings and term deposits',a:free,d:when(cm)});
+    }else if(!cushionFull()){var mg=goals().filter(function(g){return g.term==='medium'})[0],toMed=mg?Math.round(free*.2):0;seg.cushion=free-toMed;var cm=monthsTo(cushionSaved(),cushionTarget(),seg.cushion,.035);
+      rows.push({key:'cushion',m:cm,n:'Emergency fund',s:(Q.cushionMonths||6)+' months of salary in savings and term deposits',a:seg.cushion,d:when(cm)});
+      if(mg){seg.medium=toMed;var mm=monthsTo(+mg.saved||0,mg.target,toMed,.05);rows.push({key:mg.id,m:mm,n:mg.name,s:'your medium goal · 20% while you build your fund',a:toMed,d:when(mm)})}
       note='When your cushion is full, your medium and long-term goals unlock and your money starts to grow.';
     }else{var G=goals(),need=G.map(function(g){var r=g.term==='medium'?.05:.07;return{g:g,r:r,n:pmt(Math.max(0,g.target-(+g.saved||0)),r,g.years*12)}}),tot=need.reduce(function(s,x){return s+x.n},0);
       if(!G.length){el.innerHTML='<div class="sp-box"><div class="sp-in"><div>Free each month<b>'+money(free)+'</b></div><div style="text-align:right">Your cushion<b style="color:#7ee0a0">Full ✓</b></div></div><div class="sp-note" style="margin:0">Write your medium and long-term goals above, and your money is shared between them here.</div></div>';return}
@@ -1962,7 +1980,7 @@ function initGlitterOverlay(){
     if(n.key==='freedom'&&window._sp&&window._sp.equity){var e=window._sp.equity,mm=window._monthsTo(n.have,n.target,e.a,.07);sp={a:e.a,d:window._when(mm)}}
     var when=sp?(sp.d==='not yet'||sp.d==='raise the amount'?'<div class="ns-when">Not reachable at this pace<small>raise your monthly amount below</small></div>':'<div class="ns-when">✦ '+(sp.d==='starts now'?'Starting now':'Reached by '+sp.d)+'<small>'+money(sp.a)+' a month toward it</small></div>'):'';
     var eqr=(window._sp||{}).equity,eq=n.equity?'<div class="ns-eq"><span>✦ Beside it, building equity</span><b>'+money(investedTotal())+'</b> invested'+(eqr?' · '+money(eqr.a)+' a month':'')+'</div>':'';
-    var nxt=n.kind==='debt'?'Next star: your cushion':n.kind==='cushion'?'Next: your dreams and your equity unlock':'Tap ★ on any dream below to make it your north star';
+    var nxt=n.kind==='debt'?'Next star: your emergency fund':n.kind==='cushion'?'Next: your dreams and your equity unlock':'Tap ★ on any dream below to make it your north star';
     el.innerHTML='<canvas class="ns-sky"></canvas><div class="ns-k"><i>✦</i> Your north star</div><canvas class="ns-ring" id="nsRing" width="210" height="210"></canvas><div class="ns-t">'+esc(n.name)+'</div><div class="ns-a">'+n.label+'</div>'+when+eq+'<div class="ns-why">“'+WHY[n.kind]+'”</div><div class="ns-next">'+nxt+'</div>';
     sky(el);ring(p);var qp=document.getElementById('qcPct');if(qp)qp.textContent=Math.round(p*100)};
   function ring(p){var c=document.getElementById('nsRing');if(!c)return;var d=Math.min(3,window.devicePixelRatio||1);c.width=210*d;c.height=210*d;var x=c.getContext('2d');x.scale(d,d);var t0=performance.now();
@@ -2356,5 +2374,6 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
 <script src="ql-match.js?v=2"></script>
 <script src="ql-fx.js?v=2"></script>
 <script src="ql-focus.js?v=3"></script>
+<script src="ql-steps.js?v=1"></script>
 </body>
 </html>
