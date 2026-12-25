@@ -57,7 +57,7 @@ function readPdf(file){return new Promise(function(res,rej){if(typeof pdfjsLib==
 window.qlParsePdfPages=parse;
 
 window.parsePdfFile=function(file){setImportStatus('Reading every page of '+file.name+'…','');
-  readPdf(file).then(function(pages){var tx=parse(pages);
+  readPdf(file).then(function(pages){var tx=parse(pages);try{var all=pages.map(function(p){return lines([p]).map(function(r){return r.text}).join(' ')}).join(' ');window._pdfMeta=window._qlScan?_qlScan(all):null}catch(e){window._pdfMeta=null}
     var spend=tx.filter(function(t){return !t.credit});
     if(!spend.length){var text=pages.map(function(p){return lines([p]).map(function(r){return r.text}).join('\n')}).join('\n');if(window.processPdfText)return processPdfText(text);return setImportStatus('Could not find transactions in this PDF. Try the CSV version.','is-err')}
     importedExpenses=spend.map(function(t){return {desc:t.desc,amt:t.amt,dt:t.dt,fx:t.fx,cat:typeof guessCategory==='function'?guessCategory(t.desc):''}});
