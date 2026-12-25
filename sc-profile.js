@@ -191,10 +191,7 @@
       lang: !!(l.a && l.a.p && l.b && l.b.p), langA: !!(l.a && l.a.p), langB: !!(l.b && l.b.p), linked: linked
     };
   }
-  window.pfLang = function () {
-    openTool('game', 'Love languages');
-    var fr = document.getElementById('toolFrame'); if (fr) fr.src = TOOL_URLS.game + (TOOL_URLS.game.indexOf('?') > -1 ? '&' : '?') + 'profile=lang';
-  };
+  window.pfLang = function () { if (window.llOpen) return llOpen(); openTool('game', 'Love languages'); };
   function row(n, done, title, sub, answer, btn, onclick, ico) {
     return '<div class="pfr' + (done ? ' done' : '') + '"><div class="pfr-n">' + (done ? '✓' : n) + '</div><div class="pfr-b">' +
       '<div class="pfr-t">' + ic(ico, 15, done ? '#f3d9a4' : 'rgba(255,255,255,.55)') + title + '</div>' +
@@ -254,6 +251,7 @@
         '<div class="cc-prog"><i style="width:' + (cnt / 3 * 100) + '%"></i></div>' +
         '<div class="cc-people">' + personTile('a') + '<div class="cc-heart">' + ic('heart', 18, '#e89ab8') + '</div>' + personTile('b') + '</div>' +
         (st.who ? '<button class="cc-link" onclick="miOpen()">' + ic('compass', 13) + 'Open your mirror: how you see each other</button>' : '') +
+        ((g.lang && g.lang.a && g.lang.a.guess && g.lang.b && g.lang.b.guess) ? '<button class="cc-link" onclick="llOpen()">' + ic('heart', 13) + 'How you love each other: did you guess right?</button>' : '') +
         '<div class="cc-edit"><span>Edit</span><button onclick="pfOpen()">Couple profile</button><button onclick="miOpen()">Who you are</button><button onclick="pfLang()">Love languages</button></div>' +
         (c.by && c.by !== n.a ? '<div class="pf-done-hint">Couple profile filled by ' + esc(c.by) + '</div>' : '') +
         '</div>';
