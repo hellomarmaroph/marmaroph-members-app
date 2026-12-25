@@ -355,14 +355,14 @@ export async function post_coupleDiagnosis(request) {
     const r = await wixFetch('https://api.anthropic.com/v1/messages', {
       method: 'post',
       headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: AI_MODEL, max_tokens: 1600, system: DIAG_SYSTEM, messages: [{ role: 'user', content: [{ type: 'text', text: 'Their data (JSON):\n' + JSON.stringify(data) }] }] })
+      body: JSON.stringify({ model: AI_MODEL, max_tokens: 4000, system: DIAG_SYSTEM, messages: [{ role: 'user', content: [{ type: 'text', text: 'Their data (JSON):\n' + JSON.stringify(data) }] }] })
     });
     const j = await r.json();
-    if (!r.ok) throw new Error('ai ' + r.status);
+    if (!r.ok) throw new Error('ai ' + r.status + ' ' + ((j.error && j.error.message) || ''));
     const out = (j.content || []).map(c => c.text || '').join('');
     const m = out.match(/\{[\s\S]*\}/);
-    if (!m) throw new Error('ai bad reply');
-    const d = JSON.parse(m[0]);
+    if (!m) throw new Error('ai bad reply ' + (j.stop_reason || ''));
+    let d; try { d = JSON.parse(m[0]); } catch (pe) { throw new Error('ai json ' + (j.stop_reason || '')); }
     const fix = (arr, work) => (Array.isArray(arr) ? arr : []).slice(0, 5).map(x => ({ t: clean(x.t, 80), why: clean(x.why, 400), try: work ? clean(x.try, 240) : '', source: clean(x.source, 80) }));
     const res = { at: Date.now(), strengths: fix(d.strengths, false), work: fix(d.work, true), summary: clean(d.summary, 500), focus: clean(d.focus, 140), flag: clean(d.flag, 300), answers: answers.length };
     item.diagnosis = res;
