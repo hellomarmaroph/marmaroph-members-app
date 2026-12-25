@@ -622,7 +622,6 @@ footer{text-align:center;font-size:9px;letter-spacing:.2em;text-transform:upperc
   <!-- 2 · MY PLAN -->
   <section class="ap-p" data-p="plan">
     <div class="st-head" data-step="plan"></div>
-    <div class="ap-h"><div class="ap-n">Your income every month</div><div class="ap-s">your salary first, fixed or variable, after tax · then every other source</div></div>
     <div class="glass" id="incomeBox"></div>
     <div class="glass fb" id="rentCheck"></div>
     <div class="ap-h"><div class="ap-n">Your numbers</div><div class="ap-s">income, spending and your level’s details · they set your dates and how long your ritual lasts</div></div>
@@ -1875,7 +1874,7 @@ function initGlitterOverlay(){
       return out}
     if(L<=1){
       if(!Q.debts.length)h+='<div class="gl-c must">'+ring(0)+'<div><div class="gl-n">Debt-free</div><div class="gl-s">List every debt: card, loan, buy-now-pay-later. Your plan gives you a debt-free date.</div></div><button class="gl-tag" style="border:none;cursor:pointer" onclick="apJump(\'goal\',\'levelTools\')">ADD ›</button></div>';
-      else if(debt>0)h+='<div class="gl-c must">'+ring(orig?1-debt/orig:0)+'<div><div class="gl-n">Debt-free</div><div class="gl-s"><b>'+money(debt)+'</b> left of '+money(orig)+(window._sp&&_sp.debt&&_sp.debt.d?' · free by <b>'+_sp.debt.d+'</b>':'')+'</div></div><div class="gl-tag">SHORT TERM</div></div>';
+      else if(debt>0){if(gt)gt.textContent='One goal at a time';if(gs)gs.textContent='your north star above is your short-term goal'}
       else h+='<div class="gl-c">'+ring(1,'#7ee0a0')+'<div><div class="gl-n">Debt-free ✦</div><div class="gl-s">Every bad debt is gone. Your next goal is your emergency fund.</div></div><div class="gl-tag ok">DONE ✓</div></div>';
       h+='<div class="gl-lock"><div class="lk">✦</div><div>One goal at a time. After debt-free comes your emergency fund (Level 2), then your dreams (Level 3).</div></div>';
     }else if(L===2){
@@ -2374,6 +2373,6 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
 <script src="ql-match.js?v=2"></script>
 <script src="ql-fx.js?v=2"></script>
 <script src="ql-focus.js?v=3"></script>
-<script src="ql-steps.js?v=1"></script>
+<script src="ql-steps.js?v=2"></script>
 </body>
 </html>
