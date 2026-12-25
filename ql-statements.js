@@ -53,9 +53,9 @@ window.handleImportFile=function(input){var fs=[].slice.call(input.files||[]);in
   fs.forEach(function(f){var seen=(Q.stmts||[]).filter(function(x){return x.name===f.name&&x.size===f.size})[0];
     if(seen){batch.push({name:f.name,type:cur.type,pm:cur.pm,rows:[],err:'already imported on '+seen.on+' ('+seen.n+' purchases)',size:f.size});drawList();return}
     queue.push({file:f,type:cur.type,pm:cur.pm})});next()};
-function next(){if(busy||!queue.length){if(!busy)window._stCard=false;return}busy=queue.shift();window._stCard=busy.type==='credit';importedExpenses=[];processImportFile(busy.file)}
+function next(){window._pdfMeta=null;if(busy||!queue.length){if(!busy)window._stCard=false;return}busy=queue.shift();window._stCard=busy.type==='credit';importedExpenses=[];processImportFile(busy.file)}
 var _status=window.setImportStatus;window.setImportStatus=function(msg,cls){_status(msg,cls);if(busy&&cls==='is-err'){batch.push({name:busy.file.name,type:busy.type,pm:busy.pm,rows:[],err:msg});busy=null;drawList();next()}};
-window.renderImportPreview=function(){if(busy){batch.push({name:busy.file.name,size:busy.file.size,type:busy.type,pm:busy.pm,rows:(importedExpenses||[]).slice()});busy=null}
+window.renderImportPreview=function(){if(busy){batch.push({name:busy.file.name,size:busy.file.size,type:busy.type,pm:busy.pm,rows:(importedExpenses||[]).slice(),meta:/\.pdf$/i.test(busy.file.name)?window._pdfMeta:null});window._pdfMeta=null;busy=null}
   _status('','');drawList();next()};
 
 /* what to leave out so nothing counts twice */
@@ -112,10 +112,12 @@ window.importToSort=function(){var start=window.trackStart?trackStart():'',have=
       if(tracking){t.missed=true;missed.push(t)}else{t.baseline=true;baseline.push(t)}Q.tx.push(t);n++});
     if(cnt){ds.sort();names.push(st.name);Q.stmts=Q.stmts||[];Q.stmts.push({name:st.name,size:st.size,pm:st.pm,type:st.type,on:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),n:cnt,from:ds[0],to:ds[ds.length-1]})}});
   Q.stmts=(Q.stmts||[]).slice(-60);
+  /* each card statement updates its card: total due, minimum, statement and payment dates (the newest wins) */
+  var bills=[];batch.forEach(function(st){if(st.type!=='credit'||!st.pm||!st.meta||!window.setBill)return;var m=M().filter(function(x){return x.id===st.pm})[0];if(m&&setBill(m,st.meta))bills.push({name:m.name,b:m.lastBill})});
   /* logged in the same period on the same cards, but not on any statement: cash, another card, or not posted yet */
   var notOn=start&&to>=start?logged.filter(function(x){var t=x.t;return !x.used&&t.date>=from&&t.date<=to&&t.date>=start&&(!t.pm||pms[t.pm])}).map(function(x){return x.t}):[];
   sv();batch=[];queue=[];drawList();
-  if(window.qlMatchReport&&from)qlMatchReport({from:from,to:to,start:start,matched:matched,missed:missed,baseline:baseline,notOn:notOn,dup:dup,names:names});
+  if(window.qlMatchReport&&from)qlMatchReport({bills:bills,from:from,to:to,start:start,matched:matched,missed:missed,baseline:baseline,notOn:notOn,dup:dup,names:names});
   else{goHome();setTimeout(function(){if(window.apJump)apJump('spend','freeBar');toast(n+' purchases added ✦ Your plan and month are updated')},200)}};
 /* from the card form: open with this card's statements already loading */
 window.stImportFiles=function(fs,type,pm){showView('v-import');cur.type=type;cur.pm=pm;drawPick();fs.forEach(function(f){queue.push({file:f,type:type,pm:pm})});next();

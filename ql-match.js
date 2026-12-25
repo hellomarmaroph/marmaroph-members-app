@@ -38,6 +38,8 @@ function showReport(r){var v=document.getElementById('v-match');if(!v){v=documen
     if(a)h+='<div class="rc-sec"><h4 style="color:#f3ce78">＋ Missed · added now</h4>'+r.missed.map(function(t){return row(t)}).join('')+'</div>';
     if(n)h+='<div class="rc-sec"><h4 style="color:#9fc4ea">? Logged but not on this statement</h4><div class="subtext" style="font-size:10.5px;margin:0 0 4px">Usually cash, another card, or not posted yet. Tap the card on each purchase in Spending to set it.</div>'+r.notOn.map(function(t){return row(t)}).join('')+'</div>';
     if(r.matched.length)h+='<div class="rc-sec"><h4 style="color:#7ee0a0">✓ Matched</h4><div class="subtext" style="font-size:10.5px;margin:0 0 4px">Your categories and feelings are kept; the card is filled in.</div>'+r.matched.slice(0,30).map(function(t){return row(t)}).join('')+'</div>'}
+  (r.bills||[]).forEach(function(x){var b=x.b,d=function(v){return v?new Date(v.y<100?2000+v.y:v.y,v.m-1,v.d).toLocaleDateString('en-US',{month:'short',day:'numeric'}):''};
+    h+='<div class="fb-msg ok" style="margin-top:14px"><span>📄</span><div><b>'+E(x.name)+'</b>: statement total due <b>'+money(b.owed,true)+'</b>'+(b.dueDate?' by '+d(b.dueDate):'')+(b.min?' · minimum '+money(b.min,true):'')+'. Saved to your card: Card dates now shows this amount.</div></div>'});
   var uns=Q.tx.filter(function(t){return !t.type}).length;
   h+='<div class="row-btns" style="margin-top:18px">'+(uns?'<button class="btn btn-primary" onclick="rcSort()">Sort '+uns+' purchase'+(uns>1?'s':'')+' ✦</button>':'')+'<button class="btn btn-ghost" onclick="rcDone(\''+r.to.slice(0,7)+'\')">See them in Spending</button></div></div>';
   v.innerHTML=h;showView('v-match')}
