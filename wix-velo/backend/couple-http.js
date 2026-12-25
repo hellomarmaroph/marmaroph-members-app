@@ -120,6 +120,7 @@ export async function get_coupleState(request) {
       role, ownerName: item.ownerName, partnerName: item.partnerName || '',
       joined: !!item.partnerToken,
       mine: st[role] || {}, partner: st[other] || {},
+      live: (item.live && item.live[other]) || null,
       inbox, waiting
     });
   } catch (e) { return reply(serverError, { error: e.message }); }
@@ -152,6 +153,23 @@ export async function post_coupleSync(request) {
     if (role === 'b' && side.name) item.partnerName = clean(side.name, 30);
     await wixData.update(CL, item, Q);
     return reply(ok, { ok: true });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+// POST coupleLive {code, token, live:{on, night, i}} -> {ok}. Playing the same card on two phones.
+export async function post_coupleLive(request) {
+  try {
+    const b = await readBody(request);
+    const item = b && await findByCode(b.code);
+    if (!item) return reply(notFound, { error: 'not found' });
+    const role = roleOf(item, b.token);
+    if (!role) return reply(forbidden, { error: 'unauthorized' });
+    const l = b.live || {};
+    const live = item.live && typeof item.live === 'object' ? item.live : {};
+    live[role] = { on: !!l.on, night: clean(l.night, 10), i: Math.max(-1, Math.min(20, Number(l.i) || 0)), at: Date.now() };
+    item.live = live;
+    await wixData.update(CL, item, Q);
+    return reply(ok, { ok: true, partner: live[role === 'a' ? 'b' : 'a'] || null });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
 

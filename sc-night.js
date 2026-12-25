@@ -341,6 +341,16 @@
     '.nt-back.done{opacity:.85}' +
     '.nt-back.cur{animation:ntPulse 2.4s ease-in-out infinite}' +
     '@keyframes ntPulse{0%,100%{box-shadow:0 0 0 3px rgba(230,185,143,.12),0 10px 30px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 6px rgba(230,185,143,.22),0 10px 30px rgba(0,0,0,.3)}}' +
+    '.nt-live{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:14px;padding:14px 16px;border-radius:18px;border:1px solid rgba(230,185,143,.35);background:linear-gradient(135deg,rgba(230,185,143,.14),rgba(232,154,184,.08));color:#fff;font-family:inherit;cursor:pointer}' +
+    '.nt-live.go{border-color:var(--rose);background:linear-gradient(135deg,rgba(232,154,184,.3),rgba(230,185,143,.12));animation:ntPulse 2s ease-in-out infinite}' +
+    '.nt-live b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:500}.nt-live small{display:block;font-size:11px;line-height:1.5;color:rgba(255,255,255,.65);margin-top:2px}' +
+    '.nt-orbit{position:relative;width:44px;height:44px;flex:none;border-radius:50%;border:1px dashed rgba(230,185,143,.4);animation:ntSpin 6s linear infinite}' +
+    '.nt-orbit span{position:absolute;width:12px;height:12px;border-radius:50%;top:-6px;left:16px;background:#e6b98f;box-shadow:0 0 10px #e6b98f}' +
+    '.nt-orbit span+span{top:auto;bottom:-6px;background:#e89ab8;box-shadow:0 0 10px #e89ab8}' +
+    '.nt-orbit.idle{animation-duration:14s}' +
+    '@keyframes ntSpin{to{transform:rotate(360deg)}}' +
+    '.nt-pres{position:fixed;left:50%;top:10px;white-space:nowrap;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:rgba(30,6,20,.88);border:1px solid rgba(230,185,143,.35);color:#fff;font-size:11.5px;box-shadow:0 10px 30px rgba(0,0,0,.4);backdrop-filter:blur(8px)}' +
+    '.nt-pres i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}.nt-pres i.on{background:#9fd3c7;box-shadow:0 0 8px #9fd3c7}' +
     '.nt-sec{font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 8px;display:flex;align-items:center;gap:8px}' +
     '.nt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}' +
     '.nt-stats div{text-align:center;padding:14px 4px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}' +
@@ -412,6 +422,7 @@
     var h = inboxHTML();
     h += '<div class="nt-h">Tonight, <em>' + esc(G.a) + ' &amp; ' + esc(G.b) + '</em></div>';
     h += '<div style="text-align:center;margin-top:8px"><span class="nt-chip">' + (N.ci ? ic('candle', 14) + 'Weekly check-in' : ic('moon', 14) + 'Night ' + nightNo) + '</span></div>';
+    h += '<div id="ntLiveBox"></div>';
     if (N.ci) h += '<p class="sub">Once a week, instead of the usual questions: how you feel, what bothered you and what to change. Gently.</p>';
     if (!G.seenHow) {
       h += '<div class="nt-how"><div><b>1</b>Answer ' + list.length + ' questions on your own. Type it, or write on paper and snap it.</div><div><b>2</b>Both answers open together. Read them and talk.</div><div><b>3</b>Write a pillow note. It opens on their phone at 7:00.</div></div>';
@@ -656,6 +667,73 @@
     if (typeof drawConst === 'function') drawConst('constSvgR', true);
     setTimeout(function () { box.querySelectorAll('.nt-tb .tr i').forEach(function (i) { i.style.width = i.dataset.w + '%'; }); }, 60);
   };
+
+
+  /* ── Play together, live: same card on both phones at the same time ── */
+  var LV = { on: false, sent: null, partner: null, t: null, joinedAt: 0 };
+  function liveFresh(p) { return !!(p && p.on && p.night === today() && Date.now() - (p.at || 0) < 4 * 3600e3); }
+  function liveSend(i, on) {
+    var c = scgCouple(); if (!c) return;
+    var key = (on === false ? 'off' : 'on') + ':' + i; if (LV.sent === key) return; LV.sent = key;
+    scgPost('coupleLive', { code: c.code, token: c.token, live: { on: on !== false, night: today(), i: i } }).then(function (j) { if (j && j.partner) { LV.partner = j.partner; liveTick(); } }).catch(function () { LV.sent = null; });
+  }
+  function livePoll() {
+    var c = scgCouple(); if (!c || !COUP.joined) return;
+    scgGet('coupleState?code=' + encodeURIComponent(c.code) + '&token=' + encodeURIComponent(c.token)).then(function (j) {
+      INBOX = j; LV.partner = j.live || null; liveTick();
+    }).catch(function () {});
+    if (LV.on && document.getElementById('g-write').classList.contains('on')) pullAnswers();
+  }
+  function onScreen(id) { var e = document.getElementById(id); return e && e.classList.contains('on'); }
+  function liveTick() {
+    var p = liveFresh(LV.partner) ? LV.partner : null;
+    var bar = document.getElementById('ntLive');
+    if (onScreen('g-table') && document.getElementById('t-play').style.display !== 'none') {
+      renderLiveBox();
+      if (LV.on && p) { var N = tonight(); var start = Math.max(0, p.i || 0); if (start >= N.list.length) ntNote(); else ntOpen(start); }
+      return;
+    }
+    if (!LV.on) return;
+    if (onScreen('g-write')) {
+      paintPresence(p);
+      if (p && typeof p.i === 'number' && p.i > NI) { if (p.i >= NL.length) ntNote(); else ntOpen(p.i); }
+    }
+    if (onScreen('g-pnote')) paintPresence(p);
+  }
+  function paintPresence(p) {
+    var el = document.getElementById('ntPres');
+    if (!el) { el = document.createElement('div'); el.id = 'ntPres'; el.className = 'nt-pres'; document.body.appendChild(el); }
+    el.style.display = LV.on ? 'flex' : 'none';
+    el.innerHTML = p ? '<i class="on"></i>' + esc(G.b) + ' is here · same card' : '<i></i>Waiting for ' + esc(G.b) + '...';
+  }
+  window.renderLiveBox = function () {
+    var box = document.getElementById('ntLiveBox'); if (!box) return;
+    var p = liveFresh(LV.partner) ? LV.partner : null;
+    if (!COUP.joined) { box.innerHTML = ''; return; }
+    if (LV.on) {
+      box.innerHTML = '<div class="nt-live"><div class="nt-orbit"><span></span><span></span></div><div><b>Waiting for ' + esc(G.b) + '</b><small>When ' + esc(G.b) + ' taps Begin together, the first card opens on both phones.</small></div></div><button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="ntLiveStop()">Play on my own instead</button>';
+    } else if (p) {
+      box.innerHTML = '<button class="nt-live go" onclick="ntLiveStart()"><div class="nt-orbit"><span></span><span></span></div><div><b>' + esc(G.b) + ' is ready</b><small>Tap to begin together. You\'ll see each card at the same time.</small></div></button>';
+    } else {
+      box.innerHTML = '<button class="nt-live" onclick="ntLiveStart()"><div class="nt-orbit idle"><span></span><span></span></div><div><b>Begin together</b><small>Both phones show the same card at the same time, and move on together.</small></div></button>';
+    }
+  };
+  window.ntLiveStart = function () { LV.on = true; G.liveDay = today(); save(); liveSend(-1, true); renderLiveBox(); livePoll(); };
+  window.ntLiveStop = function () { LV.on = false; G.liveDay = ''; save(); liveSend(-1, false); var el = document.getElementById('ntPres'); if (el) el.style.display = 'none'; renderLiveBox(); };
+  if (G.liveDay === today()) LV.on = true;
+  var _open2 = ntOpen;
+  window.ntOpen = function (i) { _open2(i); if (LV.on) { liveSend(i, true); paintPresence(liveFresh(LV.partner) ? LV.partner : null); } };
+  ntOpen = window.ntOpen;
+  var _note2 = ntNote;
+  window.ntNote = function () { _note2(); if (LV.on) { liveSend(NL.length || 9, true); paintPresence(liveFresh(LV.partner) ? LV.partner : null); } };
+  ntNote = window.ntNote;
+  var _fin2 = ntFinish;
+  window.ntFinish = function (x) { _fin2(x); if (LV.on) ntLiveStop(); };
+  var _gt2 = goTable;
+  goTable = function () { _gt2(); var el = document.getElementById('ntPres'); if (el) el.style.display = 'none'; };
+  setInterval(function () { if (!document.hidden) livePoll(); }, 3500);
+  /* Faster reveal while waiting for the partner's answer */
+  setInterval(function () { if (!document.hidden && !LV.on && onScreen('g-write') && W && W.a && !W.b) pullAnswers(); }, 5000);
 
   /* Done screen keeps its own buttons; "Stay at the table" goes to Tonight. */
   window.addEventListener('DOMContentLoaded', function () {
