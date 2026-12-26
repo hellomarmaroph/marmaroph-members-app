@@ -60,7 +60,14 @@ window.lhOpen=function(k,scrollId){place();var L=Q.level||1;if(k==='debts'||k===
   if(k==='goal'&&window.renderNorthStar)setTimeout(renderNorthStar,60);
   if(scrollId)setTimeout(function(){var t=document.getElementById(scrollId);if(t)el.scrollTo({top:Math.max(0,t.offsetTop-90),behavior:'smooth'})},380)};
 window.lhClose=function(fromPop){if(!cur)return;cur.classList.remove('on');cur=null;if(!fromPop){try{history.back()}catch(e){}}};
-window.addEventListener('popstate',function(){if(cur)lhClose(true)});
+/* a full view (sort, statements, review, setup) opened from a screen must show at once, not wait behind it.
+   The screen's history entry stays, so the phone's Back leaves the view and lands home. */
+var under=false,skip=0;
+window.addEventListener('popstate',function(){if(skip){skip--;return}if(cur){lhClose(true);return}if(under){under=false;goHome()}});
+var _sv=window.showView;window.showView=function(id){
+  if(id!=='v-home'){if(cur){cur.classList.remove('on');cur=null;under=true}}
+  else if(under){under=false;skip++;try{history.back()}catch(e){skip--}}
+  return _sv.apply(this,arguments)};
 /* old links land on the right screen */
 var MAPT={goal:'goal',plan:'income',spend:'daily',month:'cats'};
 var _t=window.apTab;window.apTab=function(t,noScroll){_t.apply(this,arguments);if(!noScroll)lhOpen(MAPT[t]||'goal')};
