@@ -3,12 +3,19 @@
    with the page, ritual, device and member already filled in so problems are easy to fix.
    Position: <script src="support.js" data-bottom="100px" data-side="left"></script> */
 (function () {
-  var EMAIL = 'hello@marmaroph.com';
+  var EMAIL = 'info@marmaroph.com';
+  var WA = '17865998908';
   var me = document.currentScript;
   var BOTTOM = (me && me.getAttribute('data-bottom')) || '18px';
   var SIDE = (me && me.getAttribute('data-side')) || 'left';
   var Z = (me && me.getAttribute('data-z')) || '2147482000';
   function T(s) { return window.mmT ? window.mmT(s) : s; }
+  function dev() {
+    var u = navigator.userAgent, d = /iPhone|iPad/.test(u) ? 'iPhone' : /Android/.test(u) ? 'Android' : 'Computer';
+    var b = /Instagram/.test(u) ? 'Instagram' : /FBAN|FBAV/.test(u) ? 'Facebook' : /WhatsApp/.test(u) ? 'WhatsApp' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /EdgA|EdgiOS|Edg\//.test(u) ? 'Edge' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /CriOS|Chrome/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Browser';
+    var v = (u.match(/OS (\d+[_.]\d+)/) || u.match(/Android (\d+)/) || [])[1];
+    return d + (v ? ' ' + v.replace('_', '.') : '') + ' · ' + b;
+  }
   function info() {
     var m = {}; try { m = JSON.parse(localStorage.getItem('marmaroph_member') || '{}') || {}; } catch (e) {}
     var page = document.title || location.pathname;
@@ -17,10 +24,10 @@
       'Page: ' + page + ' (' + location.pathname.replace(/^\//, '') + ')',
       'Screen: ' + ((document.querySelector('.screen.active') || {}).id || '-'),
       'Member: ' + (m.memberId || (new URLSearchParams(location.search)).get('memberId') || '-') + (m.loginEmail ? ' · ' + m.loginEmail : ''),
-      'Device: ' + navigator.userAgent,
+      'Device: ' + dev(),
       'App installed: ' + ((window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) ? 'yes' : 'no'),
       'Language: ' + (document.documentElement.lang || navigator.language),
-      'Time: ' + new Date().toString()
+      'Time: ' + new Date().toISOString()
     ];
     return { page: page, text: lines.join('\n') };
   }
@@ -56,16 +63,16 @@
     o.innerHTML = '<div class="mms-card"><button class="mms-x" aria-label="Close">&#10005;</button>'
       + '<div class="mms-k">' + T('We are here for you') + '</div>'
       + '<h3>' + T('Something not working?') + '</h3>'
-      + '<p>' + T('Tell us what happened. We reply by email, usually within a day.') + '</p>'
+      + '<p>' + T('Tell us what happened. We reply on WhatsApp.') + '</p>'
       + '<textarea id="mmsMsg" placeholder="' + T('What happened? What were you trying to do?') + '"></textarea>'
-      + '<button class="mms-btn" id="mmsSend">' + T('Send to Marmaroph') + '</button>'
+      + '<button class="mms-btn" id="mmsSend">' + T('Send on WhatsApp') + '</button>'
       + '<div class="mms-alt">' + T('Or write to') + ' <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></div></div>';
     document.body.appendChild(o);
     o.querySelector('.mms-x').onclick = close;
     o.querySelector('#mmsSend').onclick = function () {
       var i = info(), msg = document.getElementById('mmsMsg').value.trim();
-      var url = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Help: ' + i.page) + '&body=' + encodeURIComponent((msg || '') + i.text);
-      try { if (window.self !== window.top) { window.top.location.href = url; } else { location.href = url; } } catch (e) { location.href = url; }
+      var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent((msg || T('Hi Marmaroph, something is not working.')) + i.text);
+      var w = null; try { w = window.open(url, '_blank'); } catch (e) {} if (!w) { try { window.top.location.href = url; } catch (e) { location.href = url; } }
       setTimeout(close, 600);
     };
     requestAnimationFrame(function () { o.classList.add('on'); });
