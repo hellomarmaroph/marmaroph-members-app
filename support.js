@@ -3,7 +3,7 @@
    with the page, ritual, device and member already filled in so problems are easy to fix.
    Position: <script src="support.js" data-bottom="100px" data-side="left"></script> */
 (function () {
-  var EMAIL = 'hello@marmaroph.com';
+  var EMAIL = 'info@marmaroph.com';
   var WA = '17865998908';
   var me = document.currentScript;
   var BOTTOM = (me && me.getAttribute('data-bottom')) || '18px';
