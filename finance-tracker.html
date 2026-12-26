@@ -789,7 +789,25 @@ var CUTTABLE=['show','auto'];
 function blankState(){return{v:2,level:0,cur:'$',baseIncome:0,income:{},tx:[],debts:[],paid:{},cushionMonths:6,deposits:[],saved:{},
   goal:null,longGoal:null,goals:null,investments:[],walletSeen:{},reviewed:{},history:[],lastLevelUp:0,saveRate:10,autoSaved:{},autoStart:''}}
 var Q=(function(){try{var s=JSON.parse(ls('ql_v2')||'null');if(s&&s.v===2)return Object.assign(blankState(),s)}catch(e){}return null})();
-function sv(){ss('ql_v2',JSON.stringify(Q))}
+/* several windows of the app can be open at once (a wallet link opens one, the home-screen app another):
+   never write over purchases another window saved, and always show the newest data */
+var _qlLast=null;try{_qlLast=localStorage.getItem('ql_v2')}catch(e){}
+function qlMergeIn(o){if(!o||!Q)return;var del=Q.txDel||{},ids={};(Q.tx||[]).forEach(function(t){if(t&&t.id)ids[t.id]=1});
+  Object.keys(o.txDel||{}).forEach(function(k){del[k]=1});Q.txDel=del;
+  Q.tx=(Q.tx||[]).filter(function(t){return !(t&&t.id&&del[t.id])});
+  (o.tx||[]).forEach(function(t){if(t&&t.id&&!ids[t.id]&&!del[t.id])Q.tx.push(t)});
+  var sk={};(Q.stmts||[]).forEach(function(x){sk[(x.pm||'')+'|'+(x.from||'')+'|'+(x.to||'')+'|'+(x.type||'')]=1});
+  (o.stmts||[]).forEach(function(x){var k=(x.pm||'')+'|'+(x.from||'')+'|'+(x.to||'')+'|'+(x.type||'');if(!sk[k]){Q.stmts=Q.stmts||[];Q.stmts.push(x);sk[k]=1}})}
+function sv(){var cur=null;try{cur=localStorage.getItem('ql_v2')}catch(e){}
+  if(cur&&cur!==_qlLast){try{qlMergeIn(JSON.parse(cur))}catch(e){}}
+  var s=JSON.stringify(Q);ss('ql_v2',s);_qlLast=s}
+function qlRefresh(){var cur=null;try{cur=localStorage.getItem('ql_v2')}catch(e){}if(!cur||cur===_qlLast||!Q)return;
+  try{var o=JSON.parse(cur);if(!o||o.v!==2)return;var keep=Q;Q=Object.assign(blankState(),o);
+    (keep.tx||[]).forEach(function(t){if(t&&t.id&&!(Q.txDel||{})[t.id]&&!Q.tx.some(function(x){return x.id===t.id}))Q.tx.push(t)});
+    _qlLast=cur;if(Q.tx.length!==o.tx.length)sv();var vh=document.getElementById('v-home');if(Q.level&&vh&&vh.classList.contains('active')){try{renderHome()}catch(e){}}}catch(e){}}
+window.addEventListener('storage',function(e){if(e.key==='ql_v2')qlRefresh()});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)qlRefresh()});
+window.addEventListener('focus',qlRefresh);window.addEventListener('pageshow',qlRefresh);
 
 /* ── one-time migration from the old 3-tier ledger ── */
 function migrate(){
@@ -1101,7 +1119,7 @@ function renderTxList(){
   document.getElementById('txList').innerHTML=h;
 }
 function cycleType(id){var t=Q.tx.find(function(x){return x.id===id});if(!t)return;var i=TYPE_ORDER.indexOf(t.type);t.type=TYPE_ORDER[(i+1)%TYPE_ORDER.length];sv();renderHome()}
-function delTx(id){Q.tx=Q.tx.filter(function(x){return x.id!==id});sv();renderHome()}
+function delTx(id){Q.tx=Q.tx.filter(function(x){return x.id!==id});Q.txDel=Q.txDel||{};Q.txDel[id]=1;sv();renderHome()}
 function openAdd(){var b=document.getElementById('addBox');b.classList.toggle('hide');document.getElementById('addDate').value=todayISO();if(!b.classList.contains('hide'))document.getElementById('addDesc').focus()}
 function addManual(){
   var d=document.getElementById('addDesc').value.trim(),a=parseFloat(document.getElementById('addAmt').value);
@@ -2376,7 +2394,7 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
 <script src="ql-fx.js?v=2"></script>
 <script src="ql-focus.js?v=4"></script>
 <script src="ql-steps.js?v=4"></script>
-<script src="ql-wealth.js?v=1"></script>
+<script src="ql-wealth.js?v=2"></script>
 <script src="ql-home.js?v=1"></script>
 </body>
 </html>
