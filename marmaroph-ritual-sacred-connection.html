@@ -189,6 +189,20 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .fgrp{margin-bottom:11px}
 .refl-ta{width:100%;min-height:60px;border:1.5px solid rgba(255,255,255,.1);border-radius:8px;padding:10px 12px;font-size:13px;color:#fff;resize:none;background:rgba(255,255,255,.03);font-family:inherit}
 .refl-ta:focus{border-color:var(--gold);outline:none}
+.rd1-seal{text-align:center;background:linear-gradient(160deg,rgba(232,154,184,.10),rgba(230,185,143,.06));border:1px solid rgba(230,185,143,.28)}
+.rds-env{display:flex;justify-content:center;margin:2px 0 8px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.rds-env svg{animation:rdsFloat 4s ease-in-out infinite}
+@keyframes rdsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.rds-wax{transform-origin:60px 48px;animation:rdsGlow 3s ease-in-out infinite}
+@keyframes rdsGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(232,154,184,0))}50%{filter:drop-shadow(0 0 6px rgba(232,154,184,.8))}}
+.rd1-seal.sealing .rds-flap{transform-origin:60px 10px;animation:rdsFlap .7s ease-out both}
+.rd1-seal.sealing .rds-wax{animation:rdsStamp .55s .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rdsFlap{from{transform:scaleY(-1)}to{transform:scaleY(1)}}
+@keyframes rdsStamp{from{transform:scale(2.4);opacity:0}to{transform:scale(1);opacity:1}}
+.rds-eye{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft,#e6b98f);font-weight:700}
+.rds-sub{font-size:12px;color:rgba(255,255,255,.6);margin:0 0 10px}
+.rds-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;max-width:220px;margin:0 auto}
+.rds-bar span{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#e89ab8,#e6b98f);transition:width 1s ease}
 .refl-q-box{background:rgba(232,154,184,.06);border-left:3px solid var(--sky);border-radius:0 8px 8px 0;padding:10px 13px;margin-bottom:10px}
 .refl-ql{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
 .refl-qt{font-size:12px;font-style:italic;color:rgba(255,255,255,.7);line-height:1.6}
@@ -706,16 +720,18 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- Day 1 reflection -->
   <div class="reflect-card rise" id="rd1Form" style="display:none">
     <h4>Before you begin</h4>
-    <p>Answer three questions honestly, just for you. On day 30, you will see how far the two of you have come.</p>
+    <p>Answer three questions honestly, just for you. Once you save, they're sealed until day 30. Then they open again so you can see what changed.</p>
     <div class="fgrp"><label class="flbl">How connected do you feel to your partner right now?</label><textarea class="refl-ta" id="rq1" rows="2" placeholder="Be honest with yourself..."></textarea></div>
     <div class="fgrp"><label class="flbl">What do you miss most about the two of you?</label><textarea class="refl-ta" id="rq2" rows="2" placeholder="Name it clearly..."></textarea></div>
     <div class="fgrp"><label class="flbl">What do you hope will shift in these 30 days?</label><textarea class="refl-ta" id="rq3" rows="2" placeholder="One thing..."></textarea></div>
     <button class="btn btn-ghost" style="width:100%" onclick="saveRD1()">Save my reflection</button>
   </div>
-  <div class="reflect-card rise" id="rd1View" style="display:none">
-    <h4>✦ Your Day 1 words</h4>
-    <p style="font-style:italic">Look how far you have come.</p>
-    <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.7" id="rd1Text"></div>
+  <div class="reflect-card rise rd1-seal" id="rd1View" style="display:none">
+    <div class="rds-env"><svg viewBox="0 0 120 84" width="96" height="68"><defs><linearGradient id="rdsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2cf"/><stop offset="1" stop-color="#e2bf9e"/></linearGradient><radialGradient id="rdsW" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#d9737f"/><stop offset="1" stop-color="#8e2f45"/></radialGradient></defs><rect x="4" y="10" width="112" height="70" rx="7" fill="url(#rdsG)"/><path d="M4 16 L60 52 L116 16" fill="none" stroke="#c99c78" stroke-width="2"/><path class="rds-flap" d="M4 14 Q4 10 8 10 L112 10 Q116 10 116 14 L60 50 Z" fill="#efd4bb" stroke="#c99c78" stroke-width="1.5"/><g class="rds-wax"><circle cx="60" cy="48" r="13" fill="url(#rdsW)"/><path d="M60 54s-6-3.6-7.6-7.3c-1.2-2.7.5-5.8 3.4-5.8 1.7 0 2.9 1 3.4 1.9h1.6c.5-.9 1.7-1.9 3.4-1.9 2.9 0 4.6 3.1 3.4 5.8C66 50.4 60 54 60 54z" fill="#f3c1cf" opacity=".9"/></g></svg></div>
+    <div class="rds-eye">Sealed until the end of your ritual</div>
+    <h4 style="margin:4px 0 4px">Your Day 1 words are kept safe</h4>
+    <p class="rds-sub" id="rd1Sub">They open on day 30, so you can see what changed.</p>
+    <div class="rds-bar"><span id="rd1Bar"></span></div>
   </div>
 
   <!-- Day 30 before/after reveal -->
@@ -1382,11 +1398,12 @@ function renderHome(){
   // Day 1 reflection
   if(S.rd1){
     document.getElementById('rd1Form').style.display='none';
-    document.getElementById('rd1View').style.display='block';
-    document.getElementById('rd1Text').innerHTML=S.rd1.map(function(t,i){
-      var labels=['How connected I felt','What I missed most','My 30-day hope'];
-      return '<div style="margin-bottom:8px"><div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:2px">'+labels[i]+'</div><div style="font-size:12px;color:rgba(255,255,255,.65)">'+t+'</div></div>';
-    }).join('');
+    /* Sealed: the words stay hidden until day 30, then open beside the day-30 questions */
+    var rv=document.getElementById('rd1View');
+    rv.style.display=dn>=29?'none':'block';
+    var left=Math.max(1,29-dn);
+    var sub=document.getElementById('rd1Sub');if(sub)sub.textContent=dn===0?'They open on day 30, so you can see what changed.':'They open in '+left+' day'+(left>1?'s':'')+', on day 30.';
+    var bar=document.getElementById('rd1Bar');if(bar)setTimeout(function(){bar.style.width=Math.min(100,Math.round(dn/29*100))+'%'},120);
   }else if(dn===0){
     document.getElementById('rd1Form').style.display='block';
   }
@@ -1477,7 +1494,7 @@ function loadBeforePhoto(){
     }
   }catch(e){}
 }
-function saveRD1(){var a=document.getElementById('rq1').value.trim(),b=document.getElementById('rq2').value.trim(),c=document.getElementById('rq3').value.trim();if(!a&&!b&&!c)return;S.rd1=[a,b,c];sv();renderHome()}
+function saveRD1(){var a=document.getElementById('rq1').value.trim(),b=document.getElementById('rq2').value.trim(),c=document.getElementById('rq3').value.trim();if(!a&&!b&&!c)return;S.rd1=[a,b,c];sv();renderHome();var rv=document.getElementById('rd1View');if(rv){rv.classList.remove('sealing');void rv.offsetWidth;rv.classList.add('sealing');}try{showToast('Sealed ♥ It opens on day 30')}catch(e){}}
 
 /* ═══════════════════════════════════════════════════ */
 /* SUN CALENDAR — brighter rays                       */
