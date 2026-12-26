@@ -2926,6 +2926,7 @@ function mmPartnerBanner(){
     try { showAuthTab('signup'); } catch(e) {}
     fetch(API + '/coupleInfo?code=' + encodeURIComponent(inv.code)).then(function(r){ return r.json(); }).then(function(d){
       var t = document.getElementById('mmPartnerTitle'); if (t && d && d.ownerName) t.textContent = d.ownerName + ' invited you';
+      if (d && d.joined) { var bx = document.getElementById('mmPartnerBox'); if (bx) bx.lastChild.innerHTML = 'This invite has already been used, so it can\'t create a new account. If it was you, just sign in with the same email.'; try { showAuthTab('login'); } catch(e) {} }
     }).catch(function(){});
   }, 60);
 }
@@ -2959,7 +2960,7 @@ function mmPartnerLinked(code, token, me, owner){
     localStorage.setItem('scg_state', JSON.stringify(g));
   } catch(e) {}
   try { var sb = document.getElementById('subscribeBanner'); if (sb && !memberData.subscriptionActive) sb.remove(); } catch(e) {}
-  try { mmApplyEarlyAccess(); } catch(e) {}
+  try { mmApplyEarlyAccess(); mmPartnerCurrent(); } catch(e) {}
   mmPartnerWelcome(owner || 'Your partner');
 }
 function mmHearts(){
@@ -3017,7 +3018,7 @@ function mmCheckPartnerAccount(){
     if (d && d.found && d.role === 'b') {
       try { localStorage.setItem('mm_partner_access', JSON.stringify({ code: d.code, slug: 'sacred-connection' })); } catch(e) {}
       try { var sb = document.getElementById('subscribeBanner'); if (sb && !memberData.subscriptionActive) sb.remove(); } catch(e) {}
-      try { mmApplyEarlyAccess(); } catch(e) {}
+      try { mmApplyEarlyAccess(); mmPartnerCurrent(); } catch(e) {}
     }
   }).catch(function(){});
 }
@@ -3374,6 +3375,7 @@ function initApp() {
   loadDashboard();
   mmCheckPartnerAccount();
   mmOpenPartnerJoin();
+  setTimeout(mmPartnerCurrent, 400);
 
   if (m.autoOpenRitual && RITUALS[m.autoOpenRitual]) {
     setTimeout(function() { selectRitual(m.autoOpenRitual); }, 600);
@@ -3737,7 +3739,7 @@ function scheduleRitualReminder() {
 function applyDashboard(d) {
     if(d.profile){document.getElementById('profileFirst').value=d.profile.firstName||'';document.getElementById('profileLast').value=d.profile.lastName||'';document.getElementById('profileEmail').value=memberData.loginEmail||d.profile.email||'';document.getElementById('profilePhone').value=d.profile.phone||'';}
     if(d.address){document.getElementById('addrName').value=d.address.name||'';document.getElementById('addrStreet').value=d.address.street||'';document.getElementById('addrCity').value=d.address.city||'';document.getElementById('addrState').value=d.address.state||'';document.getElementById('addrZip').value=d.address.zip||'';}
-    if(d.progress){var p=d.progress;memberData.subscriptionActive=!!p.subscriptionActive;if(p.currentRitual&&p.subscriptionActive){var name=formatRitualName(p.currentRitual);document.getElementById('homeCurrentName').textContent=name;document.getElementById('ritualsCurrentName').textContent=name;document.getElementById('subRitual').textContent=name;document.getElementById('ritualEmbedTitle').textContent=name;memberData.currentRitual=p.currentRitual;}memberData.currentDay=p.currentDay||0;memberData.completedRituals=p.completedRituals||[];var comp=memberData.completedRituals.length;document.getElementById('subCompleted').textContent=comp+' rituals';['home','rituals'].forEach(function(px){document.getElementById(px+'ProgressLabel').textContent=comp+' OF 11 RITUALS';document.getElementById(px+'ProgressFill').style.width=Math.max(5,(comp/11)*100)+'%';});if(p.cycleStartDate){var dt=new Date(p.cycleStartDate);document.getElementById('subStart').textContent=dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}if(!p.subscriptionActive){document.getElementById('subBadge').innerHTML='<span class="badge" style="background:rgba(192,57,43,0.08);color:#922b20">Inactive</span>';document.getElementById('subStatus').textContent='Inactive';lockAllRituals();}else{unlockRitualCards(p.currentRitual, p.completedRituals||[]);}}
+    if(d.progress){var p=d.progress;memberData.subscriptionActive=!!p.subscriptionActive;if(p.currentRitual&&p.subscriptionActive){var name=formatRitualName(p.currentRitual);document.getElementById('homeCurrentName').textContent=name;document.getElementById('ritualsCurrentName').textContent=name;document.getElementById('subRitual').textContent=name;document.getElementById('ritualEmbedTitle').textContent=name;memberData.currentRitual=p.currentRitual;}memberData.currentDay=p.currentDay||0;memberData.completedRituals=p.completedRituals||[];var comp=memberData.completedRituals.length;document.getElementById('subCompleted').textContent=comp+' rituals';['home','rituals'].forEach(function(px){document.getElementById(px+'ProgressLabel').textContent=comp+' OF 11 RITUALS';document.getElementById(px+'ProgressFill').style.width=Math.max(5,(comp/11)*100)+'%';});if(p.cycleStartDate){var dt=new Date(p.cycleStartDate);document.getElementById('subStart').textContent=dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}if(!p.subscriptionActive){document.getElementById('subBadge').innerHTML='<span class="badge" style="background:rgba(192,57,43,0.08);color:#922b20">Inactive</span>';document.getElementById('subStatus').textContent='Inactive';lockAllRituals();mmPartnerCurrent();}else{unlockRitualCards(p.currentRitual, p.completedRituals||[]);}}
     if(d.orders&&d.orders.length>0){var html='';d.orders.forEach(function(o){var date=o.date?new Date(o.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';html+='<tr style="border-bottom:0.5px solid rgba(4,65,71,0.04)"><td style="padding:8px 10px;font-weight:300">'+date+'</td><td style="padding:8px 10px;font-weight:300">'+(o.ritual||'')+'</td><td style="padding:8px 10px;font-weight:300">$'+(o.amount||0).toFixed(2)+'</td><td style="padding:8px 10px"><span class="badge badge-active">'+(o.status||'pending')+'</span></td></tr>';});document.getElementById('ordersTbody').innerHTML=html;}else{document.getElementById('ordersTbody').innerHTML='<tr><td colspan="4" style="padding:20px;text-align:center;color:var(--muted);font-weight:300;font-size:12px">No orders yet</td></tr>';}
     try { mmApplyEarlyAccess(); } catch(e) {}
     initReferral();
@@ -3754,7 +3756,9 @@ var RITUAL_ORDER = ['mindful-eating','energised-mornings','sanctuary-protection'
 /* Which rituals this device has practised. Only the open rituals, in the order members walk them. */
 var MM_BUILT_ORDER = ['mindful-eating','energised-mornings','quiet-abundance','sacred-connection'];
 /* Early access: rituals opened for specific accounts before launch (hashed email, so no address sits in this public file) */
-var MM_EARLY_ACCESS = { 't1gyca': ['sacred-connection'] };
+var MM_EARLY_ACCESS = { 't1gyca': ['sacred-connection'], 'kcrbmd': ['sacred-connection'], '1ss2txx': ['sacred-connection'] };
+/* Partner accounts named by email: Sacred Connection is their current ritual */
+var MM_PARTNER_EMAILS = { 'kcrbmd': 1, '1ss2txx': 1 };
 function mmApplyEarlyAccess(){
   var slugs = mmEarlyAccess(); if (!slugs.length) return;
   ['homeLockedList','ritualsLockedList'].forEach(function(listId){
@@ -3771,8 +3775,24 @@ function mmApplyEarlyAccess(){
   });
 }
 function mmEmailKey(s){ var x = 5381; s = String(s || '').trim().toLowerCase(); for (var i = 0; i < s.length; i++) { x = ((x << 5) + x + s.charCodeAt(i)) >>> 0; } return x.toString(36); }
+function mmPartnerOnly(){
+  if (memberData && memberData.subscriptionActive) return false;
+  if (mmPartnerAccess()) return true;
+  var e = (memberData && memberData.loginEmail) || ''; try { if (!e) e = (JSON.parse(localStorage.getItem('marmaroph_member') || 'null') || {}).loginEmail || ''; } catch(x) {}
+  return !!(e && MM_PARTNER_EMAILS[mmEmailKey(e)]);
+}
+/* Partner without a subscription: Sacred Connection is the current ritual, everything else stays locked */
+function mmPartnerCurrent(){
+  if (!mmPartnerOnly()) return false;
+  try { memberData.currentRitual = 'sacred-connection'; unlockRitualCards('sacred-connection', memberData.completedRituals || []); } catch(e) {}
+  try {
+    var hc = document.getElementById('homeCurrentCard');
+    if (hc) { hc.classList.remove('locked'); hc.classList.add('current'); hc.style.cursor = 'pointer'; hc.onclick = function(){ selectRitual('sacred-connection'); }; }
+  } catch(e) {}
+  return true;
+}
 function mmEarlyAccess(){
-  if (mmPartnerAccess() || mmPartnerInvite()) return ['sacred-connection'];
+  if (mmPartnerAccess()) return ['sacred-connection'];
   var cands = [];
   try { cands.push(memberData && memberData.loginEmail); } catch(e) {}
   try { var pe = document.getElementById('profileEmail'); if (pe) cands.push(pe.value); } catch(e) {}
