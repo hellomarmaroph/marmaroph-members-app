@@ -125,12 +125,7 @@
     if (installed()) { if (window.showToast) showToast(T('You are already using the app!')); else done(); return; }
     if (prompt()) return;
     if (ANDROID) {
-      if (IN_APP || FIREFOX || IN_FRAME || !CHROMEISH) {
-        sheet({ title: 'Download in Chrome', note: 'This browser can’t install apps. Chrome opens on the same page, then tap Download.',
-          btn: 'Open in Chrome', onBtn: toChrome, ghost: 'Show me another way',
-          onGhost: function () { sheet({ title: 'On your phone', steps: androidSteps() }); } });
-        return;
-      }
+      if (IN_APP || FIREFOX || IN_FRAME || !CHROMEISH) { toChrome(); return; }  /* straight to Chrome, where Download installs */
       /* Chrome, Edge, Samsung Internet, Opera: a single Download button, no steps */
       var o = sheet({ title: 'Download Marmaroph', btn: 'Download', btnWait: true,
         onBtn: function () { if (!prompt()) sheet({ title: 'On your phone', steps: androidSteps() }); } });

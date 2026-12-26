@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script src="i18n/es-app.js"></script>
 <script src="i18n.js"></script>
-<script src="install.js?v=2"></script>
+<script src="install.js?v=3"></script>
 <script src="support.js?v=1" data-bottom="104px" data-side="left" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -2518,7 +2518,7 @@
           <div style="display:flex;flex-direction:column;gap:16px">
             <div style="text-align:center;padding:8px 0">
               <div style="font-size:13px;color:var(--em2);font-weight:400;line-height:1.6;margin-bottom:12px">Get the Marmaroph app on your phone for the full sanctuary experience.</div>
-              <button class="btn-sky" onclick="promptDownloadApp()" style="font-size:12px;padding:10px 28px">Download App</button>
+              <button class="btn-sky" onclick="promptDownloadApp()" style="font-size:12px;padding:10px 28px">Download</button>
             </div>
             <div style="border-top:1px solid rgba(159,214,235,0.08);padding-top:14px">
               <div style="font-size:11px;color:var(--muted);font-weight:300;line-height:1.6;text-align:center">Visit <strong>app.marmaroph.com</strong> on your phone to download.</div>
@@ -3492,7 +3492,7 @@ function mmShowWelcomeIn(slug){
     + '<h2>You are <em>in</em>, ' + sisEsc(memberData.nickname || memberData.firstName || 'sister') + '</h2>'
     + (r ? '<div class="wi-card wi-unlock"><div class="wi-ic">' + r.icon + '</div><div><small>Unlocked</small><b>' + sisEsc(r.name) + '</b><span>Your ritual is ready. Day 1 begins when you open it.</span></div></div>' : '')
     + '<div class="wi-card"><div class="wi-row"><i>1</i><div><b>Install the app</b><span>' + (installed ? 'You are already in the app.' : 'Keep Marmaroph on your home screen, iPhone or Android.') + '</span></div></div>'
-    + (installed ? '' : '<button class="sis-btn" id="wiInstall" onclick="mmInstallApp()">Install Marmaroph</button>') + '</div>'
+    + (installed ? '' : '<button class="sis-btn" id="wiInstall" onclick="mmInstallApp()">Download</button>') + '</div>'
     + (code ? '<div class="wi-card"><div class="wi-row"><i>2</i><div><b>Give a month, get a month</b><span>Share your code. When a friend joins with it, you both get a month free and become Ritual Sisters.</span></div></div>'
       + '<div class="inv-code"><input readonly value="' + code + '"/><button onclick="mmCopyCode()">Copy</button></div>'
       + '<button class="sis-btn cv-ghost" style="margin-top:10px" onclick="shareReferral(\'whatsapp\')">Share on WhatsApp</button></div>' : '')
