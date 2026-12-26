@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="i18n/es-app.js"></script>
 <script src="i18n.js"></script>
+<script src="install.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -3455,6 +3456,7 @@ function showInstallPrompt() {
 }
 
 function doInstall() {
+  dismissInstall(); if (window.mmInstall) { mmInstall(); return; }
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
     deferredInstallPrompt.userChoice.then(function() { dismissInstall(); });
@@ -3465,6 +3467,7 @@ function doInstall() {
 /* ===== After payment: ritual unlocked, install the app, your sister code ===== */
 function mmIsInstalled(){ return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
 function mmInstallApp(){
+  if (window.mmInstall) { mmInstall(); return; }
   if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); deferredInstallPrompt.userChoice.then(function(c){ deferredInstallPrompt = null; if (c && c.outcome === 'accepted') { var b = document.getElementById('wiInstall'); if (b) b.innerHTML = 'Installed &#10003;'; } }); return; }
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
   var steps = ios
@@ -3501,7 +3504,7 @@ function mmShowWelcomeIn(slug){
 function mmCopyCode(){ var c = mmReferralCode(); if (!c) return; (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function(){ showToast('Code copied'); }).catch(function(){ showToast(c); }); }
 
 function showIOSSteps() {
-  dismissInstall();
+  dismissInstall(); if (window.mmInstall) { mmInstall(); return; }
   var overlay = document.createElement('div');
   overlay.id = 'iosSteps';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;animation:fadeIn .3s ease';
@@ -3532,7 +3535,8 @@ function promptDownloadApp() {
     showToast('You are already using the app!');
     return;
   }
-  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent), isAndroid0 = /Android/.test(navigator.userAgent);
+  if (window.mmInstall && (isIOS || isAndroid0 || window.deferredInstallPrompt)) { mmInstall(); return; }
   if (isIOS) {
     showIOSSteps();
     return;

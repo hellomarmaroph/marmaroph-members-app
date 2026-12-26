@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="i18n/es-app.js"></script>
 <script src="i18n.js"></script>
+<script src="install.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Welcome to The Sanctuary Club · Marmaroph</title>
 <link rel="manifest" href="manifest.json">
@@ -132,6 +133,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 if (standalone) installed();
 function installed(){ document.getElementById('dlBtn').style.display = 'none'; document.getElementById('dlDone').style.display = 'block'; }
 function download(){
+  if (window.mmInstall) { mmInstall(); return; }
   if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(function(c){ if (c.outcome === 'accepted') installed(); installEvt = null; }); return; }
   var steps;
   if (ios) {
