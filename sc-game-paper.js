@@ -177,8 +177,11 @@ function analyze(w, payload) {
 /* Pull the partner's answers (separate phones) and the shared reflection. */
 function pullAnswers() {
   var c = scgCouple(); if (!c) return Promise.resolve();
-  return scgGet('coupleAnswers?code=' + encodeURIComponent(c.code) + '&token=' + encodeURIComponent(c.token) + '&since=' + encodeURIComponent(daysAgo(2)))
+  /* First pull on this phone takes the whole history (partner joined later, new phone); then the last 2 days */
+  var fullKey = 'sc_ans_full_' + c.code, full = false; try { full = !!localStorage.getItem(fullKey); } catch (e) {}
+  return scgGet('coupleAnswers?code=' + encodeURIComponent(c.code) + '&token=' + encodeURIComponent(c.token) + '&since=' + encodeURIComponent(full ? daysAgo(2) : '0000'))
     .then(function (j) {
+      try { localStorage.setItem(fullKey, '1'); } catch (e) {}
       var changed = false;
       (j.list || []).forEach(function (r) {
         var e = findAns(r.cardId, r.date);

@@ -946,9 +946,9 @@
       h += '<div class="dg-h" style="margin-top:4px">' + ic('sparkle', 16) + 'Your reading from your answers</div>' + (AI.summary ? '<p class="dg-sum">' + esc(AI.summary) + '</p>' : '') + (AI.focus ? '<div class="dg-focus"><span>This week\'s focus</span>' + esc(AI.focus) + '</div>' : '') +
         AI.strengths.map(function (x) { return itemHTML({ ic: 'heart', t: x.t, why: x.why, src: x.source }, 'ok'); }).join('') + AI.work.map(function (x) { return itemHTML({ ic: 'sprout', t: x.t, why: x.why, tr: x.try, src: x.source }, 'wk'); }).join('') +
         (AI.flag ? '<div class="dg-miss" style="color:#ffd2d2">' + esc(AI.flag) + '</div>' : '') +
-        '<p class="small">Read on ' + new Date(AI.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' from ' + (AI.answers || 0) + ' answers. <a href="#" style="color:var(--gold)" onclick="ntDiagAI(true);return false">Read again</a></p>';
+        '<p class="small">' + ic('closer', 11, '#e89ab8') + ' Shared on both phones · read on ' + new Date(AI.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' from ' + (AI.answers || 0) + ' answers. <a href="#" style="color:var(--gold)" onclick="ntDiagAI(true);return false">Read again</a></p>';
     } else {
-      h += '<button class="btn btn-p" onclick="ntDiagAI(false)" ' + (D.n < 2 || !scgCouple() ? 'disabled style="opacity:.5"' : '') + '>' + ic('sparkle', 14, '#2a0717') + ' Read our answers together</button><p class="small">AI (Claude) reads both of your answers with the studies above and writes your matches, what to work on and one focus for the week.' + (D.n < 2 ? ' Answer at least two cards together first.' : '') + '</p>';
+      h += '<button class="btn btn-p" onclick="ntDiagAI(false)" ' + (D.n < 2 || !scgCouple() ? 'disabled style="opacity:.5"' : '') + '>' + ic('sparkle', 14, '#2a0717') + ' Read our answers together</button><p class="small">AI (Claude) reads both of your answers with the studies above and writes your matches, what to work on and one focus for the week. You both see the same reading.' + (D.n < 2 ? ' Answer at least two cards together first.' : '') + '</p>';
     }
     return h + '</div></div>';
   }
@@ -959,10 +959,23 @@
     scgPost('coupleDiagnosis', { code: c.code, token: c.token, profile: prof, refresh: !!refresh }).then(function (j) { G.diagAI = j; save(); renderResults(); setTimeout(function () { var e = document.getElementById('dgAI'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); })
       .catch(function () { box.innerHTML = '<div class="dg-miss">Couldn\'t read it right now. Check your connection and try again.</div><button class="btn btn-g" style="margin-top:8px" onclick="ntDiagAI(false)">Try again</button>'; });
   };
-  var _rr = renderResults;
+  var _rr = renderResults, _dgPulled = false, _dgAutoAt = 0;
+  /* Both phones get the same reading: it is saved once for the couple, so whoever opens Results sees it, no tap needed */
+  function diagAuto() {
+    var c = scgCouple(); if (!c || Date.now() - _dgAutoAt < 10 * 60e3) return;
+    if (diagLocal().n < 2) return;
+    _dgAutoAt = Date.now();
+    var had = G.diagAI && G.diagAI.at;
+    if (!had) { ntDiagAI(false); return; }
+    scgPost('coupleDiagnosis', { code: c.code, token: c.token, profile: {}, refresh: false }).then(function (j) {
+      if (j && j.at && j.at !== G.diagAI.at) { G.diagAI = j; save(); if (document.getElementById('t-results').style.display !== 'none') renderResults(); }
+    }).catch(function () {});
+  }
   window.renderResults = renderResults = function () {
     _rr(); var box = document.getElementById('t-results'); if (!box) return;
     var st = box.querySelector('.nt-stats'); if (st) st.insertAdjacentHTML('afterend', diagHTML()); else box.insertAdjacentHTML('afterbegin', diagHTML());
+    if (!_dgPulled && scgCouple()) { _dgPulled = true; pullAnswers().then(function () { if (document.getElementById('t-results').style.display !== 'none') renderResults(); diagAuto(); }); }
+    else setTimeout(diagAuto, 60);
   };
 
   /* ── Play together, live: same card on both phones at the same time ── */
