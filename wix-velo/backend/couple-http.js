@@ -135,7 +135,7 @@ export async function post_coupleSync(request) {
     if (!role) return reply(forbidden, { error: 'unauthorized' });
     const side = b.side || {};
     const st = item.state || { a: {}, b: {} };
-    st[role] = {
+    const incoming = {
       name: clean(side.name, 30),
       photo: (typeof side.photo === 'string' && ((/^https:\/\/[^"'<>\s]+$/.test(side.photo) && side.photo.length < 600) || (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(side.photo) && side.photo.length < 60000))) ? side.photo : '',
       couple: (typeof side.couple === 'string' && ((/^https:\/\/[^"'<>\s]+$/.test(side.couple) && side.couple.length < 600) || (/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(side.couple) && side.couple.length < 60000))) ? side.couple : '',
@@ -151,6 +151,11 @@ export async function post_coupleSync(request) {
       stage: side.stage && typeof side.stage === 'object' ? { l: Math.min(4, Math.max(1, Number(side.stage.l) || 1)), home: clean(side.stage.home, 8), ans: { time: Number(side.stage.ans && side.stage.ans.time) || 0, home: Number(side.stage.ans && side.stage.ans.home) || 0, bond: Number(side.stage.ans && side.stage.ans.bond) || 0 }, at: Number(side.stage.at) || 0 } : null,
       updatedAt: new Date().toISOString()
     };
+    // A phone that has not loaded its answers yet must never blank the saved ones
+    incoming.resetAt = Number(side.resetAt) || 0;
+    let prev = st[role] || {};
+    if (incoming.resetAt > (prev.resetAt || 0)) prev = Object.assign({}, prev, { stage: null, mirror: null, lang: null, check: null, ennea: 0 });
+    st[role] = rbMerge(prev, incoming, 0, 1);
     item.state = st;
     if (role === 'a' && side.name) item.ownerName = clean(side.name, 30);
     if (role === 'b' && side.name) item.partnerName = clean(side.name, 30);
@@ -386,5 +391,86 @@ export async function get_couplePillows(request) {
     const x = r.items[0];
     if (!x) return reply(ok, { has: false });
     return reply(ok, { has: true, design: clean(x.collectionName || x.collection, 40), names: x.customise ? clean(x.customText, 60) : '', at: x._createdDate });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+// ─────────────────────────────────────────────────────────────
+// Ritual backup per account: every answer a person fills in is kept with their account,
+// so any device they sign in on gets it back.
+//   GET  ritualBackup?memberId=&ritual=        -> {found, data:{key:{v,t}}, at}
+//   POST ritualBackup {memberId, ritual, data}  -> {ok, at}
+// Merge rule (same as sc-backup.js): an empty value never replaces a filled one; objects merge
+// field by field; lists of dates join; lists of ticks keep every tick; otherwise newest wins.
+// ─────────────────────────────────────────────────────────────
+const RB = 'RitualBackups';
+function rbParse(v) { if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch (e) { return v; } }
+function rbStrip(o) { o = JSON.parse(JSON.stringify(o)); o.stage = null; ['mirror', 'ennea', 'lang'].forEach(f => { if (o[f] && typeof o[f] === 'object') o[f].a = null; }); return o; }
+function rbMergeTop(k, x, y, tx, ty) {
+  if (k === 'scg_state' && rbIsObj(x) && rbIsObj(y)) {
+    const rx = x.stageResetAt || 0, ry = y.stageResetAt || 0;
+    if (rx > ry && ty < rx) y = rbStrip(y); else if (ry > rx && tx < ry) x = rbStrip(x);
+  }
+  return rbMerge(x, y, tx, ty);
+}
+function rbIsObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
+function rbEmpty(x) {
+  if (x === null || x === undefined || x === '' || x === false || x === 0 || x === 'null') return true;
+  if (Array.isArray(x)) return x.every(rbEmpty);
+  if (rbIsObj(x)) { for (const k in x) if (!rbEmpty(x[k])) return false; return true; }
+  return false;
+}
+function rbMerge(x, y, tx, ty) {
+  if (rbEmpty(x)) return y; if (rbEmpty(y)) return x;
+  if (rbIsObj(x) && rbIsObj(y)) {
+    const o = {};
+    for (const k in x) o[k] = k in y ? rbMerge(x[k], y[k], tx, ty) : x[k];
+    for (const k in y) if (!(k in o)) o[k] = y[k];
+    return o;
+  }
+  if (Array.isArray(x) && Array.isArray(y)) {
+    const all = x.concat(y);
+    if (all.every(v => typeof v === 'boolean' || v === null)) { const n = Math.max(x.length, y.length), r = []; for (let i = 0; i < n; i++) r.push(!!(x[i] || y[i])); return r; }
+    if (all.every(v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v))) { const u = x.slice(); y.forEach(v => { if (u.indexOf(v) < 0) u.push(v); }); return u.sort(); }
+  }
+  return tx >= ty ? x : y;
+}
+async function rbFind(mid, ritual) {
+  const r = await wixData.query(RB).eq('memberId', mid).eq('ritual', ritual).limit(1).find(Q);
+  return r.items[0] || null;
+}
+export async function get_ritualBackup(request) {
+  try {
+    const mid = clean(request.query.memberId, 80), ritual = clean(request.query.ritual, 40) || 'sacred-connection';
+    if (!mid || mid.length < 10) return reply(badRequest, { error: 'missing member' });
+    const item = await rbFind(mid, ritual);
+    if (!item) return reply(ok, { found: false });
+    let data = {}; try { data = JSON.parse(item.data || '{}'); } catch (e) {}
+    return reply(ok, { found: true, data, at: item.at || 0 });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+export async function post_ritualBackup(request) {
+  try {
+    const b = await readBody(request);
+    const mid = clean(b && b.memberId, 80), ritual = clean(b && b.ritual, 40) || 'sacred-connection';
+    if (!mid || mid.length < 10 || !b.data || typeof b.data !== 'object') return reply(badRequest, { error: 'bad body' });
+    const item = await rbFind(mid, ritual);
+    let cur = {}; if (item) { try { cur = JSON.parse(item.data || '{}'); } catch (e) {} }
+    // A quiz restart on any device clears the saved path answers too
+    const rs = b.data.sc_check_reset && Number(b.data.sc_check_reset.v);
+    if (rs && cur.sc_check && (cur.sc_check.t || 0) < rs) delete cur.sc_check;
+    Object.keys(b.data).slice(0, 80).forEach(k => {
+      if (!/^(sc_[a-z0-9_]{1,40}|scg_state)$/.test(k)) return;
+      const inc = b.data[k]; if (!inc || typeof inc.v !== 'string' || inc.v.length > 120000) return;
+      const t = Number(inc.t) || 0, old = cur[k];
+      if (!old) { cur[k] = { v: inc.v, t }; return; }
+      const m = rbMergeTop(k, rbParse(old.v), rbParse(inc.v), old.t || 0, t);
+      cur[k] = { v: typeof m === 'string' ? m : JSON.stringify(m), t: Math.max(old.t || 0, t) };
+    });
+    const data = JSON.stringify(cur);
+    if (data.length > 450000) return reply(badRequest, { error: 'too big' });
+    const at = Date.now();
+    if (item) { item.data = data; item.at = at; await wixData.update(RB, item, Q); }
+    else await wixData.insert(RB, { memberId: mid, ritual, data, at }, Q);
+    return reply(ok, { ok: true, at });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
