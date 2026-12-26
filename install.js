@@ -126,12 +126,18 @@
     if (prompt()) return;
     if (ANDROID) {
       if (IN_APP || FIREFOX || IN_FRAME || !CHROMEISH) {
-        sheet({ title: 'One tap to Chrome', steps: ['We open this page in <b>Chrome</b>', 'Tap <b>Install</b> there', 'Marmaroph appears with your apps'],
-          btn: 'Continue in Chrome', onBtn: toChrome, ghost: 'Show me another way',
+        sheet({ title: 'Download in Chrome', note: 'This browser can’t install apps. Chrome opens on the same page, then tap Download.',
+          btn: 'Open in Chrome', onBtn: toChrome, ghost: 'Show me another way',
           onGhost: function () { sheet({ title: 'On your phone', steps: androidSteps() }); } });
         return;
       }
-      sheet({ title: 'On your phone', steps: androidSteps() });
+      /* Chrome, Edge, Samsung Internet, Opera: a single Download button, no steps */
+      var o = sheet({ title: 'Download Marmaroph', btn: 'Download', btnWait: true,
+        onBtn: function () { if (!prompt()) sheet({ title: 'On your phone', steps: androidSteps() }); } });
+      var tries = 0, t = setInterval(function () {
+        if (evt) { clearInterval(t); var b = document.getElementById('mmiGo'); if (b) b.classList.add('ready'); }
+        else if (++tries > 12) { clearInterval(t); if (!evt && document.getElementById('mmi') === o) sheet({ title: 'On your phone', steps: androidSteps() }); }
+      }, 250);
       return;
     }
     if (IOS) {
@@ -153,8 +159,8 @@
   /* Arrived from another browser with ?install=1: one more tap installs */
   if (/[?&]install=1/.test(location.search) && !installed()) {
     var show = function () {
-      sheet({ title: 'One more tap', steps: ['Tap <b>Install Marmaroph</b> below', 'Tap <b>Install</b>. Marmaroph appears with your apps'],
-        btn: 'Install Marmaroph', btnWait: !evt,
+      sheet({ title: 'One more tap',
+        btn: 'Download', btnWait: !evt,
         onBtn: function () { if (!prompt()) sheet({ title: 'On your phone', steps: androidSteps() }); } });
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 900); }); else setTimeout(show, 900);
