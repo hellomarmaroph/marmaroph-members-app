@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <script src="i18n/es-app.js"></script>
 <script src="i18n.js"></script>
-<script src="install.js?v=3"></script>
-<script src="support.js?v=1" data-bottom="104px" data-side="left" defer></script>
+<script src="install.js?v=4"></script>
+<script src="support.js?v=2" data-bottom="104px" data-side="left" data-z="95" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -1611,7 +1611,7 @@
       <div class="sb-item mm-row" onclick="navigate('referral',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.1c0 5.1-7 9.4-7 9.4z"/></svg></span><span class="mm-txt"><b>Invite a Sister</b><small>Give a month, get a month</small></span><span class="mm-chev">&#8250;</span></div>
       <div class="mm-label">Help</div>
       <div class="sb-item mm-row" onclick="navigate('guide',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.8-.9 5.5-.6 8 1v13c-2.5-1.6-5.2-1.9-8-1z"/><path d="M20 5.5c-2.8-.9-5.5-.6-8 1v13c2.5-1.6 5.2-1.9 8-1z"/></svg></span><span class="mm-txt"><b>How to Use</b><small>Your guide to the sanctuary</small></span><span class="mm-chev">&#8250;</span></div>
-      <div class="sb-item mm-row" onclick="promptDownloadApp();mmClose()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="mm-txt"><b>Download App</b><small>Add Marmaroph to your phone</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-item mm-row" onclick="promptDownloadApp();mmClose()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></svg></span><span class="mm-txt"><b>Download</b><small>Marmaroph on your phone</small></span><span class="mm-chev">&#8250;</span></div>
       <div class="sb-item mm-row mm-lang"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></svg></span><span class="mm-txt"><b>Language</b><small>English / Español</small></span><span class="mm-langsw"><button onclick="mmSetLang('en')" class="l-en">EN</button><button onclick="mmSetLang('es')" class="l-es">ES</button></span></div>
       <div class="sb-logout mm-logout" onclick="doLogout()">Log out</div>
       <div class="mm-foot">&#10022; Marmaroph &middot; The Sanctuary Club &#10022;</div>
@@ -1663,7 +1663,7 @@
       <div class="sb-item" onclick="navigate('subscription',this)"><span class="sb-icon">&#9733;</span> Subscription</div>
       <div class="sb-item" onclick="navigate('referral',this)"><span class="sb-icon">&#127873;</span> Invite a Sister</div>
       <div class="sb-item" onclick="navigate('guide',this)"><span class="sb-icon">&#128218;</span> How to Use</div>
-      <div class="sb-item" onclick="promptDownloadApp()"><span class="sb-icon">&#11015;</span> Download App</div>
+      <div class="sb-item" onclick="promptDownloadApp()"><span class="sb-icon">&#11015;</span> Download</div>
       <div class="sb-logout" onclick="doLogout()" style="margin-top:12px">&#8594; Log out</div>
     </nav>
   </div>
@@ -2514,7 +2514,7 @@
         </div>
 
         <div class="card" style="margin-top:14px">
-          <div class="card-t">Download the App</div>
+          <div class="card-t">Download</div>
           <div style="display:flex;flex-direction:column;gap:16px">
             <div style="text-align:center;padding:8px 0">
               <div style="font-size:13px;color:var(--em2);font-weight:400;line-height:1.6;margin-bottom:12px">Get the Marmaroph app on your phone for the full sanctuary experience.</div>
@@ -3443,14 +3443,14 @@ function showInstallPrompt() {
   document.head.appendChild(style);
 
   if (isAndroid && deferredInstallPrompt) {
-    banner.innerHTML = '<div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:#0a6b72;display:flex;align-items:center;justify-content:center;font-family:Cormorant Garamond,serif;font-size:18px;color:#e9dcb8;font-weight:500">M</div>'
-      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Download Marmaroph</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Your sanctuary, one tap away</div></div>'
-      + '<button onclick="doInstall()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">DOWNLOAD</button>'
+    banner.innerHTML = '<div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:url(icon-192.png?v=4) center/cover"></div>'
+      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Marmaroph</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Your sanctuary, one tap away</div></div>'
+      + '<button onclick="dismissInstall();mmInstall()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">Download</button>'
       + '<button onclick="dismissInstall()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:18px;cursor:pointer;padding:4px">✕</button>';
   } else {
-    banner.innerHTML = '<div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:#0a6b72;display:flex;align-items:center;justify-content:center;font-family:Cormorant Garamond,serif;font-size:18px;color:#e9dcb8;font-weight:500">M</div>'
-      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Download Marmaroph</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Your sanctuary, one tap away</div></div>'
-      + '<button onclick="showIOSSteps()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">DOWNLOAD</button>'
+    banner.innerHTML = '<div style="width:44px;height:44px;min-width:44px;border-radius:12px;background:url(icon-192.png?v=4) center/cover"></div>'
+      + '<div style="flex:1"><div style="font-size:13px;font-weight:500;color:#e8f4f2;margin-bottom:2px">Marmaroph</div><div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:300">Your sanctuary, one tap away</div></div>'
+      + '<button onclick="dismissInstall();mmInstall()" style="padding:8px 16px;background:#e9dcb8;color:#044147;border:none;border-radius:16px;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap">Download</button>'
       + '<button onclick="dismissInstall()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:18px;cursor:pointer;padding:4px">✕</button>';
   }
   document.body.appendChild(banner);
@@ -3491,7 +3491,7 @@ function mmShowWelcomeIn(slug){
     + '<div class="sis-k">Welcome to The Sanctuary Club</div>'
     + '<h2>You are <em>in</em>, ' + sisEsc(memberData.nickname || memberData.firstName || 'sister') + '</h2>'
     + (r ? '<div class="wi-card wi-unlock"><div class="wi-ic">' + r.icon + '</div><div><small>Unlocked</small><b>' + sisEsc(r.name) + '</b><span>Your ritual is ready. Day 1 begins when you open it.</span></div></div>' : '')
-    + '<div class="wi-card"><div class="wi-row"><i>1</i><div><b>Install the app</b><span>' + (installed ? 'You are already in the app.' : 'Keep Marmaroph on your home screen, iPhone or Android.') + '</span></div></div>'
+    + '<div class="wi-card"><div class="wi-row"><i>1</i><div><b>Download the app</b><span>' + (installed ? 'You are already in the app.' : 'Keep Marmaroph on your phone, iPhone or Android.') + '</span></div></div>'
     + (installed ? '' : '<button class="sis-btn" id="wiInstall" onclick="mmInstallApp()">Download</button>') + '</div>'
     + (code ? '<div class="wi-card"><div class="wi-row"><i>2</i><div><b>Give a month, get a month</b><span>Share your code. When a friend joins with it, you both get a month free and become Ritual Sisters.</span></div></div>'
       + '<div class="inv-code"><input readonly value="' + code + '"/><button onclick="mmCopyCode()">Copy</button></div>'

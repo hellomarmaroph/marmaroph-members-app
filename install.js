@@ -74,7 +74,7 @@
     var o = document.createElement('div'); o.id = 'mmi'; o.className = 'mmi' + (opts.top ? ' top' : '');
     o.onclick = function (e) { if (e.target === o) close(); };
     o.innerHTML = '<div class="mmi-card"><button class="mmi-x" aria-label="Close">&#10005;</button><div class="mmi-logo"></div>'
-      + '<div class="mmi-k">' + T('Download Marmaroph') + '</div><h3>' + T(opts.title) + '</h3>'
+      + '<div class="mmi-k">' + T(opts.kicker || 'Download') + '</div><h3>' + T(opts.title) + '</h3>'
       + (opts.steps || []).map(function (t, i) { return '<div class="mmi-step"><i>' + (i + 1) + '</i><span>' + T(t) + '</span></div>'; }).join('')
       + (opts.btn ? '<button class="mmi-btn' + (opts.btnWait ? ' wait' : '') + '" id="mmiGo">' + T(opts.btn) + '</button>' : '')
       + (opts.note ? '<p class="mmi-note">' + T(opts.note) + '</p>' : '')
@@ -127,7 +127,7 @@
     if (ANDROID) {
       if (IN_APP || FIREFOX || IN_FRAME || !CHROMEISH) { toChrome(); return; }  /* straight to Chrome, where Download installs */
       /* Chrome, Edge, Samsung Internet, Opera: a single Download button, no steps */
-      var o = sheet({ title: 'Download Marmaroph', btn: 'Download', btnWait: true,
+      var o = sheet({ kicker: 'Your sanctuary, one tap away', title: 'Marmaroph', btn: 'Download', btnWait: true,
         onBtn: function () { if (!prompt()) sheet({ title: 'On your phone', steps: androidSteps() }); } });
       var tries = 0, t = setInterval(function () {
         if (evt) { clearInterval(t); var b = document.getElementById('mmiGo'); if (b) b.classList.add('ready'); }
@@ -154,7 +154,7 @@
   /* Arrived from another browser with ?install=1: one more tap installs */
   if (/[?&]install=1/.test(location.search) && !installed()) {
     var show = function () {
-      sheet({ title: 'One more tap',
+      sheet({ kicker: 'Your sanctuary, one tap away', title: 'Marmaroph',
         btn: 'Download', btnWait: !evt,
         onBtn: function () { if (!prompt()) sheet({ title: 'On your phone', steps: androidSteps() }); } });
     };
