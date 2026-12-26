@@ -1607,6 +1607,7 @@
       <div class="sb-item mm-row" onclick="navigate('addresses',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10.2 19.5v-5h3.6v5"/></svg></span><span class="mm-txt"><b>Addresses</b><small>Where your anchor objects arrive</small></span><span class="mm-chev">&#8250;</span></div>
       <div class="sb-item mm-row" onclick="navigate('payments',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17"/><path d="M7 14.5h3"/></svg></span><span class="mm-txt"><b>Payments</b><small>Orders &amp; payment history</small></span><span class="mm-chev">&#8250;</span></div>
       <div class="sb-item mm-row" onclick="navigate('subscription',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></span><span class="mm-txt"><b>Subscription</b><small>Your progress &amp; plan</small></span><span class="mm-chev">&#8250;</span></div>
+      <div class="sb-item mm-row" onclick="mmClose();openMove()"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="13" rx="1.6"/><rect x="14" y="5" width="7" height="13" rx="1.6"/><path d="M10.5 9.5h3M12.5 8l1.5 1.5-1.5 1.5M13.5 14.5h-3M11.5 13 10 14.5l1.5 1.5"/></svg></span>Move to another phone</div>
       <div class="mm-label">Sisterhood</div>
       <div class="sb-item mm-row" onclick="navigate('referral',this)"><span class="mm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.1c0 5.1-7 9.4-7 9.4z"/></svg></span><span class="mm-txt"><b>Invite a Sister</b><small>Give a month, get a month</small></span><span class="mm-chev">&#8250;</span></div>
       <div class="mm-label">Help</div>
@@ -1664,6 +1665,7 @@
       <div class="sb-item" onclick="navigate('referral',this)"><span class="sb-icon">&#127873;</span> Invite a Sister</div>
       <div class="sb-item" onclick="navigate('guide',this)"><span class="sb-icon">&#128218;</span> How to Use</div>
       <div class="sb-item" onclick="promptDownloadApp()"><span class="sb-icon">&#11015;</span> Download</div>
+      <div class="sb-item" onclick="openMove()"><span class="sb-icon">&#8644;</span> Move to another phone</div>
       <div class="sb-logout" onclick="doLogout()" style="margin-top:12px">&#8594; Log out</div>
     </nav>
   </div>
@@ -6329,5 +6331,6 @@ if('serviceWorker' in navigator){
 </div>
 <div class="sis-pf" id="sisProfile" onclick="if(event.target===this)this.classList.remove('on')"><div class="sis-pf-card" id="sisProfileCard"></div></div>
 <script>try{document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{mmApplyEarlyAccess()}catch(e){}},1500)})}catch(e){}</script>
+<script src="device-move.js?v=1"></script>
 </body>
 </html>
