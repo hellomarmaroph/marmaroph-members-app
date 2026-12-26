@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="sc-backup.js?v=1"></script>
 <script src="i18n/es-sacred-connection.js"></script>
 <script src="i18n.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -2346,9 +2347,11 @@ function coupleCardHTML(){
 function renderCoupleCards(){['coupleCardWelcome','coupleCardHome'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=coupleCardHTML()});renderDigitalNoteBox()}
 
 function syncNow(){
+  /* wait until this device has its saved answers back from the account, so an empty phone never uploads blanks */
+  if(window.SCBK&&!SCBK.isReady())return SCBK.ready.then(function(){return syncNow()});
   var c=coupleGet();if(!c)return Promise.resolve();
   var g=gameState();
-  var side={name:myName(),photo:(window.SCP?SCP.me():''),couple:(window.SCP?SCP.couple():''),coupleAt:(window.SCP?SCP.coupleAt():0),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
+  var side={name:myName(),photo:(window.SCP?SCP.me():''),couple:(window.SCP?SCP.couple():''),coupleAt:(window.SCP?SCP.coupleAt():0),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,resetAt:g.stageResetAt||0,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
   return cpost('coupleSync',{code:c.code,token:c.token,side:side}).then(function(){
     return cget('coupleState?code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));
   }).then(function(st){
