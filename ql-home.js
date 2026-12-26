@@ -89,6 +89,7 @@ function goalInfo(){var L=Q.level||1,G=Q.goals||[];
     if(!g)return{p:0,n:'Your dream',s:'Write one dream (1 to 5 years) and one long-term goal.'};
     return{p:g.target?(+g.saved||0)/g.target:0,n:g.name,s:'<b>'+money(+g.saved||0)+'</b> of '+money(g.target)+(sp(g.id).d?' · by <b>'+sp(g.id).d+'</b>':'')}}
   var a=avgSpend()||(+Q.planSpend||0),fn=a*12*25,ow=owned()-owe();return{p:fn?Math.max(0,ow)/fn:0,n:'Freedom',s:fn?'<b>'+money(Math.max(0,ow))+'</b> of '+money(fn)+' · 25× your year':'25 times what you spend in a year.'}}
+window.lhGoal=goalInfo;
 var LVN={1:'Clear the Weight',2:'Breathing Room',3:'Dream & Build',4:'Make It Grow'};
 function steps(){var L=Q.level||1,G=Q.goals||[],T=mTx(),plan=null;try{plan=JSON.parse(localStorage.getItem('qa_plan')||'null')}catch(e){}
   var B=window.freeBudget?freeBudget():{free:0},fs=T.filter(function(t){return t.type!=='need'}).reduce(function(s,t){return s+(+t.amt)},0);
