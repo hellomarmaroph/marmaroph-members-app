@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="i18n/es-app.js"></script>
 <script src="i18n.js"></script>
+<script src="install.js?v=4"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Welcome to The Sanctuary Club · Marmaroph</title>
 <link rel="manifest" href="manifest.json">
@@ -71,7 +72,7 @@
 
   <div class="card">
     <div class="row"><i>1</i><div><b>Download the Marmaroph app</b><span id="dlText">Your rituals, your Ritual Sister and your circle, in one app on your phone.</span></div></div>
-    <button class="btn" id="dlBtn" onclick="download()">Download the app</button>
+    <button class="btn" id="dlBtn" onclick="download()">Download</button>
     <div class="done" id="dlDone">&#10003; Marmaroph is installed. Open it from your home screen.</div>
   </div>
 
@@ -132,6 +133,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 if (standalone) installed();
 function installed(){ document.getElementById('dlBtn').style.display = 'none'; document.getElementById('dlDone').style.display = 'block'; }
 function download(){
+  if (window.mmInstall) { mmInstall(); return; }
   if (installEvt) { installEvt.prompt(); installEvt.userChoice.then(function(c){ if (c.outcome === 'accepted') installed(); installEvt = null; }); return; }
   var steps;
   if (ios) {

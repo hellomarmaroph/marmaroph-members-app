@@ -32,7 +32,7 @@ var css='#wealthBox{position:relative;overflow:hidden;margin-top:14px;padding:18
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
 function count(el,to){var t0=null,from=0,d=1100;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-p,3);el.textContent=money(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
-function hist(eq){var mk=monthKey();Q.wealthHist=Q.wealthHist||{};if(Q.wealthHist[mk]!==Math.round(eq)){Q.wealthHist[mk]=Math.round(eq);try{localStorage.setItem('ql_v2',JSON.stringify(Q))}catch(e){}}
+function hist(eq){var mk=monthKey();Q.wealthHist=Q.wealthHist||{};if(Q.wealthHist[mk]!==Math.round(eq)){Q.wealthHist[mk]=Math.round(eq);try{sv()}catch(e){}}
   var ks=Object.keys(Q.wealthHist).sort(),i=ks.indexOf(mk);return i>0?{d:Q.wealthHist[mk]-Q.wealthHist[ks[i-1]],m:ks[i-1]}:null}
 var LEARN={1:'<b>Equity</b> is what is truly yours: what you own minus what you owe. Every debt you clear raises it, even before you save a dirham.',
   2:'<b>Savings</b> are your safety. Your emergency fund lives here, apart from daily money, so a bad month never becomes debt.',
