@@ -33,7 +33,7 @@ export async function post_createCheckoutSession(request) {
           name: ritualName || 'Marmaroph Wellness Ritual',
           metadata: { ritual, memberId }
         },
-        unit_amount: 2900, // $29.00
+        unit_amount: 1900, // $19.00 founding price, first 25 paying women
         recurring: { interval: 'month' }
       },
       quantity: 1

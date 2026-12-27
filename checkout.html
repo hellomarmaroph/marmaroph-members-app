@@ -878,7 +878,7 @@
     <div class="sub-card">
       <img class="sub-card-img" id="subCardImg" src="https://static.wixstatic.com/media/00228e_52d89c9ee5954a2d852ed2737e4b21fe~mv2.png" alt="Home Wellness Sanctuary Club"/>
       <div class="sub-card-title">Home Wellness Sanctuary Club</div>
-      <div class="sub-card-price" id="subCardPrice">$29 <span>/month</span></div>
+      <div class="sub-card-price" id="subCardPrice">$19 <span>/month</span></div>
       <div class="term-pick" id="termPick" role="group" aria-label="Membership length"></div>
       <div class="term-note" id="termNote">Billed monthly. Cancel anytime.</div>
       <div class="sub-card-desc">A guided 30-day ritual designed around your needs, with daily lessons, meditations, and a community gathering.</div>
@@ -928,9 +928,9 @@
 
     <div class="price-total">
       <div class="price-total-label">Today's total</div>
-      <div class="price-total-amount" id="totalPrice">$89</div>
+      <div class="price-total-amount" id="totalPrice">$19</div>
     </div>
-    <div class="price-breakdown" id="priceBreakdown">Subscription: $89/month</div>
+    <div class="price-breakdown" id="priceBreakdown">Subscription: $19/month</div>
 
     <div class="nav-buttons" style="justify-content: flex-end;">
       <button class="btn-next" id="btn0" onclick="goToStep(1)">Continue</button>
@@ -1108,7 +1108,7 @@
       </div>
       <div class="summary-row">
         <span class="summary-label">Subscription</span>
-        <span class="summary-value" id="sumPlan">$29/month</span>
+        <span class="summary-value" id="sumPlan">$19/month</span>
       </div>
       <div class="summary-row" id="sumProductRow" style="display:none;">
         <span class="summary-label" id="sumProductLabel">Anchor Object</span>
@@ -1173,7 +1173,7 @@
 
 <script>
 var WIX_API = 'https://www.marmaroph.com/_functions';
-var SUBSCRIPTION_PRICE = 29;
+var SUBSCRIPTION_PRICE = 19;
 
 /* ── Promo code system ── */
 var PROMO_CODES = {
@@ -1186,7 +1186,7 @@ var PROMO_CODES = {
   'FOUNDINGSISTER': {
     type: 'first_month_free',
     discountPercent: 100,
-    description: 'Founding Sister: first month free, then $29/month locked for life',
+    description: 'Founding Sister: first month free, then $19/month locked for life',
     appliesTo: 'subscription'
   },
   // Older code still printed on some pages: opens the same Founding Sister offer
@@ -1199,7 +1199,8 @@ var currentStep = 0;
 
 var urlParams = new URLSearchParams(window.location.search);
 /* Membership length: Monthly, 3 months, 6 months or 1 year (billed upfront, renews automatically) */
-var TERMS = { '1m': [29, 'Monthly', 'month', ''], '3m': [79, '3 months', '3 months', 'Save $8'], '6m': [149, '6 months', '6 months', 'Save $25'], '12m': [279, '1 year', 'year', 'Save $69'] };
+/* Founding price for the first 25 paying women. Must match createCheckoutSession in the Wix backend, which sets what is charged. */
+var TERMS = { '1m': [19, 'Monthly', 'month', ''], '3m': [52, '3 months', '3 months', 'Save $5'], '6m': [98, '6 months', '6 months', 'Save $16'], '12m': [182, '1 year', 'year', 'Save $46'] };
 /* plan comes from the link, or from the plan she picked on the website before taking the quiz */
 var term = String(urlParams.get('term') || (function () { try { return localStorage.getItem('mm_term') || ''; } catch (e) { return ''; } })() || '1m').toLowerCase(); if (!TERMS[term]) term = '1m';
 function termPrice() { return TERMS[term][0]; }
@@ -1480,7 +1481,7 @@ function sendHeight() {
 
 function getSubscriptionDiscount() {
   if (!appliedPromo) return 0;
-  // First month free on a longer plan = $29 off the first payment
+  // First month free on a longer plan = $19 off the first payment
   if (term !== '1m' && (appliedPromo.type === 'first_month_free' || appliedPromo.type === 'referral')) return SUBSCRIPTION_PRICE;
   return termPrice() * (appliedPromo.discountPercent / 100);
 }
@@ -1951,9 +1952,9 @@ function populateSummary() {
   if (appliedPromo && appliedPromo.type === 'forever_free') {
     note = 'Founding member: subscription is free forever.';
   } else if (appliedPromo && appliedPromo.type === 'first_month_free') {
-    note = term === '1m' ? 'Founding Sister: first month free. Then $29/month, locked for life. Cancel anytime.' : 'Founding Sister: first month free ($29 off today). Then ' + RN + ', locked for life. Cancel anytime.';
+    note = term === '1m' ? 'Founding Sister: first month free. Then $19/month, locked for life. Cancel anytime.' : 'Founding Sister: first month free ($19 off today). Then ' + RN + ', locked for life. Cancel anytime.';
   } else if (appliedPromo && appliedPromo.type === 'referral') {
-    note = term === '1m' ? 'Invited by a Sister: first month free. Then $29/month. Cancel anytime.' : 'Invited by a Sister: first month free ($29 off today). Then ' + RN + '. Cancel anytime.';
+    note = term === '1m' ? 'Invited by a Sister: first month free. Then $19/month. Cancel anytime.' : 'Invited by a Sister: first month free ($19 off today). Then ' + RN + '. Cancel anytime.';
   } else if (appliedPromo && appliedPromo.type === 'two_weeks_free') {
     note = 'Free 2-week trial. Subscription starts at ' + RN + ' after 14 days.';
   } else {
