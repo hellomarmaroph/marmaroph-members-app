@@ -408,8 +408,8 @@ export async function get_couplePillows(request) {
 const RB = 'RitualBackups';
 // Money & us answers: short codes only, never amounts
 function rbMoney(m) {
-  const o = {}; ['extra', 'plan', 'talk', 'tight', 'decide', 'home', 'felt', 'who'].forEach(k => { const v = String(m[k] || ''); if (/^[a-z]{2,10}$/.test(v)) o[k] = v; });
-  o.at = Number(m.at) || 0; return o;
+  const o = {}; ['means', 'check', 'self', 'extra', 'plan', 'talk', 'tight', 'decide', 'home', 'felt', 'who'].forEach(k => { const v = String(m[k] || ''); if (/^[a-z]{2,10}$/.test(v)) o[k] = v; });
+  o.now = Math.min(10, Math.max(0, Math.round(Number(m.now) || 0))); o.at = Number(m.at) || 0; return o;
 }
 function rbParse(v) { if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch (e) { return v; } }
 function rbStrip(o) { o = JSON.parse(JSON.stringify(o)); o.stage = null; ['mirror', 'ennea', 'lang'].forEach(f => { if (o[f] && typeof o[f] === 'object') o[f].a = null; }); return o; }

@@ -11,16 +11,28 @@
   function ic(n, s, c) { return window.SCV ? SCV.icon(n, s || 18, c) : ''; }
   function nm(g, w) { return (w === 'a' ? g.a : g.b) || (w === 'a' ? 'You' : 'Your partner'); }
 
+  var PARTS = {
+    1: { n: 'Your money relationship now', ic: 'heart', d: 'How money feels in your life today.' },
+    2: { n: 'How you handle money', ic: 'chart', d: 'Your everyday habits, without numbers.' },
+    3: { n: 'Money at home', ic: 'home', d: 'The home where you first learned about money.' }
+  };
   var Q = [
-    { k: 'extra', part: 1, q: 'When extra money comes in, I usually...', o: [['Save most of it', 'save'], ['Enjoy some, save some', 'both'], ['Treat myself or us', 'spend']] },
-    { k: 'plan', part: 1, q: 'How do you plan your money?', o: [['A clear plan every month', 'plan'], ['A rough idea in my head', 'rough'], ['I go with the flow', 'flow']] },
-    { k: 'talk', part: 1, q: 'Talking about money with my partner feels...', o: [['Easy and normal', 'open'], ['Fine, but I put it off', 'later'], ['Uncomfortable, I avoid it', 'avoid']] },
-    { k: 'tight', part: 1, q: 'When money gets tight, I...', o: [['Make a plan straight away', 'act'], ['Worry quietly', 'worry'], ['Try not to think about it', 'away']] },
-    { k: 'decide', part: 1, q: 'Big money decisions should be...', o: [['Made together', 'together'], ['Made by whoever knows more', 'expert'], ['Each decides about their own money', 'own']] },
-    { k: 'home', part: 2, q: 'Growing up, money at home was...', o: [['Talked about openly and calmly', 'open'], ['A source of stress or fights', 'stress'], ['Never talked about', 'silent'], ['A way to show love', 'love']] },
-    { k: 'felt', part: 2, q: 'At home, money felt...', o: [['Like there was enough', 'enough'], ['Always tight', 'tight'], ['Up and down', 'updown']] },
-    { k: 'who', part: 2, q: 'Who decided about money at home?', o: [['One parent', 'one'], ['Both parents together', 'both'], ['Nobody really', 'none']] }
+    { k: 'now', part: 1, type: 'scale', q: 'How is your relationship with money right now?', lo: 'Heavy, it weighs on me', hi: 'Peaceful, I feel in control' },
+    { k: 'means', part: 1, q: 'Money, to me, mostly means...', o: [['Safety', 'safety', 'key'], ['Freedom', 'freedom', 'sparkle'], ['A way to care for people I love', 'love', 'heart'], ['Success, proof I made it', 'status', 'star']] },
+    { k: 'check', part: 1, q: 'When I look at my bank balance, I feel...', o: [['Calm, I know where I stand', 'calm', 'moon'], ['A little tense', 'tense', 'flame'], ['I avoid looking', 'avoid', 'key']] },
+    { k: 'self', part: 1, q: 'Spending money on myself makes me feel...', o: [['Joy, I deserve it', 'joy', 'gifts'], ['A bit guilty', 'guilt', 'moon'], ['It depends on the month', 'mixed', 'calendar']] },
+    { k: 'extra', part: 2, q: 'When extra money comes in, I usually...', o: [['Save most of it', 'save', 'key'], ['Enjoy some, save some', 'both', 'sprout'], ['Treat myself or us', 'spend', 'gifts']] },
+    { k: 'plan', part: 2, q: 'How do you plan your money?', o: [['A clear plan every month', 'plan', 'calendar'], ['A rough idea in my head', 'rough', 'compass'], ['I go with the flow', 'flow', 'sparkle']] },
+    { k: 'talk', part: 2, q: 'Talking about money with my partner feels...', o: [['Easy and normal', 'open', 'chat'], ['Fine, but I put it off', 'later', 'time'], ['Uncomfortable, I avoid it', 'avoid', 'moon']] },
+    { k: 'tight', part: 2, q: 'When money gets tight, I...', o: [['Make a plan straight away', 'act', 'compass'], ['Worry quietly', 'worry', 'flame'], ['Try not to think about it', 'away', 'moon']] },
+    { k: 'decide', part: 2, q: 'Big money decisions should be...', o: [['Made together', 'together', 'closer'], ['Made by whoever knows more', 'expert', 'book'], ['Each decides about their own money', 'own', 'key']] },
+    { k: 'home', part: 3, q: 'Growing up, money at home was...', o: [['Talked about openly and calmly', 'open', 'chat'], ['A source of stress or fights', 'stress', 'flame'], ['Never talked about', 'silent', 'moon'], ['A way to show love', 'love', 'heart']] },
+    { k: 'felt', part: 3, q: 'At home, money felt...', o: [['Like there was enough', 'enough', 'sprout'], ['Always tight', 'tight', 'key'], ['Up and down', 'updown', 'chart']] },
+    { k: 'who', part: 3, q: 'Who decided about money at home?', o: [['One parent', 'one', 'home'], ['Both parents together', 'both', 'closer'], ['Each parent separately, and they kept salaries and savings private', 'separate', 'key'], ['Nobody really', 'none', 'sparkle']] }
   ];
+  var MEANS = { safety: 'Safety', freedom: 'Freedom', love: 'Caring for loved ones', status: 'Success' };
+  function nowWord(v) { v = +v || 0; return v <= 3 ? 'Heavy' : v <= 5 ? 'Uneasy' : v <= 7 ? 'Steady' : 'Peaceful'; }
+  function nowCol(v) { v = +v || 0; return v <= 3 ? '#e8918a' : v <= 5 ? '#e6b98f' : v <= 7 ? '#cfe8bd' : '#9fd3c7'; }
   var AX = [
     { k: 'extra', l: 'Saver', r: 'Spender', v: { save: 0, both: 50, spend: 100 }, ic: 'chart' },
     { k: 'plan', l: 'Plans ahead', r: 'Goes with the flow', v: { plan: 0, rough: 50, flow: 100 }, ic: 'calendar' },
@@ -31,7 +43,7 @@
     decide: { together: 'Decides together', expert: 'Whoever knows more', own: 'Each their own money' },
     home: { open: 'Money talked about calmly', stress: 'Money meant stress', silent: 'Money never mentioned', love: 'Money showed love' },
     felt: { enough: 'There was enough', tight: 'Always tight', updown: 'Up and down' },
-    who: { one: 'One parent decided', both: 'Parents decided together', none: 'Nobody really decided' }
+    who: { one: 'One parent decided', both: 'Parents decided together', separate: 'Each parent separately, kept private', none: 'Nobody really decided' }
   };
   var HOMEIC = { open: 'chat', stress: 'flame', silent: 'moon', love: 'heart' };
   var STYLE = {
@@ -81,7 +93,18 @@
       '.scm-qa p{position:relative;font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.7);margin:6px 0 0}.scm-qa p b{color:#f3dfa6;font-weight:600}' +
       '.scm-qa-pts{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.scm-qa-pts span{display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,.8);padding:5px 9px;border-radius:20px;background:rgba(212,179,102,.1);border:1px solid rgba(212,179,102,.25)}' +
       '.scm-qa-b{all:unset;cursor:pointer;position:relative;box-sizing:border-box;width:100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;padding:13px 0;border-radius:14px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#0b1026;background:linear-gradient(135deg,#f3dfa6,#d4b366 60%,#b8913f)}.scm-qa-b em{font-style:normal;font-size:16px}' +
-      '@media (prefers-reduced-motion:reduce){.scm-coin,.scm-o,.scm-qa-glow{animation:none;opacity:1}.scm-dot{transition:none}}';
+      '.scm-now{margin-top:14px;padding:12px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}.scm-now-k{display:flex;align-items:center;gap:6px;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#cfe8bd}' +
+      '.scm-now-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.scm-g{display:flex;flex-direction:column;align-items:center;text-align:center}.scm-ring{position:relative;width:74px;height:74px}.scm-ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:500;color:#fff}' +
+      '.scm-arc{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}.scm-g span{font-family:"Cormorant Garamond",serif;font-size:16px;color:#fff;margin-top:4px}.scm-g small{font-size:10px;color:rgba(255,255,255,.55);margin-top:1px}.scm-g.off b{color:rgba(255,255,255,.35)}' +
+      '.scm-o{display:flex!important;align-items:center;gap:12px}.scm-oi{width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(169,209,142,.1);border:1px solid rgba(169,209,142,.25);transition:all .25s}.scm-o.on .scm-oi{background:#a9d18e;border-color:#a9d18e;transform:scale(1.1) rotate(-8deg)}' +
+      '.scm-dots{display:flex;justify-content:center;gap:5px;margin-top:14px}.scm-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.15);transition:all .3s}.scm-dots i.done{background:#a9d18e}.scm-dots i.cur{width:18px;border-radius:4px;background:#e6b98f}.scm-dots i.gap{margin-left:8px}' +
+      '.scm-slide{animation:scmSlide .45s cubic-bezier(.2,.8,.2,1)}@keyframes scmSlide{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}' +
+      '.scm-int{text-align:center;padding-top:60px}.scm-int-ic{width:92px;height:92px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(169,209,142,.3),rgba(169,209,142,0) 70%);animation:scmPulse 1.6s ease-in-out infinite}@keyframes scmPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}' +
+      '.scm-int .k{font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#cfe8bd;margin-top:16px}.scm-int .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;color:#fff;margin-top:6px}.scm-int p{font-size:12.5px;color:rgba(255,255,255,.6);margin-top:6px}' +
+      '.scm-scale{margin-top:26px;text-align:center}.scm-orb{width:130px;height:130px;margin:0 auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .4s,box-shadow .4s}.scm-orb b{font-family:"Cormorant Garamond",serif;font-size:54px;font-weight:400;color:#2a0717;line-height:1}.scm-orb span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#2a0717;opacity:.75}' +
+      '.scm-range{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;margin-top:26px;background:linear-gradient(90deg,#e8918a,#e6b98f,#cfe8bd,#9fd3c7);outline:none}.scm-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #e6b98f;box-shadow:0 0 14px rgba(243,217,164,.6);cursor:pointer}.scm-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #e6b98f;cursor:pointer}' +
+      '.scm-ends{display:flex;justify-content:space-between;gap:20px;margin-top:10px;font-size:10.5px;color:rgba(255,255,255,.55);text-align:left}.scm-ends span:last-child{text-align:right}' +
+      '@media (prefers-reduced-motion:reduce){.scm-coin,.scm-o,.scm-qa-glow,.scm-int-ic,.scm-slide{animation:none;opacity:1}.scm-dot,.scm-arc{transition:none}}';
     document.head.appendChild(s);
   }
   function av(w, g) { var n0 = nm(g, w); return window.SCP ? SCP.avatar(w, 28, n0) : esc(n0.charAt(0).toUpperCase()); }
@@ -99,6 +122,12 @@
         '</div></div>';
     });
     if (hasA || hasB) h += '<div class="scm-legend"><span style="--c:#e6b98f"><i></i>' + esc(nm(g, 'a')) + '</span><span style="--c:#e89ab8"><i></i>' + esc(nm(g, 'b')) + '</span></div>';
+    var gauge = function (w, m, c) {
+      if (!done(m) || !m.now) return '<div class="scm-g off"><div class="scm-ring"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/></svg><b>?</b></div><span>' + esc(nm(g, w)) + '</span><small>' + (w === 'b' ? 'waiting' : 'not yet') + '</small></div>';
+      var L = 2 * Math.PI * 31, f = Math.max(.05, m.now / 10);
+      return '<div class="scm-g"><div class="scm-ring"><svg width="74" height="74" viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle class="scm-arc" cx="37" cy="37" r="31" fill="none" stroke="' + nowCol(m.now) + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + L.toFixed(1) + '" data-off="' + (L * (1 - f)).toFixed(1) + '" transform="rotate(-90 37 37)"/></svg><b>' + m.now + '</b></div><span>' + esc(nm(g, w)) + '</span><small style="color:' + nowCol(m.now) + '">' + nowWord(m.now) + (m.means ? ' · ' + esc(MEANS[m.means] || '') : '') + '</small></div>';
+    };
+    if (hasA || hasB) h += '<div class="scm-now"><div class="scm-now-k">' + ic('heart', 12, '#cfe8bd') + 'Your money relationship right now</div><div class="scm-now-r">' + gauge('a', A, '#e6b98f') + gauge('b', B, '#e89ab8') + '</div></div>';
     var root = function (w, m, c) {
       var r = '<div class="scm-root" style="--c:' + c + '"><div class="k">' + esc(nm(g, w)) + '\'s home</div>';
       if (!done(m)) return r + '<div class="wait">' + (w === 'b' ? 'Waiting for ' + esc(nm(g, w)) + '\'s answers' : 'Answer the quiz to see this') + '</div></div>';
@@ -119,6 +148,7 @@
   function animate(root) {
     setTimeout(function () {
       (root || document).querySelectorAll('.scm-dot[data-to]').forEach(function (d) { var p = +d.getAttribute('data-to'); d.style.left = 'calc(14px + (100% - 28px) * ' + p / 100 + ')'; });
+      (root || document).querySelectorAll('.scm-arc[data-off]').forEach(function (a) { a.style.strokeDashoffset = a.getAttribute('data-off'); });
     }, 120);
   }
 
@@ -138,6 +168,13 @@
     else if (a.decide === 'together') S.push({ ic: 'closer', t: 'You decide together', why: 'You both want big money decisions to be shared. That sense of fairness protects couples.', src: SRC_D });
     if (a.home !== b.home) W.unshift({ ic: 'home', t: 'You grew up with different money stories', why: A + '\'s home: ' + (TXT.home[a.home] || '').toLowerCase() + '. ' + B + '\'s: ' + (TXT.home[b.home] || '').toLowerCase() + '. The same bill can feel very different to each of you, and knowing why stops it feeling personal.', tr: 'Tell each other one sentence you heard about money as a child.', src: SRC_K });
     else if (a.home === 'open') S.push({ ic: 'home', t: 'You both grew up with calm money talk', why: 'Both of your homes spoke about money openly. You can build on that.', src: SRC_K });
+    [['a', a, A], ['b', b, B]].forEach(function (z) { if (z[1].now && z[1].now <= 4) W.unshift({ ic: 'heart', t: 'Money weighs on ' + z[2] + ' right now', why: z[2] + ' rated their relationship with money ' + z[1].now + ' out of 10. Stress about money spills into how couples talk to each other.', tr: 'Ask ' + z[2] + ': "What would make money feel a little lighter this month?" Then just listen.', src: SRC_D }); });
+    if (a.now >= 7 && b.now >= 7) S.push({ ic: 'heart', t: 'You both feel at peace with money', why: A + ' rated it ' + a.now + '/10 and ' + B + ' ' + b.now + '/10. A calm base makes every money talk easier.', src: SRC_D });
+    if (a.means && b.means && a.means !== b.means) W.push({ ic: 'sparkle', t: 'Money means something different to each of you', why: 'For ' + A + ', money means ' + (MEANS[a.means] || '').toLowerCase() + '; for ' + B + ', ' + (MEANS[b.means] || '').toLowerCase() + '. Behind most money arguments are dreams like these, not numbers.', tr: 'Each finish the sentence: "When I have enough money, I can finally...".', src: 'Gottman · dreams within conflict' });
+    else if (a.means && a.means === b.means) S.push({ ic: 'sparkle', t: 'Money means the same to you both', why: 'For both of you, money means ' + (MEANS[a.means] || '').toLowerCase() + '. You want the same thing from it.', src: SRC_K });
+    [['a', a, A], ['b', b, B]].forEach(function (z) { if (z[1].check === 'avoid' && W.length < 9) W.push({ ic: 'key', t: z[2] + ' avoids looking at the numbers', why: 'Not checking the balance is one of the clearest signs of money avoidance, a script usually learned early. It is fixable, gently.', tr: 'Look at the numbers together once, with a cup of tea, no judgement.', src: SRC_K }); });
+    var sepBoth = a.who === 'separate' && b.who === 'separate';
+    [['a', a, A], ['b', b, B]].filter(function (z) { return z[1].who === 'separate'; }).slice(0, sepBoth ? 1 : 2).forEach(function (z) { W.push({ ic: 'key', t: sepBoth ? 'Money privacy runs in both your families' : 'Money privacy runs in ' + z[2] + '\'s family', why: (sepBoth ? 'In both of your homes, parents' : z[2] + '\'s parents') + ' each handled their own money and kept salaries and savings private. Sharing numbers can feel unfamiliar, even unsafe, and that is learned, not a lack of trust. Klontz links keeping money private to the vigilance script.', tr: 'Decide together what you\'d like to share, at your own pace. Start with one shared goal.', src: SRC_K }); });
     [['a', a, A], ['b', b, B]].forEach(function (z) { if (z[1].home === 'stress' && W.length < 6) W.push({ ic: 'heart', t: 'Money may feel charged for ' + z[2], why: 'In ' + z[2] + '\'s home, money meant stress or fights. Old money scripts can wake up in money talks today.', tr: 'Start money talks softly: "I\'d love us to look at this together", never with a bill in hand.', src: SRC_S }); });
     return { S: S, W: W };
   }
@@ -152,32 +189,54 @@
   sec.className = 'screen'; sec.id = 's-money';
   sec.innerHTML = '<div class="stage-head"><span class="back-link" onclick="mnBack()">← My Ritual</span><span class="stage-count"></span></div><div class="pf-wrap" id="mnBody"></div>';
   document.body.appendChild(sec);
-  var P = { i: 0, ans: {} };
+  var P = { i: 0, ans: {}, seen: {} };
   function body(h) { document.getElementById('mnBody').innerHTML = h; window.scrollTo(0, 0); }
   window.mnBack = function () { if (typeof pfHome === 'function') pfHome(); else if (typeof goWelcome === 'function') goWelcome(); setTimeout(function () { var c = document.getElementById('cpfHome'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200); };
   window.mnOpen = function () {
     var g = gs(), m = (g.money || {}).a || {};
-    P = { i: 0, ans: JSON.parse(JSON.stringify(m)) };
+    P = { i: 0, ans: JSON.parse(JSON.stringify(m)), seen: {} };
     show('s-money');
     body('<div class="eyebrow" style="text-align:center;display:block;margin-top:12px">Money &amp; us</div>' +
       '<div class="sec-title" style="margin-top:6px">How do you handle money?</div>' +
-      '<p class="cpf-s" style="text-align:center;margin:10px 8px 0">Eight quick questions, just for you, on your own phone. No numbers, no right answers. ' + esc(nm(g, 'b')) + ' answers on their phone, and your answers meet on your money map.</p>' +
-      '<div class="scm-steps"><div><b>Part 1</b>You and money today</div><div><b>Part 2</b>Money in the home you grew up in</div></div>' +
+      '<p class="cpf-s" style="text-align:center;margin:10px 8px 0">Twelve quick questions in three parts, just for you, on your own phone. No numbers, no right answers. ' + esc(nm(g, 'b')) + ' answers on their phone, and your answers meet on your money map.</p>' +
+      '<div class="scm-steps"><div><b>Part 1</b>Your money relationship now</div><div><b>Part 2</b>How you handle money</div><div><b>Part 3</b>Money at home</div></div>' +
       '<div class="scm-priv">' + ic('key', 13, 'rgba(255,255,255,.5)') + 'Only the two of you see your answers.</div>' +
       '<button class="scm-btn" onclick="mnQ()">' + (done(m) ? 'Update my answers' : 'Start') + '</button>');
   };
-  window.mnQ = function () {
-    var q = Q[P.i], g = gs();
-    body('<div class="scm-bar"><i style="width:' + (P.i / Q.length * 100) + '%"></i></div>' +
-      '<div class="scm-part">' + (q.part === 1 ? 'Part 1 · You and money today' : 'Part 2 · Money at home') + ' · ' + (P.i + 1) + ' of ' + Q.length + '</div>' +
-      '<div class="scm-q">' + esc(q.q) + '</div>' +
-      q.o.map(function (o, i) { return '<button class="scm-o' + (P.ans[q.k] === o[1] ? ' on' : '') + '" style="animation-delay:' + (i * .07) + 's" onclick="mnPick(\'' + o[1] + '\',this)">' + esc(o[0]) + '</button>'; }).join('') +
-      (P.i ? '<button class="scm-btn gh" onclick="mnPrev()">Back</button>' : ''));
+  function dots() {
+    return '<div class="scm-dots">' + Q.map(function (q, k) { return '<i class="' + (k < P.i ? 'done' : k === P.i ? 'cur' : '') + (k && Q[k - 1].part !== q.part ? ' gap' : '') + '"></i>'; }).join('') + '</div>';
+  }
+  window.mnQ = function (skipIntro) {
+    var q = Q[P.i];
+    if (!skipIntro && (P.i === 0 || Q[P.i - 1].part !== q.part) && !P.seen[q.part]) {
+      P.seen[q.part] = 1; var Pt = PARTS[q.part];
+      body('<div class="scm-int scm-slide"><div class="scm-int-ic">' + ic(Pt.ic, 44, '#cfe8bd') + '</div><div class="k">Part ' + q.part + ' of 3</div><div class="t">' + esc(Pt.n) + '</div><p>' + esc(Pt.d) + '</p></div>');
+      setTimeout(function () { if (document.querySelector('.scm-int')) mnQ(true); }, 1500);
+      return;
+    }
+    var head = '<div class="scm-slide">' + dots() + '<div class="scm-part">Part ' + q.part + ' · ' + esc(PARTS[q.part].n) + '</div><div class="scm-q">' + esc(q.q) + '</div>';
+    if (q.type === 'scale') {
+      var v = P.ans[q.k] || 5;
+      body(head + '<div class="scm-scale"><div class="scm-orb" id="mnOrb"><b id="mnNum">' + v + '</b><span id="mnWord">' + nowWord(v) + '</span></div>' +
+        '<input class="scm-range" id="mnRange" type="range" min="1" max="10" step="1" value="' + v + '" oninput="mnSlide(this.value)" aria-label="' + esc(q.q) + '">' +
+        '<div class="scm-ends"><span>' + esc(q.lo) + '</span><span>' + esc(q.hi) + '</span></div></div>' +
+        '<button class="scm-btn" onclick="mnScaleNext()">Next</button>' + (P.i ? '<button class="scm-btn gh" onclick="mnPrev()">Back</button>' : '') + '</div>');
+      mnSlide(v); return;
+    }
+    body(head + q.o.map(function (o, i) { return '<button class="scm-o' + (P.ans[q.k] === o[1] ? ' on' : '') + '" style="animation-delay:' + (i * .07) + 's" onclick="mnPick(\'' + o[1] + '\',this)"><span class="scm-oi">' + ic(o[2] || 'sparkle', 18, '#cfe8bd') + '</span><span>' + esc(o[0]) + '</span></button>'; }).join('') +
+      (P.i ? '<button class="scm-btn gh" onclick="mnPrev()">Back</button>' : '') + '</div>');
   };
-  window.mnPrev = function () { P.i = Math.max(0, P.i - 1); mnQ(); };
+  window.mnSlide = function (v) {
+    v = +v; var o = document.getElementById('mnOrb'); if (!o) return;
+    document.getElementById('mnNum').textContent = v; document.getElementById('mnWord').textContent = nowWord(v);
+    var c = nowCol(v); o.style.background = 'radial-gradient(circle at 35% 30%,#fff7e6,' + c + ')'; o.style.boxShadow = '0 0 ' + (18 + v * 4) + 'px ' + c;
+    P.ans.now = v;
+  };
+  window.mnScaleNext = function () { if (!P.ans.now) P.ans.now = 5; P.i++; mnQ(); };
+  window.mnPrev = function () { P.i = Math.max(0, P.i - 1); mnQ(true); };
   window.mnPick = function (v, el) {
     el.classList.add('on'); P.ans[Q[P.i].k] = v;
-    setTimeout(function () { P.i++; if (P.i < Q.length) mnQ(); else mnDone(); }, 220);
+    setTimeout(function () { P.i++; if (P.i < Q.length) mnQ(); else mnDone(); }, 260);
   };
   function mnDone() {
     var g = gs(); g.money = g.money || {}; P.ans.at = Date.now(); g.money.a = P.ans; save(g);
