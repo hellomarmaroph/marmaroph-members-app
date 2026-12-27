@@ -1199,7 +1199,7 @@ var currentStep = 0;
 
 var urlParams = new URLSearchParams(window.location.search);
 /* Membership length: Monthly, 3 months, 6 months or 1 year (billed upfront, renews automatically) */
-/* Founding price for the first 25 paying women. Must match createCheckoutSession in the Wix backend, which sets what is charged. */
+/* Founding price for the first 100 paying women. Must match createCheckoutSession in the Wix backend, which sets what is charged. */
 var TERMS = { '1m': [19, 'Monthly', 'month', ''], '3m': [52, '3 months', '3 months', 'Save $5'], '6m': [98, '6 months', '6 months', 'Save $16'], '12m': [182, '1 year', 'year', 'Save $46'] };
 /* plan comes from the link, or from the plan she picked on the website before taking the quiz */
 var term = String(urlParams.get('term') || (function () { try { return localStorage.getItem('mm_term') || ''; } catch (e) { return ''; } })() || '1m').toLowerCase(); if (!TERMS[term]) term = '1m';
