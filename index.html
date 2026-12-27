@@ -3397,6 +3397,15 @@ function initApp() {
     try { if (_cr && _ev && /^\d{4}-\d{2}-\d{2}$/.test(_ev)) localStorage.setItem('mm_event_' + _cr, _ev); } catch(e){}
     window.history.replaceState(null, '', window.location.pathname);
     setTimeout(function(){ navigate('community'); var b = document.querySelector('.cm-tab-btn[data-tab=circles]'); if (b) cmTab('circles', b); if (_cr) setTimeout(function(){ sisOpenCircle(_cr); }, 450); }, 700);
+  } else if (_goParam === 'ritual') {
+    /* Open another ritual straight from inside a ritual (e.g. Sacred Connection's money map → Quiet Abundance) */
+    var _rr = _qp.get('ritual');
+    window.history.replaceState(null, '', window.location.pathname);
+    if (_rr && RITUALS[_rr]) setTimeout(function(){
+      /* Without access, go to the ritual's page in this tab (a new tab opened without a tap would be blocked) */
+      if (!(memberData.subscriptionActive || mmEarlyAccess().indexOf(_rr) !== -1)) { window.location.href = RITUALS[_rr].wixUrl || 'https://app.marmaroph.com/quiz.html'; return; }
+      selectRitual(_rr);
+    }, 700);
   } else if (_goParam) {
     window.history.replaceState(null, '', window.location.pathname);
     setTimeout(function(){ navigate(_goParam); }, 600);

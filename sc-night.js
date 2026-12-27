@@ -87,7 +87,11 @@
       "What's something cheap that makes you really happy?",
       "Did you get pocket money as a kid? What did you do with it?",
       "Which of my money habits do you like?",
-      "What would you love us to save for together?"
+      "What would you love us to save for together?",
+      "What's the smartest money decision you've ever made?",
+      "What's one thing you'd happily spend more on, and one you'd cut?",
+      "What did you buy with your very first salary?",
+      "What's a small luxury you'd never give up?"
     ], [
       "What did money mean in your family when you were growing up?",
       "What do you feel when we talk about money: calm, stressed, guilty?",
@@ -95,7 +99,15 @@
       "How do you want us to share money, expenses and big decisions?",
       "Is there a money worry you haven't told me about?",
       "What would financial freedom let you do that you can't do now?",
-      "What does money mean to you: safety, freedom, love or status?"
+      "What does money mean to you: safety, freedom, love or status?",
+      "What's a money memory from your childhood that still shapes you?",
+      "What did you hear about money at home that you still believe?",
+      "What did you promise yourself you'd do differently with money than your parents?",
+      "How did your parents argue, or not argue, about money?",
+      "When you spend on yourself, do you feel joy or guilt? Where does that come from?",
+      "What would make you feel truly safe with money as a couple?",
+      "What's a money fear you'd like me to understand?",
+      "If we had a money date once a month, what would make it feel good, not stressful?"
     ]] },
     values: { n: 'Values', ic: 'key', c: '#9fc3e6', q: [[
       "What's one thing you'll never compromise on?",
@@ -182,7 +194,7 @@
   var SRC = {
     childhood: ['Gottman · Love Maps', 'Sue Johnson · Hold Me Tight'], family: ['Gottman · Eight Dates: family'],
     fears: ['Gottman · Love Maps', 'Sue Johnson · Hold Me Tight'], dreams: ['Gottman · Eight Dates: dreams', 'Gottman · dreams within conflict'],
-    money: ['Gottman · Eight Dates: money'], values: ['Gottman · shared meaning'],
+    money: ['Gottman · Eight Dates: money', 'Klontz · money scripts'], values: ['Gottman · shared meaning'],
     work: ['Gable et al. · sharing good news', 'Gottman · turning toward'], funny: ['Aron et al. · play & novelty'],
     spicy: ['Esther Perel · Mating in Captivity', 'Gottman · Eight Dates: intimacy'], love: ['Chapman · The 5 Love Languages'],
     stage: ['Gottman · The Seven Principles'], who: ['Cron & Stabile · The Road Back to You'], checkin: ['Gottman · soft start-up & repair']
@@ -871,10 +883,12 @@
       (meetLine(A, B) ? '<div class="nw-meet">' + ic('sparkle', 14) + '<span>' + esc(meetLine(A, B)) + '</span></div>' : '') +
       '<div class="scv-tip" id="nwTip">Tap any number to read about that type.</div></div>';
     h += personCard('a') + personCard('b');
+    if (window.SCM) h += SCM.mapHTML(G);
     var t = c.querySelector('.terr-title');
     var radar = Array.prototype.filter.call(c.querySelectorAll('.scv-card'), function (k) { return /Love languages/i.test(k.textContent); })[0];
     if (radar) radar.insertAdjacentHTML('afterend', h); else if (t) t.insertAdjacentHTML('afterend', h); else c.insertAdjacentHTML('beforeend', h);
     setTimeout(function () { c.querySelectorAll('.nm-bar b').forEach(function (b) { b.style.width = b.style.getPropertyValue('--w'); }); }, 80);
+    if (window.SCM) SCM.animate(c);
   };
 
 
@@ -927,7 +941,9 @@
       if (moods.length >= 2) { var p0 = moods[moods.length - 2], d0 = (moodOf(p0.a) + moodOf(p0.b)), d1 = (ma + mb); if (d1 > d0) S.push({ ic: 'star', t: 'You\'re getting closer', why: 'Your check-in scores went up from ' + d0 + ' to ' + d1 + ' out of 10.', src: 'Gottman · turning toward' }); }
     } else miss.push('your first weekly check-in');
     if (both.length < 3) miss.push('a few more answered cards');
-    return { S: S.slice(0, 6), W: Wk.slice(0, 6), miss: miss, n: both.length };
+    /* Money · Dew, Britt & Huston; Klontz; Gottman */
+    if (window.SCM) { var MI = SCM.insights(G); if (MI.missing) miss.push('both money quizzes'); else { S = S.slice(0, 5).concat(MI.S).concat(S.slice(5)); Wk = Wk.slice(0, 5).concat(MI.W).concat(Wk.slice(5)); } }
+    return { S: S.slice(0, 8), W: Wk.slice(0, 8), miss: miss, n: both.length };
   }
   function itemHTML(x, kind) {
     return '<div class="dg-i ' + kind + '"><div class="dg-ic">' + ic(x.ic || (kind === 'ok' ? 'heart' : 'sprout'), 18, kind === 'ok' ? '#9fd3c7' : '#f0a17f') + '</div><div><b>' + esc(x.t) + '</b><p>' + esc(x.why) + '</p>' + (x.tr ? '<div class="dg-try">' + ic('sparkle', 11, '#f3d9a4') + ' <span>Try this week: ' + esc(x.tr) + '</span></div>' : '') + '<span class="dg-src">' + ic('book', 10, 'rgba(255,255,255,.5)') + esc(x.src) + '</span></div></div>';
@@ -935,7 +951,7 @@
   window.ntDiagTab = function (b, k) { b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); document.querySelectorAll('.dg-pane').forEach(function (p) { p.style.display = p.dataset.k === k ? 'block' : 'none'; }); };
   function diagHTML() {
     var D = diagLocal(), AI = G.diagAI;
-    var h = '<div class="dg"><div class="dg-h">' + ic('compass', 16) + 'Our diagnosis</div><div class="dg-sub">From your love languages, both Enneagram types, your guesses about each other, your answers and your check-ins. Every point names the study it rests on.</div>';
+    var h = '<div class="dg"><div class="dg-h">' + ic('compass', 16) + 'Our diagnosis</div><div class="dg-sub">From your love languages, both Enneagram types, your money map, your guesses about each other, your answers and your check-ins. Every point names the study it rests on.</div>';
     h += '<div class="dg-meter"><div><b>' + D.S.length + '</b><span>where you match</span></div><i></i><div><b>' + D.W.length + '</b><span>to work on</span></div></div>';
     h += '<div class="dg-tabs"><button class="on" onclick="ntDiagTab(this,\'ok\')">' + ic('heart', 14) + 'Where you match</button><button onclick="ntDiagTab(this,\'wk\')">' + ic('sprout', 14) + 'To work on</button></div>';
     h += '<div class="dg-pane" data-k="ok">' + (D.S.length ? D.S.map(function (x) { return itemHTML(x, 'ok'); }).join('') : '<p class="small" style="text-align:left">Your matches show up as you finish your profile and answer cards together.</p>') + '</div>';
@@ -955,7 +971,7 @@
   window.ntDiagAI = function (refresh) {
     var c = scgCouple(), box = document.getElementById('dgAI'); if (!c || !box) return;
     box.innerHTML = '<div class="dg-load"><span class="spin"></span> Reading your answers together...</div>';
-    var prof = { a: { name: G.a, lang: G.lang && G.lang.a, type: typeOf('a') }, b: { name: G.b, lang: G.lang && G.lang.b, type: typeOf('b') }, stage: G.stage ? STAGES[G.stage.l].n : '', moods: (G.ans || []).filter(function (x) { return /^ci-\d+-0$/.test(x.id) && bothOf(x); }).map(function (x) { return { d: x.d, a: moodOf(x.a), b: moodOf(x.b) }; }), reactions: Object.keys(G.react || {}).slice(-30).map(function (k) { var e = (G.ans || []).filter(function (x) { return x.id === k; })[0]; return e ? { q: e.q, r: G.react[k] } : null; }).filter(Boolean) };
+    var prof = { a: { name: G.a, lang: G.lang && G.lang.a, type: typeOf('a'), money: (G.money || {}).a || null }, b: { name: G.b, lang: G.lang && G.lang.b, type: typeOf('b'), money: (G.money || {}).b || null }, stage: G.stage ? STAGES[G.stage.l].n : '', moods: (G.ans || []).filter(function (x) { return /^ci-\d+-0$/.test(x.id) && bothOf(x); }).map(function (x) { return { d: x.d, a: moodOf(x.a), b: moodOf(x.b) }; }), reactions: Object.keys(G.react || {}).slice(-30).map(function (k) { var e = (G.ans || []).filter(function (x) { return x.id === k; })[0]; return e ? { q: e.q, r: G.react[k] } : null; }).filter(Boolean) };
     scgPost('coupleDiagnosis', { code: c.code, token: c.token, profile: prof, refresh: !!refresh }).then(function (j) { G.diagAI = j; save(); renderResults(); setTimeout(function () { var e = document.getElementById('dgAI'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); })
       .catch(function () { box.innerHTML = '<div class="dg-miss">Couldn\'t read it right now. Check your connection and try again.</div><button class="btn btn-g" style="margin-top:8px" onclick="ntDiagAI(false)">Try again</button>'; });
   };

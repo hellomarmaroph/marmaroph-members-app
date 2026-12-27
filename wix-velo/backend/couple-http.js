@@ -149,6 +149,7 @@ export async function post_coupleSync(request) {
       mirror: side.mirror && typeof side.mirror === 'object' ? { self: Math.min(9, Math.max(0, Number(side.mirror.self) || 0)), wing: Math.min(9, Math.max(0, Number(side.mirror.wing) || 0)), also: Array.isArray(side.mirror.also) ? side.mirror.also.slice(0, 3).map(x => Math.min(9, Math.max(1, Number(x) || 1))) : [], guess: Math.min(9, Math.max(0, Number(side.mirror.guess) || 0)), guessWing: Math.min(9, Math.max(0, Number(side.mirror.guessWing) || 0)), at: Number(side.mirror.at) || 0 } : null,
       lang: side.lang && typeof side.lang === 'object' ? { p: clean(side.lang.p, 12), s: clean(side.lang.s, 12), guess: clean(side.lang.guess, 12), score: side.lang.score && typeof side.lang.score === 'object' ? { words: Number(side.lang.score.words) || 0, time: Number(side.lang.score.time) || 0, gifts: Number(side.lang.score.gifts) || 0, service: Number(side.lang.score.service) || 0, touch: Number(side.lang.score.touch) || 0 } : null } : null,
       stage: side.stage && typeof side.stage === 'object' ? { l: Math.min(4, Math.max(1, Number(side.stage.l) || 1)), home: clean(side.stage.home, 8), ans: { time: Number(side.stage.ans && side.stage.ans.time) || 0, home: Number(side.stage.ans && side.stage.ans.home) || 0, bond: Number(side.stage.ans && side.stage.ans.bond) || 0 }, at: Number(side.stage.at) || 0 } : null,
+      money: side.money && typeof side.money === 'object' ? rbMoney(side.money) : null,
       updatedAt: new Date().toISOString()
     };
     // A phone that has not loaded its answers yet must never blank the saved ones
@@ -326,7 +327,9 @@ Use ONLY these sources, and name the one each point rests on:
 - Aron et al. 1997 (gradual mutual self-disclosure builds closeness); Aron et al. 2000 (new, exciting activities together)
 - Gable et al. 2004 (responding to each other's good news)
 - Esther Perel, Mating in Captivity (desire needs some separateness)
-You receive both partners' love languages (with scores), Enneagram types and wings, what each guessed about the other, their relationship stage, their check-in moods, the cards they reacted to, and their written answers.
+- Dew, Britt & Huston 2012, Examining the Relationship Between Financial Issues and Divorce (money disagreements were the strongest predictor of divorce; calm communication protected couples)
+- Klontz et al. 2011, money scripts (money beliefs learned in childhood: avoidance, worship, status, vigilance)
+You receive both partners' love languages (with scores), Enneagram types and wings, what each guessed about the other, their relationship stage, their money map (how each handles money today and how money was at home growing up, as short codes, never amounts), their check-in moods, the cards they reacted to, and their written answers.
 Rules:
 1. Every point must come from their real data: quote or closely refer to an answer, a score or a type. No generic filler.
 2. "strengths": 3 to 4 things they truly match in or do well. "work": 3 to 4 things to work on. Each item: {"t": short title (max 8 words), "why": 1-2 sentences with the evidence from their data, "try": one tiny concrete action for this week (work items only), "source": the short source name}.
@@ -354,7 +357,7 @@ export async function post_coupleDiagnosis(request) {
     const data = {
       names: { a: item.ownerName || 'A', b: item.partnerName || 'B' },
       profile: JSON.stringify(prof).length < 8000 ? prof : {},
-      synced: { a: { lang: st.a && st.a.lang, mirror: st.a && st.a.mirror, stage: st.a && st.a.stage }, b: { lang: st.b && st.b.lang, mirror: st.b && st.b.mirror } },
+      synced: { a: { lang: st.a && st.a.lang, mirror: st.a && st.a.mirror, stage: st.a && st.a.stage, money: st.a && st.a.money }, b: { lang: st.b && st.b.lang, mirror: st.b && st.b.mirror, money: st.b && st.b.money } },
       answers
     };
     const r = await wixFetch('https://api.anthropic.com/v1/messages', {
@@ -403,6 +406,11 @@ export async function get_couplePillows(request) {
 // field by field; lists of dates join; lists of ticks keep every tick; otherwise newest wins.
 // ─────────────────────────────────────────────────────────────
 const RB = 'RitualBackups';
+// Money & us answers: short codes only, never amounts
+function rbMoney(m) {
+  const o = {}; ['extra', 'plan', 'talk', 'tight', 'decide', 'home', 'felt', 'who'].forEach(k => { const v = String(m[k] || ''); if (/^[a-z]{2,10}$/.test(v)) o[k] = v; });
+  o.at = Number(m.at) || 0; return o;
+}
 function rbParse(v) { if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch (e) { return v; } }
 function rbStrip(o) { o = JSON.parse(JSON.stringify(o)); o.stage = null; ['mirror', 'ennea', 'lang'].forEach(f => { if (o[f] && typeof o[f] === 'object') o[f].a = null; }); return o; }
 function rbMergeTop(k, x, y, tx, ty) {
