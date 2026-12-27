@@ -68,7 +68,7 @@
     '.cc-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.cc-chips span{font-size:9.5px;color:rgba(255,255,255,.8);padding:4px 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}.cc-chips .pth{border-color:rgba(230,185,143,.5);color:#f3d9a4}' +
     '.cc-prog{height:3px;border-radius:3px;background:rgba(255,255,255,.08);margin:14px 0 0;overflow:hidden}.cc-prog i{display:block;height:100%;background:linear-gradient(90deg,#f3d9a4,#e89ab8);transition:width .8s}' +
     '.cc-people{display:grid;grid-template-columns:1fr 26px 1fr;gap:4px;align-items:center;margin-top:14px}.cc-heart{display:flex;justify-content:center;animation:pfPulse 1.8s ease-in-out infinite}' +
-    '.pc{perspective:800px;cursor:pointer;height:206px}.pc-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}.pc.flip .pc-in{transform:rotateY(180deg)}' +
+    '.pc{perspective:800px;cursor:pointer;height:272px}.pc-in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}.pc.flip .pc-in{transform:rotateY(180deg)}' +
     '.pc-f,.pc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:12px 10px;border:1px solid rgba(230,185,143,.22);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(60,12,40,.4))}' +
     '.pc-b{transform:rotateY(180deg);overflow:auto}.pc-b p{font-size:11px;line-height:1.5;color:rgba(255,255,255,.75);margin:8px 0 0}.pc-k{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}' +
     '.pc-avw{position:relative;width:46px;margin:0 auto}' +
@@ -89,7 +89,17 @@
     '.cc-confirm{margin-top:10px;padding:14px;border-radius:14px;background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.25);text-align:center}.cc-confirm b{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:500;color:#fff}.cc-confirm p{font-size:11.5px;line-height:1.6;color:rgba(255,255,255,.65);margin:6px 0 10px}' +
     '.cc-cbtn{display:flex;gap:8px}.cc-cbtn button{all:unset;cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:12px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.15)}.cc-cbtn .ok{color:#2a0717;background:linear-gradient(135deg,#f3d9a4,#c9867a);border:none}' +
     '.cc-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}.cc-edit span{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35)}.cc-edit button{all:unset;cursor:pointer;font-size:9.5px;color:rgba(255,255,255,.6);padding:5px 9px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}' +
-    '@media (prefers-reduced-motion:reduce){.pf-in,.pf-tile{opacity:1;animation:none}.pf-spin,.pf-pulse{animation:none}}';
+    '.cl{margin-top:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid rgba(230,185,143,.25)}' +
+    '.cl-h{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold)}.cl-h b{color:#fff;font-weight:600}' +
+    '.cl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}' +
+    '.cl-i{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1px dashed rgba(230,185,143,.35);text-align:center}' +
+    '.cl-i i{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;background:rgba(230,185,143,.1)}.cl-i span{font-size:9.5px;letter-spacing:.06em;color:rgba(255,255,255,.75);line-height:1.2}' +
+    '.cl-i.ok{border-style:solid;border-color:rgba(159,211,199,.45)}.cl-i.ok i{background:#9fd3c7;color:#123;font-weight:700}' +
+    '.cl-next{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;margin-top:12px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#f3d9a4,#e6b98f 45%,#e89ab8);color:#2a0717;box-shadow:0 8px 26px rgba(232,154,184,.28);animation:clGlow 2.6s ease-in-out infinite}' +
+    '.cl-next span{flex:1;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:500;line-height:1.1}.cl-next small{display:block;font-family:Montserrat,sans-serif;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.7;margin-bottom:2px}.cl-next em{font-style:normal;font-size:20px}' +
+    '@keyframes clGlow{0%,100%{box-shadow:0 8px 26px rgba(232,154,184,.22)}50%{box-shadow:0 8px 34px rgba(243,217,164,.5)}}' +
+    '.cl-note{font-size:10.5px;color:rgba(255,255,255,.5);text-align:center;margin-top:8px}.cl-done{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font-size:11px;color:rgba(255,255,255,.7)}' +
+    '@media (prefers-reduced-motion:reduce){.pf-in,.pf-tile{opacity:1;animation:none}.pf-spin,.pf-pulse,.cl-next{animation:none}}';
   document.head.appendChild(css2);
 
   var sec = document.createElement('section');
@@ -203,9 +213,12 @@
     return {
       stage: !!(g.stage && STAGES[g.stage.l]),
       who: !!(m.a && m.a.self && m.b && m.b.self), whoA: !!(m.a && m.a.self), whoB: !!(m.b && m.b.self),
-      lang: !!(l.a && l.a.p && l.b && l.b.p), langA: !!(l.a && l.a.p), langB: !!(l.b && l.b.p), linked: linked
+      lang: !!(l.a && l.a.p && l.b && l.b.p), langA: !!(l.a && l.a.p), langB: !!(l.b && l.b.p), linked: linked,
+      moneyA: mdone((g.money || {}).a), moneyB: mdone((g.money || {}).b), money: mdone((g.money || {}).a) && mdone((g.money || {}).b)
     };
   }
+  function mdone(m) { return !!(m && m.at && m.extra && m.home); }
+  window.pfMoney = function () { if (window.mnOpen) mnOpen(); };
   window.pfLang = function () { if (window.llOpen) return llOpen(); openTool('game', 'Love languages'); };
   function row(n, done, title, sub, answer, btn, onclick, ico) {
     return '<div class="pfr' + (done ? ' done' : '') + '"><div class="pfr-n">' + (done ? '✓' : n) + '</div><div class="pfr-b">' +
@@ -239,12 +252,16 @@
       : '<div class="pc-row pc-miss">' + ic('compass', 16, 'rgba(255,255,255,.35)') + '<div><span>Type</span>' + (canHere ? '<button onclick="event.stopPropagation();miOpen()">Find yours</button>' : '<i class="pc-lock">' + ic('key', 11, 'rgba(255,255,255,.4)') + ' ' + esc(nm) + ' answers</i>') + '</div></div>';
     var langRow = l && l.p ? '<div class="pc-row">' + ic(LICO[l.p], 16) + '<div><span>Love language</span><b>' + LN[l.p] + '</b></div></div>'
       : '<div class="pc-row pc-miss">' + ic('heart', 16, 'rgba(255,255,255,.35)') + '<div><span>Love language</span>' + (canHere ? '<button onclick="event.stopPropagation();pfLang()">Take the quiz</button>' : '<i class="pc-lock">' + ic('key', 11, 'rgba(255,255,255,.4)') + ' ' + esc(nm) + ' answers</i>') + '</div></div>';
+    var mo = (g.money || {})[w], MS = window.SCM && SCM.STYLE;
+    var moneyRow = mdone(mo) ? '<div class="pc-row">' + ic('chart', 16) + '<div><span>Money style</span><b>' + (MS && MS[mo.extra] ? MS[mo.extra].n.replace('The ', '') : '') + '</b></div></div>'
+      : '<div class="pc-row pc-miss">' + ic('chart', 16, 'rgba(255,255,255,.35)') + '<div><span>Money &amp; us</span>' + (canHere ? '<button onclick="event.stopPropagation();pfMoney()">Answer</button>' : '<i class="pc-lock">' + ic('key', 11, 'rgba(255,255,255,.4)') + ' ' + esc(nm) + ' answers</i>') + '</div></div>';
     var back = '<div class="pc-k">How to love ' + esc(nm) + '</div>' +
       (l && l.p ? '<p>' + ic(LICO[l.p], 13) + ' ' + LTIP[l.p] + '</p>' : '') +
       (m && m.self && T[m.self] ? '<p>' + ic('compass', 13) + ' ' + esc(T[m.self].love) + '</p>' : '') +
       (m && m.also && m.also.length ? '<p style="opacity:.7">Also leans on: ' + m.also.map(function (k) { return k + ' ' + (T[k] ? T[k].n.replace('The ', '') : ''); }).join(', ') + '</p>' : '') +
+      (mdone(mo) && MS && MS[mo.extra] ? '<p>' + ic('chart', 13) + ' ' + esc(MS[mo.extra].d) + '</p>' : '') +
       (!(l && l.p) && !(m && m.self) ? '<p style="opacity:.6">Finish the quizzes to see this.</p>' : '');
-    return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-own">' + (mine ? 'You' : 'Partner') + '</div>' + (window.SCP ? '<div class="pc-avw">' + SCP.avatar(w, 46, nm) + (mine ? '<button class="pc-cam" onclick="event.stopPropagation();pfPhoto()" aria-label="Change picture"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2a0717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>' : '') + '</div>' + (mine && !SCP.me() ? '<button class="pc-addph" onclick="event.stopPropagation();pfPhoto()">Add your picture</button>' : '') : '<div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div>') + '<div class="pc-nm">' + esc(nm) + '</div>' + (mine && memberMe() && memberMe().email ? '<div class="pc-em">' + esc(memberMe().email) + '</div>' : '') + typeRow + langRow + (!mine && (!(m && m.self) || !(l && l.p)) ? '<div class="pc-wait">' + (st.linked ? 'Waiting for ' + esc(nm) + '\'s answers' : '<button onclick="event.stopPropagation();pfInvite()">Invite ' + esc(nm.split(' ')[0]) + ' to answer</button>') + '</div>' : '<div class="pc-hint">tap to flip</div>') + '</div><div class="pc-b">' + back + '</div></div></div>';
+    return '<div class="pc" onclick="this.classList.toggle(\'flip\')"><div class="pc-in"><div class="pc-f"><div class="pc-own">' + (mine ? 'You' : 'Partner') + '</div>' + (window.SCP ? '<div class="pc-avw">' + SCP.avatar(w, 46, nm) + (mine ? '<button class="pc-cam" onclick="event.stopPropagation();pfPhoto()" aria-label="Change picture"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2a0717" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>' : '') + '</div>' + (mine && !SCP.me() ? '<button class="pc-addph" onclick="event.stopPropagation();pfPhoto()">Add your picture</button>' : '') : '<div class="pc-av">' + esc(nm.charAt(0).toUpperCase()) + '</div>') + '<div class="pc-nm">' + esc(nm) + '</div>' + (mine && memberMe() && memberMe().email ? '<div class="pc-em">' + esc(memberMe().email) + '</div>' : '') + typeRow + langRow + moneyRow + (!mine && (!(m && m.self) || !(l && l.p) || !mdone(mo)) ? '<div class="pc-wait">' + (st.linked ? 'Waiting for ' + esc(nm) + '\'s answers' : '<button onclick="event.stopPropagation();pfInvite()">Invite ' + esc(nm.split(' ')[0]) + ' to answer</button>') + '</div>' : '<div class="pc-hint">tap to flip</div>') + '</div><div class="pc-b">' + back + '</div></div></div>';
   }
   window.pfPhoto = function () { if (window.SCP) SCP.pick(function () { try { homeCard(); } catch (e) {} if (typeof showToast === 'function') showToast('Picture saved ♥'); }); };
   function canRestart() { try { return (typeof daysDone === 'function' ? daysDone() : 0) <= 1; } catch (e) { return true; } }
@@ -318,20 +335,33 @@
     try { if (typeof syncNow === 'function') syncNow(); } catch (e) {}
     homeCard();
   };
+  /* Your three quizzes, with one big button for the next one */
+  function mineChecklist(st, n) {
+    var items = [['compass', 'Who you are', st.whoA, 'miOpen()'], ['heart', 'Love language', st.langA, 'pfLang()'], ['chart', 'Money &amp; us', st.moneyA, 'pfMoney()']];
+    var left = items.filter(function (x) { return !x[2]; }), doneN = 3 - left.length;
+    var h = '<div class="cl"><div class="cl-h"><span>Your 3 quizzes</span><b>' + doneN + ' of 3</b></div><div class="cl-row">' +
+      items.map(function (x) { return '<button class="cl-i' + (x[2] ? ' ok' : '') + '" onclick="' + x[3] + '"><i>' + (x[2] ? '✓' : ic(x[0], 18, '#f3d9a4')) + '</i><span>' + x[1] + '</span></button>'; }).join('') + '</div>';
+    if (left.length) h += '<button class="cl-next" onclick="' + left[0][3] + '">' + ic(left[0][0], 18, '#2a0717') + '<span><small>' + (left.length === 3 ? 'Start here' : 'Next quiz') + '</small>' + left[0][1] + '</span><em>→</em></button>' +
+      '<div class="cl-note">Your ritual is built on these. ' + (left.length === 1 ? 'One to go.' : left.length + ' to go.') + '</div>';
+    else h += '<div class="cl-done">' + ic('sparkle', 14, '#f3d9a4') + (st.whoB && st.langB && st.moneyB ? 'All set, both of you. Your ritual is ready.' : 'You\'re all set. Waiting for ' + esc(n.b) + '\'s quizzes.') + '</div>';
+    return h + '</div>';
+  }
+  window.mnView = function () { if (window.mnShowMap) mnShowMap(); };
   function homeCard() {
     try { claimOwner(); } catch (e) {}
     hideOldCheck();
     var host = document.getElementById('quizWrap'); if (!host) return;
     var old = document.getElementById('cpfWrap'); if (old) old.remove();
-    var g = gs(), st = status(), n = names(), cnt = (st.stage ? 1 : 0) + (st.who ? 1 : 0) + (st.lang ? 1 : 0), c = chk(), p = curPath();
+    var g = gs(), st = status(), n = names(), cnt = (st.stage ? 1 : 0) + (st.who ? 1 : 0) + (st.lang ? 1 : 0) + (st.money ? 1 : 0), c = chk(), p = curPath();
     var h;
     if (!st.stage) {
-      h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Couple · you · your partner<span style="margin-left:auto;color:rgba(255,255,255,.5)">' + cnt + ' of 3</span></div>' +
-        '<div class="cpf-t">Three quizzes, answered once</div><p class="cpf-s">Your path, your cards, your questions and your reflections are all built on them.</p>' +
+      h = '<div class="cpf" id="cpfHome"><div class="cpf-h">' + ic('closer', 16) + 'Couple · you · your partner<span style="margin-left:auto;color:rgba(255,255,255,.5)">' + cnt + ' of 4</span></div>' +
+        '<div class="cpf-t">Before your ritual starts</div><p class="cpf-s">Your couple profile together, then three quizzes each. Your path, your cards, your questions and your reflections are all built on them.</p>' +
         '<div class="pf-plan">' +
         '<div><b>1</b><span>Couple profile</span><i>together · 6 questions</i></div>' +
         '<div><b>2</b><span>Who you are</span><i>each on your own phone</i></div>' +
-        '<div><b>3</b><span>Love languages</span><i>each on your own phone</i></div></div>' +
+        '<div><b>3</b><span>Love languages</span><i>each on your own phone</i></div>' +
+        '<div><b>4</b><span>Money &amp; us</span><i>each on your own phone</i></div></div>' +
         (realName(gs().a) && realName(gs().b) ? '<div class="pf-whos">' + (memberMe() ? meAvatar(26) : ic('closer', 14)) + '<span>You: <b>' + esc(n.a) + '</b>' + (memberMe() && memberMe().email ? ' <i>(' + esc(memberMe().email) + ')</i>' : '') + '<br>Partner: <b>' + esc(n.b) + '</b></span><button onclick="pfNames()">Change</button></div>' +
           '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfOpen()">Start with our couple profile</button>' :
           '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="pfNames()">First, who\'s who</button>') +
@@ -341,15 +371,16 @@
       var Sx = STAGES[g.stage.l], ans = ansText(g.stage);
       h = '<div class="cpf cc" id="cpfHome">' +
         '<div class="cc-top"><div class="cc-orb" onclick="pfView()">' + orbit(g.stage.l, 112) + '</div>' +
-        '<div class="cc-id"><div class="cpf-h" style="font-size:8.5px">' + ic('closer', 13) + 'Our couple profile · ' + cnt + ' of 3</div>' +
+        '<div class="cc-id"><div class="cpf-h" style="font-size:8.5px">' + ic('closer', 13) + 'Our couple profile · ' + cnt + ' of 4</div>' +
         '<div class="cc-names">' + esc(n.a) + ' <em>&amp;</em> ' + esc(n.b) + '</div>' +
         '<div class="cc-stage" style="color:' + Sx.c + '">' + Sx.n + (g.stage.home === 'ld' ? ' · long distance' : '') + '</div>' +
         '<div class="cc-chips"><span class="pth">Path ' + p + ' · ' + (PATHN[p] || '') + '</span>' + ans.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></div>' +
-        '<div class="cc-prog"><i style="width:' + (cnt / 3 * 100) + '%"></i></div>' +
+        '<div class="cc-prog"><i style="width:' + (cnt / 4 * 100) + '%"></i></div>' + mineChecklist(st, n) +
         '<div class="cc-people">' + personTile('a') + '<div class="cc-heart">' + ic('heart', 18, '#e89ab8') + '</div>' + personTile('b') + '</div>' +
         (st.who ? '<button class="cc-link" onclick="miOpen()">' + ic('compass', 13) + 'Open your mirror: how you see each other</button>' : '') +
         ((g.lang && g.lang.a && g.lang.a.guess && g.lang.b && g.lang.b.guess) ? '<button class="cc-link" onclick="llOpen()">' + ic('heart', 13) + 'How you love each other: did you guess right?</button>' : '') +
-        '<div class="cc-edit"><span>Edit</span><button onclick="pfNames()">Names</button><button onclick="pfOpen()">Couple profile</button><button onclick="miOpen()">Who you are</button><button onclick="pfLang()">Love languages</button></div>' +
+        (st.moneyA || st.moneyB ? '<button class="cc-link" onclick="mnView()">' + ic('chart', 13) + 'Open our money map</button>' : '') +
+        '<div class="cc-edit"><span>Edit</span><button onclick="pfNames()">Names</button><button onclick="pfOpen()">Couple profile</button><button onclick="miOpen()">Who you are</button><button onclick="pfLang()">Love languages</button><button onclick="pfMoney()">Money</button></div>' +
         '<button class="cc-restart" onclick="pfAskRestart()">↺ Restart with the quizzes</button><div id="pfRestart"></div>' +
         (c.by && c.by !== n.a ? '<div class="pf-done-hint">Couple profile filled by ' + esc(c.by) + '</div>' : '') +
         '</div>';
