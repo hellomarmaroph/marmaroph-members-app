@@ -67,18 +67,17 @@
   /* questions: by position in the template */
   var FAQ = [
     null,
-    ['We never stick with anything. Will this be different?', 'It’s two pillows, three cards and about ten minutes, in a corner that’s already set up. And there are two of you: when one is tired, the other brings the pillows.'],
+    ['What if my partner isn’t into this kind of thing?', 'Start with the cards. There’s no meditation, and nobody has to share a feeling on cue. It’s two pillows, three questions and a few minutes.'],
     ['Does my partner have to pay?', 'No. You invite them with your own link and their account is free. It opens this ritual only, and the link works once, for one partner.'],
     ['Do we need to buy the pillows?', 'No. Use two pillows you already have. The set with your names is optional: $42 for the two, shipped within the USA only.'],
     null, null,
-    ['What if my partner isn’t into this kind of thing?', 'Start with the cards. There’s no meditation, and nobody has to share a feeling on cue.'],
     ['What about nights when we’re apart?', 'Choose “Apart tonight” in the game. It’s made for travel, late shifts and long distance.'],
     ['Is this couples therapy?', 'No. It’s a connection practice for couples who want to feel close again. Love languages and the Enneagram are here to start conversations, not to label anyone. If there is fear, control or harm in your relationship, please reach out to a professional or a local helpline.']
   ];
 
   var CSS = `
   /* cover: magenta sky, koi circling the title, fading to the white page */
-  .bleed .cover{height:var(--xh,1060px)!important;background:radial-gradient(60% 46% at 50% 42%,#8a1a58 0%,rgba(138,26,88,0) 75%),linear-gradient(180deg,#22061a 0%,#4a0d33 45%,#6f1545 72%)!important;-webkit-mask-image:linear-gradient(#000 0,#000 78%,rgba(0,0,0,.5) 90%,transparent)!important;mask-image:linear-gradient(#000 0,#000 78%,rgba(0,0,0,.5) 90%,transparent)!important;opacity:1!important;overflow:hidden}
+  .bleed .cover{height:var(--xh,1060px)!important;background:radial-gradient(60% 46% at 50% 42%,#8a1a58 0%,rgba(138,26,88,0) 75%),linear-gradient(180deg,#22061a 0%,#4a0d33 45%,#6f1545 72%)!important;-webkit-mask-image:linear-gradient(#000 0,#000 80%,rgba(0,0,0,.55) 90%,transparent)!important;mask-image:linear-gradient(#000 0,#000 80%,rgba(0,0,0,.55) 90%,transparent)!important;opacity:1!important;overflow:hidden}
   .cover:before,.cover:after{display:none!important}
   .x-stars{position:absolute;inset:0;width:100%;height:100%}
   .x-pond{position:absolute;left:50%;top:var(--xt,120px);width:min(820px,118vw);aspect-ratio:1;transform:translateX(-50%)}
@@ -90,6 +89,8 @@
   .x-pond i+i{animation-delay:4s}
   @keyframes xSpin{to{transform:rotate(360deg)}}
   @keyframes xRip{0%{transform:scale(.4);opacity:0}25%{opacity:.8}100%{transform:scale(1.12);opacity:0}}
+  .hero{margin-bottom:200px!important}
+  @media (max-width:760px){.hero{margin-bottom:140px!important}}
   .hero .eye,.hero .rit{color:#f3d9b4!important}
   .hero .title{color:#fff!important}
   .hero h1{background:linear-gradient(100deg,#fbe9d2,#e9c79a 45%,#f5b3c7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
@@ -104,6 +105,9 @@
   .step h3,.founder .quote{color:#4a0d2c!important}
   .step ul li{background:linear-gradient(90deg,#fdeaf1,rgba(253,234,241,0))!important}
   .price{background:linear-gradient(150deg,#3a0d24 0%,#7d1650 48%,#c0527f 85%,#eab3c3 100%)!important}
+  .price:before,.price:after{background:none!important}
+  .price .amt b{font-variant-numeric:lining-nums}
+  .buddy{background:linear-gradient(135deg,#7d1650,#2a0820)!important}
   .step .frame.x-f{aspect-ratio:1;height:auto;overflow:hidden;color:#fff;background:radial-gradient(80% 60% at 50% 20%,#8a1a58,rgba(138,26,88,0)),linear-gradient(180deg,#4a0d33,#22061a)!important}
   .x-f *{box-sizing:border-box}
   .x-f button,.x-f input,.x-f textarea{font-family:Montserrat,system-ui,sans-serif;margin:0}
@@ -179,7 +183,7 @@
     function fit() {
       var top = root.getBoundingClientRect().top, h = hero.getBoundingClientRect(), t = root.querySelector('h1').getBoundingClientRect(), pond = cover.querySelector('.x-pond');
       if (!h.height) return;
-      cover.style.setProperty('--xh', Math.round((h.bottom - top) * 1.2 + 20) + 'px');
+      cover.style.setProperty('--xh', Math.round(h.bottom - top + (window.innerWidth > 760 ? 190 : 130)) + 'px');
       cover.style.setProperty('--xt', Math.round((t.top + t.bottom) / 2 - top - pond.offsetHeight / 2) + 'px');
     }
     fit(); setTimeout(fit, 600); setTimeout(fit, 2500); window.addEventListener('resize', fit);
