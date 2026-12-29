@@ -481,7 +481,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <!-- ── LOBBY SECTION: title + orbital ring ── -->
   <div class="lobby-wrap" style="padding-bottom:0">
     <div class="rh-block">
-      <div class="rh-eyebrow mm-jp-hide">The Home Sanctuary Club</div>
+      <div class="rh-eyebrow mm-jp-hide">The Sanctuary Club</div>
       <div class="rh-eyebrow mm-jp-only">Sanctuary Club</div>
       <div class="rh-pills"><span class="rh-pill mm-jp-hide" style="background:rgba(110,200,155,.12);color:#6ec89b;border:1px solid rgba(110,200,155,.22)">✦ Movement pillar</span><span class="rh-pill mm-jp-only mm-jp-inline" style="background:rgba(110,200,155,.12);color:#6ec89b;border:1px solid rgba(110,200,155,.22)">✦ Move + Purpose</span></div>
       <div class="rh-title">Energised Mornings</div>
@@ -4364,7 +4364,7 @@ function setDailyImages(){}
 (function(){
   var params = new URLSearchParams(window.location.search);
   var mid = params.get('memberId');
-  if (!mid) { document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Montserrat,sans-serif;color:#fff;background:#044147;text-align:center;padding:20px"><div><h2 style="font-size:18px;font-weight:400;margin-bottom:12px">Members Only</h2><p style="font-size:13px;font-weight:300;opacity:.7;margin-bottom:20px">This ritual is available to Home Sanctuary Club members.</p><a href="https://www.marmaroph.com" style="color:#9fd6eb;font-size:13px">Go to Marmaroph</a></div></div>'; return; }
+  if (!mid) { document.body.innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Montserrat,sans-serif;color:#fff;background:#044147;text-align:center;padding:20px"><div><h2 style="font-size:18px;font-weight:400;margin-bottom:12px">Members Only</h2><p style="font-size:13px;font-weight:300;opacity:.7;margin-bottom:20px">This ritual is available to Sanctuary Club members.</p><a href="https://www.marmaroph.com" style="color:#9fd6eb;font-size:13px">Go to Marmaroph</a></div></div>'; return; }
   fetch('https://www.marmaroph.com/_functions/memberDashboard?memberId='+mid)
     .then(function(r){return r.json()})
     .then(function(d){
