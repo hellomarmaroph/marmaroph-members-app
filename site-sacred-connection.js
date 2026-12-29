@@ -386,9 +386,10 @@
     if (!old) return; clearInterval(wait);
     function put() {
       var o = sr.querySelector('.bleed:not([data-sc])'); if (o) o.style.display = 'none';
-      if (sr.querySelector('.sc')) return;
+      if (sr.querySelector('[data-sc]')) return;
+      /* own shadow root: the page element's styles and ours never mix */
       var b = document.createElement('div'); b.className = 'bleed'; b.dataset.sc = '1'; sr.appendChild(b);
-      mount(b, window.innerWidth > 760 ? 124 : 20);
+      mount(b.attachShadow({ mode: 'open' }), window.innerWidth > 760 ? 124 : 20);
     }
     put(); new MutationObserver(put).observe(sr, { childList: true });
   }, 100);
