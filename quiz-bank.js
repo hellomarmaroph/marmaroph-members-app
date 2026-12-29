@@ -1,9 +1,9 @@
 /* Marmaroph ritual quiz: one question bank for the lead quiz (quiz.html) and the in-app quiz.
    Generated from quiz.html. Each option points to a ritual type:
-   A = energised-mornings, M = mindful-eating, Q = quiet-abundance, N = all good (no ritual).
+   A = energised-mornings, M = mindful-eating, Q = quiet-abundance, C = sacred-connection (partner), N = all good (no ritual).
    The lead quiz shows every option. The app hides the options of rituals the member
    already completed or is doing now, so she is only matched to a ritual she has not walked. */
-window.MM_QUIZ_TYPES = { A: 'energised-mornings', M: 'mindful-eating', Q: 'quiet-abundance' };
+window.MM_QUIZ_TYPES = { A: 'energised-mornings', M: 'mindful-eating', Q: 'quiet-abundance', C: 'sacred-connection' };
 window.MM_QUIZ_BANK = [
  {
   "tag": "Morning",
@@ -51,6 +51,11 @@ window.MM_QUIZ_BANK = [
     "k": "Q",
     "t": "I see things that need fixing or replacing but I can't afford to deal with them",
     "s": "My home reminds me of what I can't provide right now"
+   },
+   {
+    "k": "C",
+    "t": "We share it, but we live in separate corners of it, each on a screen",
+    "s": "I miss having a place that feels like ours"
    },
    {
     "k": "N",
@@ -134,6 +139,11 @@ window.MM_QUIZ_BANK = [
     "s": "Money is a source of real anxiety and I know I'm not facing it"
    },
    {
+    "k": "C",
+    "t": "Tense, mostly because my partner and I argue about it or avoid it",
+    "s": "Money is the talk we keep postponing"
+   },
+   {
     "k": "N",
     "t": "Calm and in control. I have a plan and I feel okay about where I am",
     "s": "Finances are handled and I'm not worried"
@@ -188,6 +198,11 @@ window.MM_QUIZ_BANK = [
     "s": "A place to face money with intention instead of fear"
    },
    {
+    "k": "C",
+    "t": "A corner for the two of us, with no screens and no to-do list",
+    "s": "Somewhere we can actually talk"
+   },
+   {
     "k": "N",
     "t": "Honestly, my home already feels the way I want it to feel",
     "s": "I've created a space that supports me"
@@ -213,6 +228,11 @@ window.MM_QUIZ_BANK = [
     "k": "Q",
     "t": "When I check my bank account or think about bills",
     "s": "Financial reality pulls me out of balance faster than anything else"
+   },
+   {
+    "k": "C",
+    "t": "In the evening, sitting next to my partner and feeling far away",
+    "s": "Same sofa, different worlds"
    },
    {
     "k": "N",
@@ -269,6 +289,11 @@ window.MM_QUIZ_BANK = [
     "s": "The financial anxiety follows me through the door"
    },
    {
+    "k": "C",
+    "t": "Go over logistics with my partner: dinner, bills, who does what",
+    "s": "We talk all day and say very little"
+   },
+   {
     "k": "N",
     "t": "I have a wind down routine that helps me transition into rest",
     "s": "Coming home feels like arriving somewhere good"
@@ -294,6 +319,11 @@ window.MM_QUIZ_BANK = [
     "k": "Q",
     "t": "\"I wish I had a healthier relationship with money, not more of it, just peace with it\"",
     "s": "The goal is not wealth, it's freedom from financial anxiety"
+   },
+   {
+    "k": "C",
+    "t": "\"I miss us, and we live in the same house\"",
+    "s": "I want to feel close to my partner again"
    },
    {
     "k": "N",
@@ -377,6 +407,11 @@ window.MM_QUIZ_BANK = [
     "s": "A guided journey to transform my relationship with money"
    },
    {
+    "k": "C",
+    "t": "An evening ritual with my partner. Two pillows, holding hands, a few questions",
+    "s": "10 to 15 minutes a night for the two of us"
+   },
+   {
     "k": "N",
     "t": "None right now. I'm in a good place and don't feel the need for a new ritual",
     "s": "I appreciate the offer but this isn't the right time for me"
@@ -402,6 +437,11 @@ window.MM_QUIZ_BANK = [
     "k": "Q",
     "t": "Abundance. The quiet confidence that comes from knowing my finances are handled",
     "s": "Not wealth, just the peace of financial clarity"
+   },
+   {
+    "k": "C",
+    "t": "Closeness. Feeling known by the person I chose",
+    "s": "Not more time together, better time"
    },
    {
     "k": "N",

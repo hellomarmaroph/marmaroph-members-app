@@ -5057,7 +5057,7 @@ function renderQuizQuestion() {
   document.getElementById('qzBar').style.width = Math.round(((i + 1) / n) * 100) + '%';
   document.getElementById('quizText').textContent = q.q;
   document.getElementById('quizHint').textContent = q.hint || '';
-  var marks = ['i','ii','iii','iv'];
+  var marks = ['i','ii','iii','iv','v'];
   document.getElementById('quizOptions').innerHTML = q.opts.map(function(o, idx){
     var on = quizState.answers[i] === idx ? ' selected' : '';
     return '<button class="quiz-option qz-opt' + on + '" style="--d:' + (idx * 70) + 'ms" onclick="quizSelect(this,' + idx + ')"><em>' + marks[idx] + '</em><span><b>' + sisEsc(o.t) + '</b><small>' + sisEsc(o.s) + '</small></span></button>';
@@ -5083,13 +5083,13 @@ function quizSelect(btn, idx) {
   }, 520);
 }
 function calculateQuizResult() {
-  var sc = { A: 0, M: 0, Q: 0, N: 0 };
+  var sc = { A: 0, M: 0, Q: 0, C: 0, N: 0 };
   quizState.questions.forEach(function(q, i){ var a = quizState.answers[i]; if (a !== undefined && q.opts[a]) sc[q.opts[a].k]++; });
   var bonus = Math.floor(sc.N / 3), types = window.MM_QUIZ_TYPES;
   // Same rule as the lead quiz, among the rituals still open to her (ties go to the earlier ritual)
-  var order = ['A','M','Q'].filter(function(k){ return quizState.open.indexOf(k) !== -1; });
+  var order = ['A','M','Q','C'].filter(function(k){ return quizState.open.indexOf(k) !== -1; });
   var best = order[0], bestScore = -1;
-  order.forEach(function(k){ var v = sc[k] + bonus; if (v > bestScore) { bestScore = v; best = k; } });
+  order.forEach(function(k){ var v = (k === 'C' && !sc.C) ? -0.5 : sc[k] + bonus; if (v > bestScore) { bestScore = v; best = k; } });
   quizState.scores = sc;
   qzShowResult(types[best], false);
 }
@@ -5497,7 +5497,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
   function moonSource(k,m){ if(m==='Sisters') return 'your Ritual Sister and the gatherings'; var r=RIT.filter(function(r){return r.p===k&&r.moons.indexOf(m)!==-1;})[0]; return r?r.name:null; }
   function pillarFill(k){ var ms=PMOONS[k]; if(!ms) return 0; var t=0; ms.forEach(function(m){ t+=moonValue(k,m); }); return t/ms.length; }
   function pillarLevel(k){ var ms=PMOONS[k]; var n=ms.filter(function(m){ return moonValue(k,m)>=0.5; }).length; return LEVELS[n]; }
-  var ACTIVE = ['quiet-abundance','mindful-eating','energised-mornings'];
+  var ACTIVE = ['quiet-abundance','mindful-eating','energised-mornings','sacred-connection'];
   var PICK = {purpose:'im-enough', nourish:'mindful-eating', move:'energised-mornings', prosper:'quiet-abundance', connect:'sacred-connection'};
 
   var S = { current:'', completed:[], pct:0, day:0 };
