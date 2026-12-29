@@ -2808,6 +2808,16 @@ function handleSocialResult(data) {
   initApp();
 }
 
+/* When something breaks on our side: tell Mariana, and give the member an honest message with help */
+function mmReport(kind, detail) {
+  try { fetch(API + '/appAlert', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, detail: String(detail || '').slice(0, 200) }) }).catch(function(){}); } catch(e) {}
+}
+function mmAuthProblem(el, kind, err) {
+  if (navigator.onLine === false) { el.textContent = 'You seem to be offline. Please check your internet and try again.'; return; }
+  mmReport(kind, (err && err.message) || err);
+  el.innerHTML = 'Something went wrong on our side, not yours. We\'ve been told. Please try again in a few minutes, or <a href="https://wa.me/17865998908" target="_blank" rel="noopener" style="color:#9fd6eb;text-decoration:underline">message us on WhatsApp</a>.';
+}
+
 function showSocialError(msg) {
   var errEl = document.getElementById('authError');
   if (errEl) errEl.textContent = msg;
@@ -2833,9 +2843,9 @@ function callSocialBackend(provider, token, extra) {
     if (!res.ok || res.data.error) { showSocialError(res.data.error || 'Login failed.'); return; }
     handleSocialResult(res.data);
   })
-  .catch(function() {
+  .catch(function(err) {
     setSocialLoading(provider, false);
-    showSocialError('Connection error. Please try again.');
+    var el = document.getElementById('authError'); if (el) mmAuthProblem(el, 'signin', 'Google: ' + ((err && err.message) || err));
   });
 }
 
@@ -3260,8 +3270,8 @@ function doAuth() {
       saveMemberData();
       initApp();
     })
-    .catch(function() {
-      errEl.textContent = 'Connection error. Please check your internet and try again.';
+    .catch(function(err) {
+      mmAuthProblem(errEl, authMode === 'login' ? 'signin' : 'signup', err);
       btn.disabled = false; btn.style.opacity = '1';
       btn.textContent = authMode === 'login' ? 'LOG IN' : 'CREATE ACCOUNT';
     });
@@ -5195,9 +5205,9 @@ function uploadAvatar(input){
 
 function doLogout(){try{localStorage.removeItem('marmaroph_member');localStorage.removeItem('marmaroph_dashboard');}catch(e){}if(isInIframe){postToParent({type:'logout'});}else{window.location.reload();}}
 
-function saveProfile(){var btn=document.getElementById('profileSaveBtn');btn.textContent='Saving...';fetch(API+'/updateProfile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,firstName:document.getElementById('profileFirst').value,lastName:document.getElementById('profileLast').value,phone:document.getElementById('profilePhone').value})}).then(function(){btn.textContent='Save changes';var msg=document.getElementById('profileMsg');msg.style.display='inline';setTimeout(function(){msg.style.display='none';},2500);}).catch(function(){btn.textContent='Save changes';});}
+function saveProfile(){var btn=document.getElementById('profileSaveBtn');btn.textContent='Saving...';fetch(API+'/updateProfile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,firstName:document.getElementById('profileFirst').value,lastName:document.getElementById('profileLast').value,phone:document.getElementById('profilePhone').value})}).then(function(r){if(!r.ok)throw new Error('profile '+r.status);btn.textContent='Save changes';var msg=document.getElementById('profileMsg');msg.style.display='inline';setTimeout(function(){msg.style.display='none';},2500);}).catch(function(){btn.textContent='Save changes';showToast('We could not save it. Please try again.');});}
 
-function saveAddress(){var btn=document.getElementById('addrSaveBtn');btn.textContent='Saving...';fetch(API+'/updateAddress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,shipName:document.getElementById('addrName').value,shipAddress:document.getElementById('addrStreet').value,shipCity:document.getElementById('addrCity').value,shipState:document.getElementById('addrState').value,shipZip:document.getElementById('addrZip').value,shipCountry:'United States'})}).then(function(){btn.textContent='Save address';var msg=document.getElementById('addrMsg');msg.style.display='inline';setTimeout(function(){msg.style.display='none';},2500);}).catch(function(){btn.textContent='Save address';});}
+function saveAddress(){var btn=document.getElementById('addrSaveBtn');btn.textContent='Saving...';fetch(API+'/updateAddress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,shipName:document.getElementById('addrName').value,shipAddress:document.getElementById('addrStreet').value,shipCity:document.getElementById('addrCity').value,shipState:document.getElementById('addrState').value,shipZip:document.getElementById('addrZip').value,shipCountry:'United States'})}).then(function(r){if(!r.ok)throw new Error('address '+r.status);btn.textContent='Save address';var msg=document.getElementById('addrMsg');msg.style.display='inline';setTimeout(function(){msg.style.display='none';},2500);}).catch(function(){btn.textContent='Save address';showToast('We could not save it. Please try again.');});}
 
 function openPortal(){var btn=document.getElementById('portalBtn');btn.textContent='Loading...';btn.disabled=true;fetch(API+'/createPortalSession',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId})}).then(function(r){return r.json().then(function(d){return{ok:r.ok,data:d}})}).then(function(res){btn.textContent='Manage subscription on Stripe';btn.disabled=false;if(res.data.url){window.location.href=res.data.url;}else{showToast(res.data.error||'Could not open subscription portal. Please contact support.');}}).catch(function(err){btn.textContent='Manage subscription on Stripe';btn.disabled=false;showToast('Connection error. Please try again.');});}
 

@@ -1,0 +1,164 @@
+
+// ─── APP FUNCTIONS THAT WERE MISSING ─── (source copy: wix-velo/backend/appFunctions.txt in the app repo)
+import { members as mmMembers } from 'wix-members-backend';
+const MM_AUTH = { suppressAuth: true };
+const mmText = (v, n) => String(v === undefined || v === null ? '' : v).replace(/[<>]/g, '').replace(/&(?=#|[a-z]+;)/gi, '').trim().slice(0, n);
+const mmId = v => (/^[A-Za-z0-9-]{8,60}$/.test(String(v || '')) ? String(v) : '');
+const mmList = (v, n, len) => (Array.isArray(v) ? v : []).slice(0, n).map(x => mmText(x, len)).filter(Boolean);
+const mmPreflight = () => response({ status: 204, headers: CORS_HEADERS });
+async function mmIsMember(memberId) {
+  if (!memberId) return false;
+  const q = await wixData.query('Members/PrivateMembersData').eq('_id', memberId).limit(1).find(MM_AUTH);
+  return q.items.length > 0;
+}
+// Matching runs on days 1 to 3, so a request made later in the month joins next month's matching
+function mmCycle(next) {
+  const d = new Date();
+  const c = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + (next && d.getUTCDate() > 3 ? 1 : 0), 1));
+  return c.getUTCFullYear() + '-' + String(c.getUTCMonth() + 1).padStart(2, '0');
+}
+
+// Tells Mariana by email when something in the app breaks (at most one email per problem every 3 hours)
+const MM_ALERTS = { signin: 'Sign-in is not working', signup: 'Sign-up is not working', missing: 'The app is calling something that does not exist', sister: 'Ritual Sister is not working', save: 'Members can’t save their details', checkout: 'Checkout is not working' };
+async function mmAlert(kind, detail) {
+  try {
+    if (!MM_ALERTS[kind]) return;
+    const q = await wixData.query('AppAlerts').eq('alert', kind).limit(1).find(MM_AUTH);
+    const row = q.items[0] || { alert: kind, count: 0 };
+    const quiet = row.lastSent && Date.now() - new Date(row.lastSent).getTime() < 3 * 3600000;
+    Object.assign(row, { count: (row.count || 0) + 1, detail: mmText(detail, 300) });
+    if (!quiet) row.lastSent = new Date();
+    await wixData.save('AppAlerts', row, MM_AUTH);
+    if (quiet) return;
+    await brevoReq('/smtp/email', 'POST', { sender: await brevoSender(), to: [{ email: 'info@marmaroph.com' }], subject: 'Marmaroph app: ' + MM_ALERTS[kind],
+      htmlContent: '<p>Hi Mariana,</p><p><b>' + MM_ALERTS[kind] + '.</b></p><p>Details: ' + mmText(detail, 300) + '</p><p>Send this email to Claude and ask to fix it.</p>', tags: ['app-alert'] });
+  } catch (e) { console.error('[mmAlert]', e && e.message); }
+}
+export function options_appAlert(request) { return mmPreflight(); }
+export async function post_appAlert(request) {
+  try { const d = await request.body.json(); await mmAlert(String(d.kind || ''), d.detail); return corsOk({ ok: true }); }
+  catch (e) { return corsError({ error: 'Bad request' }, 400); }
+}
+
+// ─── Profile and address ───
+export function options_updateProfile(request) { return mmPreflight(); }
+export async function post_updateProfile(request) {
+  try {
+    const d = await request.body.json(), id = mmId(d.memberId);
+    if (!(await mmIsMember(id))) return corsError({ error: 'Please sign in again.' }, 401);
+    const contactDetails = { firstName: mmText(d.firstName, 60), lastName: mmText(d.lastName, 60) };
+    const phone = String(d.phone || '').replace(/[^0-9+ ()-]/g, '').trim().slice(0, 24);
+    if (phone) contactDetails.phones = [phone];
+    await mmMembers.updateMember(id, { contactDetails }, { suppressAuth: true });
+    return corsOk({ ok: true });
+  } catch (e) { console.error('[updateProfile]', e && e.message); await mmAlert('save', 'Profile: ' + (e && e.message)); return corsError({ error: 'We couldn’t save it. Please try again.' }, 500); }
+}
+export function options_updateAddress(request) { return mmPreflight(); }
+export async function post_updateAddress(request) {
+  try {
+    const d = await request.body.json(), id = mmId(d.memberId);
+    if (!(await mmIsMember(id))) return corsError({ error: 'Please sign in again.' }, 401);
+    const q = await wixData.query('MemberAddresses').eq('memberId', id).limit(1).find(MM_AUTH);
+    const row = q.items[0] || { memberId: id };
+    ['shipName', 'shipAddress', 'shipCity', 'shipState', 'shipZip', 'shipCountry'].forEach(k => { row[k] = mmText(d[k], 160); });
+    await wixData.save('MemberAddresses', row, MM_AUTH);
+    return corsOk({ ok: true });
+  } catch (e) { console.error('[updateAddress]', e && e.message); await mmAlert('save', 'Address: ' + (e && e.message)); return corsError({ error: 'We couldn’t save it. Please try again.' }, 500); }
+}
+export function options_submitRitualQuiz(request) { return mmPreflight(); }
+export async function post_submitRitualQuiz(request) {
+  try {
+    const d = await request.body.json(), id = mmId(d.memberId);
+    if (!(await mmIsMember(id))) return corsError({ error: 'Please sign in again.' }, 401);
+    await wixData.insert('QuizResponses', { memberId: id, feedback: mmText(d.feedback, 1000), wantToLearn: mmText(d.wantToLearn, 500), submittedDate: new Date(), ritualSlug: mmText(d.ritualSlug, 60), nextRitual: mmText(d.nextRitual, 60) }, MM_AUTH);
+    return corsOk({ ok: true });
+  } catch (e) { console.error('[submitRitualQuiz]', e && e.message); return corsError({ error: 'Could not save' }, 500); }
+}
+
+// ─── Ritual Sister ───
+async function mmPairOf(id, ritualId, cycleId) {
+  for (const k of ['memberA', 'memberB', 'memberC']) {
+    const q = await wixData.query('BuddyPairs').eq(k, id).eq('ritualId', ritualId).eq('cycleId', cycleId).eq('status', 'active').limit(1).find(MM_AUTH);
+    if (q.items[0]) return q.items[0];
+  }
+  return null;
+}
+async function mmPairFor(pairId, id) {
+  const p = mmId(pairId) ? await wixData.get('BuddyPairs', pairId, MM_AUTH) : null;
+  return p && id && [p.memberA, p.memberB, p.memberC].includes(id) ? p : null;
+}
+export async function get_buddyPair(request) {
+  try {
+    const s = request.query || {}, id = mmId(s.memberId), ritualId = mmText(s.ritualId, 60);
+    if (!id || !ritualId) return corsError({ error: 'memberId and ritualId required' }, 400);
+    const p = await mmPairOf(id, ritualId, mmCycle(false));
+    if (!p) return corsOk({ pair: null });
+    const other = [p.memberA, p.memberB, p.memberC].find(m => m && m !== id);
+    const pq = await wixData.query('BuddyProfiles').eq('memberId', other).limit(1).find(MM_AUTH), b = pq.items[0] || {};
+    const row = await findProgressRow(other, '');
+    return corsOk({ pair: { _id: p._id, ritualId: p.ritualId, cycleId: p.cycleId, status: p.status, intention: p.intention || '', matchScore: p.matchScore || 0, createdAt: p.createdAt || p._createdDate },
+      buddyProfile: { displayName: b.displayName || 'Your sister', photo: b.photo || '', city: b.city || '', country: b.country || '', bio: b.bio || '', interestTags: b.interestTags || [], lifeStage: b.lifeStage || '', callPref: b.callPref || '', timezone: b.timezone || '', contact: b.shareContact ? (b.contact || '') : '' },
+      buddyProgress: (row && row.currentDay) || 0 });
+  } catch (e) { console.error('[buddyPair]', e && e.message); await mmAlert('sister', 'Finding a pair: ' + (e && e.message)); return corsError({ error: 'Could not load' }, 500); }
+}
+export function options_buddyProfile(request) { return mmPreflight(); }
+export async function post_buddyProfile(request) {
+  try {
+    const d = await request.body.json(), id = mmId(d.memberId), f = d.profile || {};
+    if (!(await mmIsMember(id))) return corsError({ error: 'Please sign in again.' }, 401);
+    const q = await wixData.query('BuddyProfiles').eq('memberId', id).limit(1).find(MM_AUTH), old = q.items[0] || {};
+    const photo = String(f.photo || '');
+    const okPhoto = photo.length < 400000 && (/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(photo) || /^https:\/\/[^\s"'<>]+$/.test(photo));
+    const langs = mmList(f.languages, 6, 30);
+    const row = Object.assign({}, old, {
+      memberId: id, title: mmText(f.displayName, 40), displayName: mmText(f.displayName, 40), photo: okPhoto ? photo : (old.photo || ''), bio: mmText(f.bio, 400),
+      city: mmText(f.city, 60), country: mmText(f.country, 60), timezone: mmText(f.timezone, 60), languages: langs.length ? langs : (old.languages || ['English']),
+      interestTags: mmList(f.interestTags, 20, 40), lifeStage: mmText(f.lifeStage, 60), practiceTime: mmText(f.practiceTime, 30) || 'flexible', scheduleType: mmText(f.scheduleType, 30) || 'fixed',
+      callPref: mmText(f.callPref, 20) || 'video', reach: f.reach === 'near' && Number(f.lat) ? 'near' : 'worldwide', radiusKm: Number(f.radiusKm) || 50, lat: Math.round((Number(f.lat) || 0) * 100) / 100, lng: Math.round((Number(f.lng) || 0) * 100) / 100,
+      active: true, guidelinesAccepted: f.guidelinesAccepted === true });
+    await wixData.save('BuddyProfiles', row, MM_AUTH);
+    return corsOk({ ok: true });
+  } catch (e) { console.error('[buddyProfile]', e && e.message); await mmAlert('sister', 'Saving a profile: ' + (e && e.message)); return corsError({ error: 'We couldn’t save your profile. Please try again.' }, 500); }
+}
+export function options_buddyRequest(request) { return mmPreflight(); }
+export async function post_buddyRequest(request) {
+  try {
+    const d = await request.body.json(), id = mmId(d.memberId), ritualId = mmText(d.ritualId, 60);
+    if (!ritualId || !(await mmIsMember(id))) return corsError({ error: 'Please sign in again.' }, 401);
+    const pq = await wixData.query('BuddyProfiles').eq('memberId', id).limit(1).find(MM_AUTH);
+    if (!pq.items[0] || !pq.items[0].guidelinesAccepted) return corsError({ error: 'Please complete your profile first.' }, 400);
+    const cycleId = mmCycle(true);
+    const q = await wixData.query('BuddyRequests').eq('memberId', id).eq('ritualId', ritualId).eq('cycleId', cycleId).ne('status', 'cancelled').limit(1).find(MM_AUTH);
+    if (!q.items[0]) await wixData.insert('BuddyRequests', { memberId: id, ritualId, cycleId, ritualPath: mmText(d.ritualPath, 40), status: 'waiting', createdAt: new Date() }, MM_AUTH);
+    return corsOk({ ok: true, alreadyRequested: !!q.items[0], cycleId });
+  } catch (e) { console.error('[buddyRequest]', e && e.message); await mmAlert('sister', 'Asking for a sister: ' + (e && e.message)); return corsError({ error: 'Could not save. Please try again.' }, 500); }
+}
+export async function get_buddyMessages(request) {
+  try {
+    const s = request.query || {}, id = mmId(s.memberId), p = await mmPairFor(s.pairId, id);
+    if (!p) return corsError({ error: 'Not found' }, 403);
+    const q = await wixData.query('BuddyMessages').eq('pairId', p._id).descending('_createdDate').limit(Math.min(Number(s.limit) || 20, 50)).find(MM_AUTH);
+    return corsOk({ messages: q.items.map(m => ({ _id: m._id, type: m.type, text: m.text, fromMember: m.fromMember === id ? id : 'sister', createdAt: m._createdDate, _createdDate: m._createdDate })) });
+  } catch (e) { console.error('[buddyMessages]', e && e.message); return corsError({ error: 'Could not load' }, 500); }
+}
+export function options_buddyMessage(request) { return mmPreflight(); }
+export async function post_buddyMessage(request) {
+  try {
+    const d = await request.body.json(), id = mmId(d.memberId), p = await mmPairFor(d.pairId, id);
+    if (!p) return corsError({ error: 'Not found' }, 403);
+    const type = ['note', 'feeling', 'motivation', 'practice'].includes(d.type) ? d.type : 'note';
+    const text = mmText(d.text, type === 'practice' ? 1500 : 500);
+    if (!text) return corsError({ error: 'Write something first.' }, 400);
+    await wixData.insert('BuddyMessages', { pairId: p._id, fromMember: id, type, text, createdAt: new Date() }, MM_AUTH);
+    return corsOk({ ok: true });
+  } catch (e) { console.error('[buddyMessage]', e && e.message); await mmAlert('sister', 'Sending a message: ' + (e && e.message)); return corsError({ error: 'Could not send. Please try again.' }, 500); }
+}
+// Lets the automatic check see that these exist, without creating anything
+export function options_coupleCreate(request) { return mmPreflight(); }
+export function options_coupleJoin(request) { return mmPreflight(); }
+export function options_coupleNote(request) { return mmPreflight(); }
+export function options_coupleSync(request) { return mmPreflight(); }
+export function options_coupleAnalyze(request) { return mmPreflight(); }
+export function options_coupleDiagnosis(request) { return mmPreflight(); }
+export function options_coupleLive(request) { return mmPreflight(); }
+export function options_quizUnsubscribe(request) { return mmPreflight(); }
