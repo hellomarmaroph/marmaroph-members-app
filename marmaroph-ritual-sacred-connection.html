@@ -2019,7 +2019,7 @@ function saveBuddyProfile(){
   var btn2=document.getElementById('bpSubmitBtn');if(btn2){btn2.textContent='Saving...';btn2.disabled=true;}
   var mid=getMemberId();
   if(mid){
-    fetch(BUDDY_API+'/buddyProfile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:mid,profile:profile})}).then(function(r){return r.json()}).then(function(){
+    fetch(BUDDY_API+'/buddyProfile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:mid,profile:profile})}).then(function(r){if(!r.ok)throw new Error('profile');return r.json()}).then(function(){
       return fetch(BUDDY_API+'/buddyRequest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:mid,ritualId:BUDDY_RITUAL})});
     }).then(function(){
       if(btn2){btn2.textContent='\u2714 Profile Saved';btn2.disabled=false;}
