@@ -233,7 +233,9 @@
   function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
   function frame(step, cls, h) { var f = step.querySelector('.media .frame'); f.className = 'frame x-f ' + cls; f.innerHTML = h; return f; }
 
+  function here() { return location.pathname.indexOf(PATH) > -1; }
   function dress(sr) {
+    if (!here()) { var old = sr.querySelector('#x-css'); if (old) old.remove(); return false; }
     var root = sr.querySelector('.bleed'); if (!root || root.dataset.sc || !root.querySelector('.steps') || !root.querySelector('.price')) return false;
     root.dataset.sc = '1';
     if (!sr.querySelector('#x-css')) { var st = document.createElement('style'); st.id = 'x-css'; st.textContent = CSS; sr.appendChild(st); }
@@ -331,11 +333,21 @@
     b.addEventListener('click', function () { var i = n.classList.toggle('in'); t.disabled = i; b.textContent = i ? U.more : U.hide; p.textContent = i ? U.hid : ''; });
   }
 
-  var tries = 0, wait = setInterval(function () {
-    if (++tries > 600) return clearInterval(wait);
-    var h = document.querySelector('#PAGES_CONTAINER wix-default-custom-element,#PAGES_CONTAINER ritual-sequence'), sr = h && h.shadowRoot;
-    if (!sr || !dress(sr)) return; clearInterval(wait);
-    /* the element may draw itself again (for example when Wix sets an attribute) */
-    new MutationObserver(function () { dress(sr); }).observe(sr, { childList: true, subtree: true });
-  }, 40);
+  /* start() is called on load, and again by the Wix loader when she comes back through the site's menu */
+  var wait = null, watched = [];
+  function start() {
+    var tries = 0; clearInterval(wait);
+    wait = setInterval(function () {
+      if (++tries > 600 || !here()) return clearInterval(wait);
+      var h = document.querySelector('#PAGES_CONTAINER wix-default-custom-element,#PAGES_CONTAINER ritual-sequence'), sr = h && h.shadowRoot;
+      if (!sr) return;
+      if (!dress(sr) && !sr.querySelector('.bleed[data-sc]')) return;
+      clearInterval(wait);
+      if (watched.indexOf(sr) > -1) return; watched.push(sr);
+      /* the element may draw itself again (for example when Wix sets an attribute) */
+      new MutationObserver(function () { dress(sr); }).observe(sr, { childList: true, subtree: true });
+    }, 40);
+  }
+  window.MMSacred = { start: start };
+  start();
 })();
