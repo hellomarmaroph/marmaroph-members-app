@@ -1259,14 +1259,14 @@ var RITUAL_CONFIGS = {
   },
   'sacred-connection': {
     name: 'RE CONNECT : SACRED CONNECTION',
-    comingSoon: true,
     ritualSlug: 'sacred-connection',
     anchor: 'Connection Pillow Set',
     anchorPrice: 42,
     anchorImg: 'https://static.wixstatic.com/media/00228e_d9d6fb76ff944f53b194c0e28de71ff1~mv2.jpg',
-    anchorDesc: 'Personalised pillow set to symbolise your sacred bond with your partner.',
+    anchorDesc: 'Two pillows with your names, one for each of you. You sit on them to play, and they keep your nightly notes. Optional: any two pillows at home work.',
     anchorSpecs: ['Premium cotton', 'Personalizable', 'Set of 2'],
-    stepDesc: 'Deepen the connection with your loved one through daily rituals.',
+    subDesc: 'A 30-day evening ritual for couples: breathing hand in hand, the Pillow Game on both phones, a nightly pillow note, and a dinner with other couples at the end.',
+    stepDesc: 'A 10 to 15 minute evening ritual for the two of you. Your partner joins free with your invite link.',
     collectionTitle: 'Choose Your Pillow Design',
     customSub: 'Add your names to the pillows',
     customPlaceholder: 'e.g. Your names',
@@ -1649,6 +1649,7 @@ function buildCelestialBg() {
 function buildPage() {
   try { renderTerms(); } catch (e) { }
   document.getElementById('step0Desc').textContent = ritualConfig.stepDesc;
+  if (ritualConfig.subDesc) document.querySelector('.sub-card-desc').textContent = ritualConfig.subDesc;
   document.getElementById('ritualTag').textContent = ritualConfig.name;
   document.getElementById('addonLabel').textContent = 'Add the ' + ritualConfig.anchor + ' for your ritual';
   document.getElementById('addonPrice').textContent = ritualConfig.anchorPrice > 0 ? '+$' + ritualConfig.anchorPrice.toFixed(2) : '';
