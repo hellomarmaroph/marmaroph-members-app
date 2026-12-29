@@ -3225,6 +3225,7 @@ function doAuth() {
   var btn = document.getElementById('authBtn');
   if (!email || !password) { errEl.textContent = 'Please enter your email and password.'; return; }
   if (authMode === 'signup' && password.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; return; }
+  if (authMode === 'signup' && (password.length > 100 || /[^\x20-\x7E]/.test(password))) { errEl.textContent = 'Please use only plain letters, numbers and symbols in your password, without accents, ñ or emojis.'; return; }
   btn.disabled = true;
   btn.style.opacity = '0.6';
   btn.textContent = authMode === 'login' ? 'Logging in...' : 'Creating account...';
