@@ -335,17 +335,22 @@
 
   /* start() is called on load, and again by the Wix loader when she comes back through the site's menu */
   var wait = null, watched = [];
-  function start() {
-    var tries = 0; clearInterval(wait);
-    wait = setInterval(function () {
-      if (++tries > 600 || !here()) return clearInterval(wait);
-      var h = document.querySelector('#PAGES_CONTAINER wix-default-custom-element,#PAGES_CONTAINER ritual-sequence'), sr = h && h.shadowRoot;
-      if (!sr) return;
-      if (!dress(sr) && !sr.querySelector('.bleed[data-sc]')) return;
-      clearInterval(wait);
-      if (watched.indexOf(sr) > -1) return; watched.push(sr);
+  function look() {
+    if (!here()) { clearInterval(wait); wait = null; return false; }
+    var h = document.querySelector('#PAGES_CONTAINER wix-default-custom-element,#PAGES_CONTAINER ritual-sequence'), sr = h && h.shadowRoot;
+    if (!sr || (!dress(sr) && !sr.querySelector('.bleed[data-sc]'))) return false;
+    if (watched.indexOf(sr) < 0) {
+      watched.push(sr);
       /* the element may draw itself again (for example when Wix sets an attribute) */
       new MutationObserver(function () { dress(sr); }).observe(sr, { childList: true, subtree: true });
+    }
+    return true;
+  }
+  function start() {
+    var fast = 0; clearInterval(wait);
+    /* quick at first, then a slow watch: Wix can replace the whole element after loading (it does on /es) */
+    wait = setInterval(function () {
+      if (look() && ++fast > 50 && wait) { clearInterval(wait); wait = setInterval(look, 400); }
     }, 40);
   }
   window.MMSacred = { start: start };
