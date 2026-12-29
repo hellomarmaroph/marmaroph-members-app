@@ -107,6 +107,15 @@
   .price{background:linear-gradient(150deg,#3a0d24 0%,#7d1650 48%,#c0527f 85%,#eab3c3 100%)!important}
   .price:before,.price:after{background:none!important}
   .price .amt b{font-variant-numeric:lining-nums}
+  /* previous / next: give the "coming soon" side the same card as the link beside it */
+  .pn{display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px;align-items:stretch}
+  .pn>.soon{display:flex!important;align-items:center;justify-content:flex-end;gap:14px;text-align:right;padding:18px;border-radius:22px;border:1px solid #f0d3df;background:linear-gradient(135deg,#fff,#fdf0f5);min-width:0;min-height:112px;box-sizing:border-box}
+  .pn>a{min-width:0;min-height:112px;box-sizing:border-box}
+  .pn>.soon>span:first-child{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}
+  .pn>.soon b{white-space:normal!important;overflow:visible!important;width:auto!important;border:0!important;animation:none!important}
+  .pn>.soon .pi{flex:none;width:72px!important;height:72px!important;border-radius:50%;overflow:hidden;border:1px solid #d9b57b}
+  .pn>.soon .pi img{width:100%!important;height:100%!important;object-fit:cover!important}
+  @media (max-width:760px){.pn{grid-template-columns:1fr!important}}
   .buddy{background:linear-gradient(135deg,#7d1650,#2a0820)!important}
   .step .frame.x-f{aspect-ratio:1;height:auto;overflow:hidden;color:#fff;background:radial-gradient(80% 60% at 50% 20%,#8a1a58,rgba(138,26,88,0)),linear-gradient(180deg,#4a0d33,#22061a)!important}
   .x-f *{box-sizing:border-box}
