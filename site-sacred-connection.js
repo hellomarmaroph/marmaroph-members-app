@@ -241,7 +241,7 @@
     if (ES) ES_WORDS.forEach(function (w) {
       var m = w[0].match(/^(\d) (.*)$/), e = m ? steps[+m[1] - 1].querySelector(m[2]) : root.querySelector(w[0]);
       if (!e || !put(e, w[1])) missed.push(w[0]);
-    });
+    }), swap(steps[2], 'meditación y respiración', 'respirar juntos');
     else WORDS.forEach(function (w) {
       var s = w[0].split(':'), hosts = s[1] ? [steps[+s[1] - 1]] : [].slice.call(root.querySelectorAll(s[0]));
       if (!hosts.some(function (h) { return h && swap(h, w[1], w[2]); })) missed.push(w[1].slice(0, 40));
@@ -268,7 +268,7 @@
     if (fig) [['Pink', 'Hearts', 'pink'], ['Green', 'Hearts', 'green']].forEach(function (c, k) {
       var f = k ? fig.cloneNode(true) : fig, im = f.querySelector('img');
       im.removeAttribute('srcset'); im.src = IMG + 'pillow-hearts-' + c[2] + '.jpg'; im.alt = c[0] + ' Hearts pillow'; f.setAttribute('aria-label', c[0] + ' Hearts Collection');
-      swap(f, k ? 'Pink Hearts' : (ES ? 'Corazones de colores' : 'Colorful Hearts'), c[0] + ' ' + c[1]); if (k) grid.appendChild(f);
+      if (ES) swap(f, k ? 'Corazones rosas' : 'Corazones de colores', k ? 'Corazones verdes' : 'Corazones rosas'); else swap(f, k ? 'Pink Hearts' : 'Colorful Hearts', c[0] + ' ' + c[1]); if (k) grid.appendChild(f);
     });
 
     /* questions */
