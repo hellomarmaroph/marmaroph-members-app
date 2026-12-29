@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Marmaroph</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font:400 16px/1.6 Montserrat,Arial,sans-serif;color:#33474a;background:radial-gradient(90% 70% at 50% 110%,#2f8b94,transparent 70%),linear-gradient(180deg,#044147,#0b6a73)}
+main{width:100%;max-width:430px;padding:38px 28px;background:#fff;border-radius:24px;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}img{width:112px;height:auto}h1{margin:16px 0 8px;font:italic 500 36px/1.15 'Cormorant Garamond',Georgia,serif;color:#044147}p{margin:0}
+button{margin-top:24px;min-height:50px;padding:0 34px;border:0;border-radius:40px;background:linear-gradient(100deg,#0f4f57,#1f7a72 55%,#2a836f);color:#fff;font:600 15px Montserrat,Arial,sans-serif;cursor:pointer}button:disabled{opacity:.6}button:focus-visible{outline:3px solid #e2a77c;outline-offset:3px}</style></head>
+<body><main><img src="logo-copper.png" alt="Marmaroph"><h1 id="h"></h1><p id="p" role="status"></p><button id="b" type="button"></button></main>
+<script>
+(function(){var q=new URLSearchParams(location.search),t=q.get('t')||'',es=q.get('l')==='es',$=function(i){return document.getElementById(i)};
+var T=es?{h:'¿Cancelar tu suscripción?',p:'Dejarás de recibir correos de Marmaroph.',b:'Sí, cancelar',d:'Listo',dp:'No te enviaremos más correos de Marmaroph.',e:'No pudimos completarlo. Inténtalo de nuevo o escribe a info@marmaroph.com.'}:{h:'Unsubscribe?',p:'You’ll stop getting emails from Marmaroph.',b:'Yes, unsubscribe',d:'You’re unsubscribed',dp:'We won’t send you any more Marmaroph emails.',e:'That didn’t work. Please try again or write to info@marmaroph.com.'};
+document.documentElement.lang=es?'es':'en';$('h').textContent=T.h;$('p').textContent=T.p;$('b').textContent=T.b;
+$('b').onclick=function(){$('b').disabled=true;fetch('https://www.marmaroph.com/_functions/quizUnsubscribe?t='+encodeURIComponent(t)+'&l='+(es?'es':'en')+'&f=json',{method:'POST'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){$('h').textContent=T.d;$('p').textContent=T.dp;$('b').remove()}).catch(function(){$('p').textContent=T.e;$('b').disabled=false})};})();
+</script></body></html>

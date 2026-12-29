@@ -1880,12 +1880,12 @@
   }
 
   /* Saves her contact through the Marmaroph backend, so no key ever sits in this page */
-  function saveLead(name, email, whatsapp, ritualLabel) {
+  function saveLead(name, email, whatsapp, ritualLabel, letter) {
     try {
       fetch('https://www.marmaroph.com/_functions/quizLead', {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name, email: email, whatsapp: whatsapp, ritual: ritualLabel, pillar: holdKey() || '' })
+        body: JSON.stringify({ name: name, email: email, whatsapp: whatsapp, ritual: ritualLabel, pillar: holdKey() || '', letter: letter, answers: answers, lang: document.documentElement.lang === 'es' ? 'es' : 'en' })
       }).catch(function (err) { console.error('Lead not saved:', err); });
     } catch (err) { console.error('Lead not saved:', err); }
   }
@@ -1987,7 +1987,7 @@
     var labels = { A: 'Energized Mornings', M: 'Mindful Eating', Q: 'Quiet Abundance', C: 'Sacred Connection' };
     var links = { A: 'https://www.marmaroph.com/homewellnessthemes/essential-mornings', M: 'https://www.marmaroph.com/homewellnessthemes/mindful-eating-home-wellness-ritual', Q: 'https://www.marmaroph.com/homewellnessthemes/from-money-stress-to-freedom-quiet-abundance', C: 'https://www.marmaroph.com/homewellnessthemes/sacred-connection-wellness-theme' };
     clearProgress();
-    saveLead(name, email, whatsapp, labels[ritual]);
+    saveLead(name, email, whatsapp, labels[ritual], ritual);
     show('s-result-' + ritual);
     renderPillars('pillarGraphic' + ritual, ritual);
 
