@@ -17,6 +17,38 @@
     ['The two of you', ['What’s something about you that you wish I understood better?', 'When did you feel closest to me this year?', 'What dream of yours could I support more?', 'Which part of our story are you most proud of?']]
   ];
 
+  /* Spanish page (/es/...): the element already speaks Spanish, so words go in by place. */
+  var ES = /^\/es(\/|$)/.test(location.pathname);
+  if (ES) DECK = [
+    ['Su lenguaje', ['¿Qué palabras mías te gustaría oír más seguido?', '¿Qué 15 minutos de tu día te gustaría más compartir conmigo?', '¿Qué tarea, si te la quitara de encima, se sentiría como amor?', '¿Qué cosita podría traerte a casa que te mostrara que pensé en ti?']],
+    ['Tu lenguaje', ['¿Cuándo necesitas más un abrazo y no lo pides?', '¿Qué palabras amables oíste al crecer, o cuáles te faltaron?', '¿Qué pequeño ritual te gustaría que tuviéramos cada semana?', '¿Qué tipo de ayuda te cuesta pedir?']],
+    ['Los dos', ['¿Qué hay de ti que te gustaría que yo entendiera mejor?', '¿Cuándo te sentiste más cerca de mí este año?', '¿Qué sueño tuyo podría apoyar más?', '¿Qué parte de nuestra historia te da más orgullo?']]
+  ];
+  var U = ES ? { you: 'Tú', love: 'Tu amor', yn: 'Tu nombre', pn: 'El nombre de tu pareja', br: 'Respira', tap: 'Toca para empezar', good: 'Bien', again: 'Toca para otra ronda', inn: 'Inhala', hold: 'Sostén', out: 'Exhala', turn: '. Voltea la carta', deal: 'Otras cartas', note: 'Me encantó cómo te reíste hoy en la cena.', write: 'Escribe una nota para tu pareja', hide: 'Escóndela en su almohada', more: 'Escribir otra', hid: 'Escondida. La encontrará en la mañana.' }
+    : { you: 'You', love: 'Your love', yn: 'Your name', pn: 'Your partner’s name', br: 'Breathe', tap: 'Tap to begin', good: 'Good', again: 'Tap for another round', inn: 'Breathe in', hold: 'Hold', out: 'Breathe out', turn: '. Turn the card', deal: 'Deal again', note: 'I loved how you laughed at dinner tonight.', write: 'Write a note for your partner', hide: 'Hide it in their pillow', more: 'Write another', hid: 'Hidden. They’ll find it in the morning.' };
+  var ES_WORDS = [
+    ['.hero blockquote', '“Comparten la cama, el calendario y la clave del wifi. Aquí vuelven a compartirse ustedes.”'],
+    ['.method .mst:nth-child(3) p', 'Respirar juntos, tomados de la mano, llega a la mente inconsciente, donde viven los viejos patrones, y los calma a los dos.'],
+    ['.method .mst:nth-child(5) p', 'Después de 30 días, conocen a otras parejas que practicaron el mismo ritual, con tu pareja a tu lado.'],
+    ['.duo .card li:nth-child(2)', 'Casi todo lo que se dicen es logística.'],
+    ['.duo .card li:nth-child(3)', 'Se extrañan en el mismo sofá.'],
+    ['.duo .card.dark p', 'De diez a quince minutos cada noche para los dos: dos almohadas, unas respiraciones tomados de la mano, un juego de cartas que los pone a hablar de nuevo y una nota escondida en la almohada antes de dormir. Tu pareja entra gratis.'],
+    ['.h-sec p', 'Cinco pasos, en orden: primero su espacio, después sus cuerpos, sus mentes y una nota para despertar. Pruébalos aquí.'],
+    ['1 h3', 'Su rincón de conexión'], ['1 .text>p', 'Un rincón donde se sientan frente a frente: luz suave, sin pantallas, nada que arreglar. Sube una foto y el Sanctuary Analyzer te muestra qué mover, agregar o quitar.'],
+    ['1 li:nth-child(2)', 'Dónde poner sus dos almohadas'], ['1 li:nth-child(3)', 'Los dos celulares en silencio, sin pantallas'],
+    ['2 h3', 'Dos almohadas, una promesa'], ['2 .text>p', 'Dos, a propósito: dos personas completas, cada una con su vida, que eligen sentarse cerca. Se sientan en ellas para jugar, y en la noche guardan sus notas.'],
+    ['2 li:nth-child(1)', 'Sirven dos almohadas que ya tengan en casa'], ['2 li:nth-child(2)', 'Par opcional con sus nombres'], ['2 li:nth-child(3)', 'Una idea nueva para la nota cada noche'],
+    ['.coll .addonp', 'Las almohadas con nombre son opcionales: $42 las dos, se agregan al pagar y solo se envían dentro de Estados Unidos. El ritual funciona con dos almohadas que ya tengan.'],
+    ['3 h3', 'Respiren tomados de la mano'], ['3 .text>p', 'Frente a frente, tomados de la mano: inhalen en 4, sostengan en 7, exhalen en 8. Un cuerpo estresado oye crítica en una frase neutra; uno en calma puede escuchar. En un estudio cerebral de 2006, las mujeres que tomaban la mano de su esposo reaccionaban menos ante una amenaza.'],
+    ['3 li:nth-child(1)', 'Respiración 4 · 7 · 8, tres rondas'], ['3 li:nth-child(2)', 'Sonidos que guían cada respiración'], ['3 li:nth-child(3)', 'Primero la calma, después hablar'],
+    ['4 h3', 'El Pillow Game'], ['4 .text>p', 'Primero cada uno descubre su lenguaje del amor y su eneatipo. Después, tres cartas por noche: una en su lenguaje, una en el tuyo y una sobre los dos. Escriben sus respuestas en papel y se las leen.'],
+    ['4 li:nth-child(1)', 'Cartas de miedos, sueños, dinero, divertidas y picantes'], ['4 li:nth-child(2)', 'Las mismas cartas en los dos celulares, a la vez'], ['4 li:nth-child(3)', 'Vean en qué coinciden y qué trabajar'],
+    ['5 h3', 'La nota en la almohada'], ['5 .text>p', 'Antes de dormir, cada uno escribe algo que ama y lo esconde en la almohada del otro. Lo encuentran al despertar. Después de 30 noches hay una cena con otras parejas que hicieron el ritual con ustedes; solo pagan su propia comida.'],
+    ['5 .text>ul li:nth-child(1)', 'Una nota escrita a mano cada noche'], ['5 .text>ul li:nth-child(2)', 'Relean todas sus notas el día 30'], ['5 .text>ul li:nth-child(3)', 'Cena con otras parejas'],
+    ['5 .buddy strong', 'Tu pareja entra gratis'], ['5 .buddy p', 'Recibes un enlace privado. Tu pareja lo abre, crea una cuenta gratis y se le abre Sacred Connection. Desde ahí juegan a la vez, y cada uno ve lo que respondió el otro.'],
+    ['.price ul li:nth-child(3)', 'El Pillow Game, a la vez en los dos celulares'], ['.price ul li:nth-child(4)', 'Acceso gratis para tu pareja + la cena de parejas'], ['.price ul li:nth-child(5)', 'Almohadas con nombre como extra opcional']
+  ];
+
   /* [section, old words, new words]. Words only; the markup stays the template's. */
   var WORDS = [
     ['.hero', '“Love is in the little rituals. Let your home remind you of who you are together.”', '“You share a bed, a calendar and a Wi‑Fi password. This is where you share yourselves again.”'],
@@ -73,6 +105,15 @@
     null, null,
     ['What about nights when we’re apart?', 'Choose “Apart tonight” in the game. It’s made for travel, late shifts and long distance.'],
     ['Is this couples therapy?', 'No. It’s a connection practice for couples who want to feel close again. Love languages and the Enneagram are here to start conversations, not to label anyone. If there is fear, control or harm in your relationship, please reach out to a professional or a local helpline.']
+  ];
+  if (ES) FAQ = [
+    null,
+    ['¿Y si a mi pareja no le gustan estas cosas?', 'Empiecen por las cartas. No hay meditación y nadie tiene que hablar de sentimientos por obligación. Son dos almohadas, tres preguntas y unos minutos.'],
+    ['¿Mi pareja tiene que pagar?', 'No. Le mandas tu propio enlace y su cuenta es gratis. Solo abre este ritual, y el enlace funciona una vez, para una pareja.'],
+    ['¿Tenemos que comprar las almohadas?', 'No. Usen dos que ya tengan. El par con sus nombres es opcional: $42 las dos, con envío solo dentro de Estados Unidos.'],
+    null, null,
+    ['¿Y las noches en que estamos lejos?', 'Elijan la opción para las noches separados en el juego. Está hecha para viajes, turnos y relaciones a distancia.'],
+    ['¿Esto es terapia de pareja?', 'No. Es una práctica de conexión para parejas que quieren sentirse cerca de nuevo. Los lenguajes del amor y el Eneagrama están para abrir conversaciones, no para etiquetar a nadie. Si en tu relación hay miedo, control o daño, busca a un profesional o una línea de ayuda local.']
   ];
 
   var CSS = `
@@ -183,6 +224,12 @@
     while ((n = w.nextNode())) { var v = norm(n.data); if (v && v.indexOf(na) > -1) { n.data = n.data.replace(/\S[\s\S]*\S|\S/, function () { return v.replace(na, b); }); return true; } }
     return false;
   }
+  /* replace an item's words, keeping its icon */
+  function put(e, t) {
+    var w = document.createTreeWalker(e, 4), n, best = null;
+    while ((n = w.nextNode())) if (n.data.trim() && (!best || n.data.trim().length > best.data.trim().length)) best = n;
+    if (!best) return false; best.data = t; return true;
+  }
   function el(h) { var d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstChild; }
   function frame(step, cls, h) { var f = step.querySelector('.media .frame'); f.className = 'frame x-f ' + cls; f.innerHTML = h; return f; }
 
@@ -191,7 +238,11 @@
     root.dataset.sc = '1';
     if (!sr.querySelector('#x-css')) { var st = document.createElement('style'); st.id = 'x-css'; st.textContent = CSS; sr.appendChild(st); }
     var steps = root.querySelectorAll('.step'), missed = [];
-    WORDS.forEach(function (w) {
+    if (ES) ES_WORDS.forEach(function (w) {
+      var m = w[0].match(/^(\d) (.*)$/), e = m ? steps[+m[1] - 1].querySelector(m[2]) : root.querySelector(w[0]);
+      if (!e || !put(e, w[1])) missed.push(w[0]);
+    }), swap(steps[2], 'meditación y respiración', 'respirar juntos');
+    else WORDS.forEach(function (w) {
       var s = w[0].split(':'), hosts = s[1] ? [steps[+s[1] - 1]] : [].slice.call(root.querySelectorAll(s[0]));
       if (!hosts.some(function (h) { return h && swap(h, w[1], w[2]); })) missed.push(w[1].slice(0, 40));
     });
@@ -217,7 +268,7 @@
     if (fig) [['Pink', 'Hearts', 'pink'], ['Green', 'Hearts', 'green']].forEach(function (c, k) {
       var f = k ? fig.cloneNode(true) : fig, im = f.querySelector('img');
       im.removeAttribute('srcset'); im.src = IMG + 'pillow-hearts-' + c[2] + '.jpg'; im.alt = c[0] + ' Hearts pillow'; f.setAttribute('aria-label', c[0] + ' Hearts Collection');
-      swap(f, k ? 'Pink Hearts' : 'Colorful Hearts', c[0] + ' ' + c[1]); if (k) grid.appendChild(f);
+      if (ES) swap(f, k ? 'Corazones rosas' : 'Corazones de colores', k ? 'Corazones verdes' : 'Corazones rosas'); else swap(f, k ? 'Pink Hearts' : 'Colorful Hearts', c[0] + ' ' + c[1]); if (k) grid.appendChild(f);
     });
 
     /* questions */
@@ -239,34 +290,34 @@
   }
 
   function pillows(step) {
-    var f = frame(step, 'x-p', '<div class="pr"><div><img src="' + IMG + 'pillow-hearts-pink.jpg" alt="White pillow with a row of pink hearts"><b>You</b></div><div><img src="' + IMG + 'pillow-hearts-green.jpg" alt="White pillow with a row of green hearts"><b>Your love</b></div></div><div class="nm"><label>Your name<input maxlength="10" autocomplete="off"></label><label>Your partner’s name<input maxlength="10" autocomplete="off"></label></div>');
+    var f = frame(step, 'x-p', '<div class="pr"><div><img src="' + IMG + 'pillow-hearts-pink.jpg" alt="White pillow with a row of pink hearts"><b>' + U.you + '</b></div><div><img src="' + IMG + 'pillow-hearts-green.jpg" alt="White pillow with a row of green hearts"><b>' + U.love + '</b></div></div><div class="nm"><label>' + U.yn + '<input maxlength="10" autocomplete="off"></label><label>' + U.pn + '<input maxlength="10" autocomplete="off"></label></div>');
     var b = f.querySelectorAll('.pr b'), def = [b[0].textContent, b[1].textContent];
     [].forEach.call(f.querySelectorAll('input'), function (i, k) { i.addEventListener('input', function () { b[k].textContent = i.value.trim() || def[k]; }); });
   }
 
   /* one 4-7-8 round per tap */
   function breath(step) {
-    var f = frame(step, '', '<button type="button" class="x-b"><img src="' + IMG + 'deco-sacred-gold.png" alt=""><i></i><i></i><span aria-live="polite"><b>Breathe</b><u style="text-decoration:none">Tap to begin</u></span></button>');
+    var f = frame(step, '', '<button type="button" class="x-b"><img src="' + IMG + 'deco-sacred-gold.png" alt=""><i></i><i></i><span aria-live="polite"><b>' + U.br + '</b><u style="text-decoration:none">' + U.tap + '</u></span></button>');
     var o = f.querySelectorAll('i'), a = f.querySelector('b'), c = f.querySelector('u'), tm = null;
     function orb(d, s) { [].forEach.call(o, function (e) { e.style.transitionDuration = d + 's'; e.style.transform = s ? 'scale(' + s + ')' : ''; }); }
     function phase(l) {
-      if (!l.length) { a.textContent = 'Good'; c.textContent = 'Tap for another round'; tm = null; return; }
+      if (!l.length) { a.textContent = U.good; c.textContent = U.again; tm = null; return; }
       var n = l[0][1]; a.textContent = l[0][0]; if (l[0][2]) orb(n, l[0][2]);
       (function tick() { c.textContent = n; var last = n-- <= 1; tm = setTimeout(last ? function () { phase(l.slice(1)); } : tick, 1000); })();
     }
     f.querySelector('button').addEventListener('click', function () {
-      if (tm) { clearTimeout(tm); tm = null; orb(1); a.textContent = 'Breathe'; c.textContent = 'Tap to begin'; return; }
-      phase([['Breathe in', 4, 1.32], ['Hold', 7, 0], ['Breathe out', 8, .82]]);
+      if (tm) { clearTimeout(tm); tm = null; orb(1); a.textContent = U.br; c.textContent = U.tap; return; }
+      phase([[U.inn, 4, 1.32], [U.hold, 7, 0], [U.out, 8, .82]]);
     });
   }
 
   function game(step) {
-    var f = frame(step, '', '<div class="x-g"><div class="cs"></div><button type="button" class="dl">Deal again</button></div>'), box = f.querySelector('.cs'), round = 0;
+    var f = frame(step, '', '<div class="x-g"><div class="cs"></div><button type="button" class="dl">' + U.deal + '</button></div>'), box = f.querySelector('.cs'), round = 0;
     function deal() {
       box.innerHTML = ''; DECK.forEach(function (d) {
         var q = d[1][round % d[1].length], c = el('<button type="button" class="cd"><span class="bk"><img src="' + IMG + 'deco-koi-gold.png" alt=""><em>' + d[0] + '</em></span><span class="fr"><small>' + d[0] + '</small><q>' + q + '</q></span></button>');
-        c.setAttribute('aria-label', d[0] + '. Turn the card');
-        c.addEventListener('click', function () { var on = c.classList.toggle('on'); c.setAttribute('aria-label', on ? d[0] + ': ' + q : d[0] + '. Turn the card'); });
+        c.setAttribute('aria-label', d[0] + U.turn);
+        c.addEventListener('click', function () { var on = c.classList.toggle('on'); c.setAttribute('aria-label', on ? d[0] + ': ' + q : d[0] + U.turn); });
         box.appendChild(c);
       });
       if (!STILL) setTimeout(function () { if (box.firstChild) box.firstChild.click(); }, 900);
@@ -275,9 +326,9 @@
   }
 
   function note(step) {
-    var f = frame(step, '', '<div class="x-n"><div class="pp"><textarea maxlength="90" aria-label="Write a note for your partner">I loved how you laughed at dinner tonight.</textarea></div><div class="pw"><img src="' + IMG + 'pillow-hearts-pink.jpg" alt=""></div><button type="button">Hide it in their pillow</button><p aria-live="polite"></p></div>');
+    var f = frame(step, '', '<div class="x-n"><div class="pp"><textarea maxlength="90" aria-label="' + U.write + '">' + U.note + '</textarea></div><div class="pw"><img src="' + IMG + 'pillow-hearts-pink.jpg" alt=""></div><button type="button">' + U.hide + '</button><p aria-live="polite"></p></div>');
     var n = f.querySelector('.x-n'), b = f.querySelector('button'), t = f.querySelector('textarea'), p = f.querySelector('p');
-    b.addEventListener('click', function () { var i = n.classList.toggle('in'); t.disabled = i; b.textContent = i ? 'Write another' : 'Hide it in their pillow'; p.textContent = i ? 'Hidden. They’ll find it in the morning.' : ''; });
+    b.addEventListener('click', function () { var i = n.classList.toggle('in'); t.disabled = i; b.textContent = i ? U.more : U.hide; p.textContent = i ? U.hid : ''; });
   }
 
   var tries = 0, wait = setInterval(function () {
