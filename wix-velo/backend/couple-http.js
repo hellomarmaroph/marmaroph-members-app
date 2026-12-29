@@ -121,6 +121,7 @@ export async function get_coupleState(request) {
       joined: !!item.partnerToken,
       mine: st[role] || {}, partner: st[other] || {},
       live: (item.live && item.live[other]) || null,
+      slug: item.slug || '',
       inbox, waiting
     });
   } catch (e) { return reply(serverError, { error: e.message }); }
@@ -145,6 +146,7 @@ export async function post_coupleSync(request) {
       ennea: Number(side.ennea) || 0,
       rsvp: !!side.rsvp,
       startMonth: clean(side.startMonth, 7),
+      startDate: /^\d{4}-\d{2}-\d{2}$/.test(String(side.startDate || '')) ? String(side.startDate) : '',
       check: side.check && typeof side.check === 'object' ? { c1: /^[ABC]$/.test(side.check.c1) ? side.check.c1 : 'B', c2: /^[ABC]$/.test(side.check.c2) ? side.check.c2 : 'B', c3: /^[ABC]$/.test(side.check.c3) ? side.check.c3 : 'B', by: clean(side.check.by, 30), at: Number(side.check.at) || 0 } : null,
       mirror: side.mirror && typeof side.mirror === 'object' ? { self: Math.min(9, Math.max(0, Number(side.mirror.self) || 0)), wing: Math.min(9, Math.max(0, Number(side.mirror.wing) || 0)), also: Array.isArray(side.mirror.also) ? side.mirror.also.slice(0, 3).map(x => Math.min(9, Math.max(1, Number(x) || 1))) : [], guess: Math.min(9, Math.max(0, Number(side.mirror.guess) || 0)), guessWing: Math.min(9, Math.max(0, Number(side.mirror.guessWing) || 0)), at: Number(side.mirror.at) || 0 } : null,
       lang: side.lang && typeof side.lang === 'object' ? { p: clean(side.lang.p, 12), s: clean(side.lang.s, 12), guess: clean(side.lang.guess, 12), score: side.lang.score && typeof side.lang.score === 'object' ? { words: Number(side.lang.score.words) || 0, time: Number(side.lang.score.time) || 0, gifts: Number(side.lang.score.gifts) || 0, service: Number(side.lang.score.service) || 0, touch: Number(side.lang.score.touch) || 0 } : null } : null,
@@ -347,6 +349,8 @@ export async function post_coupleDiagnosis(request) {
     const role = roleOf(item, b.token);
     if (!role) return reply(forbidden, { error: 'unauthorized' });
     const cache = item.diagnosis && item.diagnosis.at ? item.diagnosis : null;
+    // peek: just read the saved reading, never write a new one (weekly readings are made after the check-in)
+    if (b.peek) return reply(ok, cache || { none: true });
     if (cache && !b.refresh && Date.now() - cache.at < 20 * 3600 * 1000) return reply(ok, cache);
     if (cache && b.refresh && Date.now() - cache.at < 2 * 3600 * 1000) return reply(ok, cache);
     const key = await getSecret('ANTHROPIC_API_KEY');
@@ -480,5 +484,45 @@ export async function post_ritualBackup(request) {
     if (item) { item.data = data; item.at = at; await wixData.update(RB, item, Q); }
     else await wixData.insert(RB, { memberId: mid, ritual, data, at }, Q);
     return reply(ok, { ok: true, at });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+
+// ─────────────────────────────────────────────────────────────
+// Named invite links: app.marmaroph.com/<first-last> opens the couple's invite
+//   POST coupleSlug {code, token, name} -> {slug}   (owner only, unique, kept once made)
+//   GET  coupleSlug?s=<slug>             -> {code, joined}
+// ─────────────────────────────────────────────────────────────
+function slSlug(name) {
+  return String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+}
+const SL_RESERVED = ['index', 'links', 'quiz', 'app', 'admin', 'login', 'img', 'fonts', 'i18n', 'wix-velo'];
+export async function post_coupleSlug(request) {
+  try {
+    const b = await readBody(request);
+    const item = await findByCode(b && b.code);
+    if (!item || roleOf(item, b.token) !== 'a') return reply(forbidden, { error: 'not allowed' });
+    if (item.slug) return reply(ok, { slug: item.slug });
+    const base = slSlug(b.name);
+    if (!base || base.length < 3 || SL_RESERVED.indexOf(base) !== -1) return reply(badRequest, { error: 'Write your partner\'s first and last name' });
+    let slug = base;
+    for (let n = 2; n < 50; n++) {
+      const r = await wixData.query(CL).eq('slug', slug).limit(1).find(Q);
+      if (!r.items.length) break;
+      slug = base + '-' + n;
+    }
+    item.slug = slug;
+    await wixData.update(CL, item, Q);
+    return reply(ok, { slug });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+export async function get_coupleSlug(request) {
+  try {
+    const s = slSlug(request.query.s);
+    if (!s) return reply(notFound, { error: 'not found' });
+    const r = await wixData.query(CL).eq('slug', s).limit(1).find(Q);
+    if (!r.items.length) return reply(notFound, { error: 'not found' });
+    return reply(ok, { code: r.items[0].code, joined: !!r.items[0].partnerToken });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }

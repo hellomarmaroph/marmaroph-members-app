@@ -3753,7 +3753,7 @@ function scheduleRitualReminder() {
 function applyDashboard(d) {
     if(d.profile){document.getElementById('profileFirst').value=d.profile.firstName||'';document.getElementById('profileLast').value=d.profile.lastName||'';document.getElementById('profileEmail').value=memberData.loginEmail||d.profile.email||'';document.getElementById('profilePhone').value=d.profile.phone||'';}
     if(d.address){document.getElementById('addrName').value=d.address.name||'';document.getElementById('addrStreet').value=d.address.street||'';document.getElementById('addrCity').value=d.address.city||'';document.getElementById('addrState').value=d.address.state||'';document.getElementById('addrZip').value=d.address.zip||'';}
-    if(d.progress){var p=d.progress;memberData.subscriptionActive=!!p.subscriptionActive;if(p.currentRitual&&p.subscriptionActive){var name=formatRitualName(p.currentRitual);document.getElementById('homeCurrentName').textContent=name;document.getElementById('ritualsCurrentName').textContent=name;document.getElementById('subRitual').textContent=name;document.getElementById('ritualEmbedTitle').textContent=name;memberData.currentRitual=p.currentRitual;}memberData.currentDay=p.currentDay||0;memberData.completedRituals=p.completedRituals||[];var comp=memberData.completedRituals.length;document.getElementById('subCompleted').textContent=comp+' rituals';['home','rituals'].forEach(function(px){document.getElementById(px+'ProgressLabel').textContent=comp+' OF 11 RITUALS';document.getElementById(px+'ProgressFill').style.width=Math.max(5,(comp/11)*100)+'%';});if(p.cycleStartDate){var dt=new Date(p.cycleStartDate);document.getElementById('subStart').textContent=dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}if(!p.subscriptionActive){document.getElementById('subBadge').innerHTML='<span class="badge" style="background:rgba(192,57,43,0.08);color:#922b20">Inactive</span>';document.getElementById('subStatus').textContent='Inactive';lockAllRituals();mmPartnerCurrent();}else{unlockRitualCards(p.currentRitual, p.completedRituals||[]);}}
+    if(d.progress){var p=d.progress;memberData.subscriptionActive=!!p.subscriptionActive;if(p.currentRitual&&p.subscriptionActive){var name=formatRitualName(p.currentRitual);document.getElementById('homeCurrentName').textContent=name;document.getElementById('ritualsCurrentName').textContent=name;document.getElementById('subRitual').textContent=name;document.getElementById('ritualEmbedTitle').textContent=name;memberData.currentRitual=p.currentRitual;}memberData.currentDay=p.currentDay||0;memberData.completedRituals=p.completedRituals||[];var comp=memberData.completedRituals.length;document.getElementById('subCompleted').textContent=comp+' rituals';['home','rituals'].forEach(function(px){document.getElementById(px+'ProgressLabel').textContent=comp+' OF 11 RITUALS';document.getElementById(px+'ProgressFill').style.width=Math.max(5,(comp/11)*100)+'%';});if(p.cycleStartDate){var dt=new Date(p.cycleStartDate);document.getElementById('subStart').textContent=dt.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}if(!p.subscriptionActive){document.getElementById('subBadge').innerHTML='<span class="badge" style="background:rgba(192,57,43,0.08);color:#922b20">Inactive</span>';document.getElementById('subStatus').textContent='Inactive';lockAllRituals();mmPartnerCurrent();}else{unlockRitualCards(p.currentRitual, p.completedRituals||[]);mmPartnerCurrent();}}
     if(d.orders&&d.orders.length>0){var html='';d.orders.forEach(function(o){var date=o.date?new Date(o.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';html+='<tr style="border-bottom:0.5px solid rgba(4,65,71,0.04)"><td style="padding:8px 10px;font-weight:300">'+date+'</td><td style="padding:8px 10px;font-weight:300">'+(o.ritual||'')+'</td><td style="padding:8px 10px;font-weight:300">$'+(o.amount||0).toFixed(2)+'</td><td style="padding:8px 10px"><span class="badge badge-active">'+(o.status||'pending')+'</span></td></tr>';});document.getElementById('ordersTbody').innerHTML=html;}else{document.getElementById('ordersTbody').innerHTML='<tr><td colspan="4" style="padding:20px;text-align:center;color:var(--muted);font-weight:300;font-size:12px">No orders yet</td></tr>';}
     try { mmApplyEarlyAccess(); } catch(e) {}
     initReferral();
@@ -3796,8 +3796,34 @@ function mmPartnerOnly(){
   return !!(e && MM_PARTNER_EMAILS[mmEmailKey(e)]);
 }
 /* Partner without a subscription: Sacred Connection is the current ritual, everything else stays locked */
+/* Sacred Connection begun (start date chosen and Begin tapped): it is the current ritual until its 30 days end */
+function mmScBegun(){
+  try {
+    if (!localStorage.getItem('sc_begun')) return null;
+    var v = localStorage.getItem('sc_sd') || '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+    var p = v.split('-'), sd = new Date(+p[0], +p[1] - 1, +p[2]), t = new Date(); t.setHours(0,0,0,0);
+    var day = Math.floor((t - sd) / 86400000) + 1;
+    var done = JSON.parse(localStorage.getItem('sc_d') || '[]').filter(Boolean).length;
+    if (day > 35 || done >= 30) return null;
+    return { start: sd, day: Math.max(1, Math.min(30, day)), before: day < 1 };
+  } catch(e) { return null; }
+}
+/* Another phone: read the start from the account backup, once */
+function mmScFromBackup(){
+  if (!memberData || !memberData.memberId || localStorage.getItem('sc_begun') || sessionStorage.getItem('mm_sc_bk')) return;
+  try { sessionStorage.setItem('mm_sc_bk', '1'); } catch(e) {}
+  fetch(API + '/ritualBackup?memberId=' + encodeURIComponent(memberData.memberId) + '&ritual=sacred-connection', { cache: 'no-store' })
+    .then(function(r){ return r.json(); }).then(function(j){
+      var d = j && j.found && j.data; if (!d || !d.sc_begun || !d.sc_sd) return;
+      try { localStorage.setItem('sc_begun', d.sc_begun.v); localStorage.setItem('sc_sd', d.sc_sd.v); if (d.sc_d) localStorage.setItem('sc_d', d.sc_d.v); } catch(e) {}
+      mmPartnerCurrent();
+    }).catch(function(){});
+}
 function mmPartnerCurrent(){
-  if (!mmPartnerOnly()) return false;
+  var sc = mmScBegun();
+  if (!mmPartnerOnly() && !sc) { mmScFromBackup(); return false; }
+  if (sc) memberData.currentDay = sc.day;
   try { memberData.currentRitual = 'sacred-connection'; unlockRitualCards('sacred-connection', memberData.completedRituals || []); } catch(e) {}
   try {
     var hc = document.getElementById('homeCurrentCard');

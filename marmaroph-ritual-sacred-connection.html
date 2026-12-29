@@ -250,6 +250,14 @@ footer{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(25
 .month-pick{padding:0 18px;margin-top:10px}
 .month-pick .glass-card{margin:0;padding:16px}
 .month-pick-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.month-pick-grid.sd3{grid-template-columns:78px 1fr 90px}
+.sd-sum{margin-top:12px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(230,185,143,.08);border:1px solid rgba(230,185,143,.25);font-size:12px;line-height:1.5;color:rgba(255,255,255,.75);text-align:left}
+.sd-sum b{color:#f3d9a4;font-weight:600}.sd-sum .sd-ic{font-size:20px}
+.sd-sum.need{background:rgba(232,154,184,.1);border-color:rgba(232,154,184,.4)}
+#sdCard.shake{animation:sdShake .45s}@keyframes sdShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#scBeginBtn.off{opacity:.55}
+.sc-start-banner{margin:14px 18px 0;padding:14px 16px;border-radius:18px;text-align:center;background:linear-gradient(135deg,rgba(230,185,143,.16),rgba(232,154,184,.1));border:1px solid rgba(230,185,143,.35)}
+.sc-start-banner b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;font-weight:400;color:#fff}.sc-start-banner span{font-size:11px;color:rgba(255,255,255,.65)}
 .month-pick select{width:100%;padding:12px 14px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 5l3 3 3-3' stroke='rgba(255,255,255,0.4)' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;transition:border-color .2s}
 .month-pick select:focus{outline:none;border-color:var(--gold)}
 .month-pick select option{background:var(--navy);color:#fff}
@@ -595,17 +603,19 @@ body.mm-jp .mm-jp-hide{display:none !important}
     </div>
 
     <div class="sec-title" style="font-size:18px;margin-top:28px">When do you want to start?</div>
-    <div class="sec-title-sub">choose your 30-day window</div>
+    <div class="sec-title-sub">choose the day your 30 days begin</div>
     <div class="month-pick">
-      <div class="glass-card">
-        <div class="month-pick-grid">
-          <div><select id="ritualMonthSel" onchange="pickMonthDrop()"></select></div>
-          <div><select id="ritualYearSel" class="yr-sel" onchange="pickMonthDrop()"></select></div>
+      <div class="glass-card" id="sdCard">
+        <div class="month-pick-grid sd3">
+          <div><select id="ritualDaySel" onchange="pickStart()" aria-label="Day"></select></div>
+          <div><select id="ritualMonthSel" onchange="pickStart()" aria-label="Month"></select></div>
+          <div><select id="ritualYearSel" class="yr-sel" onchange="pickStart()" aria-label="Year"></select></div>
         </div>
+        <div class="sd-sum" id="sdSum"></div>
       </div>
     </div>
 
-    <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goHome()">Begin the Ritual ✦</button></div>
+    <div style="padding:16px 18px 0"><button class="btn btn-primary" id="scBeginBtn" style="width:100%" onclick="scBegin()">Begin the Ritual ✦</button></div>
 
   <footer>Marmaroph Home &amp; Living</footer>
 </section>
@@ -1282,7 +1292,8 @@ function sv(){
 /* ── Navigation ── */
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=document.getElementById(id);if(el){el.classList.add('active');el.scrollTop=0}}
 function goWelcome(){show('s-welcome')}
-function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome');try{var h=document.getElementById('homeHello');if(h)h.textContent='Hi, '+(localStorage.getItem('sc_greet')||'beautiful')}catch(e){}}
+function scStartBanner(){var h=document.getElementById('s-home');if(!h)return;var b=document.getElementById('scStartBanner');var sd=scStartDate(),t=new Date();t.setHours(0,0,0,0);if(!sd||sd<=t){if(b)b.remove();return}var n=Math.round((sd-t)/864e5);if(!b){b=document.createElement('div');b.id='scStartBanner';b.className='sc-start-banner';var pw=h.querySelector('.progress-wrap');if(pw)pw.parentNode.insertBefore(b,pw);else h.appendChild(b)}b.innerHTML='<b>Your ritual begins '+(n===1?'tomorrow':'on '+fmtStart(sd))+'</b><span>'+(n===1?'':'In '+n+' days. ')+'Until then, finish your profile quizzes together.</span>'}
+function goHome(){show('s-home');renderHome();try{scStartBanner()}catch(e){}drawSunCal();buildCal('calHome');try{var h=document.getElementById('homeHello');if(h)h.textContent='Hi, '+(localStorage.getItem('sc_greet')||'beautiful')}catch(e){}}
 function pickGreet(b){document.querySelectorAll('#greetPick button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
 function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero();try{npRender();npCheck()}catch(e){}}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.',DONE_QUOTES[dn%DONE_QUOTES.length])}
@@ -1452,38 +1463,52 @@ function renderHome(){
 }
 
 /* ── Month Picker (dropdown) ── */
+var SC_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function scStart(){var v=ls('sc_sd')||'';return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:''}
+function scStartDate(){var v=scStart();if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function fmtStart(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
 function buildMonthPicker(){
-  var mSel=document.getElementById('ritualMonthSel');
-  var ySel=document.getElementById('ritualYearSel');
-  if(!mSel||!ySel)return;
-  var now=new Date();
-  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var savedM=-1,savedY=-1;
-  if(S.startMonth){var parts=S.startMonth.split('-');savedY=parseInt(parts[0]);savedM=parseInt(parts[1])-1;}
+  var dSel=document.getElementById('ritualDaySel'),mSel=document.getElementById('ritualMonthSel'),ySel=document.getElementById('ritualYearSel');
+  if(!dSel||!mSel||!ySel)return;
+  var now=new Date(),sd=scStartDate();S.startDate=sd;
+  dSel.innerHTML='<option value="">Day</option>';
+  for(var d=1;d<=31;d++){var o=document.createElement('option');o.value=d;o.textContent=d;if(sd&&sd.getDate()===d)o.selected=true;dSel.appendChild(o)}
   mSel.innerHTML='';
-  for(var i=0;i<12;i++){
-    var opt=document.createElement('option');
-    opt.value=i;opt.textContent=months[i];
-    if(savedM>=0?i===savedM:i===now.getMonth())opt.selected=true;
-    mSel.appendChild(opt);
-  }
+  for(var i=0;i<12;i++){var opt=document.createElement('option');opt.value=i;opt.textContent=SC_MONTHS[i];if(sd?i===sd.getMonth():i===now.getMonth())opt.selected=true;mSel.appendChild(opt)}
   ySel.innerHTML='';
-  for(var y=now.getFullYear();y<=now.getFullYear()+2;y++){
-    var opt=document.createElement('option');
-    opt.value=y;opt.textContent=y;
-    if(savedY>=0?y===savedY:y===now.getFullYear())opt.selected=true;
-    ySel.appendChild(opt);
-  }
-  if(!S.startMonth)pickMonthDrop();
+  for(var y=now.getFullYear();y<=now.getFullYear()+2;y++){var o2=document.createElement('option');o2.value=y;o2.textContent=y;if(sd?y===sd.getFullYear():y===now.getFullYear())o2.selected=true;ySel.appendChild(o2)}
+  paintStart();
 }
-function pickMonthDrop(){
-  var mSel=document.getElementById('ritualMonthSel');
-  var ySel=document.getElementById('ritualYearSel');
-  if(!mSel||!ySel)return;
-  var mi=parseInt(mSel.value);
-  var yr=parseInt(ySel.value);
+function pickStart(){
+  var dSel=document.getElementById('ritualDaySel'),mSel=document.getElementById('ritualMonthSel'),ySel=document.getElementById('ritualYearSel');
+  if(!dSel||!mSel||!ySel)return;
+  var mi=parseInt(mSel.value),yr=parseInt(ySel.value);
   S.startMonth=yr+'-'+(mi<9?'0':'')+(mi+1);
-  sv();
+  if(dSel.value){
+    var last=new Date(yr,mi+1,0).getDate(),dd=Math.min(parseInt(dSel.value),last);
+    if(dd!==parseInt(dSel.value))dSel.value=dd;
+    var v=S.startMonth+'-'+(dd<10?'0':'')+dd;
+    ss('sc_sd',v);ss('sc_sd_by','me');S.startDate=scStartDate();
+  }
+  sv();paintStart();try{syncNow()}catch(e){}
+}
+function pickMonthDrop(){pickStart()}
+function paintStart(){
+  var el=document.getElementById('sdSum'),btn=document.getElementById('scBeginBtn');if(!el)return;
+  var sd=scStartDate();
+  if(!sd){el.className='sd-sum need';el.innerHTML='<span class="sd-ic">🗓</span><span>Choose the <b>day</b> your ritual begins. Your 30 days start then, for both of you.</span>';if(btn)btn.classList.add('off');return}
+  var end=new Date(sd.getTime()+29*864e5),by=ls('sc_sd_by');
+  var who=by&&by!=='me'?' · chosen by '+escH(by):'';
+  el.className='sd-sum';el.innerHTML='<span class="sd-ic">✦</span><span>Your 30 days: <b>'+fmtStart(sd)+'</b> to <b>'+end.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</b>'+who+'</span>';
+  if(btn)btn.classList.remove('off');
+}
+function scBegin(){
+  if(!scStartDate()){var c=document.getElementById('sdCard');if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');c.scrollIntoView({behavior:'smooth',block:'center'})}showToast('Choose your start date first');return}
+  if(!ls('sc_begun'))ss('sc_begun',String(Date.now()));
+  sv();try{syncNow()}catch(e){}
+  var sd=scStartDate(),t=new Date();t.setHours(0,0,0,0);
+  goHome();
+  if(sd>t)showToast('Your ritual begins on '+fmtStart(sd)+' ♥');
 }
 /* ── Before photo from analyzer ── */
 function loadBeforePhoto(){
@@ -2303,6 +2328,7 @@ function saveGameState(g){ss('scg_state',JSON.stringify(g))}
 function escH(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function myName(){var g=gameState();var c=coupleGet();return (g.a&&g.a!=='You')?g.a:(c&&c.myName)||''}
 
+function partnerGuess(){try{var g=gameState();return g.b&&g.b!=='Your partner'?g.b:''}catch(e){return ''}}
 function createInvite(){
   var inp=document.getElementById('cpMyName');var name=(inp&&inp.value.trim())||myName();
   if(!name){if(inp){inp.focus();inp.style.borderColor='var(--gold)'}return}
@@ -2310,10 +2336,24 @@ function createInvite(){
   cpost('coupleCreate',{ownerName:name,memberId:getMemberId()}).then(function(r){
     coupleSet({code:r.code,token:r.token,role:'a',myName:name});
     var g=gameState();g.a=name;saveGameState(g);
+    var pinp=document.getElementById('cpPartnerName');var pn=pinp&&pinp.value.trim();
     renderCoupleCards();syncNow();
+    if(pn)makeSlug(pn);
   }).catch(function(e){if(btn){btn.textContent='Try again';btn.disabled=false}showToast('Could not create the link. Check your connection.')});
 }
-function inviteLink(c){return 'https://app.marmaroph.com/?partner='+c.code}
+function inviteLink(c){return c.slug?'https://app.marmaroph.com/'+c.slug:'https://app.marmaroph.com/?partner='+c.code}
+/* A named link with the partner's first and last name: app.marmaroph.com/sebastian-nelson */
+function makeSlug(name){
+  var c=coupleGet();if(!c||c.role!=='a')return;
+  var inp=document.getElementById('cpSlugName');name=name||(inp&&inp.value.trim())||'';
+  if(name.trim().split(/\s+/).length<2){if(inp){inp.focus();inp.style.borderColor='var(--gold)'}showToast('Write their first and last name');return}
+  var btn=document.getElementById('cpSlugBtn');if(btn){btn.textContent='Making your link...';btn.disabled=true}
+  cpost('coupleSlug',{code:c.code,token:c.token,name:name}).then(function(r){
+    var c2=coupleGet();c2.slug=r.slug;coupleSet(c2);
+    var first=name.trim().split(/\s+/)[0];var g=gameState();if(!g.b||g.b==='Your partner'){g.b=first;saveGameState(g)}
+    renderCoupleCards();showToast('Your link is ready ♥');
+  }).catch(function(e){if(btn){btn.textContent='Try again';btn.disabled=false}showToast('Could not make the link. Check your connection.')});
+}
 function shareInvite(){var c=coupleGet();if(!c)return;var msg='💞 Join me in our Sacred Connection ritual: two pillows, a game about us, and a little note in your pillow every night. It\'s a gift for you: open the link, create your free Marmaroph account, and you\'re in.\n\n'+inviteLink(c);
   if(navigator.share){navigator.share({text:msg}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}}
 function copyInvite(){var c=coupleGet();if(!c)return;try{navigator.clipboard.writeText(inviteLink(c));showToast('Link copied')}catch(e){prompt('Copy this link',inviteLink(c))}}
@@ -2324,12 +2364,18 @@ function coupleCardHTML(){
     return '<div class="cp-card"><div class="cp-ico">💞</div><div class="cp-title">Do it together</div>'+
       '<p class="cp-body">Your partner joins on their own phone, for free. You\'ll share your heart calendar, your love languages and types, and your morning notes.</p>'+
       (myName()?'':'<label class="flbl" style="margin-top:10px;display:block;text-align:left">Your name (you, the owner of this ritual)</label><input class="finp" id="cpMyName" placeholder="Your first name" maxlength="20" style="margin:4px 0 0">')+
+      '<label class="flbl" style="margin-top:10px;display:block;text-align:left">Your partner\'s first and last name</label><input class="finp" id="cpPartnerName" placeholder="e.g. Sebastian Nelson" maxlength="40" style="margin:4px 0 0" value="'+escH(partnerGuess())+'">'+
+      '<p class="cp-sync" style="text-align:left;margin-top:6px">Their name becomes your link: app.marmaroph.com/first-last</p>'+
       '<button class="btn btn-primary" id="cpCreateBtn" style="width:100%;margin-top:12px" onclick="createInvite()">Invite my partner ✦</button></div>';
   }
   if(c.role==='a'&&!(st&&st.joined)){
     return '<div class="cp-card"><div class="cp-ico">✉</div><div class="cp-title">Your invite is ready</div>'+
-      '<p class="cp-body">Send this link to your partner. When they open it and add their name, your rituals connect.</p>'+
-      '<div class="cp-link">'+escH(inviteLink(c).replace('https://',''))+'</div>'+
+      (c.slug?'<p class="cp-body">Send this link to your partner, or write it in a card. When they open it and create their free account, you\'re matched.</p>'+
+      '<div class="cp-link">'+escH(inviteLink(c).replace('https://',''))+'</div>':
+      '<p class="cp-body">Make your link with your partner\'s name, so it\'s easy to type or write in a card.</p>'+
+      '<input class="finp" id="cpSlugName" placeholder="Their first and last name" maxlength="40" style="margin:10px 0 0" value="'+escH(partnerGuess())+'">'+
+      '<button class="btn btn-primary" id="cpSlugBtn" style="width:100%;margin-top:10px" onclick="makeSlug()">Make our link ✦</button>'+
+      '<p class="cp-sync" style="margin-top:8px">Or share this one: '+escH(inviteLink(c).replace('https://',''))+'</p>')+
       '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary" style="flex:1" onclick="shareInvite()">Send link</button><button class="btn btn-ghost" style="flex:1" onclick="copyInvite()">Copy</button></div>'+
       '<p class="cp-sync">Waiting for them to join...</p></div>';
   }
@@ -2351,16 +2397,16 @@ function syncNow(){
   if(window.SCBK&&!SCBK.isReady())return SCBK.ready.then(function(){return syncNow()});
   var c=coupleGet();if(!c)return Promise.resolve();
   var g=gameState();
-  var side={name:myName(),photo:(window.SCP?SCP.me():''),couple:(window.SCP?SCP.couple():''),coupleAt:(window.SCP?SCP.coupleAt():0),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,money:g.money&&g.money.a&&g.money.a.at?g.money.a:null,resetAt:g.stageResetAt||0,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
+  var side={name:myName(),photo:(window.SCP?SCP.me():''),couple:(window.SCP?SCP.couple():''),coupleAt:(window.SCP?SCP.coupleAt():0),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,startDate:scStart(),stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,money:g.money&&g.money.a&&g.money.a.at?g.money.a:null,resetAt:g.stageResetAt||0,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
   return cpost('coupleSync',{code:c.code,token:c.token,side:side}).then(function(){
     return cget('coupleState?code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));
   }).then(function(st){
-    window._cpState=st;window._cpSyncedAt=Date.now();try{scMatchHearts(c,st)}catch(e){}
+    window._cpState=st;window._cpSyncedAt=Date.now();if(st.slug&&c.slug!==st.slug){c.slug=st.slug;coupleSet(c)}try{scMatchHearts(c,st)}catch(e){}
     var p=st.partner||{};PDAYS=p.days||[];
     var g2=gameState();var pname=c.role==='a'?st.partnerName:st.ownerName;
     if(pname)g2.b=pname;if(!g2.a&&myName())g2.a=myName();
     g2.lang=g2.lang||{a:null,b:null};g2.ennea=g2.ennea||{a:null,b:null};
-    if(p.couple&&window.SCP)SCP.setCouple(p.couple,p.coupleAt||0);if(p.photo&&window.SCP&&SCP.setPartner(p.photo)){try{if(typeof homeCard==='function')homeCard()}catch(e){}}if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.money&&p.money.at&&(!g2.money||!g2.money.b||(g2.money.b.at||0)<p.money.at)){g2.money=g2.money||{};g2.money.b=p.money;setTimeout(function(){try{window.mnRefresh&&mnRefresh()}catch(e){}},50);}if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
+    if(p.couple&&window.SCP)SCP.setCouple(p.couple,p.coupleAt||0);if(p.photo&&window.SCP&&SCP.setPartner(p.photo)){try{if(typeof homeCard==='function')homeCard()}catch(e){}}if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.startDate&&/^\d{4}-\d{2}-\d{2}$/.test(p.startDate)&&(!scStart()||ls('sc_sd_by')!=='me')&&scStart()!==p.startDate){ss('sc_sd',p.startDate);ss('sc_sd_by',p.name||'your partner');S.startMonth=p.startDate.slice(0,7);S.startDate=scStartDate();sv();setTimeout(function(){try{buildMonthPicker();scStartBanner()}catch(e){}},30);}if(p.money&&p.money.at&&(!g2.money||!g2.money.b||(g2.money.b.at||0)<p.money.at)){g2.money=g2.money||{};g2.money.b=p.money;setTimeout(function(){try{window.mnRefresh&&mnRefresh()}catch(e){}},50);}if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
     if(p.stage&&p.stage.l&&(p.stage.at||0)>(g2.stageResetAt||0)&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
