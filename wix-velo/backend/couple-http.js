@@ -289,15 +289,25 @@ export async function post_coupleAnalyze(request) {
     const entry = {
       by: role, date, cardId, deck, q, text,
       reflection: clean(ai.reflection, 1200), flag: clean(ai.flag, 400),
-      together: theirs ? clean(ai.together, 900) : '', at: new Date().toISOString()
+      together: theirs ? clean(ai.together, 900) : '', at: new Date().toISOString(),
+      mr: b.mr || (theirs && theirs.mr) ? 1 : 0
     };
+    // Morning reveal: remember each partner's clock so the 7:00 email lands in their own morning.
+    if (b.mr) { const off = Number(b.off); item.mrTz = Object.assign({}, item.mrTz || {}, { [role]: isFinite(off) && Math.abs(off) <= 840 ? off : 0 }); }
     answers.list = answers.list.filter(x => !(x.date === date && x.cardId === cardId && x.by === role));
     if (theirs && entry.together) theirs.together = entry.together;
     answers.list.push(entry);
     answers.list = answers.list.slice(-200);
     item.answers = answers;
+    let mrMail = null;
+    if (entry.mr && theirs) {
+      item.mrSent = item.mrSent || {};
+      if (!item.mrSent[date]) { item.mrSent[date] = 1; mrMail = date; }
+      const keep = Object.keys(item.mrSent).sort().slice(-14); item.mrSent = keep.reduce((o, k) => (o[k] = 1, o), {});
+    }
     await wixData.update(CL, item, Q);
-    return reply(ok, { text: entry.text, reflection: entry.reflection, together: entry.together, flag: entry.flag });
+    if (mrMail) { try { await mrSchedule(item, mrMail); } catch (e) { console.error('morning reveal email', e.message); } }
+    return reply(ok, { text: entry.text, reflection: entry.reflection, together: entry.together, flag: entry.flag, mr: entry.mr });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
 
@@ -309,7 +319,7 @@ export async function get_coupleAnswers(request) {
     if (!role) return reply(forbidden, { error: 'unauthorized' });
     const since = clean(request.query.since, 10) || '0000';
     const list = ((item.answers && item.answers.list) || []).filter(x => x.date >= since)
-      .map(x => ({ by: x.by, date: x.date, cardId: x.cardId, deck: x.deck, q: x.q, text: x.text, reflection: x.reflection, together: x.together, flag: x.flag }));
+      .map(x => ({ by: x.by, date: x.date, cardId: x.cardId, deck: x.deck, q: x.q, text: x.text, reflection: x.reflection, together: x.together, flag: x.flag, mr: x.mr ? 1 : 0 }));
     return reply(ok, { list });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
@@ -525,4 +535,43 @@ export async function get_coupleSlug(request) {
     if (!r.items.length) return reply(notFound, { error: 'not found' });
     return reply(ok, { code: r.items[0].code, joined: !!r.items[0].partnerToken });
   } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+
+// ─────────────────────────────────────────────────────────────
+// Morning reveal (Pillow Game, apart): once both partners have answered a night's card, each gets one email
+// at 7:00 their own time the next morning. Uses the Brevo helpers brevoReq / brevoSender already in this file.
+async function mrEmailOf(memberId) {
+  if (!memberId) return '';
+  const pm = await wixData.query('Members/PrivateMembersData').eq('_id', memberId).limit(1).find(Q);
+  return String((pm.items[0] && pm.items[0].loginEmail) || '').toLowerCase();
+}
+function mrAt(date, offMin) {
+  const p = String(date).split('-').map(Number);
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1, 7, 0, 0) + (Number(offMin) || 0) * 60000);
+}
+async function mrSchedule(item, date) {
+  const sender = await brevoSender();
+  const tz = item.mrTz || {};
+  for (const r of ['a', 'b']) {
+    const email = await mrEmailOf(r === 'a' ? item.ownerMemberId : item.partnerMemberId);
+    if (!email) continue;
+    const me = (r === 'a' ? item.ownerName : item.partnerName) || 'love';
+    const them = (r === 'a' ? item.partnerName : item.ownerName) || 'Your partner';
+    const at = mrAt(date, tz[r] != null ? tz[r] : tz[r === 'a' ? 'b' : 'a']);
+    const msg = {
+      sender, to: [{ email }], tags: ['morning-reveal'],
+      subject: 'Good morning ☀ ' + them + '’s answers are open',
+      htmlContent: '<div style="background:#1a0512;padding:36px 18px;font-family:Georgia,serif;text-align:center">' +
+        '<div style="max-width:440px;margin:0 auto;background:#2a0b1d;border:1px solid #6b3a4c;border-radius:22px;padding:34px 26px;color:#f6e8de">' +
+        '<div style="font-size:42px">☀️</div>' +
+        '<div style="font:700 10px/1 Arial,sans-serif;letter-spacing:3px;color:#e6b98f;text-transform:uppercase;margin-top:12px">Sacred Connection · Morning reveal</div>' +
+        '<h1 style="font-weight:400;font-size:30px;line-height:1.2;margin:14px 0 10px">Good morning, ' + me + '</h1>' +
+        '<p style="font-size:16px;line-height:1.6;color:#e9d3c6;margin:0 0 24px">Last night you both wrote your answers in the Pillow Game. They were sealed while you slept. ' + them + '’s words are waiting for you now ♥</p>' +
+        '<a href="https://app.marmaroph.com/?go=ritual&ritual=sacred-connection" style="display:inline-block;background:#e6b98f;color:#2a0717;text-decoration:none;font:700 15px Arial,sans-serif;padding:15px 30px;border-radius:30px">Open our answers</a>' +
+        '<p style="font:12px Arial,sans-serif;color:#a98a8f;margin-top:26px">Read them together if you can, even on a quick call.</p></div></div>'
+    };
+    if (at.getTime() > Date.now() + 5 * 60000) msg.scheduledAt = at.toISOString();
+    await brevoReq('/smtp/email', 'POST', msg);
+  }
 }

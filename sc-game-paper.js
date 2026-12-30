@@ -94,8 +94,20 @@ function toWrite() {
   clearInterval(pollT); pollT = setInterval(function () { if (document.getElementById('g-write').classList.contains('on')) pullAnswers(); }, 9000);
 }
 function bothIn() { return !!(W && W.a && W.b); }
+/* Morning reveal: when apart and playing "each in our own time", answers are sealed until 7:00 the next morning */
+function mrOn(day) { return !!(G.tm && G.tm.day === day && G.tm.m === 'own'); }
+function mrUnlock(day) { var p = String(day || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2] + 1, 7, 0, 0); }
+function mrLocked(e) { if (!e || !(e.mr || mrOn(e.d))) return false; var u = mrUnlock(e.d); return Date.now() < u.getTime() ? u : false; }
+function mrSealHTML(w, u) {
+  var hrs = Math.max(0, Math.round((u - Date.now()) / 36e5));
+  return '<h4>' + esc(nm(w)) + '</h4><div class="mr-seal"><div class="mr-env">' +
+    '<svg viewBox="0 0 120 84" width="86" height="60"><rect x="4" y="10" width="112" height="70" rx="7" fill="#f3e0cc"/><path d="M4 16 L60 52 L116 16" fill="none" stroke="#c99c78" stroke-width="2"/><path d="M4 14 Q4 10 8 10 L112 10 Q116 10 116 14 L60 50 Z" fill="#ead0b6" stroke="#c99c78" stroke-width="1.5"/><circle cx="60" cy="48" r="12" fill="#a23d5a"/><path d="M60 54s-6-3.6-7.6-7.3c-1.2-2.7.5-5.8 3.4-5.8 1.7 0 2.9 1 3.4 1.9h1.6c.5-.9 1.7-1.9 3.4-1.9 2.9 0 4.6 3.1 3.4 5.8C66 50.4 60 54 60 54z" fill="#f3c1cf"/></svg></div>' +
+    '<b>Sealed until tomorrow, 7:00</b><span>' + esc(nm(w)) + ' answered. Their words open when you wake up' + (hrs > 0 ? ', in about ' + hrs + ' hour' + (hrs === 1 ? '' : 's') : '') + '. You\'ll get an email.</span></div>';
+}
 function slotHTML(w) {
   var n = esc(nm(w)), ans = W[w];
+  var lockU = w === 'b' && ans && bothIn() && mrLocked(W);
+  if (lockU) return mrSealHTML(w, lockU);
   var h = '<h4>' + n + '</h4>';
   if (ans) {
     if (bothIn()) {
@@ -122,7 +134,7 @@ function renderWrite() {
   document.getElementById('slotA').innerHTML = slotHTML('a');
   document.getElementById('slotB').innerHTML = slotHTML('b');
   var tb = document.getElementById('togetherBox');
-  if (bothIn() && W.together) { tb.style.display = 'block'; tb.innerHTML = '<div class="eyebrow" style="color:var(--rose)">For the two of you</div><p class="sub" style="margin-top:8px;text-align:left">' + esc(W.together) + '</p>'; }
+  if (bothIn() && W.together && !mrLocked(W)) { tb.style.display = 'block'; tb.innerHTML = '<div class="eyebrow" style="color:var(--rose)">For the two of you</div><p class="sub" style="margin-top:8px;text-align:left">' + esc(W.together) + '</p>'; }
   else tb.style.display = 'none';
   document.getElementById('wHow').style.display = bothIn() ? 'none' : 'block';
   document.getElementById('wDone').style.display = bothIn() ? 'block' : 'none';
@@ -165,6 +177,7 @@ function analyze(w, payload) {
       q: W.list ? W.list.join(' | ') : W.q };
     if (payload.image) o.image = payload.image; else o.text = payload.text;
     if (payload.stage) o.stage = payload.stage;
+    if (mrOn(W.d)) { o.mr = 1; o.off = new Date().getTimezoneOffset(); try { o.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} W.mr = 1; }
     return scgPost('coupleAnalyze', o);
   }).then(function (j) {
     busy[w] = false;
@@ -189,6 +202,7 @@ function pullAnswers() {
         var w = loc(r.by);
         if (!e[w] || e[w].text !== r.text) { e[w] = { text: r.text, refl: r.reflection || '', flag: r.flag || '' }; changed = true; }
         if (r.together && e.together !== r.together) { e.together = r.together; changed = true; }
+        if (r.mr && !e.mr) { e.mr = 1; changed = true; }
       });
       if (changed) { save(); if (W) { W = findAns(W.id, W.d) || W; renderWrite(); } }
       return j;

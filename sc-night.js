@@ -379,6 +379,15 @@
     '.nt-back.done{opacity:.85}' +
     '.nt-back.cur{animation:ntPulse 2.4s ease-in-out infinite}' +
     '@keyframes ntPulse{0%,100%{box-shadow:0 0 0 3px rgba(230,185,143,.12),0 10px 30px rgba(0,0,0,.3)}50%{box-shadow:0 0 0 6px rgba(230,185,143,.22),0 10px 30px rgba(0,0,0,.3)}}' +
+    '.mr-ban{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(230,185,143,.35);background:rgba(255,255,255,.04);color:#fff;font-family:inherit}' +
+    '.mr-ban.open{cursor:pointer;background:linear-gradient(135deg,#f3d9a4,#e6b98f 45%,#e89ab8);color:#2a0717;border:none;box-shadow:0 10px 30px rgba(243,217,164,.35);animation:mrGlow 2.4s ease-in-out infinite}@keyframes mrGlow{0%,100%{box-shadow:0 10px 26px rgba(243,217,164,.25)}50%{box-shadow:0 10px 38px rgba(243,217,164,.6)}}' +
+    '.mr-ban .mr-ic{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.35)}.mr-ban:not(.open) .mr-ic{background:rgba(230,185,143,.15)}' +
+    '.mr-ban span{flex:1}.mr-ban small{display:block;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.75}.mr-ban b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:500;line-height:1.15}.mr-ban i{display:block;font-style:normal;font-size:10.5px;opacity:.7;margin-top:2px}.mr-ban em{font-style:normal;font-size:20px}' +
+    '.mr-sheet{position:fixed;inset:0;z-index:9000;overflow:auto;background:radial-gradient(circle at 50% 0%,#5a1438,#1a0512 70%);padding:30px 18px 40px;animation:ntUp .4s both}.mr-in{max-width:440px;margin:0 auto}' +
+    '.mr-card{margin-top:14px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(230,185,143,.25);animation:ntUp .6s both}.mr-card .q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:#fff;line-height:1.25}' +
+    '.mr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mr-two div{padding:10px;border-radius:12px;background:rgba(230,185,143,.08);font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.85)}.mr-two .pb{background:rgba(232,154,184,.1)}.mr-two b{display:block;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:#e6b98f;margin-bottom:4px}.mr-two .pb b{color:#e89ab8}' +
+    '.mr-card .tg{margin-top:10px;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.7)}' +
+    '.mr-seal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 10px;border-radius:14px;background:rgba(230,185,143,.08);border:1px dashed rgba(230,185,143,.4)}.mr-seal .mr-env{animation:mrFloat 3.5s ease-in-out infinite}@keyframes mrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.mr-seal b{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:500;color:#fff}.mr-seal span{font-size:11px;line-height:1.5;color:rgba(255,255,255,.6)}' +
     '.nt-mode{margin-top:16px;padding:18px 16px;border-radius:22px;background:radial-gradient(circle at 80% 0%,rgba(232,154,184,.18),rgba(40,10,28,.5));border:1px solid rgba(230,185,143,.3)}' +
     '.nt-mopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;padding:16px;border-radius:18px;border:1px solid rgba(230,185,143,.3);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s;animation:ntUp .5s both}' +
     '.nt-mopt:nth-of-type(2){animation-delay:.08s}.nt-mopt:active{transform:scale(.98)}.nt-mopt:hover{border-color:#e6b98f}' +
@@ -538,12 +547,13 @@
     var finished = G.round && G.round.done;
     if (N.ci && list.length && doneQ === list.length && G.ciLast !== today()) { G.ciLast = today(); G.ciLastAt = Date.now(); save(); }
     var nightNo = G.nights.length + (G.nights.indexOf(today()) < 0 ? 1 : 0);
-    var h = inboxHTML();
+    var h = inboxHTML() + morningHTML();
     var cp = window.SCP ? SCP.couple() : '';
     h += cp ? '<div class="nt-us" onclick="ntUsPhoto()"><img src="' + esc(cp) + '" alt=""><span class="nt-us-ch">Change</span></div>'
       : '<button class="nt-us empty" onclick="ntUsPhoto()"><span class="nt-us-av">' + (window.SCP ? SCP.avatar('a', 46, G.a) + SCP.avatar('b', 46, G.b, 'margin-left:-12px') : '') + '</span><b>Add a photo of you two</b><small>It stays here at the top of your nights, on both phones.</small></button>';
     h += '<div class="nt-h">Tonight, <em>' + esc(G.a) + ' &amp; ' + esc(G.b) + '</em></div>';
     h += '<div style="text-align:center;margin-top:8px"><span class="nt-chip">' + (N.ci ? ic('candle', 14) + 'Weekly check-in' : ic('moon', 14) + 'Night ' + nightNo) + '</span></div>';
+    if (!(G.tm && G.tm.day === today()) && (G.ans || []).some(function (x) { return x.d === today() && x.mr; })) { G.tm = { day: today(), m: 'own' }; save(); }
     var TM = G.tm && G.tm.day === today() ? G.tm.m : '';
     if (!TM && !doneQ && !finished) {
       h += modeChooserHTML(N);
@@ -573,11 +583,34 @@
     h += '<p class="small" style="margin-top:4px">Weekly check-in: <b style="color:var(--gold)">' + (G.ciDay === 'n7' ? 'every 7th night' : G.ciDay !== undefined && G.ciDay !== null ? DAYS[G.ciDay] + 's' : 'not chosen') + '</b> · <a href="#" style="color:var(--gold)" onclick="ntCiChange();return false">change</a> &nbsp;·&nbsp; <a href="#" style="color:var(--rose)" onclick="ntRepair();return false">Rough day? Repair first</a></p>';
     box.innerHTML = h;
   };
+  /* The morning after a "morning reveal" night: a card at the top opens last night's answers */
+  function mrDays() {
+    var out = {}; (G.ans || []).forEach(function (x) { if (x.d < today() && x.d >= daysAgo(3) && (x.mr || (G.tm && G.tm.day === x.d && G.tm.m === 'own')) && bothOf(x)) (out[x.d] = out[x.d] || []).push(x); });
+    return out;
+  }
+  function morningHTML() {
+    var D = mrDays(), days = Object.keys(D).sort().reverse(), h = '';
+    days.forEach(function (d) {
+      var u = mrUnlock(d), open = Date.now() >= u.getTime(), seen = G.mrSeen && G.mrSeen[d];
+      if (open && seen) return;
+      h += '<button class="mr-ban' + (open ? ' open' : '') + '" onclick="' + (open ? 'ntMorning(\'' + d + '\')' : '') + '"><span class="mr-ic">' + ic(open ? 'sun' : 'moon', 26, '#2a0717') + '</span><span><small>' + (open ? 'Good morning' : 'Sealed until 7:00') + '</small><b>' + (open ? 'Last night\'s answers are open ♥' : 'Your answers open at 7:00') + '</b><i>' + D[d].length + ' card' + (D[d].length > 1 ? 's' : '') + ' from ' + new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' }) + ' night</i></span>' + (open ? '<em>→</em>' : '') + '</button>';
+    });
+    return h;
+  }
+  window.ntMorning = function (d) {
+    var L = mrDays()[d] || []; G.mrSeen = G.mrSeen || {}; G.mrSeen[d] = 1; save();
+    var o = document.createElement('div'); o.className = 'mr-sheet';
+    o.innerHTML = '<div class="mr-in"><div class="eyebrow" style="color:var(--gold);text-align:center">Good morning, ' + esc(G.a) + '</div><div class="nt-h" style="font-size:30px">Last night, in your words</div>' +
+      L.map(function (x, i) { return '<div class="mr-card" style="animation-delay:' + (i * .15) + 's"><div class="q">' + esc(x.q) + '</div><div class="mr-two"><div><b>' + esc(G.a) + '</b>' + esc((x.a || {}).text || '') + '</div><div class="pb"><b>' + esc(G.b) + '</b>' + esc((x.b || {}).text || '') + '</div></div>' + (x.together ? '<div class="tg">' + ic('sparkle', 12, '#e6b98f') + ' ' + esc(x.together) + '</div>' : '') + '</div>'; }).join('') +
+      '<button class="btn btn-p" style="margin-top:16px" onclick="this.closest(\'.mr-sheet\').remove();renderTonight()">Start today ♥</button></div>';
+    document.body.appendChild(o);
+    setTimeout(function () { ntBurst(o.querySelector('.nt-h'), ['♥', '✦', '♡', '☀'], 26); }, 300);
+  };
   /* Tonight's setting: together on the pillows, or apart (on a video call, or each in our own time) */
   var MODE = {
     together: { chip: ic('pillows', 14, '#e6b98f') + ' Together tonight', hint: 'Each of you writes on your own phone. When you both answer, the answers open together.' },
     video: { chip: ic('chat', 14, '#e6b98f') + ' Apart · on a video call', hint: 'Talk on video while you play. Both phones show the same card, and answers open together.' },
-    own: { chip: ic('moon', 14, '#e6b98f') + ' Apart · in our own time', hint: 'Answer when it suits you. Each card opens once you have both answered, and you\'ll see a dot when ' + esc(G.b) + ' has answered.' }
+    own: { chip: ic('moon', 14, '#e6b98f') + ' Apart · morning reveal', hint: 'Write tonight on your own phone. Your answers stay sealed and open at 7:00 tomorrow, when you each wake up. You\'ll both get an email.' }
   };
   function modeChooserHTML(N) {
     var ap = G.tmStep === 'apart';
@@ -586,11 +619,11 @@
       '<div class="nt-h" style="font-size:26px;margin-top:6px">' + (ap ? 'How will you play?' : 'Tonight we are...') + '</div>' +
       (ap ?
         '<button class="nt-mopt" onclick="ntMode(\'video\')"><span class="mi">' + ic('chat', 26, '#f3d9a4') + '</span><span><b>On a video call</b><small>Call each other first. Both phones show the same card at the same time, and the answers open together.</small></span></button>' +
-        '<button class="nt-mopt" onclick="ntMode(\'own\')"><span class="mi">' + ic('moon', 26, '#f3d9a4') + '</span><span><b>Each in our own time</b><small>Different time zones or schedules? Answer when it suits you. Each card opens once you have both answered.</small></span></button>' +
+        '<button class="nt-mopt" onclick="ntMode(\'own\')"><span class="mi">' + ic('sun', 26, '#f3d9a4') + '</span><span><b>Morning reveal</b><small>Write tonight, each on your own phone. Your answers stay sealed and open at 7:00 tomorrow, with an email to wake up to.</small></span></button>' +
         '<button class="btn btn-g" style="margin-top:10px;border:none;font-size:10.5px" onclick="G.tmStep=\'\';renderTonight()">Back</button>'
       :
         '<button class="nt-mopt big" onclick="ntMode(\'together\')"><span class="mi">' + ic('pillows', 30, '#f3d9a4') + '</span><span><b>Together</b><small>Side by side on the pillows. Each of you writes on your own phone, then both answers are revealed.</small></span></button>' +
-        '<button class="nt-mopt big" onclick="G.tmStep=\'apart\';renderTonight()"><span class="mi">' + ic('compass', 30, '#f3d9a4') + '</span><span><b>Apart</b><small>Long distance or travelling tonight. Play on a video call, or each in your own time.</small></span></button>') +
+        '<button class="nt-mopt big" onclick="G.tmStep=\'apart\';renderTonight()"><span class="mi">' + ic('compass', 30, '#f3d9a4') + '</span><span><b>Apart</b><small>Long distance or travelling tonight. Play on a video call, or write tonight and open it together in the morning.</small></span></button>') +
       '<p class="small" style="margin-top:12px">' + (N.ci ? 'Tonight is your weekly check-in. ' : '') + 'Your answers are saved for both of you, and your weekly reading is made from them after each check-in.</p></div>';
   }
   window.ntMode = function (m) {
@@ -669,7 +702,9 @@
     document.getElementById('wDone').style.display = 'none';
     var old = document.getElementById('ntNav'); if (old) old.remove();
     var h = '<div id="ntNav">';
-    if (bothOf(W)) {
+    var sealed = bothOf(W) && window.mrLocked && mrLocked(W);
+    if (sealed) h += '<p class="small" style="margin-top:4px">' + ic('moon', 13, '#e6b98f') + ' Both answered. Sealed until 7:00 tomorrow ✦</p>';
+    else if (bothOf(W)) {
       G.rev = G.rev || {};
       if (!G.rev[W.id]) { G.rev[W.id] = 1; G.hearts = (G.hearts || 0) + 1; save(); setTimeout(function () { var a = document.getElementById('slotA'); ntBurst(a || document.body, ['♥', '♥', '✦', '♡'], 22); ntToast('+1 heart · you both answered'); }, 120); }
       var r = (G.react && G.react[W.id]) || [];
@@ -802,7 +837,7 @@
     h += '<div class="nt-sec">' + ic('heart', 14) + 'How you feel, week by week</div>';
     var ms = moodSVG();
     h += ms ? '<div class="scv-card" style="margin:0">' + ms + '</div>' : '<p class="small" style="text-align:left;margin-top:0">Your first weekly check-in starts this chart: each of you rates the week from 1 (distant) to 5 (close).</p>';
-    var reads = (G.ans || []).filter(function (x) { return bothOf(x) && x.together; }).sort(function (x, y) { return x.d < y.d ? 1 : -1; });
+    var reads = (G.ans || []).filter(function (x) { return bothOf(x) && x.together && !(window.mrLocked && mrLocked(x)); }).sort(function (x, y) { return x.d < y.d ? 1 : -1; });
     var ciRead = reads.filter(function (x) { return x.k === 'checkin'; })[0];
     h += '<div class="nt-sec">' + ic('sparkle', 14) + 'Your reading</div>';
     if (!reads.length) h += '<p class="small" style="text-align:left;margin-top:0">After you both answer a question, AI reads the two answers together and writes what you share, where you differ and one small thing to try.</p>';
