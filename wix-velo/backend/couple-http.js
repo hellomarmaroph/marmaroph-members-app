@@ -122,6 +122,7 @@ export async function get_coupleState(request) {
       mine: st[role] || {}, partner: st[other] || {},
       live: (item.live && item.live[other]) || null,
       slug: item.slug || '',
+      nameAt: item.nameAt || {},
       inbox, waiting
     });
   } catch (e) { return reply(serverError, { error: e.message }); }
@@ -160,10 +161,30 @@ export async function post_coupleSync(request) {
     if (incoming.resetAt > (prev.resetAt || 0)) prev = Object.assign({}, prev, { stage: null, mirror: null, lang: null, check: null, ennea: 0 });
     st[role] = rbMerge(prev, incoming, 0, 1);
     item.state = st;
-    if (role === 'a' && side.name) item.ownerName = clean(side.name, 30);
-    if (role === 'b' && side.name) item.partnerName = clean(side.name, 30);
+    // A name chosen on purpose (nameAt) is never overwritten by an older phone still holding the old name
+    const locked = item.nameAt && item.nameAt[role] && item.nameAt[role] > (Number(side.nameAt) || 0);
+    if (!locked && role === 'a' && side.name) item.ownerName = clean(side.name, 30);
+    if (!locked && role === 'b' && side.name) item.partnerName = clean(side.name, 30);
     await wixData.update(CL, item, Q);
     return reply(ok, { ok: true });
+  } catch (e) { return reply(serverError, { error: e.message }); }
+}
+
+// POST coupleName {code, token, name} -> {ok, name, nameAt}. The name this person wants their partner to see.
+export async function post_coupleName(request) {
+  try {
+    const b = await readBody(request);
+    const item = b && await findByCode(b.code);
+    if (!item) return reply(notFound, { error: 'not found' });
+    const role = roleOf(item, b.token);
+    if (!role) return reply(forbidden, { error: 'unauthorized' });
+    const name = clean(b.name, 30);
+    if (!name) return reply(badRequest, { error: 'empty name' });
+    if (role === 'a') item.ownerName = name; else item.partnerName = name;
+    const at = Date.now();
+    item.nameAt = Object.assign({}, item.nameAt || {}, { [role]: at });
+    await wixData.update(CL, item, Q);
+    return reply(ok, { ok: true, name, nameAt: at });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
 
