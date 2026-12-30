@@ -34,7 +34,18 @@ function ensureCouple() {
 function checkJoined() {
   var c = scgCouple(); if (!c) { COUP.joined = false; COUP.checked = true; return Promise.resolve(false); }
   return scgGet('coupleState?code=' + encodeURIComponent(c.code) + '&token=' + encodeURIComponent(c.token))
-    .then(function (j) { COUP.joined = !!j.joined; COUP.checked = true; return COUP.joined; })
+    .then(function (j) {
+      COUP.joined = !!j.joined; COUP.checked = true;
+      /* Names chosen on purpose win over the names this phone had */
+      try {
+        var na = j.nameAt || {}, r = j.role || c.role, o = r === 'a' ? 'b' : 'a';
+        var mine = r === 'a' ? j.ownerName : j.partnerName, theirs = r === 'a' ? j.partnerName : j.ownerName, ch = false;
+        if (na[r] && na[r] > (+localStorage.getItem('sc_name_at') || 0) && mine) { G.a = mine; c.myName = mine; localStorage.setItem('sc_couple', JSON.stringify(c)); localStorage.setItem('sc_name_at', String(na[r])); ch = true; }
+        if (na[o] && theirs && G.b !== theirs) { G.b = theirs; ch = true; }
+        if (ch) save();
+      } catch (e) {}
+      return COUP.joined;
+    })
     .catch(function () { COUP.checked = true; return COUP.joined; });
 }
 /* Can this phone scan for side w? Same phone for both until the partner joins with their own phone. */

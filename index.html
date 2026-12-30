@@ -2973,7 +2973,7 @@ function mmPartnerLinked(code, token, me, owner){
   } catch(e) {}
   try { var sb = document.getElementById('subscribeBanner'); if (sb && !memberData.subscriptionActive) sb.remove(); } catch(e) {}
   try { mmApplyEarlyAccess(); mmPartnerCurrent(); } catch(e) {}
-  mmPartnerWelcome(owner || 'Your partner');
+  mmPartnerWelcome(owner || 'Your partner', { code: code, token: token, me: me });
 }
 function mmHearts(){
   try {
@@ -3007,14 +3007,32 @@ function mmPartnerBox(inner){
   var old = document.getElementById('mmPartnerWelcome'); if (old) old.remove();
   document.body.appendChild(o); return o;
 }
-function mmPartnerWelcome(owner){
+function mmPartnerSaveName(go){
+  var x = window._mmPw || {}, inp = document.getElementById('mmPwName'), n = String(inp && inp.value || '').trim().slice(0, 30);
+  if (!n) { if (inp) { inp.style.borderColor = '#e89ab8'; inp.focus(); } return; }
+  try {
+    var c = JSON.parse(localStorage.getItem('sc_couple') || 'null'); if (c) { c.myName = n; localStorage.setItem('sc_couple', JSON.stringify(c)); }
+    var g = JSON.parse(localStorage.getItem('scg_state') || 'null') || {}; g.a = n; localStorage.setItem('scg_state', JSON.stringify(g));
+    localStorage.setItem('sc_name_at', String(Date.now()));
+  } catch(e) {}
+  if (x.code) fetch(API + '/coupleName', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ code: x.code, token: x.token, name: n }) })
+    .then(function(r){ return r.json(); }).then(function(j){ if (j && j.nameAt) try { localStorage.setItem('sc_name_at', String(j.nameAt)); } catch(e) {} }).catch(function(){});
+  var w = document.getElementById('mmPartnerWelcome'); if (w) w.remove();
+  if (go) selectRitual('sacred-connection');
+}
+function mmPartnerWelcome(owner, link){
+  window._mmPw = link || {};
+  var guess = String((link && link.me) || '').trim(); if (/[0-9@_.]/.test(guess) || guess === 'Me') guess = '';
   var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); };
-  mmPartnerBox('<div style="font-size:40px;animation:mmPwBeat 1.6s ease-in-out infinite">&#128158;</div>'
+  var pwBox = mmPartnerBox('<div style="font-size:40px;animation:mmPwBeat 1.6s ease-in-out infinite">&#128158;</div>'
     + '<div style="font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#e6b98f;font-weight:700;margin-top:8px">You\'re connected</div>'
     + '<div style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:28px;line-height:1.15;margin:8px 0 10px">You &amp; ' + esc(owner) + '</div>'
-    + '<p style="font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.75);margin:0 0 18px">Sacred Connection is open for you, as a gift from ' + esc(owner) + '. Your games, notes and progress now sync together. Feel free to look around the rest of the app too.</p>'
-    + '<button onclick="document.getElementById(\'mmPartnerWelcome\').remove();selectRitual(\'sacred-connection\')" style="width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#f0c9a6,#e6b98f 35%,#c9867a 75%,#a8596a);color:#2a0717;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;cursor:pointer">Open our ritual &#10022;</button>'
-    + '<button onclick="document.getElementById(\'mmPartnerWelcome\').remove()" style="width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.8);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;cursor:pointer">Explore the app first</button>');
+    + '<p style="font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.75);margin:0 0 16px">Sacred Connection is open for you, as a gift from ' + esc(owner) + '. Your games, notes and progress now sync together. Feel free to look around the rest of the app too.</p>'
+    + '<label for="mmPwName" style="display:block;text-align:left;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#e6b98f;font-weight:700;margin:0 0 6px 4px">What name should ' + esc(owner) + ' see?</label>'
+    + '<input id="mmPwName" maxlength="30" autocomplete="given-name" placeholder="Your first name" value="' + esc(guess) + '" style="width:100%;box-sizing:border-box;padding:13px 15px;border-radius:14px;border:1px solid rgba(230,185,143,.4);background:rgba(255,255,255,.07);color:#fff;font-family:Cormorant Garamond,serif;font-size:21px;outline:none;margin-bottom:16px">'
+    + '<button onclick="mmPartnerSaveName(true)" style="width:100%;padding:14px;border-radius:14px;border:none;background:linear-gradient(135deg,#f0c9a6,#e6b98f 35%,#c9867a 75%,#a8596a);color:#2a0717;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px;cursor:pointer">Open our ritual &#10022;</button>'
+    + '<button onclick="mmPartnerSaveName(false)" style="width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.8);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;cursor:pointer">Explore the app first</button>');
+  pwBox.onclick = null;
   setTimeout(mmHearts, 150);
   setTimeout(mmHearts, 1300);
 }
