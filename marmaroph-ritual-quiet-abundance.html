@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="i18n/es-quiet-abundance.js"></script>
 <script src="i18n.js"></script>
+<script src="quiz-data.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Marmaroph — Quiet Abundance Ritual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1703,7 +1704,8 @@ var S={
   buddyActive:ls('qa_buddy')==='1',
   buddyProfile:JSON.parse(ls('qa_bp')||'null'),
   buddyPhotoData:ls('qa_bph')||'',
-  plan:JSON.parse(ls('qa_plan')||'null')
+  plan:JSON.parse(ls('qa_plan')||'null'),
+  money:JSON.parse(ls('qa_money')||'null'),moneyOwn:ls('qa_moneyown')==='1'
 };
 function TOTAL(){return (S.plan&&S.plan.totalDays)||30}
 if(!S.days.length)S.days=new Array(30).fill(false);
@@ -1722,6 +1724,7 @@ function sv(){
   ss('qa_buddy',S.buddyActive?'1':'0');
   ss('qa_bp',JSON.stringify(S.buddyProfile));
   ss('qa_bph',S.buddyPhotoData||'');
+  ss('qa_money',JSON.stringify(S.money||null));ss('qa_moneyown',S.moneyOwn?'1':'0');
 }
 
 /* ── Navigation ── */
@@ -1810,11 +1813,18 @@ var QR_TAGS=['Debt-free','Cushion','Dreams','Freedom'];
 function qProg(step){var p=document.getElementById('qProg');if(!p)return;var k=p.children;
   for(var i=0;i<k.length;i++){var idx=Math.floor(i/2);k[i].classList.toggle('on',i%2===0?idx<step:idx<step-1)}
   p.classList.toggle('hide',step>6)}
-function qa(q,v,el){
+/* "Other" with her own words, on the questions that do not decide her level */
+function qaWords(q){var t=document.querySelector('#qaOt'+q+' textarea');return qA[q]==='other'&&t?t.value.trim():''}
+(function(){[4,5,6].forEach(function(q){var box=document.querySelector('#qs'+q+' .quiz-opts');if(!box||!window.MMQ)return;var o=document.createElement('div');o.className='quiz-opt';o.innerHTML='<div class="quiz-opt-h">'+MMQ.other+'</div><div class="quiz-opt-d">'+MMQ.tell+'</div>';o.onclick=function(){qa(q,'other',o)};box.appendChild(o);
+  var w=document.createElement('div');w.id='qaOt'+q;w.style.display='none';var t=MMQ.textarea('qaTx'+q),b=document.createElement('button');b.type='button';b.className='btn btn-primary';b.style.cssText='width:100%;margin-top:10px';b.textContent=window.MM_LANG==='es'?'Continuar':'Continue';b.disabled=true;b.style.opacity=.5;t.oninput=function(){b.disabled=!t.value.trim();b.style.opacity=b.disabled?.5:1};b.onclick=function(){qa(q,'other',o,true)};w.appendChild(t);w.appendChild(b);box.appendChild(w)});
+  if(window.MMQ)MMQ.note(document.getElementById('quizWrap'))})();
+function qaSave(){if(!window.MMQ)return;var it=[];for(var q=1;q<=6;q++){if(!qA[q])continue;var s=document.querySelector('#qs'+q+' .quiz-opt.sel .quiz-opt-h');it.push({k:'q'+q,q:document.querySelector('#qs'+q+' .quiz-q').textContent.replace(/^\d+\.\s*/,''),c:[qA[q]],a:[s?s.textContent:''],o:qaWords(q)})}
+  MMQ.send('quiet-abundance',it,S.path?'Level '+S.path:'');var c=document.querySelector('#qs-r .mmq-care');if(c)c.remove();if(MMQ.care(it.map(function(i){return i.o}).join('\n')))document.getElementById('qrBox').insertAdjacentHTML('beforebegin',MMQ.careHTML())}
+function qa(q,v,el,go){
   qA[q]=v;
   el.parentNode.querySelectorAll('.quiz-opt').forEach(function(o){o.classList.remove('sel')});
   el.classList.add('sel');
-  var next=(q===1&&v==='debt')?4:q+1;
+  var next=(q===1&&v==='debt')?4:q+1,ob=document.getElementById('qaOt'+q);if(ob){ob.style.display=v==='other'?'block':'none';if(v==='other'&&!go){ob.querySelector('textarea').focus();return}}
   setTimeout(function(){
     document.getElementById('qs'+q).classList.remove('on');
     if(q===6||(q===3&&patternOnly)){showQuizResult()}
@@ -1841,7 +1851,8 @@ function calcPattern(){
   if(sc[qA[4]]!==undefined)sc[qA[4]]+=2;if(sc[qA[5]]!==undefined)sc[qA[5]]+=2;
   var o={silent:'avoid',scarce:'vigil',shown:'status',tight:'vigil',open:null}[qA[6]];if(o)sc[o]+=1;
   if(qA[1]==='debt'){sc.avoid+=.5;sc.worship+=.5}
-  var top=sc[qA[4]]!==undefined?qA[4]:'avoid';Object.keys(sc).forEach(function(k){if(sc[k]>sc[top])top=k});
+  if(sc[qA[4]]===undefined&&sc[qA[5]]===undefined)return null; /* she used her own words for both: we do not label her */
+  var top=sc[qA[4]]!==undefined?qA[4]:qA[5];Object.keys(sc).forEach(function(k){if(sc[k]>sc[top])top=k});
   var tot=0;Object.keys(sc).forEach(function(k){tot+=sc[k]});
   var pct={};Object.keys(sc).forEach(function(k){pct[k]=tot?Math.round(sc[k]/tot*100):0});
   return {key:top,pct:pct,origin:qA[6]||'open'};
@@ -1849,6 +1860,7 @@ function calcPattern(){
 function renderPattern(){
   var box=document.getElementById('qpBox');if(!box)return;
   var m=S.money;
+  if(!m&&S.moneyOwn){box.innerHTML='<div class="qp-k">Your relationship with money</div><div class="qp-d" style="margin-bottom:12px">You answered in your own words, so we won\u2019t put a label on it. Keep what you wrote in mind as you begin. You can answer again whenever you like.</div><button type="button" class="qp-cta" onclick="startPattern()">Answer again \u2726</button>';return}
   if(!m||!MP[m.key]){box.innerHTML='<div class="qp-k">Your relationship with money</div><div class="qp-d" style="margin-bottom:12px">Three more questions reveal your money pattern and where it comes from.</div><button type="button" class="qp-cta" onclick="startPattern()">Discover my money pattern \u2726</button>';return}
   var P=MP[m.key],O=MO[m.origin]||MO.open;if(m.key==='grow'&&m.origin==='open')O={ic:O.ic,t:'A home that spoke about money calmly. You carried that calm with you, and now it becomes growth.'};var names={avoid:'Avoider',worship:'Dreamer',status:'Performer',vigil:'Guardian',grow:'Builder'};
   var bars=['avoid','worship','status','vigil','grow'].map(function(k){return '<div class="qp-bar'+(k===m.key?' me':'')+'"><span>'+names[k]+'</span><div class="tr"><i style="--w:'+Math.max(4,m.pct[k]||0)+'%"></i></div></div>'}).join('');
@@ -1861,11 +1873,11 @@ function startPattern(){patternOnly=true;document.getElementById('qs-r').classLi
   ['4','5','6'].forEach(function(n){document.querySelectorAll('#qs'+n+' .quiz-opt.sel').forEach(function(o){o.classList.remove('sel')})});
   document.getElementById('qs4').classList.add('on');qProg(4)}
 function showQuizResult(){
-  if(qA[4]&&qA[5]&&qA[6]){S.money=calcPattern();sv()}
-  if(patternOnly){patternOnly=false;renderQuizResult(S.path);return}
+  if(qA[4]&&qA[5]&&qA[6]){S.money=calcPattern();S.moneyOwn=!S.money;sv()}
+  if(patternOnly){patternOnly=false;qaSave();renderQuizResult(S.path);return}
   var p=qA[1]==='debt'?'1':(qA[3]==='full'?'3':'2');S.path=p;S.level=+p;sv();setTimeout(function(){renderSpaceCard();refreshBeginLock()},50);
   try{var fl=JSON.parse(localStorage.getItem('ql_v2')||'null');if(fl&&fl.level!==+p){fl.level=+p;localStorage.setItem('ql_v2',JSON.stringify(fl))}}catch(e){}
-  renderQuizResult(p);
+  qaSave();renderQuizResult(p);
   blfLevel=null;renderBeliefs(p);
   renderPlanBox();
   var r=document.getElementById('qs-r');

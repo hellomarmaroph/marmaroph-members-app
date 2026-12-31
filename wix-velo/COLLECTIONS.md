@@ -189,3 +189,8 @@ kind = "sister_invite", code, referrerEmail, friendEmail, friendSubscriptionId, 
 - Coupon `SISTERREWARD`: 100% off one invoice, added to the inviter's subscription.
 - One promotion code per member, `MARMA-XXXXXX` = sister-code.js formula on her subscription email,
   metadata owner_email / owner_customer. New members get theirs from the webhook (onCheckoutCompleted).
+
+## QuizAnswers
+Anonymous answers from every quiz except the couples' ones (`backend/quiz-answers.js`). One row per woman per quiz.
+All permissions Admin only, reading included.
+Fields: `quiz` (public, next-ritual, im-enough, quiet-abundance, mindful-eating, mindful-eating-end, energised-mornings), `day`, `lang`, `again` (Boolean, she had answered this quiz before on this phone), `result`, `otherWords` (what she wrote under Other), `answers` (readable), `codes` (JSON, for counting). All text except `again`.
