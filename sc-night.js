@@ -744,7 +744,28 @@
     if (i >= 0) r.splice(i, 1); else { r.push(k); heart(); var bt = document.querySelector('.nt-react button:nth-child(' + (REACT.findIndex(function (x) { return x[0] === k; }) + 1) + ')'); ntBurst(bt, k === 'laugh' ? ['😂', '✦'] : k === 'love' ? ['♥', '♡'] : k === 'new' ? ['✧', '!'] : ['💬', '✦'], 8); }
     G.react[W.id] = r; save(); renderWrite();
   };
+  /* Typed but not saved yet? Moving on saves it, so no answer is ever lost */
+  window.ntAutoSave = function () {
+    if (!W) return 0; var n = 0;
+    ['a', 'b'].forEach(function (w) {
+      if (W[w] || busy[w]) return;
+      var el = document.getElementById('type_' + w), t = ((el && el.value) || '').trim(), m = typing['m_' + w];
+      if (!t && !m) return;
+      var text = m ? m + '/5 · ' + MOODS[m - 1][1] + (t ? '. ' + t : '') : t;
+      W[w] = { text: text, refl: '', flag: '' }; save(); n++;
+      var card = W;
+      analyze(w, { text: text }).catch(function () { /* kept on the phone; the account backup still has it */ if (!card[w]) card[w] = { text: text, refl: '', flag: '' }; save(); });
+    });
+    if (n) ntToast('Answer saved ✓');
+    return n;
+  };
+  function ntToast(msg) {
+    var t = document.createElement('div'); t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:26px;z-index:9999;padding:10px 18px;border-radius:99px;background:rgba(42,7,23,.92);border:1px solid rgba(230,185,143,.45);color:#f3d9a4;font:600 12px/1 inherit;letter-spacing:.06em;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:ntUp .3s both';
+    document.body.appendChild(t); setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 450); }, 1600);
+  }
   window.ntGo = function (d) {
+    ntAutoSave();
     clearInterval(pollT);
     if (d > 0 && W && bothOf(W) && !(G.counted || {})[W.id]) { G.counted = G.counted || {}; G.counted[W.id] = 1; G.cards++; save(); }
     var n = NI + d;
@@ -753,6 +774,7 @@
     ntOpen(n);
   };
   window.ntSkip = function () {
+    ntAutoSave();
     if (W && !W.a) { G.skip = G.skip || {}; var d = today(); G.skip[d] = G.skip[d] || {}; G.skip[d][W.id] = 1; save(); }
     ntGo(1);
   };
