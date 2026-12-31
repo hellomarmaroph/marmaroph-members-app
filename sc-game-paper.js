@@ -183,7 +183,9 @@ function friendlyErr(e) {
   return 'Couldn\'t read it right now. Check your connection and try again, or type it instead.';
 }
 function analyze(w, payload) {
+  var card = W; /* the card this answer belongs to, even if they move on before the reply comes back */
   return ensureCouple().then(function (c) {
+    var W = card;
     var o = { code: c.code, token: c.token, as: srv(w), name: nm(w), partnerName: nm(other(w)), date: W.d, cardId: W.id, deck: W.k,
       q: W.list ? W.list.join(' | ') : W.q };
     if (payload.image) o.image = payload.image; else o.text = payload.text;
@@ -191,10 +193,12 @@ function analyze(w, payload) {
     if (mrOn(W.d)) { o.mr = 1; o.off = new Date().getTimezoneOffset(); try { o.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} W.mr = 1; }
     return scgPost('coupleAnalyze', o);
   }).then(function (j) {
-    busy[w] = false;
-    W[w] = { text: j.text || payload.text || '', refl: j.reflection || '', flag: j.flag || '' };
-    if (j.together) W.together = j.together;
-    save(); renderWrite();
+    if (W === card) busy[w] = false;
+    card[w] = { text: j.text || payload.text || '', refl: j.reflection || '', flag: j.flag || '' };
+    if (j.together) card.together = j.together;
+    save();
+    if (W !== card) return;
+    renderWrite();
     if (bothIn()) { var el = document.getElementById('slotA'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 }

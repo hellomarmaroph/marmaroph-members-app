@@ -413,5 +413,9 @@
     if (e.data.type === 'scStage') setTimeout(function () { try { homeCard(); s4Strip(); } catch (x) {} }, 200);
   });
   try { homeCard(); } catch (e) {}
-  window.cpfRefresh = function () { homeCard(); s4Strip(); };
+  window.cpfRefresh = function () { homeCard(); s4Strip(); mapCard(); };
+
+  function mapCard() { if (window.SCMAP) SCMAP.card('scMapHome'); }
+  window.addEventListener('storage', function (e) { if (e.key === 'sc_dg' || e.key === 'scg_state') { try { mapCard(); } catch (x) {} } });
+  try { mapCard(); } catch (e) {}
 })();
