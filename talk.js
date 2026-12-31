@@ -6,7 +6,7 @@
   var ES = window.MM_LANG === 'es';
   function L(en, es) { return ES ? es : en; }
   function H(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  var TOPICS = [['alone', L('Feeling alone', 'Me siento sola')], ['lost', L('Feeling lost', 'Me siento perdida')], ['love', L('Love', 'Amor')], ['family', L('Family', 'Familia')], ['money', L('Money', 'Dinero')], ['work', L('Work', 'Trabajo')], ['body', L('My body', 'Mi cuerpo')], ['unsure', L("I don't know", 'No sé')], ['mine', L('My stories', 'Mis historias')]];
+  var TOPICS = [['alone', L('Feeling alone', 'Me siento sola')], ['lost', L('Feeling lost', 'Me siento perdida')], ['love', L('Love', 'Amor')], ['family', L('Family', 'Familia')], ['money', L('Money', 'Dinero')], ['work', L('Work', 'Trabajo')], ['body', L('My body', 'Mi cuerpo')], ['unsure', L("I don't know", 'No sé')], ['else', L('Something else', 'Otra cosa')], ['mine', L('My chats', 'Mis chats')]];
   var NAME = {}; TOPICS.forEach(function (t) { NAME[t[0]] = t[1]; });
   var NEEDS = [['listen', L('Just listen', 'Solo escúchame')], ['advice', L('Give me advice', 'Dame un consejo')], ['company', L('Keep me company', 'Acompáñame')]];
   var WANT = { listen: L('She wants to be heard', 'Quiere que la escuchen'), advice: L('She would love advice', 'Le gustaría un consejo'), company: L('She would love company', 'Le gustaría compañía') };
@@ -14,8 +14,7 @@
   function age(a) { return a ? L('In her ' + a, 'De ' + parseInt(a, 10) + ' y tantos') : L('A sister', 'Una hermana'); }
   var CARE = /suicid|kill(ing)? myself|end(ing)? my life|want to die|wanna die|better off dead|don.?t want to (live|be here|be alive|wake up)|hurt(ing)? myself|self.?harm|cut(ting)? myself|overdose|he (hits|hit|beats|beat|chokes|choked) me|afraid (of him|he will)|quitarme la vida|matarme|quiero morir|no quiero (vivir|despertar|seguir viviendo)|hacerme da[nñ]o|cortarme|me (pega|golpea|peg[oó]|golpe[oó])|le tengo miedo/i;
   var CONTACT = /https?:\/\/|www\.|[^\s@]+@[^\s@]+\.[a-z]{2,}|(?:\+?\d[\s().-]*){8,}|(^|\s)@[a-z0-9_.]{3,}/i;
-  var SEEN = 'mm_talk_seen';
-  var S = { view: '', topic: '', list: [], i: 0, draft: { text: '', topic: '', need: 'listen', age: '' }, house: null, back: 'house' }, root = null, seq = 0;
+  var S = { view: '', topic: '', list: [], i: 0, draft: { text: '', title: '', topic: '', need: 'listen', age: '' }, house: null, back: 'house' }, root = null, seq = 0;
 
   function mid() { return (typeof memberData !== 'undefined' && memberData && memberData.memberId) || ''; }
   function isPartner() { try { return (JSON.parse(localStorage.getItem('sc_couple') || '{}') || {}).role === 'b'; } catch (e) { return false; } }
@@ -131,11 +130,58 @@
 .sis .cm-tabs.tk4 .cm-glide{width:calc((100% - 8px)/4)}\
 .sis .cm-tabs.tk4{max-width:400px}.sis .cm-tabs.tk4 .cm-tab-btn{font-size:11.5px;letter-spacing:0}\
 .cm-tabs.tk4[data-on=talk] .cm-glide{transform:translateX(100%)}.cm-tabs.tk4[data-on=circles] .cm-glide{transform:translateX(200%)}.cm-tabs.tk4[data-on=celebrations] .cm-glide{transform:translateX(300%)}\
-@media (max-height:740px){.tk-bg img{bottom:-120px}.tk-h{font-size:13px}.tk-head{padding-top:calc(env(safe-area-inset-top,0px) + 58px)}.tk-head h2{font-size:33px}.tk-sky{top:calc(env(safe-area-inset-top,0px) + 176px);height:calc(100% - 390px)}.tk-h .hp{width:54px;height:51px}.tk-foot{padding-top:24px}.tk-mid{top:calc(env(safe-area-inset-top,0px) + 100px);bottom:214px}.tk-glass{padding-top:48px}.tk-glass .in{max-height:calc(100vh - 420px)}}\
+.tk-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}\
+.tk-three button{min-height:78px;padding:9px 4px;border:0;border-radius:26px;background:var(--e);color:#fffaf0;font-size:14px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 18px 30px -16px rgba(4,65,71,.8),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .2s}\
+.tk-three button:active{transform:scale(.96)}.tk-three svg{color:#f3d48e;width:25px;height:25px}\
+.tk input.tk-name{display:block;width:100%;height:54px;margin:10px 0 0;padding:0 20px;border-radius:27px;border:1px solid rgba(176,122,69,.45);background:#fff;color:#0c3338;font:500 16px var(--fb,Montserrat,sans-serif);outline:0}\
+.tk input.tk-name:focus{border-color:#b07a45;box-shadow:0 0 0 4px rgba(243,212,142,.35)}\
+.tk-chat{display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(247,241,234,.9),rgba(247,241,234,.72) 60%,rgba(247,241,234,.93))}\
+.tk-ch{flex:none;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 12px 10px}\
+.tk-ch .tk-x{position:static;flex:none}\
+.tk-ch>svg{width:38px;height:36px;flex:none;filter:drop-shadow(0 4px 8px var(--d))}\
+.tk-ch div{flex:1;min-width:0;font-family:var(--fh);font-style:italic;font-weight:500;font-size:24px;line-height:1.05;color:#0c3338}\
+.tk-ch small{display:block;margin-top:3px;font:500 13px/1.2 var(--fb);color:#3d5558}\
+.tk-log{flex:1;min-height:0;overflow-y:auto;padding:8px 16px 14px;display:flex;flex-direction:column;gap:10px}\
+.tk-log:before{content:"";flex:1}\
+.tk-quote{align-self:center;max-width:92%;margin:0 0 8px;padding:16px 20px;border-radius:26px;border:1px solid #fff;background:radial-gradient(110% 90% at 50% 0,var(--cs),transparent 80%),#fffdf9;text-align:center;font-family:var(--fh);font-style:italic;font-weight:500;font-size:20px;line-height:1.28;color:#0c3338;box-shadow:0 18px 34px -24px rgba(90,66,34,.8)}\
+.tk-m{max-width:80%;padding:13px 17px;border-radius:24px 24px 24px 7px;background:#fffdf9;box-shadow:0 12px 24px -18px rgba(90,66,34,.9);font-size:16px;line-height:1.45;color:#0c3338;align-self:flex-start;overflow-wrap:anywhere;animation:tkRise .5s cubic-bezier(.2,.7,.2,1) both}\
+.tk-m.me{align-self:flex-end;border-radius:24px 24px 7px 24px;background:var(--e);color:#fffaf0}\
+.tk-v{display:flex;align-items:center;gap:12px;min-width:196px}\
+.tk-v button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--g);color:#03292d;display:flex;align-items:center;justify-content:center;padding:0}\
+.tk-v .w{flex:1;height:28px;display:flex;align-items:center;gap:2px}\
+.tk-v .w i{flex:1;max-width:4px;border-radius:2px;background:currentColor;opacity:.4}\
+.tk-v .w i.p{opacity:1}\
+.tk-v time{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}\
+.tk-inv{align-self:center;width:100%;max-width:310px;padding:20px 18px 18px;border-radius:28px;border:1px solid #fff;background:radial-gradient(100% 90% at 10% 0,rgba(190,222,238,.75),transparent),radial-gradient(100% 90% at 95% 0,rgba(248,212,205,.8),transparent),#fffdf9;text-align:center;font-size:14px;line-height:1.5;color:#3d5558;box-shadow:0 20px 40px -26px rgba(90,66,34,.9);animation:tkRise .5s both}\
+.tk-inv b{display:block;margin-bottom:4px;font:italic 500 25px/1.1 var(--fh);color:#0c3338}\
+.tk-inv .tk-gold{margin-top:14px;min-height:54px}\
+.tk-typing{align-self:flex-start;display:flex;gap:5px;padding:16px 18px;border-radius:24px 24px 24px 7px;background:#fffdf9}\
+.tk-typing i{width:8px;height:8px;border-radius:50%;background:#b98a4c;animation:tkTy 1.2s ease-in-out infinite}.tk-typing i:nth-child(2){animation-delay:.18s}.tk-typing i:nth-child(3){animation-delay:.36s}\
+@keyframes tkTy{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-6px);opacity:1}}\
+.tk-bar{flex:none;padding:8px 12px calc(env(safe-area-inset-bottom,0px) + 14px)}\
+.tk-bar .r{display:flex;align-items:flex-end;gap:8px}\
+.tk-bar textarea{flex:1;min-width:0;width:auto;margin:0;height:54px;max-height:130px;padding:15px 20px;border-radius:27px;font:500 16px/1.45 var(--fb,Montserrat,sans-serif);background:#fffdf9}\
+.tk-rb{flex:none;width:54px;height:54px;border:0;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--e);color:#f3d48e;box-shadow:0 12px 22px -12px rgba(4,65,71,.9)}\
+.tk-rb.l{background:linear-gradient(145deg,#fdf9f4,#ece3d8);color:#0a4a50;border:1px solid #fff}\
+.tk-rec{flex:1;display:flex;align-items:center;gap:12px;height:54px;padding:0 18px;border-radius:27px;background:#fffdf9;font-size:15px;font-weight:600;color:#0c3338;font-variant-numeric:tabular-nums;overflow:hidden}\
+.tk-rec u{width:11px;height:11px;border-radius:50%;background:#c4405a;animation:tkTy 1.3s infinite;text-decoration:none;flex:none}\
+.tk-rec .w{flex:1;height:30px;display:flex;align-items:center;gap:3px;color:#b07a45}.tk-rec .w i{flex:1;max-width:4px;border-radius:2px;background:currentColor;height:4px;transition:height .12s}\
+.tk-call{position:absolute;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 54px) 24px calc(env(safe-area-inset-bottom,0px) + 30px);background:radial-gradient(80% 44% at 12% 10%,rgba(190,222,238,.95),transparent),radial-gradient(80% 44% at 95% 34%,rgba(248,206,205,.95),transparent),radial-gradient(90% 40% at 50% 100%,rgba(243,212,142,.7),transparent),#f6eee5;animation:tkIn .6s both}\
+@keyframes tkIn{from{opacity:0}}\
+.tk-call p{margin:10px 0 0;font-size:15px;line-height:1.5;color:#3d5558}\
+.tk-call .big{position:relative;width:220px;height:206px;animation:tkBeat 4.2s ease-in-out infinite}.tk-call .big svg{width:100%;height:100%}\
+.tk-call .you{position:absolute;right:20px;top:calc(env(safe-area-inset-top,0px) + 200px);width:92px;height:124px;border-radius:24px;border:2px solid #fff;background:linear-gradient(160deg,#0a6b72,#044147);color:#fffaf0;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 34px -16px rgba(4,65,71,.9);padding:8px}\
+.tk-call .c{display:flex;gap:14px}.tk-call .c button{width:84px;min-height:84px;border:1px solid #fff;border-radius:28px;background:rgba(255,253,249,.92);color:#0c3338;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 14px 28px -18px rgba(90,66,34,.9)}\
+.tk-call .c button[aria-pressed=true]{background:var(--e);color:#fffaf0}.tk-call .c .end{background:#a83248;color:#fff;border-color:#a83248}\
+.tk-th{display:flex;align-items:center;gap:13px;width:100%;padding:14px 16px;margin-top:10px;border:1px solid #fff;border-radius:26px;background:#fffdf9;box-shadow:0 14px 30px -24px rgba(90,66,34,.9);text-align:left;color:#0c3338}\
+.tk-th svg{width:42px;height:40px;flex:none}.tk-th span{flex:1;min-width:0}.tk-th b{display:block;font-size:15px}.tk-th small{display:block;margin-top:3px;font-size:14px;color:#4b6366;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
+.tk-th u{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--g);color:#03292d;font-size:13px;font-weight:600;line-height:24px;text-align:center;text-decoration:none}\
+.tk,.tk-in{overflow:hidden;overflow:clip}.tk-s:not(.tk-chat){overflow-x:clip}\
+@media (max-height:740px){.tk-three button{min-height:64px}.tk-bg img{bottom:-120px}.tk-h{font-size:13px}.tk-head{padding-top:calc(env(safe-area-inset-top,0px) + 58px)}.tk-head h2{font-size:33px}.tk-sky{top:calc(env(safe-area-inset-top,0px) + 176px);height:calc(100% - 390px)}.tk-h .hp{width:54px;height:51px}.tk-foot{padding-top:24px}.tk-mid{top:calc(env(safe-area-inset-top,0px) + 100px);bottom:214px}.tk-glass{padding-top:48px}.tk-glass .in{max-height:calc(100vh - 420px)}}\
 @media (prefers-reduced-motion:reduce){.tk *,.tk *:after,.tk-pill *,.tk-card *{animation:none !important;transition:none !important}}';
 
   // the same glossy heart as the ritual planets: white, soft, deep; ivory paper relief when nobody has written yet
-  var COL = { alone: ['#4f9fb0', '#c6ebee'], lost: ['#7b5bc4', '#c9adf2'], love: ['#c4577a', '#f6bccd'], family: ['#c9684c', '#f9cfb4'], money: ['#b07a45', '#f3d48e'], work: ['#2f86a8', '#a8dcef'], body: ['#2a8f62', '#a6e8c2'], unsure: ['#8fa3a8', '#eef3f2'], mine: ['#b07a45', '#f3d48e'] };
+  var COL = { alone: ['#4f9fb0', '#c6ebee'], lost: ['#7b5bc4', '#c9adf2'], love: ['#c4577a', '#f6bccd'], family: ['#c9684c', '#f9cfb4'], money: ['#b07a45', '#f3d48e'], work: ['#2f86a8', '#a8dcef'], body: ['#2a8f62', '#a6e8c2'], unsure: ['#8fa3a8', '#eef3f2'], 'else': ['#6fa9d2', '#f8cfdf'], mine: ['#b07a45', '#f3d48e'] };
   var HP = 'M50 88C24 68 7 51 7 31 7 17 17 8 29 8c9 0 17 5 21 13 4-8 12-13 21-13 12 0 22 9 22 23 0 20-17 37-43 57Z', uid = 0;
   function heart(t, on, extra) {
     var c = COL[t], id = 'tkg' + (++uid);
@@ -144,26 +190,27 @@
       : '<defs><radialGradient id="' + id + '" cx=".32" cy=".26" r=".86"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[0] + '"/></radialGradient></defs><path d="' + HP + '" fill="url(#' + id + ')"/><path d="M16 33c0-9 6-16 14-17" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>') + '</svg>';
   }
 
-  var ICO = { x: '<path d="M6 6l12 12M18 6L6 18"/>', b: '<path d="M15 5l-7 7 7 7"/>', n: '<path d="M9 5l7 7-7 7"/>', m: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', p: '<path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500 4 20Z"/>' };
+  var ICO = { t: '<path d="M4 5.500h16v11H10l-4.500 3.500v-3.500H4Z"/>', v: '<rect x="9" y="2.500" width="6" height="11.500" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500"/>', c: '<rect x="2.500" y="6" width="13" height="12" rx="3"/><path d="M15.500 10.500l6-3v9l-6-3Z"/>', s: '<path d="M12 19V5M6 11l6-6 6 6"/>', d: '<path d="M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13"/>', play: '<path d="M8 5.500v13l11-6.500Z" fill="currentColor"/>', stop: '<path d="M8 6v12M16 6v12" stroke-width="3"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', b: '<path d="M15 5l-7 7 7 7"/>', n: '<path d="M9 5l7 7-7 7"/>', m: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>', p: '<path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500 4 20Z"/>' };
   function ico(k) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[k] + '</svg>'; }
   function $(s) { return root.querySelector(s); }
   function btn(cls, act, label, extra) { return '<button type="button" class="' + cls + '" data-a="' + act + '"' + (extra || '') + '>' + label + '</button>'; }
 
   function build() {
     root = document.createElement('div'); root.className = 'tk'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', L('Talk to a sister', 'Habla con una hermana'));
-    var P = [[18, 7], [50, 0], [82, 7], [34, 35], [66, 35], [83, 64], [50, 69], [17, 64]];
-    var hs = TOPICS.slice(0, 8).map(function (t, i) { return '<button type="button" class="tk-h" data-a="room" data-t="' + t[0] + '" style="left:' + P[i][0] + '%;top:' + (P[i][1] + 9) + '%;--c:' + COL[t[0]][1] + ';--d:' + COL[t[0]][0] + '99"></button>'; }).join('');
+    var P = [[18, 7], [50, 0], [82, 7], [18, 38], [50, 32], [82, 38], [18, 69], [50, 64], [82, 69]];
+    var hs = TOPICS.slice(0, 9).map(function (t, i) { return '<button type="button" class="tk-h" data-a="room" data-t="' + t[0] + '" style="left:' + P[i][0] + '%;top:' + (P[i][1] + 9) + '%;--c:' + COL[t[0]][1] + ';--d:' + COL[t[0]][0] + '99"></button>'; }).join('');
     root.innerHTML = '<div class="tk-in"><div class="tk-bg"><img src="img/talk-sisters.jpg" alt=""><canvas aria-hidden="true"></canvas></div>'
-      + '<section class="tk-s" data-v="house"><div class="tk-head"><h2>' + L('Talk to a sister', 'Habla con una hermana') + '</h2><p>' + L('Real women, any hour.<br>What is it about today?', 'Mujeres reales, a cualquier hora.<br>¿De qué se trata hoy?') + '</p></div>'
+      + '<section class="tk-s" data-v="house"><div class="tk-head"><h2>' + L('Talk to a sister', 'Habla con una hermana') + '</h2><p>' + L('Real women, any hour.<br>Talk about anything.', 'Mujeres reales, a cualquier hora.<br>Habla de lo que quieras.') + '</p></div>'
       + '<div class="tk-sky">' + hs + '</div>'
-      + btn('tk-x', 'close', ico('x'), ' aria-label="' + L('Close', 'Cerrar') + '"') + '<button type="button" class="tk-mine" data-a="room" data-t="mine"></button>'
-      + '<div class="tk-foot">' + btn('tk-gold', 'write', ico('p') + L('Write how I feel', 'Escribir cómo me siento')) + btn('tk-quiet', 'help', L('Urgent help or therapy', 'Ayuda urgente o terapia')) + '</div></section>'
+      + btn('tk-x', 'close', ico('x'), ' aria-label="' + L('Close', 'Cerrar') + '"') + '<button type="button" class="tk-mine" data-a="chats"></button>'
+      + '<div class="tk-foot">' + btn('tk-gold', 'write', ico('p') + L("Say what's on my mind", 'Decir lo que pienso')) + btn('tk-quiet', 'help', L('Urgent help or therapy', 'Ayuda urgente o terapia')) + '</div></section>'
       + '<section class="tk-s" data-v="room">' + btn('tk-x', 'house', ico('b'), ' aria-label="' + L('Back', 'Volver') + '"') + '<div class="tk-top"></div><div class="tk-more"></div><div class="tk-mid" aria-live="polite"></div><div class="tk-acts"></div></section>'
+      + '<section class="tk-s tk-chat" data-v="chat"></section>'
       + '<div class="tk-sheet"><div class="tk-paper"></div></div></div>';
     document.body.appendChild(root);
     root.addEventListener('click', click);
-    root.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if ($('.tk-sheet').classList.contains('on')) sheet(null); else if (S.view === 'room') show('house'); else close(); } });
-    window.addEventListener('popstate', function () { if (!root.classList.contains('on')) return; if ($('.tk-sheet').classList.contains('on')) { keep(); sheet(null); mark(); } else if (S.view === 'room') { show('house'); mark(); } else close(true); });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if ($('.tk-sheet').classList.contains('on')) sheet(null); else if (S.view === 'chat') leaveChat(); else if (S.view === 'room') show('house'); else close(); } });
+    window.addEventListener('popstate', function () { if (!root.classList.contains('on')) return; if ($('.tk-sheet').classList.contains('on')) { keep(); sheet(null); mark(); } else if ($('.tk-call')) { endCall(); mark(); } else if (S.view === 'chat') { leaveChat(); mark(); } else if (S.view === 'room') { show('house'); mark(); } else close(true); });
   }
   // a slow sphere of golden light behind the hearts
   function sky() {
@@ -193,19 +240,18 @@
     setTimeout(function () { var x = $('.tk-s.on .tk-x'); if (x) x.focus({ preventScroll: true }); }, 60);
   }
   function mark() { try { history.pushState({ tk: 1 }, ''); } catch (e) {} }
-  function close(fromBack) { keep(); sheet(null); root.classList.remove('on'); document.body.style.overflow = ''; if (!fromBack && history.state && history.state.tk) history.back(); }
+  function close(fromBack) { keep(); stopRec(true); stopPlay(); endCall(); clearInterval(C.poll); sheet(null); root.classList.remove('on'); document.body.style.overflow = ''; if (!fromBack && history.state && history.state.tk) history.back(); }
 
   function paintHouse(fresh) {
-    var d = S.house || { lit: {} }, unseen = Math.max(0, (d.answers || 0) - seen());
+    var d = S.house || { lit: {} }, unseen = (d.unread || 0);
     root.querySelectorAll('.tk-h').forEach(function (w) {
       var t = w.getAttribute('data-t'), on = (d.lit[t] || 0) > 0, key = on + (fresh === t ? '!' : '');
       if (w.getAttribute('data-on') !== key) { w.innerHTML = heart(t, on) + H(NAME[t]); w.setAttribute('data-on', key); }
       w.className = 'tk-h' + (on ? ' lit' : '') + (fresh === t ? ' new' : '');
       w.setAttribute('aria-label', NAME[t] + '. ' + (on ? L('There are stories here', 'Hay historias aquí') : L('No one has written here yet', 'Todavía nadie ha escrito aquí')));
     });
-    $('.tk-mine').innerHTML = NAME.mine + (unseen ? '<u aria-label="' + L('New answers', 'Respuestas nuevas') + '">' + unseen + '</u>' : '');
+    $('.tk-mine').innerHTML = NAME.mine + (unseen ? '<u aria-label="' + L('New messages', 'Mensajes nuevos') + '">' + unseen + '</u>' : '');
   }
-  function seen() { try { return +localStorage.getItem(SEEN + mid()) || 0; } catch (e) { return 0; } }
   function loadHouse(fresh) {
     paintHouse(fresh);
     return get(TK_API + '/talkHouse' + q()).then(function (d) { S.house = d; paintHouse(fresh); pill(); }).catch(function (e) { if (e.code === 'locked') locked(); else oops(function () { loadHouse(fresh); }); });
@@ -221,7 +267,6 @@
     $('.tk-top').textContent = NAME[t]; $('.tk-mid').innerHTML = ''; $('.tk-more').innerHTML = ''; $('.tk-acts').innerHTML = '';
     var n = ++seq;
     setTimeout(function () { if (n === seq && root.classList.contains('on')) show('room'); }, fly ? 760 : 0);
-    if (t === 'mine') { try { localStorage.setItem(SEEN + mid(), (S.house && S.house.answers) || 0); } catch (e) {} pill(); }
     return get(TK_API + '/talkStories' + q() + '&topic=' + t).then(function (d) { if (n !== seq) return; S.list = d.stories; paintStory(); }).catch(function (e) { if (n !== seq) return; if (e.code === 'locked') locked(); else oops(function () { enter(t); }); });
   }
   function paintStory() {
@@ -230,17 +275,16 @@
     if (!s) {
       var none = !S.list.length;
       box.innerHTML = glass(S.topic, !none) + '<p class="tk-say" style="font-size:33px">' + (none ? (mine ? L("You haven't written yet.", 'Todavía no has escrito.') : L('This heart is waiting for its first story.', 'Este corazón espera su primera historia.')) : L("That's everyone for now.", 'Eso es todo por ahora.')) + '</p><p class="tk-who">' + (none ? L('Your line could be the one that helps the next woman write hers.', 'Tu frase puede ayudar a la próxima mujer a escribir la suya.') : L('Would you like to share yours too?', '¿Quieres compartir la tuya también?')) + '</p></div></div></div>';
-      acts.innerHTML = btn('tk-gold', 'write', ico('p') + L('Write how I feel', 'Escribir cómo me siento')) + (none ? '' : btn('tk-quiet', 'first', L('Read them again', 'Leerlas otra vez')));
+      acts.innerHTML = btn('tk-gold', 'write', ico('p') + L("Say what's on my mind", 'Decir lo que pienso')) + (none ? '' : btn('tk-quiet', 'first', L('Read them again', 'Leerlas otra vez')));
       return;
     }
     var len = s.text.length, z = len < 60 ? 35 : len < 120 ? 30 : len < 220 ? 25 : len < 380 ? 22 : 20;
-    var who = s.mine ? L('You wrote this', 'Tú escribiste esto') + ' · ' + NAME[s.topic] : age(s.age) + '<br>' + (WANT[s.need] || '');
+    var who = s.mine ? L('You wrote this', 'Tú escribiste esto') + ' · ' + NAME[s.topic] : (s.title ? H(s.title) + '<br>' : '') + age(s.age) + ' · ' + (WANT[s.need] || '');
     box.innerHTML = glass(s.topic, true) + '<p class="tk-say" style="font-size:' + z + 'px">' + H(s.text) + '</p><p class="tk-who">' + who + '</p></div></div></div>';
-    var reads = s.replies ? (s.replies === 1 ? L('Read 1 answer', 'Leer 1 respuesta') : L('Read ' + s.replies + ' answers', 'Leer ' + s.replies + ' respuestas')) : '';
     if (S.list.length) box.querySelector('.tk-glass').insertAdjacentHTML('beforeend', '<div class="tk-nav"><button type="button" data-a="prev" aria-label="' + L('Previous', 'Anterior') + '"' + (S.i ? '' : ' disabled') + '>' + ico('b') + '</button><span>' + (S.i + 1) + ' ' + L('of', 'de') + ' ' + S.list.length + '</span><button type="button" data-a="next" aria-label="' + L('Next', 'Siguiente') + '">' + ico('n') + '</button></div>');
     acts.innerHTML = ''
-      + (s.mine ? btn('tk-gold', 'answers', reads || L('No answers yet', 'Aún no hay respuestas'))
-        : btn('tk-gold', 'answers', ico('p') + L('Write to her', 'Escríbele')) + btn('tk-line' + (s.been ? ' on' : ''), 'been', L("I've been there", 'Yo también pasé por eso'), ' aria-pressed="' + !!s.been + '"') + (reads ? btn('tk-quiet', 'answers', reads) : ''));
+      + (s.mine ? btn('tk-gold', 'chats', L('Open my chats', 'Abrir mis chats'))
+        : '<div class="tk-three">' + btn('', 'text', ico('t') + L('Text', 'Texto')) + btn('', 'voice', ico('v') + L('Voice note', 'Nota de voz')) + btn('', 'video', ico('c') + L('Video call', 'Videollamada')) + '</div>' + btn('tk-line' + (s.been ? ' on' : ''), 'been', L("I've been there", 'Yo también pasé por eso'), ' aria-pressed="' + !!s.been + '"'));
   }
   function glass(t, on) { return '<div class="tk-glass" style="--c:' + COL[t][1] + ';--d:' + COL[t][0] + '99;--cs:' + COL[t][1] + 'b3">' + heart(t, on).replace('class="hp"', 'class="top"') + '<div class="in"><div>'; }
   function been() {
@@ -251,33 +295,110 @@
   function paintStoryActs(s) { var b = $('.tk-acts [data-a=been]'); if (b && S.list[S.i] === s) { b.classList.toggle('on', s.been); b.setAttribute('aria-pressed', s.been); } }
   function toast(t) { var e = $('.tk-toast'); if (!e) { e = document.createElement('div'); e.className = 'tk-toast'; e.setAttribute('role', 'status'); $('.tk-in').appendChild(e); } e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on'); }, 4200); }
 
-  function answers() {
-    var s = S.list[S.i];
-    sheet(X_() + '<h2>' + (s.mine ? L('Your answers', 'Tus respuestas') : L('Write to her', 'Escríbele')) + '</h2><p class="tk-note">' + L('Opening...', 'Abriendo...') + '</p>', true);
-    get(TK_API + '/talkStory' + q() + '&id=' + encodeURIComponent(s.id)).then(function (d) {
-      if (!d.story) { toast(why({ code: 'gone' })); sheet(null); return; }
-      var r = d.replies, st = d.story;
-      s.replies = r.length;
-      var bc = st.beenCount ? '<p class="tk-note">' + (st.beenCount === 1 ? L("1 sister has been there too.", '1 hermana también pasó por eso.') : L(st.beenCount + ' sisters have been there too.', st.beenCount + ' hermanas también pasaron por eso.')) + '</p>' : '';
-      sheet(X_() + '<h2>' + (s.mine ? L('Your answers', 'Tus respuestas') : L('Write to her', 'Escríbele')) + '</h2>' + bc
-        + '<div style="flex:1;overflow-y:auto;margin-top:10px">' + (r.length ? r.map(function (x) { return '<div class="tk-rep"><div class="t">' + H(x.text) + '</div><div class="w"><span>' + (x.mine ? L('You', 'Tú') : x.author ? L('She wrote back', 'Ella respondió') : age(x.age)) + '</span>' + btn('tk-quiet', x.mine ? 'del' : 'rep', x.mine ? L('Delete', 'Borrar') : L('Report', 'Reportar'), ' data-id="' + H(x.id) + '"') + '</div></div>'; }).join('')
-          : '<p class="tk-note" style="padding:22px 10px">' + (s.mine ? L("No one has answered yet. We'll show it on Home when a sister does.", 'Nadie ha respondido todavía. Te avisaremos en el inicio cuando una hermana lo haga.') : L("Be the first. You don't need the perfect words, just yours.", 'Sé la primera. No necesitas las palabras perfectas, solo las tuyas.')) + '</p>') + '</div>'
-        + (s.mine && !r.length ? '' : '<textarea rows="3" maxlength="600" aria-label="' + L('Your message', 'Tu mensaje') + '" placeholder="' + (s.mine ? L('Write back...', 'Responde...') : s.need === 'listen' ? L("I hear you. I've been there when...", 'Te escucho. Yo lo viví cuando...') : L('What helped me was...', 'Lo que a mí me ayudó fue...')) + '"></textarea><p class="tk-err" role="alert"></p><div style="height:14px"></div>' + btn('tk-gold', 'reply', L('Send', 'Enviar'))), true);
-    }).catch(function (e) { if (e.code === 'locked') locked(); else oops(answers); });
+  // ── one to one: text, voice notes, video ──
+  var C = { id: '', with: null, rec: null, au: null, poll: 0, from: 'house' }, MAX = 120;
+  function clock(n) { n = Math.max(0, Math.round(n)); return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }
+  function chats() {
+    sheet(X_() + '<h2>' + NAME.mine + '</h2><p class="tk-note">' + L('Opening...', 'Abriendo...') + '</p>', true);
+    get(TK_API + '/talkMine' + q()).then(function (d) {
+      if (S.house) { S.house.unread = 0; d.chats.forEach(function (c) { S.house.unread += c.unread; }); paintHouse(); pill(); }
+      sheet(X_() + '<h2>' + NAME.mine + '</h2>' + (d.chats.length ? d.chats.map(function (c) { return btn('tk-th', 'chat', heart(c.topic, true) + '<span><b>' + age(c.age) + '</b><small>' + H(c.kind === 'voice' ? L('Voice note', 'Nota de voz') : c.kind === 'video' ? L('Video call', 'Videollamada') : c.last) + '</small></span>' + (c.unread ? '<u>' + c.unread + '</u>' : ''), ' data-id="' + H(c.id) + '"'); }).join('') : '<p class="tk-note" style="padding:20px 10px">' + L('Your conversations will be here.', 'Aquí estarán tus conversaciones.') + '</p>')
+        + (d.stories.length ? '<p class="tk-q">' + L('What I shared', 'Lo que compartí') + '</p>' + d.stories.map(function (s) { return '<div class="tk-rep"><div class="t">' + H(s.text) + '</div><div class="w"><span>' + H(s.title || NAME[s.topic]) + (s.beenCount ? ' · ' + (s.beenCount === 1 ? L('1 has been there', '1 también lo vivió') : L(s.beenCount + ' have been there', s.beenCount + ' también lo vivieron')) : '') + '</span>' + btn('tk-quiet', 'del', L('Delete', 'Borrar'), ' data-id="' + H(s.id) + '"') + '</div></div>'; }).join('') : ''), true);
+    }).catch(function (e) { if (e.code === 'locked') locked(); else oops(chats); });
   }
-  function reply(b) {
-    var s = S.list[S.i], ta = $('.tk-paper textarea'), t = ta.value.trim(), er = $('.tk-err'); er.textContent = '';
-    if (t.length < 2) { ta.focus(); return; } if (CONTACT.test(t)) { er.textContent = why({ code: 'contact' }); return; }
-    b.disabled = true;
-    post(TK_API + '/talkShare', { storyId: s.id, text: t, age: S.draft.age }).then(function () { if (CARE.test(t)) help(true); else answers(); }).catch(function (e) { b.disabled = false; if (e.code === 'locked') locked(); else er.textContent = why(e); });
+  // how: '' to read, or text | voice | video when she comes from a story
+  function chat(id, story, how) {
+    C.from = S.view === 'room' ? 'room' : 'house'; C.id = id || ''; C.story = story ? story.id : ''; C.with = story || {}; C.n = -1;
+    sheet(null); paintChat({ topic: (story || {}).topic || 'else', age: (story || {}).age, quote: (story || {}).text, messages: [] }, true); show('chat');
+    pull().then(function () { if (how === 'voice') startRec(); else if (how === 'video') askVideo(); else if (how === 'text') { var t = $('.tk-bar textarea'); if (t) t.focus(); } });
+    clearInterval(C.poll); C.poll = setInterval(function () { if (S.view === 'chat' && !document.hidden) pull(true); }, 5000);
   }
+  function pull(quiet) {
+    return get(TK_API + '/talkChat' + q() + (C.id ? '&id=' + encodeURIComponent(C.id) : '&story=' + encodeURIComponent(C.story))).then(function (d) { C.id = d.id || C.id; paintChat(d); }).catch(function (e) { if (quiet) return; if (e.code === 'locked') locked(); else if (e.code === 'gone') { toast(why(e)); leaveChat(); } else oops(function () { pull(); }); });
+  }
+  function leaveChat() { stopRec(true); stopPlay(); endCall(); clearInterval(C.poll); show(C.from); }
+  function bars(seed, n) { var h = ''; for (var i = 0; i < n; i++) h += '<i style="height:' + (22 + Math.abs(Math.sin(seed * 1.7 + i * 1.9)) * 74) + '%"></i>'; return h; }
+  function paintChat(d, fresh) {
+    var box = $('.tk-chat'); C.d = d;
+    if (fresh || !$('.tk-log')) {
+      box.style.setProperty('--d', COL[d.topic][0] + '99'); box.style.setProperty('--cs', COL[d.topic][1] + 'b3');
+      box.innerHTML = '<div class="tk-ch">' + btn('tk-x', 'leave', ico('b'), ' aria-label="' + L('Back', 'Volver') + '"') + heart(d.topic, true) + '<div>' + age(d.age) + '<small></small></div>' + btn('tk-x', 'video', ico('c'), ' aria-label="' + L('Video call', 'Videollamada') + '"') + btn('tk-x', 'chatmore', ico('m'), ' aria-label="' + L('Report or end this chat', 'Reportar o terminar este chat') + '"') + '</div><div class="tk-log" role="log"></div><div class="tk-bar"></div>'; bar();
+    }
+    $('.tk-ch small').textContent = d.title || NAME[d.topic];
+    var key = d.messages.length + '|' + !!d.typing + '|' + d.messages.map(function (m) { return m.state || ''; }).join('');
+    if (key === C.n && !fresh) return; C.n = key;
+    var log = $('.tk-log'), n = 0;
+    log.innerHTML = (d.quote ? '<div class="tk-quote">' + H(d.quote) + '</div>' : '') + d.messages.map(function (m, i) {
+      if (m.kind === 'video') return '<div class="tk-inv"><b>' + (m.state === 'yes' ? L('You both said yes', 'Las dos dijeron que sí') : m.state === 'no' ? L('Not right now', 'Ahora no') : m.mine ? L('Invitation sent', 'Invitación enviada') : L('She would love to see you', 'Le gustaría verte')) + '</b>' + (m.state === 'yes' ? L('Your camera starts off. Turn it on when you feel ready.', 'Tu cámara empieza apagada. Enciéndela cuando quieras.') + btn('tk-gold', 'join', ico('c') + L('Join the call', 'Entrar a la llamada')) : m.state === 'no' ? L('Keep talking here for as long as you like.', 'Sigan hablando aquí todo lo que quieran.') : m.mine ? L('The call opens when she says yes too.', 'La llamada se abre cuando ella también diga que sí.') : btn('tk-gold', 'videoyes', L('Yes, let’s talk', 'Sí, hablemos'), ' data-id="' + H(m.id) + '"') + btn('tk-quiet', 'videono', L('Not right now', 'Ahora no'), ' data-id="' + H(m.id) + '"')) + '</div>';
+      return '<div class="tk-m' + (m.mine ? ' me' : '') + '"' + (i < d.messages.length - 1 ? ' style="animation:none"' : '') + '>' + (m.kind === 'voice' ? '<div class="tk-v">' + btn('', 'play', ico('play'), ' data-id="' + H(m.id) + '" aria-label="' + L('Play voice note', 'Escuchar nota de voz') + '"') + '<div class="w" aria-hidden="true">' + bars(++n, 24) + '</div><time>' + clock(m.secs) + '</time></div>' : H(m.text)) + '</div>';
+    }).join('') + (d.typing ? '<div class="tk-typing" role="status" aria-label="' + L('She is writing', 'Está escribiendo') + '"><i></i><i></i><i></i></div>' : ''); log.scrollTop = log.scrollHeight;
+  }
+  function bar() {
+    $('.tk-bar').innerHTML = '<p class="tk-err" role="alert" style="margin:0 8px 8px"></p><div class="r">' + btn('tk-rb l', 'rec', ico('v'), ' aria-label="' + L('Record a voice note', 'Grabar una nota de voz') + '"') + '<textarea rows="1" maxlength="600" aria-label="' + L('Your message', 'Tu mensaje') + '" placeholder="' + L('Write to her...', 'Escríbele...') + '"></textarea>' + btn('tk-rb', 'send', ico('s'), ' aria-label="' + L('Send', 'Enviar') + '"') + '</div>';
+    var t = $('.tk-bar textarea'); t.oninput = function () { t.style.height = '54px'; t.style.height = Math.min(130, t.scrollHeight + 2) + 'px'; };
+  }
+  function sendMsg(m, b) {
+    if (b) b.disabled = true; m.id = C.id; m.story = C.story; m.age = S.draft.age;
+    return post(TK_API + '/talkSend', m).then(function (d) { C.id = d.id || C.id; return pull(true); });
+  }
+  function sendText(b) {
+    var t = $('.tk-bar textarea'), v = t.value.trim(), er = $('.tk-bar .tk-err'); er.textContent = ''; if (!v) { t.focus(); return; }
+    if (CONTACT.test(v)) { er.textContent = why({ code: 'contact' }); return; }
+    sendMsg({ kind: 'text', text: v }, b).then(function () { t.value = ''; t.style.height = '54px'; b.disabled = false; t.focus(); if (CARE.test(v)) help(true); }).catch(function (e) { b.disabled = false; if (e.code === 'locked') locked(); else er.textContent = why(e); });
+  }
+  // voice notes
+  function startRec() {
+    stopPlay(); var er = $('.tk-bar .tk-err'); er.textContent = '';
+    var no = function (e) { if (window.mmTalkDemo) return recUi(null, null); er.textContent = e && e.name === 'NotAllowedError' ? L('To record, allow the microphone for this app in your phone settings. You can also write.', 'Para grabar, permite el micrófono para esta app en los ajustes del teléfono. También puedes escribir.') : L("Voice notes don't work on this phone yet. You can write instead.", 'Las notas de voz aún no funcionan en este teléfono. Puedes escribir.'); };
+    if (!navigator.mediaDevices || !window.MediaRecorder) return no();
+    var token = C.want = {}; navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+      if (C.want !== token || S.view !== 'chat') { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+      var type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0], mr = new MediaRecorder(st, type ? { mimeType: type, audioBitsPerSecond: 32000 } : {}); recUi(st, mr);
+    }).catch(no);
+  }
+  function recUi(st, mr) {
+    var r = C.rec = { st: st, mr: mr, parts: [], t0: Date.now() }, an = null, buf = null;
+    if (mr) { mr.ondataavailable = function (e) { if (e.data.size) r.parts.push(e.data); }; mr.start(400); try { r.ac = new (window.AudioContext || window.webkitAudioContext)(); an = r.ac.createAnalyser(); an.fftSize = 64; r.ac.createMediaStreamSource(st).connect(an); buf = new Uint8Array(an.frequencyBinCount); } catch (e) { an = null; } }
+    $('.tk-bar').innerHTML = '<p class="tk-err" role="alert" style="margin:0 8px 8px"></p><div class="r">' + btn('tk-rb l', 'recdrop', ico('d'), ' aria-label="' + L('Delete the recording', 'Borrar la grabación') + '"') + '<div class="tk-rec"><u></u><span>0:00</span><div class="w" aria-hidden="true">' + Array(22).join('<i></i>') + '</div></div>' + btn('tk-rb', 'recsend', ico('s'), ' aria-label="' + L('Send voice note', 'Enviar nota de voz') + '"') + '</div>';
+    r.tick = setInterval(function () {
+      var n = (Date.now() - r.t0) / 1000, w = $('.tk-rec .w'); if (!w) return; $('.tk-rec span').textContent = clock(n);
+      var lv = .2 + Math.abs(Math.sin(n * 5)) * .6; if (an) { an.getByteFrequencyData(buf); lv = Math.max.apply(null, buf) / 255; }
+      var f = document.createElement('i'); f.style.height = Math.max(4, lv * 30) + 'px'; w.appendChild(f); w.firstChild.remove(); if (n >= MAX) sendRec();
+    }, 110);
+  }
+  function stopRec(drop) { C.want = null; var r = C.rec; if (!r) return null; C.rec = null; clearInterval(r.tick); r.secs = (Date.now() - r.t0) / 1000; if (r.mr && r.mr.state !== 'inactive') r.mr.stop(); if (r.ac) r.ac.close(); if (r.st) setTimeout(function () { r.st.getTracks().forEach(function (t) { t.stop(); }); }, 60); if (drop && $('.tk-bar')) bar(); return r; }
+  function sendRec() {
+    if (!C.rec) return; if (Date.now() - C.rec.t0 < 900) { stopRec(true); $('.tk-bar .tk-err').textContent = L('That was very short. Tap the microphone, speak, then send.', 'Fue muy corta. Toca el micrófono, habla y luego envía.'); return; }
+    var r = stopRec(), go = function (data) { bar(); var tryIt = function () { sendMsg({ kind: 'voice', secs: Math.round(r.secs), audio: data }).catch(function (e) { if (e.code === 'locked') return locked(); $('.tk-bar .tk-err').innerHTML = L("It wasn't sent.", 'No se envió.') + ' ' + btn('tk-quiet', 'retry', L('Try again', 'Intentar de nuevo')); C.retry = tryIt; }); }; tryIt(); };
+    if (!r.mr) return go('');
+    setTimeout(function () { var f = new FileReader(); f.onload = function () { go(f.result); }; f.readAsDataURL(new Blob(r.parts, { type: r.mr.mimeType || 'audio/mp4' })); }, 220);
+  }
+  function stopPlay() { if (!C.au) return; C.au.a && C.au.a.pause(); clearInterval(C.au.t); if (C.au.b) C.au.b.innerHTML = ico('play'); C.au.w && C.au.w.forEach(function (i) { i.classList.remove('p'); }); C.au = null; }
+  function play(b, id) {
+    var same = C.au && C.au.id === id; stopPlay(); if (same) return;
+    var m = C.d.messages.filter(function (x) { return x.id === id; })[0]; if (!m) return;
+    var a = m.audio ? new Audio(m.audio) : null, w = [].slice.call(b.parentNode.querySelectorAll('.w i')), t0 = Date.now(), au = C.au = { id: id, b: b, w: w, a: a }; b.innerHTML = ico('stop');
+    if (a) a.play().catch(function () { if (C.au === au) { stopPlay(); toast(L("This voice note didn't play. Please try again.", 'La nota de voz no se reprodujo. Inténtalo de nuevo.')); } });
+    au.t = setInterval(function () { var f = a ? (a.currentTime / (m.secs || 1)) : (Date.now() - t0) / 1000 / (m.secs || 1); w.forEach(function (i, k) { i.classList.toggle('p', k / w.length <= f); }); if (a ? a.ended : f >= 1) stopPlay(); }, 90);
+  }
+  // video: only when both say yes
+  function askVideo() { sheet(X_() + '<h2>' + L('Invite her to a video call', 'Invítala a una videollamada') + '</h2><p style="text-align:center">' + L('It opens only if she says yes too. You both start with the camera off, and no phone numbers are shared.', 'Se abre solo si ella también dice que sí. Las dos empiezan con la cámara apagada y no se comparten teléfonos.') + '</p><p class="tk-err" role="alert"></p><div style="height:18px"></div>' + btn('tk-gold', 'invite', ico('c') + L('Send the invitation', 'Enviar la invitación')) + '<div style="text-align:center">' + btn('tk-quiet', 'shut', L('Not now', 'Ahora no')) + '</div>'); }
+  function answerVideo(id, yes, b) { b.disabled = true; post(TK_API + '/talkVideo', { id: C.id, message: id, yes: yes }).then(function () { return pull(true); }).catch(function (e) { b.disabled = false; toast(why(e)); }); }
+  function join() {
+    stopPlay(); if (!window.mmTalkDemo) return;
+    var c = document.createElement('div'); c.className = 'tk-call'; c.style.setProperty('--d', COL[C.d.topic][0] + '99');
+    c.innerHTML = '<div><h2>' + age(C.d.age) + '</h2><p>' + L('Preview of the call. No camera or microphone is on.', 'Vista previa de la llamada. No hay cámara ni micrófono encendidos.') + '</p></div><div class="big">' + heart(C.d.topic, true) + '</div><div class="you">' + L('Your camera is off', 'Tu cámara está apagada') + '</div><div class="c">' + btn('', 'tog', ico('v') + L('Mute', 'Silencio'), ' aria-pressed="false"') + btn('', 'tog', ico('c') + L('Camera', 'Cámara'), ' aria-pressed="false" data-cam="1"') + btn('end', 'endcall', ico('x') + L('Leave', 'Salir')) + '</div>';
+    $('.tk-in').appendChild(c);
+  }
+  function endCall() { var c = root && $('.tk-call'); if (c) c.remove(); }
+  function chatMore() { sheet(X_() + '<h2>' + L('This conversation', 'Esta conversación') + '</h2><div style="height:16px"></div><div style="display:grid;gap:10px">' + btn('tk-line', 'rep', L('Report', 'Reportar'), ' data-id="' + H(C.id) + '"') + btn('tk-line', 'endchat', L('End this chat', 'Terminar este chat')) + btn('tk-line', 'help', L('Urgent help or therapy', 'Ayuda urgente o terapia')) + '</div><p class="tk-note" style="margin-top:14px">' + L("If you end it, neither of you can write anymore. She won't get a notice.", 'Si lo terminas, ninguna podrá escribir más. Ella no recibirá un aviso.') + '</p>'); }
 
   function keep() { var ta = root && $('.tk-paper textarea[data-d]'); if (ta) S.draft.text = ta.value; }
   function write() {
     if (S.view === 'room' && S.topic !== 'mine') S.draft.topic = S.topic;
-    var st = [L('I feel alone even though...', 'Me siento sola aunque...'), L("I don't know what to do about...", 'No sé qué hacer con...'), L('Today was hard because...', 'Hoy fue difícil porque...')];
-    sheet(X_() + '<h2>' + L('How do you feel?', '¿Cómo te sientes?') + '</h2><p class="tk-note">' + L('One line is enough. It never shows your name or photo.', 'Una frase basta. Nunca muestra tu nombre ni tu foto.') + '</p>'
-      + '<textarea data-d rows="6" maxlength="600" style="flex:1;min-height:152px" aria-label="' + L('How do you feel?', '¿Cómo te sientes?') + '" placeholder="' + L('Right now...', 'Ahora mismo...') + '">' + H(S.draft.text) + '</textarea>'
+    var st = [L('I feel alone even though...', 'Me siento sola aunque...'), L("I don't know what to do about...", 'No sé qué hacer con...'), L('I have good news and no one to tell...', 'Tengo buenas noticias y a nadie a quien contarle...')];
+    sheet(X_() + '<h2>' + L("What's on your mind?", '¿Qué tienes en mente?') + '</h2><p class="tk-note">' + L('Big, small, good or bad. It never shows your name or photo.', 'Grande, pequeño, bueno o malo. Nunca muestra tu nombre ni tu foto.') + '</p>'
+      + '<textarea data-d rows="6" maxlength="600" style="flex:1;min-height:152px" aria-label="' + L("What's on your mind?", '¿Qué tienes en mente?') + '" placeholder="' + L('Anything at all...', 'Lo que quieras...') + '">' + H(S.draft.text) + '</textarea>'
       + '<p class="tk-q">' + L('Need a beginning?', '¿Te ayudo a empezar?') + '</p><div class="tk-pick">' + st.map(function (x) { return btn('', 'start', x); }).join('') + '</div><p class="tk-err" role="alert"></p><div style="height:16px"></div>' + btn('tk-gold', 'next2', L('Continue', 'Continuar')), true);
   }
   function step2(force) {
@@ -286,17 +407,17 @@
     if (CONTACT.test(S.draft.text)) { er.textContent = why({ code: 'contact' }); return; }
     if (!force && CARE.test(S.draft.text)) { help(true, true); return; }
     var pick = function (k, arr) { return '<div class="tk-pick">' + arr.map(function (x) { return btn('', 'pick', x[1], ' data-k="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (S.draft[k] === x[0]) + '"'); }).join('') + '</div>'; };
-    sheet(X_() + '<h2>' + L('Almost there', 'Ya casi') + '</h2><p class="tk-q">' + L('Where do you feel it most?', '¿Dónde lo sientes más?') + '</p>' + pick('topic', TOPICS.slice(0, 8).map(function (t) { return [t[0], heart(t[0], true) + t[1]]; }))
+    sheet(X_() + '<h2>' + L('Almost there', 'Ya casi') + '</h2><p class="tk-q">' + L('What is it about?', '¿De qué se trata?') + '</p>' + pick('topic', TOPICS.slice(0, 9).map(function (t) { return [t[0], heart(t[0], true) + t[1]]; })) + '<input class="tk-name" maxlength="40" ' + (S.draft.topic === 'else' ? '' : 'hidden ') + 'aria-label="' + L('Name your topic', 'Ponle nombre a tu tema') + '" placeholder="' + L('Name it, if you like', 'Ponle nombre, si quieres') + '" value="' + H(S.draft.title) + '">'
       + '<p class="tk-q">' + L('What would help you?', '¿Qué te ayudaría?') + '</p>' + pick('need', NEEDS)
       + '<p class="tk-q">' + L('Your age, if you like', 'Tu edad, si quieres') + '</p>' + pick('age', AGES.map(function (a) { return [a, ES ? parseInt(a, 10) + '+' : a]; }))
       + '<p class="tk-note" style="margin-top:18px">' + L('Women in the Club can read it. You can delete it anytime. Only the Marmaroph team can see who wrote it, to keep everyone safe.', 'Lo pueden leer las mujeres del Club. Puedes borrarlo cuando quieras. Solo el equipo de Marmaroph puede ver quién lo escribió, para cuidar de todas.') + '</p><p class="tk-err" role="alert"></p><div style="height:14px"></div>'
       + btn('tk-gold', 'share', L('Share with my sisters', 'Compartir con mis hermanas')) + '<div style="text-align:center">' + btn('tk-quiet', 'write2', L('Change my words', 'Cambiar mis palabras')) + '</div>');
   }
   function share(b) {
-    var er = $('.tk-err'); if (!S.draft.topic) { er.textContent = L('Choose where you feel it most. "I don\'t know" is a good answer too.', 'Elige dónde lo sientes más. "No sé" también es una buena respuesta.'); return; }
+    var er = $('.tk-err'); var nm = $('.tk-name'); S.draft.title = nm ? nm.value.trim() : ''; if (CONTACT.test(S.draft.title)) { er.textContent = why({ code: 'contact' }); return; } if (!S.draft.topic) S.draft.topic = 'else';
     b.disabled = true; er.textContent = ''; var t = S.draft.topic;
-    post(TK_API + '/talkShare', { text: S.draft.text, topic: t, need: S.draft.need, age: S.draft.age }).then(function () {
-      S.draft.text = ''; S.draft.topic = ''; sheet(null); seq++;
+    post(TK_API + '/talkShare', { text: S.draft.text, title: t === 'else' ? S.draft.title : '', topic: t, need: S.draft.need, age: S.draft.age }).then(function () {
+      S.draft.text = ''; S.draft.title = ''; S.draft.topic = ''; sheet(null); seq++;
       if (S.house) { S.house.lit[t] = (S.house.lit[t] || 0) + 1; S.house.mine = (S.house.mine || 0) + 1; }
       S.view = 'house'; root.querySelectorAll('.tk-s').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-v') === 'house'); }); $('.tk-s[data-v=house]').classList.remove('go'); $('.tk-bg img').style.setProperty('--dy', '0'); loadHouse(t);
       toast(L('Your heart is glowing. A sister will see it.', 'Tu corazón está brillando. Una hermana lo verá.'));
@@ -317,7 +438,7 @@
     var R = [['worried', L("I'm worried about her", 'Me preocupa ella')], ['unkind', L("It's unkind", 'Es hiriente')], ['selling', L("It's selling something", 'Está vendiendo algo')], ['private', L('It shares something private', 'Comparte algo privado')], ['other', L('Something else', 'Otra cosa')]];
     sheet(X_() + '<h2>' + L("What's wrong?", '¿Qué pasa?') + '</h2><p class="tk-note">' + L("She won't know it was you. You won't see it again, and Marmaroph will check it.", 'Ella no sabrá que fuiste tú. No lo verás de nuevo y Marmaroph lo revisará.') + '</p><div style="height:14px"></div><div style="display:grid;gap:10px">' + R.map(function (x) { return btn('tk-line', 'sendrep', x[1], ' data-id="' + H(id) + '" data-v="' + x[0] + '"'); }).join('') + '</div><p class="tk-err" role="alert"></p>');
   }
-  function del(id, story) { sheet(X_() + '<h2>' + L('Delete it for good?', '¿Borrarlo para siempre?') + '</h2><p style="text-align:center">' + (story ? L('Your story and its answers will be gone.', 'Tu historia y sus respuestas desaparecerán.') : L('Your message will be gone.', 'Tu mensaje desaparecerá.')) + '</p><p class="tk-err" role="alert"></p><div style="height:16px"></div><div style="display:grid;gap:10px">' + btn('tk-gold', 'delyes', L('Yes, delete it', 'Sí, borrarlo'), ' data-id="' + H(id) + '" data-s="' + (story ? 1 : '') + '"') + btn('tk-line', 'shut', L('Keep it', 'Conservarlo')) + '</div>'); }
+  function del(id, story) { sheet(X_() + '<h2>' + L('Delete it for good?', '¿Borrarlo para siempre?') + '</h2><p style="text-align:center">' + (story ? L('Your story will be gone. Your chats stay until you end them.', 'Tu historia desaparecerá. Tus chats siguen hasta que los termines.') : L('Your message will be gone.', 'Tu mensaje desaparecerá.')) + '</p><p class="tk-err" role="alert"></p><div style="height:16px"></div><div style="display:grid;gap:10px">' + btn('tk-gold', 'delyes', L('Yes, delete it', 'Sí, borrarlo'), ' data-id="' + H(id) + '" data-s="' + (story ? 1 : '') + '"') + btn('tk-line', 'shut', L('Keep it', 'Conservarlo')) + '</div>'); }
   function drop(id) { var k = S.list.findIndex(function (x) { return x.id === id; }); if (k < 0) return false; S.list.splice(k, 1); S.i = Math.min(S.i, Math.max(0, S.list.length - 1)); sheet(null); paintStory(); return true; }
 
   function click(e) {
@@ -329,20 +450,28 @@
     else if (a === 'club') { close(); if (typeof navigate === 'function') navigate('rituals'); }
     else if (a === 'again') { sheet(null); if (again) again(); }
     else if (a === 'prev') { S.i--; paintStory(); } else if (a === 'next') { S.i++; paintStory(); } else if (a === 'first') { S.i = 0; paintStory(); }
-    else if (a === 'been') been(); else if (a === 'answers') answers(); else if (a === 'reply') reply(b);
+    else if (a === 'been') been(); 
+    else if (a === 'chats') chats(); else if (a === 'chat') chat(id); else if (a === 'text' || a === 'voice') chat('', S.list[S.i], a);
+    else if (a === 'video') { if (S.view === 'chat') askVideo(); else chat('', S.list[S.i], 'video'); }
+    else if (a === 'leave') leaveChat(); else if (a === 'send') sendText(b); else if (a === 'rec') startRec(); else if (a === 'recdrop') stopRec(true); else if (a === 'recsend') sendRec();
+    else if (a === 'retry') { $('.tk-bar .tk-err').textContent = ''; C.retry && C.retry(); } else if (a === 'play') play(b, id);
+    else if (a === 'invite') { b.disabled = true; sendMsg({ kind: 'video' }).then(function () { sheet(null); }).catch(function (e) { b.disabled = false; if (e.code === 'locked') locked(); else er.textContent = why(e); }); }
+    else if (a === 'videoyes' || a === 'videono') answerVideo(id, a === 'videoyes', b); else if (a === 'join') join(); else if (a === 'endcall') endCall();
+    else if (a === 'tog') { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (b.getAttribute('data-cam')) $('.tk-call .you').textContent = on ? L('You would be here', 'Aquí estarías tú') : L('Your camera is off', 'Tu cámara está apagada'); }
+    else if (a === 'chatmore') chatMore(); else if (a === 'endchat') { b.disabled = true; post(TK_API + '/talkEnd', { id: C.id }).then(function () { sheet(null); leaveChat(); toast(L('The chat has ended.', 'El chat terminó.')); }).catch(function () { b.disabled = false; toast(L("It didn't work. Please try again.", 'No funcionó. Inténtalo de nuevo.')); }); }
     else if (a === 'start') { var ta = $('.tk-paper textarea'); ta.value = b.textContent.replace(/\.\.\.$/, ' '); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
     else if (a === 'next2') step2(); else if (a === 'force') step2(true);
-    else if (a === 'pick') { var k = b.getAttribute('data-k'), v = b.getAttribute('data-v'); S.draft[k] = S.draft[k] === v && k === 'age' ? '' : v; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === S.draft[k]); }); }
+    else if (a === 'pick') { var k = b.getAttribute('data-k'), v = b.getAttribute('data-v'); S.draft[k] = S.draft[k] === v && k === 'age' ? '' : v; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === S.draft[k]); }); if (k === 'topic') { var n = $('.tk-name'); n.hidden = v !== 'else'; if (v === 'else') n.focus(); } }
     else if (a === 'share') share(b);
     else if (a === 'more') { var s = S.list[S.i]; if (s.mine) del(s.id, true); else report(s.id); }
-    else if (a === 'rep') report(id); else if (a === 'del') del(id, false);
-    else if (a === 'sendrep') { var worried = b.getAttribute('data-v') === 'worried'; b.disabled = true; post(TK_API + '/talkMark', { id: id, kind: 'report', reason: b.getAttribute('data-v') }).then(function () { toast(worried ? L("Thank you for caring. We'll check on her story.", 'Gracias por cuidarla. Revisaremos su historia.') : L('Thank you. We will check it.', 'Gracias. Lo revisaremos.')); if (!drop(id)) answers(); }).catch(function () { b.disabled = false; er.textContent = L("It wasn't sent. Please try again.", 'No se envió. Inténtalo de nuevo.'); }); }
-    else if (a === 'delyes') { b.disabled = true; post(TK_API + '/talkDelete', { id: id }).then(function () { if (!drop(id)) answers(); }).catch(function () { b.disabled = false; er.textContent = L("It wasn't deleted. Please try again.", 'No se borró. Inténtalo de nuevo.'); }); }
+    else if (a === 'rep') report(id); else if (a === 'del') del(id, true);
+    else if (a === 'sendrep') { var worried = b.getAttribute('data-v') === 'worried'; b.disabled = true; post(TK_API + '/talkMark', { id: id, kind: 'report', reason: b.getAttribute('data-v') }).then(function () { toast(worried ? L("Thank you for caring. We'll check on her story.", 'Gracias por cuidarla. Revisaremos su historia.') : L('Thank you. We will check it.', 'Gracias. Lo revisaremos.')); if (S.view === 'chat') { sheet(null); leaveChat(); } else drop(id); }).catch(function () { b.disabled = false; er.textContent = L("It wasn't sent. Please try again.", 'No se envió. Inténtalo de nuevo.'); }); }
+    else if (a === 'delyes') { b.disabled = true; post(TK_API + '/talkDelete', { id: id }).then(function () { if (!drop(id)) chats(); }).catch(function () { b.disabled = false; er.textContent = L("It wasn't deleted. Please try again.", 'No se borró. Inténtalo de nuevo.'); }); }
   }
 
   function pill() {
-    var p = document.getElementById('tkPill'); if (!p) return; var n = S.house ? Math.max(0, (S.house.answers || 0) - seen()) : 0;
-    p.lastChild.textContent = n ? (n === 1 ? L('A sister answered you', 'Una hermana te respondió') : L(n + ' new answers for you', n + ' respuestas para ti')) : L('Need to talk?', '¿Necesitas hablar?');
+    var p = document.getElementById('tkPill'); if (!p) return; var n = S.house ? S.house.unread || 0 : 0;
+    p.lastChild.textContent = n ? (n === 1 ? L('A sister wrote to you', 'Una hermana te escribió') : L(n + ' new messages', n + ' mensajes nuevos')) : L('Need to talk?', '¿Necesitas hablar?');
   }
   function doors() {
     if (isPartner()) return; // a partner who joined for Sacred Connection doesn't see the women's space
