@@ -5248,7 +5248,7 @@ function uploadAvatar(input){
   reader.readAsDataURL(file);
 }
 
-function doLogout(){try{localStorage.removeItem('marmaroph_member');localStorage.removeItem('marmaroph_dashboard');}catch(e){}if(isInIframe){postToParent({type:'logout'});}else{window.location.reload();}}
+function doLogout(){try{if(window.mmTalk&&mmTalk.leave)mmTalk.leave();}catch(e){}try{localStorage.removeItem('marmaroph_member');localStorage.removeItem('marmaroph_dashboard');}catch(e){}if(isInIframe){postToParent({type:'logout'});}else{window.location.reload();}}
 
 function saveProfile(){var btn=document.getElementById('profileSaveBtn');btn.textContent='Saving...';fetch(API+'/updateProfile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({memberId:memberData.memberId,firstName:document.getElementById('profileFirst').value,lastName:document.getElementById('profileLast').value,phone:document.getElementById('profilePhone').value})}).then(function(r){if(!r.ok)throw new Error('profile '+r.status);btn.textContent='Save changes';var msg=document.getElementById('profileMsg');msg.style.display='inline';setTimeout(function(){msg.style.display='none';},2500);}).catch(function(){btn.textContent='Save changes';showToast('We could not save it. Please try again.');});}
 

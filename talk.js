@@ -19,12 +19,25 @@
   function mid() { return (typeof memberData !== 'undefined' && memberData && memberData.memberId) || ''; }
   function isPartner() { try { return (JSON.parse(localStorage.getItem('sc_couple') || '{}') || {}).role === 'b'; } catch (e) { return false; } }
   function read(r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || 'server'); e.code = d.error || 'server'; throw e; } if (d.access === false) { var x = new Error('locked'); x.code = 'locked'; throw x; } return d; }); }
-  function get(url) { return fetch(url, { cache: 'no-store' }).then(read); }
-  function post(url, b) { b.memberId = mid(); return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(read); }
-  function q() { return '?memberId=' + encodeURIComponent(mid()); }
+  // Her key lives on this phone only, and goes in the body of each request, never in the address
+  function key(v) {
+    try {
+      if (v !== undefined) { if (v) localStorage.setItem('mm_talk_key', JSON.stringify({ id: mid(), k: v })); else localStorage.removeItem('mm_talk_key'); return v; }
+      var o = JSON.parse(localStorage.getItem('mm_talk_key') || 'null'); return o && o.id === mid() ? o.k : '';
+    } catch (e) { return S.key || ''; }
+  }
+  function post(url, b) { b.memberId = mid(); b.key = key() || S.key || ''; return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(b) }).then(read).then(function (d) { if (d.signin) { key(''); S.key = ''; var e = new Error('signin'); e.code = 'signin'; throw e; } return d; }); }
+  function once() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+  // True when the problem was that she isn't let in: shows the right door
+  function shut(e, then) { if (e.code === 'locked') { locked(); return true; } if (e.code === 'signin') { signIn(then); return true; } return false; }
   function why(e) {
     if (e && e.code === 'contact') return L('Please leave out phone numbers, links and usernames. It keeps everyone safe.', 'No incluyas teléfonos, enlaces ni usuarios. Así nos cuidamos todas.');
     if (e && e.code === 'many') return L("You've written a lot today. Come back tomorrow, or write to a sister who answered you.", 'Hoy has escrito mucho. Vuelve mañana, o escríbele a una hermana que te respondió.');
+    if (e && e.code === 'ended') return L('This chat has ended.', 'Este chat terminó.');
+    if (e && e.code === 'code') return L('That code is not right. Check the email and try again.', 'Ese código no es correcto. Revisa el correo e inténtalo de nuevo.');
+    if (e && e.code === 'old') return L('That code no longer works. Ask for a new one.', 'Ese código ya no funciona. Pide uno nuevo.');
+    if (e && e.code === 'codes') return L('You asked for a few codes already. Use the newest one, or wait 15 minutes.', 'Ya pediste varios códigos. Usa el más reciente o espera 15 minutos.');
+    if (e && (e.code === 'mail' || e.code === 'noemail')) return L("We couldn't send the email. Please try again, or write to info@marmaroph.com.", 'No pudimos enviar el correo. Inténtalo de nuevo o escribe a info@marmaroph.com.');
     if (e && e.code === 'gone') return L('This story is no longer here.', 'Esta historia ya no está aquí.');
     return L("It wasn't sent. Your words are still here, please try again.", 'No se envió. Tus palabras siguen aquí, inténtalo de nuevo.');
   }
@@ -131,6 +144,8 @@
 .sis .cm-tabs.tk4{max-width:400px}.sis .cm-tabs.tk4 .cm-tab-btn{font-size:11.5px;letter-spacing:0}\
 .cm-tabs.tk4[data-on=talk] .cm-glide{transform:translateX(100%)}.cm-tabs.tk4[data-on=circles] .cm-glide{transform:translateX(200%)}.cm-tabs.tk4[data-on=celebrations] .cm-glide{transform:translateX(300%)}\
 .tk-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}\
+.tk-three.two{grid-template-columns:repeat(2,minmax(0,1fr))}\
+.tk-code{text-align:center;letter-spacing:10px;font-size:24px!important}\
 .tk-three button{min-height:78px;padding:9px 4px;border:0;border-radius:26px;background:var(--e);color:#fffaf0;font-size:14px;font-weight:600;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 18px 30px -16px rgba(4,65,71,.8),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .2s}\
 .tk-three button:active{transform:scale(.96)}.tk-three svg{color:#f3d48e;width:25px;height:25px}\
 .tk input.tk-name{display:block;width:100%;height:54px;margin:10px 0 0;padding:0 20px;border-radius:27px;border:1px solid rgba(176,122,69,.45);background:#fff;color:#0c3338;font:500 16px var(--fb,Montserrat,sans-serif);outline:0}\
@@ -254,10 +269,29 @@
   }
   function loadHouse(fresh) {
     paintHouse(fresh);
-    return get(TK_API + '/talkHouse' + q()).then(function (d) { S.house = d; paintHouse(fresh); pill(); }).catch(function (e) { if (e.code === 'locked') locked(); else oops(function () { loadHouse(fresh); }); });
+    return post(TK_API + '/talkHouse', {}).then(function (d) { S.house = d; paintHouse(fresh); pill(); }).catch(function (e) { if (!shut(e, function () { loadHouse(fresh); })) oops(function () { loadHouse(fresh); }); });
   }
   function locked() { sheet(X_() + '<h2>' + L('This space is for sisters', 'Este espacio es para las hermanas') + '</h2><p style="text-align:center">' + L('Talk to a sister is a private space for women in the Sanctuary Club, so everyone here is safe.', 'Habla con una hermana es un espacio privado para las mujeres del Sanctuary Club, para que todas estén seguras.') + '</p><div style="height:18px"></div>' + btn('tk-gold', 'club', L('See the Club', 'Ver el Club'))); }
   var again = null;
+  // Once per phone: a code to the email of her account
+  function signIn(then) {
+    if (then) S.then = then;
+    sheet(X_() + '<h2>' + L('Your private space', 'Tu espacio privado') + '</h2><p style="text-align:center">' + L("To keep your chats yours alone, we'll email you a code. You only do this once on this phone.", 'Para que tus chats sean solo tuyos, te enviaremos un código por correo. Solo lo haces una vez en este teléfono.') + '</p><p class="tk-err" role="alert"></p><div style="height:14px"></div>' + btn('tk-gold', 'code', L('Email me the code', 'Enviarme el código')) + '<p class="tk-note" style="margin-top:14px">' + L("Your chats are between the two of you. Marmaroph looks at one only when someone reports it or may be in danger.", 'Tus chats son entre ustedes dos. Marmaroph solo mira uno cuando alguien lo reporta o puede estar en peligro.') + '</p>');
+  }
+  function askCode(b) {
+    var er = $('.tk-paper .tk-err'); er.textContent = ''; b.disabled = true;
+    fetch(TK_API + '/talkCode', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ memberId: mid(), lang: L('en', 'es') }) }).then(read).then(function (d) {
+      sheet(X_() + '<h2>' + L('Check your email', 'Revisa tu correo') + '</h2><p style="text-align:center">' + L('Type the 6 numbers we sent to', 'Escribe los 6 números que enviamos a') + ' <b>' + H(d.to) + '</b></p><input class="tk-name tk-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="' + L('Your code', 'Tu código') + '" placeholder="000000"><p class="tk-err" role="alert"></p><div style="height:12px"></div>' + btn('tk-gold', 'codeok', L('Open my space', 'Abrir mi espacio')) + '<div style="text-align:center">' + btn('tk-quiet', 'code', L('Send a new code', 'Enviar otro código')) + '</div><p class="tk-note">' + L("Can't find it? Look in your spam folder.", '¿No lo encuentras? Mira en spam.') + '</p>');
+      var i = $('.tk-code'); i.focus(); i.oninput = function () { i.value = i.value.replace(/\D/g, ''); if (i.value.length === 6) sendCode(); };
+    }).catch(function (e) { b.disabled = false; if (e.code === 'locked') locked(); else er.textContent = why(e.code === 'server' || !e.code ? { code: 'mail' } : e); });
+  }
+  function sendCode() {
+    var i = $('.tk-code'), b = $('[data-a=codeok]'), er = $('.tk-paper .tk-err'); if (!i || b.disabled) return; er.textContent = '';
+    if (i.value.length !== 6) { er.textContent = L('The code has 6 numbers.', 'El código tiene 6 números.'); return; }
+    b.disabled = true;
+    fetch(TK_API + '/talkEnter', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ memberId: mid(), code: i.value }) }).then(read).then(function (d) { S.key = d.key; key(d.key); sheet(null); var f = S.then; S.then = null; if (f) f(); else if (S.view === 'house') loadHouse(); })
+      .catch(function (e) { b.disabled = false; i.value = ''; i.focus(); if (e.code === 'locked') locked(); else er.textContent = e.code === 'code' || e.code === 'old' ? why(e) : L("We couldn't check it. Please try again.", 'No pudimos comprobarlo. Inténtalo de nuevo.'); });
+  }
   function oops(fn) { again = fn; sheet(X_() + '<h2>' + L('We lost the connection', 'Se perdió la conexión') + '</h2><p style="text-align:center">' + L('Nothing was lost. Please try once more.', 'No se perdió nada. Inténtalo una vez más.') + '</p><div style="height:18px"></div>' + btn('tk-gold', 'again', L('Try again', 'Intentar de nuevo'))); }
 
   function enter(t, el) {
@@ -267,7 +301,7 @@
     $('.tk-top').textContent = NAME[t]; $('.tk-mid').innerHTML = ''; $('.tk-more').innerHTML = ''; $('.tk-acts').innerHTML = '';
     var n = ++seq;
     setTimeout(function () { if (n === seq && root.classList.contains('on')) show('room'); }, fly ? 760 : 0);
-    return get(TK_API + '/talkStories' + q() + '&topic=' + t).then(function (d) { if (n !== seq) return; S.list = d.stories; paintStory(); }).catch(function (e) { if (n !== seq) return; if (e.code === 'locked') locked(); else oops(function () { enter(t); }); });
+    return post(TK_API + '/talkStories', { topic: t }).then(function (d) { if (n !== seq) return; S.list = d.stories; paintStory(); }).catch(function (e) { if (n !== seq) return; if (!shut(e, function () { enter(t); })) oops(function () { enter(t); }); });
   }
   function paintStory() {
     var s = S.list[S.i], box = $('.tk-mid'), acts = $('.tk-acts'), mine = S.topic === 'mine';
@@ -284,7 +318,7 @@
     if (S.list.length) box.querySelector('.tk-glass').insertAdjacentHTML('beforeend', '<div class="tk-nav"><button type="button" data-a="prev" aria-label="' + L('Previous', 'Anterior') + '"' + (S.i ? '' : ' disabled') + '>' + ico('b') + '</button><span>' + (S.i + 1) + ' ' + L('of', 'de') + ' ' + S.list.length + '</span><button type="button" data-a="next" aria-label="' + L('Next', 'Siguiente') + '">' + ico('n') + '</button></div>');
     acts.innerHTML = ''
       + (s.mine ? btn('tk-gold', 'chats', L('Open my chats', 'Abrir mis chats'))
-        : '<div class="tk-three">' + btn('', 'text', ico('t') + L('Text', 'Texto')) + btn('', 'voice', ico('v') + L('Voice note', 'Nota de voz')) + btn('', 'video', ico('c') + L('Video call', 'Videollamada')) + '</div>' + btn('tk-line' + (s.been ? ' on' : ''), 'been', L("I've been there", 'Yo también pasé por eso'), ' aria-pressed="' + !!s.been + '"'));
+        : '<div class="tk-three' + (S.house && S.house.video ? '' : ' two') + '">' + btn('', 'text', ico('t') + L('Text', 'Texto')) + btn('', 'voice', ico('v') + L('Voice note', 'Nota de voz')) + (S.house && S.house.video ? btn('', 'video', ico('c') + L('Video call', 'Videollamada')) : '') + '</div>' + btn('tk-line' + (s.been ? ' on' : ''), 'been', L("I've been there", 'Yo también pasé por eso'), ' aria-pressed="' + !!s.been + '"'));
   }
   function glass(t, on) { return '<div class="tk-glass" style="--c:' + COL[t][1] + ';--d:' + COL[t][0] + '99;--cs:' + COL[t][1] + 'b3">' + heart(t, on).replace('class="hp"', 'class="top"') + '<div class="in"><div>'; }
   function been() {
@@ -300,21 +334,21 @@
   function clock(n) { n = Math.max(0, Math.round(n)); return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }
   function chats() {
     sheet(X_() + '<h2>' + NAME.mine + '</h2><p class="tk-note">' + L('Opening...', 'Abriendo...') + '</p>', true);
-    get(TK_API + '/talkMine' + q()).then(function (d) {
+    post(TK_API + '/talkMine', {}).then(function (d) {
       if (S.house) { S.house.unread = 0; d.chats.forEach(function (c) { S.house.unread += c.unread; }); paintHouse(); pill(); }
       sheet(X_() + '<h2>' + NAME.mine + '</h2>' + (d.chats.length ? d.chats.map(function (c) { return btn('tk-th', 'chat', heart(c.topic, true) + '<span><b>' + age(c.age) + '</b><small>' + H(c.kind === 'voice' ? L('Voice note', 'Nota de voz') : c.kind === 'video' ? L('Video call', 'Videollamada') : c.last) + '</small></span>' + (c.unread ? '<u>' + c.unread + '</u>' : ''), ' data-id="' + H(c.id) + '"'); }).join('') : '<p class="tk-note" style="padding:20px 10px">' + L('Your conversations will be here.', 'Aquí estarán tus conversaciones.') + '</p>')
         + (d.stories.length ? '<p class="tk-q">' + L('What I shared', 'Lo que compartí') + '</p>' + d.stories.map(function (s) { return '<div class="tk-rep"><div class="t">' + H(s.text) + '</div><div class="w"><span>' + H(s.title || NAME[s.topic]) + (s.beenCount ? ' · ' + (s.beenCount === 1 ? L('1 has been there', '1 también lo vivió') : L(s.beenCount + ' have been there', s.beenCount + ' también lo vivieron')) : '') + '</span>' + btn('tk-quiet', 'del', L('Delete', 'Borrar'), ' data-id="' + H(s.id) + '"') + '</div></div>'; }).join('') : ''), true);
-    }).catch(function (e) { if (e.code === 'locked') locked(); else oops(chats); });
+    }).catch(function (e) { if (!shut(e, chats)) oops(chats); });
   }
   // how: '' to read, or text | voice | video when she comes from a story
   function chat(id, story, how) {
-    C.from = S.view === 'room' ? 'room' : 'house'; C.id = id || ''; C.story = story ? story.id : ''; C.with = story || {}; C.n = -1;
+    C.from = S.view === 'room' ? 'room' : 'house'; C.id = id || ''; C.story = story ? story.id : ''; C.with = story || {}; C.n = -1; C.over = false; C.txt = null; C.snd = {};
     sheet(null); paintChat({ topic: (story || {}).topic || 'else', age: (story || {}).age, quote: (story || {}).text, messages: [] }, true); show('chat');
     pull().then(function () { if (how === 'voice') startRec(); else if (how === 'video') askVideo(); else if (how === 'text') { var t = $('.tk-bar textarea'); if (t) t.focus(); } });
     clearInterval(C.poll); C.poll = setInterval(function () { if (S.view === 'chat' && !document.hidden) pull(true); }, 5000);
   }
   function pull(quiet) {
-    return get(TK_API + '/talkChat' + q() + (C.id ? '&id=' + encodeURIComponent(C.id) : '&story=' + encodeURIComponent(C.story))).then(function (d) { C.id = d.id || C.id; paintChat(d); }).catch(function (e) { if (quiet) return; if (e.code === 'locked') locked(); else if (e.code === 'gone') { toast(why(e)); leaveChat(); } else oops(function () { pull(); }); });
+    return post(TK_API + '/talkChat', C.id ? { id: C.id } : { story: C.story }).then(function (d) { C.id = d.id || C.id; paintChat(d); }).catch(function (e) { if (quiet) return; if (shut(e, function () { pull(); })) return; if (e.code === 'gone') { toast(why(e)); leaveChat(); } else oops(function () { pull(); }); });
   }
   function leaveChat() { stopRec(true); stopPlay(); endCall(); clearInterval(C.poll); show(C.from); }
   function bars(seed, n) { var h = ''; for (var i = 0; i < n; i++) h += '<i style="height:' + (22 + Math.abs(Math.sin(seed * 1.7 + i * 1.9)) * 74) + '%"></i>'; return h; }
@@ -322,9 +356,10 @@
     var box = $('.tk-chat'); C.d = d;
     if (fresh || !$('.tk-log')) {
       box.style.setProperty('--d', COL[d.topic][0] + '99'); box.style.setProperty('--cs', COL[d.topic][1] + 'b3');
-      box.innerHTML = '<div class="tk-ch">' + btn('tk-x', 'leave', ico('b'), ' aria-label="' + L('Back', 'Volver') + '"') + heart(d.topic, true) + '<div>' + age(d.age) + '<small></small></div>' + btn('tk-x', 'video', ico('c'), ' aria-label="' + L('Video call', 'Videollamada') + '"') + btn('tk-x', 'chatmore', ico('m'), ' aria-label="' + L('Report or end this chat', 'Reportar o terminar este chat') + '"') + '</div><div class="tk-log" role="log"></div><div class="tk-bar"></div>'; bar();
+      box.innerHTML = '<div class="tk-ch">' + btn('tk-x', 'leave', ico('b'), ' aria-label="' + L('Back', 'Volver') + '"') + heart(d.topic, true) + '<div>' + age(d.age) + '<small></small></div>' + (S.house && S.house.video ? btn('tk-x', 'video', ico('c'), ' aria-label="' + L('Video call', 'Videollamada') + '"') : '') + btn('tk-x', 'chatmore', ico('m'), ' aria-label="' + L('Report or end this chat', 'Reportar o terminar este chat') + '"') + '</div><div class="tk-log" role="log"></div><div class="tk-bar"></div>'; bar();
     }
     $('.tk-ch small').textContent = d.title || NAME[d.topic];
+    if (d.ended && !C.over) { C.over = true; stopRec(); $('.tk-bar').innerHTML = '<p class="tk-note" style="padding:14px">' + L('This chat has ended.', 'Este chat terminó.') + '</p>'; }
     var key = d.messages.length + '|' + !!d.typing + '|' + d.messages.map(function (m) { return m.state || ''; }).join('');
     if (key === C.n && !fresh) return; C.n = key;
     var log = $('.tk-log'), n = 0;
@@ -338,13 +373,14 @@
     var t = $('.tk-bar textarea'); t.oninput = function () { t.style.height = '54px'; t.style.height = Math.min(130, t.scrollHeight + 2) + 'px'; };
   }
   function sendMsg(m, b) {
-    if (b) b.disabled = true; m.id = C.id; m.story = C.story; m.age = S.draft.age;
+    if (b) b.disabled = true; m.id = C.id; m.story = C.story; m.once = m.once || once(); m.age = S.draft.age;
     return post(TK_API + '/talkSend', m).then(function (d) { C.id = d.id || C.id; return pull(true); });
   }
   function sendText(b) {
     var t = $('.tk-bar textarea'), v = t.value.trim(), er = $('.tk-bar .tk-err'); er.textContent = ''; if (!v) { t.focus(); return; }
     if (CONTACT.test(v)) { er.textContent = why({ code: 'contact' }); return; }
-    sendMsg({ kind: 'text', text: v }, b).then(function () { t.value = ''; t.style.height = '54px'; b.disabled = false; t.focus(); if (CARE.test(v)) help(true); }).catch(function (e) { b.disabled = false; if (e.code === 'locked') locked(); else er.textContent = why(e); });
+    if (!C.txt || C.txt.text !== v) C.txt = { kind: 'text', text: v };
+    sendMsg(C.txt, b).then(function () { C.txt = null; t.value = ''; t.style.height = '54px'; b.disabled = false; t.focus(); if (CARE.test(v)) help(true); }).catch(function (e) { b.disabled = false; if (!shut(e)) er.textContent = why(e); });
   }
   // voice notes
   function startRec() {
@@ -353,7 +389,7 @@
     if (!navigator.mediaDevices || !window.MediaRecorder) return no();
     var token = C.want = {}; navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
       if (C.want !== token || S.view !== 'chat') { st.getTracks().forEach(function (t) { t.stop(); }); return; }
-      var type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0], mr = new MediaRecorder(st, type ? { mimeType: type, audioBitsPerSecond: 32000 } : {}); recUi(st, mr);
+      var type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0], mr = new MediaRecorder(st, type ? { mimeType: type, audioBitsPerSecond: 24000 } : {}); recUi(st, mr);
     }).catch(no);
   }
   function recUi(st, mr) {
@@ -369,17 +405,40 @@
   function stopRec(drop) { C.want = null; var r = C.rec; if (!r) return null; C.rec = null; clearInterval(r.tick); r.secs = (Date.now() - r.t0) / 1000; if (r.mr && r.mr.state !== 'inactive') r.mr.stop(); if (r.ac) r.ac.close(); if (r.st) setTimeout(function () { r.st.getTracks().forEach(function (t) { t.stop(); }); }, 60); if (drop && $('.tk-bar')) bar(); return r; }
   function sendRec() {
     if (!C.rec) return; if (Date.now() - C.rec.t0 < 900) { stopRec(true); $('.tk-bar .tk-err').textContent = L('That was very short. Tap the microphone, speak, then send.', 'Fue muy corta. Toca el micrófono, habla y luego envía.'); return; }
-    var r = stopRec(), go = function (data) { bar(); var tryIt = function () { sendMsg({ kind: 'voice', secs: Math.round(r.secs), audio: data }).catch(function (e) { if (e.code === 'locked') return locked(); $('.tk-bar .tk-err').innerHTML = L("It wasn't sent.", 'No se envió.') + ' ' + btn('tk-quiet', 'retry', L('Try again', 'Intentar de nuevo')); C.retry = tryIt; }); }; tryIt(); };
+    var r = stopRec(), go = function (data) {
+      bar(); var m = { kind: 'voice', secs: Math.round(r.secs) }, er = $('.tk-bar .tk-err');
+      var tryIt = function () {
+        er = $('.tk-bar .tk-err'); er.textContent = L('Sending your voice note...', 'Enviando tu nota de voz...');
+        (window.mmTalkDemo ? (m.audio = data, Promise.resolve()) : upVoice(m, data)).then(function () { return sendMsg(m); }).then(function () { er.textContent = ''; }).catch(function (e) { if (shut(e, tryIt)) return; er.innerHTML = (e.code === 'ended' || e.code === 'many' ? why(e) : L("It wasn't sent.", 'No se envió.') + ' ' + btn('tk-quiet', 'retry', L('Try again', 'Intentar de nuevo'))); C.retry = tryIt; });
+      }; tryIt();
+    };
     if (!r.mr) return go('');
     setTimeout(function () { var f = new FileReader(); f.onload = function () { go(f.result); }; f.readAsDataURL(new Blob(r.parts, { type: r.mr.mimeType || 'audio/mp4' })); }, 220);
+  }
+  // A voice note travels in small pieces, so a weak connection can finish it
+  function upVoice(m, data) {
+    var raw = data.slice(data.indexOf(',') + 1), P = 200000, n = 0; m.parts = Math.ceil(raw.length / P); m.up = m.up || once(); m.mime = data.slice(5, data.indexOf(';base64')).replace(/\s/g, '');
+    if (!raw || m.parts > 16) return Promise.reject(Object.assign(new Error('voice'), { code: 'voice' }));
+    var next = function () { return n >= m.parts ? null : post(TK_API + '/talkVoiceUp', { up: m.up, n: n, data: raw.slice(n * P, ++n * P) }).then(next); };
+    return Promise.resolve(next());
+  }
+  function loadVoice(m) {
+    if (m.audio || window.mmTalkDemo) return Promise.resolve(m.audio || '');
+    C.snd = C.snd || {}; if (C.snd[m.id]) return Promise.resolve(C.snd[m.id]);
+    var b64 = [], n = 0, next = function () { return post(TK_API + '/talkVoice', { id: C.id, message: m.id, n: n }).then(function (d) { b64.push(d.data); if (++n < d.of) return next(); var t = atob(b64.join('')), u = new Uint8Array(t.length); for (var i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return (C.snd[m.id] = URL.createObjectURL(new Blob([u], { type: d.mime }))); }); };
+    return next();
   }
   function stopPlay() { if (!C.au) return; C.au.a && C.au.a.pause(); clearInterval(C.au.t); if (C.au.b) C.au.b.innerHTML = ico('play'); C.au.w && C.au.w.forEach(function (i) { i.classList.remove('p'); }); C.au = null; }
   function play(b, id) {
     var same = C.au && C.au.id === id; stopPlay(); if (same) return;
     var m = C.d.messages.filter(function (x) { return x.id === id; })[0]; if (!m) return;
-    var a = m.audio ? new Audio(m.audio) : null, w = [].slice.call(b.parentNode.querySelectorAll('.w i')), t0 = Date.now(), au = C.au = { id: id, b: b, w: w, a: a }; b.innerHTML = ico('stop');
-    if (a) a.play().catch(function () { if (C.au === au) { stopPlay(); toast(L("This voice note didn't play. Please try again.", 'La nota de voz no se reprodujo. Inténtalo de nuevo.')); } });
-    au.t = setInterval(function () { var f = a ? (a.currentTime / (m.secs || 1)) : (Date.now() - t0) / 1000 / (m.secs || 1); w.forEach(function (i, k) { i.classList.toggle('p', k / w.length <= f); }); if (a ? a.ended : f >= 1) stopPlay(); }, 90);
+    var real = m.audio || !window.mmTalkDemo, a = real ? new Audio() : null, w = [].slice.call(b.parentNode.querySelectorAll('.w i')), t0 = Date.now(), au = C.au = { id: id, b: b, w: w, a: a }; b.innerHTML = ico('stop');
+    if (a) {
+      // Phones only allow sound that starts with her tap, so the player starts silent and gets the voice as soon as it arrives
+      a.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; var p = a.play(); if (p) p.catch(function () {});
+      loadVoice(m).then(function (u) { if (C.au !== au) return; au.on = true; a.src = u; return a.play(); }).catch(function (e) { if (C.au !== au) return; stopPlay(); if (!e || !shut(e)) toast(L("This voice note didn't play. Please try again.", 'La nota de voz no se reprodujo. Inténtalo de nuevo.')); });
+    }
+    au.t = setInterval(function () { if (a && !au.on) return; var f = a ? (a.currentTime / (m.secs || 1)) : (Date.now() - t0) / 1000 / (m.secs || 1); w.forEach(function (i, k) { i.classList.toggle('p', k / w.length <= f); }); if (a ? a.ended : f >= 1) stopPlay(); }, 90);
   }
   // video: only when both say yes
   function askVideo() { sheet(X_() + '<h2>' + L('Invite her to a video call', 'Invítala a una videollamada') + '</h2><p style="text-align:center">' + L('It opens only if she says yes too. You both start with the camera off, and no phone numbers are shared.', 'Se abre solo si ella también dice que sí. Las dos empiezan con la cámara apagada y no se comparten teléfonos.') + '</p><p class="tk-err" role="alert"></p><div style="height:18px"></div>' + btn('tk-gold', 'invite', ico('c') + L('Send the invitation', 'Enviar la invitación')) + '<div style="text-align:center">' + btn('tk-quiet', 'shut', L('Not now', 'Ahora no')) + '</div>'); }
@@ -391,7 +450,7 @@
     $('.tk-in').appendChild(c);
   }
   function endCall() { var c = root && $('.tk-call'); if (c) c.remove(); }
-  function chatMore() { sheet(X_() + '<h2>' + L('This conversation', 'Esta conversación') + '</h2><div style="height:16px"></div><div style="display:grid;gap:10px">' + btn('tk-line', 'rep', L('Report', 'Reportar'), ' data-id="' + H(C.id) + '"') + btn('tk-line', 'endchat', L('End this chat', 'Terminar este chat')) + btn('tk-line', 'help', L('Urgent help or therapy', 'Ayuda urgente o terapia')) + '</div><p class="tk-note" style="margin-top:14px">' + L("If you end it, neither of you can write anymore. She won't get a notice.", 'Si lo terminas, ninguna podrá escribir más. Ella no recibirá un aviso.') + '</p>'); }
+  function chatMore() { sheet(X_() + '<h2>' + L('This conversation', 'Esta conversación') + '</h2><div style="height:16px"></div><div style="display:grid;gap:10px">' + btn('tk-line', 'rep', L('Report', 'Reportar'), ' data-id="' + H(C.id || C.story) + '"') + btn('tk-line', 'endchat', L('End this chat', 'Terminar este chat')) + btn('tk-line', 'help', L('Urgent help or therapy', 'Ayuda urgente o terapia')) + '</div><p class="tk-note" style="margin-top:14px">' + L("If you end it, neither of you can write anymore. She won't get a notice.", 'Si lo terminas, ninguna podrá escribir más. Ella no recibirá un aviso.') + '</p>'); }
 
   function keep() { var ta = root && $('.tk-paper textarea[data-d]'); if (ta) S.draft.text = ta.value; }
   function write() {
@@ -421,7 +480,7 @@
       if (S.house) { S.house.lit[t] = (S.house.lit[t] || 0) + 1; S.house.mine = (S.house.mine || 0) + 1; }
       S.view = 'house'; root.querySelectorAll('.tk-s').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-v') === 'house'); }); $('.tk-s[data-v=house]').classList.remove('go'); $('.tk-bg img').style.setProperty('--dy', '0'); loadHouse(t);
       toast(L('Your heart is glowing. A sister will see it.', 'Tu corazón está brillando. Una hermana lo verá.'));
-    }).catch(function (e) { b.disabled = false; if (e.code === 'locked') locked(); else er.textContent = why(e); });
+    }).catch(function (e) { b.disabled = false; if (!shut(e)) er.textContent = why(e); });
   }
 
   function help(soft, mayShare) {
@@ -451,14 +510,15 @@
     else if (a === 'again') { sheet(null); if (again) again(); }
     else if (a === 'prev') { S.i--; paintStory(); } else if (a === 'next') { S.i++; paintStory(); } else if (a === 'first') { S.i = 0; paintStory(); }
     else if (a === 'been') been(); 
+    else if (a === 'code') askCode(b); else if (a === 'codeok') sendCode();
     else if (a === 'chats') chats(); else if (a === 'chat') chat(id); else if (a === 'text' || a === 'voice') chat('', S.list[S.i], a);
     else if (a === 'video') { if (S.view === 'chat') askVideo(); else chat('', S.list[S.i], 'video'); }
     else if (a === 'leave') leaveChat(); else if (a === 'send') sendText(b); else if (a === 'rec') startRec(); else if (a === 'recdrop') stopRec(true); else if (a === 'recsend') sendRec();
     else if (a === 'retry') { $('.tk-bar .tk-err').textContent = ''; C.retry && C.retry(); } else if (a === 'play') play(b, id);
-    else if (a === 'invite') { b.disabled = true; sendMsg({ kind: 'video' }).then(function () { sheet(null); }).catch(function (e) { b.disabled = false; if (e.code === 'locked') locked(); else er.textContent = why(e); }); }
+    else if (a === 'invite') { b.disabled = true; sendMsg({ kind: 'video' }).then(function () { sheet(null); }).catch(function (e) { b.disabled = false; if (!shut(e)) er.textContent = why(e); }); }
     else if (a === 'videoyes' || a === 'videono') answerVideo(id, a === 'videoyes', b); else if (a === 'join') join(); else if (a === 'endcall') endCall();
     else if (a === 'tog') { var on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (b.getAttribute('data-cam')) $('.tk-call .you').textContent = on ? L('You would be here', 'Aquí estarías tú') : L('Your camera is off', 'Tu cámara está apagada'); }
-    else if (a === 'chatmore') chatMore(); else if (a === 'endchat') { b.disabled = true; post(TK_API + '/talkEnd', { id: C.id }).then(function () { sheet(null); leaveChat(); toast(L('The chat has ended.', 'El chat terminó.')); }).catch(function () { b.disabled = false; toast(L("It didn't work. Please try again.", 'No funcionó. Inténtalo de nuevo.')); }); }
+    else if (a === 'chatmore') chatMore(); else if (a === 'endchat' && !C.id) { sheet(null); leaveChat(); } else if (a === 'endchat') { b.disabled = true; post(TK_API + '/talkEnd', { id: C.id }).then(function () { sheet(null); leaveChat(); toast(L('The chat has ended.', 'El chat terminó.')); }).catch(function () { b.disabled = false; toast(L("It didn't work. Please try again.", 'No funcionó. Inténtalo de nuevo.')); }); }
     else if (a === 'start') { var ta = $('.tk-paper textarea'); ta.value = b.textContent.replace(/\.\.\.$/, ' '); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
     else if (a === 'next2') step2(); else if (a === 'force') step2(true);
     else if (a === 'pick') { var k = b.getAttribute('data-k'), v = b.getAttribute('data-v'); S.draft[k] = S.draft[k] === v && k === 'age' ? '' : v; b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === S.draft[k]); }); if (k === 'topic') { var n = $('.tk-name'); n.hidden = v !== 'else'; if (v === 'else') n.focus(); } }
@@ -485,8 +545,8 @@
       pan.insertAdjacentHTML('beforebegin', '<div class="cm-panel" id="cm-talk"><div class="buddy-card tk-card"><div class="hs" aria-hidden="true">' + [['alone', 6, 34, 34], ['lost', 24, 4, 42], ['love', 41, 26, 62], ['money', 67, 2, 40], ['body', 84, 38, 32]].map(function (x, i) { return heart(x[0], true, ' style="left:' + x[1] + '%;top:' + x[2] + 'px;width:' + x[3] + 'px;height:' + x[3] + 'px;animation-delay:-' + i * 1.3 + 's"'); }).join('') + '</div><h4>' + L('Talk to a sister', 'Habla con una hermana') + '</h4><p>' + L('When you need a friend, advice, or just someone who understands.', 'Cuando necesitas una amiga, un consejo o simplemente alguien que te entienda.') + '</p><button type="button" class="tk-gold">' + L('Come in', 'Entrar') + '</button></div></div>');
       document.querySelector('.tk-card').onclick = function () { open(); };
     }
-    var tries = 0, t = setInterval(function () { if (mid()) { clearInterval(t); get(TK_API + '/talkHouse' + q()).then(function (d) { S.house = d; pill(); }).catch(function () {}); } else if (++tries > 40) clearInterval(t); }, 1500);
+    var tries = 0, t = setInterval(function () { if (mid()) { clearInterval(t); if (!key() && !window.mmTalkDemo) return; post(TK_API + '/talkHouse', {}).then(function (d) { S.house = d; pill(); }).catch(function () {}); } else if (++tries > 40) clearInterval(t); }, 1500);
   }
-  window.mmTalk = { open: open };
+  window.mmTalk = { open: open, leave: function () { var k = key(); if (!k) return; fetch(TK_API + '/talkLeave', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ memberId: mid(), key: k }) }).catch(function () {}); key(''); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', doors); else doors();
 })();

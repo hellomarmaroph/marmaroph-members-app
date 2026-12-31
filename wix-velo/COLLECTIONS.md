@@ -194,12 +194,15 @@ kind = "sister_invite", code, referrerEmail, friendEmail, friendSubscriptionId, 
 Anonymous answers from every quiz except the couples' ones (`backend/quiz-answers.js`). One row per woman per quiz.
 All permissions Admin only, reading included.
 Fields: `quiz` (public, next-ritual, im-enough, quiet-abundance, mindful-eating, mindful-eating-end, energised-mornings), `day`, `lang`, `again` (Boolean, she had answered this quiz before on this phone), `result`, `otherWords` (what she wrote under Other), `answers` (readable), `codes` (JSON, for counting). All text except `again`.
-## TalkItems (Talk to a sister: stories and replies)
+## Talk to a sister (6 collections)
 
-`backend/talkFunctions.txt`. **All permissions Admin only, reading included.** The app never receives `memberId`.
-`kind` ("story" / "reply"), `memberId`, `storyId`, `topic`, `need`, `text`, `age` are Text; `hidden` (tick to take it down) and `care` are Boolean; `reports` is Number.
+`backend/talkFunctions.txt`. **Every permission on all six is Admin only, reading included.** The app never receives another woman's `memberId`.
 
-## TalkMarks (Talk to a sister: "I've been there" and reports)
+- **TalkItems** (stories): `kind`, `memberId`, `topic`, `title`, `need`, `text`, `age` Text; `hidden` (tick to take it down), `care` Boolean; `reports` Number.
+- **TalkMarks** (been there, reports, read up to, kept apart): `kind` ("been" / "report" / "seen" / "apart"), `memberId`, `otherId`, `itemId`, `reason` Text; `at` Date and Time. Two reports hide a story; "worried" never does.
+- **TalkChats**: `storyId`, `memberA`, `memberB`, `topic`, `title`, `quote`, `ageA`, `ageB`, `endedBy`, `lastFrom`, `lastKind`, `lastText` Text; `lastAt`, `endedAt` Date and Time; `reported` Boolean.
+- **TalkMessages**: `chatId`, `memberId`, `from`, `kind`, `text`, `state`, `mime`, `up` Text; `secs`, `parts` Number; `care` Boolean.
+- **TalkVoice** (voice notes in pieces): `memberId`, `chatId`, `up`, `data` Text; `n` Number.
+- **TalkSessions** (email codes and phone keys, only as fingerprints): `memberId`, `kind`, `salt`, `hash`, `codeId` Text; `used` Boolean; `expires` Date and Time.
 
-**All permissions Admin only.** `memberId`, `itemId`, `kind` ("been" / "report"), `reason`, all Text.
-Two reports hide an item until it is checked. "worried" reports never hide it.
+An ended chat is erased 30 days after it ended, unless it was reported.
