@@ -1089,15 +1089,12 @@
   function diagHTML() {
     var D = diagLocal(), AI = G.diagAI;
     var h = '<div class="dg"><div class="dg-h">' + ic('compass', 16) + 'Our diagnosis</div><div class="dg-sub">From your love languages, both Enneagram types, your money map, your guesses about each other, your answers and your check-ins. Every point names the study it rests on.</div>';
-    h += '<div class="dg-meter"><div><b>' + D.S.length + '</b><span>where you match</span></div><i></i><div><b>' + D.W.length + '</b><span>to work on</span></div></div>';
-    h += '<div class="dg-tabs"><button class="on" onclick="ntDiagTab(this,\'ok\')">' + ic('heart', 14) + 'Where you match</button><button onclick="ntDiagTab(this,\'wk\')">' + ic('sprout', 14) + 'To work on</button></div>';
-    h += '<div class="dg-pane" data-k="ok">' + (D.S.length ? D.S.map(function (x) { return itemHTML(x, 'ok'); }).join('') : '<p class="small" style="text-align:left">Your matches show up as you finish your profile and answer cards together.</p>') + '</div>';
-    h += '<div class="dg-pane" data-k="wk" style="display:none">' + (D.W.length ? D.W.map(function (x) { return itemHTML(x, 'wk'); }).join('') : '<p class="small" style="text-align:left">Nothing yet. Keep playing: this fills in from your answers.</p>') + '</div>';
+    h += window.SCMAP ? '<div id="scMapGame" style="margin-top:12px"></div>' : '<div class="dg-meter"><div><b>' + D.S.length + '</b><span>where you match</span></div><i></i><div><b>' + D.W.length + '</b><span>to work on</span></div></div>';
     if (D.miss.length) h += '<div class="dg-miss">' + ic('sparkle', 12) + ' To make it sharper: ' + D.miss.join(', ') + '.</div>';
     h += '<div class="dg-ai" id="dgAI">';
     if (AI && AI.strengths) {
       h += '<div class="dg-h" style="margin-top:4px">' + ic('sparkle', 16) + 'Your reading from your answers</div>' + (AI.summary ? '<p class="dg-sum">' + esc(AI.summary) + '</p>' : '') + (AI.focus ? '<div class="dg-focus"><span>This week\'s focus</span>' + esc(AI.focus) + '</div>' : '') +
-        AI.strengths.map(function (x) { return itemHTML({ ic: 'heart', t: x.t, why: x.why, src: x.source }, 'ok'); }).join('') + AI.work.map(function (x) { return itemHTML({ ic: 'sprout', t: x.t, why: x.why, tr: x.try, src: x.source }, 'wk'); }).join('') +
+        (window.SCMAP ? '<p class="small" style="text-align:left">Its matches and next steps are in your map above, marked “From your reading”.</p>' : AI.strengths.map(function (x) { return itemHTML({ ic: 'heart', t: x.t, why: x.why, src: x.source }, 'ok'); }).join('') + AI.work.map(function (x) { return itemHTML({ ic: 'sprout', t: x.t, why: x.why, tr: x.try, src: x.source }, 'wk'); }).join('')) +
         (AI.flag ? '<div class="dg-miss" style="color:#ffd2d2">' + esc(AI.flag) + '</div>' : '') +
         '<p class="small">' + ic('closer', 11, '#e89ab8') + ' Weekly reading, shared on both phones · ' + new Date(AI.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + (AI.answers || 0) + ' answers. It updates after your next weekly check-in. <a href="#" style="color:var(--gold)" onclick="ntDiagAI(true);return false">Read again</a></p>';
     } else {
@@ -1129,6 +1126,7 @@
   window.renderResults = renderResults = function () {
     _rr(); var box = document.getElementById('t-results'); if (!box) return;
     var st = box.querySelector('.nt-stats'); if (st) st.insertAdjacentHTML('afterend', diagHTML()); else box.insertAdjacentHTML('afterbegin', diagHTML());
+    cacheDiag(); if (window.SCMAP) SCMAP.card('scMapGame', { noMore: 1 });
     if (!_dgPulled && scgCouple()) { _dgPulled = true; pullAnswers().then(function () { if (document.getElementById('t-results').style.display !== 'none') renderResults(); diagAuto(); }); }
     else setTimeout(diagAuto, 60);
   };
