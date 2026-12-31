@@ -882,11 +882,139 @@ body{font-weight:400}
 .ik-bars{display:grid;gap:10px;margin-top:10px}.ik-bars div{display:grid;grid-template-columns:96px 1fr 58px;align-items:center;gap:10px;font:500 13px Montserrat,sans-serif;color:#fff}.ik-bars i{display:block;height:8px;border-radius:8px;background:linear-gradient(90deg,#c065c4,#ffd98f)}.ik-bars b{font-weight:500;font-size:12px;color:rgba(255,255,255,.75);text-align:right}
 @media(prefers-reduced-motion:reduce){.ik-gl{animation:none}}
 .ik-ed input.ie-ta{min-height:50px;height:50px}
+
+/* ═══ One day of light: quiet screens under a living sky ═══ */
+body{background:#1b0b45}
+canvas#stars{transition:opacity 1.6s}
+.screen{padding-bottom:120px}
+.st-t{font:italic 300 40px/1.05 'Cormorant Garamond',Georgia,serif;color:#fff;text-align:center;margin:0 22px 6px;text-wrap:balance;text-shadow:0 2px 24px rgba(30,8,80,.5)}
+.st-s{font:400 13.5px/1.55 Montserrat,sans-serif;color:rgba(255,255,255,.86);text-align:center;margin:0 auto;max-width:310px;text-wrap:balance}
+.st-h{font:italic 400 30px/1.12 'Cormorant Garamond',serif;color:#fff;text-align:center;margin:36px 18px 4px;text-wrap:balance}
+.sec-title{color:#fff}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(30,10,72,.42);color:#fff;font:400 17px Montserrat,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.round:focus-visible,.btn:focus-visible,.tabs button:focus-visible,.arc button:focus-visible,summary:focus-visible,.pd:focus-visible,.pm:focus-visible,.doors button:focus-visible{outline:2px solid #ffe3a6;outline-offset:3px}
+.pane,.ik-ed{margin:18px 18px 0;padding:20px 18px;border-radius:26px;background:rgba(24,8,62,.46);border:1px solid rgba(255,255,255,.14)}
+/* the arc */
+.arc,.tabs{position:fixed;z-index:40;left:0;right:0;display:none}
+body[data-nav=step] .arc{display:block;top:0;height:150px;pointer-events:none}.arc svg{position:absolute;inset:0;width:100%;height:150px}
+.arc button{pointer-events:auto}.arc-x{position:absolute;left:14px;top:12px;width:40px;height:40px;font-size:14px}
+#arcN button{position:absolute;width:64px;height:58px;margin:-22px 0 0 -32px;background:none;border:0;padding:0;cursor:pointer;color:rgba(255,255,255,.78);font:500 11.5px Montserrat,sans-serif}
+#arcN i{position:absolute;left:50%;top:22px;width:9px;height:9px;margin:-4.500px;border-radius:50%;background:#4a2690;border:1.5px solid rgba(255,255,255,.75)}#arcN .was i{background:#ffdf9f;border-color:#ffdf9f}#arcN .on i{opacity:0}
+#arcN span{position:absolute;left:0;right:0;top:42px}#arcN .on{color:#fff;font-weight:600}
+.step{padding:164px 0 0;-webkit-mask-image:linear-gradient(transparent 128px,#000 162px);mask-image:linear-gradient(transparent 128px,#000 162px)}
+.step.active{display:flex;flex-direction:column}.step>*{flex:none}
+.dock{position:sticky;bottom:0;margin-top:auto!important;padding:34px 18px max(20px,env(safe-area-inset-bottom));z-index:20;pointer-events:none;background:linear-gradient(transparent,rgba(38,14,86,.82) 46%,rgba(38,14,86,.94))}
+.dock .btn,.cover-go .btn,.day-go .btn{pointer-events:auto;width:100%;min-height:56px;border-radius:28px!important;font-size:15px!important;letter-spacing:.01em!important}
+/* tabs */
+body[data-nav=tab] .tabs{display:grid;grid-template-columns:repeat(4,1fr);bottom:0;padding:8px 8px max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(24,8,62,.88) 34%,rgba(24,8,62,.96));}
+.tabs button{min-height:54px;background:none;border:0;color:rgba(255,255,255,.72);font:500 11px Montserrat,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}.tabs svg{width:24px;height:24px}
+.tabs .on{color:#ffe3a6;font-weight:600}.tabs .on svg{filter:drop-shadow(0 0 8px rgba(255,217,143,.75))}
+/* today */
+.day-hero{position:absolute;left:0;right:0;top:0;height:calc(min(100vh,860px) - 96px);height:calc(min(100svh,860px) - 96px);min-height:540px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}.day-hero canvas{width:100%;height:100%;display:block}
+.day-top{position:relative;display:flex;justify-content:space-between;padding:14px 14px 0}
+.day-h{position:relative;text-align:center;margin-top:-22px;pointer-events:none}.day-n{font:300 italic 64px/1 'Cormorant Garamond',serif;color:#fff;text-shadow:0 2px 26px rgba(30,8,80,.6)}.day-l{font:400 15px/1.45 Montserrat,sans-serif;color:#fff;margin:6px 30px 0;text-wrap:balance}
+.day-sp{height:calc(min(100vh,860px) - 372px);height:calc(min(100svh,860px) - 372px);min-height:262px}
+.day-go{position:relative;padding:0 18px;text-align:center}.day-go p{font:400 13px/1.5 Montserrat,sans-serif;color:rgba(255,255,255,.88);margin:12px 0 0}
+#s-home .night{margin-top:34px}.night{border-radius:28px}.night .ier-k{display:none}
+.mir-in{display:block;width:calc(100% - 36px);margin:28px 18px 0;padding:26px 22px;border-radius:28px;border:1px solid rgba(255,227,166,.6);background:radial-gradient(120% 130% at 50% 118%,rgba(255,196,130,.6),rgba(180,80,170,.5) 46%,rgba(52,20,112,.7));color:#fff;text-align:center;cursor:pointer;font-family:Montserrat,sans-serif}
+.mir-in b{display:block;font:italic 400 29px/1.12 'Cormorant Garamond',serif}.mir-in span{display:block;font-size:13px;margin-top:6px}.mir-in i{display:inline-block;margin-top:16px;padding:12px 30px;border-radius:24px;background:#fff1d6;color:#3a1468;font:600 13.5px Montserrat,sans-serif}
+/* folds */
+.fold{margin:10px 18px 0;border-radius:22px;background:rgba(24,8,62,.42);border:1px solid rgba(255,255,255,.13);overflow:hidden}
+.fold summary{list-style:none;cursor:pointer;padding:17px 48px 17px 20px;position:relative;text-align:left}.fold summary::-webkit-details-marker{display:none}
+.fold summary b{display:block;font:italic 500 21px/1.2 'Cormorant Garamond',serif;color:#fff}.fold summary small{display:block;font:400 12.5px/1.45 Montserrat,sans-serif;color:rgba(255,255,255,.76);margin-top:2px}
+.fold summary:after{content:'';position:absolute;right:22px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid #ffe3a6;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .3s}.fold[open] summary:after{transform:translateY(5px) rotate(225deg)}
+.fold-in{padding:4px 4px 20px}.fold-in .rtl{margin:6px 18px 0}.fold-in .blf,.fold-in .month-cal{margin-left:12px;margin-right:12px}
+.pt-in{padding:0 20px 18px}.pt-in .a{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}.pt-in small{font:400 12px/1.45 Montserrat,sans-serif;color:rgba(255,255,255,.72)}.pt-in p{font:400 20px/1.35 'Cormorant Garamond',serif;color:#fff;margin:3px 0 0}
+/* cover */
+.cover-go{padding:0 18px}.invite{margin:34px 24px 0;text-align:center}.invite .body-copy{text-align:center}
+.prep-num{font-size:44px!important;margin-bottom:0!important}.prep-title{font-size:27px}.prep-desc{font-size:13px;color:rgba(255,255,255,.8)}.prep-status{font:500 12px Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:#ffe3a6}
+.prep-step{border-radius:28px;background:rgba(24,8,62,.42);border-color:rgba(255,255,255,.14)}
+.quiz-part{letter-spacing:0!important;text-transform:none!important;font-size:12.5px!important}
+/* steps */
+.sp-build.plain{background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:4px 18px 0}.sp-build.plain .sp-build-h{justify-content:center;text-align:center;margin-bottom:4px}.sp-build.plain .sp-t{font:400 13px Montserrat,sans-serif;color:#ffe3a6}
+.step .sp-hero{margin-top:14px}.step .lamp{margin-top:10px}.step .lamp-t{font-size:14px}
+.sis-q{font-size:25px;line-height:1.25}
+.breath{text-align:center;margin:18px 24px 0}.breath p{max-width:320px;margin:22px auto 0!important;color:rgba(255,255,255,.88)!important;font-size:13.5px!important}
+.breath #bRing{width:172px!important;height:172px!important;margin:44px auto 40px!important;border:0!important;background:radial-gradient(circle at 42% 38%,#fffbe9,#ffe0a0 46%,#ffa98a 100%)!important;box-shadow:0 0 0 16px rgba(255,214,150,.13),0 0 0 38px rgba(255,196,160,.08),0 0 90px 24px rgba(255,190,150,.42);transition:transform .9s ease-in-out!important}
+.breath #bNum{color:#5a2358!important;font:300 italic 62px/1 'Cormorant Garamond',serif!important}.breath #bLabel{color:#5a2358!important;font:600 13px Montserrat,sans-serif!important;letter-spacing:0!important;text-transform:lowercase}.breath #bLabel:first-letter{text-transform:uppercase}
+.aff{font:italic 400 24px/1.3 'Cormorant Garamond',serif;color:#ffe9c4;text-align:center;margin:26px 34px 0;text-wrap:balance}
+.med{border-radius:28px;min-height:360px}.seg{border-radius:28px}.seg button{border-radius:24px;font-size:13px}
+.lesson-card.lx{background:rgba(24,8,62,.5)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:28px!important;box-shadow:none!important;margin-top:20px!important}.lx .lc-cat{letter-spacing:0!important;text-transform:none!important;font:500 12.5px Montserrat,sans-serif!important;color:#ffe3a6!important}.lx .lc-title{font-size:29px!important;line-height:1.12!important}
+.lx .lx-pp{font-size:15px;line-height:1.75;color:#fff}
+.lx .lx-me small,.mp-label{letter-spacing:0!important;text-transform:none!important;font:600 12px Montserrat,sans-serif!important}
+.dci{margin:0 18px}.dci-q{font:500 14px Montserrat,sans-serif!important;color:#fff;margin:20px 0 10px!important;text-align:center}.dci-opts{justify-content:center}.dci-opts button{min-height:46px;border-radius:23px!important;font-size:13px!important}
+/* done: the sun goes down */
+#s-done.active{display:flex;flex-direction:column;justify-content:space-between;padding:0}
+.dn{padding:9vh 24px 0;text-align:center}.dn-t{font:italic 300 54px/1 'Cormorant Garamond',serif;color:#fff;margin:0}.dn-d{font:400 14px Montserrat,sans-serif;color:rgba(255,255,255,.88);margin:12px 0 0}
+.dn-b{padding:0 22px max(30px,env(safe-area-inset-bottom));text-align:center}.dn-q{font:italic 400 27px/1.28 'Cormorant Garamond',serif;color:#fff;margin:0 6px 26px;text-wrap:balance}.dn-b .btn{width:100%;min-height:54px;border-radius:27px!important;font-size:14.5px;margin-bottom:10px}.dn-n{font:400 13px/1.5 Montserrat,sans-serif;color:rgba(255,255,255,.85);margin:10px 0 0}
+/* thirty days path */
+.wide{display:block;width:calc(100% - 36px);margin:22px 18px 0;padding:16px 20px;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:rgba(24,8,62,.42);color:#fff;text-align:left;cursor:pointer}.wide b,.doors b{display:block;font:italic 500 23px/1.15 'Cormorant Garamond',serif}.wide small,.doors small{display:block;font:400 12.5px/1.45 Montserrat,sans-serif;color:rgba(255,255,255,.8);margin-top:4px}
+.path{position:relative;margin:18px 18px 20px}.path svg{position:absolute;left:0;top:0;pointer-events:none}
+.path>*{position:absolute;left:0}.pw{right:0;text-align:left;padding-left:142px}.pw b{display:block;font:italic 400 30px/1.1 'Cormorant Garamond',serif;color:#fff}.pw span{font:400 12.5px Montserrat,sans-serif;color:rgba(255,255,255,.8)}
+.pd,.pm{right:0;width:100%;height:66px;background:none;border:0;color:#fff;text-align:left;cursor:pointer;font:400 19px/1.2 'Cormorant Garamond',serif;display:flex;align-items:center}
+.pd i{position:absolute;width:34px;height:34px;margin-left:-17px;border-radius:50%;display:grid;place-items:center;font:600 12px Montserrat,sans-serif;background:#3a1a80;border:1.4px solid rgba(255,255,255,.45);color:#fff}
+.pd.on i{background:linear-gradient(145deg,#fff0c8,#ffb98c);border-color:#fff3d6;color:#4a1a5e}.pd.now i{width:46px;height:46px;margin-left:-23px;background:radial-gradient(circle at 40% 35%,#fffbe9,#ffe0a0 50%,#ffa686);color:#4a1a5e;border:0;box-shadow:0 0 0 8px rgba(255,214,150,.18),0 0 34px 8px rgba(255,196,150,.5)}
+.pd.now{font-size:23px}.pd small,.pm small{display:block;font:500 12px Montserrat,sans-serif;color:#ffe3a6;margin-top:2px}.pd:disabled{opacity:1;color:rgba(255,255,255,.62);cursor:default}
+.pm{height:78px;font:italic 400 22px/1.12 'Cormorant Garamond',serif}.pm i{position:absolute;width:54px;height:54px;margin-left:-27px;border-radius:50%;border:1.4px dashed rgba(255,227,166,.7);background:#3f1d86}.pm.on i{border:0;background:radial-gradient(circle at 40% 35%,#fffbe9,#ffe0a0 45%,#ff9f86);box-shadow:0 0 30px 6px rgba(255,196,150,.45)}.pm:disabled{color:rgba(255,255,255,.66);cursor:default}
+/* portrait */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 18px 0}.doors button{padding:18px 16px;border-radius:24px;border:1px solid rgba(255,255,255,.16);background:rgba(24,8,62,.42);color:#fff;text-align:left;cursor:pointer;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end}.doors .big{grid-column:1/-1;min-height:104px;background:radial-gradient(130% 160% at 85% 120%,rgba(255,190,130,.55),rgba(170,76,170,.45) 45%,rgba(40,14,92,.6));border-color:rgba(255,227,166,.5)}.doors button:disabled{color:rgba(255,255,255,.72);cursor:default;border-style:dashed}
+.more{display:grid;gap:2px;margin:22px 18px 0}.more button{min-height:46px;background:none;border:0;color:#ffe3a6;font:500 13px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* mirror */
+#s-mirror{padding:0}#s-mirror.active{display:flex;flex-direction:column}
+.mr-bar{display:flex;gap:5px;padding:14px 16px 0}.mr-bar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.26)}.mr-bar .on{background:#ffe3a6}
+.mr-x{position:absolute;right:14px;top:28px;z-index:3;width:40px;height:40px;font-size:14px}
+.mr-stage{flex:1;overflow-y:auto;display:flex}.mr-c{margin:auto;width:100%;max-width:440px;padding:62px 24px 20px;text-align:center;animation:mrIn .8s cubic-bezier(.2,.8,.2,1)}@keyframes mrIn{from{opacity:0;transform:translateY(16px) scale(.985)}}
+.mr-c h1{font:italic 300 37px/1.1 'Cormorant Garamond',serif;color:#fff;margin:0 0 14px;text-wrap:balance}.mr-c p{font:400 14.5px/1.65 Montserrat,sans-serif;color:rgba(255,255,255,.92);margin:12px auto 0;max-width:330px;text-wrap:pretty}
+.mr-qs p,.mr-th p{font:italic 400 22px/1.32 'Cormorant Garamond',serif;color:#ffe9c4;max-width:340px}
+.mr-sun svg{width:min(66vw,270px);overflow:visible;filter:drop-shadow(0 0 44px rgba(255,190,140,.5))}.mr-sun line{animation:mrRay .7s both}@keyframes mrRay{from{opacity:0}}.mr-sun text{font:italic 400 38px 'Cormorant Garamond',serif;text-anchor:middle;fill:#5a2358}
+.mr-bub{position:relative;height:300px;margin:4px -10px 0}.mr-bub div{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 32%,rgba(255,244,214,.95),rgba(255,190,150,.85) 46%,rgba(196,96,196,.72));color:#3f1257;box-shadow:0 0 44px rgba(255,180,150,.35);animation:flo 7s ease-in-out infinite}.mr-bub b{font:400 30px/1 'Cormorant Garamond',serif}.mr-bub span{font:600 11.5px/1.2 Montserrat,sans-serif;padding:3px 10px 0;max-width:110px}@keyframes flo{50%{margin-top:-10px}}
+.mr-pet{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:end;height:236px;margin:12px -8px 6px}.mr-pet div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.mr-pet i{width:min(100%,54px);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(#e6ceff,#8d55d8);opacity:.85;transform-origin:50% 100%;animation:mrUp 1.1s cubic-bezier(.2,.8,.2,1) both}.mr-pet .me i{background:linear-gradient(#fff3cf,#ffb07e);opacity:1;box-shadow:0 0 34px rgba(255,190,130,.5)}@keyframes mrUp{from{transform:scaleY(0)}}.mr-pet b{font:400 25px 'Cormorant Garamond',serif;color:#fff;margin-bottom:5px}.mr-pet span{font:500 11.5px/1.25 Montserrat,sans-serif;color:#fff;margin-top:9px;min-height:30px}
+.mr-wave,.mr-comp{width:100%;overflow:visible;margin-top:10px}.mr-wave text{font:500 11.5px Montserrat,sans-serif;fill:rgba(255,255,255,.85)}.mr-wave .ln{stroke-dasharray:1;animation:mrLn 2.2s ease both}@keyframes mrLn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.mr-comp text{font:italic 500 17px 'Cormorant Garamond',serif;fill:#fff}
+.mr-ask{margin-top:22px}.mr-ask .btn{width:100%;min-height:54px;border-radius:27px!important;font-size:14.5px}.mr-err{color:#ffd4c4!important;min-height:22px}
+.mr-th{padding:18px;border-radius:24px;background:rgba(24,8,62,.5);border:1px solid rgba(255,255,255,.15);margin-top:12px}.mr-th b{font:500 14.5px/1.55 Montserrat,sans-serif;color:#fff}.fit{display:flex;gap:8px;margin-top:14px}.fit button{flex:1;min-height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.34);background:none;color:#fff;font:500 13px Montserrat,sans-serif;cursor:pointer}.fit .on{background:#ffe3a6;border-color:#ffe3a6;color:#3a1468;font-weight:600}
+.mr-ques{font:italic 400 24px/1.3 'Cormorant Garamond',serif!important;color:#fff!important;margin-top:24px!important}.mr-sm{font-size:12.5px!important;color:rgba(255,255,255,.8)!important;text-align:center;margin-top:12px}.mr-big{font:italic 400 31px/1.24 'Cormorant Garamond',serif;color:#ffe9c4;margin:6px 0 16px;text-wrap:balance}
+.mr-lab{display:block;font:500 14px Montserrat,sans-serif;color:#fff;margin:18px 0 10px}.mr-c input.ie-ta,.ik-ed input.ie-ta{min-height:52px;height:52px;border-radius:26px;padding:0 20px}.mr-c .mmq-care{color:#fff}
+.mr-nav{display:flex;gap:10px;padding:12px 18px max(20px,env(safe-area-inset-bottom))}.mr-nav .round{width:54px;height:54px;flex:none}.mr-nav .btn{flex:1;min-height:54px;border-radius:27px!important;font-size:15px}
+.sug{display:inline-block;margin:0 0 10px;padding:11px 18px;min-height:44px;border-radius:22px;border:1px dashed rgba(255,227,166,.75);background:rgba(255,217,143,.1);color:#fff;font:500 13px/1.35 Montserrat,sans-serif;cursor:pointer}
+/* four circles */
+.cc{max-width:400px;margin:8px auto 0;padding:0 6px}.cc svg{display:block;width:100%;overflow:visible}.cc-c,.cc-s{cursor:pointer;outline:none}.cc-c{mix-blend-mode:screen;transition:transform 1.3s cubic-bezier(.3,.8,.2,1)}.cc-c circle{opacity:.34;stroke-width:1.4;stroke-opacity:.95;transition:opacity .8s}.cc-c.on circle{opacity:.92}.cc-c.sel circle{stroke:#fff;stroke-width:2.6}.cc-c:focus-visible circle{stroke:#fff;stroke-width:4}
+.cc .fl{animation:ccF 8.4s ease-in-out infinite}@keyframes ccF{0%,100%{transform:translate(0,0)}25%{transform:translate(3px,-4px)}60%{transform:translate(-4px,2px)}}
+.cc text{text-anchor:middle;pointer-events:none;font:italic 500 19px 'Cormorant Garamond',serif;fill:#fff;paint-order:stroke;stroke:rgba(38,10,84,.55);stroke-width:3px}
+.cc-s circle{animation:ikB 5s ease-in-out infinite;transform-origin:180px 186px}
+.cc-it{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}.cc-it span{display:inline-flex;align-items:center;padding:0 4px 0 16px;min-height:44px;border-radius:22px;background:rgba(255,255,255,.14);color:#fff;font:500 13px/1.3 Montserrat,sans-serif;text-align:left}.cc-it button{width:40px;height:40px;background:none;border:0;color:rgba(255,255,255,.8);cursor:pointer}
+.cc-sg{text-align:center}.cc-sg .sug{margin:0 4px 8px}.cc-ad{display:flex;gap:8px;margin-top:4px}.cc-ad .btn{min-height:52px;border-radius:26px!important;padding:0 22px}.cc-ad input{flex:1;min-width:0}
+.cc-fr{width:100%;margin-top:12px;min-height:48px;border-radius:24px;border:1px solid rgba(255,255,255,.34);background:none;color:#fff;font:500 13.5px Montserrat,sans-serif;cursor:pointer}.cc-fr.on{background:#d7e4ff;color:#2a1268;border-color:#fff;font-weight:600}
+@media(min-width:700px){.screen>*:not(.day-hero):not(.ie-cover):not(.mr-bar):not(.mr-x):not(.dock){max-width:560px;margin-left:auto;margin-right:auto}.dock .btn,.mr-nav,.tabs{max-width:560px;margin-inline:auto}.dock{text-align:center}body[data-nav=tab] .tabs{max-width:none;padding-inline:calc(50% - 280px)}.screen{width:100%}}
+@media(max-height:700px){.day-n{font-size:52px}}
+
+.mms-fab{display:none!important}
+.lx .lx-next.btn-primary{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:none!important;border-radius:24px!important;min-height:48px;font-size:14px}.lx .lx-next.btn-primary::after{display:none!important}
+.doors button{justify-content:flex-start}
+.step .lamp{margin-top:-6px;margin-bottom:-14px}
+#s-r2 .pane{margin-top:22px}
+
+.sp-an .btn-primary,.sp-an-card .btn-primary{background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:none!important}.sp-an .btn-primary::after{display:none!important}
+
+/* what I value, and the girl I was */
+.step2.active{display:flex;flex-direction:column;padding-bottom:0}.step2>*{flex:none}
+.v-w{font:500 13px Montserrat,sans-serif;color:#ffe3a6;text-align:center;margin:14px 0 8px}.v-d,.v-n{display:flex;gap:6px;justify-content:center}.v-d i{width:26px;height:3px;border-radius:3px;background:rgba(255,255,255,.28)}.v-d .on{background:#ffe3a6}
+.v-n{margin:18px 0 0;gap:9px}.v-n i{width:12px;height:12px;border-radius:50%;border:1.4px solid rgba(255,227,166,.7);transition:all .4s}.v-n .on{background:#ffd98f;border-color:#ffd98f;box-shadow:0 0 14px rgba(255,217,143,.7)}
+.vals{gap:9px}.vals button{min-height:46px;border-radius:23px;font-size:14px;background:rgba(24,8,62,.42)}.vals button.on{background:#ffe3a6;color:#3a1468;border-color:#fff1d0}
+.v-flow{display:block;width:100%;max-width:420px;margin:18px auto 0;overflow:visible}.v-flow rect{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.3)}.v-flow text{text-anchor:middle;font:500 11.5px Montserrat,sans-serif;fill:#fff}.v-flow .hd{font:italic 500 18px 'Cormorant Garamond',serif;fill:#ffe9c4}
+.v-flow .o rect{fill:rgba(255,255,255,.05);stroke-dasharray:3 4}.v-flow .o text{fill:rgba(255,255,255,.8)}.v-flow .w rect{fill:#ffdf9f;stroke:#fff3d6}.v-flow .w text{fill:#3a1468;font-weight:600}.v-flow path{stroke-dasharray:1;animation:mrLn 1.8s .3s ease both}
+#valBox .v-flow{padding:0 14px}.v-p{font:400 14px/1.65 Montserrat,sans-serif;color:rgba(255,255,255,.92);text-align:center;margin:18px 26px 0}.v-pane{padding:4px 12px 22px}.v-pane .st-h{margin-top:20px}.v-pane .v-p{margin-inline:8px}.v-p b{font-weight:600;color:#ffe3a6}
+.mr-value,.mr-them{padding-inline:12px}.mr-c .st-h{margin-top:0;font-size:34px;font-weight:300}
+.gw{margin:16px 18px 0;padding:22px 20px;border-radius:26px;background:rgba(24,8,62,.46);border:1px solid rgba(255,255,255,.14);transition:background .6s,border-color .6s}.gw h2{font:500 13.5px Montserrat,sans-serif;color:#ffe3a6;margin:0;text-align:center}.gw .gq{font:italic 400 27px/1.2 'Cormorant Garamond',serif;color:#fff;margin:8px 0 10px}.gw p{font:400 14px/1.65 Montserrat,sans-serif;color:rgba(255,255,255,.9);text-align:center;margin:0}
+.gw1{background:rgba(120,54,150,.5)}.gw2{background:radial-gradient(130% 130% at 50% 120%,rgba(255,180,130,.5),rgba(150,66,160,.55) 55%,rgba(60,22,120,.6));border-color:rgba(255,227,166,.6)}.gw .fit button{padding:0 4px;font-size:12.5px}
+.gn{margin-top:16px;font:italic 400 23px/1.28 'Cormorant Garamond',serif;color:#ffe9c4;text-align:center;animation:lxIn .6s ease}.gn small{display:block;font:500 12.5px Montserrat,sans-serif;color:#fff;margin-bottom:6px;font-style:normal}
+.pmo{right:0;text-align:center}.pmo b{display:block;font:300 italic 40px/1 'Cormorant Garamond',serif;color:#fff}.pmo span{display:block;font:400 13px Montserrat,sans-serif;color:#ffe9c4;margin-top:6px}
+.doors .big+button{min-height:112px}
 </style>
 <script src="quiz-data.js?v=1"></script>
-<script src="ie-data.js?v=2"></script>
+<script src="ie-data.js?v=3"></script>
+<script src="ie-sky.js?v=1"></script>
 <script src="ie-sun.js?v=2"></script>
-<script src="support.js?v=4" data-bottom="18px" data-side="left" defer></script>
+<script src="support.js?v=4" data-bottom="96px" data-side="left" defer></script>
 </head>
 <body>
 <div id="splashLoader"><div class="sl-veil"></div><div class="sl-inner"><div class="sl-logo">Marmaroph</div><div class="sl-sub">I'm Enough Ritual</div><div class="sl-spinner"></div></div></div>
@@ -905,36 +1033,13 @@ body{font-weight:400}
   </div>
   <div class="ie-space"></div>
 
-  <div class="glass-card" style="margin-top:0">
+  <div class="cover-go"><button class="btn btn-primary" onclick="coverGo()" id="coverBtn">Begin</button></div>
+  <div class="invite">
     <p class="body-copy" style="padding:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.4;color:#fff">Who are you without the partner, the job, the children, the mirror, or the life you pictured by now?</p>
-    <p class="body-copy" style="padding:0;margin-top:12px">For thirty days you get to know her: what she values, what she believes, what makes her feel alive. You do not have to find a big purpose. You practice a small one, every day.</p>
+    <p class="body-copy" style="padding:0;margin-top:12px">For sixty days you get to know her: what she was taught to be worth, what she wants to be loved for, what makes her feel alive. You do not have to find a big purpose. You practice a small one, every day.</p>
   </div>
 
-  <div class="sec-title" style="font-size:24px;margin-top:28px">The beliefs we break</div>
-  <div class="sec-title-sub">choose a chapter of life · tap a card</div>
-  <div class="blf"><div class="blf-tabs" id="blfTabs"></div><div class="blf-lvl" id="blfLvl"></div><div class="blf-cards" id="blfCards"></div></div>
-
-  <div class="glass-card" style="margin-top:20px;padding:18px">
-    <div class="marmi-sci"><img src="img/ql/marmi-scientist.png" alt="Marmi, our resident scientist"></div>
-    <div class="eyebrow" style="text-align:center;margin-bottom:10px">Grounded in research</div>
-    <p style="font-size:12.5px;color:rgba(255,255,255,.7);text-align:center;line-height:1.7;margin-bottom:12px">Built on published work about meaning, self-worth, awe and purpose, by researchers and authors such as</p>
-    <div id="expList" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div>
-  </div>
-
-  <div class="sec-title" style="font-size:24px;margin-top:28px">How the method unfolds</div>
-  <div class="sec-title-sub">10 to 15 minutes a day</div>
-  <div class="rtl reveal-tl" id="methodTl">
-    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S1 · Space</div><div class="rtl-title">Your Light Corner</div><div class="rtl-desc">One seat by a window. A place at home to look out, and not be looked at.</div></div>
-    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S2 · Symbolism</div><div class="rtl-title">Your Little Sun</div><div class="rtl-desc">A candle or a small lamp. You light it and say one true thing about yourself.</div></div>
-    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S3 · State</div><div class="rtl-title">Come Home to Yourself</div><div class="rtl-desc">Slow breathing every day, and a five-minute meditation whenever you want to go deeper.</div></div>
-    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S4 · Sense</div><div class="rtl-title">Know Yourself</div><div class="rtl-desc">One idea and one honest question. Then your ikigai for today: a joy, a value to walk with, a seed and someone to share it with.</div></div>
-    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S5 · Share</div><div class="rtl-title">Be Known</div><div class="rtl-desc">You share something real with your Ritual Sister. At the end, you watch a sunset with the women who walked it with you.</div></div>
-  </div>
-
-  <div class="deco-art float1 moon" style="margin-top:14px"><img src="img/deco-sun-gold.png" alt="" width="230" loading="lazy"></div>
-
-  <div class="sec-title" style="font-size:24px;margin-top:20px">Before you begin</div>
-  <div class="sec-title-sub">two steps to prepare your ritual</div>
+  <div class="sec-title" style="font-size:32px;margin-top:34px">First, two small things</div>
   <div class="prep-steps">
     <div class="prep-step" id="prepStep1">
       <div class="prep-head"><div class="prep-num">1</div><div class="prep-body"><div class="prep-title">Where Are You Now?</div><div class="prep-desc">Seven honest questions. Your answers choose the chapter you begin from.</div><div class="prep-status" id="prepQuizStatus">Answer below</div></div></div>
@@ -947,6 +1052,27 @@ body{font-weight:400}
     </div>
   </div>
 
+  <div class="sec-title" style="font-size:28px;margin-top:34px">Good to know</div>
+  <details class="fold"><summary><b>How it works</b><small>Five steps, 10 to 15 minutes a day</small></summary><div class="fold-in">
+  <div class="rtl reveal-tl" id="methodTl">
+    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S1 · Space</div><div class="rtl-title">Your Light Corner</div><div class="rtl-desc">One seat by a window. A place at home to look out, and not be looked at.</div></div>
+    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S2 · Symbolism</div><div class="rtl-title">Your Little Sun</div><div class="rtl-desc">A candle or a small lamp. You light it and say one true thing about yourself.</div></div>
+    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S3 · State</div><div class="rtl-title">Come Home to Yourself</div><div class="rtl-desc">Slow breathing every day, and a five-minute meditation whenever you want to go deeper.</div></div>
+    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S4 · Sense</div><div class="rtl-title">Know Yourself</div><div class="rtl-desc">One idea and one honest question. Then your ikigai for today: a joy, a value to walk with, a seed and someone to share it with.</div></div>
+    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S5 · Share</div><div class="rtl-title">Be Known</div><div class="rtl-desc">You share something real with your Ritual Sister. At the end, you watch a sunset with the women who walked it with you.</div></div>
+  </div>
+
+  </div></details>
+  <details class="fold"><summary><b>The beliefs we break</b><small>Tap a card to turn it</small></summary><div class="fold-in">
+  <div class="blf"><div class="blf-tabs" id="blfTabs"></div><div class="blf-lvl" id="blfLvl"></div><div class="blf-cards" id="blfCards"></div></div>
+
+  </div></details>
+  <details class="fold"><summary><b>The research behind it</b><small>Published work on meaning and self-worth</small></summary><div class="fold-in">
+    <div class="marmi-sci"><img src="img/ql/marmi-scientist.png" alt="Marmi, our resident scientist"></div>
+    <div class="eyebrow" style="text-align:center;margin-bottom:10px">Grounded in research</div>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.7);text-align:center;line-height:1.7;margin-bottom:12px">Built on published work about meaning, self-worth, awe and purpose, by researchers and authors such as</p>
+    <div id="expList" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center"></div>
+  </div></details>
   <div class="glass rise" style="margin:24px 18px 0;padding:24px 20px;text-align:center;border-radius:20px">
     <div class="sisters-art"><img src="img/ql/ritual-sisters.png" alt="Two ritual sisters"></div>
     <div class="rule-label" style="margin-bottom:8px"><span class="eyebrow">Your Ritual Sister</span></div>
@@ -1003,28 +1129,15 @@ body{font-weight:400}
   <footer>Marmaroph Home &amp; Living</footer>
 </section>
 
-<!-- HOME -->
+<!-- TODAY -->
 <section class="screen" id="s-home">
-  <div class="stage-head"><span class="back-link" onclick="goWelcome()">← My Ritual</span><span class="back-link" onclick="window.location.href='index.html'">← My Sanctuary</span></div>
-  <div class="rise">
-    <div style="text-align:center;margin:10px 0 0"><img src="logo-copper.png" alt="Marmaroph" style="width:140px;opacity:.95"></div>
-    <div class="hello" id="helloTxt" style="font-size:32px">Hello, you</div>
-    <div style="text-align:center;padding:4px 0 8px"><div class="ie-hi">I'm Enough</div><div style="font-size:12px;font-weight:700;letter-spacing:.48em;color:#ffe3a6;margin-top:12px">R I T U A L</div></div>
-  </div>
-  <div class="progress-wrap rise">
-    <div class="progress-meta"><span id="progMetaLbl">Your 30 days</span><b id="pctLabel">0%</b></div>
-    <div class="progress-track"><div class="progress-fill" id="homeFill"></div></div>
-    <div class="day-strip"><div class="dn" id="dayNum">1</div><div class="chip" id="chipStreak">✦ 0 streak</div></div>
-  </div>
-  <div id="jpJourneyContent">
-  <div class="sun-cal-wrap"><canvas id="sunCal" width="380" height="380"></canvas></div>
-  <div style="text-align:center;margin-top:-6px"><div style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.6)" id="homeChip"></div></div>
-  <div class="btn-row rise" style="margin-top:12px;padding-top:6px"><button class="btn btn-primary" style="width:100%" onclick="startToday()">Begin today's ritual</button></div>
-
+  <div class="day-hero" id="dayHero" aria-hidden="true"></div>
+  <div class="day-top"><button class="round" onclick="window.location.href='index.html'" aria-label="Back to My Sanctuary">&#8592;</button><button class="round" onclick="goWelcome()" aria-label="Ritual settings and introduction">&#9881;</button></div>
+  <div class="day-h"><div class="day-n" id="dayN"></div><div class="day-l" id="dayL"></div></div>
+  <div class="day-sp"></div>
+  <div class="day-go"><button class="btn btn-primary" id="dayBtn" onclick="startToday()"></button><p id="daySub"></p></div>
+  <div id="mirCard"></div>
   <div class="night" id="nightCard"></div>
-
-  <div class="rule-label" style="margin-top:24px"><span class="eyebrow">Your sky and garden</span></div>
-  <div class="sky"><canvas id="skyCv"></canvas><div class="sky-c" id="skyCap"></div><div class="sky-n"><span><b id="skyJ">0</b> joys lived</span><span><b id="skyS">0</b> seeds planted</span></div></div>
   <!-- Buddy home card -->
   <div id="buddyHomeCard" style="display:none;margin:14px 18px 0;padding:18px;background:linear-gradient(160deg,rgba(226,160,214,.06) 0%,rgba(70,30,130,.22) 100%);border:1px solid rgba(226,160,214,.15);border-radius:16px" class="rise">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
@@ -1042,35 +1155,7 @@ body{font-weight:400}
     </div>
   </div>
 
-  <div class="checkin-banner rise" id="checkinBanner" style="display:none"><button class="cb-close" onclick="this.parentElement.style.display='none'">&times;</button><div class="cb-day" id="checkinDay"></div><div class="cb-title" id="checkinTitle"></div><p class="cb-body" id="checkinBody"></p></div>
-  <!-- Month calendar -->
-  <div class="rule-label" style="margin-top:22px"><span class="eyebrow" id="homeCalTitle">Your ritual month</span></div>
-  <div class="month-cal rise">
-    <div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-    <div class="mc-body" id="calHome"></div>
-  </div>
-
-  <!-- Add to calendar -->
-  <div class="rule-label" style="margin-top:18px"><span class="eyebrow">Add to your calendar</span></div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 18px 0" class="rise">
-    <button class="sync-btn" onclick="syncGoogle()" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px">◷</span>Google</button>
-    <button class="sync-btn" onclick="syncOutlook()" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px">◫</span>Outlook</button>
-    <button class="sync-btn" onclick="syncICS()" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px"></span>Apple</button>
-    <button class="sync-btn" onclick="syncNotion&&syncNotion(this)" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px">▤</span>Notion</button>
-  </div>
-
-  <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Sanctuary Tools</span></div>
-  <div class="hub-grid rise" style="margin-top:12px">
-    <button class="hub-card" onclick="openPortrait()"><div class="hc-s sunc">&#9788;</div><div class="hc-title">My Portrait</div><div class="hc-sub" id="hubPort">Who you are, in your own words</div></button>
-    <button class="hub-card" onclick="openValues()"><div class="hc-s sunc">&#10022;</div><div class="hc-title">Values Compass</div><div class="hc-sub" id="hubVal">Choose the five that are yours</div></button>
-    <button class="hub-card" onclick="openProgress()"><div class="hc-s">&#9678;</div><div class="hc-title">My Progress</div><div class="hc-sub">Your days, and what is changing</div></button>
-    <button class="hub-card" id="buddyHubBtn" onclick="goWelcome()"><div class="hc-s" id="buddyHubIcon">&#128274;</div><div class="hc-title">My Ritual Sister</div><div class="hc-sub" id="buddyHubSub">Find a real woman walking this ritual with you</div></button>
-    <button class="hub-card" onclick="openTool('space','Light Corner Analyser')"><div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div><div class="hc-sub">Design your Light Corner</div></button>
-    <button class="hub-card" onclick="showRefs()"><div class="hc-s">&#10086;</div><div class="hc-title">Science &amp; References</div><div class="hc-sub">The studies behind the lessons</div></button>
-  </div>
-  <div class="deco-art float2" style="margin-top:14px"><img src="img/deco-whale-gold.png" alt="" width="200" loading="lazy"></div>
-  </div>
-  <footer>Marmaroph Home &amp; Living</footer>
+  <div class="sky"><canvas id="skyCv"></canvas><div class="sky-c" id="skyCap"></div><div class="sky-n"><span><b id="skyJ">0</b> joys lived</span><span><b id="skyS">0</b> seeds planted</span></div></div>
 </section>
 
 <section class="screen" id="s-buddy-profile">
@@ -1092,7 +1177,7 @@ body{font-weight:400}
     </div>
     <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
       <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(226,160,214,.9);font-weight:700;display:block;margin-bottom:6px">Display name</label>
-      <input type="text" id="bpName" placeholder="How your buddy will know you" style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(226,160,214,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:13px;font-family:'Montserrat',sans-serif">
+      <input type="text" id="bpName" placeholder="How she will know you" style="width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(226,160,214,.25);border-radius:10px;padding:10px 12px;color:#fff;font-size:13px;font-family:'Montserrat',sans-serif">
     </div>
     <div class="glass" style="padding:14px 16px;border-radius:14px;margin-bottom:10px">
       <label style="font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(226,160,214,.9);font-weight:700;display:block;margin-bottom:6px">Location</label>
@@ -1162,7 +1247,7 @@ body{font-weight:400}
         <span style="font-size:11px;color:rgba(255,255,255,.85);line-height:1.5;font-weight:500">I agree to be kind, respectful, and supportive. I understand this is a sacred space for growth and will honour my sister's boundaries.</span>
       </label>
     </div>
-    <button class="btn btn-primary" onclick="saveBuddyProfile()" style="width:100%;font-size:12px" id="bpSubmitBtn">&#10047; &nbsp;Activate &amp; Find My Buddy</button>
+    <button class="btn btn-primary" onclick="saveBuddyProfile()" style="width:100%;font-size:12px" id="bpSubmitBtn">&#10047; &nbsp;Activate &amp; Find My Sister</button>
     <p id="bpError" style="display:none;text-align:center;font-size:11px;color:#e57373;margin-top:10px"></p>
     <p id="bpSuccess" style="display:none;text-align:center;font-size:11px;color:rgba(226,160,214,.8);margin-top:10px"></p>
   </div>
@@ -1232,7 +1317,7 @@ body{font-weight:400}
     <p id="buddyStreakText" style="font-size:10.5px;color:rgba(226,160,214,.5)"></p>
   </div>
   <div class="glass rise" style="margin:0 18px 12px;padding:14px 16px;border-radius:18px;border:1px solid rgba(226,160,214,.15);background:linear-gradient(135deg,rgba(226,160,214,.04),rgba(70,30,130,.08))">
-    <p style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(226,160,214,.55);margin-bottom:10px;font-weight:600">Buddy's Badges</p>
+    <p style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:rgba(226,160,214,.55);margin-bottom:10px;font-weight:600">Your sister's badges</p>
     <div id="buddyBadgesGrid" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
       <p style="font-size:11px;color:rgba(255,255,255,.3)">No badges yet</p>
     </div>
@@ -1251,17 +1336,12 @@ body{font-weight:400}
 </section>
 
 
-<!-- S1 SPACE -->
-<section class="screen" id="s-r1">
-  <div class="stage-head"><span class="back-link" onclick="goHome()">← Home</span><span class="stage-count">1 / 5</span></div>
-  <div class="rule-label"><span class="eyebrow">S1 · SPACE</span></div>
+<!-- THE FIVE STEPS -->
+<section class="screen step" id="s-r1">
+  <h1 class="st-t">Your light corner</h1><p class="st-s">One seat by a window, where you can look out and nobody looks at you</p>
   <div class="sp-hero" id="spHero" onclick="spSpin()"><svg class="sp-compass" id="spCompass" viewBox="0 0 300 300" aria-hidden="true"></svg><div class="orb" style="--s:168px"><span class="orb-star">✦</span><div class="orb-in"><img src="img/ql/step-space.jpg" alt="A corner by the window at dusk"></div><div class="orb-shine"></div></div><canvas class="sp-motes" id="spMotes"></canvas></div>
   <div class="sp-dirtip" id="spDirTip">Tap the compass ✦</div>
-  <div class="sec-title">Your Light Corner</div>
-  <div class="sec-title-sub">a place to look out, not to be looked at</div>
-  <p class="body-copy" style="margin-top:10px">Choose one seat near a window. It does not need to be a beautiful room. It needs light, a little sky if you have it, and no mirror in front of you.</p>
-  <div class="sp-build">
-    <div class="sp-build-h"><div><div class="sp-k">Prepare your corner</div><div class="sp-t" id="spBuildT">0 of 4</div></div><svg class="sp-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle id="spRingArc" cx="22" cy="22" r="18" fill="none" stroke="#ffd98f" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 113.1" transform="rotate(-90 22 22)"/><text id="spRingTx" x="22" y="26" text-anchor="middle" font-size="11" fill="#fff" font-family="Montserrat">0</text></svg></div>
+  <div class="sp-build plain"><div class="sp-build-h"><div><div class="sp-t" id="spBuildT">0 of 4</div><span id="spRingTx" hidden></span></div></div>
     <div class="sp-steps" id="spSteps">
       <button class="sp-step" data-i="0" onclick="spCheck(0)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Sit by the light</b><small>The sunrise side, the sunset side, or simply the window you have.</small></span></button>
       <button class="sp-step" data-i="1" onclick="spCheck(1)"><span class="sp-box"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="sp-txt"><b>Clear what belongs to others</b><small>Laundry, toys, the laptop. For ten minutes this place is yours.</small></span></button>
@@ -1270,40 +1350,23 @@ body{font-weight:400}
     </div>
   </div>
   <div class="sp-an" id="spAn"></div><button id="spaceBtn" style="display:none"></button>
-  <div style="padding:14px 18px 0"><button class="btn btn-primary sp-go" id="spGo" style="width:100%" onclick="goStep(2)">I'm here. Continue.</button></div>
-  <footer>Marmaroph</footer>
+  <div class="dock"><button class="btn btn-primary" id="spGo" onclick="goStep(2)">I’m here</button></div>
 </section>
 
-<!-- S2 SYMBOLISM -->
-<section class="screen" id="s-r2">
-  <div class="stage-head"><span class="back-link" onclick="goStep(1)">← Space</span><span class="stage-count">2 / 5</span></div>
-  <div class="rule-label"><span class="eyebrow">S2 · SYMBOLISM</span></div>
+<section class="screen step" id="s-r2">
+  <h1 class="st-t">Your little sun</h1><p class="st-s">The part of you that was there before every role</p>
   <div class="lamp" id="lamp" onclick="lampLight()" role="button" aria-label="Light your little sun"><canvas id="lampCv"></canvas></div>
-  <div class="lamp-t" id="lampT">Tap to light your little sun</div>
-  <div class="sec-title">Your Little Sun</div>
-  <div class="sec-title-sub">your physical anchor</div>
-  <p class="body-copy" style="margin-top:6px">Light the candle or the lamp in your corner. It stands for the part of you that was there before every role, and stays when a role ends.</p>
-  <div class="glass-card" style="margin-top:14px">
-    <div class="sis-q" id="litQ" style="margin-bottom:12px"></div>
-    <textarea class="ie-ta" style="min-height:74px" id="litTxt" rows="2" aria-label="One true thing about you"></textarea>
-    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="saveLit()">Say it to the light ✦</button>
-  </div>
+  <div class="lamp-t" id="lampT">Tap to light it</div>
+  <div class="pane"><div class="sis-q" id="litQ" style="margin-bottom:12px"></div><textarea class="ie-ta" style="min-height:74px" id="litTxt" rows="2" aria-label="One true thing about you"></textarea><button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="saveLit()">Say it to the light</button></div>
   <div class="lit-list" id="litList"></div>
-  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(3)">It is lit. Continue.</button></div>
-  <footer>Marmaroph</footer>
+  <div class="dock"><button class="btn btn-primary" onclick="goStep(3)">It is lit</button></div>
 </section>
 
-<!-- S3 STATE -->
-<section class="screen" id="s-r3">
-  <div class="stage-head"><span class="back-link" onclick="goStep(2)">← Symbolism</span><span class="stage-count">3 / 5</span></div>
-  <div class="rule-label"><span class="eyebrow">S3 · STATE</span></div>
-  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in vio"><img src="img/ql/step-grounding.jpg" alt=""></div><div class="orb-shine"></div></div>
-  <div class="sec-title">Come Home to Yourself</div>
-  <div class="sec-title-sub">breathe first, then go as deep as you like</div>
-  <div class="glass-card" style="text-align:center;margin-top:14px">
-    <div class="eyebrow" style="margin-bottom:10px">4 · 7 · 8 Breathing</div>
-    <div style="width:96px;height:96px;border-radius:50%;border:2px solid #ffd98f;background:rgba(255,217,143,.12);display:flex;align-items:center;justify-content:center;margin:14px auto;cursor:pointer;transition:transform .5s" id="bRing" onclick="startBreath()" role="button"><div style="text-align:center"><div style="font-size:22px;font-weight:300;color:#ffe3a6" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.1em;color:#ffe3a6" id="bLabel">TAP TO START</div></div></div>
-    <p style="font-size:12px;color:rgba(255,255,255,.65);margin-top:12px;line-height:1.6">3 cycles, about a minute. Turn your sound on and close your eyes: it rises as you breathe in and sinks as you breathe out. If holding feels uncomfortable, skip the hold.</p>
+<section class="screen step" id="s-r3">
+  <h1 class="st-t">Come home to yourself</h1><p class="st-s">Breathe first. Then go deeper, if you want to</p>
+  <div class="breath">
+        <div style="width:96px;height:96px;border-radius:50%;border:2px solid #ffd98f;background:rgba(255,217,143,.12);display:flex;align-items:center;justify-content:center;margin:14px auto;cursor:pointer;transition:transform .5s" id="bRing" onclick="startBreath()" role="button"><div style="text-align:center"><div style="font-size:22px;font-weight:300;color:#ffe3a6" id="bNum">4</div><div style="font-size:9px;font-weight:700;letter-spacing:.1em;color:#ffe3a6" id="bLabel">TAP TO START</div></div></div>
+    <p style="font-size:12px;color:rgba(255,255,255,.65);margin-top:12px;line-height:1.6">Three slow breaths, about a minute. In for 4, hold for 7, out for 8. Sound on, eyes closed. If holding feels uncomfortable, skip it.</p>
   </div>
   <div class="seg" id="medSeg"><button data-m="med" onclick="medMode('med')">With meditation</button><button data-m="breath" onclick="medMode('breath')">Only breathing today</button></div>
   <div id="medWrap">
@@ -1311,42 +1374,28 @@ body{font-weight:400}
     <div class="med-chs" id="medCh"></div><div class="med" id="medBox"><div class="med-sun"></div><div class="med-line" id="medLine">Sound on. Eyes closed, or resting on your little sun.</div><div class="med-bar"><i id="medBar"></i></div><div class="med-ctl"><button id="medBtn" onclick="medToggle()">Begin</button><button id="medEnd" onclick="medStop()" style="display:none">End</button></div></div>
     <button type="button" class="in-link" onclick="medStop();openMeds()">Choose another meditation</button>
   </div>
-  <div class="glass-card" style="margin-top:16px"><div class="sis-q" id="todayAff"></div></div>
-  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">I'm here. Continue.</button></div>
-  <footer>Marmaroph</footer>
+  <p class="aff" id="todayAff"></p>
+  <div class="dock"><button class="btn btn-primary" onclick="goStep(4)">I’m here</button></div>
 </section>
 
-<!-- S4 SENSE -->
-<section class="screen" id="s-r4">
-  <div class="stage-head"><span class="back-link" onclick="goStep(3)">← State</span><span class="stage-count">4 / 5</span></div>
-  <div class="rule-label"><span class="eyebrow" id="s4Eyebrow">S4 · SENSE</span></div>
-  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in vio"><img src="img/ql/step-sense.jpg" alt=""></div><div class="orb-shine"></div></div>
-  <div class="sec-title" id="s4Title">Know Yourself</div><div class="sec-title-sub" id="s4Sub"></div>
+<section class="screen step" id="s-r4">
+  <h1 class="st-t">Know yourself</h1><p class="st-s"><span id="s4Sub"></span></p>
+  <span id="s4Eyebrow" hidden></span><span id="s4Title" hidden></span>
   <div id="todayLesson"></div>
-  <button type="button" class="in-link" onclick="openMap()">See all thirty days</button>
-  <div class="ik-sec" id="ikSec">
-    <div class="sec-title" style="font-size:30px;margin-top:26px">Your ikigai today</div>
-    <div class="sec-title-sub">what makes this day worth living · tap a petal</div>
-    <div class="ik" id="ikBox"></div>
-    <div class="ik-ed" id="ikEd"></div>
-  </div>
-  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="saveJS();goStep(5)">Continue</button></div>
-  <footer>Marmaroph</footer>
+  <button type="button" class="in-link" onclick="openMap('s-r4')">See all sixty days</button>
+  <div class="ik-sec" id="ikSec"><h2 class="st-h">Your ikigai today</h2><p class="st-s">What makes this day worth living. Tap a petal</p><div class="ik" id="ikBox"></div><div class="ik-ed" id="ikEd"></div></div>
+  <div class="dock"><button class="btn btn-primary" onclick="saveJS();goStep(5)">Continue</button></div>
 </section>
 
-<!-- S5 SHARE -->
-<section class="screen" id="s-r5">
-  <div class="stage-head"><span class="back-link" onclick="goStep(4)">← Sense</span><span class="stage-count">5 / 5</span></div>
-  <div class="rule-label"><span class="eyebrow">S5 · SHARE</span></div>
-  <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in sis"><img src="img/ql/ritual-sisters.png" alt=""></div><div class="orb-shine"></div></div>
-  <div class="sec-title">Be Known</div><div class="sec-title-sub">for who you are</div>
-  <div class="glass-card" style="margin-top:14px">
-    <div class="eyebrow" style="margin-bottom:10px">Today's question for you and your sister</div>
+<section class="screen step" id="s-r5">
+  <h1 class="st-t">Be known</h1><p class="st-s">For who you are, not for what you do</p>
+  <div class="pane">
     <div class="sis-q" id="sisQ"></div>
     <textarea class="ie-ta" style="min-height:84px;margin-top:12px" id="sisA" aria-label="Your answer for your sister"></textarea>
     <div class="shr"><button onclick="sisSend()">Send to my sister</button><button onclick="sisCopy(this)">Copy</button></div>
   </div>
-  <div class="dci glass-card" id="dailyCheck">
+  <div class="dci" id="dailyCheck">
+    <h2 class="st-h" style="margin:26px 0 4px">Three taps about today</h2>
     <div class="dci-q">How present were you today?</div>
     <div class="dci-opts" data-f="mood"><button data-v="1">Far away</button><button data-v="2">Rushing</button><button data-v="3">In and out</button><button data-v="4">Here</button><button data-v="5">Alive</button></div>
     <div class="dci-q">Today I felt I was enough</div>
@@ -1354,16 +1403,15 @@ body{font-weight:400}
     <div class="dci-q">Today my worth came from</div>
     <div class="dci-opts" data-f="src"><button data-v="me">Being me</button><button data-v="looks">How I looked</button><button data-v="use">Being useful</button><button data-v="did">What I achieved</button><button data-v="att">Someone's attention</button></div>
   </div>
-  <div style="padding:14px 18px"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Let today count</button></div>
-  <p style="font-size:13px;color:#ffe3a6;text-align:center;display:none" id="markMsg"></p>
-  <div class="sec-title" style="font-size:24px;margin-top:20px">The Sunset Gathering</div>
+  <button id="markBtn" hidden></button><p id="markMsg" hidden></p>
+  <details class="fold"><summary><b>The Sunset Gathering</b><small>How your sixty days end, with the women who walked them</small></summary><div class="fold-in" style="text-align:center">
   <div style="text-align:center;margin:10px auto 0;position:relative"><div class="dinner-ring"><canvas id="dinnerRing" width="220" height="220"></canvas><div class="dinner-ring-inner"><div class="cd-num" id="cdNum">-</div><div class="cd-unit">DAYS LEFT</div></div></div></div>
   <p class="body-copy" style="margin:12px 0;text-align:center">You close the ritual watching a sunset with the women who walked it with you, nearby or on video. Nobody asks what you do.</p>
   <div style="padding:0 18px"><button class="btn btn-ghost" style="width:100%" onclick="openSistersCircle()">Event details and your Sisters Circle &#8594;</button></div>
   <div class="sec-title" style="font-size:18px;margin-top:16px">Your ritual month</div>
   <div class="month-cal"><div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="mc-body" id="calSeed"></div></div>
-  <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="completeRitual()">Complete today's ritual ✦</button></div>
-  <footer>Marmaroph</footer>
+  </div></details>
+  <div class="dock"><button class="btn btn-primary" onclick="completeRitual()">Complete today</button></div>
 </section>
 
 <section class="screen" id="s-together">
@@ -1402,35 +1450,62 @@ body{font-weight:400}
 
 <!-- MY PORTRAIT -->
 <section class="screen" id="s-portrait">
-  <div class="pg-top"><button class="pg-back" onclick="goHome()" aria-label="Back">&#8592;</button><span class="eyebrow">My Portrait</span><span style="width:34px"></span></div>
+  <h1 class="st-t" style="margin-top:34px">My portrait</h1>
   <div class="pt-orb"><canvas id="ptCv"></canvas></div>
   <div class="pt-sent" id="ptSent"></div>
+  <div class="doors" id="ptDoors"></div>
   <div id="ptBody"></div>
+  <div class="more"><button onclick="openTool('space','Light Corner Analyser')">Design my Light Corner</button><button onclick="showRefs()">The science behind this ritual</button><button onclick="goWelcome()">Ritual settings</button><button onclick="var b=document.querySelector('.mms-fab');if(b)b.click()">Something not working?</button></div>
   <p class="soft-note" style="text-align:center">Only you see your portrait. Your sister sees what you choose to send her.</p>
-  <footer>Marmaroph</footer>
 </section>
 
-<!-- VALUES COMPASS -->
-<section class="screen" id="s-values">
-  <div class="pg-top"><button class="pg-back" onclick="valBack()" aria-label="Back">&#8592;</button><span class="eyebrow">Values Compass</span><span style="width:34px"></span></div>
-  <div class="sec-title" style="font-size:30px;margin-top:6px">Which five feel like you?</div>
-  <div class="sec-title-sub" id="valN"></div>
-  <div class="vals" id="valList"></div>
-  <div id="valMine"></div>
-  <div style="padding:18px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="valBack()">Keep my compass ✦</button></div>
-  <footer>Marmaroph</footer>
+<!-- WHAT YOUR DAYS ARE TELLING YOU -->
+<section class="screen" id="s-mirror"><div class="mr-bar" id="mrBar"></div><button class="round mr-x" onclick="mirClose()" aria-label="Close">&#10005;</button><div class="mr-stage" id="mrStage" aria-live="polite"></div><div class="mr-nav"><button class="round" id="mrPrev" onclick="mirGo(-1)" aria-label="Back">&#8592;</button><button class="btn btn-primary" id="mrNext" onclick="mirGo(1)">Next</button></div></section>
+
+<!-- MY FOUR CIRCLES -->
+<section class="screen" id="s-circles">
+  <div class="pg-top"><button class="pg-back" onclick="circBack()" aria-label="Back">&#8592;</button><span></span><span style="width:34px"></span></div>
+  <h1 class="st-t" style="margin-top:0">My four circles</h1><p class="st-s">The western ikigai. Not one perfect answer, just a place to look</p>
+  <div class="cc" id="ccBox"></div><div class="ik-ed" id="ccEd"></div>
 </section>
+
+<!-- WHAT I VALUE -->
+<section class="screen step2" id="s-values"><div class="pg-top"><button class="pg-back" onclick="valPrev()" aria-label="Back">&#8592;</button><div class="v-d" id="valDots"></div><span style="width:34px"></span></div><div id="valBox"></div><div class="dock"><button class="btn btn-primary" id="valGo" onclick="valNext()">Next</button></div></section>
+<section class="screen" id="s-worthmap"><div class="pg-top"><button class="pg-back" onclick="openPortrait()" aria-label="Back">&#8592;</button><span></span><span style="width:34px"></span></div><div id="vmBox"></div></section>
+<!-- THE GIRL I WAS -->
+<section class="screen" id="s-girl"><div class="pg-top"><button class="pg-back" onclick="girlBack()" aria-label="Back">&#8592;</button><span></span><span style="width:34px"></span></div><div id="gBox"></div></section>
 
 <!-- MEDITATIONS -->
 <section class="screen" id="s-meds"><div class="pg-top"><button class="pg-back" onclick="goStep(3)" aria-label="Back">&#8592;</button><span class="eyebrow">Meditations</span><span style="width:34px"></span></div><div class="map30" id="medList"></div><footer>Marmaroph</footer></section>
 
 <!-- THE THIRTY DAYS -->
-<section class="screen" id="s-map"><div class="pg-top"><button class="pg-back" onclick="mapBack()" aria-label="Back">&#8592;</button><span class="eyebrow">The Thirty Days</span><span style="width:34px"></span></div><div class="map30" id="mapList"></div><footer>Marmaroph</footer></section>
+<section class="screen" id="s-map"><h1 class="st-t" style="margin-top:34px">My sixty days</h1><p class="st-s" id="mapSub"></p>
+  <button class="wide" onclick="openProgress()"><b>What is changing</b><small>Your presence, your worth, your streak</small></button>
+  <div class="path" id="mapList"></div>
+  <details class="fold"><summary><b>My calendar</b><small>Your ritual month, and reminders in your phone</small></summary><div class="fold-in">
+  <!-- Month calendar -->
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow" id="homeCalTitle">Your ritual month</span></div>
+  <div class="month-cal rise">
+    <div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="mc-body" id="calHome"></div>
+  </div>
+
+  <!-- Add to calendar -->
+  <div class="rule-label" style="margin-top:18px"><span class="eyebrow">Add to your calendar</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 18px 0" class="rise">
+    <button class="sync-btn" onclick="syncGoogle()" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px">◷</span>Google</button>
+    <button class="sync-btn" onclick="syncOutlook()" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px">◫</span>Outlook</button>
+    <button class="sync-btn" onclick="syncICS()" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px"></span>Apple</button>
+    <button class="sync-btn" onclick="syncNotion&&syncNotion(this)" style="flex:1;min-width:70px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:rgba(255,255,255,.7);font-size:10px;font-family:'Montserrat',sans-serif;cursor:pointer;text-align:center"><span style="display:block;font-size:16px;margin-bottom:4px">▤</span>Notion</button>
+  </div>
+
+  </div></details>
+</section>
 
 <!-- MY PROGRESS -->
 <section class="screen" id="s-progress">
-  <div class="pg-top"><button class="pg-back" onclick="goHome()" aria-label="Back">&#8592;</button><span class="eyebrow">My Progress</span><span style="width:34px"></span></div>
-  <div class="sec-title" style="font-size:28px;margin-top:4px">You are getting to know her</div><div class="sec-title-sub" id="pgLevel"></div>
+  <div class="pg-top"><button class="pg-back" onclick="openMap()" aria-label="Back">&#8592;</button><span></span><span style="width:34px"></span></div>
+  <div class="sec-title" style="font-size:28px;margin-top:4px">What is changing</div><div class="sec-title-sub" id="pgLevel"></div>
   <div class="pg-ring-wrap"><canvas id="pgRing" width="220" height="220"></canvas><div class="pg-ring-in"><b id="pgDays">0</b><span>days lived here</span></div></div>
   <div class="pg-stats"><div><b id="pgStreak">0</b><span>day streak</span></div><div><b id="pgJ">0</b><span>joys lived</span></div><div><b id="pgS">0</b><span>seeds</span></div></div>
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Your ritual days</span></div>
@@ -1438,24 +1513,18 @@ body{font-weight:400}
   <div class="rule-label" style="margin-top:22px"><span class="eyebrow">Is your ritual working?</span></div>
   <div id="pgWorking"></div>
   <div class="reflect-card rise" id="rd1Form" style="display:none">
-    <h4>Before you begin</h4><p>Three honest answers. You will read them again on day 30.</p>
+    <h4>Before you begin</h4><p>Three honest answers. You will read them again on day 60.</p>
     <div class="fgrp"><label class="flbl" for="rq1">Who are you today, in one line?</label><textarea class="ie-ta" id="rq1" style="min-height:70px"></textarea></div>
     <div class="fgrp"><label class="flbl" for="rq2">What are you waiting for?</label><textarea class="ie-ta" id="rq2" style="min-height:70px"></textarea></div>
     <div class="fgrp"><label class="flbl" for="rq3">What do you hope to feel?</label><textarea class="ie-ta" id="rq3" style="min-height:70px"></textarea></div>
     <button class="btn btn-ghost" style="width:100%" onclick="saveRD1()">Seal my words</button>
   </div>
   <div class="reflect-card rise" id="rd1View" style="display:none"></div>
-  <div style="padding:18px 18px 0;display:flex;gap:10px"><button class="btn btn-ghost" style="flex:1" onclick="openPortrait()">My portrait</button><button class="btn btn-primary" style="flex:1" onclick="goHome()">Back to my ritual</button></div>
+  <div style="padding:18px 18px 0;display:flex;gap:10px"><button class="btn btn-ghost" style="flex:1" onclick="openMap()">Back to my sixty days</button></div>
   <footer>Marmaroph</footer>
 </section>
 
-<section class="screen" id="s-done">
-  <div class="done-hero"><div class="done-star sunc">✦</div><div class="done-title" id="doneTitle"></div><div class="done-day" id="doneDay"></div></div>
-  <div class="done-quote" id="doneQuote" style="font-size:20px"></div>
-  <p class="body-copy" style="text-align:center;margin:0 0 16px">Tonight, come back for one question: where did you feel alive today?</p>
-  <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" onclick="goHome()">Back to my ritual</button></div>
-  <footer>Marmaroph</footer>
-</section>
+<section class="screen" id="s-done"><div class="dn"><h1 class="dn-t" id="doneTitle"></h1><p class="dn-d" id="doneDay"></p></div><div class="dn-b"><p class="dn-q" id="doneQuote"></p><div id="doneMir"></div><button class="btn btn-ghost" id="doneBtn" onclick="goHome()">Back to today</button><p class="dn-n">Tonight, one question is waiting: where did you feel alive?</p></div></section>
 
 <section class="screen" id="s-refs">
   <div class="stage-head">
@@ -1481,24 +1550,28 @@ body{font-weight:400}
 </div>
 
 
+<nav class="arc" id="arc" aria-label="The five steps of today"><button class="round arc-x" onclick="goHome()" aria-label="Leave the ritual and go to Today">&#10005;</button><svg id="arcL" aria-hidden="true"></svg><div id="arcN"></div></nav>
+<nav class="tabs" id="tabs" aria-label="My ritual"><button data-t="home" onclick="goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg><span>Today</span></button><button data-t="map" onclick="openMap()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h7"/></svg><span>My 60 days</span></button><button data-t="portrait" onclick="openPortrait()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.200 2 7 6"/></svg><span>My portrait</span></button><button data-t="sister" onclick="goSister()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.300-7-9.300A3.900 3.900 0 0 1 12 8.300a3.900 3.900 0 0 1 7 2.400C19 15.700 12 20 12 20Z"/></svg><span>My sister</span></button></nav>
+
 <script>
 /* ── State: everything lives under ie_ and is backed up to her account by ie-backup.js ── */
 function pj(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v===null?d:v}catch(e){return d}}
 var S={path:'',days:pj('ie_d',[]),last:'',quiz:pj('ie_quiz',null),port:pj('ie_port',{}),js:pj('ie_js',{}),lit:pj('ie_lit',{}),vals:pj('ie_vals',{l:[],m:{}}),
-  rd1:pj('ie_rd1',null),rd30:pj('ie_rd30',null),refl:pj('ie_refl',{}),startMonth:'',buddyActive:false,buddyProfile:pj('ie_bp',null),buddyPhotoData:'',todayFeeling:''};
+  wv:pj('ie_wv',{}),girl:pj('ie_girl',null),circ:pj('ie_circ',{love:[],good:[],world:[],paid:[],free:0,tryx:''}),mir:pj('ie_mir',{}),rd1:pj('ie_rd1',null),rd30:pj('ie_rd30',null),refl:pj('ie_refl',{}),startMonth:'',buddyActive:false,buddyProfile:pj('ie_bp',null),buddyPhotoData:'',todayFeeling:''};
 try{S.path=localStorage.getItem('ie_p')||'';S.last=localStorage.getItem('ie_last')||'';S.startMonth=localStorage.getItem('ie_sm')||'';S.buddyActive=localStorage.getItem('ie_buddy')==='1';S.buddyPhotoData=localStorage.getItem('ie_bph')||''}catch(e){}
-while(S.days.length<30)S.days.push(false);
-function TOTAL(){var d=daysDone();return Math.max(30,Math.ceil((d+1)/30)*30)}
+while(S.days.length<IE_DAYS)S.days.push(false);
+function TOTAL(){var d=daysDone();return Math.max(IE_DAYS,Math.ceil((d+1)/30)*30)}
+function LS(day){return IE_LESSONS[IE_ORDER[day]]}
 function sv(){ss('ie_p',S.path);ss('ie_last',S.last);ss('ie_sm',S.startMonth);ss('ie_buddy',S.buddyActive?'1':'0');ss('ie_bph',S.buddyPhotoData||'');
-  [['ie_d',S.days],['ie_quiz',S.quiz],['ie_port',S.port],['ie_js',S.js],['ie_lit',S.lit],['ie_vals',S.vals],['ie_rd1',S.rd1],['ie_rd30',S.rd30],['ie_refl',S.refl],['ie_bp',S.buddyProfile]].forEach(function(a){ss(a[0],JSON.stringify(a[1]))})}
+  [['ie_d',S.days],['ie_quiz',S.quiz],['ie_port',S.port],['ie_js',S.js],['ie_lit',S.lit],['ie_vals',S.vals],['ie_rd1',S.rd1],['ie_rd30',S.rd30],['ie_refl',S.refl],['ie_bp',S.buddyProfile],['ie_wv',S.wv],['ie_girl',S.girl],['ie_circ',S.circ],['ie_mir',S.mir]].forEach(function(a){ss(a[0],JSON.stringify(a[1]))})}
 function daysDone(){return S.days.filter(Boolean).length}
 function dkey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function $(i){return document.getElementById(i)}
 /* the lesson of today: after she marks the day, today's lesson stays until tomorrow */
-function lessonIx(){var d=daysDone();if(S.last===dkey()&&d>0)d--;return d<30?d:d%30} /* after the thirty days, the lessons come back one by one */
-function lastIx(){return daysDone()>=30?29:lessonIx()}
-function weekIx(){return Math.min(3,Math.floor(lessonIx()/7))}
+function lessonIx(){var d=daysDone();if(S.last===dkey()&&d>0)d--;return d<IE_DAYS?d:d%IE_DAYS} /* after the sixty days, the lessons come back one by one */
+function lastIx(){return daysDone()>=IE_DAYS?IE_DAYS-1:lessonIx()}
+function weekIx(){return Math.min(7,Math.floor(lessonIx()/7))}
 
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function ss(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
@@ -2002,11 +2075,6 @@ function drawCelestial(){
       ctx.beginPath();ctx.arc(px,py,pl.r,0,6.28);ctx.fillStyle='rgba('+pl.color+',.5)';ctx.fill();
       if(pl.ring){ctx.beginPath();ctx.ellipse(px,py,pl.r*3,pl.r*.8,-.3,0,6.28);ctx.strokeStyle='rgba('+pl.color+',.2)';ctx.lineWidth=.5;ctx.stroke()}
     }
-    // Moon crescent top right
-    var mx=W*.85,my=H*.12;
-    ctx.beginPath();ctx.arc(mx,my,8,0,6.28);ctx.fillStyle='rgba(205,170,255,.08)';ctx.fill();
-    ctx.beginPath();ctx.arc(mx,my,8,0,6.28);ctx.strokeStyle='rgba(205,170,255,.15)';ctx.lineWidth=.5;ctx.stroke();
-    ctx.beginPath();ctx.arc(mx+3,my-1,6,0,6.28);ctx.fillStyle='rgba(100,48,178,.95)';ctx.fill();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -2306,21 +2374,33 @@ function showToast(msg){
 
 
 /* ── Navigation ── */
-function show(id){if(id!=='s-r3'){if(bOn)stopBreath();if(MED.on)medStop()}document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=$(id);if(el){el.classList.add('active');el.scrollTop=0}}
+function show(id){if(id!=='s-r3'){if(bOn)stopBreath();if(MED.on)medStop()}document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});var el=$(id);if(el){el.classList.add('active');el.scrollTop=0}navSync(id)}
+var TAB={'s-home':'home','s-map':'map','s-progress':'map','s-portrait':'portrait','s-buddy-hub':'sister','s-buddy-profile':'sister'};
+function navSync(id){var m=/^s-r([1-5])$/.exec(id),n=m?+m[1]:0,t=S.path?TAB[id]:'';document.body.setAttribute('data-nav',n?'step':t?'tab':'none');ieSky(n||(id==='s-done'?6:id==='s-together'?1:id==='s-mirror'?(MIR&&MIR.n>=60?4:1):id==='s-circles'?1:0),!n&&id!=='s-done');
+  if(n)arcDraw(n);document.querySelectorAll('#tabs button').forEach(function(b){var on=b.getAttribute('data-t')===t;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+var STEPS=['Space','Symbolism','State','Sense','Share'];
+function arcDraw(n){var W=Math.min(innerWidth,document.body.clientWidth),p=[],i;for(i=0;i<=40;i++){var q=ieArc(1+i/10,W);p.push((i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1))}
+  $('arcL').setAttribute('viewBox','0 0 '+W+' 150');$('arcL').innerHTML='<path d="'+p.join('')+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round"/><path d="'+p.slice(0,(n-1)*10+1).join('')+'" fill="none" stroke="#ffdf9f" stroke-width="1.8" stroke-linecap="round"/>';
+  $('arcN').innerHTML=STEPS.map(function(t,k){var q=ieArc(k+1,W),c=k+1<n?'was':k+1===n?'on':'';return '<button class="'+c+'" style="left:'+q.x+'px;top:'+q.y+'px" onclick="goStep('+(k+1)+')"'+(c==='on'?' aria-current="step"':'')+' aria-label="Step '+(k+1)+', '+t+'"><i></i><span>'+t+'</span></button>'}).join('')}
+window.addEventListener('resize',function(){var a=document.querySelector('.step.active');if(a)arcDraw(+a.id.slice(3))});
+function goSister(){if(S.buddyActive){show('s-buddy-hub');renderBuddyHub()}else{show('s-buddy-profile');renderBuddyProfileForm()}}
+function coverGo(){if(S.path){goHome();return}$('prepStep1').scrollIntoView({behavior:'smooth',block:'start'})}
 function goWelcome(){show('s-welcome')}
-function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
+function goHome(){show('s-home');renderHome()}
+/* no choice to make when she has no sister yet: straight to step 1 */
+function startToday(){if(S.buddyActive){show('s-together');tgChoice()}else goStep(1)}
 function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});
   if(n===1){setSpaceBtn();spOpen()}if(n===2)litOpen();if(n===3)medOpen();if(n===4){lessonPick=null;renderLesson();ikOpen()}if(n===5)shareOpen()}
-function completeRitual(){if(S.last!==dkey())markDay();var ix=lessonIx();$('doneTitle').textContent='Today was yours';$('doneDay').textContent='DAY '+daysDone()+' · '+(S.path?IE_CH[S.path].n.toUpperCase():'');$('doneQuote').textContent='“'+IE_LESSONS[ix].i+'”';show('s-done')}
+function completeRitual(){if(S.last!==dkey())markDay();var ix=lessonIx();$('doneTitle').textContent='Today was yours';$('doneDay').textContent='Day '+daysDone()+(S.path?', '+IE_CH[S.path].n:'');var md=mirDue();$('doneMir').innerHTML=md?'<button class="btn btn-primary" onclick="openMirror('+md+')">See what your days are telling you</button>':'';$('doneQuote').textContent='“'+LS(ix).i+'”';show('s-done')}
 function showRefs(){show('s-refs');$('refsContent').innerHTML=IE_REFS.map(function(s){return '<div class="sec-title" style="font-size:21px;margin-top:20px">'+esc(s.cat)+'</div>'+s.items.map(function(r){return '<div class="glass-card" style="margin:8px 0 0;padding:14px 16px"><div style="font-size:13.5px;font-weight:600;line-height:1.5">'+esc(r.t)+'</div><div style="font-size:12px;color:var(--gold);margin-top:4px">'+esc(r.a)+' ('+r.y+')</div><p style="font-size:12.5px;color:rgba(255,255,255,.68);line-height:1.65;margin-top:8px">'+esc(r.note)+'</p></div>'}).join('')}).join('')}
 
 /* ── Calendar links ── */
 function calStart(){var p=(S.startMonth||'').split('-'),n=new Date();n.setHours(0,0,0,0);var d=p.length===2?new Date(+p[0],+p[1]-1,1):n;return d<n?n:d}
 function ymd(d){return dkey(d).replace(/-/g,'')}
-function syncGoogle(){var d=calStart(),e=new Date(d.getTime());e.setDate(e.getDate()+1);window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('I’m Enough ritual')+'&dates='+ymd(d)+'/'+ymd(e)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY;COUNT=30'),'_blank')}
+function syncGoogle(){var d=calStart(),e=new Date(d.getTime());e.setDate(e.getDate()+1);window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('I’m Enough ritual')+'&dates='+ymd(d)+'/'+ymd(e)+'&recur='+encodeURIComponent('RRULE:FREQ=DAILY;COUNT=60'),'_blank')}
 function syncOutlook(){window.open('https://outlook.live.com/calendar/0/deeplink/compose?subject='+encodeURIComponent('I’m Enough ritual')+'&body='+encodeURIComponent('10 to 15 minutes that are only yours'),'_blank')}
-function syncICS(){var c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Marmaroph//Im Enough//EN','BEGIN:VEVENT','UID:ie-'+Date.now()+'@marmaroph.com','DTSTAMP:'+ymd(new Date())+'T000000Z','SUMMARY:I’m Enough ritual','DTSTART:'+ymd(calStart())+'T080000','DURATION:PT15M','RRULE:FREQ=DAILY;COUNT=30','END:VEVENT','END:VCALENDAR'].join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='im-enough.ics';a.click()}
-function syncNotion(b){try{navigator.clipboard.writeText('I’m Enough ritual, every day for 30 days, 10 to 15 minutes').then(function(){showToast('Copied. Paste it in Notion.')})}catch(e){}}
+function syncICS(){var c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Marmaroph//Im Enough//EN','BEGIN:VEVENT','UID:ie-'+Date.now()+'@marmaroph.com','DTSTAMP:'+ymd(new Date())+'T000000Z','SUMMARY:I’m Enough ritual','DTSTART:'+ymd(calStart())+'T080000','DURATION:PT15M','RRULE:FREQ=DAILY;COUNT=60','END:VEVENT','END:VCALENDAR'].join('\r\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='im-enough.ics';a.click()}
+function syncNotion(b){try{navigator.clipboard.writeText('I’m Enough ritual, every day for 60 days, 10 to 15 minutes').then(function(){showToast('Copied. Paste it in Notion.')})}catch(e){}}
 
 /* ── Where are you now: seven questions ── */
 var QZ=[
@@ -2360,9 +2440,9 @@ function renderResult(scroll){var c=IE_CH[S.path],z=S.quiz||{},ps=arr(z.pil),ws=
   if(mv)pt+=(pt?'<br><br>':'')+'<b>'+(st.length?'And something has just moved.':'The pillar that held you has moved.')+'</b> '+IE_PIL.moved.d;
   el.innerHTML='<div class="ier"><div class="ier-k">This sounds like you</div>'+cs.map(function(k,i){return '<div class="ier-n"'+(cs.length>1?' style="font-size:'+(i?28:38)+'px"':'')+'>'+(i?'<span style="font-size:.7em;opacity:.7">and </span>':'')+IE_CH[k].n+'</div>'}).join('')+'<div class="ier-a">'+(cs.length>1?'you can live more than one chapter at once':c.age+', at any age')+'</div>'+cs.map(function(k){return '<div class="ier-h">“'+IE_CH[k].h+'”</div>'}).join('')+
     '<div class="ier-sw">Is there more of you? Tap every chapter that fits.</div><div class="ier-chs">'+Object.keys(IE_CH).map(function(k){var on=cs.indexOf(k)>=0;return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" onclick="pickCh(\''+k+'\')">'+(on?'✓ ':'')+IE_CH[k].n+'</button>'}).join('')+'</div>'+
-    '<div class="ier-q"><small>Your '+(cs.length>1?'questions':'question')+' for 30 days</small>'+cs.map(function(k){return '<b style="display:block;margin-top:6px">'+IE_CH[k].q+'</b>'}).join('')+'</div>'+house(ps)+
+    '<div class="ier-q"><small>Your '+(cs.length>1?'questions':'question')+' for 60 days</small>'+cs.map(function(k){return '<b style="display:block;margin-top:6px">'+IE_CH[k].q+'</b>'}).join('')+'</div>'+house(ps)+
     '<p class="ier-p">'+pt+'<br><br>The small one on the right is you. That is the one we grow.</p>'+
-    (ws.length||ow?'<div class="ier-k" style="margin-top:20px">Where your worth learned to live</div>'+ws.map(function(k){return '<div class="ier-w" style="margin-top:10px"><i>✦</i><div><b>'+IE_WORTH[k].n+'</b><p>'+IE_WORTH[k].t+'</p></div></div>'}).join('')+(ow?'<div class="ier-w" style="margin-top:10px"><i>✦</i><div><b>In your own words</b><p>“'+esc(ow)+'” Notice, these thirty days, when part of you is still working for that.</p></div></div>':''):'')+careNote()+
+    (ws.length||ow?'<div class="ier-k" style="margin-top:20px">Where your worth learned to live</div>'+ws.map(function(k){return '<div class="ier-w" style="margin-top:10px"><i>✦</i><div><b>'+IE_WORTH[k].n+'</b><p>'+IE_WORTH[k].t+'</p></div></div>'}).join('')+(ow?'<div class="ier-w" style="margin-top:10px"><i>✦</i><div><b>In your own words</b><p>“'+esc(ow)+'” Notice, these weeks, when part of you is still working for that.</p></div></div>':''):'')+careNote()+
     (mv?'<p class="soft-note">If you have lost someone or something that held your life, you do not have to look for the bright side here. Go slowly, skip any question, and choose only breathing on the hard days. This is a practice beside your grief, not a replacement for support from a therapist or people you trust.</p>':'')+
     cs.map(function(k){return '<p class="ier-p" style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:21px;line-height:1.4;color:#fff">'+IE_CH[k].m+'</p>'}).join('')+
     '<button type="button" class="ieq-back" onclick="QI=0;QA={};renderQuiz()">Answer the questions again</button></div>';
@@ -2387,13 +2467,12 @@ function renderSpaceCard(){var r=spaceRes(),done=!!(r&&r.analysis),b=ls('ie_spac
 /* ── Home ── */
 function getStreak(){if(!S.last)return 0;var ks=Object.keys(S.refl).filter(function(k){return S.refl[k].on}).sort(),n=0,d=new Date();if(ks.indexOf(dkey(d))<0)d.setDate(d.getDate()-1);while(ks.indexOf(dkey(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
 function counts(){var j=0,s=0;Object.keys(S.js).forEach(function(k){var x=S.js[k];if(x.alive)j++;if(x.done)s++});return{j:j,s:s}}
-function renderHome(){var dn=daysDone(),pct=Math.min(100,Math.round(dn/30*100)),c=IE_CH[S.path||'1'],nm=(S.buddyProfile||{}).displayName;
-  $('helloTxt').textContent=nm?'Hello, '+nm:'Hello, you';$('homeChip').textContent=c.n+(dn>=30?' · yours to keep':' · week '+(weekIx()+1)+' · '+IE_WEEKS[weekIx()].n);
-  $('progMetaLbl').textContent=dn>=30?'Learned. Now yours to live':'Your 30 days of learning';$('pctLabel').textContent=pct+'%';setTimeout(function(){$('homeFill').style.width=pct+'%'},100);
-  $('dayNum').innerHTML=(S.last===dkey()?dn:dn+1)+'<span> '+(S.last===dkey()&&dn===1?'day':'days')+'</span>';$('chipStreak').textContent='✦ '+getStreak()+' streak';
-  var ck={7:['Week 1 is done','You have stopped waiting for seven days. That is already a different life.'],14:['Halfway','Open My Portrait and read your nights together. Something is repeating.'],21:['Three weeks','You know her better than you did. Now you get to live as her.'],30:['Thirty days','The lessons are finished. Your sun, your sky, your garden and your nightly question stay with you.']}[dn],cb=$('checkinBanner');
-  cb.style.display=ck?'block':'none';if(ck){$('checkinDay').textContent='Day '+dn;$('checkinTitle').textContent=ck[0];$('checkinBody').textContent=ck[1]}
-  var pn=Object.keys(S.port).length;$('hubPort').textContent=pn?pn+(pn===1?' answer':' answers')+' so far':'Who you are, in your own words';$('hubVal').textContent=S.vals.l.length?S.vals.l.join(', '):'Choose the five that are yours';
+function renderHome(){var dn=daysDone();
+  var done=S.last===dkey(),ix=lessonIx(),l=LS(ix);
+  $('dayN').textContent=dn>=IE_DAYS?(dn+(done?0:1))+' days':'Day '+(done?dn:dn+1);$('dayL').textContent=l.t;
+  $('dayBtn').textContent=done?'Open today again':dn?'Begin today':'Begin day 1';$('daySub').textContent=done?'Today is yours. Your question for tonight is below.':'Five steps, 10 to 15 minutes'+(getStreak()>1?'. '+getStreak()+' days in a row':'');
+  $('coverBtn').textContent='Back to today';
+  var md=mirDue();$('mirCard').innerHTML=md?'<button class="mir-in" onclick="openMirror('+md+')"><canvas width="1" height="1" hidden></canvas><b>'+(md===60?'Your portrait is ready':'What your days are telling you')+'</b><span>'+(md===60?'Sixty days, in your own words':'Your first '+md+' days, in your own words')+'</span><i>Open</i></button>':'';
   $('buddyHomeCard').style.display=S.buddyActive?'block':'none';renderNight();skyDraw()}
 
 /* the nightly question */
@@ -2428,9 +2507,9 @@ function skyDraw(){var n=counts();$('skyJ').textContent=n.j;$('skyS').textConten
 
 /* ── S2: her little sun ── */
 var LP={lit:0,run:false};
-function litOpen(){var k=dkey(),q=IE_LIGHT[lessonIx()%IE_LIGHT.length];$('litQ').textContent=q;$('litTxt').value=S.lit[k]||'';if(S.lit[k])LP.on=true;$('lampT').textContent=LP.on?'It is lit. So are you.':'Tap to light your little sun';litList();lampDraw()}
+function litOpen(){var k=dkey(),q=IE_LIGHT[lessonIx()%IE_LIGHT.length];$('litQ').textContent=q;$('litTxt').value=S.lit[k]||'';if(S.lit[k])LP.on=true;$('lampT').textContent=LP.on?'It is lit. So are you.':'Tap to light it';litList();lampDraw()}
 function litList(){var ks=Object.keys(S.lit).sort().reverse().filter(function(k){return k!==dkey()}).slice(0,5);$('litList').innerHTML=ks.length?'<div class="eyebrow" style="border:0;font-family:Montserrat">What you have told the light</div>'+ks.map(function(k){return '<div><span>✦</span>'+esc(S.lit[k])+'</div>'}).join(''):''}
-function lampLight(){LP.on=!LP.on;$('lampT').textContent=LP.on?'It is lit. So are you.':'Tap to light your little sun';if(LP.on)chime(true);lampDraw()}
+function lampLight(){LP.on=!LP.on;$('lampT').textContent=LP.on?'It is lit. So are you.':'Tap to light it';if(LP.on)chime(true);lampDraw()}
 function saveLit(){var v=$('litTxt').value.trim();if(!v)return;S.lit[dkey()]=v.slice(0,300);sv();LP.on=true;LP.boost=1;$('lampT').textContent='The light has heard you.';chime(true);lampDraw()}
 function lampDraw(){if(LP.run)return;LP.run=true;var c=$('lampCv'),x=c.getContext('2d'),d=Math.min(2,window.devicePixelRatio||1),W=260;c.width=c.height=W*d;x.setTransform(d,0,0,d,0,0);var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function fr(ms){if(!$('s-r2').classList.contains('active')){LP.run=false;return}var t=still?2:ms/1000;LP.lit+=((LP.on?1:0)-LP.lit)*(still?1:.05);LP.boost=(LP.boost||0)*.985;var L=LP.lit,fl=.94+.05*Math.sin(t*9)+.03*Math.sin(t*23),cx=130,by=206;x.clearRect(0,0,W,W);
@@ -2451,12 +2530,12 @@ function lampDraw(){if(LP.run)return;LP.run=true;var c=$('lampCv'),x=c.getContex
 var MED={on:false,i:0,w:0,ch:'',t:null,mode:'med'};
 function hasMoved(){return arr((S.quiz||{}).pil).indexOf('moved')>=0}
 /* ch is a chapter, or 'x' for the one about change and loss */
-function medOf(w,ch){if(ch==='x')return IE_MED_MOVED;var m=IE_MEDS[w],c=m.c[ch]||m.c['1'];return{t:c.t,s:c.s,l:m.a.concat(c.l,m.z)}}
+function medOf(w,ch){if(ch==='x')return IE_MED_MOVED;var m=IE_MEDS[w],c=m.c[ch]||m.c['*']||m.c['1'];return{t:c.t,s:c.s,l:m.a.concat(c.l,m.z)}}
 function medMode(m){MED.mode=m;ss('ie_medmode',m);document.querySelectorAll('#medSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===m)});$('medWrap').style.display=m==='med'?'':'none';if(m!=='med'&&MED.on)medStop()}
 function medLen(m){return Math.round(m.l.reduce(function(a,l){return a+l[1]},0)/60)}
 function medOpen(w,ch){MED.w=w==null?weekIx():w;var cs=chs();if(ch)MED.ch=ch;else if(MED.ch!=='x'&&cs.indexOf(MED.ch)<0||!MED.ch||(MED.ch==='x'&&!hasMoved()))MED.ch=cs[0];
   medMode(w==null?(ls('ie_medmode')||'med'):'med');$('todayAff').textContent='“'+IE_AFF[MED.w]+'”';medShow()}
-function medShow(){var m=medOf(MED.w,MED.ch),o=chs().concat(hasMoved()?['x']:[]);$('medT').textContent=m.t;$('medS').textContent=(MED.ch==='x'?'any day':'week '+(MED.w+1)+' of 4')+' · '+medLen(m)+' min · '+m.s;
+function medShow(){var m=medOf(MED.w,MED.ch),o=(IE_MEDS[MED.w].c['*']?[chs()[0]]:chs()).concat(hasMoved()?['x']:[]);$('medT').textContent=m.t;$('medS').textContent=(MED.ch==='x'?'any day':'Week '+(MED.w+1)+'')+', '+medLen(m)+' minutes, '+m.s;
   $('medCh').innerHTML=o.length>1?o.map(function(k){return '<button type="button" class="'+(k===MED.ch?'on':'')+'" onclick="medPick(\''+k+'\')">'+(k==='x'?'Something moved':IE_CH[k].n)+'</button>'}).join(''):'';if(MED.on||MED.i)medStop();else medReset()}
 function medPick(k){MED.ch=k;medShow()}
 function medReset(){$('medLine').classList.remove('off');$('medLine').textContent='Sound on. Eyes closed, or resting on your little sun.';$('medBar').style.width='0';$('medBtn').textContent='Begin';$('medEnd').style.display='none'}
@@ -2464,29 +2543,29 @@ function medToggle(){if(MED.on){clearTimeout(MED.t);MED.on=false;breathSound('st
 function medLineGo(){var l=medOf(MED.w,MED.ch).l;if(!MED.on)return;if(MED.i>=l.length){MED.on=false;MED.i=0;breathSound('end');$('medBar').style.width='100%';$('medLine').textContent='Thank you for coming home.';$('medLine').classList.remove('off');$('medBtn').textContent='Again';$('medEnd').style.display='none';return}
   var e=$('medLine'),x=l[MED.i];e.classList.add('off');setTimeout(function(){if(MED.on){e.textContent=x[0];e.classList.remove('off')}},900);breathSound(MED.i%2?'out':'in',Math.min(9,x[1]));$('medBar').style.width=Math.round(MED.i/l.length*100)+'%';MED.t=setTimeout(function(){MED.i++;medLineGo()},x[1]*1000)}
 function medStop(){clearTimeout(MED.t);MED.on=false;MED.i=0;try{breathSound('stop')}catch(e){}medReset()}
-function openMeds(){show('s-meds');var cs=chs(),row=function(w,k){var m=medOf(w,k);return '<button onclick="goStep(3);medOpen('+w+',\''+k+'\')"><i>'+(k==='x'?'♡':w+1)+'</i><span>'+m.t+'<br><small style="font:400 12px/1.5 Montserrat,sans-serif;color:rgba(255,255,255,.7)">'+medLen(m)+' min · '+m.s+'</small></span></button>'};
-  $('medList').innerHTML='<div class="sec-title" style="font-size:30px">Your meditations</div><p class="body-copy" style="text-align:center;margin:6px 0 0">One for each week, written for your chapter. Come back to any of them.</p>'+(hasMoved()?'<div class="wk">For the hard days<small>any week, as often as you need</small></div>'+row(weekIx(),'x'):'')+cs.map(function(k){return '<div class="wk">'+IE_CH[k].n+'<small>'+IE_CH[k].q+'</small></div>'+[0,1,2,3].map(function(w){return row(w,k)}).join('')}).join('')}
+function openMeds(){show('s-meds');var cs=chs(),row=function(w,k){var m=medOf(w,k);return '<button onclick="goStep(3);medOpen('+w+',\''+k+'\')"><i>'+(k==='x'?'♡':w+1)+'</i><span>'+m.t+'<br><small style="font:400 12px/1.5 Montserrat,sans-serif;color:rgba(255,255,255,.8)">'+medLen(m)+' minutes, '+m.s+'</small></span></button>'};
+  $('medList').innerHTML='<h1 class="st-t">Your meditations</h1><p class="st-s">One for each week. Come back to any of them</p>'+(hasMoved()?row(weekIx(),'x'):'')+IE_MEDS.map(function(m,w){return (m.c['*']?[cs[0]]:cs).map(function(k){return row(w,k)}).join('')}).join('')}
 document.addEventListener('visibilitychange',function(){if(document.hidden&&MED.on)medToggle()});
 
 /* ── S4: the lesson, her question, the mindset flip ── */
 var lessonPick=null;
-function renderLesson(){var now=lessonIx(),ix=lessonPick!=null&&lessonPick<=lastIx()?lessonPick:now,l=IE_LESSONS[ix],w=Math.min(3,Math.floor(ix/7)),c=$('todayLesson'),pt=lsSplit(l.b),st=[];
-  $('s4Eyebrow').textContent=IE_WEEKS[w].e;$('s4Sub').textContent=IE_WEEKS[w].s;
+function renderLesson(){var now=lessonIx(),ix=lessonPick!=null&&lessonPick<=lastIx()?lessonPick:now,l=LS(ix),lid=IE_ORDER[ix],w=Math.min(7,Math.floor(ix/7)),c=$('todayLesson'),pt=lsSplit(l.b),st=[];
+  $('s4Sub').textContent='Week '+(w+1)+'. '+IE_WEEKS[w].s;
   /* two ideas a screen, so it reads like a page and not like a slideshow */
   var half=Math.ceil(pt.length/2),pg=[pt.slice(0,half).join(' '),pt.slice(half).join(' ')].filter(Boolean),ch=l.me?chs().filter(function(k){return l.me[k]}):[];
   pg.forEach(function(p,i){st.push('<div class="lx-step"><p class="lx-pp">'+p+'</p>'+(i===pg.length-1?ch.map(function(k){return '<div class="lx-me"><small>For you, in '+IE_CH[k].n+'</small>'+l.me[k]+'</div>'}).join(''):'')+'</div>')});
   st.push('<div class="lx-step"><div class="lx-q">'+l.m[0]+'</div><div class="lx-flip" role="button" tabindex="0" onclick="this.classList.add(\'on\');chime()"><div class="lx-fr"><img class="lx-ch lx-l" src="img/ql/lumi.png" alt="Lumi"><div class="mp-label">Old belief</div>'+l.m[1]+'<div class="lx-tap">Tap to turn it</div></div><div class="lx-bk"><img class="lx-ch lx-m" src="img/ql/marmi.png" alt="Marmi"><div class="mp-label">A truer one</div>'+l.m[2]+'</div></div><div class="lx-quote" style="font-size:18px">“'+l.i+'”</div></div>');
-  var sv0=(S.port[ix]||{}).a||'',tool=l.tool==='values'?'<button type="button" class="btn btn-ghost" style="width:100%;margin-bottom:10px" onclick="openValues(\'s-r4\')">'+(S.vals.l.length===5?'My five: '+S.vals.l.join(', '):'Open my Values Compass ✦')+'</button>':l.tool==='sentence'&&S.rd1?'<div class="lx-me" style="margin:0 0 12px"><small>What you were waiting for on day 1</small>'+esc(S.rd1[1]||'')+'</div>':'';
+  var sv0=(S.port[lid]||{}).a||'',tool=l.tool==='value'?'<button type="button" class="btn btn-ghost" style="width:100%;margin-bottom:10px" onclick="openValue([\'taught\',\'now\',\'want\'],\'s-r4\')">Put my three lists together</button>':l.tool==='them'?'<button type="button" class="btn btn-ghost" style="width:100%;margin-bottom:10px" onclick="openValue([\'them\',\'need\'],\'s-r4\')">Compare my two lists</button>':l.tool==='girl'?'<button type="button" class="btn btn-ghost" style="width:100%;margin-bottom:10px" onclick="openGirl()">Meet the girl I was</button>':l.tool==='circles'?'<button type="button" class="btn btn-ghost" style="width:100%;margin-bottom:10px" onclick="openCircles(\'s-r4\')">Open my four circles</button>':l.tool==='sentence'&&S.rd1?'<div class="lx-me" style="margin:0 0 12px"><small>What you were waiting for on day 1</small>'+esc(S.rd1[1]||'')+'</div>':'';
   st.push('<div class="lx-step"><div class="lx-q">For your portrait</div><div class="lx-qq">'+l.q+'</div>'+tool+'<textarea class="ie-ta" id="portIn" aria-label="Your answer">'+esc(sv0)+'</textarea><div class="lx-priv">Only you see this. You can skip it, or come back later.</div></div>');
-  c.innerHTML='<div class="lesson-card lx"><div class="lc-cat">'+(ix!==now?'':daysDone()>=30?'COME BACK TO · ':'TODAY · ')+'DAY '+(ix+1)+' OF 30</div><div class="lc-title">'+l.t+'</div><div class="lx-bar"><i></i></div><div class="lx-stage">'+st.join('')+'</div><div class="lx-nav"><button type="button" class="lx-prev" aria-label="Back">&#8592;</button><button type="button" class="btn btn-primary lx-next">Next</button></div></div>';
+  c.innerHTML='<div class="lesson-card lx"><div class="lc-cat">'+(daysDone()>=IE_DAYS&&ix===now?'Come back to day ':'Day ')+(ix+1)+'</div><div class="lc-title">'+l.t+'</div><div class="lx-bar"><i></i></div><div class="lx-stage">'+st.join('')+'</div><div class="lx-nav"><button type="button" class="lx-prev" aria-label="Back">&#8592;</button><button type="button" class="btn btn-primary lx-next">Next</button></div></div>';
   lessonGo(ix,0)}
 function lessonGo(ix,k){var card=document.querySelector('#todayLesson .lx'),st=card.querySelectorAll('.lx-step'),N=st.length;st.forEach(function(e,i){e.classList.toggle('on',i===k)});card.querySelector('.lx-bar i').style.width=((k+1)/N*100)+'%';
-  var pv=card.querySelector('.lx-prev'),nx=card.querySelector('.lx-next');pv.style.visibility=k?'visible':'hidden';nx.textContent=k===N-1?'✦ Add it to my portrait':'Next';pv.onclick=function(){lessonGo(ix,k-1)};
-  nx.onclick=function(){if(k<N-1){lessonGo(ix,k+1);return}var v=$('portIn').value.trim();if(v){S.port[ix]={a:v.slice(0,2000),d:dkey()};sv();nx.textContent='✓ It is in your portrait'}else nx.textContent='✓ Read. Answer when you are ready';chime(true);card.classList.add('lx-done')}}
+  var pv=card.querySelector('.lx-prev'),nx=card.querySelector('.lx-next');pv.style.visibility=k?'visible':'hidden';nx.textContent=k===N-1?'Add it to my portrait':'Next';pv.onclick=function(){lessonGo(ix,k-1)};
+  nx.onclick=function(){if(k<N-1){lessonGo(ix,k+1);return}var v=$('portIn').value.trim();if(v){S.port[IE_ORDER[ix]]={a:v.slice(0,2000),d:dkey()};sv();nx.textContent='✓ It is in your portrait'}else nx.textContent='✓ Read. Answer when you are ready';chime(true);card.classList.add('lx-done')}}
 /* ── Your ikigai today: four petals around her sun. A joy, a value from her compass, a seed, someone to share it with ── */
 var IK={sel:'joy'},IKP=[
- {k:'joy',n:'I enjoy',r:0,c:['#ffe9b0','#f2a65e'],q:'What small thing will you enjoy on purpose today?',ph:'The sunset from the kitchen window'},
- {k:'val',n:'I walk with',r:90,c:['#f7c6e6','#c065c4'],q:'Which of your values will you walk with today?'},
+ {k:'joy',n:'I enjoy',r:0,c:['#ffe9b0','#f2a65e'],q:'What small thing will you enjoy on purpose today?',ph:'The sunset from my window'},
+ {k:'val',n:'I walk with',r:90,c:['#f7c6e6','#c065c4'],q:'What do you want to live today?'},
  {k:'seed',n:'I grow',r:180,c:['#cdeccb','#5aa987'],q:'What small step will you take for something that is only yours?',ph:'Ten minutes of drawing'},
  {k:'who',n:'I share',r:270,c:['#cfdcff','#7f7be0'],q:'Who will you share a little of today with?',ph:'My sister, on the phone'}];
 function ikDay(){return S.js[dkey()]||{}}
@@ -2499,17 +2578,26 @@ function ikDraw(){var t=ikDay(),n=IKP.filter(function(p){return t[p.k]}).length,
     +(n===4?'<p class="ik-full">This is what makes today worth living.</p>':'')}
 function ikPick(k){ikKeep();IK.sel=k;ikDraw();ikEdit();var i=$('ikIn');if(i)i.focus({preventScroll:true})}
 function ikEdit(){var p=IKP.filter(function(x){return x.k===IK.sel})[0],t=ikDay(),h='<div class="ik-q">'+p.q+'</div>';
-  if(p.k==='val'){h+=S.vals.l.length?'<div class="vals" style="margin:12px 0 0">'+S.vals.l.map(function(v){return '<button type="button" class="'+(t.val===v?'on':'')+'" aria-pressed="'+(t.val===v)+'" onclick="ikVal(\''+v+'\')">'+v+'</button>'}).join('')+'</div><button type="button" class="in-link" onclick="openValues(\'s-ik\')">Open my Values Compass</button>'
-      :'<p class="ik-h">A goal is somewhere you arrive. A value is a direction you can walk in today.</p><button type="button" class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openValues(\'s-ik\')">Choose my five values ✦</button>'}
-  else h+='<input id="ikIn" class="ie-ta" maxlength="200" autocomplete="off" aria-label="'+p.q+'" placeholder="'+p.ph+'" value="'+esc(t[p.k]||'').replace(/"/g,'&quot;')+'" onkeydown="if(event.key===\'Enter\')ikNext()"><button type="button" class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="ikNext()">Light this petal ✦</button>';
+  if(p.k==='val'){h+=S.vals.l.length?'<div class="vals" style="margin:12px 0 0">'+S.vals.l.map(function(v){return '<button type="button" class="'+(t.val===v?'on':'')+'" aria-pressed="'+(t.val===v)+'" onclick="ikVal(\''+v+'\')">'+v+'</button>'}).join('')+'</div><button type="button" class="in-link" onclick="openValues(\'s-ik\')">Change my five</button>'
+      :'<p class="ik-h">Not what you were taught to be. What you want to be loved for.</p><button type="button" class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openValues(\'s-ik\')">Choose my five</button>'}
+  else h+=(p.k==='seed'&&!t.seed&&S.circ.tryx?'<button type="button" class="sug" onclick="$(\'ikIn\').value=S.circ.tryx">'+esc(S.circ.tryx)+'</button>':'')+'<input id="ikIn" class="ie-ta" maxlength="200" autocomplete="off" aria-label="'+p.q+'" placeholder="'+p.ph+'" value="'+esc(t[p.k]||'').replace(/"/g,'&quot;')+'" onkeydown="if(event.key===\'Enter\')ikNext()"><button type="button" class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="ikNext()">Light this petal</button>';
   $('ikEd').innerHTML=h}
 function ikKeep(){var i=$('ikIn');if(!i)return;var v=i.value.trim().slice(0,200);if(v===(ikDay()[IK.sel]||''))return;today()[IK.sel]=v;sv()}
 function ikOn(){var t=ikDay(),nx=IKP.filter(function(p){return !t[p.k]})[0];chime(!nx);if(nx)IK.sel=nx.k;ikDraw();ikEdit()}
 function ikNext(){var i=$('ikIn');if(!i.value.trim()){i.focus();return}ikKeep();ikOn()}
 function ikVal(v){today().val=v;sv();ikOn()}
 function saveJS(){ikKeep()}
-function mapBack(){goStep(4)}
-function openMap(){show('s-map');var last=lastIx(),dn=daysDone(),h='<div class="sec-title" style="font-size:30px">Thirty days with yourself</div>';IE_LESSONS.forEach(function(l,i){if(i%7===0&&i<28)h+='<div class="wk">Week '+(i/7+1)+' · '+IE_WEEKS[i/7].n+'<small>'+IE_WEEKS[i/7].s+'</small></div>';h+='<button class="'+(i<dn?'done':'')+'" '+(i>last?'disabled':'onclick="openLesson('+i+')"')+'><i>'+(i+1)+'</i><span>'+l.t+'</span></button>'});$('mapList').innerHTML=h}
+var MDS=[14,28,42,60];
+/* sixty days as one winding path; a sun waits where her days speak back to her */
+function openMap(){show('s-map');buildCal('calHome');var last=lastIx(),dn=daysDone(),done=S.last===dkey(),now=done?-1:dn,Y=66,W=340,h='',pt=[],i;
+  $('mapSub').textContent=dn>=IE_DAYS?'Every lesson is yours to come back to':dn+(dn===1?' day':' days')+' lived, '+(IE_DAYS-dn)+' to go';
+  var X=function(k){return 62+34*Math.sin(k*.72)},y=0,pos=[],rows='';
+  for(i=0;i<IE_DAYS;i++){if(i%7===0&&i<56){var wk=IE_WEEKS[i/7];if(wk.p){rows+='<div class="pmo" style="top:'+(y+6)+'px"><b>'+IE_MONTHS[wk.p-1][0]+'</b><span>'+IE_MONTHS[wk.p-1][1]+'</span></div>';y+=92}rows+='<div class="pw" style="top:'+(y+8)+'px"><b>'+IE_WEEKS[i/7].n+'</b><span>'+IE_WEEKS[i/7].s+'</span></div>';y+=74}
+    pos.push([X(i),y+Y/2]);var lk=i>last,on=i<dn;rows+='<button class="pd'+(on?' on':'')+(i===now?' now':'')+'" style="top:'+y+'px;padding-left:'+(X(i)+34)+'px" '+(lk?'disabled':'onclick="openLesson('+i+')"')+'><i style="left:'+X(i)+'px">'+(i+1)+'</i><span>'+LS(i).t+(i===now?'<small>Today</small>':'')+'</span></button>';y+=Y;
+    if(MDS.indexOf(i+1)>=0){var n=i+1,op=dn>=n;pos.push([X(i+.5),y+38]);rows+='<button class="pm'+(op?' on':'')+'" style="top:'+y+'px;padding-left:'+(X(i+.5)+46)+'px" '+(op?'onclick="openMirror('+n+')"':'disabled')+'><i style="left:'+X(i+.5)+'px"></i><span>'+(n===60?'Your portrait':'What your days are telling you')+'<small>'+(op?'Open':'After day '+n)+'</small></span></button>';y+=78}}
+  var d=function(a){return a.map(function(p,k){if(!k)return 'M'+p[0]+' '+p[1];var q=a[k-1],m=(q[1]+p[1])/2;return 'C'+q[0]+' '+m+' '+p[0]+' '+m+' '+p[0]+' '+p[1]}).join('')},cut=pos.slice(0,Math.max(1,dn+MDS.filter(function(n){return dn>=n}).length));
+  $('mapList').style.height=y+'px';$('mapList').innerHTML='<svg width="160" height="'+y+'" aria-hidden="true"><path d="'+d(pos)+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6" stroke-dasharray="1 8" stroke-linecap="round"/><path d="'+d(cut)+'" fill="none" stroke="#ffdf9f" stroke-width="2.2" stroke-linecap="round"/></svg>'+rows;
+  var t=$('mapList').querySelector('.now');if(!t){var q=$('mapList').querySelectorAll('.pd.on');t=q[q.length-1]}if(t&&dn>4)$('s-map').scrollTop=t.offsetTop+$('mapList').offsetTop-innerHeight*.45}
 function openLesson(i){goStep(4);lessonPick=i;renderLesson()}
 
 /* ── S5 ── */
@@ -2525,42 +2613,75 @@ function sisCopy(b){var v=sisText();if(!v)return;try{navigator.clipboard.writeTe
 function saveCheck(){var k=dkey(),r=S.refl[k]||{};['mood','ctrl','src'].forEach(function(f){if(_dci[f])r[f]=f==='src'?_dci[f]:+_dci[f]});r.on=1;S.refl[k]=r;_dci={};sv()}
 function markState(){var on=S.last===dkey(),b=$('markBtn'),m=$('markMsg');b.textContent=on?'✓ Today is yours':'✦ Let today count';b.style.opacity=on?'.7':'1';m.style.display=on?'block':'none';m.textContent='Come back tonight for your question.'}
 function markDay(){if(S.last===dkey())return;chime(true);if(TG.mode==='together')tgSend({k:'done'});var ix=daysDone();S.days[ix]=true;while(S.days.length<TOTAL())S.days.push(false);S.last=dkey();saveCheck();markState();buildCal('calSeed');drawDinnerRing()}
-var timerInt=null;function startTimer(){var n=30-daysDone();$('cdNum').textContent=Math.max(0,n)}
+var timerInt=null;function startTimer(){var n=IE_DAYS-daysDone();$('cdNum').textContent=Math.max(0,n)}
 
 /* ── My Portrait ── */
-function openPortrait(){show('s-portrait');var s=S.port[29],h='';$('ptSent').textContent=s?s.a:(S.path?IE_CH[S.path].q:'Who am I?');
-  if(S.vals.l.length)h+='<div class="pt-s"><h4>'+IE_PORT.values+'</h4><div class="verbs">'+S.vals.l.map(function(v){return '<span>'+esc(v)+(S.vals.m[v]==='mine'?' · mine':S.vals.m[v]==='learned'?' · learned':'')+'</span>'}).join('')+'</div></div>';
-  var vc={};Object.keys(S.js).forEach(function(k){var v=S.js[k].val;if(v)vc[v]=(vc[v]||0)+1});var vt=Object.keys(vc).sort(function(a,b){return vc[b]-vc[a]});
-  if(vt.length)h+='<div class="pt-s"><h4>The values I walked with</h4><div class="ik-bars">'+vt.slice(0,5).map(function(v){return '<div><span>'+esc(v)+'</span><i style="width:'+Math.round(vc[v]/vc[vt[0]]*100)+'%"></i><b>'+vc[v]+(vc[v]===1?' day':' days')+'</b></div>'}).join('')+'</div></div>';
-  var al=Object.keys(S.js).sort().reverse().filter(function(k){return S.js[k].alive});
-  if(al.length)h+='<div class="pt-s"><h4>Where I felt alive</h4>'+al.slice(0,5).map(function(k){return '<div class="a"><small>'+new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+'</small><p>'+esc(S.js[k].alive)+'</p></div>'}).join('')+'</div>';
-  Object.keys(IE_PORT).forEach(function(sec){if(sec==='sentence')return;var r=Object.keys(S.port).filter(function(i){return IE_LESSONS[i]&&IE_LESSONS[i].k===sec});if(!r.length)return;h+='<div class="pt-s"><h4>'+(sec==='values'?'My compass, this year':IE_PORT[sec])+'</h4>'+r.map(function(i){return '<div class="a"><small>'+IE_LESSONS[i].q+'</small><p>'+esc(S.port[i].a)+'</p></div>'}).join('')+'</div>'});
-  $('ptBody').innerHTML=h||'<p class="body-copy" style="text-align:center;margin-top:14px">Every answer you give adds a line here. In thirty days you will meet her.</p>';
-  if(Object.keys(S.port).length)$('ptBody').insertAdjacentHTML('beforeend','<p class="body-copy" style="text-align:center;margin-top:20px">'+Object.keys(S.port).length+' of 30 lines drawn</p>');ptDraw()}
+function openPortrait(){show('s-portrait');var s=S.port[29],dn=daysDone(),h='';$('ptSent').textContent=s?s.a:(S.path?IE_CH[S.path].q:'Who am I?');
+  var md=MDS.slice().reverse().filter(function(n){return dn>=n})[0],nx=MDS.filter(function(n){return dn<n})[0],cf=circFilled();
+  $('ptDoors').innerHTML='<button '+(md?'onclick="openMirror('+md+')"':'disabled')+' class="big"><b>What my days are telling me</b><small>'+(md?(md===60?'My sixty days, read back to me':'After '+md+' days'+(nx?'. The next one opens on day '+nx:'')):'Opens after day 14')+'</small></button>'
+    +'<button onclick="openValues(\'s-portrait\')"><b>What I value</b><small>'+(S.vals.l.length?S.vals.l.join(', '):'In myself, and in others')+'</small></button>'
+    +'<button '+(dn>=15||S.girl?'onclick="openGirl()"':'disabled')+'><b>The girl I was</b><small>'+(dn>=15||S.girl?'Four old wounds, and what she needed':'Opens in week 3')+'</small></button>'+'<button '+(dn>=49||cf?'onclick="openCircles(\'s-portrait\')"':'disabled')+'><b>My four circles</b><small>'+(cf?cf+' of 4 drawn':dn>=49?'Work, gifts and giving':'Opens in week 8')+'</small></button>';
+  var sec=function(t,n,c){h+='<details class="fold"><summary><b>'+t+'</b><small>'+n+'</small></summary><div class="fold-in pt-in">'+c+'</div></details>'},al=Object.keys(S.js).sort().reverse().filter(function(k){return S.js[k].alive});
+  if(al.length)sec('Where I felt alive',al.length+(al.length===1?' night':' nights'),al.map(function(k){return '<div class="a"><small>'+new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+'</small><p>'+esc(S.js[k].alive)+'</p></div>'}).join(''));
+  Object.keys(IE_PORT).forEach(function(k){if(k==='sentence')return;var r=Object.keys(S.port).filter(function(i){return IE_LESSONS[i]&&IE_LESSONS[i].k===k});if(r.length)sec(k==='values'?'My compass, this year':IE_PORT[k],r.length+(r.length===1?' answer':' answers'),r.map(function(i){return '<div class="a"><small>'+IE_LESSONS[i].q+'</small><p>'+esc(S.port[i].a)+'</p></div>'}).join(''))});
+  $('ptBody').innerHTML=(h?'<h2 class="st-h">In my own words</h2>'+h:'<p class="st-s">Every answer you give adds a line here. In sixty days you will meet her.</p>');ptDraw()}
 function ptDraw(){var c=$('ptCv'),x=c.getContext('2d'),d=Math.min(2,window.devicePixelRatio||1),W=320;c.width=c.height=W*d;x.setTransform(d,0,0,d,0,0);var vs=S.vals.l.length?S.vals.l:['?','?','?','?','?'],n=Object.keys(S.port).length,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   (function fr(ms){if(!$('s-portrait').classList.contains('active'))return;var t=still?1:(ms||0)/1000;x.clearRect(0,0,W,W);var g=x.createRadialGradient(160,160,10,160,160,150);g.addColorStop(0,'rgba(255,214,150,.6)');g.addColorStop(1,'rgba(200,110,220,0)');x.fillStyle=g;x.fillRect(0,0,W,W);
-    x.save();x.translate(160,160);for(var i=0;i<30;i++){var on=!!S.port[i];x.save();x.rotate(i*Math.PI/15+t*.02);x.strokeStyle=on?'rgba(255,224,160,.95)':'rgba(255,255,255,.16)';x.lineWidth=on?2.4:1;x.lineCap='round';x.beginPath();x.moveTo(0,-54);x.lineTo(0,on?-80-Math.sin(t*1.6+i)*3:-62);x.stroke();x.restore()}x.restore();
+    x.save();x.translate(160,160);for(var i=0;i<60;i++){var on=!!S.port[i];x.save();x.rotate(i*Math.PI/30+t*.02);x.strokeStyle=on?'rgba(255,224,160,.95)':'rgba(255,255,255,.16)';x.lineWidth=on?2.4:1;x.lineCap='round';x.beginPath();x.moveTo(0,-54);x.lineTo(0,on?-80-Math.sin(t*1.6+i)*3:-62);x.stroke();x.restore()}x.restore();
     g=x.createRadialGradient(148,146,4,160,160,46);g.addColorStop(0,'#fffbe9');g.addColorStop(.5,'#ffe0a0');g.addColorStop(1,'#ff9f86');x.fillStyle=g;x.beginPath();x.arc(160,160,46,0,7);x.fill();x.fillStyle='#4a1f6f';x.textAlign='center';x.textBaseline='middle';x.font='italic 500 24px "Cormorant Garamond",serif';x.fillText('me',160,158);
     vs.forEach(function(v,i){var a=i*Math.PI*2/vs.length-Math.PI/2+Math.sin(t*.25)*.12,px=160+Math.cos(a)*112,py=160+Math.sin(a)*122;x.font='italic 500 18px "Cormorant Garamond",serif';x.fillStyle=v==='?'?'rgba(255,255,255,.4)':'#fff';px=Math.max(48,Math.min(272,px));x.fillText(v,px,py)});
     if(!still)requestAnimationFrame(fr)})(performance.now())}
 
-/* ── Values Compass ── */
-var valFrom='s-home';
-function openValues(from){valFrom=from||'s-home';show('s-values');renderVals()}
-function valBack(){if(valFrom==='s-ik'){show('s-r4');IK.sel='val';ikDraw();ikEdit();$('ikSec').scrollIntoView({block:'start'});return}if(valFrom==='s-r4'){show('s-r4');renderLesson();lessonGo(lessonPick!=null?lessonPick:lessonIx(),document.querySelectorAll('#todayLesson .lx-step').length-1)}else goHome()}
-function renderVals(){$('valN').textContent=S.vals.l.length+' of 5 chosen';$('valList').innerHTML=IE_VALUES.map(function(v){return '<button type="button" class="'+(S.vals.l.indexOf(v)>=0?'on':'')+'" onclick="pickVal(\''+v+'\')">'+v+'</button>'}).join('');
-  $('valMine').innerHTML=S.vals.l.length?'<div class="sec-title" style="font-size:24px">Whose is it?</div><div class="sec-title-sub">you can keep both kinds. Just know which is which</div>'+S.vals.l.map(function(v){var m=S.vals.m[v];return '<div class="vmine"><b>'+v+'</b><div><button class="'+(m==='mine'?'on':'')+'" onclick="valMine(\''+v+'\',\'mine\')">It is mine</button><button class="'+(m==='learned'?'on':'')+'" onclick="valMine(\''+v+'\',\'learned\')">I learned it to please</button></div></div>'}).join(''):''}
-function pickVal(v){var i=S.vals.l.indexOf(v);if(i>=0){S.vals.l.splice(i,1);delete S.vals.m[v]}else if(S.vals.l.length>=5){showToast('Five is the limit. Which one can wait?');return}else{S.vals.l.push(v);chime()}sv();renderVals()}
-function valMine(v,m){S.vals.m[v]=m;sv();chime();renderVals()}
+/* ── What I value: what she was taught, what she lives, what she wants. In herself, and in others ── */
+var VF='s-portrait',VQ=null,VI=0,VQS={
+ taught:{w:'me',q:'What were you taught makes a woman valuable?',s:'Without thinking too long. Up to five',t:'Taught'},
+ now:{w:'me',q:'What takes most of your time, money and worry today?',s:'Be honest, nobody is looking. Up to five',t:'Living'},
+ want:{w:'me',q:'What do you want to be loved for?',s:'There is no right answer. Up to five',t:'Choosing'},
+ them:{w:'them',q:'What were you taught to look for in a partner?',s:'What the women around you said, or what films showed. Up to five',t:'Taught'},
+ need:{w:'them',q:'What do you need to feel at home with someone?',s:'On an ordinary Tuesday. Up to five',t:'Needing'}};
+function V(){S.wv=S.wv||{};S.wv.want=S.vals.l;return S.wv}
+function openValue(keys,from){VF=from||'s-portrait';VQ=keys;VI=0;show('s-values');valShow()}
+function valShow(){var end=VI>=VQ.length,el=$('valBox'),v=V();$('valDots').innerHTML=VQ.length>1?VQ.concat('r').map(function(_,i){return '<i class="'+(i<=VI?'on':'')+'"></i>'}).join(''):'';
+  if(end){el.innerHTML=valMirror();$('valGo').textContent=VF==='s-portrait'?'Back to my portrait':'Continue';$('s-values').scrollTop=0;return}
+  var k=VQ[VI],q=VQS[k],a=v[k]||(v[k]=[]),L=(q.w==='me'?IE_V_ME:IE_V_THEM).slice();a.forEach(function(x){if(L.indexOf(x)<0)L.push(x)});
+  el.innerHTML='<p class="v-w">'+(q.w==='me'?'In myself':'In others')+'</p><h1 class="st-t" style="font-size:36px">'+q.q+'</h1><p class="st-s">'+q.s+'</p><div class="v-n">'+[0,1,2,3,4].map(function(i){return '<i class="'+(i<a.length?'on':'')+'"></i>'}).join('')+'</div><div class="vals">'+L.map(function(x){return '<button type="button" class="'+(a.indexOf(x)>=0?'on':'')+'" aria-pressed="'+(a.indexOf(x)>=0)+'" onclick="valTap(\''+x.replace(/'/g,"\\'")+'\',this)">'+x+'</button>'}).join('')+'</div>';
+  $('valGo').textContent=VI===VQ.length-1&&VQ.length>1?'Show me':VQ.length>1?'Next':'Keep these';$('s-values').scrollTop=0}
+function valTap(x,b){var a=V()[VQ[VI]],i=a.indexOf(x);if(i>=0)a.splice(i,1);else if(a.length>=5){showToast('Five is the limit. Which one can go?');return}else{a.push(x);chime()}sv();b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);document.querySelectorAll('.v-n i').forEach(function(d,j){d.classList.toggle('on',j<a.length)})}
+function valNext(){if(VI<VQ.length&&!(V()[VQ[VI]]||[]).length){showToast('Choose at least one');return}if(VQ.length===1||VI>=VQ.length){valOut();return}VI++;chime();valShow()}
+function valPrev(){if(VI>0){VI--;valShow()}else valOut()}
+function valOut(){if(VF==='s-ik'){show('s-r4');IK.sel='val';ikDraw();ikEdit();$('ikSec').scrollIntoView({block:'start'})}else if(VF==='s-r4'){show('s-r4');renderLesson();lessonGo(lessonPick!=null?lessonPick:lessonIx(),document.querySelectorAll('#todayLesson .lx-step').length-1)}else openPortrait()}
+/* the picture: each thing is a thread from what she was taught to what she chooses */
+function valFlow(cols,heads){var W=340,all=[],h='',top=44,row=46;cols.forEach(function(c){c.forEach(function(x){if(all.indexOf(x)<0)all.push(x)})});var H=top+row*5+10,n=cols.length,X=function(c){return n===3?[4,122,240][c]:[14,206][c]},w=n===3?96:120,Y=function(c,x){return top+cols[c].indexOf(x)*row};
+  h='<svg class="v-flow" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+heads.map(function(t,i){return t+': '+cols[i].join(', ')}).join('. ')+'"><defs><linearGradient id="vfl"><stop offset="0" stop-color="#b9a0f0"/><stop offset="1" stop-color="#ffd98f"/></linearGradient></defs>'+heads.map(function(t,i){return '<text class="hd" x="'+(X(i)+w/2)+'" y="20">'+t+'</text>'}).join('');
+  for(var c=0;c<n-1;c++)cols[c].forEach(function(x){if(cols[c+1].indexOf(x)<0)return;var y0=Y(c,x)+17,y1=Y(c+1,x)+17,x0=X(c)+w,x1=X(c+1),m=(x0+x1)/2;h+='<path pathLength="1" d="M'+x0+' '+y0+'C'+m+' '+y0+' '+m+' '+y1+' '+x1+' '+y1+'" fill="none" stroke="url(#vfl)" stroke-width="3" stroke-linecap="round"/>'});
+  cols.forEach(function(col,c){col.forEach(function(x){var last=c===n-1,old=c<n-1&&cols[n-1].indexOf(x)<0;h+='<g class="'+(last?'w':old?'o':'k')+'"><rect x="'+X(c)+'" y="'+Y(c,x)+'" width="'+w+'" height="34" rx="17"/><text x="'+(X(c)+w/2)+'" y="'+(Y(c,x)+21.5)+'"'+(x.length>(n===3?14:19)?' textLength="'+(w-12)+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+x+'</text></g>'})});return h+'</svg>'}
+function valMe(){var v=V(),t=v.taught||[],n=v.now||[],w=v.want||[];if(!t.length||!n.length||!w.length)return '';var tr=n.filter(function(x){return t.indexOf(x)>=0&&w.indexOf(x)<0}),un=w.filter(function(x){return n.indexOf(x)<0}),both=w.filter(function(x){return n.indexOf(x)>=0});
+  return '<h2 class="st-h">'+(tr.length?'You are still paying for '+list(tr.slice(0,2).map(low)):un.length?'You want to be loved for '+low(un[0]):'You are living what you choose')+'</h2>'+valFlow([t,n,w],['Taught','Living','Choosing'])
+   +'<p class="v-p">'+(tr.length?(tr.length===1?'It is something':'They are things')+' you were taught to value. '+(tr.length===1?'It takes':'They take')+' your days, and '+(tr.length===1?'it is':'they are')+' not what you want to be loved for. ':'')+(un.length?'<b>'+list(un)+'</b> '+(un.length===1?'is':'are')+' waiting for a little of your time.':both.length?'What you live and what you choose are the same. Not everyone can say that.':'')+'</p>'}
+function valThem(){var v=V(),t=v.them||[],w=v.need||[];if(!t.length||!w.length)return '';var both=w.filter(function(x){return t.indexOf(x)>=0}),dr=t.filter(function(x){return w.indexOf(x)<0}),nw=w.filter(function(x){return t.indexOf(x)<0});
+  return '<h2 class="st-h">'+(both.length===0?'You need something nobody taught you to look for':dr.length?'Your list and the one you were given are not the same':'You were taught well')+'</h2>'+valFlow([t,w],['Taught to look for','What I need'])+'<p class="v-p">'+(nw.length?'Nobody told you to look for <b>'+list(nw.slice(0,3).map(low))+'</b>. You found that out by living. ':'')+(dr.indexOf('Money')>=0||dr.indexOf('Status')>=0?'Think of someone good who was measured by the first list, and not by the second. ':'')+'And one more question: do you offer these yourself?</p>'}
+function low(x){return x.charAt(0).toLowerCase()+x.slice(1)}
+function valMirror(){var th=VQS[VQ[0]].w==='them';return '<p class="v-w">'+(th?'In others':'In myself')+'</p>'+(th?valThem():valMe()||'<h2 class="st-h">Kept</h2>')}
+function openValues(from){if(from==='s-ik'){openValue(['want'],'s-ik');return}show('s-worthmap');var a=valMe(),b=valThem();
+  $('vmBox').innerHTML='<h1 class="st-t">What I value</h1><p class="st-s">What I was taught, and what I choose</p>'+(a?'<div class="pane v-pane">'+a+'</div>':'')+'<button class="wide" onclick="openValue([\'taught\',\'now\',\'want\'],\'s-portrait\')"><b>'+(a?'Look again at myself':'What I value in myself')+'</b><small>Three questions, two minutes</small></button>'+(b?'<div class="pane v-pane">'+b+'</div>':'')+'<button class="wide" onclick="openValue([\'them\',\'need\'],\'s-portrait\')"><b>'+(b?'Look again at others':'What I value in others')+'</b><small>Two questions</small></button>'}
+
+/* ── The girl I was: the four wounds, as Efrén Martínez names them ── */
+function openGirl(){GF=$('s-r4').classList.contains('active')?'s-r4':'';show('s-girl');girlDraw()}
+function girlDraw(){var g=S.girl=S.girl||{w:{},t:''},on=IE_GIRL.filter(function(x){return g.w[x.k]});
+  $('gBox').innerHTML='<h1 class="st-t">The girl I was</h1><p class="st-s">Read slowly. Which of these touches something?</p>'+IE_GIRL.map(function(x){var v=g.w[x.k]||0;return '<div class="gw gw'+v+'"><h2>'+x.n+'</h2><p class="gq">“'+x.v+'”</p><p>'+x.d+'</p><div class="fit">'+[['0','Not really'],['1','A little'],['2','A lot']].map(function(o){return '<button class="'+(g.w[x.k]!=null&&+o[0]===v?'on':'')+'" aria-pressed="'+(g.w[x.k]!=null&&+o[0]===v)+'" onclick="girlSet(\''+x.k+'\','+o[0]+')">'+o[1]+'</button>'}).join('')+'</div>'+(v?'<div class="gn"><small>What she needed to hear</small>'+x.h+'</div>':'')+'</div>'}).join('')
+   +'<div class="pane"><label class="mr-lab" style="margin-top:0;text-align:center" for="gT">What would you like to tell her?</label><textarea class="ie-ta" id="gT" onchange="girlSay(this.value)" placeholder="I am here now…">'+esc(g.t||'')+'</textarea><div id="gCare"></div></div><p class="soft-note">This is not a test, and it does not tell you what is wrong with you. If something heavy opens here, go slowly and share it with a therapist or someone you trust. The names of the four wounds come from the work of the Colombian psychologist Efrén Martínez. The words here are ours.</p>'}
+function girlSet(k,v){S.girl.w[k]=v;sv();chime();var y=$('s-girl').scrollTop;girlDraw();$('s-girl').scrollTop=y}
+function girlSay(v){S.girl.t=v.slice(0,1500);sv();$('gCare').innerHTML=MMQ.care(v)?MMQ.careHTML():''}
+var GF='';function girlBack(){if(GF==='s-r4'){show('s-r4')}else openPortrait()}
 
 /* ── My Progress ── */
 function openProgress(){show('s-progress');renderProgress()}
 function renderProgress(){var dn=daysDone(),n=counts();$('pgDays').textContent=dn;$('pgStreak').textContent=getStreak();$('pgJ').textContent=n.j;$('pgS').textContent=n.s;$('pgLevel').textContent=S.path?IE_CH[S.path].n+' · '+IE_CH[S.path].q:'';
-  var c=$('pgRing'),d=Math.min(3,window.devicePixelRatio||1),x=c.getContext('2d'),p=Math.min(1,dn/30),t0=performance.now();c.width=c.height=220*d;x.scale(d,d);
+  var c=$('pgRing'),d=Math.min(3,window.devicePixelRatio||1),x=c.getContext('2d'),p=Math.min(1,dn/IE_DAYS),t0=performance.now();c.width=c.height=220*d;x.scale(d,d);
   (function fr(now){var k=Math.max(0,Math.min(1,(now-t0)/1100)),e=1-Math.pow(1-k,3);x.clearRect(0,0,220,220);x.lineWidth=12;x.lineCap='round';x.strokeStyle='rgba(255,255,255,.1)';x.beginPath();x.arc(110,110,94,0,7);x.stroke();var g=x.createLinearGradient(0,0,220,220);g.addColorStop(0,'#ffe3a6');g.addColorStop(.5,'#ff9fb8');g.addColorStop(1,'#a56bf5');x.strokeStyle=g;if(p>0){x.beginPath();x.arc(110,110,94,-Math.PI/2,-Math.PI/2+Math.PI*2*p*e);x.stroke()}if(k<1)requestAnimationFrame(fr)})(t0);
-  var h='',w=Math.floor(Math.min(dn,TOTAL()-1)/30)*30;for(var i=w;i<w+30;i++)h+='<i class="'+(S.days[i]?'on':i===dn?'today':'')+'">'+(i+1)+'</i>';$('pgCal').innerHTML=h;renderWorking();
+  var h='',w=Math.floor(Math.min(dn,TOTAL()-1)/60)*60;for(var i=w;i<w+60;i++)h+='<i class="'+(S.days[i]?'on':i===dn?'today':'')+'">'+(i+1)+'</i>';$('pgCal').innerHTML=h;renderWorking();
   $('rd1Form').style.display=S.rd1?'none':'block';var v=$('rd1View');v.style.display=S.rd1?'block':'none';
-  if(S.rd1){var q=['Who I was','What I was waiting for','What I hoped to feel'];if(dn<30)v.innerHTML='<h4>Your day 1 words are sealed</h4><p>They open after your thirty days, '+(30-dn)+' to go.</p>';
+  if(S.rd1){var q=['Who I was','What I was waiting for','What I hoped to feel'];if(dn<IE_DAYS)v.innerHTML='<h4>Your day 1 words are sealed</h4><p>They open after your sixty days, '+(IE_DAYS-dn)+' to go.</p>';
     else v.innerHTML='<h4>You wrote this on day 1</h4>'+S.rd1.map(function(a,i){return '<div class="pt-s" style="margin:14px 0 0"><div class="a"><small>'+q[i]+'</small><p>'+esc(a||'')+'</p></div><textarea class="ie-ta" style="min-height:70px" aria-label="'+q[i]+', today" placeholder="And today?" onchange="saveRD30('+i+',this.value)">'+esc((S.rd30||[])[i]||'')+'</textarea></div>'}).join('')}}
 function saveRD1(){var a=['rq1','rq2','rq3'].map(function(i){return $(i).value.trim().slice(0,1000)});if(!a.join(''))return;S.rd1=a;sv();chime(true);renderProgress()}
 function saveRD30(i,v){S.rd30=S.rd30||['','',''];S.rd30[i]=v.slice(0,1000);sv();showToast('Saved')}
@@ -2573,18 +2694,93 @@ function renderWorking(){var el=$('pgWorking'),ks=Object.keys(S.refl).sort().fil
   var N={me:'Being me',looks:'How I looked',use:'Being useful',did:'What I achieved',att:"Someone's attention"},cnt={};L.forEach(function(r){if(r.src)cnt[r.src]=(cnt[r.src]||0)+1});var mx=Math.max.apply(0,Object.keys(cnt).map(function(k){return cnt[k]}).concat(1));
   el.innerHTML='<div class="pg-verdict"><div class="vt">'+t+'</div><div class="vs">'+s+'</div></div><div class="glass-card"><div class="eyebrow" style="text-align:left;margin-bottom:12px">Where your worth came from</div>'+Object.keys(N).map(function(k){var c=cnt[k]||0;return '<div style="display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12.5px"><span style="flex:0 0 118px">'+N[k]+'</span><div style="flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden"><i style="display:block;height:100%;width:'+(c/mx*100)+'%;border-radius:6px;background:'+(k==='me'?'linear-gradient(90deg,#ffb08f,#ffe3a6)':'rgba(214,180,255,.65)')+'"></i></div><b style="width:18px;text-align:right">'+c+'</b></div>'}).join('')+'</div>'}
 
+/* ── What your days are telling you: day 7, 14, 21 and 30 ──
+   Everything is counted on her phone from what she wrote. Her sentences only leave the phone if she says yes,
+   for one reading, and it is a mirror: she decides what is true. */
+var MIR=null,THEMES=[['Being outside',/\b(sea|walk\w*|park|sun\w*|garden\w*|swim\w*|beach|sky|tree\w*|outside|rain|mountain\w*|bird\w*|ocean|river|balcony|plant\w*)\b/i],['Making things',/\b(draw\w*|paint\w*|cook\w*|writ\w*|sew\w*|build\w*|mak(?:e|ing)|made|ceramic\w*|bak\w*|craft\w*|knit\w*|photo\w*)\b/i],['People you love',/\b(sister\w*|friend\w*|mum|mom|mother|dad|father|brother|daughter|son|kids?|children|husband|wife|partner|laugh\w*|together|hug\w*|neighbou?r\w*|call\w*)\b/i],['Quiet',/\b(read\w*|quiet|silence|alone|coffee|tea|bath|sleep\w*|slow\w*|rest\w*|breath\w*|pray\w*|book)\b/i],['Moving your body',/\b(danc\w*|yoga|run\w*|swim\w*|gym|stretch\w*|bike|cycling|walk\w*|train\w*)\b/i],['Music',/\b(music|song\w*|sing\w*|piano|guitar|concert)\b/i],['Helping',/\b(help\w*|teach\w*|volunteer\w*|car(?:e|ing) for)\b/i],['Learning',/\b(learn\w*|class|course|stud(?:y|ied|ying)|museum|language)\b/i]],
+ SRC={me:'being you',looks:'how you looked',use:'being useful',did:'what you achieved',att:"someone's attention"};
+function mirDue(){var d=daysDone(),n=MDS.slice().reverse().filter(function(x){return d>=x})[0];return n&&!(S.mir[n]&&S.mir[n].seen)?n:0}
+function mirData(n){var ks=Object.keys(S.refl).filter(function(k){return S.refl[k].on}).sort().slice(0,n),D=ks.map(function(k){var r=S.refl[k],j=S.js[k]||{};return{k:k,mood:r.mood||0,enough:r.ctrl||0,src:r.src||'',alive:j.alive||'',joy:j.joy||'',val:j.val||'',seed:j.seed||'',done:!!j.done}}),o={n:n,D:D};
+  var al=D.filter(function(d){return d.alive});o.alive=al;o.themes=THEMES.map(function(t){return{n:t[0],q:al.filter(function(d){return t[1].test(d.alive)}).map(function(d){return d.alive})}}).filter(function(t){return t.q.length>1}).sort(function(a,b){return b.q.length-a.q.length}).slice(0,4);
+  o.src={};D.forEach(function(d){if(d.src)o.src[d.src]=(o.src[d.src]||0)+1});o.srcN=D.filter(function(d){return d.src}).length;
+  var by=function(f){return avg(D.filter(f).map(function(d){return d.mood}))},me=D.filter(function(d){return d.src==='me'&&d.mood}).length,ot=D.filter(function(d){return d.src&&d.src!=='me'&&d.mood}).length;o.cmp=me>1&&ot>1?[by(function(d){return d.src==='me'}),by(function(d){return d.src&&d.src!=='me'})]:null;
+  o.vals={};D.forEach(function(d){if(d.val)o.vals[d.val]=(o.vals[d.val]||0)+1});
+  o.words=D.map(function(d){return [d.alive,d.joy,d.seed].join(' ')}).concat(Object.keys(S.port).filter(function(i){return IE_ORDER.indexOf(+i)<n}).map(function(i){return S.port[i].a})).join('\n');o.care=MMQ.care(o.words);return o}
+function openMirror(n){MIR={n:n,i:0,o:mirData(n)};var o=MIR.o,c=[];
+  if(o.care)c=['care'];else{c=['open'];if(o.alive.length>2)c.push('alive');if(o.srcN>2)c.push('worth');if(o.D.filter(function(d){return d.mood}).length>3)c.push('here');if(S.vals.l.length&&Object.keys(o.vals).length)c.push('vals');if(n>=28&&valMe())c.push('value');if(n>=42&&valThem())c.push('them');c.push('words');if(n===60&&(S.port[29]||{}).a)c.push('sent');c.push('next')}
+  MIR.c=c;show('s-mirror');mirShow()}
+function mirClose(){if(MIR.i>=MIR.c.length-1||MIR.o.care){S.mir[MIR.n]=Object.assign(S.mir[MIR.n]||{},{seen:dkey()});sv()}goHome()}
+function mirGo(d){if(d>0&&MIR.i>=MIR.c.length-1){var t=$('mrTry');if(t&&t.value.trim()){S.circ.tryx=t.value.trim().slice(0,200);sv()}mirClose();return}MIR.i=Math.max(0,MIR.i+d);chime();mirShow()}
+function mirShow(){var c=MIR.c[MIR.i];$('mrBar').innerHTML=MIR.c.map(function(_,k){return '<i class="'+(k<=MIR.i?'on':'')+'"></i>'}).join('');$('mrPrev').style.visibility=MIR.i?'visible':'hidden';$('mrNext').textContent=MIR.i===0&&!MIR.o.care?'Show me':MIR.i===MIR.c.length-1?'Back to today':'Next';
+  $('mrStage').innerHTML='<div class="mr-c mr-'+c+'">'+MC[c](MIR.o)+'</div>';$('mrStage').scrollTop=0}
+function mirVals(){return S.vals.l.map(function(v){return{v:v,n:MIR.o.vals[v]||0}})}
+function days(n){return n+(n===1?' day':' days')}
+var MC={
+ care:function(){return '<h1>Before anything else</h1>'+MMQ.careHTML()+'<p>Your answers are still yours, in My portrait. There is nothing to read into today.</p>'},
+ open:function(o){return '<div class="mr-sun">'+rays(o.n)+'</div><h1>'+(o.n===60?'Sixty days of you':'Your first '+o.n+' days')+'</h1><p>'+(o.n===60?'You drew this portrait yourself, one small answer at a time. Here it is.':'This is not a result. It is a mirror, made from what you wrote. You decide what is true.')+'</p>'},
+ alive:function(o){var t=o.themes,q=o.alive.slice(-3).map(function(d){return d.alive});if(!t.length)return '<h1>Where you felt alive</h1><div class="mr-qs">'+o.alive.slice(-5).map(function(d){return '<p>“'+esc(d.alive)+'”</p>'}).join('')+'</div><p>Read them slowly. What do they have in common?</p>';
+   var P=[[50,38],[22,66],[78,68],[50,88]],m=t[0].q.length;return '<h1>'+(t[0].n==='People you love'?'You felt alive with people you love':t[0].n+' keeps coming back')+'</h1><div class="mr-bub">'+t.map(function(x,i){var z=Math.round(76+64*x.q.length/m);return '<div style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;width:'+z+'px;height:'+z+'px;animation-delay:-'+i*1.7+'s"><b>'+x.q.length+'</b><span>'+x.n+'</span></div>'}).join('')+'</div><p>On '+t[0].q.length+' of the '+o.alive.length+' nights you answered. In your words:</p><div class="mr-qs"><p>“'+esc(t[0].q[t[0].q.length-1])+'”</p></div>'},
+ worth:function(o){var k=Object.keys(o.src).sort(function(a,b){return o.src[b]-o.src[a]}),top=k[0],mx=o.src[top],half=o.D.filter(function(d){return d.src}),h=Math.floor(half.length/2),f=function(a){return a.filter(function(d){return d.src==='me'}).length/a.length},up=h>2?f(half.slice(-h))-f(half.slice(0,h)):0;
+   return '<h1>'+(top==='me'?'Most days, your worth came from being you':'Most days, your worth came from '+SRC[top])+'</h1><div class="mr-pet">'+['me','looks','use','did','att'].map(function(s){var n=o.src[s]||0,H=n?44+116*n/mx:22;return '<div class="'+(s==='me'?'me':'')+'"><b>'+n+'</b><i style="height:'+H+'px"></i><span>'+{me:'Being me',looks:'How I looked',use:'Being useful',did:'What I achieved',att:'Attention'}[s]+'</span></div>'}).join('')+'</div><p>'+(up>.15?'And it is moving. “Being me” shows up more in your recent days than in your first ones.':up<-.15?'Lately “being me” shows up a little less. That can happen in a full week.':'You learned this somewhere. You can thank it, and still choose.')+'</p>'},
+ here:function(o){var D=o.D.filter(function(d){return d.mood}),sm=D.length>14,Z=D.map(function(d,i){return sm?avg([D[i-1],d,D[i+1]].filter(Boolean).map(function(x){return x.mood})):d.mood}),W=320,H=170,pt=D.map(function(d,i){return[14+i*(W-28)/(D.length-1),H-18-(Z[i]-1)*(H-46)/4,d]}),p=pt.map(function(q,i){if(!i)return 'M'+q[0]+' '+q[1];var a=pt[i-1],m=(a[0]+q[0])/2;return 'C'+m+' '+a[1]+' '+m+' '+q[1]+' '+q[0]+' '+q[1]}).join(''),c=o.cmp,d=c?c[0]-c[1]:0;
+   return '<h1>'+(c&&d>=.5?'You are more here when your worth comes from you':c&&d<=-.5?'Some of your most present days came from doing and giving':'How present you were')+'</h1><svg class="mr-wave" viewBox="0 0 320 196" role="img" aria-label="How present you felt each day, from far away to alive"><defs><linearGradient id="mw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98f" stop-opacity=".5"/><stop offset="1" stop-color="#c065c4" stop-opacity="0"/></linearGradient></defs><path d="'+p+'L'+pt[pt.length-1][0]+' '+H+'L'+pt[0][0]+' '+H+'Z" fill="url(#mw)"/><path class="ln" pathLength="1" d="'+p+'" fill="none" stroke="#ffe3a6" stroke-width="2.4" stroke-linecap="round"/>'+pt.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(q[2].src==='me'?4.6:2.6)+'" fill="'+(q[2].src==='me'?'#ffd98f':'#e6ceff')+'"/>'}).join('')+'<text x="14" y="12">Alive</text><text x="14" y="192">Far away</text></svg><p>'+(c?'The gold points are the days your worth came from being you. '+(Math.abs(d)>=.5?'On those days you felt '+(d>0?'more':'less')+' present.':'You felt about the same on both kinds of day.'):'Each point is one of your days.')+(sm?' The line is smoothed over three days.':'')+'</p>'},
+ vals:function(){var v=mirVals().sort(function(a,b){return b.n-a.n}),mx=Math.max(1,v[0].n),z=v.filter(function(x){return !x.n}),R=118;
+   return '<h1>'+(z.length?'You chose '+z[0].v+'. It has not had its day yet':'You lived '+v[0].v+' the most')+'</h1><svg class="mr-comp" viewBox="0 0 320 300" role="img" aria-label="'+v.map(function(x){return x.v+', '+days(x.n)}).join('. ')+'">'+v.map(function(x,i){var a=-Math.PI/2+i*2*Math.PI/v.length,l=34+(R-34)*x.n/mx,c=Math.cos(a),s=Math.sin(a),px=-s,py=c;return '<path d="M'+(160+c*20)+' '+(150+s*20)+'Q'+(160+c*l*.6+px*24)+' '+(150+s*l*.6+py*24)+' '+(160+c*l)+' '+(150+s*l)+'Q'+(160+c*l*.6-px*24)+' '+(150+s*l*.6-py*24)+' '+(160+c*20)+' '+(150+s*20)+'Z" fill="'+(x.n?'url(#mv)':'none')+'" stroke="'+(x.n?'#ffe3a6':'rgba(255,255,255,.5)')+'" stroke-width="1.2"'+(x.n?'':' stroke-dasharray="2 5"')+'/><text x="'+(160+c*(Math.max(l,62)+14))+'" y="'+(150+s*(Math.max(l,62)+14)+(s<-.5?-6:s>.5?14:4))+'" text-anchor="'+(Math.abs(c)<.3?'middle':c>0?'start':'end')+'">'+x.v+(x.n?' '+x.n:'')+'</text>'}).join('')+'<defs><linearGradient id="mv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98f"/><stop offset="1" stop-color="#c065c4"/></linearGradient></defs><circle cx="160" cy="150" r="15" fill="#ffe0a0"/></svg><p>'+(z.length?'You walked with '+v[0].v+' on '+days(v[0].n)+'. '+((S.wv.taught||[]).indexOf(z[0].v)>=0?'You were taught '+low(z[0].v)+'. Is it still yours?':'What would a small moment of '+low(z[0].v)+' look like tomorrow?'):'The number is how many days you walked with each one.')+'</p>'},
+ value:function(){return valMe()},
+ them:function(){return valThem()},
+ words:function(o){var m=S.mir[o.n]||{};if(m.ai)return aiHTML(m);
+   return '<h1>Shall we read your words together?</h1><p>Your sentences can say more than numbers. If you say yes, what you wrote in these '+o.n+' days is sent once to an AI service to be read. Marmaroph does not keep a copy, and the reading stays with you.</p><div class="mr-ask"><button class="btn btn-primary" onclick="aiAsk(this)">Yes, read them</button><button class="in-link" onclick="mirGo(1)">Not today</button></div><p class="mr-err" id="mrErr"></p>'},
+ sent:function(){return '<h1>And you called her</h1><div class="mr-big">'+esc(S.port[29].a)+'</div>'+(S.rd1&&S.rd1[1]?'<p>On day 1 you were waiting for this:</p><div class="mr-qs"><p>“'+esc(S.rd1[1])+'”</p></div>':S.port[0]?'<p>On day 1, you said you would be happy when:</p><div class="mr-qs"><p>“'+esc(S.port[0].a)+'”</p></div>':'')},
+ next:function(o){var m=(S.mir[o.n]||{}).ai;return '<h1>'+(o.n===60?'She was here the whole time':'One small thing to carry')+'</h1><p>'+(o.n===60?'The lessons are finished. Your sun, your petals and your nightly question stay with you.':'Only one, and small enough for a tired day.')+'</p>'+(o.n>=60?'<button class="btn btn-ghost" style="width:100%;margin:6px 0 18px" onclick="openCircles(\'s-mirror\')">'+(circFilled()?'Open my four circles':'Draw my four circles')+'</button>':'')+'<label class="mr-lab" for="mrTry">Something I would like to try</label>'+(m&&m.try?'<button type="button" class="sug" onclick="$(\'mrTry\').value=this.textContent">'+esc(m.try)+'</button>':'')+'<input class="ie-ta" id="mrTry" maxlength="200" placeholder="Ten minutes of drawing" value="'+esc(S.circ.tryx||'')+'"><p class="mr-sm">It will be waiting in your “I grow” petal.</p>'}};
+function rays(n){var h='<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="ry"><stop offset="0" stop-color="#fffbe9"/><stop offset=".5" stop-color="#ffe0a0"/><stop offset="1" stop-color="#ff9f86"/></radialGradient></defs>';for(var i=0;i<60;i++)h+='<line x1="100" y1="'+(i<n?(i%2?24:16):38)+'" x2="100" y2="48" transform="rotate('+i*6+' 100 100)" stroke="'+(i<n?'#ffe3a6':'rgba(255,255,255,.28)')+'" stroke-width="'+(i<n?1.7:.8)+'" stroke-linecap="round" style="animation-delay:'+i*.03+'s"/>';return h+'<circle cx="100" cy="100" r="42" fill="url(#ry)"/><text x="100" y="112">'+n+'</text></svg>'}
+/* the reading: only patterns with a sentence of hers behind them are shown */
+function aiHTML(m){var a=m.ai,f=m.fit||{};return '<h1>'+esc(a.title||'What keeps repeating')+'</h1>'+a.themes.map(function(t,i){return '<div class="mr-th"><b>'+esc(t.say)+'</b>'+(t.quote?'<p>“'+esc(t.quote)+'”</p>':'')+'<div class="fit"><button class="'+(f[i]===1?'on':'')+'" aria-pressed="'+(f[i]===1)+'" onclick="aiFit('+i+',1)">Yes, that’s me</button><button class="'+(f[i]===0?'on':'')+'" aria-pressed="'+(f[i]===0)+'" onclick="aiFit('+i+',0)">Not really</button></div></div>'}).join('')+(a.ask?'<p class="mr-ques">'+esc(a.ask)+'</p>':'')+'<p class="mr-sm">Read by AI from your own words. It can be wrong. You know better.</p>'}
+function aiFit(i,v){var m=S.mir[MIR.n];m.fit=m.fit||{};m.fit[i]=v;sv();chime();$('mrStage').firstChild.innerHTML=aiHTML(m)}
+function aiAsk(b){var o=MIR.o,n=o.n;b.disabled=true;b.textContent='Reading slowly…';
+  var body={memberId:getMemberId(),day:n,chapter:chs().map(function(k){return IE_CH[k].n}).join(', '),days:o.D.map(function(d){return{alive:d.alive,joy:d.joy,seed:d.seed,value:d.val,present:d.mood,worth:SRC[d.src]||''}}),answers:Object.keys(S.port).filter(function(i){return IE_ORDER.indexOf(+i)<n}).map(function(i){return{q:IE_LESSONS[i].q,a:S.port[i].a}}),values:S.vals.l};
+  (window.IE_AI_SAMPLE?new Promise(function(r){setTimeout(function(){r(IE_AI_SAMPLE(n))},1600)}):fetch('https://www.marmaroph.com/_functions/ieReflection',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw j.error;return j})})).then(function(j){
+    if(j.flag){MIR.o.care=true;$('mrStage').innerHTML='<div class="mr-c">'+MC.care()+'</div>';$('mrNext').textContent='Back to today';return}
+    var nz=function(t){return String(t).toLowerCase().replace(/[^\wáéíóúñü]+/g,' ').trim()},all=nz(o.words);
+    j.themes=(j.themes||[]).filter(function(t){return t&&t.say}).map(function(t){if(!window.IE_AI_SAMPLE&&(!t.quote||all.indexOf(nz(t.quote))<0))t.quote='';return t}).filter(function(t){return t.quote}).slice(0,3);if(!j.themes.length)throw 'empty';
+    S.mir[n]=Object.assign(S.mir[n]||{},{ai:{title:j.title,themes:j.themes,ask:j.ask,try:j.try}});sv();chime(true);if(MIR&&MIR.c[MIR.i]==='words')mirShow()
+  }).catch(function(e){b.disabled=false;b.textContent='Try again';var x=$('mrErr');if(x)x.textContent=e==='limit'?'You have used your readings for today. They open again tomorrow.':'The reading did not come through. Your words are safe on your phone. Check your connection and try again.'})}
+
+/* ── My four circles: the western ikigai, once, in week 4 ── */
+var CC={sel:'love',from:'s-portrait'},CCQ=[
+ {k:'love',n:'I love',c:'#ff9fb0',x:0,y:-1,q:'What do you love, even when nobody sees it?',ph:'Being by the water'},
+ {k:'good',n:'I am good at',c:'#c79bff',x:1,y:0,q:'What do people ask you for help with?',ph:'Making a place feel calm'},
+ {k:'paid',n:'I could be paid for',c:'#8fb4ff',x:0,y:1,q:'What could someone pay you for? It does not have to be this.',ph:'Small ceramics'},
+ {k:'world',n:'Others need',c:'#7fdcc0',x:-1,y:0,q:'Who could use what you have?',ph:'Women who have just moved here'}];
+function circFilled(){return ['love','good','world','paid'].filter(function(k){return (S.circ[k]||[]).length||(k==='paid'&&S.circ.free)}).length}
+function openCircles(from){CC.from=from||'s-portrait';show('s-circles');var e=CCQ.filter(function(q){return !(S.circ[q.k]||[]).length&&!(q.k==='paid'&&S.circ.free)})[0];CC.sel=e?e.k:'try';ccDraw();ccEdit()}
+function circBack(){if(CC.from==='s-r4'){show('s-r4')}else if(CC.from==='s-mirror'&&MIR){show('s-mirror');mirShow()}else openPortrait()}
+function ccDraw(){var n=circFilled(),D=92-n*11,R=86;$('ccBox').innerHTML='<svg viewBox="0 0 360 372" role="group" aria-label="My four circles"><defs>'+CCQ.map(function(q){return '<radialGradient id="cg-'+q.k+'"><stop offset="0" stop-color="'+q.c+'" stop-opacity=".95"/><stop offset=".75" stop-color="'+q.c+'" stop-opacity=".62"/><stop offset="1" stop-color="'+q.c+'" stop-opacity=".4"/></radialGradient>'}).join('')+'<radialGradient id="cgS"><stop offset="0" stop-color="#fffbe9"/><stop offset=".5" stop-color="#ffe0a0"/><stop offset="1" stop-color="#ffb088" stop-opacity=".0"/></radialGradient></defs>'
+  +CCQ.map(function(q,i){var f=(S.circ[q.k]||[]).length||(q.k==='paid'&&S.circ.free);return '<g class="cc-c'+(f?' on':'')+(CC.sel===q.k?' sel':'')+'" style="transform:translate('+(180+q.x*D)+'px,'+(186+q.y*D)+'px)" role="button" tabindex="0" aria-label="'+q.n+'" onclick="ccPick(\''+q.k+'\')" onkeydown="if(event.key===\'Enter\'){ccPick(\''+q.k+'\')}"><g class="fl" style="animation-delay:-'+i*2.1+'s"><circle r="'+R+'" fill="url(#cg-'+q.k+')" stroke="'+q.c+'"/></g></g>'}).join('')
+  +(n>2?'<g class="cc-s" role="button" tabindex="0" aria-label="Something to try" onclick="ccPick(\'try\')"><circle cx="180" cy="186" r="'+(24+n*5)+'" fill="url(#cgS)"/></g>':'')
+  +CCQ.map(function(q){var e=q.x?46:0,f=(S.circ[q.k]||[]).length;return '<text x="'+(180+q.x*(D+30))+'" y="'+(q.y?186+q.y*(D+34)+4:178)+'">'+(q.k==='paid'?'<tspan>I could be</tspan><tspan x="180" dy="18">paid for</tspan>':q.k==='world'?'<tspan>Others</tspan><tspan x="'+(180+q.x*(D+30))+'" dy="18">need</tspan>':q.k==='good'?'<tspan>I am</tspan><tspan x="'+(180+q.x*(D+30))+'" dy="18">good at</tspan>':q.n)+'</text>'}).join('')+'</svg>'}
+function ccPick(k){CC.sel=k;chime();ccDraw();ccEdit();if(k==='try')$('ccEd').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function ccSug(k){var have=(S.circ[k]||[]).map(function(x){return x.toLowerCase()}),u=[];if(k==='love')Object.keys(S.js).sort().reverse().forEach(function(d){[S.js[d].alive,S.js[d].joy].forEach(function(t){if(t&&t.length<60)u.push(t)})});if(k==='good')[12,13].forEach(function(i){if(S.port[i]&&S.port[i].a.length<70)u.push(S.port[i].a)});if(k==='paid')u=(S.circ.good||[]).slice();
+  return u.filter(function(t,i){return u.indexOf(t)===i&&have.indexOf(t.toLowerCase())<0}).slice(0,4)}
+function ccEdit(){var k=CC.sel,h;if(k==='try'){h='<div class="ik-q">Something to try this month</div><p class="ik-h">Where your circles meet, look for one small experiment. Not your purpose. Just something to try.</p><input id="ccIn" class="ie-ta" maxlength="200" style="margin-top:12px" placeholder="One Saturday class for two friends" value="'+esc(S.circ.tryx||'').replace(/"/g,'&quot;')+'"><button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="ccTry()">Keep it</button><p class="mr-sm">It will be waiting in your “I grow” petal.</p>'}
+  else{var q=CCQ.filter(function(x){return x.k===k})[0],a=S.circ[k]||[],sg=ccSug(k);h='<div class="ik-q">'+q.q+'</div>'+(a.length?'<div class="cc-it">'+a.map(function(t,i){return '<span>'+esc(t)+'<button aria-label="Remove '+esc(t)+'" onclick="ccDel('+i+')">&#10005;</button></span>'}).join('')+'</div>':'')+(sg.length&&a.length<5?'<p class="ik-h" style="margin:4px 0 8px">From what you already wrote. Tap to add</p><div class="cc-sg">'+sg.map(function(t){return '<button class="sug" onclick="ccAdd(this.textContent)">'+esc(t)+'</button>'}).join('')+'</div>':'')+(a.length<5?'<div class="cc-ad"><input id="ccIn" class="ie-ta" maxlength="90" aria-label="'+q.q+'" placeholder="'+q.ph+'" onkeydown="if(event.key===\'Enter\')ccAdd(this.value)"><button class="btn btn-primary" onclick="ccAdd($(\'ccIn\').value)">Add</button></div>':'')+(k==='paid'?'<button class="cc-fr'+(S.circ.free?' on':'')+'" aria-pressed="'+!!S.circ.free+'" onclick="S.circ.free=S.circ.free?0:1;sv();chime();ccDraw();ccEdit()">This does not need to earn money</button>':'')+((a.length||(k==='paid'&&S.circ.free))?'<button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="ccNext()">'+(circFilled()===4?'See where they meet':'Next circle')+'</button>':'')}
+  $('ccEd').innerHTML=h}
+function ccAdd(v){v=String(v||'').trim().slice(0,90);if(!v){$('ccIn').focus();return}var a=S.circ[CC.sel]=S.circ[CC.sel]||[];if(a.indexOf(v)<0&&a.length<5)a.push(v);sv();chime();ccDraw();ccEdit()}
+function ccDel(i){S.circ[CC.sel].splice(i,1);sv();ccDraw();ccEdit()}
+function ccNext(){var e=CCQ.filter(function(q){return !(S.circ[q.k]||[]).length&&!(q.k==='paid'&&S.circ.free)})[0];ccPick(e?e.k:'try')}
+function ccTry(){var v=$('ccIn').value.trim();if(!v){$('ccIn').focus();return}S.circ.tryx=v.slice(0,200);sv();chime(true);showToast('Kept. It is in your “I grow” petal');circBack()}
+
 /* ── Tools ── */
 function openTool(name,title){if(name!=='space')return;$('toTitle').textContent=title||'Tool';$('toolLoader').classList.remove('hide');$('toolFrame').src='light-corner-analyser.html';$('toolOverlay').classList.add('open')}
 function closeTool(){$('toolOverlay').classList.remove('open');setTimeout(function(){$('toolFrame').src='about:blank';renderSpaceCard();if($('s-r1').classList.contains('active'))spOpen()},400)}
 
 document.addEventListener('DOMContentLoaded',function(){
   setTimeout(function(){var s=$('splashLoader');s.classList.add('hide');setTimeout(function(){s.style.display='none'},600)},1500);
-  $('expList').innerHTML=['Mieko Kamiya','Ken Mogi','Viktor Frankl','Tal Ben-Shahar','Jennifer Crocker','Kristin Neff','Dan McAdams'].map(function(n){return '<span style="font-size:11.5px;padding:6px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px">'+n+'</span>'}).join('');
-  initCelestial();drawCelestial();buildMonthPicker();initMethodReveal();renderReminder();scheduleReminder();blfL=S.path||'1';
+  $('expList').innerHTML=['Efrén Martínez','Viktor Frankl','Ken Mogi','Mieko Kamiya','Barbara Fredrickson','Jennifer Crocker','Kristin Neff','Dan McAdams'].map(function(n){return '<span style="font-size:11.5px;padding:6px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:20px">'+n+'</span>'}).join('');
+  initCelestial();planets=[];drawCelestial();buildMonthPicker();initMethodReveal();renderReminder();scheduleReminder();blfL=S.path||'1';
   if(S.path&&IE_CH[S.path])renderResult(false);else renderQuiz();afterChapter();updateBuddyUI();setTimeout(shootingStarLoop,2000);
   setTimeout(function(){tgListen();if(/[?&]join=1/.test(location.search))setTimeout(tgCheck,1500)},800);
   var q=new URLSearchParams(location.search);if(q.get('startScreen')==='s-buddy-hub')setTimeout(function(){if(S.buddyActive){show('s-buddy-hub');renderBuddyHub()}else{show('s-buddy-profile');renderBuddyProfileForm()}},400);
-  else if(S.path){goHome();if(q.get('view')==='progress')openProgress()}
+  else if(S.path){goHome();if(q.get('view')==='progress')openProgress()}else navSync('s-welcome');ieHero($('dayHero'),daysDone,IE_DAYS)
 });
 
 function openSistersCircle(){

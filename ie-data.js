@@ -93,7 +93,7 @@ var IE_LESSONS=[
  me:{'1':'Your own key, your own choices, a friend who answers.','2':'The money you earned, the city you chose, the woman you no longer pretend to be.','3':'The people who run to you. The things you no longer explain.','4':'The hours. You used to dream of hours.'}},
 /* ── WEEK 2 · NOTICE ── */
 {t:'What Ikigai Really Means',k:'joy',
- b:"You may have seen ikigai drawn as four circles with your perfect job in the middle. That diagram is not Japanese. It began as a Spanish author's purpose chart, and a blogger later put the word ikigai on it. In Japan, ikigai is closer to what makes life feel worth living, and it can be tiny. The neuroscientist Ken Mogi writes about the joy of little things: morning air, the first cup of something warm.",
+ b:"You may know ikigai as four circles: what you love, what you are good at, what the world needs, what you can be paid for. That is the western view. It helps when you are thinking about work, and you will draw yours in the last week. In Japan the word is closer to what makes life feel worth living, and it can be tiny. The neuroscientist Ken Mogi writes about the joy of little things: morning air, the first cup of something warm. That is the one you live every day, in your petals.",
  i:'It does not have to pay you to be your reason to get up.',q:'What small thing makes you glad to be awake?',
  m:['Meaning','If it does not lead anywhere, it is a waste of time.','If it makes me feel alive, it has already arrived.']},
 {t:'The Science of a Sunset',k:'joy',
@@ -130,16 +130,16 @@ var IE_LESSONS=[
  i:'You were never meant to be looked at more than you live.',q:'If your looks could never be judged again, what would you do differently this week?',
  m:['Looks','I am worth more when I look younger.','My face is where I keep my life, not my value.']},
 {t:'He Is More Than a Wallet Too',k:'worth',
- b:"The old deal said: she brings beauty and youth, he brings money. It makes both of them small. She fears aging, he fears failing, and neither feels loved. Researchers comparing countries have found that where women and men are more equal, their wishes for a partner tend to become more alike. So this is not simply how people are. Try asking different questions. Is he kind when he is tired? Can I be bored with him? Do I like who I am next to him?",
+ b:"The old deal said: she brings beauty and youth, he brings money. It makes both of them small. She fears aging, he fears failing, and neither feels loved. Some studies comparing countries found that where women and men are more equal, their wishes for a partner become more alike. Researchers still debate why. But if a wish can be taught, it can also be looked at again. Try asking different questions. Is he kind when he is tired? Can I be bored with him? Do I like who I am next to him?",
  i:'Choose a person. Be chosen as one.',q:'Without looks, money or status, what do you truly value in a partner, a friend, and yourself?',
  m:['Partners','He should provide, I should be beautiful.','We can both be whole people, and choose each other.']},
 {t:'Where Your Worth Learned to Live',k:'worth',
  b:"The psychologist Jennifer Crocker studied where people place their self-worth: looks, approval, winning, being needed. Whatever you place it on begins to run your days. Praise lifts you, silence sinks you. You did not choose this. You learned it, usually from people who loved you and were praised the same way. You can thank the lesson and still stop living by it.",
  i:'Worth is not something you win. It is where you start.',q:'What do you do to feel worthy? What happens on the days you cannot do it?',
  m:['Worth','I am as good as my last result.','I have value on the days when I produce nothing.']},
-{t:'Your Compass: Five Values',k:'values',tool:'values',
- b:"A goal is somewhere you arrive. A value is a direction, and you can walk in it on any day of your life. You will never finish being kind, or free, or curious. That is why values survive a divorce, a move, a retirement. Today, choose the five that feel most like you. Then be honest about each one: is it mine, or did I learn it to please someone?",
- i:'A goal can be taken. A direction cannot.',q:'Choose your five values in the compass. Which one did you ignore the most this year?',
+{t:'What I Want to Be Loved For',k:'values',tool:'value',
+ b:"Two weeks ago you put three lists next to each other: what you were taught to value, what takes your days, and what you want to be loved for. Since then you have looked at your body, at love, at money. Look at the lists again. A goal is somewhere you arrive. A value is a direction, and you can walk in it on any day of your life, without a partner, a number or a birthday stopping you. That is why it survives a divorce, a move, a retirement. What has moved?",
+ i:'A goal can be taken. A direction cannot.',q:'What did you take off the list? What did you put on it?',
  m:['Values','I want what I am supposed to want.','I can tell the difference between my wish and my training.']},
 {t:'What Do You Actually Believe?',k:'belief',
  b:"We inherit opinions the way we inherit furniture. About love, money, God, men, women, success, old age. Some pieces you would choose again. Others have been in the room so long that you walk around them. Choose one belief today and look at it in the light. Did you decide this, or did you simply grow up near it? You can keep it. But now you will be the one who chose it.",
@@ -154,7 +154,7 @@ var IE_LESSONS=[
  b:"Living in the present does not mean having no future. A gardener does both: she smells what is open today, and she plants for a season she cannot see yet. You need the joy, or you will spend your life getting ready. You need the seed, or the days begin to blur. Every day, one of each. If one side of your garden is empty, you will know what to water.",
  i:'Smell the flowers. Plant one too.',q:'What would you like to plant that is only yours, even if nobody applauds?',
  m:['Balance','I either enjoy life or I build something.','I can do a little of both before dinner.']},
-{t:'Ten Minutes Is a Life',k:'future',
+{t:'Ten Minutes Is a Life',k:'future',tool:'circles',
  b:"We wait for the free year, the free summer, the free weekend. But a life is made of what you do again and again in small pieces. Ten minutes a day is about sixty hours in a year. It is enough to learn songs, know the birds on your street, or write something true. The seed counts because you did it today, not because of what it turns into.",
  i:'If you painted for ten minutes, you painted.',q:'What could you do for ten minutes a day that would make you feel like yourself?',
  m:['Time','I do not have time for me.','I have ten minutes, and I can start with them.']},
@@ -183,26 +183,175 @@ var IE_LESSONS=[
  i:'You are already the older woman someone needed.',q:'Write your letter. What do you wish someone had told you?',
  m:['Wisdom','I have nothing to teach.','I have been somewhere she is going.']},
 {t:'I Am Enough',k:'sentence',tool:'sentence',
- b:"Thirty days ago you wrote down what you were waiting for. Read it now, and then read your portrait. The values, the verbs, the small joys, the things you are finished with. This is not a result. It is a likeness, drawn by your own hand. Now put it into one sentence with verbs and no achievements: I listen. I make things grow. I notice the light. It is a sentence you can live tomorrow, whatever happens.",
+ b:"Sixty days ago you wrote down what you were waiting for. Read it now, and then read your portrait. The values, the verbs, the small joys, the things you are finished with. This is not a result. It is a likeness, drawn by your own hand. Now put it into one sentence with verbs and no achievements: I listen. I make things grow. I notice the light. It is a sentence you can live tomorrow, whatever happens.",
  i:'You did not find your purpose. You noticed that you were living it.',q:'Write your sentence: I am here to…',
- m:['Enough','I will be enough one day.','I am enough. I am also still becoming.']}
+ m:['Enough','I will be enough one day.','I am enough. I am also still becoming.']},
+/* ── MONTH ONE, WEEK 3 · THE GIRL I WAS ── */
+{t:'The Four Wounds',k:'girl',tool:'girl',
+ b:"The Colombian psychologist Efrén Martínez speaks of four emotional wounds: insufficiency, rejection, lovelessness and contempt. He describes them as emotional memories that become a lens. You stop noticing the lens, and simply see a world where you have to prove yourself, or where someone is about to leave. Almost everyone carries a little of each. This is not about blaming your parents. It is about understanding why a small thing today can hurt like an old one.",
+ i:'A wound explains you. It does not define you.',q:'When something small hurts you a lot, how old do you feel inside?',
+ m:['Wounds','There is something wrong with me.','Something happened to me, and I learned to protect myself.']},
+{t:'Never Quite Enough',k:'girl',
+ b:"Perhaps love came with a condition. When you had good marks. When you were pretty, thin, quiet, no trouble. Nobody had to say it. A child understands quickly which version of her gets the smile. So she grows up and keeps improving: the body, the degree, the house, the face. Every time she arrives, the bar moves. This is the wound of insufficiency, and it can look like ambition from the outside.",
+ i:'You were a child. You were never supposed to earn it.',q:'What did you have to do, or be, to get the smile at home?',
+ m:['Enough','When I improve one more thing, I will feel enough.','No improvement can answer a question that was never about improvement.'],
+ me:{'1':'Notice how often you prepare yourself to be seen, and how rarely to simply arrive.','2':'Maybe the list of what you still need to fix has grown together with your success.','3':'Maybe being indispensable became your way of being enough.','4':'Maybe you are still waiting for someone to say that you did well. You did.'}},
+{t:'The One Who Might Be Left',k:'girl',
+ b:"Maybe someone left. Or stayed, and was not really there. Or you were the one who did not fit in. A girl who has felt that learns to watch faces. She becomes easy, funny, useful, beautiful, whatever makes people stay. Later she may hold on too tightly, choose someone who is half gone, or leave first so that nobody can leave her. In Efrén Martínez's map, the fear of being abandoned lives close to the wound of rejection.",
+ i:'You can stop auditioning for people who are already here.',q:'What do you hide about yourself so that people will stay?',
+ m:['Being left','If they really know me, they will go.','The ones who stay need to have met me.'],
+ me:{'1':'A message that takes too long can feel like the end of the world. It is usually only a message that took long.','2':'Look at who you chose. Did you choose the person, or the relief of being chosen?','3':'Sometimes we fill the house with needs so that nobody can go.','4':'When someone truly has gone, this wound and your grief can speak at the same time. Be gentle with both.'}},
+{t:'Loved for What?',k:'girl',
+ b:"There is a loneliness that nobody sees: being admired and not feeling loved. If affection came only when you shone, you may have learned that love and admiration are the same thing. So you collect compliments, and by night they are gone. You ask do you love me in twenty different ways. This is close to what Efrén Martínez calls the wound of desamor, of lovelessness. Being looked at is not the same as being met.",
+ i:'Admiration looks at you. Love sits down next to you.',q:'Who has loved you on a day when you had nothing to show?',
+ m:['Love','If they admire me, they love me.','The people who love me also know my worst Tuesday.']},
+{t:'Nobody Looks Down on Me',k:'girl',
+ b:"Maybe they laughed at you. Compared you. Made you feel small because of your body, your clothes, your family's money, the way you spoke. A girl who has been looked down on can make a promise: never again. She buys the bag, wins the argument, marries well, or judges other women before they can judge her. Efrén Martínez calls it the wound of contempt. The armor works. It is also heavy, and it keeps out the people you want close.",
+ i:'You have nothing left to prove to people who are not in the room.',q:'Who are you still trying to prove something to? What would you do today if they stopped watching?',
+ m:['Status','If I have more, nobody can make me feel small.','No one can make me small while I am on my own side.']},
+{t:'What She Needed to Hear',k:'girl',tool:'girl',
+ b:"You cannot go back and change what happened. You can go back and keep her company. Think of the girl you were at the age when it began to hurt. She does not need advice. She needs a grown woman to sit next to her and tell her the truth. Today that woman is you. And this is the part that gives you your life back: what happened was not your fault, and what you do with it now is in your hands. If this opens something big, please do not hold it alone. A therapist can sit with you both.",
+ i:'You are the adult she was waiting for.',q:'What did she need to hear? Write it to her.',
+ m:['Healing','I have to forget it to move on.','I can remember it from a place where I am safe now.']},
+/* ── WEEK 4 · THE MIRROR ── */
+{t:'What Are You Paying With?',k:'body',tool:'value',
+ b:"We say that we value kindness, peace, our mind. Then look at where the time goes, and the money, and the worry. How many minutes a day with the mirror? How many with the thing you say you love? This is not a trap, and nobody is judging you. We were taught very early what makes a woman valuable, and we have been paying for it ever since, often without noticing. Today you look at three lists: what you were taught, what you live, and what you want.",
+ i:'Your days show what you serve. You are allowed to change it.',q:'What do you spend the most time, money or worry on that you would not teach your daughter to value?',
+ m:['Value','I know what I value.','My days know it better than I do. I can ask them.']},
+{t:'The Smallest Version of You',k:'body',
+ b:"Many of us were congratulated the first time we got smaller. You look amazing, what are you doing? Nobody asked if we were well. So being thin became a kind of moral grade: good days, bad days, a body as a project that is never finished. Think of how much of your mind has lived there. Conversations you missed while counting. Photos you are not in. You were not born wishing to take up less space. Somebody taught you. If food, weight or exercise has become a fight inside you, you deserve real help with it, from a doctor or a therapist who knows this.",
+ i:'You were not made to be less.',q:'What would you think about, if you had back all the hours you spent thinking about your body?',
+ m:['Being thin','When I am thinner, I will start living.','She is ready to live now, in this body, this afternoon.'],
+ me:{'1':'Your body is being compared all day with images that are not even real.','2':'You may be asking your body to look as if your life had never happened to it.','3':'Your body has carried people, bags, grief and good news. Thank it before you correct it.','4':'This body has brought you all the way here. It is not a ruin. It is a witness.'}},
+{t:'Who Do You Exercise For?',k:'body',
+ b:"Two women walk into the same class. One is there to feel strong, to sleep, to clear her head. The other is there to pay for dinner. From the outside they look the same. Studies on why women exercise find a pattern: moving mainly for appearance is linked with feeling worse in your body, and moving for health and pleasure tends to go together with feeling better. The class is not the problem. The reason you came is what changes it.",
+ i:'Move because you are alive, not because you are late.',q:'If exercise never changed how you look, which movement would you still do?',
+ m:['Movement','It only counts if it shows.','It counts when I feel more alive afterwards.']},
+{t:'The Price of Looking Young',k:'body',
+ b:"Make-up can be play. A cosmetic treatment can be a free choice. Nobody here will tell you what to do with your face. Ask only one honest question: am I doing this from joy, or from fear? Fear says: if they see my age, I disappear. There is a large business that needs you to believe that, because a woman at peace with her face buys less. A man's lines are often read as experience. Yours are too. You were just never told.",
+ i:'You can enjoy beauty without being afraid of time.',q:'What do you do for your looks from joy? What do you do from fear?',
+ m:['Age','My value goes down every year.','What goes down is how much I let strangers decide it.'],
+ me:{'1':'You are being sold a cure for an age you have not even reached.','2':'You may have started to say your age more quietly. Try saying it at your normal volume.','3':'They may look less. Notice how much more you can see.','4':'You have earned a face that tells the truth. Many people would trust it at once.'}},
+{t:'Whose Eyes Are You Wearing?',k:'body',
+ b:"Imagine that for one month no man would look at any woman. What would you wear? What would you stop doing? What would you still do, just because you love it? Wanting to be desired is human, and it can be lovely. The trouble begins when his attention becomes the proof that you exist. Then you need it again tomorrow, from someone new, at a higher price. And other women stop being company and become competition for the same light.",
+ i:'Being wanted is a pleasure. It is not a passport.',q:'What do you do only when someone might be looking?',
+ m:['Attention','If nobody looks at me, I am nobody.','I am the one who has been here the whole time.']},
+{t:'A Body That Lives',k:'body',
+ b:"Today, look at your body from the inside. These are the hands that made food, held people, opened letters. These legs know your street in the dark. This skin has felt the sea. Your body is not the picture of your life. It is the place where your life happens. Every joy you have written down these weeks arrived through it. You do not have to love how it looks. You can start by being on its side.",
+ i:'It is not an ornament. It is how you get to be here.',q:'Thank three parts of your body for something they did, not for how they look.',
+ m:['My body','I will respect it when it looks right.','It has been on my side every single day. I can be on its side too.']},
+/* ── MONTH TWO, WEEK 5 · LOVE AND MONEY ── */
+{t:'What Did They Teach You to Look For?',k:'love',tool:'them',
+ b:"Before you ever fell in love, you had been told what to look for. Marry well. Find someone who can take care of you. Look for a tall one, a serious one, one with a future. For our grandmothers this was not greed. In many places they could not open a bank account alone, so a man's money was their safety. You may not live in that world any more, and still carry its shopping list. Today you compare two lists: what you were taught to look for, and what you actually need to feel at home with someone.",
+ i:'You can thank your grandmother and rewrite the list.',q:'What was love supposed to give you, according to the women in your family?',
+ m:['The list','I know what I look for.','Some of it is mine. Some of it was an inheritance.']},
+{t:'He Is Good to You, and He Is Not Rich',k:'love',
+ b:"He listens. He keeps his word. He is kind when nobody is looking. And part of you is disappointed, because he cannot give you the life in the pictures. Be honest with yourself about that part, without shame. Money matters: it is rent, health, rest, choices. Wanting a partner who is responsible with it is fair. But there is a difference between wanting stability and wanting to be rescued. How many good people did we never see, because we checked the watch before the eyes?",
+ i:'Ask how he treats you before you ask what he can buy you.',q:'Have you ever turned away from someone good because of what he did not have? What did you miss?',
+ m:['A partner','A good man is one who can provide.','A good partner is someone I can build with, and rest next to.'],
+ me:{'1':'Watch how he speaks to the waiter. It tells you more than the restaurant.','2':'With the clock ticking, a list can feel like safety. Ask if you can laugh with him in a queue.','3':'If you have built a life together, remember what you chose before the bills arrived.','4':'You know by now what company is worth. Let that decide.'}},
+{t:'The Price He Pays',k:'love',
+ b:"If a woman is worth her beauty, then a man is worth his wallet. It is the same trap with two doors. Many men grow up believing that nobody will love them until they can pay, and that being tired, afraid or poor makes them less of a man. So he hides it, and she wonders why he is far away. When we ask to be loved for who we are, we can offer the same. Do you know what he is afraid of? Not what he does. What he is afraid of.",
+ i:'Free him from the wallet, and you both get a person.',q:'Which man in your life has been valued mostly for what he provides? What do you value in him apart from that?',
+ m:['Men','A real man never worries about money.','He is a person too. We can be scared and build it together.']},
+{t:'Money Is Not the Enemy',k:'love',
+ b:"Money is not dirty, and wanting it does not make you shallow. Money can be time, safety, a door you can walk out of. The question is what you are asking it to do. Money can pay for a quiet house. It cannot make you feel at peace inside it. When we ask money to answer am I enough, no amount is enough. Ask it for what it can give. And ask yourself, not only somebody else, where it could come from.",
+ i:'Money is a good servant and a cold mother.',q:'What do you hope money will finally make you feel?',
+ m:['Money','With enough money I will feel safe and worthy.','Money can give me options. Worth is not for sale.']},
+{t:'The Prize',k:'love',
+ b:"We were told that being chosen is the prize. So we make ourselves choosable. We become the girl who does not ask for much, who looks perfect, who waits. But a prize does not get to choose. A prize sits on a shelf and hopes the owner is kind. You can step down. You can look at him with curiosity too: do I like who I am when I am with him? Do I become bigger, or smaller? You are not the one being tested here. You are one of two people deciding.",
+ i:'You are not on the shelf. You are at the table.',q:'With whom do you become more yourself? With whom do you become smaller?',
+ m:['Being chosen','I hope he chooses me.','I am choosing too.']},
+{t:'Need, or Love',k:'love',
+ b:"There is an old sentence that sounds romantic: I cannot live without you. Try another one: I can live without you, and I would rather live with you. The first holds on to someone. The second keeps opening its hand, and finds him still there. Depending on each other is human and beautiful, when both of you lean and both of you can stand. It becomes a cage when only one of you could leave.",
+ i:'I can stand. That is why I can lean.',q:'If you could support yourself completely, what would change in the way you love?',
+ m:['Depending','If I do not need him, he will leave.','If I stay without needing to, that is love.']},
+/* ── WEEK 6 · BENEATH THE ROLES ── */
+{t:'A Woman Is a Whole Life',k:'roles',
+ b:"When are you having children? They ask it at dinner, as if they were asking about the weather. For centuries a woman was measured by it, and the measure is still in the room. Some of you dream of children. Some have them and are not allowed to say how hard it is. Some never wanted them. Some wanted them very much, and life said no, or not yet. Every one of these is a whole life. Motherhood can be a great love. It was never meant to be your admission ticket.",
+ i:'You came complete. Children can be a love, not a proof.',q:'What do you feel, honestly, when someone asks you about children? Whose voice is it?',
+ m:['Motherhood','A woman without children is missing something.','A woman is not a waiting room for someone else.'],
+ me:{'1':'You do not owe anyone an answer about a life you have not lived yet.','2':'This question may hurt more than people know. You can skip it today. You can also say: I would rather not talk about that.','3':'You can adore them and miss yourself. Both are true, and neither cancels the other.','4':'You are more than what you raised, or did not raise.'}},
+{t:'She Is Not Your Competition',k:'people',
+ b:"You know the look. She walks in, and in two seconds you have measured her body, her skin, her shoes, and decided who won. She probably did the same. We learned it when there seemed to be few places and one judge. Try something this week. When you notice the measuring, look again, and find one thing about her that has nothing to do with looks. The way she listens. Her laugh. Then, if you can, tell her. It changes the temperature of a room.",
+ i:'There was never only one place.',q:'Which woman do you compare yourself with? What might she be carrying?',
+ m:['Other women','If she shines, I disappear.','Her light shows me the room. We are both in it.']},
+/* ── WEEK 7 · MY OWN GROUND ── */
+{t:'Be Your Own Provider',k:'own',
+ b:"Being provided for is not only money. It is someone thinking: has she eaten, is she warm, does she have what she needs for tomorrow? Many women can do this for ten people and have never once done it for themselves. This week you become your own provider. Not because you will be alone forever, and not to prove that you need nobody. Because the woman you are waiting for someone to look after is already in your care.",
+ i:'You are in good hands. They are yours.',q:'What do you wish someone would do for you? Which small part of it could you do for yourself this week?',
+ m:['Providing','One day someone will take care of me.','Someone is taking care of me already. She is getting better at it.']},
+{t:'The Wife You Would Like to Have',k:'own',
+ b:"Imagine coming home to someone who has changed the sheets, cooked something warm and put flowers on the table because it is Tuesday. Many women have been that person for someone else. Tonight, be her for yourself. Set the table for one as if a guest were coming. Not for a photo. A home you care for tells your body every evening: somebody lives here who matters. That is an architect's secret, and it does not need a big budget.",
+ i:'Set the table. The guest is you.',q:'What would you do at home tonight if someone you love were coming to visit?',
+ m:['Home','I will make it beautiful when I share it with someone.','I share it with me, and I notice.']},
+{t:'Money With Your Name on It',k:'own',
+ b:"Something changes in the body of a woman who has money that is hers, even a little. She speaks differently. She stays because she wants to. It does not have to be a big salary. It is knowing what comes in, what goes out, and having something nobody can take away with a mood. If you share money with a partner, this is not distrust. It is two adults who both know where the door is, and both stay. Today, take one small step you have been avoiding. Open the account. Ask the question. Look at the number.",
+ i:'Freedom has a very ordinary name: knowing your own numbers.',q:'What is one thing about your own money that you avoid looking at? What are you afraid to find?',
+ m:['Independence','Money is not my thing. Someone else understands it better.','I can learn it slowly, like everything else I know.'],
+ me:{'1':'Start before you earn a lot. The habit is worth more than the amount.','2':'If you were planning to sort it out once you have a partner, sort it out now.','3':'If you have paused your career for your family, that was work. Know what is in your name.','4':'Late is a word for trains. You can still learn this, and you can ask for help.'}},
+{t:'Asking Without Shrinking',k:'own',
+ b:"Sorry to bother you. It is just a small thing. No worries if not. Listen to how you ask. Many of us learned to wrap every need in an apology, so that nobody could say we were too much. Then we feel hurt that nobody noticed. People are not reading our minds. They are busy with their own. Today, ask for one thing in a clear sentence, and stop talking after it. The silence will feel long. It is only silence.",
+ i:'A need is not a debt.',q:'What do you need that you have only hinted at? Write it as one clear sentence.',
+ m:['Asking','If I have to ask for it, it does not count.','Asking is how people who love me learn me.']},
+{t:'Alone Is a Place',k:'own',
+ b:"There is lonely, and there is alone. Lonely is when nobody is there, and you are not there either. Alone is when you are there. Some women go from their parents' house to a partner's, and never find out what they like for breakfast. Go somewhere on your own this week. A café, a film, a bench by the water. The first ten minutes everyone seems to be watching. They are not. After that, somebody interesting arrives, and it is you.",
+ i:'Your own company is worth the trip.',q:'What do you like when nobody else is choosing?',
+ m:['Being alone','If I am alone, it means nobody wanted me.','I am with someone I am starting to like.']},
+{t:'The Line That Lets Love In',k:'own',
+ b:"A boundary is not a wall. A house without a door is not generous, it is only empty very quickly. When you say no to something, you show the people around you where you begin, and then your yes means something. Some people will not like it, mostly the ones who enjoyed the house without a door. It may shake your voice. Say it anyway, kindly and without a speech. That will not work for me is a complete sentence.",
+ i:'Every honest no makes your yes true.',q:'Where do you say yes with your mouth and no with your stomach?',
+ m:['Boundaries','If I say no, they will stop loving me.','The ones who love me can hear a no.']},
+/* ── WEEK 8 · LIVE IT ── */
+{t:'What You Will Not Pass On',k:'done',
+ b:"Somewhere there is a girl watching you. A daughter, a niece, a neighbor, a stranger's child on the train. She is learning what a woman is from how you talk about your body, how you say your age, what you admire in people. You learned it the same way. You cannot give her a perfect world. You can let something end with you. One sentence you will not repeat. One mirror you will not make her stand in front of.",
+ i:'It came down through many women. It can stop at one.',q:'Which sentence about women, bodies, men or money ends with you?',
+ m:['Inheritance','That is just how it is for women.','That is how it was. I am part of how it changes.']},
+{t:'Loving From a Full House',k:'people',
+ b:"You have spent weeks giving yourself back what you used to ask from others. Notice what happens to your love. When you no longer need someone to prove your worth, you can finally see them. You can be happy for a friend without measuring. You can let him be tired. You can let your daughter be different. Needing nothing from anyone is not the goal. We need each other. But a full house opens its door in another way.",
+ i:'I do not love you to be worth something. I love you.',q:'Who could you love more freely now? What would you stop asking of them?',
+ m:['Giving','I give so that they will stay.','I give because there is enough here.']},
+{t:'The Day the Old Voice Returns',k:'worth',
+ b:"It will come back. A photo, a comment, a message that does not arrive, and there it is: you are not enough. That does not mean you have failed or that these weeks did not count. An old road does not disappear because you built a new one. You will simply notice sooner that you are on it. Prepare something now, while it is quiet. What will you do on that day? Who will you call? What will you read from your own portrait?",
+ i:'She still speaks. She no longer drives.',q:'Write three lines to yourself for the day you forget all this.',
+ m:['Going back','If I feel it again, nothing has changed.','I feel it again, and now I know her name.']},
+{t:'The Woman in the Room',k:'worth',
+ b:"Remember a room that made you small. A party, a family lunch, a meeting, a beach. Now walk in again, as the woman who has written all of this. She is not the prettiest or the richest there, and she is not checking. She knows what she brings. She sits down, she looks at people's faces, she is curious. Someone feels calmer without knowing why. Nothing about the room has changed. She just did not leave herself at the door.",
+ i:'Arrive with all of you.',q:'What do you bring into a room that has nothing to do with looks, money or who you came with?',
+ m:['Presence','I hope they like me.','I wonder who I will meet.']}
 ];
+/* the order of the sixty days. Answers are kept by lesson, so this order can change without mixing them */
+var IE_ORDER=[0,1,2,3,4,5,6, 7,8,9,10,11,12,13, 17,30,31,32,33,34,35, 36,15,37,38,39,40,41, 42,16,43,44,45,46,47, 14,19,48,20,49,18,24, 50,51,52,53,25,54,55, 21,22,23,56,26,57,58,27,59,28,29];
+var IE_DAYS=IE_ORDER.length;
 var IE_WEEKS=[
-  {n:'Stop waiting',s:'What am I postponing?',e:'S4 · STOP WAITING'},
-  {n:'Notice',s:'What is already beautiful?',e:'S4 · NOTICE'},
-  {n:'Remember',s:'Who am I beneath the roles?',e:'S4 · REMEMBER'},
-  {n:'Live it',s:'How do I live today?',e:'S4 · LIVE IT'}
+  {n:'Stop waiting',s:'What am I postponing?',p:1},
+  {n:'Notice',s:'What is already beautiful?'},
+  {n:'The girl I was',s:'What did I learn I had to be?'},
+  {n:'The mirror',s:'What am I paying with?'},
+  {n:'Love and money',s:'What was I taught to look for?',p:2},
+  {n:'Beneath the roles',s:'Who am I when nobody needs a role?'},
+  {n:'My own ground',s:'How do I take care of her?'},
+  {n:'Live it',s:'How do I live today?'}
 ];
+var IE_MONTHS=[['Month one','Where my worth learned to live'],['Month two','Worth that is mine']];
+var IE_V_ME=['Beauty','Being thin','Looking young','Being wanted','Having a partner','Being a mother','Money','Achievement','Being useful','Being easy','Kindness','Honesty','Humor','Intelligence','Curiosity','Courage','Peace','Creativity','Freedom','Health','Strength','Friendship','Tenderness','Faith','Presence','Generosity'];
+var IE_V_THEM=['Looks','Height','Money','Status','Ambition','Being wanted','Protection','Kindness','Honesty','Keeping their word','Humor','Listening','Respect','Sharing the housework','Calm','Loyalty','Tenderness','Curiosity','Emotional maturity','Generosity','Faith','Seeing who I am'];
+var IE_GIRL=[
+ {k:'enough',n:'Insufficiency',v:'I have to be better to deserve this',d:'She learned that love came after the good marks, the clean dress, the smaller body. Today she improves one more thing, and still feels almost there.',h:'You did not have to earn us. You were enough at breakfast.'},
+ {k:'reject',n:'Rejection, and the fear of being left',v:'If they really see me, they will go',d:'She felt out of place, or someone left. Today she hides a part of herself, holds on tightly, or leaves first.',h:'You are not too much and not too strange. I am not going anywhere.'},
+ {k:'unlove',n:'Lovelessness',v:'They admire me, but do they love me?',d:'Affection came when she shone. Today she asks for proof of love again and again, and by night it is gone.',h:'I love you on the days when nothing about you shines.'},
+ {k:'contempt',n:'Contempt',v:'Nobody will ever look down on me again',d:'She was laughed at, compared or made small. Today she proves, wins, buys or judges first, so that nobody can reach her.',h:'They were wrong about you. You do not have to win any more.'}];
+
 
 var IE_PORT={
-  sentence:'My sentence',values:'What I value',alive:'What makes me feel alive',joy:'My small joys',belief:'What I believe',
+  sentence:'My sentence',girl:'The girl I was',body:'My body and me',love:'Love, money and me',own:'My own ground',values:'What I want to be loved for',alive:'What makes me feel alive',joy:'My small joys',belief:'What I believe',
   roles:'Who I am beneath the roles',worth:'Where my worth lives',people:'My people',future:'What I am growing',waiting:'What I stopped waiting for',done:'What I am finished with',letter:'My letter'
 };
-var IE_VALUES=['Freedom','Kindness','Honesty','Curiosity','Courage','Peace','Creativity','Family','Friendship','Learning','Beauty','Humor','Faith','Justice','Adventure','Generosity','Loyalty','Independence','Nature','Health','Play','Tenderness','Excellence','Belonging','Simplicity','Service','Passion','Respect'];
+
 
 /* what she says as she lights her little sun: one a day */
 var IE_LIGHT=['One true thing about me that nobody gave me','Something I did today that was completely me','A part of me I had forgotten','Something my younger self would be proud of','A quality of mine that has no age','Something I no longer need to prove','What I bring into a room, apart from how I look'];
-var IE_AFF=['My life is not on hold. I am in it.','I notice what is beautiful, and I am part of it.','I was someone before every role I hold.','I live on purpose today, in something small.'];
+var IE_AFF=['My life is not on hold. I am in it.','I notice what is beautiful, and I am part of it.','I never had to earn my place.','I am on my body’s side today.','I am not a prize. I am someone who chooses.','I was someone before every role I hold.','I am in good hands. They are mine.','I live on purpose today, in something small.'];
 
 /* guided meditations, one a week, written for each chapter: shared arrival and return, her own middle. [text, seconds] */
 var IE_MEDS=[
@@ -231,10 +380,27 @@ var IE_MEDS=[
      '3':{t:'What They Will Remember',s:'for giving from a full place',l:[['Imagine a woman of eighty, sitting in the evening sun. She is you.',15],['The people you love are around her, older now.',14],['They are telling stories about these years.',13],['Nobody mentions the clean floor.',13],['They talk about when you laughed so hard you had to sit down.',16],['When you sang. When you closed the door and painted.',15],['They learned something from watching you do that.',15],['They learned that they are allowed to.',15],['What would you like them to have seen?',20]]},
      '4':{t:'The First Morning',s:'for beginning again, knowing what you know',l:[['Imagine tomorrow, very early. The house is still.',14],['The light comes in, and it asks nothing of you.',14],['Everything you have lived is in the room. None of it is lost.',17],['You have been a beginner so many times. You know how it feels.',16],['What would you like to be a beginner at now?',20],['Something small. Something useless and lovely.',16],['See yourself doing it badly, and enjoying it.',16],['There will be a last time for everything, and this is not it.',17],['This is a first time.',15]]}}}
 ];
+var IE_MEDS2={
+ girl:{a:[['Sit somewhere that holds you well.',11],['Breathe in.',7],['And out, slowly.',10],['If at any moment this is too much, open your eyes and look at your little sun. You can stop.',18]],
+  z:[['Tell her: I will come back.',14],['Breathe with her for a while.',24],['Now feel your own hands. How big they are. How much they can do.',17],['You are safe in this room. You are grown.',14],['When you are ready, open your eyes.',10]],
+  c:{'*':{t:'The Girl on the Step',s:'for the part of you that is still small',l:[['Imagine a step outside a house you once knew.',14],['A girl is sitting on it. You know her dress, her knees.',15],['How old is she today?',16],['Do not hurry to her. Let her see you first.',14],['Sit down next to her, not too close.',14],['She is waiting for something. To be told that she is enough. That nobody will leave. That she is loved on a bad day too.',21],['Look at her face. She has not done anything wrong.',17],['Tell her that you see her.',15],['She may not believe you. Many people have said nice things.',16],['So stay. That is how she will know.',18],['Ask her what she needs. Wait for the answer.',22],['You do not have to fix anything. Just listen.',16],['Tell her one true thing about the woman she becomes.',20],['Give her your hand, if she wants it.',16]]}}},
+ body:{a:[['Lie down, or sit in the softest place you have.',12],['Let your stomach be exactly as big as it is.',13],['Breathe in, all the way down.',8],['And out.',10]],
+  z:[['Feel all of it at once, from the inside. Warm. Heavy. Alive.',18],['This is where your life happens.',14],['Say quietly: I am on your side.',16],['Stay here, with nothing to correct.',24],['When you get up, get up slowly, as you would with someone you love.',15]],
+  c:{'*':{t:'Home in My Body',s:'for looking at yourself from the inside',l:[['For a few minutes, nobody is looking at you. Not even you.',15],['Go to your feet. They have carried you to everyone you ever loved.',17],['Thank them. It is all right if it feels strange.',14],['Your legs. All the stairs, the airports, the dancing.',16],['Your belly. Notice if you want to pull it in. You can let it go.',18],['It has kept you alive with whatever you gave it.',15],['Your chest, rising by itself, without being asked.',16],['Your arms. Think of someone they have held.',17],['Your hands. What have they made?',16],['Your face. Let it fall. It does not have to be pleasant for anyone.',18],['It is the face your friends are happy to see at the door.',16],['Nothing here is an ornament.',13],['Every sunset you have seen came in through this body.',17]]}}},
+ love:{a:[['Sit with your hands open on your knees.',12],['Breathe in.',7],['And let it go.',10],['Again, a little slower.',14]],
+  z:[['Now put both hands on your own heart.',14],['Here is someone who will be with you every day of your life.',17],['Say: I choose, and I am whole while I choose.',17],['Rest there.',24],['Bring that with you to the people you love today.',14],['Open your eyes.',9]],
+  c:{'*':{t:'Two Open Hands',s:'for loving without holding on',l:[['Think of someone you love, or would like to love.',15],['Now look at your left hand. Imagine it closed around what you need from them.',17],['To be chosen. To be safe. To be told that you matter.',17],['Feel how tight it is.',13],['You learned to hold on. There was a good reason once.',16],['Open the fingers slowly, one by one.',18],['Nothing falls. Look.',14],['Now the right hand. Imagine it closed around what they must be for you.',17],['Strong. Successful. Never afraid.',14],['Open it too. Let them be a person.',16],['See their face when they do not have to prove anything.',18],['See yours.',15],['Two people, with four open hands. This is a lot of room.',18]]}}},
+ own:{a:[['Stand, if you can. Or sit with both feet on the floor.',12],['Feel the ground. It is not doing anything for you, and it is holding you.',17],['Breathe in.',7],['And out.',10]],
+  z:[['Look around your house once more.',13],['Someone you love may come and sit with you one day. Or tonight.',16],['They will not be coming to finish it. It is a house already.',17],['Say: I am in good hands. They are mine.',17],['Breathe there for a while.',24],['And come back, bringing your keys.',12]],
+  c:{'*':{t:'The House With My Name',s:'for standing on your own ground',l:[['Imagine a small piece of land. It has your name on it.',15],['Nobody gave it to you to be nice, and nobody can take it when they are angry.',18],['Build something. It can be small.',15],['Where is the window? What does it look at?',18],['Put in a kitchen that smells of something you like.',16],['A chair where you sit when you are tired. A lock that works from the inside.',18],['There is a table. Set one place on it, beautifully.',17],['Sit down. Eat something warm.',15],['Notice that you are not waiting for anyone.',17],['Listen to the house at night. It knows you.',16],['Who takes care of the woman who lives here?',17],['You do. Look at everything you have already done for her.',19]]}}}
+};
+IE_MEDS[3].a[0][0]='Settle in. You have come a long way.';
+/* eight weeks: the four that change with her chapter, and four that belong to every woman */
+IE_MEDS=[IE_MEDS[0],IE_MEDS[1],IE_MEDS2.girl,IE_MEDS2.body,IE_MEDS2.love,IE_MEDS[2],IE_MEDS2.own,IE_MEDS[3]];
 /* offered in any week to a woman who answered that something has just changed */
 var IE_MED_MOVED={t:'When Something Has Moved',s:'for grief, endings and big changes',l:[['You do not have to feel better at the end of this.',12],['Just sit. Let something hold you. A chair, the floor, a wall behind your back.',17],['If you can, breathe out slowly. The next breath will come by itself.',16],['Again. Out, slowly.',13],['Something that held your life has moved.',14],['Your body knows it. Where does it know it most?',19],['Put your hand there, if you like. Do not try to change anything.',18],['You can say: this is hard. Because it is.',17],['Look for one thing that is still here. It can be very small.',18],['This floor. This light. Your own hand.',17],['It does not replace what you lost. It only stands beside it.',18],['You do not have to know who you are now.',15],['You do not have to rebuild anything today.',15],['Breathe out, slowly.',13],['Think of one person you could tell how today really was.',18],['Maybe you will write to them. Maybe tomorrow.',16],['Stay as long as you need.',26],['When you open your eyes, go gently. Drink some water. You came, and that was enough for today.',18]]};
 
-var IE_SISTER=['What are you no longer willing to wait for?','What made you feel alive today? Send a photo without you in it.','What did you love at nine years old?','What do people never ask you about?','Tell her one thing you admire in her that has nothing to do with how she looks.','What is one thing you were taught that you no longer believe?','What would you do this week if nobody could judge you?'];
+var IE_SISTER=['What are you no longer willing to wait for?','What made you feel alive today? Send a photo without you in it.','What did you love at nine years old?','What do people never ask you about?','Tell her one thing you admire in her that has nothing to do with how she looks.','What is one thing you were taught that you no longer believe?','What would you do this week if nobody could judge you?','What did you have to do at home to get a smile?','What do you do for your looks out of joy? And out of fear?','Tell her something kind your body did for you today.','Who has loved you on a day when you had nothing to show?','What were you taught to look for in a partner? What do you need now?','What is one thing you want to provide for yourself?','Which sentence about women ends with you?'];
 
 /* research: every title below is a real publication */
 var IE_REFS=[
@@ -262,6 +428,10 @@ var IE_REFS=[
   {a:'Marcel Zentner & Klaudia Mitura',t:"Stepping Out of the Caveman's Shadow: Nations' Gender Gap Predicts Degree of Sex Differentiation in Mate Preferences",y:2012,note:'Psychological Science. In more equal countries, women and men wanted more similar things in a partner.'},
   {a:'Patricia Linville',t:'Self-Complexity as a Cognitive Buffer Against Stress-Related Illness and Depression',y:1987,note:'Journal of Personality and Social Psychology. The idea behind many pillars. Later studies have given mixed results.'},
   {a:'Kristin Neff',t:'Self-Compassion: An Alternative Conceptualization of a Healthy Attitude Toward Oneself',y:2003,note:'Self and Identity. Speaking to yourself as you would to a friend.'}]},
+ {cat:'The girl I was, and the mirror',items:[
+  {a:'Efrén Martínez Ortiz',t:'Conocer nuestras heridas emocionales',y:2025,note:'The Colombian psychologist who names four emotional wounds: insufficiency, rejection, lovelessness and contempt. Our week 3 is inspired by his work and written in our own words.'},
+  {a:'Megan Hurst, Helga Dittmar & Robin Banerjee',t:'“I just feel so guilty”: The role of introjected regulation in linking appearance goals for exercise with women’s body image',y:2017,note:'Body Image. Exercising for appearance was linked with a more negative body image, partly through guilt.'},
+  {a:'Lingshan Zhang, Anthony Lee, Lisa DeBruine & Benedict Jones',t:'Are Sex Differences in Preferences for Physical Attractiveness and Good Earning Capacity in Potential Mates Smaller in Countries With Greater Gender Equality?',y:2019,note:'Evolutionary Psychology. A careful look that found weaker support for this idea. We include it because the question is still open.'}]},
  {cat:'Age, story and the people around us',items:[
   {a:'Bernice Neugarten, Joan Moore & John Lowe',t:'Age Norms, Age Constraints, and Adult Socialization',y:1965,note:'American Journal of Sociology. Early research on the social clock.'},
   {a:'E. Tory Higgins',t:'Self-Discrepancy: A Theory Relating Self and Affect',y:1987,note:'Psychological Review. The gap between who we are and who we thought we would be.'},
