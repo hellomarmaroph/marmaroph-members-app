@@ -4863,12 +4863,12 @@ function calcPillarScores(completed, currentRitualSlug) {
       if (raw) {
         var st = JSON.parse(raw);
         var daysLogged = (st.days && st.days.length) || 0;
-        currentPct = Math.min(1, daysLogged / mmDays(currentRitual));
+        currentPct = Math.min(1, daysLogged / mmDays(currentRitualSlug));
       }
     } catch(e) {}
   }
   if (!currentPct && memberData.currentDay) {
-    currentPct = Math.min(1, (memberData.currentDay || 0) / mmDays(currentRitual));
+    currentPct = Math.min(1, (memberData.currentDay || 0) / mmDays(currentRitualSlug));
   }
   drawPillarWheel({
     completed: completed || [],
