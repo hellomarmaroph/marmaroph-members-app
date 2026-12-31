@@ -929,6 +929,33 @@ var RITUAL_CONFIGS = {
     }
   },
 
+  // ── I'M ENOUGH (PURPOSE) ──────────────────────────────────────
+  imEnough: {
+    ritualId: 'im_enough', name: 'Light Corner Analyser', pillar: "I'm Enough",
+    spaceLabel: 'a light corner: a seat by a window for ten quiet minutes a day',
+    expertTitle: "I'm Enough ritual designer", usageKey: 'ie_space_usage', limit: 3,
+    validSpaces: ['window','window seat','armchair','bench','reading corner','corner','balcony','bedroom corner','living room corner','desk','console'],
+    invalidSpaces: ['bathroom','toilet','shower','kitchen sink','laundry','garage','car interior','street'],
+    styleMap: {
+      japandi:'Japandi: calm, low, natural wood, minimal, clean lines',
+      modern_organic:'Modern Organic: soft curves, natural materials, warm neutrals',
+      warm_med:'Warm Minimal / Mediterranean: limewash, arches, stone, linen',
+      scandinavian:'Scandinavian: light, bright, functional, cozy textiles',
+      natural_boho:'Natural Boho: rattan, jute, plants, layered textures',
+      classic:'Classic Contemporary: tailored, timeless, balanced'
+    },
+    directionExtras: {
+      N:  {light_day:'Even, soft light all day.', light_night:'Warm lamp at 2200K.', scents:['Sandalwood','Vetiver'], fit:'supportive', note:'In the northern hemisphere a north window gives soft, even light with little direct sun. Add warmth with a small lamp, wood and wool.'},
+      NE: {light_day:'Early, cool morning light.', light_night:'Copper lamp or candle.', scents:['Cedarwood','Bergamot'], fit:'strong', note:'The first light reaches you here. In Feng Shui this is the direction of self-knowledge, a good match for this ritual.'},
+      E:  {light_day:'Sunrise side: low golden morning light.', light_night:'Brass lamp or candle.', scents:['Lemongrass','Rosemary'], fit:'ideal', note:'This is the sunrise side. Sit here in the morning, before anyone needs you.'},
+      SE: {light_day:'Bright from morning to midday.', light_night:'Warm lamp, layered.', scents:['Orange','Ylang Ylang'], fit:'strong', note:'Generous light from the morning on. A sheer curtain keeps it gentle.'},
+      S:  {light_day:'In the northern hemisphere, the brightest side of the home.', light_night:'Statement lamp, dimmed.', scents:['Rose','Clove'], fit:'strong', note:'Strong light for most of the day in the northern hemisphere. Filter it with linen and choose late afternoon.'},
+      SW: {light_day:'Warm afternoon light.', light_night:'Paired low lamps.', scents:['Jasmine','Sandalwood'], fit:'strong', note:'Warm afternoon light that turns to gold. A good place to end the day.'},
+      W:  {light_day:'Sunset side: long golden light.', light_night:'One candle at dusk.', scents:['Lavender','Neroli'], fit:'ideal', note:'This is the sunset side. Sit here in the evening and answer your nightly question as the light changes.'},
+      NW: {light_day:'Soft light, with late sun in summer.', light_night:'Warm lamp and a candle.', scents:['Frankincense','Sage'], fit:'supportive', note:'Quiet light for most of the day, sometimes with a late summer sunset. Keep the window clear to catch it.'}
+    }
+  },
+
   // ── MINDFUL EATING ────────────────────────────────────────────
   mindfulEating: {
     ritualId: 'mindful_eating',
