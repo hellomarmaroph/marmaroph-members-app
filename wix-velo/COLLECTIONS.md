@@ -190,7 +190,19 @@ kind = "sister_invite", code, referrerEmail, friendEmail, friendSubscriptionId, 
 - One promotion code per member, `MARMA-XXXXXX` = sister-code.js formula on her subscription email,
   metadata owner_email / owner_customer. New members get theirs from the webhook (onCheckoutCompleted).
 
+<<<<<<< Updated upstream
 ## QuizAnswers
 Anonymous answers from every quiz except the couples' ones (`backend/quiz-answers.js`). One row per woman per quiz.
 All permissions Admin only, reading included.
 Fields: `quiz` (public, next-ritual, im-enough, quiet-abundance, mindful-eating, mindful-eating-end, energised-mornings), `day`, `lang`, `again` (Boolean, she had answered this quiz before on this phone), `result`, `otherWords` (what she wrote under Other), `answers` (readable), `codes` (JSON, for counting). All text except `again`.
+=======
+## TalkItems (Talk to a sister: stories and replies)
+
+`backend/talkFunctions.txt`. **All permissions Admin only, reading included.** The app never receives `memberId`.
+`kind` ("story" / "reply"), `memberId`, `storyId`, `topic`, `need`, `text`, `age` are Text; `hidden` (tick to take it down) and `care` are Boolean; `reports` is Number.
+
+## TalkMarks (Talk to a sister: "I've been there" and reports)
+
+**All permissions Admin only.** `memberId`, `itemId`, `kind` ("been" / "report"), `reason`, all Text.
+Two reports hide an item until it is checked. "worried" reports never hide it.
+>>>>>>> Stashed changes

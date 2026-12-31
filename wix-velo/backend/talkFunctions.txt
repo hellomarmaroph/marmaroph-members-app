@@ -1,0 +1,154 @@
+
+// ─── TALK TO A SISTER · step 1: Stories ─── (source copy: wix-velo/backend/talkFunctions.txt in the app repo)
+// Paste at the END of backend/http-functions.js, after appFunctions.txt (uses its mmText, mmId, mmPreflight, brevoReq, brevoSender).
+// Collections: TalkItems and TalkMarks, all permissions Admin only (see COLLECTIONS.md).
+// Rules: only women with an active Club subscription; a member's ID or name is never sent to anyone; nothing is translated or scored.
+const TK_TOPICS = ['alone', 'lost', 'love', 'family', 'money', 'work', 'body', 'unsure'];
+const TK_NEEDS = ['listen', 'advice', 'company'];
+const TK_AGES = ['20s', '30s', '40s', '50s', '60s'];
+const TK_REASONS = ['unkind', 'selling', 'private', 'worried', 'other'];
+const TK_CARE = /suicid|kill(ing)? myself|end(ing)? my life|want to die|wanna die|better off dead|don.?t want to (live|be here|be alive|wake up)|hurt(ing)? myself|self.?harm|cut(ting)? myself|overdose|he (hits|hit|beats|beat|chokes|choked) me|afraid (of him|he will)|quitarme la vida|matarme|quiero morir|no quiero (vivir|despertar|seguir viviendo)|hacerme da[nñ]o|cortarme|me (pega|golpea|peg[oó]|golpe[oó])|le tengo miedo/i;
+const TK_CONTACT = /https?:\/\/|www\.|[^\s@]+@[^\s@]+\.[a-z]{2,}|(?:\+?\d[\s().-]*){8,}|(^|\s)@[a-z0-9_.]{3,}/i;
+const TK_DAY = 86400000;
+async function tkBody(request) { try { return JSON.parse(await request.body.text()) || {}; } catch (e) { return {}; } }
+async function tkAccess(memberId) {
+  const id = mmId(memberId);
+  if (!id) return '';
+  const q = await wixData.query('MemberProgress').eq('memberId', id).limit(1).find(MM_AUTH);
+  return q.items[0] && q.items[0].subscriptionActive === true ? id : '';
+}
+const tkLocked = () => corsOk({ access: false });
+async function tkMarked(id, kind, itemIds) {
+  if (!itemIds.length) return new Set();
+  const q = await wixData.query('TalkMarks').eq('memberId', id).eq('kind', kind).hasSome('itemId', itemIds).limit(500).find(MM_AUTH);
+  return new Set(q.items.map(m => m.itemId));
+}
+async function tkTooMany(id, kind, max) {
+  const n = await wixData.query('TalkItems').eq('memberId', id).eq('kind', kind).gt('_createdDate', new Date(Date.now() - TK_DAY)).count(MM_AUTH);
+  return n >= max;
+}
+async function tkTell(subject, detail) {
+  try {
+    await brevoReq('/smtp/email', 'POST', { sender: await brevoSender(), to: [{ email: 'info@marmaroph.com' }], subject: 'Marmaroph Talk: ' + subject,
+      htmlContent: '<p>Hi Mariana,</p><p>' + mmText(detail, 300) + '</p><p>To read it, open Wix, CMS, TalkItems. To take it down, tick "hidden".</p>', tags: ['talk-alert'] });
+  } catch (e) { console.error('[tkTell]', e && e.message); }
+}
+const tkFail = (where, e) => { console.error('[' + where + ']', e && e.message); return corsError({ error: 'server' }, 500); };
+
+// GET talkHouse?memberId=   which windows are lit (topics with stories), and how many answers her own stories have
+export function options_talkHouse(request) { return mmPreflight(); }
+export async function get_talkHouse(request) {
+  try {
+    const id = await tkAccess(request.query.memberId);
+    if (!id) return tkLocked();
+    const base = () => wixData.query('TalkItems').eq('kind', 'story');
+    const [n, mine] = await Promise.all([Promise.all(TK_TOPICS.map(t => base().eq('topic', t).ne('hidden', true).count(MM_AUTH))), base().eq('memberId', id).limit(100).find(MM_AUTH)]);
+    const lit = {}; TK_TOPICS.forEach((t, i) => { lit[t] = n[i]; });
+    const ids = mine.items.map(s => s._id);
+    const answers = ids.length ? await wixData.query('TalkItems').eq('kind', 'reply').ne('hidden', true).ne('memberId', id).hasSome('storyId', ids).count(MM_AUTH) : 0;
+    return corsOk({ access: true, lit, mine: ids.length, answers });
+  } catch (e) { return tkFail('talkHouse', e); }
+}
+// GET talkStories?memberId=&topic=   topic: one of TK_TOPICS, or "mine" for her own stories
+export function options_talkStories(request) { return mmPreflight(); }
+export async function get_talkStories(request) {
+  try {
+    const id = await tkAccess(request.query.memberId);
+    if (!id) return tkLocked();
+    const topic = String(request.query.topic || '');
+    let q = wixData.query('TalkItems').eq('kind', 'story');
+    if (topic === 'mine') q = q.eq('memberId', id);
+    else if (TK_TOPICS.includes(topic)) q = q.eq('topic', topic).ne('hidden', true);
+    else return corsError({ error: 'topic' }, 400);
+    const items = (await q.descending('_createdDate').limit(40).find(MM_AUTH)).items;
+    const ids = items.map(s => s._id);
+    const [been, reported] = await Promise.all([tkMarked(id, 'been', ids), tkMarked(id, 'report', ids)]);
+    const count = {};
+    if (ids.length) (await wixData.query('TalkItems').eq('kind', 'reply').ne('hidden', true).hasSome('storyId', ids).limit(1000).find(MM_AUTH)).items.forEach(r => { count[r.storyId] = (count[r.storyId] || 0) + 1; });
+    return corsOk({ access: true, stories: items.filter(s => !reported.has(s._id)).map(s => ({
+      id: s._id, topic: s.topic, need: s.need, age: s.age || '', text: s.text, replies: count[s._id] || 0, been: been.has(s._id), mine: s.memberId === id
+    })) });
+  } catch (e) { return tkFail('talkStories', e); }
+}
+// GET talkStory?memberId=&id=
+export function options_talkStory(request) { return mmPreflight(); }
+export async function get_talkStory(request) {
+  try {
+    const id = await tkAccess(request.query.memberId);
+    if (!id) return tkLocked();
+    const s = await wixData.get('TalkItems', mmId(request.query.id) || 'none', MM_AUTH);
+    if (!s || s.kind !== 'story' || (s.hidden && s.memberId !== id)) return corsOk({ access: true, story: null });
+    const rs = (await wixData.query('TalkItems').eq('kind', 'reply').eq('storyId', s._id).ne('hidden', true).ascending('_createdDate').limit(100).find(MM_AUTH)).items;
+    const reported = await tkMarked(id, 'report', rs.map(r => r._id));
+    const been = await tkMarked(id, 'been', [s._id]);
+    const mine = s.memberId === id;
+    const beenCount = mine ? await wixData.query('TalkMarks').eq('itemId', s._id).eq('kind', 'been').count(MM_AUTH) : 0;
+    return corsOk({ access: true, story: { id: s._id, topic: s.topic, need: s.need, age: s.age || '', text: s.text, mine, been: been.has(s._id), beenCount },
+      replies: rs.filter(r => !reported.has(r._id)).map(r => ({ id: r._id, text: r.text, age: r.age || '', mine: r.memberId === id, author: r.memberId === s.memberId })) });
+  } catch (e) { return tkFail('talkStory', e); }
+}
+// POST talkShare { memberId, text, topic, need, age }   or a reply: { memberId, storyId, text, age }
+export function options_talkShare(request) { return mmPreflight(); }
+export async function post_talkShare(request) {
+  try {
+    const b = await tkBody(request), id = await tkAccess(b.memberId);
+    if (!id) return tkLocked();
+    const isReply = !!b.storyId, text = mmText(b.text, 600);
+    if (text.length < 2) return corsError({ error: 'empty' }, 400);
+    if (TK_CONTACT.test(text)) return corsError({ error: 'contact' }, 400);
+    if (await tkTooMany(id, isReply ? 'reply' : 'story', isReply ? 40 : 6)) return corsError({ error: 'many' }, 429);
+    const item = { kind: isReply ? 'reply' : 'story', memberId: id, text, age: TK_AGES.includes(b.age) ? b.age : '', hidden: false, care: TK_CARE.test(text), reports: 0 };
+    if (isReply) {
+      const s = await wixData.get('TalkItems', mmId(b.storyId) || 'none', MM_AUTH);
+      if (!s || s.kind !== 'story' || s.hidden) return corsError({ error: 'gone' }, 404);
+      item.storyId = s._id; item.topic = s.topic;
+    } else {
+      if (!TK_TOPICS.includes(b.topic)) return corsError({ error: 'topic' }, 400);
+      item.topic = b.topic; item.need = TK_NEEDS.includes(b.need) ? b.need : 'listen';
+    }
+    const saved = await wixData.insert('TalkItems', item, MM_AUTH);
+    if (item.care) await tkTell('someone may need care', 'A woman wrote something that may mean she is not safe. The app showed her the help numbers. Please read it soon. Item ' + saved._id);
+    return corsOk({ access: true, ok: true, id: saved._id });
+  } catch (e) { return tkFail('talkShare', e); }
+}
+// POST talkMark { memberId, id, kind: 'been' | 'report', on, reason }
+export function options_talkMark(request) { return mmPreflight(); }
+export async function post_talkMark(request) {
+  try {
+    const b = await tkBody(request), id = await tkAccess(b.memberId);
+    if (!id) return tkLocked();
+    const kind = b.kind === 'report' ? 'report' : 'been';
+    const item = await wixData.get('TalkItems', mmId(b.id) || 'none', MM_AUTH);
+    if (!item || item.memberId === id) return corsError({ error: 'gone' }, 404);
+    const had = (await wixData.query('TalkMarks').eq('memberId', id).eq('itemId', item._id).eq('kind', kind).limit(1).find(MM_AUTH)).items[0];
+    if (kind === 'been') {
+      if (b.on === false && had) await wixData.remove('TalkMarks', had._id, MM_AUTH);
+      if (b.on !== false && !had) await wixData.insert('TalkMarks', { memberId: id, itemId: item._id, kind }, MM_AUTH);
+      return corsOk({ access: true, ok: true });
+    }
+    if (!had) {
+      const reason = TK_REASONS.includes(b.reason) ? b.reason : 'other';
+      await wixData.insert('TalkMarks', { memberId: id, itemId: item._id, kind, reason }, MM_AUTH);
+      const n = await wixData.query('TalkMarks').eq('itemId', item._id).eq('kind', 'report').ne('reason', 'worried').count(MM_AUTH);
+      const fresh = await wixData.get('TalkItems', item._id, MM_AUTH);
+      if (fresh) { fresh.reports = n; if (n >= 2) fresh.hidden = true; await wixData.update('TalkItems', fresh, MM_AUTH); }
+      await tkTell(reason === 'worried' ? 'a member is worried about someone' : 'something was reported', 'Reason: ' + reason + '. Reports so far: ' + n + (n >= 2 ? '. It is hidden until you check it.' : '. It is still visible.') + ' Item ' + item._id);
+    }
+    return corsOk({ access: true, ok: true });
+  } catch (e) { return tkFail('talkMark', e); }
+}
+// POST talkDelete { memberId, id }   her own story (with its replies) or her own reply, for good. Works even if her subscription ended.
+export function options_talkDelete(request) { return mmPreflight(); }
+export async function post_talkDelete(request) {
+  try {
+    const b = await tkBody(request), id = mmId(b.memberId);
+    const item = id && await wixData.get('TalkItems', mmId(b.id) || 'none', MM_AUTH);
+    if (!item || item.memberId !== id) return corsError({ error: 'gone' }, 404);
+    const ids = [item._id];
+    if (item.kind === 'story') (await wixData.query('TalkItems').eq('storyId', item._id).limit(1000).find(MM_AUTH)).items.forEach(r => ids.push(r._id));
+    const marks = (await wixData.query('TalkMarks').hasSome('itemId', ids).limit(1000).find(MM_AUTH)).items;
+    for (const m of marks) await wixData.remove('TalkMarks', m._id, MM_AUTH);
+    for (const x of ids) await wixData.remove('TalkItems', x, MM_AUTH);
+    return corsOk({ ok: true });
+  } catch (e) { return tkFail('talkDelete', e); }
+}
