@@ -189,3 +189,7 @@ kind = "sister_invite", code, referrerEmail, friendEmail, friendSubscriptionId, 
 - Coupon `SISTERREWARD`: 100% off one invoice, added to the inviter's subscription.
 - One promotion code per member, `MARMA-XXXXXX` = sister-code.js formula on her subscription email,
   metadata owner_email / owner_customer. New members get theirs from the webhook (onCheckoutCompleted).
+
+## RitualInsights
+Anonymous opening-quiz answers, saved only when she chooses to share them (`backend/ritual-insights.js`).
+All permissions Admin only, reading included. Fields, all text: `ritual`, `lang`, `day`, `age`, `ch`, `pil`, `gap`, `wait`, `worth`, `know`, `last`, `other_pil`, `other_gap`, `other_wait`, `other_worth`.
