@@ -868,6 +868,20 @@ body{font-weight:400}
 .quiz-opt.sel{background:rgba(255,217,143,.14)!important;border-color:#ffd98f!important}
 .btn-primary:disabled{opacity:.45;cursor:default}.ier-p b{font-weight:600;color:#ffe3a6}
 .med-chs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 18px 0}.med-chs button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;cursor:pointer}.med-chs button.on{background:var(--au-soft);color:#220d49}
+
+.in-link{display:block;margin:12px auto 0;min-height:44px;padding:0 14px;background:none;border:0;color:#ffe3a6;font:500 12.5px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.ik{max-width:340px;margin:10px auto 0;padding:0 10px}.ik svg{display:block;width:100%;overflow:visible}
+.ik-p{cursor:pointer;outline:none}.ik-p path{opacity:.3;stroke:rgba(255,255,255,.55);stroke-width:1.2;transition:opacity .6s,stroke .3s}
+.ik-p.on path{opacity:1;stroke:#fff;filter:drop-shadow(0 4px 14px rgba(255,200,150,.4))}.ik-p.sel path{stroke:#ffe3a6;stroke-width:2.6}.ik-p.sel:not(.on) path{opacity:.5}.ik-p:focus-visible path{stroke:#fff;stroke-width:3.5}
+.ik text{text-anchor:middle;pointer-events:none;font:italic 500 20px 'Cormorant Garamond',serif;fill:#fff}.ik .ik-m{font:600 14px Montserrat,sans-serif}.ik-p.on text{fill:#2b0f55}
+.ik .ik-c{font:600 14px Montserrat,sans-serif;fill:#5a2a10}.ik-s{filter:drop-shadow(0 0 14px rgba(255,217,143,.8))}
+.ik-gl{transform-origin:160px 163px;animation:ikB 6s ease-in-out infinite}@keyframes ikB{50%{transform:scale(1.1)}}
+.ik-full{text-align:center;font:italic 500 21px/1.3 'Cormorant Garamond',serif;color:#ffe3a6;margin:12px 0 0}
+.ik-ed{margin:16px 18px 0;padding:18px 16px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.ik-q{font:italic 500 21px/1.3 'Cormorant Garamond',serif;color:#fff;text-align:center;margin-bottom:12px}.ik-h{font:400 13px/1.6 Montserrat,sans-serif;color:rgba(255,255,255,.78);text-align:center;margin:0}
+.ik-bars{display:grid;gap:10px;margin-top:10px}.ik-bars div{display:grid;grid-template-columns:96px 1fr 58px;align-items:center;gap:10px;font:500 13px Montserrat,sans-serif;color:#fff}.ik-bars i{display:block;height:8px;border-radius:8px;background:linear-gradient(90deg,#c065c4,#ffd98f)}.ik-bars b{font-weight:500;font-size:12px;color:rgba(255,255,255,.75);text-align:right}
+@media(prefers-reduced-motion:reduce){.ik-gl{animation:none}}
+.ik-ed input.ie-ta{min-height:50px;height:50px}
 </style>
 <script src="quiz-data.js?v=1"></script>
 <script src="ie-data.js?v=2"></script>
@@ -913,7 +927,7 @@ body{font-weight:400}
     <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S1 · Space</div><div class="rtl-title">Your Light Corner</div><div class="rtl-desc">One seat by a window. A place at home to look out, and not be looked at.</div></div>
     <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S2 · Symbolism</div><div class="rtl-title">Your Little Sun</div><div class="rtl-desc">A candle or a small lamp. You light it and say one true thing about yourself.</div></div>
     <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S3 · State</div><div class="rtl-title">Come Home to Yourself</div><div class="rtl-desc">Slow breathing every day, and a five-minute meditation whenever you want to go deeper.</div></div>
-    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S4 · Sense</div><div class="rtl-title">Know Yourself</div><div class="rtl-desc">One idea, one honest question, then one joy for today and one seed for tomorrow.</div></div>
+    <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S4 · Sense</div><div class="rtl-title">Know Yourself</div><div class="rtl-desc">One idea and one honest question. Then your ikigai for today: a joy, a value to walk with, a seed and someone to share it with.</div></div>
     <div class="rtl-node"><div class="rtl-dot"></div><div class="rtl-step">S5 · Share</div><div class="rtl-title">Be Known</div><div class="rtl-desc">You share something real with your Ritual Sister. At the end, you watch a sunset with the women who walked it with you.</div></div>
   </div>
 
@@ -1051,7 +1065,6 @@ body{font-weight:400}
     <button class="hub-card" onclick="openValues()"><div class="hc-s sunc">&#10022;</div><div class="hc-title">Values Compass</div><div class="hc-sub" id="hubVal">Choose the five that are yours</div></button>
     <button class="hub-card" onclick="openProgress()"><div class="hc-s">&#9678;</div><div class="hc-title">My Progress</div><div class="hc-sub">Your days, and what is changing</div></button>
     <button class="hub-card" id="buddyHubBtn" onclick="goWelcome()"><div class="hc-s" id="buddyHubIcon">&#128274;</div><div class="hc-title">My Ritual Sister</div><div class="hc-sub" id="buddyHubSub">Find a real woman walking this ritual with you</div></button>
-    <button class="hub-card" onclick="openMeds()"><div class="hc-s">&#9790;</div><div class="hc-title">Meditations</div><div class="hc-sub">One a week, for your chapter</div></button>
     <button class="hub-card" onclick="openTool('space','Light Corner Analyser')"><div class="hc-s">S¹</div><div class="hc-title">Space Analyser</div><div class="hc-sub">Design your Light Corner</div></button>
     <button class="hub-card" onclick="openMap()"><div class="hc-s">&#9776;</div><div class="hc-title">The Thirty Days</div><div class="hc-sub">Every lesson, week by week</div></button>
     <button class="hub-card" onclick="showRefs()"><div class="hc-s">&#10086;</div><div class="hc-title">Science &amp; References</div><div class="hc-sub">The studies behind the lessons</div></button>
@@ -1297,6 +1310,7 @@ body{font-weight:400}
   <div id="medWrap">
     <div class="sec-title" id="medT" style="font-size:26px;margin-top:20px"></div><div class="sec-title-sub" id="medS"></div>
     <div class="med-chs" id="medCh"></div><div class="med" id="medBox"><div class="med-sun"></div><div class="med-line" id="medLine">Sound on. Eyes closed, or resting on your little sun.</div><div class="med-bar"><i id="medBar"></i></div><div class="med-ctl"><button id="medBtn" onclick="medToggle()">Begin</button><button id="medEnd" onclick="medStop()" style="display:none">End</button></div></div>
+    <button type="button" class="in-link" onclick="medStop();openMeds()">Choose another meditation</button>
   </div>
   <div class="glass-card" style="margin-top:16px"><div class="sis-q" id="todayAff"></div></div>
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="goStep(4)">I'm here. Continue.</button></div>
@@ -1310,11 +1324,12 @@ body{font-weight:400}
   <div class="orb" style="--s:150px"><span class="orb-star">✦</span><div class="orb-in vio"><img src="img/ql/step-sense.jpg" alt=""></div><div class="orb-shine"></div></div>
   <div class="sec-title" id="s4Title">Know Yourself</div><div class="sec-title-sub" id="s4Sub"></div>
   <div id="todayLesson"></div>
-  <div class="sec-title" style="font-size:26px;margin-top:28px">One joy, one seed</div>
-  <div class="sec-title-sub">live today, and grow something</div>
-  <div class="js2">
-    <label for="joyIn"><div class="hd"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="6" fill="#ffd98f"/><g stroke="#ffd98f" stroke-width="1.6" stroke-linecap="round"><path d="M15 2v4M15 24v4M2 15h4M24 15h4M6 6l3 3M21 21l3 3M24 6l-3 3M9 21l-3 3"/></g></svg><div><b>Today's joy</b><small>one small thing you will enjoy on purpose</small></div></div><input id="joyIn" autocomplete="off" placeholder="The sunset from the kitchen window"></label>
-    <label for="seedIn"><div class="hd"><svg viewBox="0 0 30 30" fill="none" stroke="#f3add8" stroke-width="1.7" stroke-linecap="round"><path d="M15 27V14M15 17c0-6-4-9-10-9 0 6 4 9 10 9zM15 14c0-6 4-9 10-9 0 6-4 9-10 9z"/></svg><div><b>Today's seed</b><small>one small step for something that is only yours</small></div></div><input id="seedIn" autocomplete="off" placeholder="Ten minutes of drawing"></label>
+  <button type="button" class="in-link" onclick="openMap()">See all thirty days</button>
+  <div class="ik-sec" id="ikSec">
+    <div class="sec-title" style="font-size:30px;margin-top:26px">Your ikigai today</div>
+    <div class="sec-title-sub">what makes this day worth living · tap a petal</div>
+    <div class="ik" id="ikBox"></div>
+    <div class="ik-ed" id="ikEd"></div>
   </div>
   <div style="padding:16px 18px 0"><button class="btn btn-primary" style="width:100%" onclick="saveJS();goStep(5)">Continue</button></div>
   <footer>Marmaroph</footer>
@@ -1408,10 +1423,10 @@ body{font-weight:400}
 </section>
 
 <!-- MEDITATIONS -->
-<section class="screen" id="s-meds"><div class="pg-top"><button class="pg-back" onclick="goHome()" aria-label="Back">&#8592;</button><span class="eyebrow">Meditations</span><span style="width:34px"></span></div><div class="map30" id="medList"></div><footer>Marmaroph</footer></section>
+<section class="screen" id="s-meds"><div class="pg-top"><button class="pg-back" onclick="goStep(3)" aria-label="Back">&#8592;</button><span class="eyebrow">Meditations</span><span style="width:34px"></span></div><div class="map30" id="medList"></div><footer>Marmaroph</footer></section>
 
 <!-- THE THIRTY DAYS -->
-<section class="screen" id="s-map"><div class="pg-top"><button class="pg-back" onclick="goHome()" aria-label="Back">&#8592;</button><span class="eyebrow">The Thirty Days</span><span style="width:34px"></span></div><div class="map30" id="mapList"></div><footer>Marmaroph</footer></section>
+<section class="screen" id="s-map"><div class="pg-top"><button class="pg-back" onclick="mapBack()" aria-label="Back">&#8592;</button><span class="eyebrow">The Thirty Days</span><span style="width:34px"></span></div><div class="map30" id="mapList"></div><footer>Marmaroph</footer></section>
 
 <!-- MY PROGRESS -->
 <section class="screen" id="s-progress">
@@ -2296,7 +2311,7 @@ function show(id){if(id!=='s-r3'){if(bOn)stopBreath();if(MED.on)medStop()}docume
 function goWelcome(){show('s-welcome')}
 function goHome(){show('s-home');renderHome();drawSunCal();buildCal('calHome')}
 function goStep(n){show('s-r'+n);if(TG.mode==='together')tgSend({k:'step',n:n});
-  if(n===1){setSpaceBtn();spOpen()}if(n===2)litOpen();if(n===3)medOpen();if(n===4){lessonPick=null;renderLesson();jsOpen()}if(n===5)shareOpen()}
+  if(n===1){setSpaceBtn();spOpen()}if(n===2)litOpen();if(n===3)medOpen();if(n===4){lessonPick=null;renderLesson();ikOpen()}if(n===5)shareOpen()}
 function completeRitual(){if(S.last!==dkey())markDay();var ix=lessonIx();$('doneTitle').textContent='Today was yours';$('doneDay').textContent='DAY '+daysDone()+' · '+(S.path?IE_CH[S.path].n.toUpperCase():'');$('doneQuote').textContent='“'+IE_LESSONS[ix].i+'”';show('s-done')}
 function showRefs(){show('s-refs');$('refsContent').innerHTML=IE_REFS.map(function(s){return '<div class="sec-title" style="font-size:21px;margin-top:20px">'+esc(s.cat)+'</div>'+s.items.map(function(r){return '<div class="glass-card" style="margin:8px 0 0;padding:14px 16px"><div style="font-size:13.5px;font-weight:600;line-height:1.5">'+esc(r.t)+'</div><div style="font-size:12px;color:var(--gold);margin-top:4px">'+esc(r.a)+' ('+r.y+')</div><p style="font-size:12.5px;color:rgba(255,255,255,.68);line-height:1.65;margin-top:8px">'+esc(r.note)+'</p></div>'}).join('')}).join('')}
 
@@ -2469,8 +2484,32 @@ function renderLesson(){var now=lessonIx(),ix=lessonPick!=null&&lessonPick<=last
 function lessonGo(ix,k){var card=document.querySelector('#todayLesson .lx'),st=card.querySelectorAll('.lx-step'),N=st.length;st.forEach(function(e,i){e.classList.toggle('on',i===k)});card.querySelector('.lx-bar i').style.width=((k+1)/N*100)+'%';
   var pv=card.querySelector('.lx-prev'),nx=card.querySelector('.lx-next');pv.style.visibility=k?'visible':'hidden';nx.textContent=k===N-1?'✦ Add it to my portrait':'Next';pv.onclick=function(){lessonGo(ix,k-1)};
   nx.onclick=function(){if(k<N-1){lessonGo(ix,k+1);return}var v=$('portIn').value.trim();if(v){S.port[ix]={a:v.slice(0,2000),d:dkey()};sv();nx.textContent='✓ It is in your portrait'}else nx.textContent='✓ Read. Answer when you are ready';chime(true);card.classList.add('lx-done')}}
-function jsOpen(){var t=S.js[dkey()]||{};$('joyIn').value=t.joy||'';$('seedIn').value=t.seed||''}
-function saveJS(){var j=$('joyIn').value.trim(),s=$('seedIn').value.trim();if(!j&&!s)return;var t=today();t.joy=j.slice(0,200);t.seed=s.slice(0,200);sv()}
+/* ── Your ikigai today: four petals around her sun. A joy, a value from her compass, a seed, someone to share it with ── */
+var IK={sel:'joy'},IKP=[
+ {k:'joy',n:'I enjoy',r:0,c:['#ffe9b0','#f2a65e'],q:'What small thing will you enjoy on purpose today?',ph:'The sunset from the kitchen window'},
+ {k:'val',n:'I walk with',r:90,c:['#f7c6e6','#c065c4'],q:'Which of your values will you walk with today?'},
+ {k:'seed',n:'I grow',r:180,c:['#cdeccb','#5aa987'],q:'What small step will you take for something that is only yours?',ph:'Ten minutes of drawing'},
+ {k:'who',n:'I share',r:270,c:['#cfdcff','#7f7be0'],q:'Who will you share a little of today with?',ph:'My sister, on the phone'}];
+function ikDay(){return S.js[dkey()]||{}}
+function ikOpen(){var t=ikDay();IK.sel=(IKP.filter(function(p){return !t[p.k]})[0]||IKP[0]).k;ikDraw();ikEdit()}
+function ikDraw(){var t=ikDay(),n=IKP.filter(function(p){return t[p.k]}).length,pos=[[160,72],[250,163],[160,254],[70,163]];
+  $('ikBox').className='ik ik-n'+n;
+  $('ikBox').innerHTML='<svg viewBox="0 0 320 326" role="group" aria-label="Your ikigai today"><defs>'+IKP.map(function(p){return '<linearGradient id="ikg-'+p.k+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.c[0]+'"/><stop offset="1" stop-color="'+p.c[1]+'"/></linearGradient>'}).join('')+'<radialGradient id="ikSun"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98f"/><stop offset="1" stop-color="#f09a5b"/></radialGradient><radialGradient id="ikGlow"><stop offset="0" stop-color="#ffd98f" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient></defs><circle class="ik-gl" cx="160" cy="163" r="'+(70+n*20)+'" fill="url(#ikGlow)"/>'
+    +IKP.map(function(p,i){return '<g class="ik-p'+(t[p.k]?' on':'')+(IK.sel===p.k?' sel':'')+'" role="button" tabindex="0" aria-label="'+p.n+(t[p.k]?': '+esc(t[p.k]):'')+'" onclick="ikPick(\''+p.k+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();ikPick(\''+p.k+'\')}"><path transform="rotate('+p.r+' 160 163)" d="M160 150C98 122 92 48 160 8C228 48 222 122 160 150Z" fill="url(#ikg-'+p.k+')"/><text x="'+pos[i][0]+'" y="'+pos[i][1]+'">'+p.n+'</text><text class="ik-m" x="'+pos[i][0]+'" y="'+(pos[i][1]+20)+'">'+(t[p.k]?'✓':'+')+'</text></g>'}).join('')
+    +'<circle class="ik-s" cx="160" cy="163" r="27" fill="url(#ikSun)"/><text class="ik-c" x="160" y="169">'+(n===4?'✦':n+'/4')+'</text></svg>'
+    +(n===4?'<p class="ik-full">This is what makes today worth living.</p>':'')}
+function ikPick(k){ikKeep();IK.sel=k;ikDraw();ikEdit();var i=$('ikIn');if(i)i.focus({preventScroll:true})}
+function ikEdit(){var p=IKP.filter(function(x){return x.k===IK.sel})[0],t=ikDay(),h='<div class="ik-q">'+p.q+'</div>';
+  if(p.k==='val'){h+=S.vals.l.length?'<div class="vals" style="margin:12px 0 0">'+S.vals.l.map(function(v){return '<button type="button" class="'+(t.val===v?'on':'')+'" aria-pressed="'+(t.val===v)+'" onclick="ikVal(\''+v+'\')">'+v+'</button>'}).join('')+'</div><button type="button" class="in-link" onclick="openValues(\'s-ik\')">Open my Values Compass</button>'
+      :'<p class="ik-h">A goal is somewhere you arrive. A value is a direction you can walk in today.</p><button type="button" class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="openValues(\'s-ik\')">Choose my five values ✦</button>'}
+  else h+='<input id="ikIn" class="ie-ta" maxlength="200" autocomplete="off" aria-label="'+p.q+'" placeholder="'+p.ph+'" value="'+esc(t[p.k]||'').replace(/"/g,'&quot;')+'" onkeydown="if(event.key===\'Enter\')ikNext()"><button type="button" class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="ikNext()">Light this petal ✦</button>';
+  $('ikEd').innerHTML=h}
+function ikKeep(){var i=$('ikIn');if(!i)return;var v=i.value.trim().slice(0,200);if(v===(ikDay()[IK.sel]||''))return;today()[IK.sel]=v;sv()}
+function ikOn(){var t=ikDay(),nx=IKP.filter(function(p){return !t[p.k]})[0];chime(!nx);if(nx)IK.sel=nx.k;ikDraw();ikEdit()}
+function ikNext(){var i=$('ikIn');if(!i.value.trim()){i.focus();return}ikKeep();ikOn()}
+function ikVal(v){today().val=v;sv();ikOn()}
+function saveJS(){ikKeep()}
+function mapBack(){goStep(4)}
 function openMap(){show('s-map');var last=lastIx(),dn=daysDone(),h='<div class="sec-title" style="font-size:30px">Thirty days with yourself</div>';IE_LESSONS.forEach(function(l,i){if(i%7===0&&i<28)h+='<div class="wk">Week '+(i/7+1)+' · '+IE_WEEKS[i/7].n+'<small>'+IE_WEEKS[i/7].s+'</small></div>';h+='<button class="'+(i<dn?'done':'')+'" '+(i>last?'disabled':'onclick="openLesson('+i+')"')+'><i>'+(i+1)+'</i><span>'+l.t+'</span></button>'});$('mapList').innerHTML=h}
 function openLesson(i){goStep(4);lessonPick=i;renderLesson()}
 
@@ -2492,6 +2531,8 @@ var timerInt=null;function startTimer(){var n=30-daysDone();$('cdNum').textConte
 /* ── My Portrait ── */
 function openPortrait(){show('s-portrait');var s=S.port[29],h='';$('ptSent').textContent=s?s.a:(S.path?IE_CH[S.path].q:'Who am I?');
   if(S.vals.l.length)h+='<div class="pt-s"><h4>'+IE_PORT.values+'</h4><div class="verbs">'+S.vals.l.map(function(v){return '<span>'+esc(v)+(S.vals.m[v]==='mine'?' · mine':S.vals.m[v]==='learned'?' · learned':'')+'</span>'}).join('')+'</div></div>';
+  var vc={};Object.keys(S.js).forEach(function(k){var v=S.js[k].val;if(v)vc[v]=(vc[v]||0)+1});var vt=Object.keys(vc).sort(function(a,b){return vc[b]-vc[a]});
+  if(vt.length)h+='<div class="pt-s"><h4>The values I walked with</h4><div class="ik-bars">'+vt.slice(0,5).map(function(v){return '<div><span>'+esc(v)+'</span><i style="width:'+Math.round(vc[v]/vc[vt[0]]*100)+'%"></i><b>'+vc[v]+(vc[v]===1?' day':' days')+'</b></div>'}).join('')+'</div></div>';
   var al=Object.keys(S.js).sort().reverse().filter(function(k){return S.js[k].alive});
   if(al.length)h+='<div class="pt-s"><h4>Where I felt alive</h4>'+al.slice(0,5).map(function(k){return '<div class="a"><small>'+new Date(k+'T12:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+'</small><p>'+esc(S.js[k].alive)+'</p></div>'}).join('')+'</div>';
   Object.keys(IE_PORT).forEach(function(sec){if(sec==='sentence')return;var r=Object.keys(S.port).filter(function(i){return IE_LESSONS[i]&&IE_LESSONS[i].k===sec});if(!r.length)return;h+='<div class="pt-s"><h4>'+(sec==='values'?'My compass, this year':IE_PORT[sec])+'</h4>'+r.map(function(i){return '<div class="a"><small>'+IE_LESSONS[i].q+'</small><p>'+esc(S.port[i].a)+'</p></div>'}).join('')+'</div>'});
@@ -2507,7 +2548,7 @@ function ptDraw(){var c=$('ptCv'),x=c.getContext('2d'),d=Math.min(2,window.devic
 /* ── Values Compass ── */
 var valFrom='s-home';
 function openValues(from){valFrom=from||'s-home';show('s-values');renderVals()}
-function valBack(){if(valFrom==='s-r4'){show('s-r4');renderLesson();lessonGo(lessonPick!=null?lessonPick:lessonIx(),document.querySelectorAll('#todayLesson .lx-step').length-1)}else goHome()}
+function valBack(){if(valFrom==='s-ik'){show('s-r4');IK.sel='val';ikDraw();ikEdit();$('ikSec').scrollIntoView({block:'start'});return}if(valFrom==='s-r4'){show('s-r4');renderLesson();lessonGo(lessonPick!=null?lessonPick:lessonIx(),document.querySelectorAll('#todayLesson .lx-step').length-1)}else goHome()}
 function renderVals(){$('valN').textContent=S.vals.l.length+' of 5 chosen';$('valList').innerHTML=IE_VALUES.map(function(v){return '<button type="button" class="'+(S.vals.l.indexOf(v)>=0?'on':'')+'" onclick="pickVal(\''+v+'\')">'+v+'</button>'}).join('');
   $('valMine').innerHTML=S.vals.l.length?'<div class="sec-title" style="font-size:24px">Whose is it?</div><div class="sec-title-sub">you can keep both kinds. Just know which is which</div>'+S.vals.l.map(function(v){var m=S.vals.m[v];return '<div class="vmine"><b>'+v+'</b><div><button class="'+(m==='mine'?'on':'')+'" onclick="valMine(\''+v+'\',\'mine\')">It is mine</button><button class="'+(m==='learned'?'on':'')+'" onclick="valMine(\''+v+'\',\'learned\')">I learned it to please</button></div></div>'}).join(''):''}
 function pickVal(v){var i=S.vals.l.indexOf(v);if(i>=0){S.vals.l.splice(i,1);delete S.vals.m[v]}else if(S.vals.l.length>=5){showToast('Five is the limit. Which one can wait?');return}else{S.vals.l.push(v);chime()}sv();renderVals()}
