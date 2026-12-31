@@ -388,6 +388,11 @@
     '.mr-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mr-two div{padding:10px;border-radius:12px;background:rgba(230,185,143,.08);font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.85)}.mr-two .pb{background:rgba(232,154,184,.1)}.mr-two b{display:block;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:#e6b98f;margin-bottom:4px}.mr-two .pb b{color:#e89ab8}' +
     '.mr-card .tg{margin-top:10px;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.7)}' +
     '.mr-seal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 10px;border-radius:14px;background:rgba(230,185,143,.08);border:1px dashed rgba(230,185,143,.4)}.mr-seal .mr-env{animation:mrFloat 3.5s ease-in-out infinite}@keyframes mrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.mr-seal b{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:500;color:#fff}.mr-seal span{font-size:11px;line-height:1.5;color:rgba(255,255,255,.6)}' +
+    '.br{margin-top:16px;padding:18px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(243,217,164,.12),rgba(232,154,184,.08) 60%,rgba(255,255,255,.03));border:1px solid rgba(230,185,143,.32);text-align:left;animation:ntUp .5s both}' +
+    '.br-ey{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#e6b98f;font-weight:700}.br-t{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.15;color:#fff;margin:6px 0 10px}.br-p{font-size:12px;color:rgba(255,255,255,.65);line-height:1.6}' +
+    '.br-st{display:flex;gap:8px;margin-bottom:12px}.br-st span{flex:1;text-align:center;padding:9px 4px;border-radius:12px;background:rgba(255,255,255,.05);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}.br-st b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:0;color:#f3d9a4;font-weight:500}' +
+    '.br-i{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.br-q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:#fff;line-height:1.3}.br-l{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.7);margin-top:4px}.br-tg{margin-top:6px}.br-tg i{display:inline-block;font-style:normal;font-size:9.5px;padding:3px 8px;border-radius:99px;margin:0 4px 4px 0;background:rgba(232,154,184,.14);color:#f3c1cf}' +
+    '.br-n{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:8px}.br-tm{margin-top:12px;padding:12px;border-radius:14px;background:rgba(243,217,164,.1);font-size:12.5px;line-height:1.55;color:#fff}.br-tm span{display:block;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#e6b98f;font-weight:700;margin-bottom:4px}.br-f{font-size:11px;color:rgba(255,255,255,.5);margin-top:12px;text-align:center}' +
     '.nt-mode{margin-top:16px;padding:18px 16px;border-radius:22px;background:radial-gradient(circle at 80% 0%,rgba(232,154,184,.18),rgba(40,10,28,.5));border:1px solid rgba(230,185,143,.3)}' +
     '.nt-mopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;padding:16px;border-radius:18px;border:1px solid rgba(230,185,143,.3);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s;animation:ntUp .5s both}' +
     '.nt-mopt:nth-of-type(2){animation-delay:.08s}.nt-mopt:active{transform:scale(.98)}.nt-mopt:hover{border-color:#e6b98f}' +
@@ -538,8 +543,41 @@
     if (INBOX.waiting) return '<div class="nt-inbox" style="padding:12px"><div class="sub" style="margin:0;color:#fff">' + ic('pillows', 14, '#e89ab8') + ' ' + esc(G.b) + ' left a note in your pillow. It opens at 7:00.</div></div>';
     return '';
   }
+  /* The couple map summary, kept so the ritual's daily page can show it (synced with the account backup) */
+  function cacheDiag() {
+    try {
+      var D = diagLocal(), pick = function (x) { return { ic: x.ic, t: x.t, why: x.why, tr: x.tr || '', src: x.src || '' }; };
+      var v = JSON.stringify({ S: D.S.map(pick), W: D.W.map(pick), miss: D.miss, n: D.n });
+      if (localStorage.getItem('sc_dg') !== v) localStorage.setItem('sc_dg', v);
+    } catch (e) {}
+  }
+  /* End of the night: a short brief of what you shared */
+  function briefHTML(day) {
+    var L = (G.ans || []).filter(function (x) { return x.d === day && bothOf(x); });
+    if (!L.length) return '';
+    if (L.some(function (x) { return mrLocked(x); })) return '<div class="br"><div class="br-ey">' + ic('moon', 13, '#e6b98f') + ' Tonight\'s brief</div><div class="br-t">Sealed until 7:00</div><p class="br-p">Your answers and your brief open together tomorrow morning. Sleep well ♥</p></div>';
+    var R = G.react || {}, rx = { new: 0, laugh: 0, love: 0, talk: 0 };
+    L.forEach(function (x) { (R[x.id] || []).forEach(function (k) { if (k in rx) rx[k]++; }); });
+    var D = {}; try { D = diagLocal(); } catch (e) {}
+    var tip = (D.W || []).filter(function (x) { return x.tr; })[0];
+    var moods = L.filter(function (x) { return /^ci-\d+-0$/.test(x.id); })[0];
+    var h = '<div class="br"><div class="br-ey">' + ic('sparkle', 13, '#e6b98f') + ' Tonight\'s brief · ' + new Date(day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + '</div>';
+    h += '<div class="br-t">You shared ' + L.length + ' answer' + (L.length > 1 ? 's' : '') + ' tonight</div>';
+    h += '<div class="br-st"><span><b>' + L.length + '</b>cards</span><span><b>' + (G.hearts || 0) + '</b>hearts</span><span><b>' + (rx.new + rx.laugh + rx.love) + '</b>moments</span>' + (moods ? '<span><b>' + (moodOf(moods.a) || '–') + '·' + (moodOf(moods.b) || '–') + '</b>check-in</span>' : '') + '</div>';
+    h += L.slice(0, 5).map(function (x) {
+      var line = x.together || (x.a && x.b ? esc(G.a) + ': ' + cut(x.a.text) + ' · ' + esc(G.b) + ': ' + cut(x.b.text) : '');
+      var tags = (R[x.id] || []).map(function (k) { return { new: 'new to us', laugh: 'laughed', love: 'loved it', talk: 'talk more' }[k]; }).filter(Boolean);
+      return '<div class="br-i"><div class="br-q">' + esc(x.q) + '</div>' + (line ? '<div class="br-l">' + (x.together ? esc(line) : line) + '</div>' : '') + (tags.length ? '<div class="br-tg">' + tags.map(function (t) { return '<i>' + t + '</i>'; }).join('') + '</div>' : '') + '</div>';
+    }).join('');
+    if (rx.talk) h += '<div class="br-n">' + ic('words', 13, '#f3d9a4') + ' ' + rx.talk + ' conversation' + (rx.talk > 1 ? 's' : '') + ' to come back to this weekend.</div>';
+    h += '<div class="br-tm"><span>For tomorrow</span>' + esc(tip ? tip.tr : 'One small moment of attention: ask about their day and really listen.') + '</div>';
+    h += '<p class="br-f">Sleep well. Your pillow note opens on ' + esc(G.b) + '\'s phone at 7:00.</p><button class="btn btn-g" style="margin-top:10px" onclick="tab(\'results\')">See our map</button></div>';
+    return h;
+  }
+  function cut(t) { t = String(t || ''); return esc(t.length > 90 ? t.slice(0, 88) + '…' : t); }
   window.renderTonight = function () {
     var box = document.getElementById('ntBody'); if (!box) return;
+    cacheDiag();
     var N = tonight(), list = N.list, st = list.map(stateOf);
     var doneQ = st.filter(function (s) { return s === 'both'; }).length;
     var nextI = st.findIndex(function (s) { return s === 'new' || s === 'them' || s === 'skip'; });
@@ -575,7 +613,7 @@
     for (var di = nDeck - 1; di >= 0; di--) h += '<div class="nd-c" style="--i:' + di + '"><div class="nd-in">' + (di === 0 ? ic('pillows', 40, '#e6b98f') + '<b>' + (allDone ? (noteDone() ? 'All done' : 'Pillow note') : 'Card ' + (nextI + 1)) + '</b><small>' + (allDone ? (noteDone() ? 'see you tomorrow' : 'one last thing') : 'of ' + list.length + ' tonight') + '</small>' : '') + '</div></div>';
     h += '<div class="nd-spark"></div></div>';
     h += '<div class="nt-score"><span>' + ic('heart', 14, '#e89ab8') + (G.hearts || 0) + ' hearts</span><span>' + ic('star', 14, '#f3d9a4') + doneQ + ' / ' + list.length + ' tonight</span>' + (st.some(function (x) { return x === 'them'; }) ? '<span class="wait">' + esc(G.b) + ' answered one</span>' : '') + '</div>';
-    if (finished && noteDone()) h += '<div class="glass" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Tonight is complete</div><p class="sub" style="margin-top:6px">Sleep well. Your note opens at 7:00. Come back tomorrow for new questions.</p><button class="btn btn-g" style="margin-top:12px" onclick="tab(\'results\')">See our results</button></div>';
+    if (finished && noteDone()) h += briefHTML(today()) + '<div class="glass" style="text-align:center;display:none"><div class="eyebrow" style="color:var(--gold)">Tonight is complete</div><p class="sub" style="margin-top:6px">Sleep well. Your note opens at 7:00. Come back tomorrow for new questions.</p><button class="btn btn-g" style="margin-top:12px" onclick="tab(\'results\')">See our results</button></div>';
     else if (allDone) h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntNote()">Write your pillow note ♥</button>';
     else h += '<button class="btn btn-p" style="margin-top:6px" onclick="ntOpen(' + nextI + ')">' + (doneQ || nextI > 0 ? 'Continue: card ' + (nextI + 1) : 'Start playing') + ' ✦</button>';
     h += '<p class="small">' + (MODE[TM] ? MODE[TM].hint : 'On the pillows: face to face, holding hands. Phones down between questions.') + '</p>';
@@ -843,6 +881,7 @@
     return s + '</svg><div class="rmap-legend" style="display:flex;justify-content:center;gap:14px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:6px"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e6b98f;margin-right:5px"></i>' + esc(G.a) + '</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e89ab8;margin-right:5px"></i>' + esc(G.b) + '</span></div>';
   }
   window.renderResults = function () {
+    cacheDiag();
     var box = document.getElementById('t-results'); if (!box) return;
     var both = (G.ans || []).filter(bothOf);
     var h = '<div class="nt-stats"><div><b>' + nightsCount() + '</b><span>Nights</span></div><div><b>' + both.length + '</b><span>Answered</span></div><div><b>' + streak() + '</b><span>In a row</span></div></div>';

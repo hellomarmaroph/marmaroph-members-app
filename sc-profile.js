@@ -413,5 +413,71 @@
     if (e.data.type === 'scStage') setTimeout(function () { try { homeCard(); s4Strip(); } catch (x) {} }, 200);
   });
   try { homeCard(); } catch (e) {}
-  window.cpfRefresh = function () { homeCard(); s4Strip(); };
+  window.cpfRefresh = function () { homeCard(); s4Strip(); mapCard(); };
+
+  /* ── Our map on the daily page: both of you, your 3 quizzes, where you match and what to work on ── */
+  function dg() { try { return JSON.parse(localStorage.getItem('sc_dg') || 'null') || null; } catch (e) { return null; } }
+  function mapLists() {
+    var D = dg() || { S: [], W: [] }, AI = gs().diagAI, S = (D.S || []).slice(), W = (D.W || []).slice();
+    if (AI && AI.strengths) {
+      AI.strengths.forEach(function (x) { S.push({ ic: 'sparkle', t: x.t, why: x.why, src: x.source, ai: 1 }); });
+      AI.work.forEach(function (x) { W.push({ ic: 'sparkle', t: x.t, why: x.why, tr: x.try, src: x.source, ai: 1 }); });
+    }
+    return { S: S, W: W, D: D, AI: AI };
+  }
+  function mapCss() {
+    if (document.getElementById('omCss')) return;
+    var st = document.createElement('style'); st.id = 'omCss';
+    st.textContent = '.om{margin:0 0 18px;padding:18px 16px 16px;border-radius:24px;position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(110,28,70,.7),rgba(32,6,24,.9));border:1px solid rgba(230,185,143,.3);box-shadow:0 14px 34px rgba(0,0,0,.3)}' +
+      '.om:before{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(232,154,184,.25),transparent 70%);animation:omGlow 6s ease-in-out infinite}@keyframes omGlow{50%{transform:scale(1.15);opacity:.7}}' +
+      '.om-ey{position:relative;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#e6b98f;font-weight:700;text-align:center}.om-t{position:relative;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;color:#fff;text-align:center;margin:2px 0 14px}' +
+      '.om-us{position:relative;display:grid;grid-template-columns:1fr 34px 1fr;align-items:start;gap:6px}.om-p{text-align:center}.om-p .om-n{font-family:"Cormorant Garamond",serif;font-size:19px;color:#fff;margin:6px 0 8px}' +
+      '.om-av{display:inline-block;border-radius:50%;padding:3px;background:conic-gradient(#e6b98f,#e89ab8,#e6b98f);animation:omSpin 8s linear infinite}.om-av>*{animation:omSpin 8s linear infinite reverse}@keyframes omSpin{to{transform:rotate(360deg)}}' +
+      '.om-mid{align-self:center;text-align:center;color:#e89ab8;font-size:20px;animation:omBeat 1.6s ease-in-out infinite}@keyframes omBeat{50%{transform:scale(1.25)}}' +
+      '.om-r{display:flex;align-items:center;gap:7px;justify-content:center;padding:6px 8px;margin-top:5px;border-radius:11px;background:rgba(255,255,255,.05);font-size:11px;color:#fff;text-align:left}.om-r span{display:block;font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}.om-r.miss{opacity:.5}' +
+      '.om-btns{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.om-b{display:flex;flex-direction:column;align-items:center;gap:4px;padding:13px 8px;border-radius:16px;border:1px solid;cursor:pointer;font-family:inherit;color:#fff}' +
+      '.om-b b{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1;font-weight:500}.om-b small{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}' +
+      '.om-b.ok{background:linear-gradient(160deg,rgba(159,211,199,.2),rgba(159,211,199,.06));border-color:rgba(159,211,199,.45)}.om-b.ok b{color:#bfe8de}.om-b.wk{background:linear-gradient(160deg,rgba(240,161,127,.2),rgba(240,161,127,.06));border-color:rgba(240,161,127,.45)}.om-b.wk b{color:#ffc2a6}' +
+      '.om-foc{position:relative;margin-top:12px;padding:11px 12px;border-radius:14px;background:rgba(243,217,164,.1);font-size:12px;line-height:1.5;color:#fff}.om-foc span{display:block;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#e6b98f;font-weight:700;margin-bottom:3px}' +
+      '.om-more{position:relative;display:block;width:100%;margin-top:10px;background:none;border:none;color:#e6b98f;font-family:inherit;font-size:11px;letter-spacing:.08em;cursor:pointer}' +
+      '.om-sh{position:fixed;inset:0;z-index:9000;background:rgba(10,2,8,.6);display:flex;align-items:flex-end;justify-content:center;animation:omFade .25s both}@keyframes omFade{from{opacity:0}}' +
+      '.om-in{width:100%;max-width:480px;max-height:86vh;overflow:auto;padding:20px 18px 28px;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#3b0c28,#1a0512);border-top:1px solid rgba(230,185,143,.35);animation:omUp .35s cubic-bezier(.2,.9,.3,1) both}@keyframes omUp{from{transform:translateY(40px);opacity:0}}' +
+      '.om-in h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:26px;color:#fff;margin:0 0 4px}.om-it{display:flex;gap:11px;padding:13px 0;border-top:1px solid rgba(255,255,255,.07)}.om-it .ic{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}' +
+      '.om-it b{display:block;font-size:13.5px;color:#fff}.om-it p{font-size:12px;line-height:1.55;color:rgba(255,255,255,.7);margin:3px 0 0}.om-try{margin-top:7px;padding:8px 10px;border-radius:10px;background:rgba(243,217,164,.1);font-size:11.5px;color:#f6e8de;line-height:1.5}.om-src{font-size:9.5px;color:rgba(255,255,255,.4);margin-top:5px;letter-spacing:.04em}';
+    document.head.appendChild(st);
+  }
+  function mapCard() {
+    var host = document.getElementById('scMapHome'); if (!host) return;
+    mapCss();
+    var g = gs(), n = names(), T = window.SC_TYPES || {}, MS = window.SCM && SCM.STYLE, L = mapLists();
+    var person = function (w) {
+      var m = (g.mirror || {})[w], l = (g.lang || {})[w], mo = (g.money || {})[w];
+      var row = function (ok, icon, k, v) { return '<div class="om-r' + (ok ? '' : ' miss') + '">' + ic(icon, 15, ok ? '#f3d9a4' : 'rgba(255,255,255,.4)') + '<div><span>' + k + '</span>' + (ok ? v : 'not yet') + '</div></div>'; };
+      return '<div class="om-p"><div class="om-av">' + (window.SCP ? SCP.avatar(w, 54, n[w]) : '') + '</div><div class="om-n">' + esc(n[w]) + '</div>' +
+        row(m && m.self, 'compass', 'Type', m && m.self ? m.self + (m.wing ? 'w' + m.wing : '') + ' · ' + (T[m.self] ? T[m.self].n.replace('The ', '') : '') : '') +
+        row(l && l.p, (l && l.p && LICO[l.p]) || 'heart', 'Love language', l && l.p ? LN[l.p] : '') +
+        row(mdone(mo), 'chart', 'Money', mdone(mo) && MS && MS[mo.extra] ? MS[mo.extra].n.replace('The ', '') : '') + '</div>';
+    };
+    var focus = (L.AI && L.AI.focus) || ((L.W.filter(function (x) { return x.tr; })[0] || {}).tr) || '';
+    host.innerHTML = '<div class="om"><div class="om-ey">Our map</div><div class="om-t">' + esc(n.a) + ' &amp; ' + esc(n.b) + '</div>' +
+      '<div class="om-us">' + person('a') + '<div class="om-mid">♥</div>' + person('b') + '</div>' +
+      '<div class="om-btns"><button class="om-b ok" onclick="omSheet(\'S\')"><b>' + L.S.length + '</b><small>' + ic('heart', 12, '#bfe8de') + ' Where we match</small></button><button class="om-b wk" onclick="omSheet(\'W\')"><b>' + L.W.length + '</b><small>' + ic('sprout', 12, '#ffc2a6') + ' To work on</small></button></div>' +
+      (focus ? '<div class="om-foc"><span>This week\'s focus</span>' + esc(focus) + '</div>' : '') +
+      (!L.S.length && !L.W.length ? '<div class="om-foc"><span>Your map is filling in</span>Finish your 3 quizzes and play a few cards together. Your matches and what to work on appear here.</div>' : '') +
+      '<button class="om-more" onclick="openTool(\'game\',\'The Pillow Game\')">Open the full map and our results →</button></div>';
+  }
+  window.omSheet = function (k) {
+    var L = mapLists(), items = L[k], ok = k === 'S';
+    var o = document.createElement('div'); o.className = 'om-sh'; o.onclick = function (e) { if (e.target === o) o.remove(); };
+    o.innerHTML = '<div class="om-in"><div style="width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:0 auto 14px"></div><h3>' + (ok ? 'Where we match' : 'What to work on') + '</h3>' +
+      '<p style="font-size:11.5px;color:rgba(255,255,255,.55);margin:0 0 8px">' + (ok ? 'What already works between you. Lean on it.' : 'Small, kind next steps. One at a time.') + '</p>' +
+      (items.length ? items.map(function (x) {
+        return '<div class="om-it"><div class="ic" style="background:' + (ok ? 'rgba(159,211,199,.15)' : 'rgba(240,161,127,.15)') + '">' + ic(x.ic || (ok ? 'heart' : 'sprout'), 17, ok ? '#9fd3c7' : '#f0a17f') + '</div><div><b>' + esc(x.t) + '</b><p>' + esc(x.why) + '</p>' +
+          (x.tr ? '<div class="om-try">' + ic('sparkle', 11, '#f3d9a4') + ' Try this week: ' + esc(x.tr) + '</div>' : '') + (x.src ? '<div class="om-src">' + (x.ai ? 'From your reading · ' : '') + esc(x.src) + '</div>' : '') + '</div></div>';
+      }).join('') : '<p style="font-size:12.5px;color:rgba(255,255,255,.7);padding:14px 0">Nothing here yet. It fills in as you finish your quizzes and answer cards together.</p>') +
+      '<button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="this.closest(\'.om-sh\').remove()">Close</button></div>';
+    document.body.appendChild(o);
+  };
+  window.addEventListener('storage', function (e) { if (e.key === 'sc_dg' || e.key === 'scg_state') { try { mapCard(); } catch (x) {} } });
+  try { mapCard(); } catch (e) {}
 })();
