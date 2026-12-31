@@ -3801,6 +3801,8 @@ var RITUAL_LS_KEYS = {
   'energised-mornings': 'marmaroph_morning_energy',
   'quiet-abundance': 'qa_p'
 };
+/* how long each ritual is */
+function mmDays(slug) { return slug === 'im-enough' ? 60 : 30; }
 var RITUAL_ORDER = ['mindful-eating','energised-mornings','sanctuary-protection','im-enough','sacred-connection','kindred-bonds','quiet-abundance','bloom-in-gratitude','new-beginnings','nurtured-mother','healing-heart'];
 
 /* Which rituals this device has practised. Only the open rituals, in the order members walk them. */
@@ -4505,7 +4507,7 @@ function unlockRitualCards(currentRitual, unlockedRituals) {
   var completed = unlockedRituals || [];
   var unlocked = completed.concat(currentRitual ? [currentRitual] : []);
 
-  var currentDone = currentRitual && (completed.indexOf(currentRitual) !== -1 || (memberData.currentDay && memberData.currentDay >= 30));
+  var currentDone = currentRitual && (completed.indexOf(currentRitual) !== -1 || (memberData.currentDay && memberData.currentDay >= mmDays(currentRitual)));
   var displayRitual = currentRitual;
   if (currentDone) {
     // Only advance to rituals that have built pages (entries in RITUAL_LS_KEYS)
@@ -4861,12 +4863,12 @@ function calcPillarScores(completed, currentRitualSlug) {
       if (raw) {
         var st = JSON.parse(raw);
         var daysLogged = (st.days && st.days.length) || 0;
-        currentPct = Math.min(1, daysLogged / 30);
+        currentPct = Math.min(1, daysLogged / mmDays(currentRitual));
       }
     } catch(e) {}
   }
   if (!currentPct && memberData.currentDay) {
-    currentPct = Math.min(1, (memberData.currentDay || 0) / 30);
+    currentPct = Math.min(1, (memberData.currentDay || 0) / mmDays(currentRitual));
   }
   drawPillarWheel({
     completed: completed || [],
@@ -5886,7 +5888,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
       var g1=$('hvCurG1'), g2=$('hvCurG2'); if(g1&&g2){ g1.setAttribute('stop-color',psoft(pk)); g2.setAttribute('stop-color',pcol(pk)); } }
     if (R){
       $('hvCurIcon').innerHTML=R.icon; $('hvCurName').textContent=rr?rr.name:R.name;
-      $('hvCurMeta').textContent='Day '+S.day+' of 30'+(typeof mmRitualStatus!=='undefined'&&MM_FLAGS.journeyPractice&&mmRitualStatus.activeChapter?' · Chapter '+mmRitualStatus.activeChapter+' of 5':'');
+      $('hvCurMeta').textContent='Day '+S.day+' of '+mmDays(memberData&&memberData.currentRitual)+(typeof mmRitualStatus!=='undefined'&&MM_FLAGS.journeyPractice&&mmRitualStatus.activeChapter?' · Chapter '+mmRitualStatus.activeChapter+' of 5':'');
       $('hvCurTags').innerHTML=pillarsOf(S.current).map(function(k){ var g=k==='ground'?'linear-gradient(120deg,#bfe3e6,#3f8f95)':pgrad(k); return '<span class="hv-tag" style="background:'+g+'">'+k+'</span>'; }).join('');
       $('hvCurBtn').innerHTML=(S.day>1?'Continue · Day '+S.day:'Begin today\'s ritual')+' <span>&#8594;</span>';
       if(ring) ring.style.strokeDashoffset=String(232.5*(1-Math.max(0.03,S.pct)));
@@ -6213,7 +6215,7 @@ function renderProgressTab() {
   builtSlugs.forEach(function(slug) {
     try {
       var raw = localStorage.getItem(RITUAL_LS_KEYS[slug]);
-      if (raw) { var st = JSON.parse(raw); ritualProgress[slug] = Math.min(1, ((st.days && st.days.length) || 0) / 30); }
+      if (raw) { var st = JSON.parse(raw); ritualProgress[slug] = Math.min(1, ((st.days && st.days.length) || 0) / mmDays(slug)); }
       else { ritualProgress[slug] = 0; }
     } catch(e) { ritualProgress[slug] = 0; }
   });
