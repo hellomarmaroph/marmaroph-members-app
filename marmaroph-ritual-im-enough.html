@@ -862,9 +862,14 @@ body{font-weight:400}
 .eyebrow,.sp-k{background:none!important;-webkit-text-fill-color:#e9d6ff!important;color:#e9d6ff!important;letter-spacing:.2em}
 .btn-primary,.lx .lx-next.btn-primary,.sp-go{background:linear-gradient(118deg,#b98af8 0%,#cfa8fc 26%,#f1e3ff 47%,#fff 51%,#dfc3ff 58%,#c094fa 78%,#ae7bf4 100%)!important;background-size:240% 100%!important;background-position:20% 0!important;font-size:13px}
 .js2 input::placeholder,.ie-ta::placeholder{color:rgba(255,255,255,.45)}
+.qz-many{text-align:center;font-size:12.5px;color:#ffe3a6;margin-bottom:12px}
+.quiz-opt.many{position:relative;padding-left:46px!important;padding-right:46px!important}.quiz-opt.many:before{content:'';position:absolute;left:14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;border:1.5px solid rgba(255,227,166,.7);display:flex;align-items:center;justify-content:center;font:700 12px Montserrat,sans-serif}
+.quiz-opt.many.sel:before{content:'✓';background:#ffd98f;color:#2a1050;border-color:#ffd98f}
+.quiz-opt.sel{background:rgba(255,217,143,.14)!important;border-color:#ffd98f!important}
+.btn-primary:disabled{opacity:.45;cursor:default}.ier-p b{font-weight:600;color:#ffe3a6}
 </style>
 <script src="ie-data.js?v=1"></script>
-<script src="ie-sun.js?v=1"></script>
+<script src="ie-sun.js?v=2"></script>
 <script src="support.js?v=4" data-bottom="18px" data-side="left" defer></script>
 </head>
 <body>
@@ -2304,41 +2309,51 @@ function syncNotion(b){try{navigator.clipboard.writeText('I’m Enough ritual, e
 /* ── Where are you now: seven questions ── */
 var QZ=[
  {k:'age',q:'Which chapter of life are you in?',o:[['1','My 20s'],['2','My 30s'],['3','My 40s'],['4','50 or more']]},
- {k:'pil',q:'What is holding up your life right now?',o:[['love','Love','A partner, or finding one'],['family','Family','My children, my parents, the people I care for'],['work','Work','My job, my studies, what I achieve'],['plan','The plan','The life I pictured by now'],['moved','It has just changed','A loss, a breakup, retirement, an empty house']]},
- {k:'gap',q:'You once pictured yourself at this age. How does today compare?',o:[['far','Far from it, and it hurts'],['diff','Different, and I am not sure how I feel'],['same','Quite close, and something is still missing'],['none','I stopped picturing']]},
- {k:'wait',q:"I'll be happy when…",o:[['chosen','Someone chooses me, and stays'],['family','I have my own family'],['success','I am successful, or safe with money'],['others','Everyone I love is okay'],['idk','I had it, and it did not last']]},
- {k:'worth',q:'Growing up, what were you praised for?',o:[['looks','Being pretty'],['good','Being good and helpful'],['best','My results'],['strong','Being strong, no trouble'],['quiet','I was not praised much']]},
+ {k:'pil',many:1,q:'What is holding up your life right now?',o:[['love','Love','A partner, or finding one'],['family','Family','My children, my parents, the people I care for'],['work','Work','My job, my studies, what I achieve'],['plan','The plan','The life I pictured by now'],['moved','It has just changed','A loss, a breakup, retirement, an empty house']]},
+ {k:'gap',many:1,q:'You once pictured yourself at this age. How does today compare?',o:[['far','Far from it, and it hurts'],['diff','Different, and I am not sure how I feel'],['same','Quite close, and something is still missing'],['none','I stopped picturing']]},
+ {k:'wait',many:1,q:"I'll be happy when…",o:[['chosen','Someone chooses me, and stays'],['family','I have my own family'],['success','I am successful, or safe with money'],['others','Everyone I love is okay'],['idk','I had it, and it did not last']]},
+ {k:'worth',many:1,q:'Growing up, what were you praised for?',o:[['looks','Being pretty'],['good','Being good and helpful'],['best','My results'],['strong','Being strong, no trouble'],['quiet','I was not praised much']]},
  {k:'know',q:'If nobody needed anything from you for a whole day, would you know what to do?',o:[['no','No, I would feel lost'],['once','I used to know'],['some','More or less'],['yes','Yes, and I would love it']]},
  {k:'last',q:'When did you last enjoy a moment without your phone or a plan?',o:[['today','Today'],['week','This week'],['long','I cannot remember']]}
 ];
 var QA={},QI=0;
-function renderQuiz(){var w=$('quizWrap'),z=QZ[QI];
-  w.innerHTML='<div class="progress-track" style="margin-bottom:18px"><div class="progress-fill" style="width:'+Math.round(QI/QZ.length*100)+'%"></div></div><div class="quiz-part">'+(QI+1)+' of '+QZ.length+'</div><p class="quiz-q">'+z.q+'</p><div class="quiz-opts">'+z.o.map(function(o){return '<div class="quiz-opt'+(QA[z.k]===o[0]?' sel':'')+'" role="button" tabindex="0" data-v="'+o[0]+'"><div class="quiz-opt-h">'+o[1]+'</div>'+(o[2]?'<div class="quiz-opt-d">'+o[2]+'</div>':'')+'</div>'}).join('')+'</div>'+(QI?'<button type="button" class="ieq-back">← Previous question</button>':'');
-  w.querySelectorAll('.quiz-opt').forEach(function(b){var go=function(){QA[z.k]=b.getAttribute('data-v');w.querySelectorAll('.quiz-opt').forEach(function(x){x.classList.toggle('sel',x===b)});chime();setTimeout(function(){if(QI<QZ.length-1){QI++;renderQuiz()}else{S.quiz=Object.assign({},QA);S.path=QA.age;sv();afterChapter();renderResult(true)}},320)};b.onclick=go;b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
-  var bk=w.querySelector('.ieq-back');if(bk)bk.onclick=function(){QI--;renderQuiz()}}
-function house(p){var ks=['love','family','work','plan'],nm=['Love','Family','Work','The plan'],h='<svg class="ier-house" viewBox="0 0 300 200" role="img" aria-label="Your life as a house, resting on one pillar"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe9bd"/><stop offset="1" stop-color="#ffb08f"/></linearGradient></defs><circle cx="150" cy="24" r="11" fill="#ffd98f"/><g stroke="#ffd98f" stroke-width="1.4" stroke-linecap="round">';
+function arr(v){return Array.isArray(v)?v:v?[v]:[]}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function quizNext(){if(QI<QZ.length-1){QI++;renderQuiz()}else{S.quiz=Object.assign({},QA,{ch:[QA.age]});S.path=QA.age;sv();afterChapter();renderResult(true)}}
+function renderQuiz(){var w=$('quizWrap'),z=QZ[QI],sel=arr(QA[z.k]);
+  w.innerHTML='<div class="progress-track" style="margin-bottom:18px"><div class="progress-fill" style="width:'+Math.round(QI/QZ.length*100)+'%"></div></div><div class="quiz-part">'+(QI+1)+' of '+QZ.length+'</div><p class="quiz-q"'+(z.many?' style="margin-bottom:4px"':'')+'>'+z.q+'</p>'+(z.many?'<p class="qz-many">Choose all that feel true</p>':'')+'<div class="quiz-opts">'+z.o.map(function(o){var on=sel.indexOf(o[0])>=0;return '<div class="quiz-opt'+(on?' sel':'')+(z.many?' many':'')+'" role="'+(z.many?'checkbox':'button')+'"'+(z.many?' aria-checked="'+on+'"':'')+' tabindex="0" data-v="'+o[0]+'"><div class="quiz-opt-h">'+o[1]+'</div>'+(o[2]?'<div class="quiz-opt-d">'+o[2]+'</div>':'')+'</div>'}).join('')+'</div>'+
+    (z.many?'<button type="button" class="btn btn-primary" id="qzNext" style="width:100%;margin-top:14px"'+(sel.length?'':' disabled')+'>'+(sel.length?'Continue':'Choose at least one')+'</button>':'')+(QI?'<button type="button" class="ieq-back">← Previous question</button>':'');
+  w.querySelectorAll('.quiz-opt').forEach(function(b){var go=function(){var v=b.getAttribute('data-v');chime();
+      if(z.many){var a=arr(QA[z.k]).slice(),i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);QA[z.k]=a;b.classList.toggle('sel',i<0);b.setAttribute('aria-checked',i<0);var n=$('qzNext');n.disabled=!a.length;n.textContent=a.length?'Continue':'Choose at least one'}
+      else{QA[z.k]=v;w.querySelectorAll('.quiz-opt').forEach(function(x){x.classList.toggle('sel',x===b)});setTimeout(quizNext,320)}};
+    b.onclick=go;b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  var nx=$('qzNext');if(nx)nx.onclick=quizNext;var bk=w.querySelector('.ieq-back');if(bk)bk.onclick=function(){QI--;renderQuiz()}}
+function house(p){var ks=['love','family','work','plan'],moved=p.indexOf('moved')>=0,sw=ks.filter(function(k){return p.indexOf(k)<0})[0],nm=['Love','Family','Work','The plan'],h='<svg class="ier-house" viewBox="0 0 300 200" role="img" aria-label="Your life as a house, and the pillars holding it up"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe9bd"/><stop offset="1" stop-color="#ffb08f"/></linearGradient></defs><circle cx="150" cy="24" r="11" fill="#ffd98f"/><g stroke="#ffd98f" stroke-width="1.4" stroke-linecap="round">';
   for(var i=0;i<12;i++){var a=i*Math.PI/6;h+='<path d="M'+(150+15*Math.cos(a)).toFixed(1)+' '+(24+15*Math.sin(a)).toFixed(1)+'L'+(150+19*Math.cos(a)).toFixed(1)+' '+(24+19*Math.sin(a)).toFixed(1)+'"/>'}
   h+='</g><g class="rf"><path d="M18 82L150 48L282 82Z" fill="rgba(255,255,255,.12)" stroke="#e6ceff" stroke-width="1.4" stroke-linejoin="round"/></g>';
-  ks.concat('you').forEach(function(k,i){var x=30+i*54,on=k===p,moved=p==='moved',full=on,ht=full?92:k==='you'?20:(moved?[70,44,54,34][i]:26);
-    h+='<rect class="'+(moved&&i===0?'sway':'pl')+'" x="'+x+'" y="'+(174-ht)+'" width="24" height="'+ht+'" rx="3" fill="'+(full?'url(#hg)':k==='you'?'#f3add8':'rgba(214,180,255,.28)')+'" style="animation-delay:'+(i*.09)+'s"/><text x="'+(x+12)+'" y="190" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="'+(on||k==='you'?600:400)+'" fill="'+(on?'#ffe3a6':k==='you'?'#ffc6e6':'rgba(255,255,255,.65)')+'">'+(k==='you'?'You':nm[i])+'</text>'});
+  ks.concat('you').forEach(function(k,i){var x=30+i*54,on=p.indexOf(k)>=0,full=on,ht=full?92:k==='you'?20:(moved?[70,44,54,34][i]:26);
+    h+='<rect class="'+(moved&&k===sw?'sway':'pl')+'" x="'+x+'" y="'+(174-ht)+'" width="24" height="'+ht+'" rx="3" fill="'+(full?'url(#hg)':k==='you'?'#f3add8':'rgba(214,180,255,.28)')+'" style="animation-delay:'+(i*.09)+'s"/><text x="'+(x+12)+'" y="190" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="'+(on||k==='you'?600:400)+'" fill="'+(on?'#ffe3a6':k==='you'?'#ffc6e6':'rgba(255,255,255,.65)')+'">'+(k==='you'?'You':nm[i])+'</text>'});
   return h+'</svg>'}
-function renderResult(scroll){var c=IE_CH[S.path],z=S.quiz||{},p=IE_PIL[z.pil]||IE_PIL.plan,w=IE_WORTH[z.worth]||IE_WORTH.good,el=$('quizWrap');
-  el.innerHTML='<div class="ier"><div class="ier-k">This sounds like you</div><div class="ier-n">'+c.n+'</div><div class="ier-a">'+c.age+', at any age</div><div class="ier-h">“'+c.h+'”</div>'+
-    '<div class="ier-q"><small>Your question for 30 days</small><b>'+c.q+'</b></div>'+house(z.pil)+
-    '<p class="ier-p"><b style="font-weight:600;color:#ffe3a6">'+(z.pil==='moved'?'The pillar that held you has moved.':'Your roof is resting on '+(z.pil==='plan'?'the plan':p.n.toLowerCase())+'.')+'</b> '+p.d+' The small one on the right is you. That is the one we grow.</p>'+
-    '<div class="ier-w"><i>✦</i><div><small>Where your worth learned to live</small><b>'+w.n+'</b><p>'+w.t+'</p></div></div>'+
-    (z.pil==='moved'?'<p class="soft-note">If you have lost someone or something that held your life, you do not have to look for the bright side here. Go slowly, skip any question, and choose only breathing on the hard days. This is a practice beside your grief, not a replacement for support from a therapist or people you trust.</p>':'')+
-    '<p class="ier-p" style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:21px;line-height:1.4;color:#fff">'+c.m+'</p>'+
-    '<div class="ier-sw">Not quite you? Choose the chapter that is.</div><div class="ier-chs">'+Object.keys(IE_CH).map(function(k){return '<button type="button" class="'+(k===S.path?'on':'')+'" onclick="pickCh(\''+k+'\')">'+IE_CH[k].n+'</button>'}).join('')+'</div>'+
+function chs(){var a=arr((S.quiz||{}).ch).filter(function(k){return IE_CH[k]});if(a.indexOf(S.path)<0)a.unshift(S.path);return a}
+function renderResult(scroll){var c=IE_CH[S.path],z=S.quiz||{},ps=arr(z.pil),ws=arr(z.worth).filter(function(k){return IE_WORTH[k]}),st=ps.filter(function(k){return k!=='moved'&&IE_PIL[k]}),mv=ps.indexOf('moved')>=0,cs=chs(),el=$('quizWrap'),nm=st.map(function(k){return k==='plan'?'the plan':IE_PIL[k].n.toLowerCase()});
+  var pt='';if(st.length===1)pt='<b>Your roof is resting on '+nm[0]+'.</b> '+IE_PIL[st[0]].d;else if(st.length)pt='<b>Your roof is resting on '+list(nm)+'.</b> You are holding up a lot, and all of it matters. None of it can tell you who you are when the house is quiet.';
+  if(mv)pt+=(pt?'<br><br>':'')+'<b>'+(st.length?'And something has just moved.':'The pillar that held you has moved.')+'</b> '+IE_PIL.moved.d;
+  el.innerHTML='<div class="ier"><div class="ier-k">This sounds like you</div>'+cs.map(function(k,i){return '<div class="ier-n"'+(cs.length>1?' style="font-size:'+(i?28:38)+'px"':'')+'>'+(i?'<span style="font-size:.7em;opacity:.7">and </span>':'')+IE_CH[k].n+'</div>'}).join('')+'<div class="ier-a">'+(cs.length>1?'you can live more than one chapter at once':c.age+', at any age')+'</div>'+cs.map(function(k){return '<div class="ier-h">“'+IE_CH[k].h+'”</div>'}).join('')+
+    '<div class="ier-sw">Is there more of you? Tap every chapter that fits.</div><div class="ier-chs">'+Object.keys(IE_CH).map(function(k){var on=cs.indexOf(k)>=0;return '<button type="button" aria-pressed="'+on+'" class="'+(on?'on':'')+'" onclick="pickCh(\''+k+'\')">'+(on?'✓ ':'')+IE_CH[k].n+'</button>'}).join('')+'</div>'+
+    '<div class="ier-q"><small>Your '+(cs.length>1?'questions':'question')+' for 30 days</small>'+cs.map(function(k){return '<b style="display:block;margin-top:6px">'+IE_CH[k].q+'</b>'}).join('')+'</div>'+house(ps)+
+    '<p class="ier-p">'+pt+'<br><br>The small one on the right is you. That is the one we grow.</p>'+
+    (ws.length?'<div class="ier-k" style="margin-top:20px">Where your worth learned to live</div>'+ws.map(function(k){return '<div class="ier-w" style="margin-top:10px"><i>✦</i><div><b>'+IE_WORTH[k].n+'</b><p>'+IE_WORTH[k].t+'</p></div></div>'}).join(''):'')+
+    (mv?'<p class="soft-note">If you have lost someone or something that held your life, you do not have to look for the bright side here. Go slowly, skip any question, and choose only breathing on the hard days. This is a practice beside your grief, not a replacement for support from a therapist or people you trust.</p>':'')+
+    cs.map(function(k){return '<p class="ier-p" style="font-family:Cormorant Garamond,serif;font-style:italic;font-size:21px;line-height:1.4;color:#fff">'+IE_CH[k].m+'</p>'}).join('')+
     '<button type="button" class="ieq-back" onclick="QI=0;QA={};renderQuiz()">Answer the questions again</button></div>';
   if(scroll){chime(true);var sc=$('s-welcome'),y=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-80;sc.scrollTo({top:y,behavior:'smooth'})}}
-function pickCh(k){S.path=k;sv();chime();afterChapter();renderResult(false)}
-function afterChapter(){blfL=S.path||blfL;renderBeliefs();renderSpaceCard();refreshBeginLock();if(window.ieSunSet)ieSunSet(S.path);var q=$('prepQuizStatus');if(q&&S.path){q.textContent='✓ '+IE_CH[S.path].n;q.classList.add('done')}}
+function pickCh(k){var a=chs().slice(),i=a.indexOf(k);if(i>=0){if(a.length===1){showToast('Keep at least one chapter');return}a.splice(i,1)}else a.push(k);S.quiz=S.quiz||{};S.quiz.ch=a;S.path=a[0];sv();chime();afterChapter();var sc=$('s-welcome'),y=sc.scrollTop;renderResult(false);sc.scrollTop=y}
+function afterChapter(){blfL=S.path||blfL;renderBeliefs();renderSpaceCard();refreshBeginLock();if(window.ieSunSet)ieSunSet(S.path?chs():[]);var q=$('prepQuizStatus');if(q&&S.path){q.textContent='✓ '+list(chs().map(function(k){return IE_CH[k].n}));q.classList.add('done')}}
 function beginRitual(){if(!S.path){$('beginLock').classList.add('on');$('prepStep1').scrollIntoView({behavior:'smooth',block:'start'});return}goHome()}
 function refreshBeginLock(){var ok=!!S.path;$('beginBtn').classList.toggle('locked',!ok);$('beginLock').classList.toggle('on',!ok)}
 
 var blfL='1';
-function renderBeliefs(k){if(k)blfL=k;$('blfTabs').innerHTML=Object.keys(IE_CH).map(function(c){return '<button type="button" class="blf-tab'+(c===blfL?' on':'')+(c===S.path?' me':'')+'" onclick="renderBeliefs(\''+c+'\')">'+IE_CH[c].n+'</button>'}).join('');
+function renderBeliefs(k){if(k)blfL=k;$('blfTabs').innerHTML=Object.keys(IE_CH).map(function(c){return '<button type="button" class="blf-tab'+(c===blfL?' on':'')+(S.path&&chs().indexOf(c)>=0?' me':'')+'" onclick="renderBeliefs(\''+c+'\')">'+IE_CH[c].n+'</button>'}).join('');
   $('blfLvl').innerHTML='<small>'+IE_CH[blfL].age+'</small>'+IE_CH[blfL].q;
   $('blfCards').innerHTML=IE_BELIEFS[blfL].map(function(b,i){return '<div class="blf-card" role="button" tabindex="0" style="animation-delay:'+(i*.1)+'s" onclick="this.classList.toggle(\'flip\')"><div class="blf-inner"><div class="blf-face blf-front"><div class="blf-ico">'+b.ic+'</div><div><div class="blf-k">The old belief</div><div class="blf-old">“'+b.o+'”</div></div></div><div class="blf-face blf-back"><div class="blf-ico">✦</div><div style="flex:1"><div class="blf-k">A truer one</div><div class="blf-new">'+b.w+'</div></div></div></div></div>'}).join('')}
 
@@ -2427,8 +2442,8 @@ var lessonPick=null;
 function renderLesson(){var now=lessonIx(),ix=lessonPick!=null&&lessonPick<=lastIx()?lessonPick:now,l=IE_LESSONS[ix],w=Math.min(3,Math.floor(ix/7)),c=$('todayLesson'),pt=lsSplit(l.b),st=[];
   $('s4Eyebrow').textContent=IE_WEEKS[w].e;$('s4Sub').textContent=IE_WEEKS[w].s;
   /* two ideas a screen, so it reads like a page and not like a slideshow */
-  var half=Math.ceil(pt.length/2),pg=[pt.slice(0,half).join(' '),pt.slice(half).join(' ')].filter(Boolean),ch=l.me&&l.me[S.path];
-  pg.forEach(function(p,i){st.push('<div class="lx-step"><p class="lx-pp">'+p+'</p>'+(ch&&i===pg.length-1?'<div class="lx-me"><small>For you, in '+IE_CH[S.path].n+'</small>'+ch+'</div>':'')+'</div>')});
+  var half=Math.ceil(pt.length/2),pg=[pt.slice(0,half).join(' '),pt.slice(half).join(' ')].filter(Boolean),ch=l.me?chs().filter(function(k){return l.me[k]}):[];
+  pg.forEach(function(p,i){st.push('<div class="lx-step"><p class="lx-pp">'+p+'</p>'+(i===pg.length-1?ch.map(function(k){return '<div class="lx-me"><small>For you, in '+IE_CH[k].n+'</small>'+l.me[k]+'</div>'}).join(''):'')+'</div>')});
   st.push('<div class="lx-step"><div class="lx-q">'+l.m[0]+'</div><div class="lx-flip" role="button" tabindex="0" onclick="this.classList.add(\'on\');chime()"><div class="lx-fr"><img class="lx-ch lx-l" src="img/ql/lumi.png" alt="Lumi"><div class="mp-label">Old belief</div>'+l.m[1]+'<div class="lx-tap">Tap to turn it</div></div><div class="lx-bk"><img class="lx-ch lx-m" src="img/ql/marmi.png" alt="Marmi"><div class="mp-label">A truer one</div>'+l.m[2]+'</div></div><div class="lx-quote" style="font-size:18px">“'+l.i+'”</div></div>');
   var sv0=(S.port[ix]||{}).a||'',tool=l.tool==='values'?'<button type="button" class="btn btn-ghost" style="width:100%;margin-bottom:10px" onclick="openValues(\'s-r4\')">'+(S.vals.l.length===5?'My five: '+S.vals.l.join(', '):'Open my Values Compass ✦')+'</button>':l.tool==='sentence'&&S.rd1?'<div class="lx-me" style="margin:0 0 12px"><small>What you were waiting for on day 1</small>'+esc(S.rd1[1]||'')+'</div>':'';
   st.push('<div class="lx-step"><div class="lx-q">For your portrait</div><div class="lx-qq">'+l.q+'</div>'+tool+'<textarea class="ie-ta" id="portIn" aria-label="Your answer">'+esc(sv0)+'</textarea><div class="lx-priv">Only you see this. You can skip it, or come back later.</div></div>');
