@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="i18n/es-quiz.js"></script>
 <script src="i18n.js"></script>
+<script src="quiz-data.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Quiz: What Is Holding Up Your Whole Life? | Marmaroph</title>
 <meta name="description" content="A free 3-minute quiz for women. See what is holding up your whole life, which part needs you first, and the one 10 to 15 minute ritual to start with.">
@@ -1766,7 +1767,11 @@
     document.getElementById('o-' + q).querySelectorAll('.opt').forEach(function(b){ b.classList.remove('selected'); });
     el.classList.add('selected');
     answers[q] = type;
-    document.getElementById('nx-' + q).classList.add('on');
+    /* "Other": her own words open below, and she moves on when she is ready */
+    var ta = document.getElementById('ot-' + q);
+    if (ta) ta.style.display = isOther(type) ? 'block' : 'none';
+    document.getElementById('nx-' + q).classList.toggle('on', !isOther(type) || !!ta.value.trim());
+    if (isOther(type)) { clearTimeout(window._autoNext); if (ta.value.trim()) saveProgress(q); ta.focus(); return; }
     saveProgress(q);
     // gently move on to the next question
     clearTimeout(window._autoNext);
@@ -1774,6 +1779,30 @@
       var scr = document.getElementById('s-' + q);
       if (scr && scr.classList.contains('active') && answers[q] === type) document.getElementById('nx-' + q).click();
     }, 550);
+  }
+
+  function isOther(t) { return t === 'O' || t === 'P_other'; }
+  function otherOf(q) { var t = document.getElementById('ot-' + q); return isOther(answers[q]) && t ? t.value.trim() : ''; }
+  (function addOther() {
+    for (var n = 1; n <= TOTAL; n++) (function (q) {
+      var box = document.getElementById('o-' + q), b = document.createElement('button'), ty = q === 'q1' ? 'P_other' : 'O', words = {};
+      try { words = JSON.parse(localStorage.getItem('marmaroph_quiz_words') || '{}'); } catch (e) {}
+      b.className = 'opt'; b.innerHTML = '<span class="opt-dot"></span><span><span class="opt-label">' + MMQ.other + '</span><span class="opt-desc">' + MMQ.tell + '</span></span>';
+      b.onclick = function () { pick(q, ty, b); }; box.appendChild(b);
+      var ta = MMQ.textarea('ot-' + q, words[q]); ta.style.display = 'none'; box.appendChild(ta);
+      ta.oninput = function () { document.getElementById('nx-' + q).classList.toggle('on', !!ta.value.trim()); try { var w = JSON.parse(localStorage.getItem('marmaroph_quiz_words') || '{}'); w[q] = ta.value; localStorage.setItem('marmaroph_quiz_words', JSON.stringify(w)); } catch (e) {} if (ta.value.trim()) saveProgress(q); };
+    })('q' + n);
+    MMQ.note(document.getElementById('s-q1'));
+  })();
+  /* Every finished quiz is kept without her name, also when she leaves before giving her email */
+  var answersSaved = '';
+  function saveAnswers() {
+    var items = []; for (var n = 1; n <= TOTAL; n++) { var q = 'q' + n; if (!answers[q]) continue;
+      var l = document.querySelector('#o-' + q + ' .opt.selected .opt-label'); items.push({ k: q, q: document.querySelector('#s-' + q + ' .question-text').textContent, c: [answers[q]], a: [l ? l.textContent : ''], o: otherOf(q) }); }
+    var care = MMQ.care(items.map(function (i) { return i.o; }).join('\n')), box = document.getElementById('s-email'), old = box.querySelector('.mmq-care'); if (old) old.remove();
+    if (care) box.querySelector('.email-heading').insertAdjacentHTML('beforebegin', MMQ.careHTML());
+    var key = JSON.stringify(items); if (key === answersSaved) return; answersSaved = key;
+    MMQ.send('public', items, scoreRitual().label);
   }
 
   /* ── PROGRESS SAVE & RESUME ── */
@@ -1789,7 +1818,7 @@
       localStorage.setItem(PROGRESS_KEY, JSON.stringify({ answers: answers, picks: picks, q: Math.min(TOTAL, n + 1), at: Date.now() }));
     } catch(e) {}
   }
-  function clearProgress() { try { localStorage.removeItem(PROGRESS_KEY); } catch(e) {} }
+  function clearProgress() { try { localStorage.removeItem('marmaroph_quiz_words'); localStorage.removeItem(PROGRESS_KEY); } catch(e) {} }
   function loadProgress() {
     try {
       var d = JSON.parse(localStorage.getItem(PROGRESS_KEY) || 'null');
@@ -1805,6 +1834,7 @@
       var opts = document.getElementById('o-' + k).querySelectorAll('.opt');
       if (opts[d.picks[k]]) opts[d.picks[k]].classList.add('selected');
       document.getElementById('nx-' + k).classList.add('on');
+      if (isOther(answers[k])) document.getElementById('ot-' + k).style.display = 'block';
     });
     startQuiz();
     var q = d.q || 1;
@@ -1822,6 +1852,7 @@
   function goNext(next) {
     if (next === 'email') {
       calcScores();
+      saveAnswers();
       show('s-email');
       document.getElementById('progressWrap').style.display = 'none';
     } else {
@@ -1882,18 +1913,19 @@
   /* Saves her contact through the Marmaroph backend, so no key ever sits in this page */
   function saveLead(name, email, whatsapp, ritualLabel, letter) {
     try {
+      var listed = {}; Object.keys(answers).forEach(function (k) { if (!isOther(answers[k])) listed[k] = answers[k]; }); /* her own words are never sent with her name */
       fetch('https://www.marmaroph.com/_functions/quizLead', {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name, email: email, whatsapp: whatsapp, ritual: ritualLabel, pillar: holdKey() || '', letter: letter, answers: answers, lang: document.documentElement.lang === 'es' ? 'es' : 'en' })
+        body: JSON.stringify({ name: name, email: email, whatsapp: whatsapp, ritual: ritualLabel, pillar: holdKey() === 'other' ? '' : holdKey(), letter: letter, answers: listed, lang: document.documentElement.lang === 'es' ? 'es' : 'en' })
       }).catch(function (err) { console.error('Lead not saved:', err); });
     } catch (err) { console.error('Lead not saved:', err); }
   }
 
   /* ── THE TEMPLE: one pillar today, then her five pillars ── */
-  var HOLD_NAME = {"love": "Love", "fell": "The life I had", "move": "The next city", "work": "My work", "kids": "Being the strong one", "late": "The life I pictured"};
-  var MIRROR = {"love": "You said love is holding everything, the one you have or the one you’re waiting for. Wanting it is beautiful. It just can’t be the only thing you stand on.", "fell": "You said something just ended. One part of your life fell. The rest of it can still get stronger, starting with one small thing that’s only yours.", "move": "You said everything depends on where you live next. Your city will change again. What holds you doesn’t have to.", "work": "You said work is holding everything. You’re good at it. You’re also a whole person after 6pm.", "kids": "You said everyone leans on you. Being the strong one is a lot for one woman. Something should be holding you too.", "late": "You said it’s the life you thought you’d have by now. Your life isn’t a waiting room. It can get bigger while you wait, and whatever comes next."};
-  var SISTER = {"S1": ["“Nobody would notice.”", "That’s what a Ritual Sister is for. She’s another woman doing the same ritual, and she notices when you go quiet."], "S2": ["Your person lives far away.", "Your Ritual Sister lives in your phone, so she comes with you. Same ritual, a few words every day, wherever you both are."], "S3": ["That’s a lot to ask of one person.", "A Ritual Sister doesn’t replace anyone. She’s one more woman who asks how you are, so nobody has to be your everything."], "S4": ["You already have someone. Keep her.", "Here’s one more: a Ritual Sister doing the same ritual as you, and a community of women beside you both."]};
+  var HOLD_NAME = {"other": "Your own pillar", "love": "Love", "fell": "The life I had", "move": "The next city", "work": "My work", "kids": "Being the strong one", "late": "The life I pictured"};
+  var MIRROR = {"other": "You told us in your own words what is holding everything. It matters, and it deserves more than one pillar around it.", "love": "You said love is holding everything, the one you have or the one you’re waiting for. Wanting it is beautiful. It just can’t be the only thing you stand on.", "fell": "You said something just ended. One part of your life fell. The rest of it can still get stronger, starting with one small thing that’s only yours.", "move": "You said everything depends on where you live next. Your city will change again. What holds you doesn’t have to.", "work": "You said work is holding everything. You’re good at it. You’re also a whole person after 6pm.", "kids": "You said everyone leans on you. Being the strong one is a lot for one woman. Something should be holding you too.", "late": "You said it’s the life you thought you’d have by now. Your life isn’t a waiting room. It can get bigger while you wait, and whatever comes next."};
+  var SISTER = {"O": ["Someone beside you, every day.", "Your Ritual Sister does the same ritual as you. A few words a day, so you don’t have to do this one alone."], "S1": ["“Nobody would notice.”", "That’s what a Ritual Sister is for. She’s another woman doing the same ritual, and she notices when you go quiet."], "S2": ["Your person lives far away.", "Your Ritual Sister lives in your phone, so she comes with you. Same ritual, a few words every day, wherever you both are."], "S3": ["That’s a lot to ask of one person.", "A Ritual Sister doesn’t replace anyone. She’s one more woman who asks how you are, so nobody has to be your everything."], "S4": ["You already have someone. Keep her.", "Here’s one more: a Ritual Sister doing the same ritual as you, and a community of women beside you both."]};
   var ABOUT = {"q2": "On a quiet Sunday", "q3": "First thing in the morning", "q4": "Dinner on your own", "q5": "When you’re sad, it goes", "q6": "Why routines don’t stick", "q7": "Your bank app", "q8": "What your body tells you"};
   var ANSWERS_YOU = {"A": {"q2": "Light, a little movement and one breath before the screen. It works on a slow Sunday too.", "q3": "Water, light and one breath, all before the phone. Even two minutes count.", "q4": "We start with your morning, so the day doesn’t use you up before dinner.", "q5": "A short breathing practice, so stopping for a few minutes starts to feel safe.", "q6": "One corner and ten minutes. It’s small enough to come with you when life changes.", "q7": "Ten to fifteen minutes, first thing, before anyone else can take them.", "q8": "Morning light, gentle movement and one short lesson a day about how your energy works."}, "M": {"q2": "A short pause before you open the door: am I hungry, or do I need something else?", "q3": "You choose one meal a day and have it sitting down. Breakfast counts.", "q4": "A real plate, a set table and soft light, even when it’s only you.", "q5": "A few breaths before you eat, and no punishment after. We nourish, we don’t restrict.", "q6": "One meal a day is enough. If today went wrong, tomorrow’s meal is your next chance.", "q7": "One meal a day at your own table, one you look forward to.", "q8": "You slow down enough to notice hungry and full again."}, "Q": {"q2": "A tracker that asks why before how much. The cart can wait until tomorrow.", "q3": "Your real numbers go in one calm place, so they stop living in your head.", "q4": "You breathe first, then you look at the number.", "q5": "You learn what the cart is really answering, and where that feeling started.", "q6": "One small money moment a day. There’s no planner to buy.", "q7": "Breathing first, then the app, in a corner that feels safe.", "q8": "A short meditation for the money worry, before you open a single number."}, "C": {"q2": "Both phones in another room, two pillows on the floor, three questions.", "q5": "You write it on paper first, then read it to each other. It’s easier than starting out loud.", "q7": "A few cards are about money and how you each grew up with it. No numbers, no blame.", "q8": "You hold hands and breathe together before you say anything."}};
   var TEMPLE = [
@@ -1967,12 +1999,7 @@
     document.getElementById('sisH' + ritual).textContent = s[0]; document.getElementById('sis' + ritual).textContent = s[1];
   }
 
-  function reveal() {
-    var name  = document.getElementById('fName').value.trim();
-    var email = contactMode === 'email' ? document.getElementById('fEmail').value.trim() : '';
-    var whatsapp = contactMode === 'whatsapp' ? document.getElementById('fWhatsapp').value.trim() : '';
-    calcScores();
-
+  function scoreRitual() {
     var nBonus = Math.floor(scores.N / 3);
     var aScore = scores.A + nBonus;
     var mScore = scores.M + nBonus;
@@ -1983,6 +2010,16 @@
     var tops = { A: aScore, M: mScore, Q: qScore, C: cScore }, best = Math.max(aScore, mScore, qScore, cScore);
     if (tops[answers.q10] === best) ritual = answers.q10;          /* a tie goes to what she wished for */
     else ritual = aScore === best ? 'A' : (mScore === best ? 'M' : (qScore === best ? 'Q' : 'C'));
+    return { letter: ritual, scores: { A: aScore, M: mScore, Q: qScore }, label: { A: 'Energized Mornings', M: 'Mindful Eating', Q: 'Quiet Abundance', C: 'Sacred Connection' }[ritual] };
+  }
+
+  function reveal() {
+    var name  = document.getElementById('fName').value.trim();
+    var email = contactMode === 'email' ? document.getElementById('fEmail').value.trim() : '';
+    var whatsapp = contactMode === 'whatsapp' ? document.getElementById('fWhatsapp').value.trim() : '';
+    calcScores();
+
+    var result = scoreRitual(), ritual = result.letter, aScore = result.scores.A, mScore = result.scores.M, qScore = result.scores.Q;
 
     var labels = { A: 'Energized Mornings', M: 'Mindful Eating', Q: 'Quiet Abundance', C: 'Sacred Connection' };
     var links = { A: 'https://www.marmaroph.com/homewellnessthemes/essential-mornings', M: 'https://www.marmaroph.com/homewellnessthemes/mindful-eating-home-wellness-ritual', Q: 'https://www.marmaroph.com/homewellnessthemes/from-money-stress-to-freedom-quiet-abundance', C: 'https://www.marmaroph.com/homewellnessthemes/sacred-connection-wellness-theme' };

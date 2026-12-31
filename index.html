@@ -1580,6 +1580,7 @@
 
 </style>
 <script src="quiz-bank.js"></script>
+<script src="quiz-data.js?v=1"></script>
 <script src="sister-code.js"></script>
 </head>
 <body>
@@ -5091,7 +5092,7 @@ function qzExcluded(){
 function initQuiz() {
   var ex = qzExcluded(), types = window.MM_QUIZ_TYPES || {}, bank = window.MM_QUIZ_BANK || [];
   var open = Object.keys(types).filter(function(k){ return ex.indexOf(types[k]) === -1; });
-  quizState.open = open; quizState.current = 0; quizState.answers = []; quizState.scores = {};
+  quizState.open = open; quizState.current = 0; quizState.answers = []; quizState.words = []; quizState.scores = {};
   quizState.questions = bank.map(function(q){
     return { tag: q.tag, q: q.q, hint: q.hint, opts: q.opts.filter(function(o){ return o.k === 'N' || open.indexOf(o.k) !== -1; }) };
   });
@@ -5112,11 +5113,13 @@ function renderQuizQuestion() {
   document.getElementById('qzBar').style.width = Math.round(((i + 1) / n) * 100) + '%';
   document.getElementById('quizText').textContent = q.q;
   document.getElementById('quizHint').textContent = q.hint || '';
-  var marks = ['i','ii','iii','iv','v'];
+  var marks = ['i','ii','iii','iv','v','vi'];
   document.getElementById('quizOptions').innerHTML = q.opts.map(function(o, idx){
     var on = quizState.answers[i] === idx ? ' selected' : '';
     return '<button class="quiz-option qz-opt' + on + '" style="--d:' + (idx * 70) + 'ms" onclick="quizSelect(this,' + idx + ')"><em>' + marks[idx] + '</em><span><b>' + sisEsc(o.t) + '</b><small>' + sisEsc(o.s) + '</small></span></button>';
-  }).join('');
+  }).join('') + '<button class="quiz-option qz-opt' + (quizState.answers[i] === 'other' ? ' selected' : '') + '" style="--d:' + (q.opts.length * 70) + 'ms" onclick="quizOther(this)"><em>' + marks[q.opts.length] + '</em><span><b>' + MMQ.other + '</b><small>' + MMQ.tell + '</small></span></button><div id="qzOther"></div>';
+  if (quizState.answers[i] === 'other') quizOther(null);
+  var nt = document.getElementById('quizBody').querySelector('.mmq-note'); if (nt) nt.remove(); if (!i) MMQ.note(document.getElementById('quizBody'));
   var m = ''; for (var k = i; k >= 0; k--) if (QZ_MSGS[k]) { m = QZ_MSGS[k]; break; }
   document.getElementById('quizProg').textContent = m;
   document.getElementById('qzBackLbl').textContent = i ? 'Back' : 'Sanctuary';
@@ -5126,7 +5129,20 @@ function qzBack(){
   if (document.getElementById('quizBody').style.display !== 'none' && quizState.current > 0) { quizState.current--; renderQuizQuestion(); return; }
   navigate('rituals');
 }
+/* "Other": she writes her own answer and moves on when she is ready */
+function quizOther(btn) {
+  clearTimeout(quizState._t);
+  var i = quizState.current, box = document.getElementById('qzOther');
+  if (btn) { document.querySelectorAll('#quizOptions .quiz-option').forEach(function(b){ b.classList.remove('selected'); }); btn.classList.add('selected'); }
+  quizState.answers[i] = 'other'; if (box.firstChild) return;
+  var ta = MMQ.textarea('qzWords', quizState.words[i]), go = document.createElement('button');
+  go.className = 'qz-cta'; go.style.cssText = 'margin-top:12px;width:100%'; go.textContent = window.MM_LANG === 'es' ? 'Continuar' : 'Continue'; go.disabled = !ta.value.trim(); go.style.opacity = go.disabled ? .45 : 1;
+  ta.oninput = function(){ quizState.words[i] = ta.value; go.disabled = !ta.value.trim(); go.style.opacity = go.disabled ? .45 : 1; };
+  go.onclick = function(){ quizState.current++; if (quizState.current < quizState.questions.length) renderQuizQuestion(); else calculateQuizResult(); };
+  box.appendChild(ta); box.appendChild(go); if (btn) ta.focus();
+}
 function quizSelect(btn, idx) {
+  document.getElementById('qzOther').innerHTML = '';
   document.querySelectorAll('#quizOptions .quiz-option').forEach(function(b){ b.classList.remove('selected'); });
   btn.classList.add('selected');
   quizState.answers[quizState.current] = idx;
@@ -5146,7 +5162,11 @@ function calculateQuizResult() {
   var best = order[0], bestScore = -1;
   order.forEach(function(k){ var v = (k === 'C' && !sc.C) ? -0.5 : sc[k] + bonus; if (v > bestScore) { bestScore = v; best = k; } });
   quizState.scores = sc;
+  var items = quizState.questions.map(function(q, i){ var a = quizState.answers[i], o = q.opts[a]; return { k: 'n' + (i + 1), q: q.q, c: [o ? o.k : 'other'], a: [o ? o.t : 'Other'], o: a === 'other' ? (quizState.words[i] || '') : '' }; });
+  MMQ.send('next-ritual', items, types[best]);
   qzShowResult(types[best], false);
+  var old = document.querySelector('#quizResult .mmq-care'); if (old) old.remove();
+  if (MMQ.care(items.map(function(x){ return x.o; }).join('\n'))) document.getElementById('quizResultDesc').insertAdjacentHTML('beforebegin', MMQ.careHTML());
 }
 function qzShowResult(slug, direct) {
   document.getElementById('quizBody').style.display = 'none';

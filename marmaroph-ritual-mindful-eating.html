@@ -764,6 +764,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .rh-top{height:47px}
 </style>
 <script src="support.js?v=4" data-bottom="18px" data-side="left" defer></script>
+<script src="quiz-data.js?v=1"></script>
 </head>
 <body>
 <div id="splashLoader"><div class="sl-bg"></div><div class="sl-veil"></div><div class="sl-inner"><div class="splash-brand">Marmaroph</div><div class="splash-sub">Mindful Eating Ritual</div><div class="splash-ring"></div></div></div>
@@ -4882,7 +4883,13 @@ function renderMonthCal(titleId,bodyId){
 
 /* ================= diagnostic questionnaire ================= */
 var _diagAnswers={};
-function diagPick(qNum,btn,val){
+/* "Other" with her own words; it counts as a middle answer in the score */
+document.addEventListener('DOMContentLoaded',function(){if(!window.MMQ)return;for(var n=1;n<=6;n++)(function(q){var f=document.querySelector('#diagQ'+q+' .diag-opt');if(!f)return;var box=f.parentNode,b=document.createElement('button');b.type='button';b.className='diag-opt';b.textContent=MMQ.other+': '+MMQ.tell.toLowerCase();box.appendChild(b);
+  var t=MMQ.textarea('diagTx'+q);t.style.display='none';box.appendChild(t);b.onclick=function(){t.style.display='block';box.querySelectorAll('.diag-opt').forEach(function(x){x.classList.remove('selected')});b.classList.add('selected');t.focus()};t.onchange=function(){if(t.value.trim()&&b.classList.contains('selected'))diagPick(q,b,'other')}})(n);
+  MMQ.note(document.getElementById('diagQ1'))});
+function diagSave(focus){if(!window.MMQ)return;var it=[];for(var q=1;q<=6;q++){var el=document.getElementById('diagQ'+q),s=el&&el.querySelector('.diag-opt.selected');if(!s)continue;var h=el.querySelector('p'),t=document.getElementById('diagTx'+q);it.push({k:'q'+q,q:h?h.textContent.replace(/^\d+\.\s*/,''):'Question '+q,c:[_diagAnswers[q]],a:[s.textContent],o:_diagAnswers[q]==='other'&&t?t.value.trim():''})}
+  MMQ.send('mindful-eating',it,focus);var r=document.getElementById('diagResult');if(MMQ.care(it.map(function(i){return i.o}).join('\n')))r.insertAdjacentHTML('afterbegin',MMQ.careHTML())}
+function diagPick(qNum,btn,val){var tx=document.getElementById('diagTx'+qNum);if(tx)tx.style.display=val==='other'?'block':'none';
   btn.parentNode.querySelectorAll('.diag-opt').forEach(function(b){b.classList.remove('selected')});
   btn.classList.add('selected');
   _diagAnswers[qNum]=val;
@@ -4911,6 +4918,7 @@ function showDiagResult(){
   else if(a[5]==='mixed')score+=1;
   if(a[6]==='no_idea'||a[6]==='low')score+=2;
   else if(a[6]==='some')score+=1;
+  for(var on=1;on<=6;on++)if(a[on]==='other')score+=1;
   var res=document.getElementById('diagResult');
   var title,body,focus;
   if(score>=9){
@@ -4929,6 +4937,7 @@ function showDiagResult(){
   state.diagScore=score;state.diagFocus=focus;store(KEY,state);
   res.style.display='block';
   res.innerHTML='<div class="diag-result"><h4>'+title+'</h4><p>'+body+'</p><p style="margin-top:10px;font-size:11px;color:var(--gold);font-weight:600">Your ritual focus: '+focus+'</p></div>';
+  diagSave(focus);
   res.scrollIntoView({behavior:'smooth',block:'center'});
   document.getElementById('monthPicker').style.display='block';
   checkBeginGate();
@@ -5040,9 +5049,9 @@ var INTENTIONS=[
 "My table is a relationship. tonight it is shared with someone I love.",
 "This table is mine now. and I keep the one practice that changed everything."
 ];
-var qIdx=0,qScores={};
+var qIdx=0,qScores={},qItems=[];
 function startQuiz(){
-  qIdx=0;qScores={grounding:0,movement:0,connection:0,nourish:0,purpose:0};
+  qItems=[];qIdx=0;qScores={grounding:0,movement:0,connection:0,nourish:0,purpose:0};
   document.getElementById('quizBody').style.display='block';
   document.getElementById('quizResult').style.display='none';
   go('s-quiz');renderQuiz();
@@ -5053,12 +5062,17 @@ function renderQuiz(){
   var opts=document.getElementById('quizOpts');opts.innerHTML='';
   q.a.forEach(function(pair){
     var b=document.createElement('button');b.className='quiz-opt';b.textContent=pair[0];
-    b.onclick=function(){qScores[pair[1]]++;qIdx++;if(qIdx<QUIZ.length)renderQuiz();else quizDone()};
+    b.onclick=function(){qScores[pair[1]]++;qNext(q,'a'+q.a.indexOf(pair),pair[0],'')};
     opts.appendChild(b);
   });
+  if(window.MMQ){var ob=document.createElement('button');ob.className='quiz-opt';ob.textContent=MMQ.other+': '+MMQ.tell.toLowerCase();opts.appendChild(ob);
+    ob.onclick=function(){if(document.getElementById('qOwn'))return;var t=MMQ.textarea('qOwn'),g=document.createElement('button');g.className='btn btn-primary';g.style.cssText='width:100%;margin-top:10px;opacity:.5';g.textContent='Continue';g.disabled=true;t.oninput=function(){g.disabled=!t.value.trim();g.style.opacity=g.disabled?.5:1};g.onclick=function(){qNext(q,'other',MMQ.other,t.value.trim())};opts.appendChild(t);opts.appendChild(g);t.focus()};
+    if(!qIdx)MMQ.note(opts)}
   document.getElementById('quizProg').textContent=(qIdx+1)+' of '+QUIZ.length;
 }
+function qNext(q,code,label,own){qItems.push({k:'e'+(qIdx+1),q:q.q,c:[code],a:[label],o:own});qIdx++;if(qIdx<QUIZ.length)renderQuiz();else quizDone()}
 function quizDone(){
+  if(window.MMQ){MMQ.send('mindful-eating-end',qItems,NEXT_RITUAL.name);var qr=document.getElementById('quizResult'),qc=qr.querySelector('.mmq-care');if(qc)qc.remove();if(MMQ.care(qItems.map(function(i){return i.o}).join('\n')))qr.insertAdjacentHTML('afterbegin',MMQ.careHTML())}
   var r=NEXT_RITUAL;
   document.getElementById('qrName').textContent=r.name;
   document.getElementById('qrDesc').textContent=r.desc;

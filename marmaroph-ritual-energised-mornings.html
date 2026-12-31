@@ -436,6 +436,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
 .rh-rule{display:flex;align-items:center;justify-content:center;margin:16px 0;font-size:12px;color:var(--gold-soft);letter-spacing:4px}
 </style>
 <script src="support.js?v=4" data-bottom="18px" data-side="left" defer></script>
+<script src="quiz-data.js?v=1"></script>
 </head>
 <body>
 
@@ -2577,12 +2578,17 @@ function diagPick(el){
   var q=el.closest('.diag-opts').dataset.q;
   el.closest('.diag-opts').querySelectorAll('.diag-opt').forEach(function(b){b.classList.remove('sel')});
   el.classList.add('sel');
-  diagScores[q]=parseInt(el.dataset.v);
+  diagScores[q]=parseInt(el.dataset.v);var tx=document.getElementById('diagTx_'+q);if(tx){tx.style.display=el.dataset.o?'block':'none';if(el.dataset.o)tx.focus()}
   sndCheck();
 }
+/* "Other" with her own words; it counts as a middle answer. Question 7 already has "I do not know". */
+document.addEventListener('DOMContentLoaded',function(){if(!window.MMQ)return;document.querySelectorAll('.diag-opts').forEach(function(box){var q=box.dataset.q;if(q==='q7')return;var b=document.createElement('button');b.className='diag-opt';b.dataset.v='1';b.dataset.o='1';b.textContent=MMQ.other+': '+MMQ.tell.toLowerCase();var t=MMQ.textarea('diagTx_'+q);t.style.display='none';t.style.color='#fff';b.onclick=function(){diagPick(b)};box.appendChild(b);box.appendChild(t)});MMQ.note(document.getElementById('diagWrap'))});
+function diagSave(tier){if(!window.MMQ)return;var it=[];document.querySelectorAll('.diag-opts').forEach(function(box){var q=box.dataset.q,s=box.querySelector('.diag-opt.sel');if(!s)return;var t=document.getElementById('diagTx_'+q);it.push({k:q,q:box.parentNode.querySelector('.diag-label').textContent.replace(/^\d+\.\s*/,''),c:[s.dataset.o?'other':'v'+s.dataset.v],a:[s.dataset.o?MMQ.other:s.textContent],o:s.dataset.o&&t?t.value.trim():''})});
+  MMQ.send('energised-mornings',it,tier);var r=document.getElementById('diagResult'),old=r.querySelector('.mmq-care');if(old)old.remove();if(MMQ.care(it.map(function(i){return i.o}).join('\n')))r.insertAdjacentHTML('afterbegin',MMQ.careHTML())}
 function showDiagResult(){
   var keys=['q1','q2','q3','q4','q5','q6','q7'];
   for(var k of keys){if(diagScores[k]===undefined){alert('Please answer all 7 questions.');return;}}
+  for(var o of keys){var ot=document.getElementById('diagTx_'+o);if(ot&&ot.style.display==='block'&&!ot.value.trim()){ot.focus();ot.scrollIntoView({behavior:'smooth',block:'center'});return;}}
   var total=keys.reduce(function(s,k){return s+diagScores[k]},0);
   state.diagScore=total;
   state.diagTier=total<=7?'reset':total<=14?'rhythm':'refine';
@@ -2607,6 +2613,7 @@ function showDiagResult(){
   document.getElementById('drScore').textContent=total+'/21';
   document.getElementById('drLabel').textContent=label;
   document.getElementById('drBody').textContent=body;
+  diagSave(state.diagTier);
   var r=document.getElementById('diagResult');
   r.classList.add('show');
   r.scrollIntoView({behavior:'smooth',block:'start'});

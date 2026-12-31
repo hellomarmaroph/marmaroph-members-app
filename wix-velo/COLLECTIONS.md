@@ -190,6 +190,7 @@ kind = "sister_invite", code, referrerEmail, friendEmail, friendSubscriptionId, 
 - One promotion code per member, `MARMA-XXXXXX` = sister-code.js formula on her subscription email,
   metadata owner_email / owner_customer. New members get theirs from the webhook (onCheckoutCompleted).
 
-## RitualInsights
-Anonymous opening-quiz answers, saved only when she chooses to share them (`backend/ritual-insights.js`).
-All permissions Admin only, reading included. Fields, all text: `ritual`, `lang`, `day`, `age`, `ch`, `pil`, `gap`, `wait`, `worth`, `know`, `last`, `other_pil`, `other_gap`, `other_wait`, `other_worth`.
+## QuizAnswers
+Anonymous answers from every quiz except the couples' ones (`backend/quiz-answers.js`). One row per woman per quiz.
+All permissions Admin only, reading included.
+Fields: `quiz` (public, next-ritual, im-enough, quiet-abundance, mindful-eating, mindful-eating-end, energised-mornings), `day`, `lang`, `again` (Boolean, she had answered this quiz before on this phone), `result`, `otherWords` (what she wrote under Other), `answers` (readable), `codes` (JSON, for counting). All text except `again`.
