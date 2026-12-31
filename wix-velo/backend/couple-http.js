@@ -162,7 +162,8 @@ export async function post_coupleSync(request) {
     st[role] = rbMerge(prev, incoming, 0, 1);
     item.state = st;
     // A name chosen on purpose (nameAt) is never overwritten by an older phone still holding the old name
-    const locked = item.nameAt && item.nameAt[role] && item.nameAt[role] > (Number(side.nameAt) || 0);
+    // Once a name was chosen on purpose, only a newer choice (coupleName) changes it; phones just echo it
+    const locked = !!(item.nameAt && item.nameAt[role] && item.nameAt[role] >= (Number(side.nameAt) || 0));
     if (!locked && role === 'a' && side.name) item.ownerName = clean(side.name, 30);
     if (!locked && role === 'b' && side.name) item.partnerName = clean(side.name, 30);
     await wixData.update(CL, item, Q);
