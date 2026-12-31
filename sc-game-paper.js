@@ -40,7 +40,7 @@ function checkJoined() {
       try {
         var na = j.nameAt || {}, r = j.role || c.role, o = r === 'a' ? 'b' : 'a';
         var mine = r === 'a' ? j.ownerName : j.partnerName, theirs = r === 'a' ? j.partnerName : j.ownerName, ch = false;
-        if (na[r] && na[r] > (+localStorage.getItem('sc_name_at') || 0) && mine) { G.a = mine; c.myName = mine; localStorage.setItem('sc_couple', JSON.stringify(c)); localStorage.setItem('sc_name_at', String(na[r])); ch = true; }
+        if (na[r] && mine && (G.a !== mine || na[r] > (+localStorage.getItem('sc_name_at') || 0))) { G.a = mine; c.myName = mine; localStorage.setItem('sc_couple', JSON.stringify(c)); localStorage.setItem('sc_name_at', String(na[r])); ch = true; }
         if (na[o] && theirs && G.b !== theirs) { G.b = theirs; ch = true; }
         if (ch) save();
       } catch (e) {}
