@@ -5572,7 +5572,7 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
   function moonSource(k,m){ if(m==='Sisters') return 'your Ritual Sister and the gatherings'; var r=RIT.filter(function(r){return r.p===k&&r.moons.indexOf(m)!==-1;})[0]; return r?r.name:null; }
   function pillarFill(k){ var ms=PMOONS[k]; if(!ms) return 0; var t=0; ms.forEach(function(m){ t+=moonValue(k,m); }); return t/ms.length; }
   function pillarLevel(k){ var ms=PMOONS[k]; var n=ms.filter(function(m){ return moonValue(k,m)>=0.5; }).length; return LEVELS[n]; }
-  var ACTIVE = ['quiet-abundance','mindful-eating','energised-mornings','sacred-connection'];
+  var ACTIVE = ['quiet-abundance','mindful-eating','energised-mornings','sacred-connection','im-enough'];
   var PICK = {purpose:'im-enough', nourish:'mindful-eating', move:'energised-mornings', prosper:'quiet-abundance', connect:'sacred-connection'};
 
   var S = { current:'', completed:[], pct:0, day:0 };
