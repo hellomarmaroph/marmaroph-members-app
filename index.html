@@ -3031,8 +3031,22 @@ function mmPartnerSaveName(go){
   } catch(e) {}
   if (x.code) fetch(API + '/coupleName', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ code: x.code, token: x.token, name: n }) })
     .then(function(r){ return r.json(); }).then(function(j){ if (j && j.nameAt) try { localStorage.setItem('sc_name_at', String(j.nameAt)); } catch(e) {} }).catch(function(){});
+  /* The account gets the real name too (not the one taken from the email), so every screen greets them by it */
+  try {
+    if (memberData && memberData.memberId && mmLooksLikeEmailName(memberData.firstName, memberData.loginEmail)) {
+      memberData.firstName = n;
+      try { var mm = JSON.parse(localStorage.getItem('marmaroph_member') || 'null'); if (mm) { mm.firstName = n; localStorage.setItem('marmaroph_member', JSON.stringify(mm)); } } catch(e) {}
+      try { var pf = document.getElementById('profileFirst'); if (pf) pf.value = n; var hn = document.getElementById('hvName'); if (hn) hn.textContent = memberData.nickname || n; } catch(e) {}
+      fetch(API + '/updateProfile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ memberId: memberData.memberId, firstName: n, lastName: memberData.lastName || '', phone: memberData.phone || '' }) }).catch(function(){});
+    }
+  } catch(e) {}
   var w = document.getElementById('mmPartnerWelcome'); if (w) w.remove();
   if (go) selectRitual('sacred-connection');
+}
+/* A first name that is really the start of the email (sa2nelson), empty, or has digits */
+function mmLooksLikeEmailName(first, email){
+  first = String(first || '').trim(); var local = String(email || '').split('@')[0].toLowerCase();
+  return !first || first === 'Me' || /[0-9@_.]/.test(first) || (local && first.toLowerCase() === local);
 }
 function mmPartnerWelcome(owner, link){
   window._mmPw = link || {};
@@ -3070,6 +3084,10 @@ function mmCheckPartnerAccount(){
         .then(function(r){ return r.json(); }).then(function(j){ var sd = (j.mine && j.mine.startDate) || (j.partner && j.partner.startDate);
           if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd)) { try { localStorage.setItem('sc_sd', sd); } catch(e) {} mmHomeRefresh(); } }).catch(function(){});
       mmHomeRefresh();
+    }
+    if (d && d.found && d.joined && mmLooksLikeEmailName(d.role === 'b' ? d.partnerName : d.ownerName, memberData.loginEmail) && !sessionStorage.getItem('mm_name_ask')) {
+      try { sessionStorage.setItem('mm_name_ask', '1'); } catch(e) {}
+      setTimeout(function(){ mmPartnerWelcome(d.role === 'b' ? d.ownerName : d.partnerName, { code: d.code, token: d.token, me: '' }); }, 900);
     }
     if (d && d.found && d.role === 'b') {
       try { localStorage.setItem('mm_partner_access', JSON.stringify({ code: d.code, slug: 'sacred-connection' })); } catch(e) {}
