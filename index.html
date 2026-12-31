@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="ritual-backup.js?v=1" data-noreload data-ritual="quiet-abundance" data-keys="^(qa_[a-z0-9_]+|ql_v2)$" data-skip="qa_bph,qa_space_before,qa_space_after_day,qa_space_after_night,qa_inc,qa_ex"></script>
+<script src="ritual-backup.js?v=1" data-noreload data-ritual="energised-mornings" data-keys="^(em_[a-z0-9_]+|marmaroph_(morning_energy|em_routine|em_sanctuary_result|ritual_complete_em|focus_mode))$" data-skip="marmaroph_sanctuary_photo"></script>
+<script src="ritual-backup.js?v=1" data-noreload data-ritual="mindful-eating" data-keys="^marmaroph_(mindful_eating|reflection|habits|food_drugs|checkins_dismissed|member_months|feedback|(sugar|alcohol|caffeine|upf)_(log|baseline))$" data-skip=""></script>
+<script src="ritual-backup.js?v=1" data-noreload data-ritual="im-enough" data-keys="^ie_[a-z0-9_]+$" data-skip="ie_bph,ie_space_before,ie_space_after_day,ie_space_after_night,ie_space_usage"></script>
+<script>/* Answers saved on the account arrive on a new device: refresh the dashboard once */
+(function(){var L=window.RBKS||[];Promise.all(L).then(function(r){if(r.some(Boolean)){try{if(!sessionStorage.getItem('rbk_index_reload')){sessionStorage.setItem('rbk_index_reload','1');location.reload();}}catch(e){}}});})();</script>
 <script src="i18n/es-app.js"></script>
 <script src="i18n.js"></script>
 <script src="install.js?v=4"></script>
