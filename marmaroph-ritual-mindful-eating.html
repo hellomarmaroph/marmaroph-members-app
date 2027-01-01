@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+<script src="guard.js?v=1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Mindful Eating Ritual — The Sanctuary Club</title>
@@ -5446,7 +5448,7 @@ function loadBuddyHomeCard(){
       _buddyPair=d.pair;
       var buddy=d.buddyProfile||{};
       var avatar=document.getElementById('buddyAvatar');
-      if(avatar&&buddy.photo){avatar.innerHTML='<img src="'+buddy.photo+'" style="width:100%;height:100%;object-fit:cover">';}
+      if(avatar&&buddy.photo){avatar.innerHTML='<img src="'+mmEsc(buddy.photo)+'" style="width:100%;height:100%;object-fit:cover">';}
       var n=document.getElementById('buddyNameHome');if(n)n.textContent=buddy.displayName||'Your Buddy';
       var s=document.getElementById('buddyStatusHome');if(s)s.textContent=(buddy.city||'')+((buddy.city&&buddy.country)?' · ':'')+('Day '+(d.buddyProgress||0)+' / 30');
     }
@@ -5555,7 +5557,7 @@ function renderBuddyHub(){
   var ill=document.getElementById('hubBuddiesIllustration');
   if(ill&&!ill.src.match(/data:/))ill.src=BUDDY_ILLUSTRATION;
   var myAv=document.getElementById('hubMyAvatar');
-  if(myAv&&state.buddyProfile&&state.buddyProfile.photo)myAv.innerHTML='<img src="'+state.buddyProfile.photo+'" style="width:100%;height:100%;object-fit:cover">';
+  if(myAv&&state.buddyProfile&&state.buddyProfile.photo)myAv.innerHTML='<img src="'+mmEsc(state.buddyProfile.photo)+'" style="width:100%;height:100%;object-fit:cover">';
   else if(myAv&&state.buddyProfile&&state.buddyProfile.name)myAv.innerHTML='<span style="font-size:22px;color:rgba(201,149,107,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+state.buddyProfile.name.charAt(0).toUpperCase()+'</span>';
   var myName=state.buddyProfile&&state.buddyProfile.name?state.buddyProfile.name:'you';
 
@@ -5566,10 +5568,10 @@ function renderBuddyHub(){
     _buddyProfile=buddy;
 
     var av=document.getElementById('hubBuddyAvatar');
-    if(av&&buddy.photo)av.innerHTML='<img src="'+buddy.photo+'" style="width:100%;height:100%;object-fit:cover">';
-    else if(av&&buddy.displayName)av.innerHTML='<span style="font-size:22px;color:rgba(201,149,107,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+buddy.displayName.charAt(0).toUpperCase()+'</span>';
+    if(av&&buddy.photo)av.innerHTML='<img src="'+mmEsc(buddy.photo)+'" style="width:100%;height:100%;object-fit:cover">';
+    else if(av&&buddy.displayName)av.innerHTML='<span style="font-size:22px;color:rgba(201,149,107,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+mmEsc(buddy.displayName.charAt(0).toUpperCase())+'</span>';
     var wm=document.getElementById('hubWelcomeMsg');if(wm)wm.innerHTML='Welcome back, <em>'+myName+'</em>';
-    var sub=document.getElementById('hubBuddySubtext');if(sub)sub.innerHTML='Your ritual buddy <strong>'+(buddy.displayName||'your sister')+'</strong> is here to grow in your Journey';
+    var sub=document.getElementById('hubBuddySubtext');if(sub)sub.innerHTML='Your ritual buddy <strong>'+mmEsc(buddy.displayName||'your sister')+'</strong> is here to grow in your Journey';
     var loc=document.getElementById('hubBuddyLocation');if(loc)loc.textContent=(buddy.city||'')+((buddy.city&&buddy.country)?' · ':'')+(buddy.country||'');
     var bio=document.getElementById('hubBuddyBio');if(bio)bio.textContent=buddy.bio||'';
 
@@ -5694,7 +5696,7 @@ function sendMotivation(){
 
 function startBuddyVideoCall(){
   if(!_buddyPair){showToast('No buddy paired yet');return;}
-  var roomId='marmaroph-'+_buddyPair._id.slice(-8);
+  var roomId='marmaroph-'+_buddyPair._id.replace(/[^A-Za-z0-9]/g,'');
   window.open('https://meet.jit.si/'+roomId,'_blank');
 }
 

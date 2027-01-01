@@ -103,7 +103,7 @@ function csvHoldings(text){var L=text.split(/\r?\n/).filter(Boolean);if(L.length
     vi=hd.findIndex(function(h){return /market value|value|current value|balance|amount|total/.test(h)});if(vi<0)return [];
   return L.slice(1).map(function(l){var c=l.split(sep).map(function(x){return x.replace(/"/g,'').trim()});var n=(c[ni]||'')+(si>-1&&c[si]?' ('+c[si]+')':'');var v=parseFloat(String(c[vi]||'').replace(/[^\d.\-]/g,''));
     return n&&v>0&&!/total/i.test(n)?{name:n.slice(0,40),value:v,type:guessType(n)}:null}).filter(Boolean)}
-function pdfRows(file){return new Promise(function(res){if(typeof pdfjsLib==='undefined')return res([]);try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
+function pdfRows(file){return new Promise(function(res){if(typeof pdfjsLib==='undefined')return res([]);try{pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs'}catch(e){}
   var rd=new FileReader();rd.onload=function(e){pdfjsLib.getDocument({data:new Uint8Array(e.target.result)}).promise.then(function(pdf){var rows=[],i=0;
     (function nx(){i++;if(i>pdf.numPages)return res(rows);pdf.getPage(i).then(function(p){return p.getTextContent()}).then(function(tc){var R=[];tc.items.forEach(function(it){var s=(it.str||'').trim();if(!s)return;var y=it.transform[5],r=R.filter(function(q){return Math.abs(q.y-y)<=2.5})[0];if(!r){r={y:y,t:[]};R.push(r)}r.t.push({s:s,x:it.transform[4]})});
       R.sort(function(a,b){return b.y-a.y}).forEach(function(r){r.t.sort(function(a,b){return a.x-b.x});rows.push(r)});nx()}).catch(function(){nx()})})()}).catch(function(){res([])})};rd.readAsArrayBuffer(file)})}

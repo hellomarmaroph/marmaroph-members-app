@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+<script src="guard.js?v=1"></script>
 <meta charset="UTF-8">
 <script src="ie-backup.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1784,7 +1786,7 @@ function tgNoAnswer(declined){TG.mode='alone';tgSend({k:'solo'});var b=document.
   setTimeout(function(){if(document.getElementById('s-together').classList.contains('active'))goStep(1)},3200)}
 
 /* together: same start moment, optional video call, her steps in a small pill */
-function tgRoom(){var d=new Date();return 'https://meet.jit.si/Marmaroph-ImEnough-'+String(TG.pair&&TG.pair._id||'sisters').replace(/[^A-Za-z0-9]/g,'').slice(0,16)+'-'+d.getFullYear()+(d.getMonth()+1)+d.getDate()}
+function tgRoom(){var d=new Date();return 'https://meet.jit.si/Marmaroph-ImEnough-'+String(TG.pair&&TG.pair._id||'sisters').replace(/[^A-Za-z0-9]/g,'')+'-'+d.getFullYear()+(d.getMonth()+1)+d.getDate()}
 function tgTogether(start){TG.mode='together';TG.call=null;chime(true);var b=document.getElementById('tgBody');
   b.innerHTML='<div class="tg-wait"><div class="tg-avs"><div class="tg-av">'+tgAv(null,true)+'</div><div class="tg-av">'+tgAv(TG.buddy)+'</div></div><div class="tg-ring">'+tgName()+' is here \u2726</div><div class="tg-wt">You begin together in</div><div class="tg-cd" id="tgCd">10</div>'+
     '<div class="tg-ws">Breathe. In a moment you both open Space at the same time.</div><button class="btn btn-ghost" style="width:100%" onclick="tgVideo()">&#127909; Add a video call</button></div>';
@@ -2109,7 +2111,7 @@ function loadBuddyHomeCard(){
     if(d&&d.pair){
       _buddyPair=d.pair;var buddy=d.buddyProfile||{};
       var avatar=document.getElementById('buddyAvatar');
-      if(avatar&&buddy.photo){avatar.innerHTML='<img src="'+buddy.photo+'" style="width:100%;height:100%;object-fit:cover">';}
+      if(avatar&&buddy.photo){avatar.innerHTML='<img src="'+mmEsc(buddy.photo)+'" style="width:100%;height:100%;object-fit:cover">';}
       var n=document.getElementById('buddyNameHome');if(n)n.textContent=buddy.displayName||'Your Ritual Sister';
       var s=document.getElementById('buddyStatusHome');if(s)s.textContent=(buddy.city||'')+((buddy.city&&buddy.country)?' \u00b7 ':'')+('Day '+(d.buddyProgress||0)+' / 30');
     }
@@ -2201,17 +2203,17 @@ function saveBuddyProfile(){
 function renderBuddyHub(){
   var mid=getMemberId();if(!mid){renderBuddyHubOffline();return;}
   var myAv=document.getElementById('hubMyAvatar');
-  if(myAv&&S.buddyProfile&&S.buddyProfile.photo)myAv.innerHTML='<img src="'+S.buddyProfile.photo+'" style="width:100%;height:100%;object-fit:cover">';
+  if(myAv&&S.buddyProfile&&S.buddyProfile.photo)myAv.innerHTML='<img src="'+mmEsc(S.buddyProfile.photo)+'" style="width:100%;height:100%;object-fit:cover">';
   else if(myAv&&S.buddyProfile&&S.buddyProfile.displayName)myAv.innerHTML='<span style="font-size:22px;color:rgba(226,160,214,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+S.buddyProfile.displayName.charAt(0).toUpperCase()+'</span>';
   var myName=S.buddyProfile&&S.buddyProfile.displayName?S.buddyProfile.displayName:'you';
   fetch(BUDDY_API+'/buddyPair?memberId='+mid+'&ritualId='+BUDDY_RITUAL).then(function(r){return r.json()}).then(function(d){
     if(!d||!d.pair){renderBuddyHubWaiting(myName);return;}
     _buddyPair=d.pair;var buddy=d.buddyProfile||{};_buddyProfile=buddy;
     var av=document.getElementById('hubBuddyAvatar');
-    if(av&&buddy.photo)av.innerHTML='<img src="'+buddy.photo+'" style="width:100%;height:100%;object-fit:cover">';
-    else if(av&&buddy.displayName)av.innerHTML='<span style="font-size:22px;color:rgba(226,160,214,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+buddy.displayName.charAt(0).toUpperCase()+'</span>';
+    if(av&&buddy.photo)av.innerHTML='<img src="'+mmEsc(buddy.photo)+'" style="width:100%;height:100%;object-fit:cover">';
+    else if(av&&buddy.displayName)av.innerHTML='<span style="font-size:22px;color:rgba(226,160,214,.8);font-family:Cormorant Garamond,serif;font-weight:600">'+mmEsc(buddy.displayName.charAt(0).toUpperCase())+'</span>';
     var wm=document.getElementById('hubWelcomeMsg');if(wm)wm.innerHTML='Welcome back, <em>'+myName+'</em>';
-    var sub=document.getElementById('hubBuddySubtext');if(sub)sub.innerHTML='Your Ritual Sister <strong>'+(buddy.displayName||'your sister')+'</strong> is here';
+    var sub=document.getElementById('hubBuddySubtext');if(sub)sub.innerHTML='Your Ritual Sister <strong>'+mmEsc(buddy.displayName||'your sister')+'</strong> is here';
     var loc=document.getElementById('hubBuddyLocation');if(loc)loc.textContent=(buddy.city||'')+((buddy.city&&buddy.country)?' \u00b7 ':'')+(buddy.country||'');
     var bio2=document.getElementById('hubBuddyBio');if(bio2)bio2.textContent=buddy.bio||'';
     if(buddy.interestTags&&buddy.interestTags.length){
@@ -2284,7 +2286,7 @@ function sendMotivation(){
 }
 function startBuddyVideoCall(){
   if(!_buddyPair){showToast('No sister matched yet');return;}
-  window.open('https://meet.jit.si/marmaroph-'+_buddyPair._id.slice(-8),'_blank');
+  window.open('https://meet.jit.si/marmaroph-'+_buddyPair._id.replace(/[^A-Za-z0-9]/g,''),'_blank');
 }
 function loadBuddyBadges(buddyMemberId){
   if(!buddyMemberId)return;
