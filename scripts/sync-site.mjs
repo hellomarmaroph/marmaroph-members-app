@@ -54,7 +54,8 @@ window.addEventListener("load",function(){setTimeout(check,6000)});if(window.__m
 var w=[],ready=false;window.__mmFast=1;
 window.__mmHold=function(el){if(ready||!el.closest("header"))return false;if(w.indexOf(el)<0)w.push(el);return true};
 function go(){if(ready)return;ready=true;clearInterval(t);w.forEach(function(el){if(el.isConnected)try{el.connectedCallback()}catch(e){}});es()}
-function es(){var h=document.querySelector("header"),L=${JSON.stringify(ES.wix)};if(!h||!/^\\/es(\\/|$)/.test(location.pathname))return;var o=new MutationObserver(run);function run(){o.disconnect();var k=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n;while(n=k.nextNode()){var v=L[n.nodeValue.trim()];if(v)n.nodeValue=v}o.observe(h,{childList:true,subtree:true,characterData:true})}run()}
+function es(){if(!/^\\/es(\\/|$)/.test(location.pathname))return;var h=null,L=${JSON.stringify(ES.wix)},o=new MutationObserver(run);function run(){o.disconnect();var k=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),n;while(n=k.nextNode()){var v=L[n.nodeValue.trim()];if(v)n.nodeValue=v}o.observe(h,{childList:true,subtree:true,characterData:true})}
+function find(){var e=document.querySelector("header");if(e&&e!==h){h=e;run()}}find();setInterval(find,500)} // Wix can replace its whole header
 var n=0,t=setInterval(function(){if(document.querySelector('script[src*="bundler-velo.parastorage.com"]'))setTimeout(go,50);else if(document.readyState==="complete"&&++n>50)go()},200)})();
 `;
 const out = PRE + 'if(!window.__mmSkip)' + src + '\n';
