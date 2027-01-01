@@ -237,6 +237,7 @@
     if (k === 'checkin') return { n: 'Weekly check-in', ic: 'candle', c: '#f3d9a4' };
     return null;
   }
+  window.ntTInfo = function (k) { return tInfo(k); };
   function at7() { var d = new Date(); var m = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 7, 0, 0); if (d.getHours() >= 4) m.setDate(m.getDate() + 1); return m; }
   function bothOf(e) { return !!(e && e.a && e.b); }
   function moodOf(a) { var m = a && String(a.text || '').match(/^\s*([1-5])\s*\/\s*5/); return m ? +m[1] : 0; }

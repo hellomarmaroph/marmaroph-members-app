@@ -632,7 +632,7 @@ function roundDone(){
   document.getElementById('bookNote').value='';document.getElementById('noteMsg').style.display='none';
   drawConst('constSvg2',true);
 }
-function saveNote(){var t=document.getElementById('bookNote').value.trim();if(!t)return;G.book.unshift({d:today(),t:t});save();document.getElementById('noteMsg').style.display='block'}
+function saveNote(){var t=document.getElementById('bookNote').value.trim();if(!t)return;if(!G.book.some(function(b){return b.t===t}))G.book.unshift({d:today(),t:t});save();document.getElementById('noteMsg').style.display='block'}
 function renderBook(){
   var c=document.getElementById('bookList');
   if(!G.book.length){c.innerHTML='<div class="glass"><p class="sub">Your book is empty. After each night, write one thing you learned about each other.</p></div>';return}
@@ -689,6 +689,7 @@ if(G.a&&G.b){nextProfileStep()}else{fillSetup();show('g-setup')}
 <script src="sc-money.js?v=2"></script>
 <script src="sc-map.js?v=1"></script>
 <script src="sc-note.js?v=1"></script>
-<script src="sc-night.js?v=8"></script>
+<script src="sc-night.js?v=9"></script>
+<script src="sc-book.js?v=1"></script>
 </body>
 </html>
