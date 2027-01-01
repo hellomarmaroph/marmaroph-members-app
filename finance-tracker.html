@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+<script src="guard.js?v=1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiet Abundance — The Abundance Plan</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script type="module">import * as P from "./vendor/pdfjs/pdf.min.mjs";window.pdfjsLib=P;</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap');
 :root{
@@ -1593,6 +1595,9 @@ var importedExpenses=[];
 function handleImportFile(input){if(input.files.length)processImportFile(input.files[0])}
 
 function processImportFile(file){
+  mmCheckFile(file,['pdf','text']).then(function(bad){if(bad)setImportStatus(bad,'is-err');else readImportFile(file)});
+}
+function readImportFile(file){
   var ext=file.name.split('.').pop().toLowerCase();
   setImportStatus('Processing '+file.name+'...','');
   if(ext==='csv')parseCsvFile(file);
@@ -1739,7 +1744,7 @@ function guessCategory(desc){
 
 function parsePdfFile(file){
   if(typeof pdfjsLib==='undefined'){setImportStatus('PDF library not loaded. Please try CSV instead.','is-err');return}
-  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs';
   var reader=new FileReader();
   reader.onload=function(e){
     var data=new Uint8Array(e.target.result);
@@ -2385,11 +2390,11 @@ function renderCut(){var el=document.getElementById('cutCard');if(!el||!Q)return
   if(document.getElementById('walletBox'))try{renderWallet()}catch(e){}
 })();
 </script>
-<script src="ql-spending.js?v=5"></script>
+<script src="ql-spending.js?v=6"></script>
 <script src="ql-statements.js?v=6"></script>
-<script src="ql-pdf.js?v=4"></script>
+<script src="ql-pdf.js?v=5"></script>
 <script src="ql-categories.js?v=6"></script>
-<script src="ql-invest.js?v=2"></script>
+<script src="ql-invest.js?v=3"></script>
 <script src="ql-match.js?v=2"></script>
 <script src="ql-fx.js?v=2"></script>
 <script src="ql-focus.js?v=4"></script>

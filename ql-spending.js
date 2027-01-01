@@ -163,7 +163,7 @@ function scanText(txt){txt=txt.replace(/\s+/g,' ');var r={};
   var lim=num(after(txt,/(total )?credit limit/i,40)),owed=num(after(txt,/total (amount|payment) due|total outstanding|statement balance|closing balance|new balance|outstanding balance/i,40))||num(after(txt,/amount due/i,40)),mind=num(after(txt,/minimum (amount|payment)( due)?/i,40));
   if(sd&&sd.d>=1&&sd.d<=31){r.cut=sd.d;r.stDate=sd}if(dd&&dd.d>=1&&dd.d<=31){r.due=dd.d;r.dueDate=dd}if(lim>0)r.limit=lim;if(owed>0)r.owed=owed;if(mind>0)r.min=mind;return (r.cut||r.due||r.limit)?r:null}
 function pdfText(f){return new Promise(function(res){if(!/\.pdf$/i.test(f.name)||typeof pdfjsLib==='undefined')return res('');
-  try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs'}catch(e){}
   var rd=new FileReader();rd.onload=function(e){pdfjsLib.getDocument({data:new Uint8Array(e.target.result)}).promise.then(function(pdf){var out=[],n=Math.min(pdf.numPages,3),i=0;
     (function nx(){i++;if(i>n)return res(out.join(' '));pdf.getPage(i).then(function(p){return p.getTextContent()}).then(function(tc){out.push(tc.items.map(function(x){return x.str}).join(' '));nx()}).catch(function(){res(out.join(' '))})})()}).catch(function(){res('')})};rd.onerror=function(){res('')};rd.readAsArrayBuffer(f)})}
 function readStatements(fs){return Promise.all(fs.map(pdfText)).then(function(ts){var best=null,n=0;ts.forEach(function(t){var r=t&&scanText(t);if(!r)return;n++;var k=r.stDate?r.stDate.y*400+r.stDate.m*32+r.stDate.d:0,bk=best&&best.stDate?best.stDate.y*400+best.stDate.m*32+best.stDate.d:-1;if(!best||k>bk)best=r});if(best)best.n=n;return best})}

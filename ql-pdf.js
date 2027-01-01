@@ -50,7 +50,7 @@ function parse(pages){var L=lines(pages),tx=[],i=0;
   return tx}
 
 function readPdf(file){return new Promise(function(res,rej){if(typeof pdfjsLib==='undefined')return rej(new Error('PDF reader not loaded'));
-  try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}catch(e){}
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdfjs/pdf.worker.min.mjs'}catch(e){}
   var rd=new FileReader();rd.onload=function(e){pdfjsLib.getDocument({data:new Uint8Array(e.target.result)}).promise.then(function(pdf){var pages=[],n=pdf.numPages,i=0;
     (function nx(){i++;if(i>n)return res(pages);pdf.getPage(i).then(function(pg){var vw=pg.getViewport({scale:1}).width;return pg.getTextContent().then(function(tc){pages.push({items:tc.items,w:vw});nx()})}).catch(function(){nx()})})()}).catch(rej)};
   rd.onerror=function(){rej(new Error('Could not open the file'))};rd.readAsArrayBuffer(file)})}

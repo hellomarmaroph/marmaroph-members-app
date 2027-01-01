@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
+<script src="guard.js?v=1"></script>
 <meta charset="UTF-8">
 <script src="ritual-backup.js?v=1" data-noreload data-ritual="quiet-abundance" data-keys="^(qa_[a-z0-9_]+|ql_v2)$" data-skip="qa_bph,qa_space_before,qa_space_after_day,qa_space_after_night,qa_inc,qa_ex"></script>
 <script src="ritual-backup.js?v=1" data-noreload data-ritual="energised-mornings" data-keys="^(em_[a-z0-9_]+|marmaroph_(morning_energy|em_routine|em_sanctuary_result|ritual_complete_em|focus_mode))$" data-skip="marmaroph_sanctuary_photo"></script>
@@ -3286,7 +3288,7 @@ function doAuth() {
   var errEl = document.getElementById('authError');
   var btn = document.getElementById('authBtn');
   if (!email || !password) { errEl.textContent = 'Please enter your email and password.'; return; }
-  if (authMode === 'signup' && password.length < 6) { errEl.textContent = 'Password must be at least 6 characters.'; return; }
+  if (authMode === 'signup' && password.length < 10) { errEl.textContent = 'Password must be at least 10 characters.'; return; }
   if (authMode === 'signup' && (password.length > 100 || /[^\x20-\x7E]/.test(password))) { errEl.textContent = 'Please use only plain letters, numbers and symbols in your password, without accents, ñ or emojis.'; return; }
   btn.disabled = true;
   btn.style.opacity = '0.6';
