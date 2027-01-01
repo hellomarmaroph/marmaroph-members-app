@@ -1265,6 +1265,46 @@
   window.addEventListener('pagehide', dCapture);
   document.addEventListener('visibilitychange', function () { if (document.hidden) dCapture(); });
 
+  /* ── Cards that point to Our map carry what they need right on the card ── */
+  function tipsHTML() {
+    var T = typeOf('b'), E = T && window.ENN && ENN[T.t];
+    var h = '<div class="tt-box"><div class="tt-ey">' + ic('compass', 14, '#b9a3e8') + (E ? esc(G.b) + ' · Type ' + T.t + ' · ' + esc(E.n.replace('The ', '')) + (T.guess ? ' <i>(your guess)</i>' : '') : 'Your partner\'s type') + '</div>';
+    if (E) {
+      h += [['heart', '#e89ab8', 'What ' + esc(G.b) + ' needs', E.need], ['moon', '#e6b98f', 'Under stress', E.stress], ['sparkle', '#9ad0c2', 'The gift', E.gift]].map(function (x, i) {
+        return '<div class="tt-tip" style="--tc:' + x[1] + '"><span class="tt-n">' + (i + 1) + '</span><div><b>' + ic(x[0], 12, x[1]) + x[2] + '</b><p>' + esc(x[3]) + '</p></div></div>';
+      }).join('');
+    } else h += '<p class="tt-none">' + esc(G.b) + ' hasn\'t picked a type yet. Open Our map to add it, then come back to this card.</p>';
+    return h + '<button class="tt-open" onclick="ttMap()">' + ic('compass', 14, '#f3d9a4') + 'Open Our map</button></div>';
+  }
+  window.ttMap = function () {
+    var sh = document.createElement('div'); sh.className = 'tt-sheet';
+    sh.innerHTML = '<div class="tt-in"><button class="tt-x" onclick="this.closest(\'.tt-sheet\').remove()">Back to the card ✕</button><div id="scMapSheet"></div></div>';
+    document.body.appendChild(sh);
+    if (window.SCMAP) { cacheDiag && cacheDiag(); SCMAP.card('scMapSheet', { noMore: 1 }); }
+  };
+  var _rw4 = renderWrite;
+  renderWrite = function () {
+    _rw4();
+    var old = document.getElementById('ttTips'); if (old) old.remove();
+    if (!W || !/type tips|things about your partner's personality type/i.test(W.q || '')) return;
+    var how = document.getElementById('wHow'); if (!how) return;
+    how.insertAdjacentHTML('beforebegin', '<div id="ttTips">' + tipsHTML() + '</div>');
+  };
+  window.renderWrite = renderWrite;
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.tt-box{margin:14px 0 4px;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(185,163,232,.14),rgba(255,255,255,.03));border:1px solid rgba(185,163,232,.35)}' +
+      '.tt-ey{display:flex;align-items:center;gap:7px;font:700 10px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8c9f5;margin-bottom:10px}.tt-ey i{font-style:normal;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.5)}' +
+      '.tt-tip{display:flex;gap:10px;padding:10px;margin-top:8px;border-radius:14px;background:rgba(255,255,255,.05);border-left:3px solid var(--tc);animation:ntUp .4s both}.tt-tip:nth-child(3){animation-delay:.08s}.tt-tip:nth-child(4){animation-delay:.16s}' +
+      '.tt-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#2a0717;font:700 12px/1 Montserrat,sans-serif}' +
+      '.tt-tip b{display:flex;align-items:center;gap:5px;font:600 11px/1.2 Montserrat,sans-serif;color:#fff;margin-bottom:3px}.tt-tip p{margin:0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.78)}' +
+      '.tt-none{font-size:12.5px;color:rgba(255,255,255,.7);margin:0}' +
+      '.tt-open{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:12px;padding:11px;border-radius:99px;border:1px solid rgba(230,185,143,.45);background:rgba(230,185,143,.1);color:#f3d9a4;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.06em;cursor:pointer}' +
+      '.tt-sheet{position:fixed;inset:0;z-index:9000;background:rgba(20,3,12,.86);backdrop-filter:blur(8px);overflow:auto;animation:ntUp .3s both}.tt-in{max-width:520px;margin:0 auto;padding:18px 16px 40px}' +
+      '.tt-x{display:block;margin:0 0 12px auto;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:600 11px/1 Montserrat,sans-serif;cursor:pointer}';
+    document.head.appendChild(st);
+  })();
+
   /* ── Pillow note prompts: a theme to write from, shuffle for another ── */
   var NP = [
     ['Personality', '#e6b98f', 'The trait I love most in you', 'The thing I love most about who you are is '],
