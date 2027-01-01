@@ -978,6 +978,13 @@
   .hv-greet-meta { margin-top: 16px; font-family: var(--fb); font-size: 9.5px; letter-spacing: .3em; text-transform: uppercase; color: var(--tx2); }
   .hv-greet-meta b { color: var(--tl); font-weight: 500; }
   .hv-current-wrap { margin-top: -150px !important; z-index: 3; }
+  .hv-duo { display:flex; align-items:center; justify-content:center; position:relative; }
+  .hv-duo i { font-style:normal; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--fh); font-size:15px; color:#2a0717; background:linear-gradient(135deg,#f3d4a4,#e6b98f); box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  .hv-duo i + b + i { background:linear-gradient(135deg,#f6c4d4,#e89ab8); }
+  .hv-duo b { position:relative; z-index:2; margin:0 1px; font-size:12px; color:#c2416b; animation:hvDuoBeat 1.6s ease-in-out infinite; text-shadow:0 0 6px #fff; }
+  @keyframes hvDuoBeat { 50% { transform:scale(1.35); } }
+  .hv-tog { display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:22px; cursor:pointer; background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(253,236,242,.92)); border:1px solid rgba(194,65,107,.18); box-shadow:0 12px 30px -14px rgba(120,20,60,.35); }
+  .hv-tog > div { flex:1; } .hv-tog-n { font-family:var(--fh); font-size:20px; color:#2a1a1f; } .hv-tog-m { font-size:12px; color:#8a5a68; margin-top:2px; } .hv-tog em { font-style:normal; color:#c2416b; font-size:18px; }
 
   .hv-sec { position: relative; max-width: 520px; margin: 0 auto 44px; padding: 0 22px; animation: hvRise .9s cubic-bezier(.2,.7,.2,1) both; }
   .hv-sec-wide { max-width: 560px; padding: 0; }
@@ -3024,8 +3031,22 @@ function mmPartnerSaveName(go){
   } catch(e) {}
   if (x.code) fetch(API + '/coupleName', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ code: x.code, token: x.token, name: n }) })
     .then(function(r){ return r.json(); }).then(function(j){ if (j && j.nameAt) try { localStorage.setItem('sc_name_at', String(j.nameAt)); } catch(e) {} }).catch(function(){});
+  /* The account gets the real name too (not the one taken from the email), so every screen greets them by it */
+  try {
+    if (memberData && memberData.memberId && mmLooksLikeEmailName(memberData.firstName, memberData.loginEmail)) {
+      memberData.firstName = n;
+      try { var mm = JSON.parse(localStorage.getItem('marmaroph_member') || 'null'); if (mm) { mm.firstName = n; localStorage.setItem('marmaroph_member', JSON.stringify(mm)); } } catch(e) {}
+      try { var pf = document.getElementById('profileFirst'); if (pf) pf.value = n; var hn = document.getElementById('hvName'); if (hn) hn.textContent = memberData.nickname || n; } catch(e) {}
+      fetch(API + '/updateProfile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ memberId: memberData.memberId, firstName: n, lastName: memberData.lastName || '', phone: memberData.phone || '' }) }).catch(function(){});
+    }
+  } catch(e) {}
   var w = document.getElementById('mmPartnerWelcome'); if (w) w.remove();
   if (go) selectRitual('sacred-connection');
+}
+/* A first name that is really the start of the email (sa2nelson), empty, or has digits */
+function mmLooksLikeEmailName(first, email){
+  first = String(first || '').trim(); var local = String(email || '').split('@')[0].toLowerCase();
+  return !first || first === 'Me' || /[0-9@_.]/.test(first) || (local && first.toLowerCase() === local);
 }
 function mmPartnerWelcome(owner, link){
   window._mmPw = link || {};
@@ -3052,6 +3073,22 @@ function mmPartnerNotice(title, body){
 function mmCheckPartnerAccount(){
   if (!memberData || !memberData.memberId) return;
   fetch(API + '/coupleMine?memberId=' + encodeURIComponent(memberData.memberId)).then(function(r){ return r.json(); }).then(function(d){
+    if (d && d.found) {
+      var isB = d.role === 'b';
+      try {
+        localStorage.setItem('mm_couple_home', JSON.stringify({ mid: memberData.memberId, role: d.role, joined: !!d.joined, code: d.code, me: isB ? d.partnerName : d.ownerName, partner: isB ? d.ownerName : d.partnerName }));
+        if (!localStorage.getItem('sc_couple')) localStorage.setItem('sc_couple', JSON.stringify({ code: d.code, token: d.token, role: d.role, myName: isB ? d.partnerName : d.ownerName }));
+      } catch(e) {}
+      /* The start date either of you chose */
+      if (d.joined && !localStorage.getItem('sc_sd')) fetch(API + '/coupleState?code=' + encodeURIComponent(d.code) + '&token=' + encodeURIComponent(d.token), { cache: 'no-store' })
+        .then(function(r){ return r.json(); }).then(function(j){ var sd = (j.mine && j.mine.startDate) || (j.partner && j.partner.startDate);
+          if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd)) { try { localStorage.setItem('sc_sd', sd); } catch(e) {} mmHomeRefresh(); } }).catch(function(){});
+      mmHomeRefresh();
+    }
+    if (d && d.found && d.joined && mmLooksLikeEmailName(d.role === 'b' ? d.partnerName : d.ownerName, memberData.loginEmail) && !sessionStorage.getItem('mm_name_ask')) {
+      try { sessionStorage.setItem('mm_name_ask', '1'); } catch(e) {}
+      setTimeout(function(){ mmPartnerWelcome(d.role === 'b' ? d.ownerName : d.partnerName, { code: d.code, token: d.token, me: '' }); }, 900);
+    }
     if (d && d.found && d.role === 'b') {
       try { localStorage.setItem('mm_partner_access', JSON.stringify({ code: d.code, slug: 'sacred-connection' })); } catch(e) {}
       try { var sb = document.getElementById('subscribeBanner'); if (sb && !memberData.subscriptionActive) sb.remove(); } catch(e) {}
@@ -3853,9 +3890,29 @@ function mmScFromBackup(){
     .then(function(r){ return r.json(); }).then(function(j){
       var d = j && j.found && j.data; if (!d || !d.sc_begun || !d.sc_sd) return;
       try { localStorage.setItem('sc_begun', d.sc_begun.v); localStorage.setItem('sc_sd', d.sc_sd.v); if (d.sc_d) localStorage.setItem('sc_d', d.sc_d.v); } catch(e) {}
-      mmPartnerCurrent();
+      mmPartnerCurrent(); mmHomeRefresh();
     }).catch(function(){});
 }
+/* A linked couple (either partner, any device): Sacred Connection is the ritual on their main screen */
+function mmCoupleHome(){
+  try { var c = JSON.parse(localStorage.getItem('mm_couple_home') || 'null'); var mid = memberData && memberData.memberId;
+    if (c && c.joined && (!c.mid || !mid || c.mid === mid)) return c; } catch(e) {}
+  return null;
+}
+function mmScActive(){
+  try {
+    var c = mmCoupleHome(), begun = mmScBegun();
+    if (!c && !begun) return null;
+    var done = JSON.parse(localStorage.getItem('sc_d') || '[]').filter(Boolean).length; if (done >= 30) return null;
+    var v = localStorage.getItem('sc_sd') || '', partner = (c && c.partner) || (JSON.parse(localStorage.getItem('scg_state') || 'null') || {}).b || 'your partner';
+    var me = (c && c.me) || (memberData && (memberData.nickname || memberData.firstName)) || 'You';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return { noDate: true, day: 0, partner: partner, me: me };
+    var p = v.split('-'), sd = new Date(+p[0], +p[1] - 1, +p[2]), t = new Date(); t.setHours(0,0,0,0);
+    var day = Math.floor((t - sd) / 86400000) + 1; if (day > 35) return null;
+    return { start: sd, day: Math.max(0, Math.min(30, day)), before: day < 1, partner: partner, me: me };
+  } catch(e) { return null; }
+}
+function mmHomeRefresh(){ try { if (window.hvRefresh) hvRefresh(); } catch(e) {} }
 function mmPartnerCurrent(){
   var sc = mmScBegun();
   if (!mmPartnerOnly() && !sc) { mmScFromBackup(); return false; }
@@ -5878,6 +5935,9 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     var nm=(typeof memberData!=='undefined')&&(memberData.nickname||memberData.firstName)||'';
     $('hvName').textContent = nm || 'Sister';
     $('hvGreetSub').textContent = HV_PHRASES[Math.floor((now - new Date(now.getFullYear(),0,0))/864e5) % HV_PHRASES.length];
+    var SC = typeof mmScActive==='function' ? mmScActive() : null;
+    if (SC && (!S.current || S.current==='sacred-connection' || (typeof mmScBegun==='function' && mmScBegun()))) { S.current='sacred-connection'; S.day=SC.day||0; S.pct=SC.day?SC.day/30:0.03; } else SC = SC && S.current!=='sacred-connection' ? SC : null;
+    S.sc = S.current==='sacred-connection' ? SC : null; S.scSide = S.current!=='sacred-connection' ? SC : null;
     var R=S.current&&typeof RITUALS!=='undefined'?RITUALS[S.current]:null, rr=RBY[S.current];
     $('hvDate').innerHTML = now.toLocaleDateString('en-US',{weekday:'long'})+' · '+now.toLocaleDateString('en-US',{month:'long',day:'numeric'})+(R?'<br><span style="display:inline-block;margin-top:7px">Day '+S.day+' of <b>'+esc(rr?rr.name:R.name)+'</b></span>':'');
     // current card
@@ -5890,11 +5950,21 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
       $('hvCurTags').innerHTML=pillarsOf(S.current).map(function(k){ var g=k==='ground'?'linear-gradient(120deg,#bfe3e6,#3f8f95)':pgrad(k); return '<span class="hv-tag" style="background:'+g+'">'+k+'</span>'; }).join('');
       $('hvCurBtn').innerHTML=(S.day>1?'Continue · Day '+S.day:'Begin today\'s ritual')+' <span>&#8594;</span>';
       if(ring) ring.style.strokeDashoffset=String(232.5*(1-Math.max(0.03,S.pct)));
+      if (S.sc){ var T=S.sc, ini=function(n){return esc(String(n||'?').trim().charAt(0).toUpperCase());};
+        $('hvCurIcon').innerHTML='<span class="hv-duo"><i>'+ini(T.me)+'</i><b>&#9829;</b><i>'+ini(T.partner)+'</i></span>';
+        $('hvCurMeta').innerHTML='With '+esc(T.partner)+' · '+(T.noDate?'choose your start date together':T.before?'begins '+T.start.toLocaleDateString('en-US',{month:'long',day:'numeric'}):'Day '+T.day+' of 30');
+        $('hvCurBtn').innerHTML=(T.noDate?'Choose our start date':T.before?'Open our ritual':T.day>1?'Continue · Day '+T.day:'Begin today together')+' <span>&#8594;</span>';
+        if ($('hvDate')) { var dl=$('hvDate').innerHTML.split('<br>')[0]; $('hvDate').innerHTML=dl+'<br><span style="display:inline-block;margin-top:7px">'+(T.day>0&&!T.before?'Day '+T.day+' of ':'Your ritual together: ')+'<b>Sacred Connection</b></span>'; }
+      }
     } else {
       $('hvCurIcon').innerHTML='<span style="color:#b07a45">&#10022;</span>'; $('hvCurName').textContent='Choose your first ritual';
       $('hvCurMeta').textContent='The check-in below shows where to begin'; $('hvCurTags').innerHTML='';
       $('hvCurBtn').innerHTML='Find my ritual <span>&#8595;</span>'; if(ring) ring.style.strokeDashoffset='232.5';
     }
+    // the couple's ritual next to another current ritual
+    var tg=$('hvTogether'); if(!tg){ var cw=document.querySelector('.hv-current-wrap'); if(cw){ tg=document.createElement('section'); tg.id='hvTogether'; tg.className='hv-sec'; cw.parentNode.insertBefore(tg, cw.nextSibling); } }
+    if (tg){ var Q=S.scSide; tg.style.display=Q?'':'none';
+      if (Q) tg.innerHTML='<div class="hv-tog" onclick="hvOpenTogether()"><span class="hv-duo"><i>'+esc(String(Q.me||'?').charAt(0).toUpperCase())+'</i><b>&#9829;</b><i>'+esc(String(Q.partner||'?').charAt(0).toUpperCase())+'</i></span><div><div class="hv-eyebrow">Your ritual together</div><div class="hv-tog-n">Sacred Connection</div><div class="hv-tog-m">With '+esc(Q.partner)+' · '+(Q.noDate?'choose your start date':Q.before?'begins '+Q.start.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'Day '+Q.day+' of 30')+'</div></div><em>&#8594;</em></div>'; }
     // sister
     var sis=R&&R.sister;
     if (!S.current){ $('hvSisAv').innerHTML='<span>&#10022;</span>'; $('hvSisName').textContent='Not matched yet'; $('hvSisRole').textContent='Start a ritual and we\'ll match you'; }
@@ -5943,7 +6013,9 @@ drawSolarSystem({completed:[],current:'',currentPct:0});
     $('hvUniLead').textContent = m==='galaxy'?'Every star is a sister practicing with you':'Tap a planet \u00b7 drag to spin';
   };
   window.hvPracticeAgain=function(slug){ markPractice(slug); selectRitual(slug); };
-  window.hvBeginCurrent=function(){ if (S.current) { markPractice(S.current); goToRitual(); } else { var q=$('hvQuiz'); if(q) q.scrollIntoView({behavior:'smooth',block:'start'}); } };
+  window.hvOpenTogether=function(){ displayRitualSlug='sacred-connection'; var T=typeof mmScActive==='function'&&mmScActive(); if(T) memberData.currentDay=T.day||0; goToRitual(); };
+  window.hvRefresh=function(){ update(V.lastD||{completed:[],current:'',currentPct:0}); };
+  window.hvBeginCurrent=function(){ if (S.current==='sacred-connection') { markPractice(S.current); hvOpenTogether(); return; } if (S.current) { markPractice(S.current); goToRitual(); } else { var q=$('hvQuiz'); if(q) q.scrollIntoView({behavior:'smooth',block:'start'}); } };
   window.hvOpenSister=function(){ jpTabNav('community',document.querySelector('.jp-tab[data-sec=community]')); var b=document.querySelector('.cm-tab-btn:last-child'); if(typeof cmTab==='function'&&b) cmTab('buddy',b); };
 
   function hvCoverFx(heroEl){
