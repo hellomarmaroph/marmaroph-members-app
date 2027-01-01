@@ -834,6 +834,15 @@
     .addon-img { width: 48px; height: 48px; }
     .moon-glow { width: 60px; height: 60px; top: 30px; right: 5%; }
   }
+
+  .terms-box { display:flex; gap:12px; align-items:flex-start; margin:20px 0 6px; text-align:left; }
+  .terms-box input { width:22px; height:22px; min-width:22px; margin-top:1px; accent-color:#044147; }
+  .terms-box label { font-size:13px; line-height:1.6; color:#044147; }
+  .terms-box a, .legal-links a { color:#044147; text-decoration:underline; }
+  .terms-error { color:#b3261e; font-size:13px; font-weight:600; min-height:20px; margin-bottom:8px; }
+  .legal-links { text-align:center; font-size:12px; color:#044147; padding:4px 0 30px; }
+  .custom-toggle-sub, .addon-sublabel, .sub-card-desc, .term-note, .step-desc, .header .subtitle, .summary-note, .shipping-note, .gift-note-info, .sub-card-price span, .form-label span { color:rgba(4,65,71,.78) !important; }
+  :focus-visible { outline:3px solid #b8612a !important; outline-offset:2px; }
 </style>
 <style>
   .term-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
@@ -891,7 +900,7 @@
     </div>
 
     <div class="addon-section">
-      <div class="addon-toggle" id="addonToggle" onclick="toggleAddon()">
+      <div class="addon-toggle" id="addonToggle" role="switch" tabindex="0" aria-checked="false" aria-label="Add the anchor object" onclick="toggleAddon()">
         <img class="addon-img" id="addonImg" src="" alt="Anchor Object"/>
         <div class="addon-info">
           <div class="addon-label" id="addonLabel"></div>
@@ -909,7 +918,7 @@
         <div class="addon-details-title" id="collectionTitle"></div>
         <div class="collection-grid" id="collectionGrid"></div>
 
-        <div class="custom-toggle" id="toggleCustom" onclick="toggleCustomise()">
+        <div class="custom-toggle" id="toggleCustom" role="switch" tabindex="0" aria-checked="false" aria-label="Add a name or mantra" onclick="toggleCustomise()">
           <div>
             <div class="custom-toggle-label">Add a name or mantra</div>
             <div class="custom-toggle-sub" id="customSub"></div>
@@ -919,7 +928,7 @@
 
         <div class="custom-input-area" id="customArea">
           <div class="form-group">
-            <label class="form-label">Your name or mantra</label>
+            <label class="form-label" for="customText">Your name or mantra</label>
             <input class="form-input" type="text" id="customText" placeholder="" maxlength="40"/>
           </div>
         </div>
@@ -946,22 +955,18 @@
 
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">Full name</label>
+        <label class="form-label" for="shipName">Full name</label>
         <input class="form-input" type="text" id="shipName" placeholder="Your full name" autocomplete="name" inputmode="text"/>
       </div>
       <div class="form-group">
-        <label class="form-label">Email</label>
+        <label class="form-label" for="shipEmail">Email</label>
         <input class="form-input" type="email" id="shipEmail" placeholder="your@email.com" autocomplete="email" inputmode="email"/>
       </div>
     </div>
 
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">Birthday</label>
-        <input class="form-input" type="date" id="birthDate"/>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Country</label>
+        <label class="form-label" for="clientCountry">Country</label>
         <select class="form-input" id="clientCountry" onchange="onCountryChange()">
           <option value="">Select your country</option>
           <option value="US">United States</option>
@@ -997,11 +1002,11 @@
 
     <div class="form-row">
       <div class="form-group">
-        <label class="form-label">WhatsApp number <span style="font-weight:300;color:rgba(4,65,71,0.4)">(optional)</span></label>
+        <label class="form-label" for="whatsappNumber">WhatsApp number <span style="font-weight:300;color:rgba(4,65,71,0.4)">(optional)</span></label>
         <input class="form-input" type="tel" id="whatsappNumber" placeholder="+1 555 123 4567" autocomplete="tel" inputmode="tel"/>
       </div>
       <div class="form-group">
-        <label class="form-label">How did you find us?</label>
+        <label class="form-label" for="referralSource">How did you find us? <span style="font-weight:400">(optional)</span></label>
         <select class="form-input" id="referralSource">
           <option value="">Select one</option>
           <option value="instagram">Instagram</option>
@@ -1023,7 +1028,7 @@
       </div>
     </div>
 
-    <div class="custom-toggle" id="toggleWhatsapp" onclick="toggleWhatsappOptIn()" style="margin-bottom:16px">
+    <div class="custom-toggle" id="toggleWhatsapp" role="switch" tabindex="0" aria-checked="false" aria-label="Send me tips via WhatsApp" onclick="toggleWhatsappOptIn()" style="margin-bottom:16px">
       <div>
         <div class="custom-toggle-label">Send me tips via WhatsApp</div>
         <div class="custom-toggle-sub">Get gentle reminders and ritual tips on WhatsApp</div>
@@ -1033,22 +1038,22 @@
 
     <div id="addressFields" style="display:none;">
       <div class="form-group">
-        <label class="form-label">Street address</label>
+        <label class="form-label" for="shipAddress">Street address</label>
         <input class="form-input" type="text" id="shipAddress" placeholder="Street address"/>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">City</label>
+          <label class="form-label" for="shipCity">City</label>
           <input class="form-input" type="text" id="shipCity" placeholder="City"/>
         </div>
         <div class="form-group">
-          <label class="form-label">State</label>
+          <label class="form-label" for="shipState">State</label>
           <input class="form-input" type="text" id="shipState" placeholder="State"/>
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">ZIP code</label>
+          <label class="form-label" for="shipZip">ZIP code</label>
           <input class="form-input" type="text" id="shipZip" placeholder="ZIP code"/>
         </div>
         <div class="form-group" style="display:flex; align-items:flex-end;">
@@ -1060,7 +1065,7 @@
     </div>
 
     <div style="margin-top: 24px;">
-      <div class="custom-toggle" id="toggleGift" onclick="toggleGift()">
+      <div class="custom-toggle" id="toggleGift" role="switch" tabindex="0" aria-checked="false" aria-label="This is a gift" onclick="toggleGift()">
         <div>
           <div class="custom-toggle-label">This is a gift &#127873;</div>
           <div class="custom-toggle-sub">We'll send a special note to your loved one</div>
@@ -1073,16 +1078,16 @@
         <div class="gift-note-info">We'll email a beautiful note to your recipient on your behalf</div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label">Recipient name</label>
+            <label class="form-label" for="giftName">Recipient name</label>
             <input class="form-input" type="text" id="giftName" placeholder="Their name"/>
           </div>
           <div class="form-group">
-            <label class="form-label">Recipient email</label>
+            <label class="form-label" for="giftEmail">Recipient email</label>
             <input class="form-input" type="email" id="giftEmail" placeholder="their@email.com"/>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Gift message</label>
+          <label class="form-label" for="giftMessage">Gift message</label>
           <textarea class="form-textarea" id="giftMessage" placeholder="Write a personal note..."></textarea>
         </div>
       </div>
@@ -1144,7 +1149,7 @@
     <div class="summary-note" id="sumNote"></div>
 
     <div class="promo-section">
-      <label>Promo Code</label>
+      <label for="promoInput">Promo Code</label>
       <div id="promoInputArea">
         <div class="promo-row">
           <input type="text" id="promoInput" placeholder="Enter code" autocomplete="off"/>
@@ -1154,7 +1159,7 @@
       <div id="promoAppliedArea" style="display:none;">
         <div class="promo-applied">
           <span>&#10003; <strong id="promoAppliedCode"></strong> &mdash; <span id="promoAppliedDesc"></span></span>
-          <span class="promo-remove" onclick="removePromoCode()">Remove</span>
+          <button type="button" class="promo-remove" style="background:none;border:0;font:inherit" onclick="removePromoCode()">Remove</button>
         </div>
       </div>
       <div class="promo-msg" id="promoMsg"></div>
@@ -1164,11 +1169,17 @@
       <button class="btn-back" onclick="goToStep(1)">&larr; Edit Details</button>
     </div>
 
+    <div class="terms-box">
+      <input type="checkbox" id="agreeTerms" aria-describedby="agreeError"/>
+      <label for="agreeTerms"><span id="agreeRenew"></span> <span>I am 18 or older and I agree to the</span> <a href="legal/terms.html" target="_blank" rel="noopener">Terms</a>, <a href="legal/refunds.html" target="_blank" rel="noopener">Refund Policy</a> <span>and</span> <a href="legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+    </div>
+    <div class="terms-error" id="agreeError" role="alert"></div>
     <button class="btn-checkout" onclick="submitAndCheckout()">Proceed to Payment</button>
     </div>
   </div>
 
   <div class="footer-note">~ your home, your sanctuary ~</div>
+  <div class="legal-links"><a href="legal/terms.html">Terms</a> · <a href="legal/refunds.html">Refunds</a> · <a href="legal/privacy.html">Privacy</a> · <a href="legal/business.html">Business details</a></div>
 </div>
 
 <script>
@@ -1876,7 +1887,6 @@ function gatherFormData() {
     selections.giftEmail = document.getElementById('giftEmail').value.trim();
     selections.giftMessage = document.getElementById('giftMessage').value.trim();
   }
-  selections.birthDate = document.getElementById('birthDate').value || '';
   selections.whatsappNumber = document.getElementById('whatsappNumber').value.trim();
   selections.clientCountry = document.getElementById('clientCountry').value || '';
   selections.referralSource = document.getElementById('referralSource').value || '';
@@ -1963,12 +1973,18 @@ function populateSummary() {
   }
   if (selections.addProduct) note += ' ' + ritualConfig.anchor + ' is a one-time charge.';
   document.getElementById('sumNote').textContent = note;
+  /* Renewal terms sit next to the consent box, before payment */
+  var free = appliedPromo && appliedPromo.type === 'forever_free';
+  document.getElementById('agreeRenew').textContent = free ? '' : 'My membership renews automatically at ' + RN + ' until I cancel.';
 }
 
 var memberData = null;
 var urlMemberId = urlParams.get('memberId') || '';
 
 function submitAndCheckout() {
+  var agree = document.getElementById('agreeTerms'), agreeErr = document.getElementById('agreeError');
+  if (!agree.checked) { agreeErr.textContent = 'Please tick the box to continue.'; agree.focus(); return; }
+  agreeErr.textContent = '';
   var btn = document.querySelector('.btn-checkout');
   btn.textContent = 'Processing...';
   btn.disabled = true;
@@ -2151,6 +2167,14 @@ window.addEventListener('message', function(event) {
 
 var resizeObserver = new ResizeObserver(sendHeight);
 resizeObserver.observe(document.body);
+</script>
+<script>
+/* Switches work with the keyboard and tell screen readers whether they are on */
+document.querySelectorAll('[role="switch"]').forEach(function (el) {
+  function sync() { el.setAttribute('aria-checked', String(el.classList.contains('active'))); }
+  el.addEventListener('keydown', function (e) { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.click(); } });
+  new MutationObserver(sync).observe(el, { attributes: true, attributeFilter: ['class'] }); sync();
+});
 </script>
 </body>
 </html>
