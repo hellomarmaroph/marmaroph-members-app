@@ -237,6 +237,7 @@
     if (k === 'checkin') return { n: 'Weekly check-in', ic: 'candle', c: '#f3d9a4' };
     return null;
   }
+  window.ntTInfo = function (k) { return tInfo(k); };
   function at7() { var d = new Date(); var m = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 7, 0, 0); if (d.getHours() >= 4) m.setDate(m.getDate() + 1); return m; }
   function bothOf(e) { return !!(e && e.a && e.b); }
   function moodOf(a) { var m = a && String(a.text || '').match(/^\s*([1-5])\s*\/\s*5/); return m ? +m[1] : 0; }
@@ -396,14 +397,6 @@
     '.rs{display:grid;gap:10px;margin-top:12px}.rs-c{padding:12px;border-radius:14px;background:rgba(255,255,255,.04)}.rs-h{font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:6px}.rs-i{padding:7px 0;border-top:1px solid rgba(255,255,255,.06);animation:ntUp .5s both}.rs-i:first-of-type{border-top:none}.rs-i b{display:block;font-size:12.5px;color:#fff}.rs-i span{display:block;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.65);margin-top:2px}' +
     '.mr-pg{width:80%;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}.mr-pg i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#e6b98f,#e89ab8)}' +
     '.nt-wait{opacity:.75;cursor:default;display:inline-flex;align-items:center;justify-content:center;gap:8px}.nt-dots{display:inline-flex;gap:3px}.nt-dots i{width:5px;height:5px;border-radius:50%;background:#2a0717;animation:ntDot 1.2s ease-in-out infinite}.nt-dots i:nth-child(2){animation-delay:.2s}.nt-dots i:nth-child(3){animation-delay:.4s}@keyframes ntDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}' +
-    '.pn-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;padding:14px 16px;border-radius:20px;border:1px solid rgba(243,217,164,.45);background:linear-gradient(135deg,rgba(243,217,164,.16),rgba(232,154,184,.12));color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(232,154,184,.18);animation:pnGlow 2.6s ease-in-out infinite}.pn-card.wait{cursor:default;animation:none;border-style:dashed;opacity:.92}' +
-    '@keyframes pnGlow{50%{box-shadow:0 10px 38px rgba(243,217,164,.45)}}.pn-env{flex:none;animation:pnWiggle 3s ease-in-out infinite}.pn-card.wait .pn-env{animation:none}@keyframes pnWiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}' +
-    '.pn-t small{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#e6b98f;font-weight:700}.pn-t b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:500;line-height:1.2;margin:3px 0}.pn-t i{display:block;font-style:normal;font-size:11px;color:rgba(255,255,255,.65)}' +
-    '.pn-sheet{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 30%,#5a1438,#14040e 75%);display:flex;align-items:center;justify-content:center;padding:24px;animation:ntUp .35s both}.pn-stage{position:relative;width:100%;max-width:400px;text-align:center}' +
-    '.pn-big{transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .6s}.pn-big .seal{transform-origin:60px 48px;transition:transform .5s,opacity .5s}.pn-big.crack{animation:pnShake .5s}.pn-big.crack .seal{transform:scale(1.25) rotate(-12deg)}.pn-big.open .seal{transform:scale(.2) rotate(40deg);opacity:0}.pn-big.open{transform:translateY(110px) scale(.8);opacity:.35}@keyframes pnShake{20%,60%{transform:rotate(-4deg)}40%,80%{transform:rotate(4deg)}}' +
-    '.pn-paper{position:relative;margin:-60px auto 0;width:88%;padding:26px 22px 22px;border-radius:6px;background:linear-gradient(180deg,#fffaf3,#f7eadb);color:#3b1a28;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;transform:translateY(60px) rotate(-1deg);transition:all .9s cubic-bezier(.2,.9,.3,1)}.pn-paper.up{opacity:1;transform:translateY(-150px) rotate(-1deg)}' +
-    '.pn-from{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#a0607a;font-weight:700;margin-bottom:10px}.pn-txt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.45;min-height:64px;white-space:pre-wrap}.pn-txt.typing:after{content:"|";font-style:normal;color:#a23d5a;animation:pnCar .8s steps(1) infinite}@keyframes pnCar{50%{opacity:0}}' +
-    '.pn-sign{text-align:right;font-family:"Cormorant Garamond",serif;font-size:18px;color:#a23d5a;margin-top:12px;opacity:0;transition:opacity .8s}.pn-sign.on{opacity:1}.pn-close{margin-top:-120px;opacity:0;transition:opacity .6s;pointer-events:none}.pn-close.on{opacity:1;pointer-events:auto}' +
     '.nt-mode{margin-top:16px;padding:18px 16px;border-radius:22px;background:radial-gradient(circle at 80% 0%,rgba(232,154,184,.18),rgba(40,10,28,.5));border:1px solid rgba(230,185,143,.3)}' +
     '.nt-mopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;padding:16px;border-radius:18px;border:1px solid rgba(230,185,143,.3);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s;animation:ntUp .5s both}' +
     '.nt-mopt:nth-of-type(2){animation-delay:.08s}.nt-mopt:active{transform:scale(.98)}.nt-mopt:hover{border-color:#e6b98f}' +
@@ -547,41 +540,9 @@
       if (document.getElementById('t-play').style.display !== 'none') renderTonight();
     }).catch(function () {});
   }
-  /* The pillow note: sealed until 7:00, then a sealed card to open; the seal breaks, hearts pop and the note types itself */
-  var ENV = '<svg viewBox="0 0 120 84" width="92" height="64"><rect x="4" y="10" width="112" height="70" rx="7" fill="#f3e0cc"/><path d="M4 16 L60 52 L116 16" fill="none" stroke="#c99c78" stroke-width="2"/><path d="M4 14 Q4 10 8 10 L112 10 Q116 10 116 14 L60 50 Z" fill="#ead0b6" stroke="#c99c78" stroke-width="1.5"/><g class="seal"><circle cx="60" cy="48" r="12" fill="#a23d5a"/><path d="M60 54s-6-3.6-7.6-7.3c-1.2-2.7.5-5.8 3.4-5.8 1.7 0 2.9 1 3.4 1.9h1.6c.5-.9 1.7-1.9 3.4-1.9 2.9 0 4.6 3.1 3.4 5.8C66 50.4 60 54 60 54z" fill="#f3c1cf"/></g></svg>';
-  function noteKey(n) { return String(n.createdAt || n.unlockAt || ''); }
-  function inboxHTML() {
-    if (!INBOX) return '';
-    var recent = (INBOX.inbox || []).filter(function (n) { return Date.now() - Date.parse(n.unlockAt) < 20 * 3600e3; });
-    if (recent.length) {
-      var n = recent[recent.length - 1], k = noteKey(n), opened = G.noteOpen && G.noteOpen[k];
-      window._ntNote = n;
-      if (!opened) return '<button class="pn-card" onclick="ntOpenNote()"><div class="pn-env">' + ENV + '</div><div class="pn-t"><small>Good morning ♥</small><b>A note from ' + esc(G.b) + ' is in your pillow</b><i>Tap to break the seal</i></div></button>';
-      return '<div class="nt-inbox"><div class="nt-chip">' + ic('pillows', 14) + 'In your pillow this morning</div><div class="tx">"' + esc(n.text) + '"</div><div class="small" style="margin-top:6px">from ' + esc(G.b) + ' · <a href="javascript:void 0" onclick="ntOpenNote()" style="color:var(--gold)">read it again</a></div></div>';
-    }
-    if (INBOX.waiting) {
-      var at = INBOX.waitingAt ? Date.parse(INBOX.waitingAt) : 0, hrs = at ? Math.max(0, Math.round((at - Date.now()) / 36e5)) : 0;
-      return '<div class="pn-card wait"><div class="pn-env">' + ENV + '</div><div class="pn-t"><small>Sealed until 7:00</small><b>' + esc(G.b) + ' left a note in your pillow</b><i>It opens tomorrow morning' + (hrs ? ', in about ' + hrs + ' hour' + (hrs > 1 ? 's' : '') : '') + '. You\'ll get an email.</i></div></div>';
-    }
-    return '';
-  }
-  window.ntOpenNote = function () {
-    var n = window._ntNote; if (!n) return;
-    G.noteOpen = G.noteOpen || {}; G.noteOpen[noteKey(n)] = 1; save();
-    var o = document.createElement('div'); o.className = 'pn-sheet';
-    o.innerHTML = '<div class="pn-stage"><div class="pn-big">' + ENV.replace('width="92" height="64"', 'width="220" height="154"') + '</div>' +
-      '<div class="pn-paper"><div class="pn-from">From ' + esc(G.b) + ', for you</div><div class="pn-txt" id="pnTxt"></div><div class="pn-sign" id="pnSign">— ' + esc(G.b) + ' ♥</div></div>' +
-      '<button class="btn btn-p pn-close" onclick="this.closest(\'.pn-sheet\').remove();renderTonight()">Keep it in my heart ♥</button></div>';
-    document.body.appendChild(o);
-    var big = o.querySelector('.pn-big');
-    setTimeout(function () { big.classList.add('crack'); try { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); } catch (e) {} }, 500);
-    setTimeout(function () { ntBurst(big, ['♥', '♡', '✦', '♥'], 30); big.classList.add('open'); }, 1100);
-    setTimeout(function () {
-      o.querySelector('.pn-paper').classList.add('up');
-      var el = document.getElementById('pnTxt'), t = String(n.text || ''), i = 0;
-      (function type() { i++; el.textContent = t.slice(0, i); el.classList.add('typing'); if (i < t.length) setTimeout(type, /[.,!?]/.test(t[i - 1]) ? 170 : 38); else { el.classList.remove('typing'); document.getElementById('pnSign').classList.add('on'); o.querySelector('.pn-close').classList.add('on'); setTimeout(function () { ntBurst(el, ['♥', '✦'], 14); }, 200); } })();
-    }, 1700);
-  };
+  /* The pillow note lives in sc-note.js (shared with the ritual's main page and the dashboard) */
+  function inboxHTML() { return window.SCNOTE ? SCNOTE.cardHTML(INBOX, G.b) : ''; }
+  window.ntOpenNote = function () { if (window.SCNOTE) SCNOTE.open(function () { renderTonight(); }); };
   /* The couple map summary, kept so the ritual's daily page can show it (synced with the account backup) */
   function cacheDiag() {
     try {

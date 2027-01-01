@@ -4,6 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
 <script src="guard.js?v=4"></script>
 <meta charset="UTF-8">
+<script src="sc-note.js?v=1"></script>
 <script src="ritual-backup.js?v=1" data-noreload data-ritual="quiet-abundance" data-keys="^(qa_[a-z0-9_]+|ql_v2)$" data-skip="qa_bph,qa_space_before,qa_space_after_day,qa_space_after_night,qa_inc,qa_ex"></script>
 <script src="ritual-backup.js?v=1" data-noreload data-ritual="energised-mornings" data-keys="^(em_[a-z0-9_]+|marmaroph_(morning_energy|em_routine|em_sanctuary_result|ritual_complete_em|focus_mode))$" data-skip="marmaroph_sanctuary_photo"></script>
 <script src="ritual-backup.js?v=1" data-noreload data-ritual="mindful-eating" data-keys="^marmaroph_(mindful_eating|reflection|habits|food_drugs|checkins_dismissed|member_months|feedback|(sugar|alcohol|caffeine|upf)_(log|baseline))$" data-skip=""></script>
@@ -3086,6 +3087,7 @@ function mmCheckPartnerAccount(){
         .then(function(r){ return r.json(); }).then(function(j){ var sd = (j.mine && j.mine.startDate) || (j.partner && j.partner.startDate);
           if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd)) { try { localStorage.setItem('sc_sd', sd); } catch(e) {} mmHomeRefresh(); } }).catch(function(){});
       mmHomeRefresh();
+      if (d.joined && window.SCNOTE) { if (!document.getElementById('hvNote')) { var cw = document.querySelector('.hv-current-wrap'); if (cw) { var hn = document.createElement('div'); hn.id = 'hvNote'; hn.className = 'hv-sec'; cw.parentNode.insertBefore(hn, cw.nextSibling); } } SCNOTE.mount('hvNote', { light: true }); SCNOTE.load(); }
     }
     if (d && d.found && d.joined && mmLooksLikeEmailName(d.role === 'b' ? d.partnerName : d.ownerName, memberData.loginEmail) && !sessionStorage.getItem('mm_name_ask')) {
       try { sessionStorage.setItem('mm_name_ask', '1'); } catch(e) {}
