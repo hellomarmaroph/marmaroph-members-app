@@ -548,5 +548,9 @@
     var tries = 0, t = setInterval(function () { if (mid()) { clearInterval(t); if (!key() && !window.mmTalkDemo) return; post(TK_API + '/talkHouse', {}).then(function (d) { S.house = d; pill(); }).catch(function () {}); } else if (++tries > 40) clearInterval(t); }, 1500);
   }
   window.mmTalk = { open: open, leave: function () { var k = key(); if (!k) return; fetch(TK_API + '/talkLeave', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ memberId: mid(), key: k }) }).catch(function () {}); key(''); } };
+  // Until it opens to everyone, only a phone that opened app.marmaroph.com/?talk=test sees it (?talk=off hides it again)
+  var TK_OPEN = false;
+  try { var tt = new URLSearchParams(location.search).get('talk'); if (tt === 'test') localStorage.setItem('mm_talk_test', '1'); else if (tt === 'off') localStorage.removeItem('mm_talk_test'); if (localStorage.getItem('mm_talk_test')) TK_OPEN = true; } catch (e) {}
+  if (!TK_OPEN && !window.mmTalkDemo) return;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', doors); else doors();
 })();
