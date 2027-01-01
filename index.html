@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'">
-<script src="guard.js?v=3"></script>
+<script src="guard.js?v=4"></script>
 <meta charset="UTF-8">
 <script src="ritual-backup.js?v=1" data-noreload data-ritual="quiet-abundance" data-keys="^(qa_[a-z0-9_]+|ql_v2)$" data-skip="qa_bph,qa_space_before,qa_space_after_day,qa_space_after_night,qa_inc,qa_ex"></script>
 <script src="ritual-backup.js?v=1" data-noreload data-ritual="energised-mornings" data-keys="^(em_[a-z0-9_]+|marmaroph_(morning_energy|em_routine|em_sanctuary_result|ritual_complete_em|focus_mode))$" data-skip="marmaroph_sanctuary_photo"></script>
@@ -3098,6 +3098,16 @@ function mmCheckPartnerAccount(){
     }
   }).catch(function(){});
 }
+// A member who needs to log in: her email is filled in and she sees that nothing was lost
+function mmWelcomeBack(email) {
+  var f = document.getElementById('authEmail'); if (!f) return;
+  if (email && !f.value) f.value = email;
+  var n = document.createElement('p');
+  n.style.cssText = 'margin:0 0 16px;font-size:13px;line-height:1.5;color:#fff;font-family:Montserrat,sans-serif';
+  n.textContent = /^es/i.test(document.documentElement.lang || '') ? 'Te damos la bienvenida. Inicia sesión y todo estará como lo dejaste.' : 'Welcome back. Log in and everything is where you left it.';
+  f.parentNode.insertBefore(n, f);
+}
+
 function showLoginScreen() {
   mmPartnerBanner();
   var loader = document.getElementById('loading');
@@ -3386,22 +3396,21 @@ function doAuth() {
           checkoutSuccess: params.get('checkoutSuccess') || '',
           checkoutRitual: params.get('checkoutRitual') || ''
         };
+        // Already signed in on this phone: keep that account, whatever an old saved link says
+        var mine = loadSavedMember();
+        if (mine && mine.memberId && window.mmSignedIn && mmSignedIn(mine.memberId)) memberData = Object.assign({}, mine, { autoOpenRitual: memberData.autoOpenRitual, checkoutSuccess: memberData.checkoutSuccess, checkoutRitual: memberData.checkoutRitual });
         window.history.replaceState(null, '', window.location.pathname);
         saveMemberData();
+        if (!isInIframe && window.mmSignedIn && !mmSignedIn(memberData.memberId)) { showLoginScreen(); mmWelcomeBack(memberData.loginEmail); return; }
         initApp();
         return;
       }
     } catch(e) {}
   }
-  // Asked to sign in again (security): go straight to the login screen, nothing saved is removed
-  if (qp.get('signin') === '1' && !isInIframe) {
-    window.history.replaceState(null, '', window.location.pathname);
-    showLoginScreen();
-    return;
-  }
   // 2. Check localStorage (returning PWA user) — verify membership is still valid
   if (!isInIframe) {
     var saved = loadSavedMember();
+    if (saved && saved.memberId && window.mmSignedIn && !mmSignedIn(saved.memberId)) { showLoginScreen(); mmWelcomeBack(saved.loginEmail); return; }
     if (saved && saved.memberId) {
       memberData = saved;
       var dashUrl = API+'/memberDashboard?memberId='+encodeURIComponent(saved.memberId);

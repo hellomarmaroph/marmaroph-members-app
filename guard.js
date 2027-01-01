@@ -68,16 +68,18 @@
   var IN = /^(loginMember|registerMember|socialLogin)$/;
   function keyGet() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function member() { try { return JSON.parse(localStorage.getItem('marmaroph_member')) || {}; } catch (e) { return {}; } }
-  function askSignIn() {
-    if (document.getElementById('mmSignIn') || document.getElementById('authEmail') || !document.body) return; /* never over the login form */
-    var s = es(), d = document.createElement('div'), b = document.createElement('a');
-    d.id = 'mmSignIn'; d.setAttribute('role', 'alert');
-    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:440px;margin:auto;z-index:2147482000;background:#fff;color:#044147;border-radius:20px;padding:16px 18px;font:500 15px/1.45 Montserrat,Arial,sans-serif;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.3)';
-    d.textContent = s ? 'Inicia sesión una vez más para proteger tu cuenta. Tus respuestas siguen aquí.' : 'Please sign in once more to protect your account. Your answers are still here.';
-    b.href = 'index.html?signin=1'; b.textContent = s ? 'Iniciar sesión' : 'Sign in';
-    b.style.cssText = 'display:block;margin-top:12px;background:#044147;color:#fff;border-radius:30px;padding:13px;font-weight:700;text-decoration:none';
-    d.appendChild(b); document.body.appendChild(d);
+  /* Is this phone signed in as this member? The home page asks for a normal login when it is not. */
+  window.mmSignedIn = function (id) { var k = keyGet(); return !!(k.key && (!id || k.id === id)); };
+  /* A refused request only signs her out when her own key is really no longer valid */
+  var checking = false;
+  function recheck() {
+    var k = keyGet(); if (!k.key || checking) return; checking = true;
+    real.call(window, FN + 'ritualBackup?ritual=check&memberId=' + encodeURIComponent(k.id), { headers: { 'X-MM-Key': k.key }, cache: 'no-store' }).then(function (r) {
+      if (r.status === 401 && keyGet().key === k.key) { try { localStorage.removeItem(KEY); } catch (e) {} }
+    }, function () {}).then(function () { checking = false; });
   }
+  /* A ritual opened without being signed in goes to the normal login page first */
+  if (window.top === window && /\/marmaroph-ritual-/.test(location.pathname) && member().memberId && !window.mmSignedIn(member().memberId)) location.replace('index.html');
   window.mmSignOutKey = function () {
     var k = keyGet().key; try { localStorage.removeItem(KEY); } catch (e) {}
     if (k) real.call(window, FN + 'signOut', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ mmKey: k }), keepalive: true }).catch(function () {});
@@ -90,19 +92,14 @@
     } else if (key && !post && GET.test(name)) o = Object.assign({}, o, { headers: Object.assign({}, o && o.headers, { 'X-MM-Key': key }) });
     return real.call(window, url, o).then(function (r) {
       if (post && IN.test(name) && r.ok) return r.clone().json().then(function (d) {
-        if (d && d.mmKey) { try { localStorage.setItem(KEY, JSON.stringify({ id: d.memberId, key: d.mmKey })); } catch (e) {} var n = document.getElementById('mmSignIn'); if (n) n.remove(); }
+        if (d && d.mmKey) { try { localStorage.setItem(KEY, JSON.stringify({ id: d.memberId, key: d.mmKey })); } catch (e) {} }
         return r;
       }, function () { return r; });
       if (r.status === 401 && (post ? POST : GET).test(name)) r.clone().json().then(function (d) {
-        if (d && d.signIn) { if (keyGet().key === key) { try { localStorage.removeItem(KEY); } catch (e) {} } askSignIn(); }
+        if (d && d.signIn) recheck();
       }, function () {});
       return r;
     });
   };
-  /* Members who signed in before keys existed are asked once */
-  window.addEventListener('load', function () {
-    setTimeout(function () { var m = member(); if (m.memberId && keyGet().id !== m.memberId) askSignIn(); }, 2500);
-  });
-
   window.mmEsc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
 })();
