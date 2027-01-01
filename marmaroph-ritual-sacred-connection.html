@@ -827,7 +827,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   </div>
 
 
-  <div class="rule-label" style="margin-top:22px"><span class="eyebrow" id="homeCalTitle">Your ritual month</span></div>
+  <div class="rule-label" style="margin-top:22px"><span class="eyebrow" id="homeCalTitle">Our calendar</span></div>
   <div class="month-cal rise">
     <div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
     <div class="mc-body" id="calHome"></div>
@@ -1250,7 +1250,7 @@ body.mm-jp .mm-jp-hide{display:none !important}
   <div style="padding:0 18px"><button class="btn btn-primary" style="width:100%" id="rsvpBtn" onclick="doRSVP()">RSVP for the two of us</button></div>
   <div class="sis-circle-link" style="padding:0 18px;margin:14px 0 4px;position:relative;z-index:6;text-align:center"><button class="btn btn-ghost" style="width:100%;border:1px solid rgba(243,212,142,.45);color:#f3d48e;letter-spacing:.06em" onclick="openSistersCircle()">&#10022; Event details &amp; your Sisters Circle &#8594;</button><p style="font-size:10.5px;color:rgba(255,255,255,.5);margin-top:8px;line-height:1.6">Meet the women walking this ritual with you, share with them, and see who you will meet at the event.</p></div>
 
-  <div class="sec-title" style="font-size:18px;margin-top:16px">Your ritual month</div>
+  <div class="sec-title" style="font-size:18px;margin-top:16px">Our calendar</div><div class="sec-title-sub">birthdays, special days and things to do, shared</div>
   <div class="month-cal"><div class="mc-head"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="mc-body" id="calSeed"></div></div>
 
   <div class="glass-card" style="margin-top:20px;text-align:center">
@@ -2560,7 +2560,7 @@ function syncNow(){
   if(window.SCBK&&!SCBK.isReady())return SCBK.ready.then(function(){return syncNow()});
   var c=coupleGet();if(!c)return Promise.resolve();
   var g=gameState();
-  var side={name:myName(),nameAt:+(ls('sc_name_at')||0),photo:(window.SCP?SCP.me():''),couple:(window.SCP?SCP.couple():''),coupleAt:(window.SCP?SCP.coupleAt():0),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,startDate:scStart(),stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,money:g.money&&g.money.a&&g.money.a.at?g.money.a:null,resetAt:g.stageResetAt||0,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
+  var side={name:myName(),nameAt:+(ls('sc_name_at')||0),photo:(window.SCP?SCP.me():''),couple:(window.SCP?SCP.couple():''),coupleAt:(window.SCP?SCP.coupleAt():0),days:S.days,nights:g.nights||[],lang:g.lang&&g.lang.a||null,ennea:g.ennea&&g.ennea.a||0,rsvp:S.rsvp,startMonth:S.startMonth,startDate:scStart(),cal:(window.SCCAL?SCCAL.list():[]),stage:g.stage?{l:g.stage.l,home:g.stage.home,ans:g.stage.ans,at:g.stage.at}:null,mirror:g.mirror&&g.mirror.a?g.mirror.a:null,money:g.money&&g.money.a&&g.money.a.at?g.money.a:null,resetAt:g.stageResetAt||0,check:(function(){try{var c=JSON.parse(localStorage.getItem('sc_check')||'null');return c?{c1:c.c1,c2:c.c2,c3:c.c3,by:c.by||myName(),at:c.at||0}:null}catch(e){return null}})()};
   return cpost('coupleSync',{code:c.code,token:c.token,side:side}).then(function(){
     return cget('coupleState?code='+encodeURIComponent(c.code)+'&token='+encodeURIComponent(c.token));
   }).then(function(st){
@@ -2572,6 +2572,7 @@ function syncNow(){
     g2.lang=g2.lang||{a:null,b:null};g2.ennea=g2.ennea||{a:null,b:null};
     if(p.couple&&window.SCP)SCP.setCouple(p.couple,p.coupleAt||0);if(p.photo&&window.SCP&&SCP.setPartner(p.photo)){try{if(typeof homeCard==='function')homeCard()}catch(e){}}if(p.lang&&p.lang.p)g2.lang.b=p.lang;if(p.ennea)g2.ennea.b=p.ennea;if(p.startDate&&/^\d{4}-\d{2}-\d{2}$/.test(p.startDate)&&(!scStart()||ls('sc_sd_by')!=='me')&&scStart()!==p.startDate){ss('sc_sd',p.startDate);ss('sc_sd_by',p.name||'your partner');S.startMonth=p.startDate.slice(0,7);S.startDate=scStartDate();sv();setTimeout(function(){try{buildMonthPicker();scStartBanner()}catch(e){}},30);}if(p.money&&p.money.at&&(!g2.money||!g2.money.b||(g2.money.b.at||0)<p.money.at)){g2.money=g2.money||{};g2.money.b=p.money;setTimeout(function(){try{window.mnRefresh&&mnRefresh()}catch(e){}},50);}if(p.mirror&&p.mirror.self){g2.mirror=g2.mirror||{};g2.mirror.b=p.mirror;g2.ennea.b=p.mirror.self;}if(p.check&&p.check.c1){try{var mc=JSON.parse(localStorage.getItem('sc_check')||'null'),rs=+(localStorage.getItem('sc_check_reset')||0);if((p.check.at||0)>rs&&(!mc||(p.check.at||0)>(mc.at||0))){localStorage.setItem('sc_check',JSON.stringify(p.check));S.path=p.check.c1;sv();}}catch(e){}}
     if(p.stage&&p.stage.l&&(p.stage.at||0)>(g2.stageResetAt||0)&&(!g2.stage||(p.stage.at||0)>(g2.stage.at||0))){var ck=g2.stage?g2.stage.checkedAt:(g2.nights||[]).length;g2.stage={l:p.stage.l,home:p.stage.home,ans:p.stage.ans||{},at:p.stage.at,checkedAt:ck};}
+    try{if(p.cal&&window.SCCAL)SCCAL.merge(p.cal)}catch(e){}
     var nights=(g2.nights||[]).slice();(p.nights||[]).forEach(function(n){if(nights.indexOf(n)<0)nights.push(n)});g2.nights=nights.sort();
     saveGameState(g2);
     renderCoupleCards();
@@ -2784,6 +2785,8 @@ function openSistersCircle(){
 <script src="sc-photo.js"></script>
 <script src="sc-map.js?v=1"></script>
 <script src="sc-note.js?v=1"></script>
+<script src="sc-cal.js?v=1"></script>
+<script>try{SCCAL.refresh()}catch(e){}</script>
 <script>try{SCNOTE.mount('scNoteHome');}catch(e){}</script>
 <script src="sc-profile.js?v=3"></script>
 <script src="sc-money.js?v=2"></script>
