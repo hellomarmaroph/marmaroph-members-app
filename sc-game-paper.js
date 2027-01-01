@@ -105,20 +105,29 @@ function toWrite() {
   clearInterval(pollT); pollT = setInterval(function () { if (document.getElementById('g-write').classList.contains('on')) pullAnswers(); }, 9000);
 }
 function bothIn() { return !!(W && W.a && W.b); }
-/* Morning reveal: when apart and playing "each in our own time", answers are sealed until 7:00 the next morning */
+/* Apart: answer whenever you have time. Your partner's words stay sealed until you have BOTH finished
+   every card of that night; then everything opens at once, with your results. */
 function mrOn(day) { return !!(G.tm && G.tm.day === day && G.tm.m === 'own'); }
-function mrUnlock(day) { var p = String(day || '').split('-'); return new Date(+p[0], +p[1] - 1, +p[2] + 1, 7, 0, 0); }
-function mrLocked(e) { if (!e || !(e.mr || mrOn(e.d))) return false; var u = mrUnlock(e.d); return Date.now() < u.getTime() ? u : false; }
-function mrSealHTML(w, u) {
-  var hrs = Math.max(0, Math.round((u - Date.now()) / 36e5));
+function mrProgress(day) {
+  var list = null;
+  try { if (day === today() && window.ntTonight) { var N = ntTonight(); if (N && N.list) list = N.list.map(function (q) { return q.id; }); } } catch (e) {}
+  var L = (G.ans || []).filter(function (x) { return x.d === day; });
+  if (!list) list = L.map(function (x) { return x.id; });
+  var both = list.filter(function (id) { var e = findAns(id, day); return e && e.a && e.b; }).length;
+  var mine = list.filter(function (id) { var e = findAns(id, day); return e && e.a; }).length;
+  return { total: list.length, both: both, mine: mine, done: list.length > 0 && both === list.length };
+}
+function mrLocked(e) { if (!e || !(e.mr || mrOn(e.d))) return false; return !mrProgress(e.d).done; }
+function mrSealHTML(w) {
+  var P = mrProgress(W.d), pct = P.total ? Math.round(100 * P.both / P.total) : 0;
   return '<h4>' + esc(nm(w)) + '</h4><div class="mr-seal"><div class="mr-env">' +
     '<svg viewBox="0 0 120 84" width="86" height="60"><rect x="4" y="10" width="112" height="70" rx="7" fill="#f3e0cc"/><path d="M4 16 L60 52 L116 16" fill="none" stroke="#c99c78" stroke-width="2"/><path d="M4 14 Q4 10 8 10 L112 10 Q116 10 116 14 L60 50 Z" fill="#ead0b6" stroke="#c99c78" stroke-width="1.5"/><circle cx="60" cy="48" r="12" fill="#a23d5a"/><path d="M60 54s-6-3.6-7.6-7.3c-1.2-2.7.5-5.8 3.4-5.8 1.7 0 2.9 1 3.4 1.9h1.6c.5-.9 1.7-1.9 3.4-1.9 2.9 0 4.6 3.1 3.4 5.8C66 50.4 60 54 60 54z" fill="#f3c1cf"/></svg></div>' +
-    '<b>Sealed until tomorrow, 7:00</b><span>' + esc(nm(w)) + ' answered. Their words open when you wake up' + (hrs > 0 ? ', in about ' + hrs + ' hour' + (hrs === 1 ? '' : 's') : '') + '. You\'ll get an email.</span></div>';
+    '<b>Sealed until you both finish</b><span>' + esc(nm(w)) + ' answered. Everything opens, with your results, once you have both answered all ' + P.total + ' cards.</span>' +
+    '<div class="mr-pg"><i style="width:' + pct + '%"></i></div><span style="font-size:10px">' + P.both + ' of ' + P.total + ' answered by both</span></div>';
 }
 function slotHTML(w) {
   var n = esc(nm(w)), ans = W[w];
-  var lockU = w === 'b' && ans && bothIn() && mrLocked(W);
-  if (lockU) return mrSealHTML(w, lockU);
+  if (w === 'b' && ans && bothIn() && mrLocked(W)) return mrSealHTML(w);
   var h = '<h4>' + n + '</h4>';
   if (ans) {
     if (bothIn()) {
@@ -190,7 +199,11 @@ function analyze(w, payload) {
       q: W.list ? W.list.join(' | ') : W.q };
     if (payload.image) o.image = payload.image; else o.text = payload.text;
     if (payload.stage) o.stage = payload.stage;
-    if (mrOn(W.d)) { o.mr = 1; o.off = new Date().getTimezoneOffset(); try { o.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} W.mr = 1; }
+    if (mrOn(W.d) || W.mr) {
+      o.mr = 1; o.off = new Date().getTimezoneOffset(); try { o.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {} W.mr = 1;
+      /* is this the last answer of the night for both of us? (the partner's answers are already here) */
+      try { var P = mrProgress(W.d), oth = W[w === 'a' ? 'b' : 'a'], was = W[w]; if (!was && oth && P.both === P.total - 1) o.mrDone = 1; } catch (e) {}
+    }
     return scgPost('coupleAnalyze', o);
   }).then(function (j) {
     if (W === card) busy[w] = false;
