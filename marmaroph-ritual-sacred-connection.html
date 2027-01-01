@@ -37,6 +37,27 @@ canvas#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 24px;border-radius:12px;font-size:12px;font-weight:600;letter-spacing:.06em;cursor:pointer;border:none;transition:.25s;font-family:'Montserrat',sans-serif}
 .btn-primary{background:linear-gradient(135deg,#e6b98f 0%,#d79c86 40%,#a8596a 80%,#c27a7a 100%);color:#2a0717;box-shadow:0 4px 24px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.25) inset}
 .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--glass-border)}
+.dn-hero{text-align:center;margin-top:6px}.dn-glow{animation:dnG 3s ease-in-out infinite;transform-origin:110px 62px}@keyframes dnG{50%{opacity:.6;transform:scale(1.08)}}
+.dn-flame{animation:dnF 1.4s ease-in-out infinite;transform-origin:110px 66px}@keyframes dnF{50%{transform:scale(.92,1.06) skewX(3deg)}}
+.dn-h1{animation:dnH 3.2s ease-in-out infinite}.dn-h2{animation:dnH 3.2s ease-in-out 1.6s infinite}@keyframes dnH{50%{transform:translateY(-6px)}}.dn-tw{animation:dnT 2.4s ease-in-out infinite}@keyframes dnT{50%{opacity:.2}}
+.dn-step{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#fff;margin-bottom:10px}.dn-step b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a0717;font-size:11px}
+.dn-themes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.dn-themes button{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:rgba(255,255,255,.8);font:600 11px/1 Montserrat,sans-serif;cursor:pointer}
+.dn-themes button i{width:8px;height:8px;border-radius:50%;background:var(--dc)}.dn-themes button.on{background:rgba(255,255,255,.12);border-color:var(--dc);color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.dn-idea{position:relative;background:linear-gradient(160deg,#fbf3e6,#f1e2cc);color:#4a1a30;border-radius:16px;padding:14px 14px 12px 18px;box-shadow:0 12px 30px rgba(0,0,0,.35);overflow:hidden}.dn-idea:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--dc)}
+.dn-in{animation:dnIn .45s cubic-bezier(.2,.8,.2,1) both}@keyframes dnIn{0%{opacity:0;transform:rotateY(60deg) translateX(24px)}100%{opacity:1;transform:none}}
+.dn-itop{display:flex;justify-content:space-between;align-items:center}.dn-chip{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8a4a62}.dn-chip i{width:8px;height:8px;border-radius:50%;background:var(--dc)}.dn-n{font-size:10px;color:#b08a98}
+.dn-iq{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.2;margin:8px 0 10px;color:#3a0f22}
+.dn-sh{border:1px solid rgba(138,74,98,.3);background:rgba(255,255,255,.55);color:#6a2a44;border-radius:99px;padding:9px 14px;font:600 10.5px/1 Montserrat,sans-serif;cursor:pointer}
+.dn-ll{margin-top:10px;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.6)}
+.dn-inp{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(230,185,143,.4);background:rgba(255,255,255,.06);color:#fff;font:500 15px/1.2 Montserrat,sans-serif;color-scheme:dark}
+.dn-plan{text-align:center}.dn-when{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:24px;color:#fff;margin:6px 0 4px}
+.dn-ring{position:relative;width:150px;height:150px;margin:8px auto 0}.dn-ring svg{width:100%;height:100%}#dnRing{transition:stroke-dashoffset 1s}.dn-rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.dn-rin span{font-size:34px;color:#e89ab8;animation:dnB 1.2s ease-in-out infinite}@keyframes dnB{15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}60%{transform:scale(1)}}.dn-rin small{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:2px}
+.dn-count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.dn-count div{padding:10px 4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(230,185,143,.2)}.dn-count b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:500;color:var(--gold);line-height:1}.dn-count small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.dn-flip{animation:dnFl .45s both}@keyframes dnFl{0%{transform:translateY(-6px);opacity:.2}100%{transform:none;opacity:1}}
+.dn-what{padding:12px;border-radius:12px;background:rgba(232,154,184,.08);border:1px solid rgba(232,154,184,.25);font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;line-height:1.3;color:#fff}.dn-what span{display:block;font:700 9.5px/1 Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e89ab8;margin-bottom:6px}
+.dn-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.dn-btns .btn{font-size:11px;padding:12px 6px}
+.dn-past{margin:10px 18px}.dn-past div{display:flex;gap:8px;align-items:baseline;font-size:12px;color:rgba(255,255,255,.7);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}.dn-past i{color:#e89ab8;font-style:normal}.dn-past span{color:var(--gold);min-width:46px}
+
 .sun-cal-wrap{display:flex;justify-content:center;padding:6px 0}
 .sun-cal-wrap canvas{cursor:default}
 .stage-head{display:flex;align-items:center;justify-content:space-between;padding:56px 18px 10px;position:relative;z-index:5}
@@ -522,8 +543,8 @@ body.mm-jp .mm-jp-hide{display:none !important}
     <div class="rtl-node">
       <div class="rtl-dot"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.5c.8-.3 1.6-.5 2.5-.5 2.8 0 5 2.2 5 5"/></svg></div>
       <div class="rtl-step">S5 · Share</div>
-      <div class="rtl-title">The Pillow Note</div>
-      <div class="rtl-desc">Before you sleep, each of you writes what you love or want to tell the other, and slips it inside their pillow. You wake up to it. At the end of the month: dinner with other couples.</div>
+      <div class="rtl-title">Our Date Night</div>
+      <div class="rtl-desc">Choose a date for a romantic evening together, pick an idea, and watch the countdown. At the end of the month: dinner with other couples.</div>
     </div>
   </div>
 
@@ -1205,26 +1226,11 @@ body.mm-jp .mm-jp-hide{display:none !important}
 <section class="screen" id="s-r5">
   <div class="stage-head"><span class="back-link" onclick="goStep(4)">← Sense</span><span class="stage-count">5 / 5</span></div>
   <div class="rule-label"><span class="eyebrow">S5 · SHARE</span></div>
-  <div class="sec-title">The Pillow Note</div>
-  <div class="sec-title-sub">tonight, before you sleep</div>
-  <div class="note-hero" id="noteHero"></div>
-  <p class="body-copy" style="margin-top:8px">Each of you takes a small piece of paper and writes something you love about the other, or something you want to tell them. Fold it, and slip it inside your partner's pillow. In the morning, they'll find it. Don't read it together; let it be a quiet gift.</p>
-
-  <div class="glass-card" style="margin-top:14px">
-    <div class="eyebrow" style="text-align:left;margin-bottom:8px">Tonight's prompt</div>
-    <p class="note-prompt" id="notePrompt"></p>
-    <p style="font-size:11px;color:rgba(255,255,255,.45);line-height:1.6;margin-top:8px" id="noteLang"></p>
-    <div style="padding:0;margin-top:12px">
-      <div class="check-item" onclick="toggleCk(this);noteTick()" id="ckWrote"><div class="ck-dot">✓</div><div><div class="ck-text">I wrote my note on paper.</div></div></div>
-      <div class="check-item" onclick="toggleCk(this);noteTick()" id="ckHid"><div class="ck-dot">✓</div><div><div class="ck-text">I hid it inside my partner's pillow.</div></div></div>
-    </div>
-    <textarea class="refl-ta" id="bowlOffering" rows="2" placeholder="Optional: keep a copy of your note, only on your phone..." style="margin-top:10px"></textarea>
-    <button class="btn btn-ghost" style="width:100%;margin-top:8px" onclick="saveBowl()">Keep a copy ✦</button>
-    <p style="font-size:11px;color:var(--gold);text-align:center;margin-top:6px;display:none" id="bowlMsg">✦ Kept. You'll read all your notes on day 30.</p>
-    <div id="promiseList" style="margin-top:6px"></div>
-  </div>
-
-  <div class="glass-card" style="margin-top:12px" id="digitalNoteBox"></div>
+  <div class="sec-title">Our Date Night</div>
+  <div class="sec-title-sub">one evening, just the two of you</div>
+  <div class="dn-hero" id="dnHero"></div>
+  <p class="body-copy" style="margin-top:8px">You've talked, answered and written to each other. Now give it a place in your calendar: choose a date, pick what you'll do, and let the countdown build the excitement.</p>
+  <div id="dnBox"></div>
 
   <div style="padding:14px 18px 0"><button class="btn btn-primary" style="width:100%" id="markBtn" onclick="markDay()">✦ Mark today's practice complete</button></div>
   <p style="font-size:12px;color:var(--gold);text-align:center;display:none;margin-top:8px" id="markMsg"></p>
@@ -1349,7 +1355,7 @@ function goWelcome(){show('s-welcome')}
 function scStartBanner(){var h=document.getElementById('s-home');if(!h)return;var b=document.getElementById('scStartBanner');var sd=scStartDate(),t=new Date();t.setHours(0,0,0,0);if(!sd||sd<=t){if(b)b.remove();return}var n=Math.round((sd-t)/864e5);if(!b){b=document.createElement('div');b.id='scStartBanner';b.className='sc-start-banner';var pw=h.querySelector('.progress-wrap');if(pw)pw.parentNode.insertBefore(b,pw);else h.appendChild(b)}b.innerHTML='<b>Your ritual begins '+(n===1?'tomorrow':'on '+fmtStart(sd))+'</b><span>'+(n===1?'':'In '+n+' days. ')+'Until then, finish your profile quizzes together.</span>'}
 function goHome(){show('s-home');renderHome();try{scStartBanner()}catch(e){}drawSunCal();buildCal('calHome');try{var h=document.getElementById('homeHello');if(h)h.textContent='Hi, '+(localStorage.getItem('sc_greet')||'beautiful')}catch(e){}}
 function pickGreet(b){document.querySelectorAll('#greetPick button').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}
-function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero();try{npRender();npCheck()}catch(e){}}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){renderNote();buildCal('calSeed');startTimer();drawDinnerRing()}}
+function goStep(n){show('s-r'+n);if(n===1){loadBeforePhoto()}if(n===2){renderPillowHero();try{npRender();npCheck()}catch(e){}}if(n===3){renderHands()}if(n===4){renderLesson();renderTodayMindset();updateGameStatus()}if(n===5){try{renderDate()}catch(e){};buildCal('calSeed');startTimer();drawDinnerRing()}}
 function completeRitual(){var dn=daysDone();showDone('Day '+dn+' is yours.',DONE_QUOTES[dn%DONE_QUOTES.length])}
 function showDone(t,q){var dn=daysDone();var lvlN={A:'Reconnect',B:'Deepen',C:'Ignite'};document.getElementById('doneTitle').textContent=t;document.getElementById('doneDay').textContent='DAY '+dn+' OF 30 · '+(lvlN[S.path]||'Deepen').toUpperCase();document.getElementById('doneQuote').textContent='"'+q+'"';show('s-done')}
 function showRefs(){show('s-refs');renderRefs()}
@@ -1448,17 +1454,23 @@ function showQuizResult(){
 
 
 /* ── Home ── */
-function daysDone(){return S.days.filter(Boolean).length}
+/* A ritual day counts when you mark it here OR play that night in the Pillow Game */
+function scToday(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dayDates(){var u={};try{var g=JSON.parse(localStorage.getItem('scg_state')||'null');(g&&g.nights||[]).forEach(function(x){u[x]=1})}catch(e){}try{Object.keys(JSON.parse(localStorage.getItem('sc_day_dates')||'{}')||{}).forEach(function(x){u[x]=1})}catch(e){}return u}
+function syncDays(){var u=dayDates(),n=Object.keys(u).length,have=S.days.filter(Boolean).length;if(n>have){var c=0;for(var i=0;i<30&&c<n-have;i++){if(!S.days[i]){S.days[i]=true;c++}}try{sv()}catch(e){}}}
+function todayDone(){return !!dayDates()[scToday()]}
+function daysDone(){syncDays();return S.days.filter(Boolean).length}
+function dayIdx(){var dn=daysDone();return Math.min(29,todayDone()&&dn>0?dn-1:dn)}
 function getStreak(){var s=0;for(var i=S.days.length-1;i>=0;i--){if(S.days[i])s++;else if(s>0)break}return s}
 function renderHome(){
   var dn=daysDone();
   var pct=Math.round((dn/30)*100);
-  document.getElementById('homeChip').textContent='PATH '+S.path+' · DAY '+(dn+1)+' OF 30';
+  document.getElementById('homeChip').textContent='PATH '+S.path+' · DAY '+(dayIdx()+1)+' OF 30';
 
   // Progress bar
   var pctEl=document.getElementById('pctLabel');if(pctEl)pctEl.textContent=pct+'%';
   var fillEl=document.getElementById('homeFill');if(fillEl)setTimeout(function(){fillEl.style.width=pct+'%'},100);
-  var dayEl=document.getElementById('dayNum');if(dayEl)dayEl.innerHTML=(dn+1)+'<span>/30</span>';
+  var dayEl=document.getElementById('dayNum');if(dayEl)dayEl.innerHTML=(dayIdx()+1)+'<span>/30</span>';
   var streakEl=document.getElementById('chipStreak');if(streakEl)streakEl.textContent='✦ '+getStreak()+' streak';
 
   // Day 1 reflection
@@ -1600,7 +1612,7 @@ function drawSunCal(){
 
     for(var i=0;i<30;i++){
       var angle=(i/30)*Math.PI*2-Math.PI/2;
-      var done=S.days[i],isCurrent=i===dn;
+      var done=S.days[i],isCurrent=i===dayIdx();
       var innerR=50,outerR=done?140:115;
       if(isCurrent){var pulse=Math.sin(ts*3)*.5+.5;outerR=115+pulse*25}
       var x1=cx+Math.cos(angle)*innerR,y1=cy+Math.sin(angle)*innerR;
@@ -1636,7 +1648,7 @@ function drawSunCal(){
     ctx.font="600 32px 'Montserrat',sans-serif";
     ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillStyle='rgba(230,185,143,.95)';
-    ctx.fillText(dn+1,cx,cy-4);
+    ctx.fillText(dayIdx()+1,cx,cy-4);
     ctx.font="600 8px 'Montserrat',sans-serif";
     ctx.fillStyle='rgba(255,255,255,.35)';
     ctx.fillText('OF 30',cx,cy+16);
@@ -1806,7 +1818,7 @@ function renderTodayMindset(){
 }
 
 /* ── Mark day ── */
-function markDay(){var dn=daysDone(),ix=Math.min(dn,29);if(S.days[ix])return;S.days[ix]=true;sv();buildCal('calSeed');var btn=document.getElementById('markBtn');btn.textContent='✓ Day '+(ix+1)+' is yours';btn.style.opacity='.65';document.getElementById('markMsg').style.display='block';document.getElementById('markMsg').textContent='✦ Day '+(ix+1)+' marked.'}
+function markDay(){var was=todayDone();if(!was){var before=S.days.filter(Boolean).length;var dd={};try{dd=JSON.parse(localStorage.getItem('sc_day_dates')||'{}')||{}}catch(e){}dd[scToday()]=1;ss('sc_day_dates',JSON.stringify(dd));syncDays();if(S.days.filter(Boolean).length===before){for(var j=0;j<30;j++){if(!S.days[j]){S.days[j]=true;break}}}}var ix=Math.max(0,daysDone()-1);sv();buildCal('calSeed');var btn=document.getElementById('markBtn');btn.textContent='✓ Day '+(ix+1)+' is yours';btn.style.opacity='.65';document.getElementById('markMsg').style.display='block';document.getElementById('markMsg').textContent='✦ Day '+(ix+1)+' marked.'}
 function doRSVP(){S.rsvp=true;sv();var b=document.getElementById('rsvpBtn');b.textContent='✓ RSVP Confirmed';b.style.opacity='.65';b.onclick=null}
 var timerInt=null;
 function startTimer(){var t=document.getElementById('cdNum');if(!t)return;if(timerInt)clearInterval(timerInt);function tick(){var now=new Date(),end=new Date(now.getFullYear(),now.getMonth()+1,0,20,0,0),diff=Math.max(0,end-now),d=Math.floor(diff/86400000);t.textContent=d}tick();timerInt=setInterval(tick,60000)}
@@ -2318,6 +2330,103 @@ function noteSVG(){
   '<path d="M111 52 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4z" fill="#c2407a"/></g></g>'+
   '<path d="M25 70 l-8 -6 M195 70 l8 -6 M25 132 l-8 6 M195 132 l8 6" stroke="#e6b98f" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 }
+
+/* ── Our Date Night (S5): choose a date, pick an idea, countdown ── */
+var DN_IDEAS={
+  home:['Candlelit dinner at home: cook one new recipe together, phones in another room','Living-room picnic on the floor, with your wedding playlist','Build a blanket fort and watch the first film you saw together','Slow dance in the kitchen to three songs you each choose','Spa night: face masks, foot rubs, a long bath','Cook a dish from each other\'s childhood'],
+  out:['Sunset walk by the water, then dessert somewhere new','Dinner at a place neither of you has tried','A pottery or painting class for two','Night market: each of you picks one thing for the other to taste','Stargazing drive away from the city lights','Breakfast date at sunrise'],
+  adventure:['Desert camping under the stars','A day trip to a town you\'ve never visited','Try something neither of you has done: kayaking, climbing, a cooking class','Hot-air balloon or a boat ride at golden hour','A surprise route: one plans the first half, the other the second'],
+  slow:['Bookstore date: choose a book for each other and read in a café','A long walk with no plan and no phones','Write your future together on one big page: home, trips, little dreams','Watch the sunrise with coffee and a blanket','Recreate your first date, with a twist'],
+  surprise:['One of you plans everything. The other only knows the time and the dress code','Three clues hidden at home lead to the date','A surprise picnic in a beautiful spot','A mystery dinner: the other picks the place, you pick dessert']
+};
+var DN_THEMES=[['home','At home','#e89ab8'],['out','Going out','#e6b98f'],['adventure','Adventure','#9ad0c2'],['slow','Slow & cosy','#b9a3e8'],['surprise','Surprise','#f3a37c']];
+var DN_LL={words:'Tell them out loud, during the date, three things you love about them.',time:'Phones away the whole evening. Full attention is the gift.',gifts:'Bring a tiny surprise: a flower, a note, their favourite sweet.',service:'Take care of every detail so they only have to show up.',touch:'Hold hands, sit close, end the night with a long hug.'};
+function dnGet(){try{return JSON.parse(localStorage.getItem('sc_date')||'null')||{}}catch(e){return {}}}
+function dnSet(o){ss('sc_date',JSON.stringify(o))}
+function dnNames(){var g=null;try{g=JSON.parse(localStorage.getItem('scg_state')||'null')}catch(e){};return {g:g,b:(g&&g.b)||'your partner'}}
+function dnHero(){
+  return '<svg width="210" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A candlelit table for two">'+
+  '<defs><radialGradient id="dnGlow"><stop offset="0" stop-color="#f3d48e" stop-opacity=".55"/><stop offset="1" stop-color="#f3d48e" stop-opacity="0"/></radialGradient><linearGradient id="dnT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3245f"/><stop offset="1" stop-color="#5a0f3e"/></linearGradient></defs>'+
+  '<circle class="dn-glow" cx="110" cy="62" r="58" fill="url(#dnGlow)"/>'+
+  '<path d="M28 112 Q110 100 192 112 L180 140 Q110 148 40 140Z" fill="url(#dnT)" stroke="#e6b98f" stroke-opacity=".5"/>'+
+  '<rect x="103" y="66" width="14" height="40" rx="3" fill="#fbf1ea"/><path class="dn-flame" d="M110 44 C116 54 118 60 110 66 C102 60 104 54 110 44Z" fill="#f3d48e"/><path class="dn-flame" d="M110 52 C113 57 113 61 110 64 C107 61 107 57 110 52Z" fill="#fff6dd"/>'+
+  '<g class="dn-h1"><path d="M58 86 c-5 -8 -16 -3 -11 5 l11 10 l11 -10 c5 -8 -6 -13 -11 -5z" fill="#e89ab8"/></g>'+
+  '<g class="dn-h2"><path d="M162 86 c-5 -8 -16 -3 -11 5 l11 10 l11 -10 c5 -8 -6 -13 -11 -5z" fill="#e6b98f"/></g>'+
+  '<circle cx="40" cy="30" r="1.6" fill="#fff" class="dn-tw"/><circle cx="182" cy="24" r="1.4" fill="#fff" class="dn-tw" style="animation-delay:.8s"/><circle cx="160" cy="48" r="1" fill="#fff" class="dn-tw" style="animation-delay:1.6s"/></svg>';
+}
+var dnTimer=null,dnPick={t:null,i:0};
+function dnIdeaHTML(){
+  var th=DN_THEMES.filter(function(x){return x[0]===dnPick.t})[0]||DN_THEMES[0],list=DN_IDEAS[th[0]],idea=list[dnPick.i%list.length];
+  return '<div class="dn-idea dn-in" style="--dc:'+th[2]+'"><div class="dn-itop"><span class="dn-chip"><i></i>'+th[1]+'</span><span class="dn-n">'+((dnPick.i%list.length)+1)+' / '+list.length+'</span></div><div class="dn-iq">'+escH(idea)+'</div><button class="dn-sh" onclick="dnShuffle()">↻ &nbsp;Another idea</button></div>';
+}
+function dnTheme(t){dnPick.t=t;dnPick.i=Math.floor(Math.random()*DN_IDEAS[t].length);renderDate()}
+function dnShuffle(){var l=DN_IDEAS[dnPick.t].length;dnPick.i=(dnPick.i+1+Math.floor(Math.random()*(l-1)))%l;var b=document.getElementById('dnIdea');if(b)b.innerHTML=dnIdeaHTML();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+function dnPad(n){return ('0'+n).slice(-2)}
+function dnLocalVal(d){return d.getFullYear()+'-'+dnPad(d.getMonth()+1)+'-'+dnPad(d.getDate())+'T'+dnPad(d.getHours())+':'+dnPad(d.getMinutes())}
+function dnSave(){
+  var v=(document.getElementById('dnWhen')||{}).value;if(!v){showToast('Choose a day and time first');return}
+  var at=new Date(v);if(isNaN(at)||at<new Date()){showToast('Choose a time in the future ♥');return}
+  var th=DN_THEMES.filter(function(x){return x[0]===dnPick.t})[0],list=DN_IDEAS[dnPick.t];
+  var o=dnGet();o.at=at.toISOString();o.theme=dnPick.t;o.idea=list[dnPick.i%list.length];o.edit=0;dnSet(o);
+  try{mmHearts&&mmHearts()}catch(e){};showToast('It\'s a date ♥');renderDate();
+}
+function dnEdit(){var o=dnGet();o.edit=1;dnSet(o);if(o.theme){dnPick.t=o.theme;var i=DN_IDEAS[o.theme].indexOf(o.idea);dnPick.i=i<0?0:i}renderDate()}
+function dnDone(){var o=dnGet();o.past=o.past||[];o.past.unshift({at:o.at,idea:o.idea});o.at='';o.idea='';o.edit=0;dnSet(o);showToast('Beautiful. Plan the next one ♥');renderDate()}
+function dnWhenText(at){return at.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' · '+at.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+function dnIcs(){
+  var o=dnGet();if(!o.at)return;var a=new Date(o.at),b=new Date(a.getTime()+3*3600e3);
+  var f=function(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')};
+  var t='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Marmaroph//Sacred Connection//EN\r\nBEGIN:VEVENT\r\nUID:'+Date.now()+'@marmaroph.com\r\nDTSTAMP:'+f(new Date())+'\r\nDTSTART:'+f(a)+'\r\nDTEND:'+f(b)+'\r\nSUMMARY:Our Date Night ♥\r\nDESCRIPTION:'+String(o.idea||'').replace(/[,;]/g,' ')+'\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Our Date Night in 2 hours ♥\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR';
+  var u=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));var l=document.createElement('a');l.href=u;l.download='our-date-night.ics';document.body.appendChild(l);l.click();setTimeout(function(){l.remove();URL.revokeObjectURL(u)},500);
+}
+function dnSend(){
+  var o=dnGet();if(!o.at)return;var n=dnNames();
+  var msg='It\'s a date ♥ '+dnWhenText(new Date(o.at))+'. '+o.idea+'. Love, from our Sacred Connection ritual.';
+  if(navigator.share){navigator.share({title:'Our Date Night',text:msg}).catch(function(){});return}
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function dnTick(){
+  var o=dnGet(),el=document.getElementById('dnCount');if(!el||!o.at){clearInterval(dnTimer);return}
+  var ms=new Date(o.at)-new Date();
+  if(ms<=0){clearInterval(dnTimer);renderDate();return}
+  var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sc=Math.floor(ms%6e4/1e3);
+  [['dnD',d],['dnH',h],['dnM',m],['dnS',sc]].forEach(function(x){var e=document.getElementById(x[0]);if(e){var v=x[0]==='dnD'?String(x[1]):dnPad(x[1]);if(e.textContent!==v){e.textContent=v;e.classList.remove('dn-flip');void e.offsetWidth;e.classList.add('dn-flip')}}});
+  var ring=document.getElementById('dnRing');if(ring){var total=Math.max(1,new Date(o.at)-new Date(o.setAt||o.at).getTime()+ms);var frac=Math.max(0,Math.min(1,1-ms/(7*864e5)));ring.style.strokeDashoffset=String(440*(1-frac))}
+}
+function renderDate(){
+  var hero=document.getElementById('dnHero');if(hero&&!hero.innerHTML)hero.innerHTML=dnHero();
+  var box=document.getElementById('dnBox');if(!box)return;clearInterval(dnTimer);
+  var o=dnGet(),n=dnNames(),g=n.g,LLN={words:'Words of Affirmation',time:'Quality Time',gifts:'Receiving Gifts',service:'Acts of Service',touch:'Physical Touch'},ll=g&&g.lang&&g.lang.b&&DN_LL[g.lang.b.p]?LLN[g.lang.b.p]+'. '+DN_LL[g.lang.b.p]:'';
+  var planned=o.at&&!o.edit,past=planned&&new Date(o.at)<=new Date();
+  var h='';
+  if(planned&&!past){
+    var at=new Date(o.at);
+    h+='<div class="glass-card dn-plan"><div class="eyebrow" style="color:var(--gold)">It\'s a date ♥</div>'+
+      '<div class="dn-when">'+escH(dnWhenText(at))+'</div>'+
+      '<div class="dn-ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" stroke="rgba(255,255,255,.08)" stroke-width="6" fill="none"/><circle id="dnRing" cx="80" cy="80" r="70" stroke="url(#dnRg)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="440" transform="rotate(-90 80 80)"/><defs><linearGradient id="dnRg"><stop offset="0" stop-color="#e6b98f"/><stop offset="1" stop-color="#e89ab8"/></linearGradient></defs></svg>'+
+      '<div class="dn-rin"><span>♥</span><small>until our date</small></div></div>'+
+      '<div class="dn-count" id="dnCount"><div><b id="dnD">-</b><small>days</small></div><div><b id="dnH">--</b><small>hours</small></div><div><b id="dnM">--</b><small>min</small></div><div><b id="dnS">--</b><small>sec</small></div></div>'+
+      '<div class="dn-what"><span>The plan</span>'+escH(o.idea||'')+'</div>'+
+      (ll?'<div class="dn-ll">'+escH(n.b)+'\'s love language is '+escH(ll)+'</div>':'')+
+      '<div class="dn-btns"><button class="btn btn-ghost" onclick="dnIcs()">📅 &nbsp;Add to calendar</button><button class="btn btn-ghost" onclick="dnSend()">♥ &nbsp;Send to '+escH(n.b)+'</button></div>'+
+      '<button class="btn btn-ghost" style="width:100%;margin-top:8px;border:none;font-size:11px" onclick="dnEdit()">Change date or idea</button></div>';
+  }else if(past){
+    h+='<div class="glass-card" style="text-align:center"><div class="eyebrow" style="color:var(--gold)">Your date night</div><div class="dn-when">'+escH(dnWhenText(new Date(o.at)))+'</div><p class="body-copy" style="margin:6px 0 12px">'+escH(o.idea||'')+'</p><button class="btn btn-primary" style="width:100%" onclick="dnDone()">We had our date ♥ Plan the next one</button></div>';
+  }else{
+    if(!dnPick.t){dnPick.t=o.theme||'home';dnPick.i=Math.floor(Math.random()*DN_IDEAS[dnPick.t].length)}
+    var def=o.at?new Date(o.at):(function(){var d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));d.setHours(19,30,0,0);return d})();
+    h+='<div class="glass-card"><div class="dn-step"><b>1</b>Choose your kind of evening</div>'+
+      '<div class="dn-themes">'+DN_THEMES.map(function(x){return '<button class="'+(x[0]===dnPick.t?'on':'')+'" style="--dc:'+x[2]+'" onclick="dnTheme(\''+x[0]+'\')"><i></i>'+x[1]+'</button>'}).join('')+'</div>'+
+      '<div id="dnIdea">'+dnIdeaHTML()+'</div>'+
+      (ll?'<div class="dn-ll">'+escH(n.b)+'\'s love language is '+escH(ll)+'</div>':'')+
+      '<div class="dn-step" style="margin-top:16px"><b>2</b>Choose the day and time</div>'+
+      '<input type="datetime-local" class="dn-inp" id="dnWhen" value="'+dnLocalVal(def)+'" min="'+dnLocalVal(new Date())+'">'+
+      '<button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="dnSave()">Set our date ♥</button></div>';
+  }
+  if(o.past&&o.past.length)h+='<div class="dn-past"><div class="eyebrow" style="text-align:left;margin-bottom:6px">Our dates so far · '+o.past.length+'</div>'+o.past.slice(0,4).map(function(x){return '<div><i>♥</i><span>'+escH(new Date(x.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</span>'+escH(x.idea)+'</div>'}).join('')+'</div>';
+  box.innerHTML=h;
+  if(planned&&!past){dnTick();dnTimer=setInterval(dnTick,1000)}
+}
 function renderHands(){var h=document.getElementById('handsHero');if(h&&!h.innerHTML)h.innerHTML='<img src="img/deco-sacred-gold.png" alt="" width="200" style="opacity:.6">'}
 
 /* ── Heart calendar: the only calendar ── */
@@ -2351,7 +2460,7 @@ function drawSunCal(){
     if(dn>1){ctx.beginPath();for(var i=0;i<dn&&i<30;i++){if(i===0)ctx.moveTo(pts[i][0],pts[i][1]);else ctx.lineTo(pts[i][0],pts[i][1])}
       ctx.strokeStyle='rgba(230,185,143,.75)';ctx.lineWidth=2;ctx.shadowColor='rgba(232,154,184,.7)';ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0}
     for(var i=0;i<30;i++){
-      var p=pts[i],done=S.days[i],cur=i===dn;
+      var p=pts[i],done=S.days[i],cur=i===dayIdx();
       var r=done?4.5:(cur?4+Math.sin(ts*3)*1.6:2.4);
       if(done||cur){ctx.beginPath();ctx.arc(p[0],p[1],r*3.2,0,Math.PI*2);var gg=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],r*3.2);gg.addColorStop(0,cur?'rgba(255,214,228,.55)':'rgba(230,185,143,.45)');gg.addColorStop(1,'rgba(230,185,143,0)');ctx.fillStyle=gg;ctx.fill()}
       if(PDAYS[i]){ctx.beginPath();ctx.arc(p[0],p[1],r+3.2,0,Math.PI*2);ctx.strokeStyle='rgba(244,195,212,.85)';ctx.lineWidth=1.4;ctx.stroke()}
@@ -2362,7 +2471,7 @@ function drawSunCal(){
       ctx.fillText(i+1,lp[0],lp[1]);
     }
     ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.font="300 54px 'Cormorant Garamond',serif";ctx.fillStyle='#fff';ctx.fillText(Math.min(dn+1,30),cx,cy-22);
+    ctx.font="300 54px 'Cormorant Garamond',serif";ctx.fillStyle='#fff';ctx.fillText(dayIdx()+1,cx,cy-22);
     ctx.font="600 8px 'Montserrat',sans-serif";ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText('DAY · OF 30',cx,cy+10);
     sunAnimId=requestAnimationFrame(frame);
   }
