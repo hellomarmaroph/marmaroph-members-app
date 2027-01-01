@@ -69,7 +69,7 @@
   function keyGet() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function member() { try { return JSON.parse(localStorage.getItem('marmaroph_member')) || {}; } catch (e) { return {}; } }
   function askSignIn() {
-    if (document.getElementById('mmSignIn') || !document.body) return;
+    if (document.getElementById('mmSignIn') || document.getElementById('authEmail') || !document.body) return; /* never over the login form */
     var s = es(), d = document.createElement('div'), b = document.createElement('a');
     d.id = 'mmSignIn'; d.setAttribute('role', 'alert');
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:440px;margin:auto;z-index:2147482000;background:#fff;color:#044147;border-radius:20px;padding:16px 18px;font:500 15px/1.45 Montserrat,Arial,sans-serif;text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.3)';
@@ -90,7 +90,7 @@
     } else if (key && !post && GET.test(name)) o = Object.assign({}, o, { headers: Object.assign({}, o && o.headers, { 'X-MM-Key': key }) });
     return real.call(window, url, o).then(function (r) {
       if (post && IN.test(name) && r.ok) return r.clone().json().then(function (d) {
-        if (d && d.mmKey) { try { localStorage.setItem(KEY, JSON.stringify({ id: d.memberId, key: d.mmKey })); } catch (e) {} }
+        if (d && d.mmKey) { try { localStorage.setItem(KEY, JSON.stringify({ id: d.memberId, key: d.mmKey })); } catch (e) {} var n = document.getElementById('mmSignIn'); if (n) n.remove(); }
         return r;
       }, function () { return r; });
       if (r.status === 401 && (post ? POST : GET).test(name)) r.clone().json().then(function (d) {
