@@ -1219,6 +1219,169 @@
   window.ntFinish = function (x) { _fin2(x); if (LV.on) ntLiveStop(); };
   var _gt2 = goTable;
   goTable = function () { _gt2(); var el = document.getElementById('ntPres'); if (el) el.style.display = 'none'; };
+
+  /* ── Drafts: typed words survive every refresh and every move ── */
+  function dKey(w) { return W ? 'sc_draft_' + W.d + '_' + W.id + '_' + w : ''; }
+  function dGet(k) { try { return k ? localStorage.getItem(k) || '' : ''; } catch (e) { return ''; } }
+  function dSet(k, v) { try { if (!k) return; if (v && v.trim()) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
+  function dCapture() { ['a', 'b'].forEach(function (w) { var el = document.getElementById('type_' + w); if (el && el.dataset.dk) dSet(el.dataset.dk, el.value); }); }
+  var _rw3 = renderWrite;
+  renderWrite = function () {
+    dCapture();
+    if (W) ['a', 'b'].forEach(function (w) { if (!W[w] && typing[w] === undefined && dGet(dKey(w))) typing[w] = true; });
+    _rw3();
+    if (!W) return;
+    ['a', 'b'].forEach(function (w) {
+      var k = dKey(w);
+      if (W[w]) { dSet(k, ''); return; }
+      var el = document.getElementById('type_' + w); if (!el) return;
+      el.dataset.dk = k;
+      var d = dGet(k); if (d && !el.value) el.value = d;
+      el.addEventListener('input', function () { dSet(k, el.value); });
+    });
+  };
+  window.renderWrite = renderWrite;
+  /* Saves what is typed, or the draft kept for this card, before any move */
+  var _as = ntAutoSave;
+  window.ntAutoSave = function () {
+    if (!W) return 0;
+    dCapture();
+    ['a', 'b'].forEach(function (w) {
+      if (W[w] || busy[w] || typing[w] === false) return;
+      var el = document.getElementById('type_' + w), d = dGet(dKey(w));
+      if (!el && d && canScan(w)) { var t = document.createElement('textarea'); t.id = 'type_' + w; t.style.display = 'none'; t.value = d; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 0); }
+      else if (el && !el.value.trim() && d) el.value = d;
+    });
+    var n = _as();
+    ['a', 'b'].forEach(function (w) { if (W && W[w]) dSet(dKey(w), ''); });
+    return n;
+  };
+  ntAutoSave = window.ntAutoSave;
+  /* When the partner moves both phones on (Begin together), save first */
+  var _open3 = ntOpen;
+  window.ntOpen = function (i) { if (W && typeof NI === 'number' && i !== NI) ntAutoSave(); _open3(i); };
+  ntOpen = window.ntOpen;
+  /* Leaving the page or the app: keep the draft */
+  window.addEventListener('pagehide', dCapture);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) dCapture(); });
+
+  /* ── Cards that point to Our map carry what they need right on the card ── */
+  function tipsHTML() {
+    var T = typeOf('b'), E = T && window.ENN && ENN[T.t];
+    var h = '<div class="tt-box"><div class="tt-ey">' + ic('compass', 14, '#b9a3e8') + (E ? esc(G.b) + ' · Type ' + T.t + ' · ' + esc(E.n.replace('The ', '')) + (T.guess ? ' <i>(your guess)</i>' : '') : 'Your partner\'s type') + '</div>';
+    if (E) {
+      h += [['heart', '#e89ab8', 'What ' + esc(G.b) + ' needs', E.need], ['moon', '#e6b98f', 'Under stress', E.stress], ['sparkle', '#9ad0c2', 'The gift', E.gift]].map(function (x, i) {
+        return '<div class="tt-tip" style="--tc:' + x[1] + '"><span class="tt-n">' + (i + 1) + '</span><div><b>' + ic(x[0], 12, x[1]) + x[2] + '</b><p>' + esc(x[3]) + '</p></div></div>';
+      }).join('');
+    } else h += '<p class="tt-none">' + esc(G.b) + ' hasn\'t picked a type yet. Open Our map to add it, then come back to this card.</p>';
+    return h + '<button class="tt-open" onclick="ttMap()">' + ic('compass', 14, '#f3d9a4') + 'Open Our map</button></div>';
+  }
+  window.ttMap = function () {
+    var sh = document.createElement('div'); sh.className = 'tt-sheet';
+    sh.innerHTML = '<div class="tt-in"><button class="tt-x" onclick="this.closest(\'.tt-sheet\').remove()">Back to the card ✕</button><div id="scMapSheet"></div></div>';
+    document.body.appendChild(sh);
+    if (window.SCMAP) { cacheDiag && cacheDiag(); SCMAP.card('scMapSheet', { noMore: 1 }); }
+  };
+  var _rw4 = renderWrite;
+  renderWrite = function () {
+    _rw4();
+    var old = document.getElementById('ttTips'); if (old) old.remove();
+    if (!W || !/type tips|things about your partner's personality type/i.test(W.q || '')) return;
+    var how = document.getElementById('wHow'); if (!how) return;
+    how.insertAdjacentHTML('beforebegin', '<div id="ttTips">' + tipsHTML() + '</div>');
+  };
+  window.renderWrite = renderWrite;
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.tt-box{margin:14px 0 4px;padding:14px;border-radius:18px;background:linear-gradient(160deg,rgba(185,163,232,.14),rgba(255,255,255,.03));border:1px solid rgba(185,163,232,.35)}' +
+      '.tt-ey{display:flex;align-items:center;gap:7px;font:700 10px/1.3 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8c9f5;margin-bottom:10px}.tt-ey i{font-style:normal;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.5)}' +
+      '.tt-tip{display:flex;gap:10px;padding:10px;margin-top:8px;border-radius:14px;background:rgba(255,255,255,.05);border-left:3px solid var(--tc);animation:ntUp .4s both}.tt-tip:nth-child(3){animation-delay:.08s}.tt-tip:nth-child(4){animation-delay:.16s}' +
+      '.tt-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#2a0717;font:700 12px/1 Montserrat,sans-serif}' +
+      '.tt-tip b{display:flex;align-items:center;gap:5px;font:600 11px/1.2 Montserrat,sans-serif;color:#fff;margin-bottom:3px}.tt-tip p{margin:0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.78)}' +
+      '.tt-none{font-size:12.5px;color:rgba(255,255,255,.7);margin:0}' +
+      '.tt-open{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:12px;padding:11px;border-radius:99px;border:1px solid rgba(230,185,143,.45);background:rgba(230,185,143,.1);color:#f3d9a4;font:600 11px/1 Montserrat,sans-serif;letter-spacing:.06em;cursor:pointer}' +
+      '.tt-sheet{position:fixed;inset:0;z-index:9000;background:rgba(20,3,12,.86);backdrop-filter:blur(8px);overflow:auto;animation:ntUp .3s both}.tt-in{max-width:520px;margin:0 auto;padding:18px 16px 40px}' +
+      '.tt-x{display:block;margin:0 0 12px auto;padding:9px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:600 11px/1 Montserrat,sans-serif;cursor:pointer}';
+    document.head.appendChild(st);
+  })();
+
+  /* ── Pillow note prompts: a theme to write from, shuffle for another ── */
+  var NP = [
+    ['Personality', '#e6b98f', 'The trait I love most in you', 'The thing I love most about who you are is '],
+    ['Personality', '#e6b98f', 'Something about your character that makes me proud', 'I admire how you '],
+    ['Physical', '#e89ab8', 'What I find most beautiful about you', 'The part of you I could look at all day is '],
+    ['Physical', '#e89ab8', 'Your smile, your hands, your eyes: pick one', 'I melt every time I see your '],
+    ['Dreams & goals', '#9ad0c2', 'A dream of yours I believe in', 'I believe in you so much, especially when it comes to '],
+    ['Dreams & goals', '#9ad0c2', 'A goal I want to cheer you on for this year', 'This year I want to be right next to you while you '],
+    ['A memory', '#b9a3e8', 'A moment with you I keep replaying', 'I still smile when I remember '],
+    ['A memory', '#b9a3e8', 'The first time I knew', 'I knew you were my person when '],
+    ['Tonight', '#e6b98f', 'Something from tonight\'s answers', 'Tonight I loved hearing that '],
+    ['Thank you', '#f0c987', 'Something you did this week that I noticed', 'Thank you for '],
+    ['Future us', '#9ad0c2', 'Something I can\'t wait to do with you', 'I can\'t wait for the day we '],
+    ['Future us', '#9ad0c2', 'A little picture of our future home', 'I picture us on a slow Sunday, '],
+    ['Little things', '#e89ab8', 'A tiny habit of yours I secretly adore', 'I secretly love the way you '],
+    ['Little things', '#e89ab8', 'Something small that makes my day', 'My day gets better when you '],
+    ['Admiration', '#f0c987', 'Something you do better than anyone', 'Nobody does it like you when you '],
+    ['Safe with you', '#b9a3e8', 'How you make me feel at home', 'With you I feel safe when '],
+    ['Playful', '#f3a37c', 'Tomorrow\'s tiny mission for you', 'Your mission today, if you accept it: '],
+    ['Playful', '#f3a37c', 'A compliment you have never heard from me', 'I have never told you this, but '],
+    ['Proud of you', '#f0c987', 'Something I am proud of you for', 'I am so proud of you for '],
+    ['Wake up smiling', '#e6b98f', 'Three words for you this morning', 'Good morning, my '],
+  ];
+  function npSeed() { var d = today(), h = 0, s = d + myRole(); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % NP.length; }
+  var npI = -1;
+  function npHTML(i, anim) {
+    var p = NP[i];
+    return '<div class="np-card' + (anim ? ' np-in' : '') + '" style="--npc:' + p[1] + '">' +
+      '<div class="np-top"><span class="np-chip"><i></i>' + esc(p[0]) + '</span><span class="np-n">' + (i + 1) + ' / ' + NP.length + '</span></div>' +
+      '<div class="np-q">' + esc(p[2]) + '</div>' +
+      '<div class="np-start">“' + esc(p[3].trim()) + '...”</div>' +
+      '<div class="np-row"><button class="np-b" onclick="npShuffle()">↻ &nbsp;Another one</button><button class="np-b np-use" onclick="npUse()">✎ &nbsp;Start with this</button></div></div>';
+  }
+  window.npShuffle = function () {
+    var j; do { j = Math.floor(Math.random() * NP.length); } while (j === npI && NP.length > 1);
+    npI = j; var box = document.getElementById('npBox'); if (box) box.innerHTML = npHTML(npI, true);
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+  };
+  window.npUse = function () {
+    var t = document.getElementById('pnText'); if (!t) return;
+    var st = NP[npI][3], cur = t.value.trim();
+    t.value = cur ? cur + '\n\n' + st : st;
+    t.focus(); try { t.setSelectionRange(t.value.length, t.value.length); } catch (e) {}
+    dSet('sc_draft_note_' + today(), t.value);
+    ntBurst(t, ['♥', '✦', '♡'], 10);
+  };
+  var _note3 = ntNote;
+  window.ntNote = function () {
+    _note3();
+    var t = document.getElementById('pnText'); if (!t) return;
+    if (npI < 0) npI = npSeed();
+    var nk = 'sc_draft_note_' + today();
+    t.insertAdjacentHTML('beforebegin', '<div class="eyebrow" style="color:var(--gold);text-align:center;margin-bottom:8px">Tonight\'s prompt · tap ↻ for another</div><div id="npBox">' + npHTML(npI, false) + '</div>');
+    t.placeholder = 'Write from the prompt, or anything you feel...';
+    var d = dGet(nk); if (d) t.value = d;
+    t.addEventListener('input', function () { dSet(nk, t.value); });
+  };
+  ntNote = window.ntNote;
+  var _send3 = ntNoteSend;
+  window.ntNoteSend = function () { var t = document.getElementById('pnText'); var k = 'sc_draft_note_' + today(); var v = t ? t.value : ''; _send3(); if (v.trim()) setTimeout(function () { if (noteDone()) dSet(k, ''); }, 4000); };
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.np-card{position:relative;background:linear-gradient(160deg,#fbf3e6,#f1e2cc);color:#4a1a30;border-radius:18px;padding:16px 16px 14px;margin:0 0 12px;box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.6);overflow:hidden}' +
+      '.np-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--npc)}' +
+      '.np-card:after{content:"♥";position:absolute;right:-6px;bottom:-22px;font-size:90px;color:var(--npc);opacity:.13;transform:rotate(-14deg)}' +
+      '.np-in{animation:npIn .5s cubic-bezier(.2,.8,.2,1) both}@keyframes npIn{0%{opacity:0;transform:rotateY(70deg) translateX(30px)}100%{opacity:1;transform:none}}' +
+      '.np-top{display:flex;justify-content:space-between;align-items:center}' +
+      '.np-chip{display:inline-flex;align-items:center;gap:6px;font:700 9.5px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8a4a62}' +
+      '.np-chip i{width:8px;height:8px;border-radius:50%;background:var(--npc);box-shadow:0 0 0 3px rgba(0,0,0,.05)}' +
+      '.np-n{font:500 10px/1 Montserrat,sans-serif;color:#b08a98}' +
+      '.np-q{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.15;margin:10px 0 6px;color:#3a0f22}' +
+      '.np-start{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:#8a4a62}' +
+      '.np-row{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}' +
+      '.np-b{flex:1;border:1px solid rgba(138,74,98,.3);background:rgba(255,255,255,.55);color:#6a2a44;border-radius:99px;padding:10px 8px;font:600 10.5px/1 Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer}' +
+      '.np-use{background:#5a1430;color:#f8e6cf;border-color:#5a1430}';
+    document.head.appendChild(st);
+  })();
   setInterval(function () { if (!document.hidden) livePoll(); }, 3500);
   /* Faster reveal while waiting for the partner's answer */
   setInterval(function () { if (!document.hidden && !LV.on && onScreen('g-write') && W && W.a && !W.b) pullAnswers(); }, 5000);
