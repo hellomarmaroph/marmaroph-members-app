@@ -1,0 +1,27 @@
+name: Keep the website's fast copy up to date
+on:
+  pull_request:
+    paths: ['scripts/sync-site.mjs', '.github/workflows/sync-site.yml']
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sync-site
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/sync-site.mjs
+      - if: github.event_name != 'pull_request'
+        run: |
+          git diff --quiet -- site/fast.js && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync the website's fast copy with Wix" -- site/fast.js
+          git pull --rebase -q && git push
