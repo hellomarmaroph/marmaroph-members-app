@@ -116,6 +116,7 @@ export async function get_coupleState(request) {
     const inbox = list.filter(n => n.to === role && Date.parse(n.unlockAt) <= now)
       .map(n => ({ text: n.text, at: n.createdAt, unlockAt: n.unlockAt }));
     const waiting = list.filter(n => n.to === role && Date.parse(n.unlockAt) > now).length;
+    const waitingAt = (list.filter(n => n.to === role && Date.parse(n.unlockAt) > now).map(n => n.unlockAt).sort()[0]) || '';
     return reply(ok, {
       role, ownerName: item.ownerName, partnerName: item.partnerName || '',
       joined: !!item.partnerToken,
@@ -123,7 +124,7 @@ export async function get_coupleState(request) {
       live: (item.live && item.live[other]) || null,
       slug: item.slug || '',
       nameAt: item.nameAt || {},
-      inbox, waiting
+      inbox, waiting, waitingAt
     });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
@@ -223,6 +224,7 @@ export async function post_coupleNote(request) {
     notes.list = notes.list.slice(-90);
     item.notes = notes;
     await wixData.update(CL, item, Q);
+    try { await noteEmail(item, role === 'a' ? 'b' : 'a', unlock); } catch (e) { console.error('pillow note email', e.message); }
     return reply(ok, { ok: true });
   } catch (e) { return reply(serverError, { error: e.message }); }
 }
@@ -322,7 +324,8 @@ export async function post_coupleAnalyze(request) {
     answers.list = answers.list.slice(-200);
     item.answers = answers;
     let mrMail = null;
-    if (entry.mr && theirs) {
+    // Apart nights: the email goes out when the last answer of the night arrives (the phone says so with mrDone)
+    if (entry.mr && theirs && b.mrDone) {
       item.mrSent = item.mrSent || {};
       if (!item.mrSent[date]) { item.mrSent[date] = 1; mrMail = date; }
       const keep = Object.keys(item.mrSent).sort().slice(-14); item.mrSent = keep.reduce((o, k) => (o[k] = 1, o), {});
@@ -583,17 +586,37 @@ async function mrSchedule(item, date) {
     const at = mrAt(date, tz[r] != null ? tz[r] : tz[r === 'a' ? 'b' : 'a']);
     const msg = {
       sender, to: [{ email }], tags: ['morning-reveal'],
-      subject: 'Good morning ☀ ' + them + '’s answers are open',
+      subject: 'You both finished ♥ ' + them + '’s answers are open',
       htmlContent: '<div style="background:#1a0512;padding:36px 18px;font-family:Georgia,serif;text-align:center">' +
         '<div style="max-width:440px;margin:0 auto;background:#2a0b1d;border:1px solid #6b3a4c;border-radius:22px;padding:34px 26px;color:#f6e8de">' +
-        '<div style="font-size:42px">☀️</div>' +
-        '<div style="font:700 10px/1 Arial,sans-serif;letter-spacing:3px;color:#e6b98f;text-transform:uppercase;margin-top:12px">Sacred Connection · Morning reveal</div>' +
-        '<h1 style="font-weight:400;font-size:30px;line-height:1.2;margin:14px 0 10px">Good morning, ' + me + '</h1>' +
-        '<p style="font-size:16px;line-height:1.6;color:#e9d3c6;margin:0 0 24px">Last night you both wrote your answers in the Pillow Game. They were sealed while you slept. ' + them + '’s words are waiting for you now ♥</p>' +
+        '<div style="font-size:42px">💌</div>' +
+        '<div style="font:700 10px/1 Arial,sans-serif;letter-spacing:3px;color:#e6b98f;text-transform:uppercase;margin-top:12px">Sacred Connection · Pillow Game</div>' +
+        '<h1 style="font-weight:400;font-size:30px;line-height:1.2;margin:14px 0 10px">' + me + ', your answers are open</h1>' +
+        '<p style="font-size:16px;line-height:1.6;color:#e9d3c6;margin:0 0 24px">You and ' + them + ' have both answered every card. Your answers were sealed until now. Read each other’s words and see what you are doing well and what you can improve ♥</p>' +
         '<a href="https://app.marmaroph.com/?go=ritual&ritual=sacred-connection" style="display:inline-block;background:#e6b98f;color:#2a0717;text-decoration:none;font:700 15px Arial,sans-serif;padding:15px 30px;border-radius:30px">Open our answers</a>' +
         '<p style="font:12px Arial,sans-serif;color:#a98a8f;margin-top:26px">Read them together if you can, even on a quick call.</p></div></div>'
     };
-    if (at.getTime() > Date.now() + 5 * 60000) msg.scheduledAt = at.toISOString();
     await brevoReq('/smtp/email', 'POST', msg);
   }
+}
+
+// The pillow note: an email to the partner at the moment it opens (7:00 their morning)
+async function noteEmail(item, to, unlock) {
+  const email = await mrEmailOf(to === 'a' ? item.ownerMemberId : item.partnerMemberId);
+  if (!email) return;
+  const me = (to === 'a' ? item.ownerName : item.partnerName) || 'love';
+  const from = (to === 'a' ? item.partnerName : item.ownerName) || 'Your partner';
+  const msg = {
+    sender: await brevoSender(), to: [{ email }], tags: ['pillow-note'],
+    subject: 'Good morning ☀ ' + from + ' left a note in your pillow',
+    htmlContent: '<div style="background:#1a0512;padding:36px 18px;font-family:Georgia,serif;text-align:center">' +
+      '<div style="max-width:440px;margin:0 auto;background:#2a0b1d;border:1px solid #6b3a4c;border-radius:22px;padding:34px 26px;color:#f6e8de">' +
+      '<div style="font-size:46px">💌</div>' +
+      '<div style="font:700 10px/1 Arial,sans-serif;letter-spacing:3px;color:#e6b98f;text-transform:uppercase;margin-top:12px">Sacred Connection · Pillow note</div>' +
+      '<h1 style="font-weight:400;font-size:30px;line-height:1.2;margin:14px 0 10px">Good morning, ' + me + '</h1>' +
+      '<p style="font-size:16px;line-height:1.6;color:#e9d3c6;margin:0 0 24px">Last night ' + from + ' slipped a note inside your pillow. It is sealed with a little heart and waiting for you to open it ♥</p>' +
+      '<a href="https://app.marmaroph.com/?go=ritual&ritual=sacred-connection" style="display:inline-block;background:#e6b98f;color:#2a0717;text-decoration:none;font:700 15px Arial,sans-serif;padding:15px 30px;border-radius:30px">Open my note</a></div></div>'
+  };
+  if (unlock > Date.now() + 5 * 60000) msg.scheduledAt = new Date(unlock).toISOString();
+  await brevoReq('/smtp/email', 'POST', msg);
 }

@@ -393,6 +393,17 @@
     '.br-st{display:flex;gap:8px;margin-bottom:12px}.br-st span{flex:1;text-align:center;padding:9px 4px;border-radius:12px;background:rgba(255,255,255,.05);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55)}.br-st b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:0;color:#f3d9a4;font-weight:500}' +
     '.br-i{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}.br-q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;color:#fff;line-height:1.3}.br-l{font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.7);margin-top:4px}.br-tg{margin-top:6px}.br-tg i{display:inline-block;font-style:normal;font-size:9.5px;padding:3px 8px;border-radius:99px;margin:0 4px 4px 0;background:rgba(232,154,184,.14);color:#f3c1cf}' +
     '.br-n{font-size:11.5px;color:rgba(255,255,255,.7);margin-top:8px}.br-tm{margin-top:12px;padding:12px;border-radius:14px;background:rgba(243,217,164,.1);font-size:12.5px;line-height:1.55;color:#fff}.br-tm span{display:block;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#e6b98f;font-weight:700;margin-bottom:4px}.br-f{font-size:11px;color:rgba(255,255,255,.5);margin-top:12px;text-align:center}' +
+    '.rs{display:grid;gap:10px;margin-top:12px}.rs-c{padding:12px;border-radius:14px;background:rgba(255,255,255,.04)}.rs-h{font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:6px}.rs-i{padding:7px 0;border-top:1px solid rgba(255,255,255,.06);animation:ntUp .5s both}.rs-i:first-of-type{border-top:none}.rs-i b{display:block;font-size:12.5px;color:#fff}.rs-i span{display:block;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.65);margin-top:2px}' +
+    '.mr-pg{width:80%;height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:4px}.mr-pg i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#e6b98f,#e89ab8)}' +
+    '.nt-wait{opacity:.75;cursor:default;display:inline-flex;align-items:center;justify-content:center;gap:8px}.nt-dots{display:inline-flex;gap:3px}.nt-dots i{width:5px;height:5px;border-radius:50%;background:#2a0717;animation:ntDot 1.2s ease-in-out infinite}.nt-dots i:nth-child(2){animation-delay:.2s}.nt-dots i:nth-child(3){animation-delay:.4s}@keyframes ntDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}' +
+    '.pn-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;padding:14px 16px;border-radius:20px;border:1px solid rgba(243,217,164,.45);background:linear-gradient(135deg,rgba(243,217,164,.16),rgba(232,154,184,.12));color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(232,154,184,.18);animation:pnGlow 2.6s ease-in-out infinite}.pn-card.wait{cursor:default;animation:none;border-style:dashed;opacity:.92}' +
+    '@keyframes pnGlow{50%{box-shadow:0 10px 38px rgba(243,217,164,.45)}}.pn-env{flex:none;animation:pnWiggle 3s ease-in-out infinite}.pn-card.wait .pn-env{animation:none}@keyframes pnWiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}' +
+    '.pn-t small{display:block;font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#e6b98f;font-weight:700}.pn-t b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:500;line-height:1.2;margin:3px 0}.pn-t i{display:block;font-style:normal;font-size:11px;color:rgba(255,255,255,.65)}' +
+    '.pn-sheet{position:fixed;inset:0;z-index:9500;background:radial-gradient(circle at 50% 30%,#5a1438,#14040e 75%);display:flex;align-items:center;justify-content:center;padding:24px;animation:ntUp .35s both}.pn-stage{position:relative;width:100%;max-width:400px;text-align:center}' +
+    '.pn-big{transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .6s}.pn-big .seal{transform-origin:60px 48px;transition:transform .5s,opacity .5s}.pn-big.crack{animation:pnShake .5s}.pn-big.crack .seal{transform:scale(1.25) rotate(-12deg)}.pn-big.open .seal{transform:scale(.2) rotate(40deg);opacity:0}.pn-big.open{transform:translateY(110px) scale(.8);opacity:.35}@keyframes pnShake{20%,60%{transform:rotate(-4deg)}40%,80%{transform:rotate(4deg)}}' +
+    '.pn-paper{position:relative;margin:-60px auto 0;width:88%;padding:26px 22px 22px;border-radius:6px;background:linear-gradient(180deg,#fffaf3,#f7eadb);color:#3b1a28;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.45);opacity:0;transform:translateY(60px) rotate(-1deg);transition:all .9s cubic-bezier(.2,.9,.3,1)}.pn-paper.up{opacity:1;transform:translateY(-150px) rotate(-1deg)}' +
+    '.pn-from{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#a0607a;font-weight:700;margin-bottom:10px}.pn-txt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.45;min-height:64px;white-space:pre-wrap}.pn-txt.typing:after{content:"|";font-style:normal;color:#a23d5a;animation:pnCar .8s steps(1) infinite}@keyframes pnCar{50%{opacity:0}}' +
+    '.pn-sign{text-align:right;font-family:"Cormorant Garamond",serif;font-size:18px;color:#a23d5a;margin-top:12px;opacity:0;transition:opacity .8s}.pn-sign.on{opacity:1}.pn-close{margin-top:-120px;opacity:0;transition:opacity .6s;pointer-events:none}.pn-close.on{opacity:1;pointer-events:auto}' +
     '.nt-mode{margin-top:16px;padding:18px 16px;border-radius:22px;background:radial-gradient(circle at 80% 0%,rgba(232,154,184,.18),rgba(40,10,28,.5));border:1px solid rgba(230,185,143,.3)}' +
     '.nt-mopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin-top:12px;padding:16px;border-radius:18px;border:1px solid rgba(230,185,143,.3);background:rgba(255,255,255,.04);color:#fff;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s;animation:ntUp .5s both}' +
     '.nt-mopt:nth-of-type(2){animation-delay:.08s}.nt-mopt:active{transform:scale(.98)}.nt-mopt:hover{border-color:#e6b98f}' +
@@ -536,13 +547,41 @@
       if (document.getElementById('t-play').style.display !== 'none') renderTonight();
     }).catch(function () {});
   }
+  /* The pillow note: sealed until 7:00, then a sealed card to open; the seal breaks, hearts pop and the note types itself */
+  var ENV = '<svg viewBox="0 0 120 84" width="92" height="64"><rect x="4" y="10" width="112" height="70" rx="7" fill="#f3e0cc"/><path d="M4 16 L60 52 L116 16" fill="none" stroke="#c99c78" stroke-width="2"/><path d="M4 14 Q4 10 8 10 L112 10 Q116 10 116 14 L60 50 Z" fill="#ead0b6" stroke="#c99c78" stroke-width="1.5"/><g class="seal"><circle cx="60" cy="48" r="12" fill="#a23d5a"/><path d="M60 54s-6-3.6-7.6-7.3c-1.2-2.7.5-5.8 3.4-5.8 1.7 0 2.9 1 3.4 1.9h1.6c.5-.9 1.7-1.9 3.4-1.9 2.9 0 4.6 3.1 3.4 5.8C66 50.4 60 54 60 54z" fill="#f3c1cf"/></g></svg>';
+  function noteKey(n) { return String(n.createdAt || n.unlockAt || ''); }
   function inboxHTML() {
     if (!INBOX) return '';
     var recent = (INBOX.inbox || []).filter(function (n) { return Date.now() - Date.parse(n.unlockAt) < 20 * 3600e3; });
-    if (recent.length) { var n = recent[recent.length - 1]; return '<div class="nt-inbox"><div class="nt-chip">' + ic('pillows', 14) + 'In your pillow this morning</div><div class="tx">"' + esc(n.text) + '"</div><div class="small" style="margin-top:6px">from ' + esc(G.b) + '</div></div>'; }
-    if (INBOX.waiting) return '<div class="nt-inbox" style="padding:12px"><div class="sub" style="margin:0;color:#fff">' + ic('pillows', 14, '#e89ab8') + ' ' + esc(G.b) + ' left a note in your pillow. It opens at 7:00.</div></div>';
+    if (recent.length) {
+      var n = recent[recent.length - 1], k = noteKey(n), opened = G.noteOpen && G.noteOpen[k];
+      window._ntNote = n;
+      if (!opened) return '<button class="pn-card" onclick="ntOpenNote()"><div class="pn-env">' + ENV + '</div><div class="pn-t"><small>Good morning ♥</small><b>A note from ' + esc(G.b) + ' is in your pillow</b><i>Tap to break the seal</i></div></button>';
+      return '<div class="nt-inbox"><div class="nt-chip">' + ic('pillows', 14) + 'In your pillow this morning</div><div class="tx">"' + esc(n.text) + '"</div><div class="small" style="margin-top:6px">from ' + esc(G.b) + ' · <a href="javascript:void 0" onclick="ntOpenNote()" style="color:var(--gold)">read it again</a></div></div>';
+    }
+    if (INBOX.waiting) {
+      var at = INBOX.waitingAt ? Date.parse(INBOX.waitingAt) : 0, hrs = at ? Math.max(0, Math.round((at - Date.now()) / 36e5)) : 0;
+      return '<div class="pn-card wait"><div class="pn-env">' + ENV + '</div><div class="pn-t"><small>Sealed until 7:00</small><b>' + esc(G.b) + ' left a note in your pillow</b><i>It opens tomorrow morning' + (hrs ? ', in about ' + hrs + ' hour' + (hrs > 1 ? 's' : '') : '') + '. You\'ll get an email.</i></div></div>';
+    }
     return '';
   }
+  window.ntOpenNote = function () {
+    var n = window._ntNote; if (!n) return;
+    G.noteOpen = G.noteOpen || {}; G.noteOpen[noteKey(n)] = 1; save();
+    var o = document.createElement('div'); o.className = 'pn-sheet';
+    o.innerHTML = '<div class="pn-stage"><div class="pn-big">' + ENV.replace('width="92" height="64"', 'width="220" height="154"') + '</div>' +
+      '<div class="pn-paper"><div class="pn-from">From ' + esc(G.b) + ', for you</div><div class="pn-txt" id="pnTxt"></div><div class="pn-sign" id="pnSign">— ' + esc(G.b) + ' ♥</div></div>' +
+      '<button class="btn btn-p pn-close" onclick="this.closest(\'.pn-sheet\').remove();renderTonight()">Keep it in my heart ♥</button></div>';
+    document.body.appendChild(o);
+    var big = o.querySelector('.pn-big');
+    setTimeout(function () { big.classList.add('crack'); try { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); } catch (e) {} }, 500);
+    setTimeout(function () { ntBurst(big, ['♥', '♡', '✦', '♥'], 30); big.classList.add('open'); }, 1100);
+    setTimeout(function () {
+      o.querySelector('.pn-paper').classList.add('up');
+      var el = document.getElementById('pnTxt'), t = String(n.text || ''), i = 0;
+      (function type() { i++; el.textContent = t.slice(0, i); el.classList.add('typing'); if (i < t.length) setTimeout(type, /[.,!?]/.test(t[i - 1]) ? 170 : 38); else { el.classList.remove('typing'); document.getElementById('pnSign').classList.add('on'); o.querySelector('.pn-close').classList.add('on'); setTimeout(function () { ntBurst(el, ['♥', '✦'], 14); }, 200); } })();
+    }, 1700);
+  };
   /* The couple map summary, kept so the ritual's daily page can show it (synced with the account backup) */
   function cacheDiag() {
     try {
@@ -555,7 +594,7 @@
   function briefHTML(day) {
     var L = (G.ans || []).filter(function (x) { return x.d === day && bothOf(x); });
     if (!L.length) return '';
-    if (L.some(function (x) { return mrLocked(x); })) return '<div class="br"><div class="br-ey">' + ic('moon', 13, '#e6b98f') + ' Tonight\'s brief</div><div class="br-t">Sealed until 7:00</div><p class="br-p">Your answers and your brief open together tomorrow morning. Sleep well ♥</p></div>';
+    if (L.some(function (x) { return mrLocked(x); })) { var PG = mrProgress(day); return '<div class="br"><div class="br-ey">' + ic('moon', 13, '#e6b98f') + ' Tonight\'s results</div><div class="br-t">Sealed until you both finish</div><p class="br-p">' + PG.both + ' of ' + PG.total + ' cards answered by both. Your answers and your results open together as soon as ' + esc(G.b) + ' finishes too. You\'ll both get an email ♥</p></div>'; }
     var R = G.react || {}, rx = { new: 0, laugh: 0, love: 0, talk: 0 };
     L.forEach(function (x) { (R[x.id] || []).forEach(function (k) { if (k in rx) rx[k]++; }); });
     var D = {}; try { D = diagLocal(); } catch (e) {}
@@ -570,9 +609,26 @@
       return '<div class="br-i"><div class="br-q">' + esc(x.q) + '</div>' + (line ? '<div class="br-l">' + (x.together ? esc(line) : line) + '</div>' : '') + (tags.length ? '<div class="br-tg">' + tags.map(function (t) { return '<i>' + t + '</i>'; }).join('') + '</div>' : '') + '</div>';
     }).join('');
     if (rx.talk) h += '<div class="br-n">' + ic('words', 13, '#f3d9a4') + ' ' + rx.talk + ' conversation' + (rx.talk > 1 ? 's' : '') + ' to come back to this weekend.</div>';
+    h += resultsHTML(L, D);
     h += '<div class="br-tm"><span>For tomorrow</span>' + esc(tip ? tip.tr : 'One small moment of attention: ask about their day and really listen.') + '</div>';
     h += '<p class="br-f">Sleep well. Your pillow note opens on ' + esc(G.b) + '\'s phone at 7:00.</p><button class="btn btn-g" style="margin-top:10px" onclick="tab(\'results\')">See our map</button></div>';
     return h;
+  }
+  /* What you are doing well, and what you can improve: from tonight's cards and your map */
+  function resultsHTML(L, D) {
+    var good = [], grow = [], R = G.react || {};
+    var loved = L.filter(function (x) { return (R[x.id] || []).some(function (k) { return k === 'love' || k === 'laugh' || k === 'new'; }); });
+    if (loved.length) good.push({ t: 'You opened up to each other', why: loved.length + ' answer' + (loved.length > 1 ? 's' : '') + ' made you smile, laugh or learn something new tonight.' });
+    if (L.length >= 3) good.push({ t: 'You showed up for every card', why: 'Answering every question is what makes this ritual work. Small and steady beats big and rare.' });
+    ((D && D.S) || []).slice(0, 2).forEach(function (x) { good.push({ t: x.t, why: x.why }); });
+    var talk = L.filter(function (x) { return (R[x.id] || []).indexOf('talk') >= 0; });
+    if (talk.length) grow.push({ t: 'Come back to ' + (talk.length > 1 ? 'these' : 'this') + ' together', why: talk.map(function (x) { return x.q; }).slice(0, 2).join(' · ') });
+    var flagged = L.filter(function (x) { return (x.a && x.a.flag) || (x.b && x.b.flag); });
+    flagged.slice(0, 1).forEach(function (x) { grow.push({ t: 'Something to be gentle with', why: (x.a && x.a.flag) || (x.b && x.b.flag) }); });
+    ((D && D.W) || []).filter(function (x) { return x.tr; }).slice(0, 2).forEach(function (x) { grow.push({ t: x.t, why: x.tr }); });
+    var col = function (title, icn, c, arr) { return '<div class="rs-c"><div class="rs-h" style="color:' + c + '">' + ic(icn, 14, c) + ' ' + title + '</div>' + arr.slice(0, 3).map(function (x, i) { return '<div class="rs-i" style="animation-delay:' + (i * .12) + 's"><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span></div>'; }).join('') + '</div>'; };
+    if (!good.length && !grow.length) return '';
+    return '<div class="rs">' + (good.length ? col('What you are doing well', 'heart', '#9fd3c7', good) : '') + (grow.length ? col('What you can improve', 'sprout', '#f0a17f', grow) : '') + '</div>';
   }
   function cut(t) { t = String(t || ''); return esc(t.length > 90 ? t.slice(0, 88) + '…' : t); }
   window.renderTonight = function () {
@@ -621,26 +677,29 @@
     h += '<p class="small" style="margin-top:4px">Weekly check-in: <b style="color:var(--gold)">' + (G.ciDay === 'n7' ? 'every 7th night' : G.ciDay !== undefined && G.ciDay !== null ? DAYS[G.ciDay] + 's' : 'not chosen') + '</b> · <a href="#" style="color:var(--gold)" onclick="ntCiChange();return false">change</a> &nbsp;·&nbsp; <a href="#" style="color:var(--rose)" onclick="ntRepair();return false">Rough day? Repair first</a></p>';
     box.innerHTML = h;
   };
-  /* The morning after a "morning reveal" night: a card at the top opens last night's answers */
+  /* Apart nights: a card at the top while sealed (with progress), then "your answers are open" once you both finish */
   function mrDays() {
-    var out = {}; (G.ans || []).forEach(function (x) { if (x.d < today() && x.d >= daysAgo(3) && (x.mr || (G.tm && G.tm.day === x.d && G.tm.m === 'own')) && bothOf(x)) (out[x.d] = out[x.d] || []).push(x); });
+    var out = {}; (G.ans || []).forEach(function (x) { if (x.d >= daysAgo(3) && (x.mr || (G.tm && G.tm.day === x.d && G.tm.m === 'own'))) (out[x.d] = out[x.d] || []).push(x); });
     return out;
   }
   function morningHTML() {
     var D = mrDays(), days = Object.keys(D).sort().reverse(), h = '';
     days.forEach(function (d) {
-      var u = mrUnlock(d), open = Date.now() >= u.getTime(), seen = G.mrSeen && G.mrSeen[d];
+      var P = mrProgress(d), open = P.done, seen = G.mrSeen && G.mrSeen[d];
       if (open && seen) return;
-      h += '<button class="mr-ban' + (open ? ' open' : '') + '" onclick="' + (open ? 'ntMorning(\'' + d + '\')' : '') + '"><span class="mr-ic">' + ic(open ? 'sun' : 'moon', 26, '#2a0717') + '</span><span><small>' + (open ? 'Good morning' : 'Sealed until 7:00') + '</small><b>' + (open ? 'Last night\'s answers are open ♥' : 'Your answers open at 7:00') + '</b><i>' + D[d].length + ' card' + (D[d].length > 1 ? 's' : '') + ' from ' + new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long' }) + ' night</i></span>' + (open ? '<em>→</em>' : '') + '</button>';
+      if (!open && !P.mine) return;
+      if (!open && d < today() && P.mine === P.total) { /* you finished, still waiting for them */ }
+      h += '<button class="mr-ban' + (open ? ' open' : '') + '" onclick="' + (open ? 'ntMorning(\'' + d + '\')' : '') + '"><span class="mr-ic">' + ic(open ? 'sparkle' : 'moon', 26, '#2a0717') + '</span><span><small>' + (open ? 'You both finished' : 'Sealed until you both finish') + '</small><b>' + (open ? 'Your answers are open ♥' : P.both + ' of ' + P.total + ' answered by both') + '</b><i>' + (open ? 'Read each other\'s words and see your results' : (P.mine === P.total ? 'You\'re done. Waiting for ' + esc(G.b) : 'You answered ' + P.mine + ' of ' + P.total)) + '</i></span>' + (open ? '<em>→</em>' : '') + '</button>';
     });
     return h;
   }
   window.ntMorning = function (d) {
-    var L = mrDays()[d] || []; G.mrSeen = G.mrSeen || {}; G.mrSeen[d] = 1; save();
+    var L = (mrDays()[d] || []).filter(bothOf); G.mrSeen = G.mrSeen || {}; G.mrSeen[d] = 1; save();
     var o = document.createElement('div'); o.className = 'mr-sheet';
-    o.innerHTML = '<div class="mr-in"><div class="eyebrow" style="color:var(--gold);text-align:center">Good morning, ' + esc(G.a) + '</div><div class="nt-h" style="font-size:30px">Last night, in your words</div>' +
+    o.innerHTML = '<div class="mr-in"><div class="eyebrow" style="color:var(--gold);text-align:center">You both finished, ' + esc(G.a) + '</div><div class="nt-h" style="font-size:30px">' + (d === today() ? 'Tonight' : 'That night') + ', in your words</div>' +
       L.map(function (x, i) { return '<div class="mr-card" style="animation-delay:' + (i * .15) + 's"><div class="q">' + esc(x.q) + '</div><div class="mr-two"><div><b>' + esc(G.a) + '</b>' + esc((x.a || {}).text || '') + '</div><div class="pb"><b>' + esc(G.b) + '</b>' + esc((x.b || {}).text || '') + '</div></div>' + (x.together ? '<div class="tg">' + ic('sparkle', 12, '#e6b98f') + ' ' + esc(x.together) + '</div>' : '') + '</div>'; }).join('') +
-      '<button class="btn btn-p" style="margin-top:16px" onclick="this.closest(\'.mr-sheet\').remove();renderTonight()">Start today ♥</button></div>';
+      (function () { var Dg = {}; try { Dg = diagLocal(); } catch (e) {} return resultsHTML(L, Dg); })() +
+      '<button class="btn btn-p" style="margin-top:16px" onclick="this.closest(\'.mr-sheet\').remove();renderTonight()">Close ♥</button></div>';
     document.body.appendChild(o);
     setTimeout(function () { ntBurst(o.querySelector('.nt-h'), ['♥', '✦', '♡', '☀'], 26); }, 300);
   };
@@ -648,7 +707,7 @@
   var MODE = {
     together: { chip: ic('pillows', 14, '#e6b98f') + ' Together tonight', hint: 'Each of you writes on your own phone. When you both answer, the answers open together.' },
     video: { chip: ic('chat', 14, '#e6b98f') + ' Apart · on a video call', hint: 'Talk on video while you play. Both phones show the same card, and answers open together.' },
-    own: { chip: ic('moon', 14, '#e6b98f') + ' Apart · morning reveal', hint: 'Write tonight on your own phone. Your answers stay sealed and open at 7:00 tomorrow, when you each wake up. You\'ll both get an email.' }
+    own: { chip: ic('moon', 14, '#e6b98f') + ' Apart · in your own time', hint: 'Answer whenever you have time, each on your own phone. Your answers stay sealed and open together, with your results, once you have both finished. You\'ll both get an email.' }
   };
   function modeChooserHTML(N) {
     var ap = G.tmStep === 'apart';
@@ -657,11 +716,11 @@
       '<div class="nt-h" style="font-size:26px;margin-top:6px">' + (ap ? 'How will you play?' : 'Tonight we are...') + '</div>' +
       (ap ?
         '<button class="nt-mopt" onclick="ntMode(\'video\')"><span class="mi">' + ic('chat', 26, '#f3d9a4') + '</span><span><b>On a video call</b><small>Call each other first. Both phones show the same card at the same time, and the answers open together.</small></span></button>' +
-        '<button class="nt-mopt" onclick="ntMode(\'own\')"><span class="mi">' + ic('sun', 26, '#f3d9a4') + '</span><span><b>Morning reveal</b><small>Write tonight, each on your own phone. Your answers stay sealed and open at 7:00 tomorrow, with an email to wake up to.</small></span></button>' +
+        '<button class="nt-mopt" onclick="ntMode(\'own\')"><span class="mi">' + ic('sun', 26, '#f3d9a4') + '</span><span><b>In our own time</b><small>Answer whenever you each have time. Everything opens, with your results, once you have both finished.</small></span></button>' +
         '<button class="btn btn-g" style="margin-top:10px;border:none;font-size:10.5px" onclick="G.tmStep=\'\';renderTonight()">Back</button>'
       :
         '<button class="nt-mopt big" onclick="ntMode(\'together\')"><span class="mi">' + ic('pillows', 30, '#f3d9a4') + '</span><span><b>Together</b><small>Side by side on the pillows. Each of you writes on your own phone, then both answers are revealed.</small></span></button>' +
-        '<button class="nt-mopt big" onclick="G.tmStep=\'apart\';renderTonight()"><span class="mi">' + ic('compass', 30, '#f3d9a4') + '</span><span><b>Apart</b><small>Long distance or travelling tonight. Play on a video call, or write tonight and open it together in the morning.</small></span></button>') +
+        '<button class="nt-mopt big" onclick="G.tmStep=\'apart\';renderTonight()"><span class="mi">' + ic('compass', 30, '#f3d9a4') + '</span><span><b>Apart</b><small>Long distance or travelling tonight. Play on a video call, or each answer in your own time and open it together once you both finish.</small></span></button>') +
       '<p class="small" style="margin-top:12px">' + (N.ci ? 'Tonight is your weekly check-in. ' : '') + 'Your answers are saved for both of you, and your weekly reading is made from them after each check-in.</p></div>';
   }
   window.ntMode = function (m) {
@@ -741,7 +800,8 @@
     var old = document.getElementById('ntNav'); if (old) old.remove();
     var h = '<div id="ntNav">';
     var sealed = bothOf(W) && window.mrLocked && mrLocked(W);
-    if (sealed) h += '<p class="small" style="margin-top:4px">' + ic('moon', 13, '#e6b98f') + ' Both answered. Sealed until 7:00 tomorrow ✦</p>';
+    var TMm = G.tm && G.tm.day === today() ? G.tm.m : '', together = TMm === 'together' || TMm === 'video';
+    if (sealed) { var PG = mrProgress(W.d); h += '<p class="small" style="margin-top:4px">' + ic('moon', 13, '#e6b98f') + ' Both answered. Sealed until you finish all ' + PG.total + ' cards (' + PG.both + ' done) ✦</p>'; }
     else if (bothOf(W)) {
       G.rev = G.rev || {};
       if (!G.rev[W.id]) { G.rev[W.id] = 1; G.hearts = (G.hearts || 0) + 1; save(); setTimeout(function () { var a = document.getElementById('slotA'); ntBurst(a || document.body, ['♥', '♥', '✦', '♡'], 22); ntToast('+1 heart · you both answered'); }, 120); }
@@ -751,7 +811,9 @@
     var last = NI >= NL.length - 1;
     h += '<div class="nt-nav">' + (NI > 0 ? '<button class="btn btn-g" onclick="ntGo(-1)">← Previous</button>' : '') +
       (bothOf(W) ? '<button class="btn btn-p" onclick="ntGo(1)">' + (last ? 'Pillow note ♥' : 'Next question →') + '</button>' :
-        '<button class="btn btn-p" onclick="ntSkip()">' + (W.a ? 'Next, while we wait →' : 'Next question →') + '</button>') + '</div>';
+        together ? '<button class="btn btn-p nt-wait" disabled>' + (W.a || W.b ? '<span class="nt-dots"><i></i><i></i><i></i></span> Waiting for ' + esc(W.a ? G.b : G.a) : 'Answer to continue') + '</button>' :
+        '<button class="btn btn-p" onclick="ntSkip()">' + (W.a ? 'Next, while we wait →' : 'Next question →') + '</button>') + '</div>' +
+      (together && !bothOf(W) ? '<p class="small" style="margin-top:8px;text-align:center">Together tonight: the next card opens when you have both answered, with your analysis for this one.</p>' : '');
     var N0 = tonight();
     if (!W.a && !W.b && !N0.ci && !N0.adopted && !W.mood) h += '<button class="btn btn-g" style="margin-top:8px;font-size:10.5px;padding:10px" onclick="ntAnother()">↻ &nbsp;Draw another card</button>';
     h += '<button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="goTable()">Back to tonight</button></div>';
@@ -802,8 +864,10 @@
     t.style.cssText = 'position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:26px;z-index:9999;padding:10px 18px;border-radius:99px;background:rgba(42,7,23,.92);border:1px solid rgba(230,185,143,.45);color:#f3d9a4;font:600 12px/1 inherit;letter-spacing:.06em;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:ntUp .3s both';
     document.body.appendChild(t); setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 450); }, 1600);
   }
+  function ntTogetherNow() { var m = G.tm && G.tm.day === today() ? G.tm.m : ''; return m === 'together' || m === 'video'; }
   window.ntGo = function (d) {
     ntAutoSave();
+    if (d > 0 && W && ntTogetherNow() && !bothOf(W)) { window.ntToast && window.ntToast('The next card opens when you have both answered ♥'); renderWrite(); return; }
     clearInterval(pollT);
     if (d > 0 && W && bothOf(W) && !(G.counted || {})[W.id]) { G.counted = G.counted || {}; G.counted[W.id] = 1; G.cards++; save(); }
     var n = NI + d;
@@ -813,6 +877,7 @@
   };
   window.ntSkip = function () {
     ntAutoSave();
+    if (W && ntTogetherNow() && !bothOf(W)) { window.ntToast && window.ntToast('The next card opens when you have both answered ♥'); renderWrite(); return; }
     if (W && !W.a) { G.skip = G.skip || {}; var d = today(); G.skip[d] = G.skip[d] || {}; G.skip[d][W.id] = 1; save(); }
     ntGo(1);
   };
