@@ -1261,7 +1261,9 @@
   ntAutoSave = window.ntAutoSave;
   /* When the partner moves both phones on (Begin together), save first */
   var _open3 = ntOpen;
-  window.ntOpen = function (i) { if (W && typeof NI === 'number' && i !== NI) ntAutoSave(); _open3(i); };
+  /* "Reading..." belongs to the card it started on: a new card always starts clear
+     (before, an answer still being read when you tapped Next left every later card stuck loading) */
+  window.ntOpen = function (i) { var moving = !(W && typeof NI === 'number' && i === NI); if (W && moving) ntAutoSave(); if (moving) { Object.keys(busy).forEach(function (k) { delete busy[k]; }); Object.keys(errs).forEach(function (k) { delete errs[k]; }); } _open3(i); };
   ntOpen = window.ntOpen;
   /* Leaving the page or the app: keep the draft */
   window.addEventListener('pagehide', dCapture);
