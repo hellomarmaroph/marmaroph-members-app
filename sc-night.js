@@ -690,6 +690,7 @@
     else if (window.ntLiveStart && COUP.joined && !LV.on) ntLiveStart();
     renderTonight(); heart();
   };
+  window.ntToApart = function () { G.tm = { day: today(), m: 'own' }; G.mode = 'apart'; save(); if (LV.on) ntLiveStop(); try { ntToast('Apart tonight: answer at your own pace. Answers open when you both finish.'); } catch (e) {} renderWrite(); };
   window.ntModeChange = function () { G.tm = null; G.tmStep = ''; save(); if (LV.on) ntLiveStop(); renderTonight(); };
   window.ntSpicy = function () { G.spicy = !G.spicy; save(); renderTonight(); if (G.spicy) heart(); };
   window.ntUsPhoto = function () { if (window.SCP) SCP.pick(function () { renderTonight(); heart(); }, 'couple'); };
@@ -774,7 +775,8 @@
       (bothOf(W) ? '<button class="btn btn-p" onclick="ntGo(1)">' + (last ? 'Pillow note ♥' : 'Next question →') + '</button>' :
         together ? '<button class="btn btn-p nt-wait" disabled>' + (W.a || W.b ? '<span class="nt-dots"><i></i><i></i><i></i></span> Waiting for ' + esc(W.a ? G.b : G.a) : 'Answer to continue') + '</button>' :
         '<button class="btn btn-p" onclick="ntSkip()">' + (W.a ? 'Next, while we wait →' : 'Next question →') + '</button>') + '</div>' +
-      (together && !bothOf(W) ? '<p class="small" style="margin-top:8px;text-align:center">Together tonight: the next card opens when you have both answered, with your analysis for this one.</p>' : '');
+      (together && !bothOf(W) ? '<p class="small" style="margin-top:8px;text-align:center">Together tonight: the next card opens when you have both answered, with your analysis for this one.</p>' +
+        (W.a && !W.b ? '<button class="btn btn-g" style="width:100%;margin-top:6px" onclick="ntToApart()">' + esc(G.b) + ' isn\'t here right now? Keep going on your own →</button>' : '') : '');
     var N0 = tonight();
     if (!W.a && !W.b && !N0.ci && !N0.adopted && !W.mood) h += '<button class="btn btn-g" style="margin-top:8px;font-size:10.5px;padding:10px" onclick="ntAnother()">↻ &nbsp;Draw another card</button>';
     h += '<button class="btn btn-g" style="margin-top:8px;border:none;font-size:10.5px" onclick="goTable()">Back to tonight</button></div>';
@@ -1259,11 +1261,30 @@
   ntAutoSave = window.ntAutoSave;
   /* When the partner moves both phones on (Begin together), save first */
   var _open3 = ntOpen;
-  window.ntOpen = function (i) { if (W && typeof NI === 'number' && i !== NI) ntAutoSave(); _open3(i); };
+  /* "Reading..." belongs to the card it started on: a new card always starts clear
+     (before, an answer still being read when you tapped Next left every later card stuck loading) */
+  window.ntOpen = function (i) { var moving = !(W && typeof NI === 'number' && i === NI); if (W && moving) ntAutoSave(); if (moving) { Object.keys(busy).forEach(function (k) { delete busy[k]; }); Object.keys(errs).forEach(function (k) { delete errs[k]; }); } _open3(i); };
   ntOpen = window.ntOpen;
   /* Leaving the page or the app: keep the draft */
   window.addEventListener('pagehide', dCapture);
   document.addEventListener('visibilitychange', function () { if (document.hidden) dCapture(); });
+
+  /* ── Never redraw the card under someone who is typing ──
+     A background refresh (partner answered, sync) waits until the typing box loses focus,
+     so the keyboard doesn't close and the box doesn't jump. Taps always redraw at once. */
+  var lastTap = 0, pendingRW = false;
+  document.addEventListener('pointerdown', function () { lastTap = Date.now(); }, true);
+  document.addEventListener('click', function () { lastTap = Date.now(); }, true);
+  var _rw5 = renderWrite;
+  renderWrite = function () {
+    var a = document.activeElement;
+    if (a && a.tagName === 'TEXTAREA' && /^type_/.test(a.id || '') && Date.now() - lastTap > 900) {
+      if (!pendingRW) { pendingRW = true; a.addEventListener('blur', function () { setTimeout(function () { if (pendingRW) { pendingRW = false; renderWrite(); } }, 250); }, { once: true }); }
+      return;
+    }
+    pendingRW = false; _rw5();
+  };
+  window.renderWrite = renderWrite;
 
   /* ── Cards that point to Our map carry what they need right on the card ── */
   function tipsHTML() {
